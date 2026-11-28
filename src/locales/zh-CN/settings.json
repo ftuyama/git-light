@@ -174,8 +174,8 @@
   },
   "sections": {
     "favorites": "收藏",
-    "localBranches": "本地分支",
-    "remoteBranches": "远程分支",
+    "localBranches": "本地",
+    "remoteBranches": "远程",
     "tags": "标签",
     "stashes": "贮藏",
     "worktrees": "工作树"

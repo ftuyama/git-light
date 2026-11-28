@@ -2,7 +2,9 @@
 import { computed, inject, reactive } from 'vue'
 import { Folder, FolderOpen, Inbox, Star, Tag as TagIcon, Trash2, TreePine } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
+import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import type { MenuItem } from '@/components/ui/menu'
+import { remoteProviderFor, type RemoteProvider } from '@/lib/git/remoteProvider'
 import BranchRow from './BranchRow.vue'
 import SidebarVirtualList from './SidebarVirtualList.vue'
 import { sortCurrentBranchFirst } from './sortBranches'
@@ -20,6 +22,16 @@ const { repo, normalizedQuery, rootBranches, groupedBranches, groupedRemoteBranc
 const ROW_HEIGHT = 28
 
 const openGroups = reactive<Record<string, boolean>>({})
+
+/** Provider icon for each remote name shown as a group header (origin, upstream, ...). */
+const remoteProviders = computed(() => {
+  const providers = new Map<string, RemoteProvider>()
+  for (const [name] of groupedRemoteBranches.value) {
+    const provider = remoteProviderFor(repo.repository, name)
+    if (provider) providers.set(name, provider)
+  }
+  return providers
+})
 
 function remoteGroupKey(remote: string): string {
   return `remote:${remote}`
@@ -274,7 +286,13 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
             class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
             @click="toggleGroup(row.group)"
           >
-            <TreePine :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
+            <RemoteProviderIcon
+              v-if="remoteProviders.get(row.label)"
+              :provider="remoteProviders.get(row.label)!"
+              :size="13"
+              class="shrink-0 text-[var(--color-fg-subtle)]"
+            />
+            <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
             <span class="flex-1 text-left">{{ row.label }}</span>
             <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">{{ row.count }}</span>
           </button>

@@ -174,8 +174,8 @@
   },
   "sections": {
     "favorites": "お気に入り",
-    "localBranches": "ローカルブランチ",
-    "remoteBranches": "リモートブランチ",
+    "localBranches": "ローカル",
+    "remoteBranches": "リモート",
     "tags": "タグ",
     "stashes": "スタッシュ",
     "worktrees": "ワークツリー"

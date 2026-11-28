@@ -174,8 +174,8 @@
   },
   "sections": {
     "favorites": "Favoritos",
-    "localBranches": "Ramas locales",
-    "remoteBranches": "Ramas remotas",
+    "localBranches": "Local",
+    "remoteBranches": "Remoto",
     "tags": "Etiquetas",
     "stashes": "Stashes",
     "worktrees": "Worktrees"
