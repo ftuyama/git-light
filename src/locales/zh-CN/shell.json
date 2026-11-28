@@ -148,7 +148,9 @@
     "captionTerminal": "终端",
     "captionRemote": "远程",
     "captionPopStash": "弹出",
-    "captionMore": "更多"
+    "captionMore": "更多",
+    "noRepositoryMatches": "没有匹配的仓库",
+    "noBranchMatches": "没有匹配的分支"
   },
   "statusBar": {
     "zoomIn": "放大",

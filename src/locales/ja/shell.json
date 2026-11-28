@@ -148,7 +148,9 @@
     "captionTerminal": "ターミナル",
     "captionRemote": "リモート",
     "captionPopStash": "ポップ",
-    "captionMore": "その他"
+    "captionMore": "その他",
+    "noRepositoryMatches": "一致するリポジトリがありません",
+    "noBranchMatches": "一致するブランチがありません"
   },
   "statusBar": {
     "zoomIn": "拡大",

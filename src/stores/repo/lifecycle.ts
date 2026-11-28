@@ -750,6 +750,7 @@ export const lifecycleActions = {
     this.loading = true
     const data = await gitService.load()
     this.applySnapshot(data)
+    useRepoTabsStore().addTab(data.repository.path, data.repository.name)
     this.screen = 'main'
     this.loading = false
   },

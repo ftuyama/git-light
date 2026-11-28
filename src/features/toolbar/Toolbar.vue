@@ -29,9 +29,12 @@ import {
 } from '@lucide/vue'
 import IconButton from '@/components/ui/IconButton.vue'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
+import SearchablePicker, { type PickerOption } from '@/components/ui/SearchablePicker.vue'
+import { MENU_ITEM_CLASS, type MenuItem } from '@/components/ui/menu'
 import { useRepoMenu } from '@/features/toolbar/useRepoMenu'
-import type { MenuItem } from '@/components/ui/menu'
 import { useRepositoryStore } from '@/stores/repository'
+import { useRepoTabsStore } from '@/stores/repoTabs'
+import { preloadTabInBackground } from '@/stores/repo/tabPreload'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
 import { useSelectionStore } from '@/stores/selection'
 import { useTerminalStore } from '@/stores/terminal'
@@ -41,7 +44,8 @@ import { formatBindings } from '@/lib/keybindings'
 import type { PullDefault } from '@/lib/preferences'
 
 const repo = useRepositoryStore()
-const { repoMenu } = useRepoMenu()
+const tabsStore = useRepoTabsStore()
+const { newTabMenu } = useRepoMenu()
 const selection = useSelectionStore()
 const interactiveRebase = useInteractiveRebaseStore()
 const terminalStore = useTerminalStore()
@@ -98,12 +102,29 @@ const pullMenu = computed<MenuItem[]>(() => [
 
 const branchSwitching = computed(() => repo.branchSwitching)
 
-const branchMenu = computed<MenuItem[]>(() =>
-  repo.localBranches.slice(0, 8).map((branch) => ({
-    label: branch.name,
-    icon: branch.isCurrent ? Check : GitBranch,
-    onSelect: () => repo.checkoutBranch(branch.name),
+const repoPickerOptions = computed<PickerOption[]>(() =>
+  tabsStore.tabs.map((tab) => ({
+    value: tab.path,
+    label: tab.alias ?? tab.name,
+    icon: tab.path === tabsStore.activePath ? Check : FolderGit2,
+    onHover: () => void preloadTabInBackground(tab.path),
   })),
+)
+
+/** Repository actions that are not tabs, kept from the old repository menu. */
+const repoPickerActions = computed<MenuItem[]>(() => [
+  ...newTabMenu.value,
+  { label: t('shell.newTab.closeRepository'), onSelect: () => void repo.closeRepository() },
+])
+
+const branchPickerOptions = computed<PickerOption[]>(() =>
+  [...repo.localBranches]
+    .sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent))
+    .map((branch) => ({
+      value: branch.name,
+      label: branch.name,
+      icon: branch.isCurrent ? Check : GitBranch,
+    })),
 )
 
 const remoteMenu = computed<MenuItem[]>(() => {
@@ -175,7 +196,28 @@ const moreMenu = computed<MenuItem[]>(() => {
     class="app-drag flex h-14 shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-panel)] pl-2 pr-2 select-none"
   >
     <div class="app-no-drag flex shrink-0 items-center gap-2">
-      <DropdownMenu :items="repoMenu" align="start">
+      <SearchablePicker
+        :options="repoPickerOptions"
+        :model-value="tabsStore.activePath ?? undefined"
+        :empty-label="$t('shell.toolbar.noRepositoryMatches')"
+        content-width="w-64"
+        @select="(path) => void repo.switchRepository(path)"
+      >
+        <template #footer="{ close }">
+          <div class="mt-1 border-t border-[var(--color-border)] pt-1">
+            <button
+              v-for="action in repoPickerActions"
+              :key="action.label"
+              type="button"
+              :class="MENU_ITEM_CLASS"
+              class="w-full hover:bg-[var(--color-hover)]"
+              @click="close(); action.onSelect?.()"
+            >
+              <component v-if="action.icon" :is="action.icon" :size="15" class="shrink-0" />
+              <span class="flex-1 text-left">{{ action.label }}</span>
+            </button>
+          </div>
+        </template>
         <button
           class="app-no-drag focus-ring flex h-8 max-w-[200px] items-center gap-1.5 rounded-md px-2 text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
           :title="repo.repository?.path"
@@ -186,11 +228,18 @@ const moreMenu = computed<MenuItem[]>(() => {
           </span>
           <ChevronDown :size="14" class="shrink-0 text-[var(--color-fg-subtle)]" />
         </button>
-      </DropdownMenu>
+      </SearchablePicker>
 
       <div class="h-5 w-px bg-[var(--color-border)]" />
 
-      <DropdownMenu :items="branchMenu" align="start">
+      <SearchablePicker
+        :options="branchPickerOptions"
+        :model-value="repo.currentBranch?.name"
+        :empty-label="$t('shell.toolbar.noBranchMatches')"
+        :disabled="branchSwitching"
+        content-width="w-72"
+        @select="repo.checkoutBranch"
+      >
         <button
           class="app-no-drag focus-ring flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
           :disabled="branchSwitching"
@@ -202,7 +251,7 @@ const moreMenu = computed<MenuItem[]>(() => {
           </span>
           <ChevronDown :size="14" class="text-[var(--color-fg-subtle)]" />
         </button>
-      </DropdownMenu>
+      </SearchablePicker>
     </div>
 
     <div data-tauri-drag-region class="app-drag min-w-2 flex-1 self-stretch" />

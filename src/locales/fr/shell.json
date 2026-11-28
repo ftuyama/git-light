@@ -148,7 +148,9 @@
     "captionTerminal": "Term",
     "captionRemote": "Distant",
     "captionPopStash": "Pop",
-    "captionMore": "Plus"
+    "captionMore": "Plus",
+    "noRepositoryMatches": "Aucun dépôt correspondant",
+    "noBranchMatches": "Aucune branche correspondante"
   },
   "statusBar": {
     "zoomIn": "Zoom avant",
