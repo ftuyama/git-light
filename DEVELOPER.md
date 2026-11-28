@@ -69,8 +69,9 @@ Notes:
 ## Translations (i18n)
 
 The UI ships in English (`en`), Brazilian Portuguese (`pt-BR`), Simplified
-Chinese (`zh-CN`), Spanish (`es`), French (`fr`), German (`de`) and Japanese
-(`ja`) through `vue-i18n` in Composition API mode. The language is a normal
+Chinese (`zh-CN`), Spanish (`es`), French (`fr`), German (`de`), Japanese
+(`ja`), Italian (`it`) and Korean (`ko`) through `vue-i18n` in Composition API
+mode. The language is a normal
 preference; when unset the app follows the OS locale (`plugin-os`), then the
 browser locale, then English.
 

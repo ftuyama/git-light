@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Nascondi barra laterale sinistra",
+    "searchPlaceholder": "Cerca branch",
+    "noMatches": "Nessun branch corrisponde a “{query}”",
+    "allHidden": "Tutti i pannelli nascosti — fai clic destro per mostrarli"
+  },
+  "row": {
+    "dragHint": "Trascina su un altro branch per eseguire merge o rebase",
+    "pin": "Fissa branch",
+    "unpin": "Rimuovi branch dai preferiti"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Esegui checkout del branch locale",
+    "deleteRemote": "Elimina branch remoto",
+    "createHere": "Crea branch qui",
+    "setUpstream": "Imposta upstream",
+    "compareWithCurrent": "Confronta con il corrente",
+    "pin": "Fissa nei preferiti",
+    "unpin": "Rimuovi dai preferiti",
+    "deleteInFolder": "Elimina {count} branch nella cartella \"{folder}\" | Elimina {count} branch nella cartella \"{folder}\"",
+    "noneToDelete": "Nessun branch da eliminare"
+  },
+  "tags": {
+    "checkout": "Esegui checkout del tag",
+    "deleteTag": "Elimina tag",
+    "create": "Crea tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Scarta",
+    "summary": "su {branch} · {count} file | su {branch} · {count} file"
+  },
+  "worktrees": {
+    "reveal": "Mostra nel Finder",
+    "remove": "Rimuovi worktree",
+    "add": "Aggiungi worktree"
+  },
+  "favorites": {
+    "empty": "Fissa i branch per vederli qui"
+  },
+  "integrate": {
+    "title": "Integra branch",
+    "description": "Scegli come integrare {source} con {target}.",
+    "mergeTitle": "Merge nel target",
+    "mergeDescription": "Esegui merge di {source} in {target}",
+    "mergeStrategy": "Strategia di merge",
+    "merge": "Esegui merge con la strategia selezionata",
+    "rebaseTitle": "Rebase sul target",
+    "rebaseDescription": "Esegui rebase di {source} su {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Predefinita",
+      "description": "Fast-forward quando possibile, altrimenti crea un commit di merge"
+    },
+    "ffOnly": {
+      "label": "Solo fast-forward",
+      "description": "Rifiuta il merge a meno che sia possibile un fast-forward"
+    },
+    "noFf": {
+      "label": "Senza fast-forward",
+      "description": "Crea sempre un commit di merge"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Combina tutti i commit del branch di origine in un unico commit"
+    }
+  }
+}

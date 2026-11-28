@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "왼쪽 사이드바 숨기기",
+    "searchPlaceholder": "브랜치 검색",
+    "noMatches": "“{query}”와 일치하는 브랜치가 없습니다",
+    "allHidden": "모든 패널이 숨겨져 있습니다 — 마우스 오른쪽 버튼을 눌러 패널을 표시하세요"
+  },
+  "row": {
+    "dragHint": "다른 브랜치로 끌어 병합하거나 리베이스합니다",
+    "pin": "브랜치 고정",
+    "unpin": "브랜치 고정 해제"
+  },
+  "menu": {
+    "checkout": "체크아웃",
+    "checkoutLocal": "로컬 브랜치 체크아웃",
+    "deleteRemote": "리모트 브랜치 삭제",
+    "createHere": "여기에 브랜치 만들기",
+    "setUpstream": "업스트림 설정",
+    "compareWithCurrent": "현재 브랜치와 비교",
+    "pin": "즐겨찾기에 고정",
+    "unpin": "고정 해제",
+    "deleteInFolder": "폴더 \"{folder}\"의 브랜치 {count}개 삭제",
+    "noneToDelete": "삭제할 브랜치가 없습니다"
+  },
+  "tags": {
+    "checkout": "태그 체크아웃",
+    "deleteTag": "태그 삭제",
+    "create": "태그 만들기"
+  },
+  "stashes": {
+    "pop": "팝",
+    "drop": "드롭",
+    "summary": "{branch} · 파일 {count}개"
+  },
+  "worktrees": {
+    "reveal": "Finder에서 보기",
+    "remove": "워크트리 제거",
+    "add": "워크트리 추가"
+  },
+  "favorites": {
+    "empty": "브랜치를 고정하면 여기에 표시됩니다"
+  },
+  "integrate": {
+    "title": "브랜치 통합",
+    "description": "{source} 브랜치를 {target} 브랜치와 통합할 방법을 선택하세요.",
+    "mergeTitle": "대상에 병합",
+    "mergeDescription": "{source} 브랜치를 {target}에 병합",
+    "mergeStrategy": "병합 전략",
+    "merge": "선택한 전략으로 병합",
+    "rebaseTitle": "대상에 리베이스",
+    "rebaseDescription": "{source} 브랜치를 {target}에 리베이스"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "기본",
+      "description": "가능하면 빨리 감기하고, 그렇지 않으면 병합 커밋을 만듭니다"
+    },
+    "ffOnly": {
+      "label": "빨리 감기만",
+      "description": "빨리 감기가 가능한 경우에만 병합합니다"
+    },
+    "noFf": {
+      "label": "빨리 감기 안 함",
+      "description": "항상 병합 커밋을 만듭니다"
+    },
+    "squash": {
+      "label": "스쿼시",
+      "description": "소스 브랜치의 모든 커밋을 하나로 스쿼시합니다"
+    }
+  }
+}

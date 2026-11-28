@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Icona dell'app Git Light"
+  },
+  "nav": {
+    "screenshots": "Screenshot",
+    "compare": "Confronta",
+    "download": "Scarica",
+    "faq": "FAQ",
+    "github": "GitHub",
+    "language": "Lingua"
+  },
+  "hint": {
+    "message": "Questa pagina è disponibile anche in {language}.",
+    "view": "Visualizza in {language}",
+    "close": "Ignora il suggerimento sulla lingua"
+  },
+  "seo": {
+    "title": "Git Light — Client Git desktop gratuito e open source con grafo dei commit",
+    "description": "Git Light è un client Git desktop gratuito e open source per macOS, Windows e Linux con grafo dei commit, barra laterale dei branch, albero di lavoro, rebase interattivo e vere operazioni Git locali. Alternativa leggera a GitKraken e Sourcetree.",
+    "keywords": "client Git, GUI Git desktop, grafo dei commit, visualizzatore cronologia Git, app Git Tauri, client Git open source, client Git macOS, alternativa a GitKraken, alternativa a Sourcetree, rebase interattivo, gestione branch",
+    "ogTitle": "Git Light — Client Git desktop gratuito e open source",
+    "ogDescription": "Un modo più leggero per vedere la cronologia Git. Grafo dei commit, barra laterale dei branch, albero di lavoro e vere operazioni Git locali — realizzato con Tauri 2, Vue 3, TypeScript e Rust.",
+    "twitterDescription": "Grafo dei commit, barra laterale dei branch, albero di lavoro e vere operazioni Git locali. Open source e gratuito.",
+    "imageAlt": "Git Light con il repository AwesomeShop, schede dei repository, grafo dei commit, barra laterale dei branch e albero di lavoro",
+    "pageDescription": "Client Git desktop gratuito per macOS, Windows e Linux con grafo dei commit, barra laterale dei branch, albero di lavoro e vere operazioni Git locali.",
+    "softwareDescription": "Client Git desktop con grafo dei commit, barra laterale dei branch, albero di lavoro, rebase interattivo e vere operazioni Git locali tramite la CLI Git nativa.",
+    "featureList": [
+      "Grafo dei commit con corsie SVG virtualizzate",
+      "Clona da URL, inizializza nuovi repository e scopri cartelle",
+      "Schede multi-repository con alias, riapertura delle schede chiuse e navigazione da tastiera",
+      "Barra laterale dei branch con cartelle raggruppate, eliminazione in blocco e drag-and-drop per merge/rebase",
+      "Albero di lavoro con staging per hunk",
+      "Diff testuali e anteprime di immagini con zoom e lightbox",
+      "Log di output Git con i comandi eseguiti",
+      "Scorciatoie da tastiera personalizzabili",
+      "Fetch automatico a intervalli configurabili",
+      "Overlay blame con cronologia del file",
+      "Rebase interattivo",
+      "Fetch, pull, push e sincronizzazione",
+      "Terminale integrato nella radice del repository (⌘J)",
+      "Modalità interfaccia Base e Avanzata",
+      "Interfaccia in inglese, portoghese (Brasile), cinese semplificato, spagnolo, francese, tedesco e giapponese"
+    ],
+    "faq": [
+      {
+        "q": "Git Light è davvero gratuito?",
+        "a": "Sì. Licenza MIT, nessun piano a pagamento, nessuna prova, nessuna pubblicità, nessun blocco delle funzionalità. Ogni funzione elencata in questa pagina è disponibile nella build gratuita."
+      },
+      {
+        "q": "Serve un account GitHub, GitLab o Bitbucket?",
+        "a": "No. Non c'è accesso, chiave di licenza né telemetria. Git Light funziona con qualsiasi repository su disco e con qualsiasi remoto già configurato nel tuo Git, via HTTPS o SSH."
+      },
+      {
+        "q": "Funziona offline?",
+        "a": "Sì. Sfogliare la cronologia, il grafo dei commit, lo staging, i diff, i commit, i branch, i merge, i rebase e gli stash sono tutte operazioni locali. Solo fetch, pull, push e clone richiedono l'accesso alla rete."
+      },
+      {
+        "q": "Include una propria installazione di Git?",
+        "a": "No — usa il binario <code>git</code> del tuo sistema, quindi la tua configurazione, gli alias, il credential helper, le chiavi SSH, gli hook e il comportamento di <code>.gitignore</code> restano invariati."
+      },
+      {
+        "q": "Posso usare i miei repository esistenti?",
+        "a": "Sì. Apri qualsiasi cartella che contiene una directory <code>.git</code> (oppure clona / inizializza un nuovo repository). Git Light non aggiunge indici proprietari e non scrive file extra nel tuo repository."
+      },
+      {
+        "q": "Funziona su Mac con Apple Silicon e Intel?",
+        "a": "Apple Silicon (arm64) è completamente supportato. I Mac Intel non sono supportati dalle build attuali — la pipeline di rilascio produce solo un <code>.dmg</code> <code>aarch64</code>. Sono disponibili anche build per Windows x64 e Linux x86_64."
+      },
+      {
+        "q": "macOS dice che l'app è danneggiata o la sposta nel Cestino.",
+        "a": "È Gatekeeper che reagisce a una firma ad-hoc, non un download corrotto — vedi la <a href=\"#install\">nota di installazione per macOS</a>."
+      },
+      {
+        "q": "Quali lingue sono supportate?",
+        "a": "Inglese, portoghese (Brasile), cinese semplificato, spagnolo, francese, tedesco, giapponese, italiano e coreano. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse nove lingue."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Open source · App desktop Tauri",
+    "title": "Git Light — un modo più leggero per <span>vedere la tua cronologia Git</span>",
+    "subtitle": "Client Git desktop gratuito e open source per macOS, Windows e Linux. Sfoglia la cronologia dei commit su un grafo veloce, gestisci i branch, metti in staging le modifiche ed esegui veri comandi Git sui repository locali — nessun account richiesto.",
+    "download": "Scarica",
+    "viewGithub": "Vedi su GitHub",
+    "getStarted": "Inizia",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light con il repository AwesomeShop, schede dei repository, grafo dei commit, barra laterale dei branch, albero di lavoro e layout a tre pannelli ridimensionabile"
+  },
+  "screenshots": {
+    "eyebrow": "Screenshot",
+    "title": "Ogni superficie, a colpo d'occhio",
+    "subtitle": "Visualizzatore diff, ricerca, palette dei comandi e aspetto — le stesse catture del README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Visualizzatore diff",
+      "body": "Diff unificati o affiancati con evidenziazione della sintassi, blame e staging/scarto per hunk.",
+      "alt": "Visualizzatore diff con evidenziazione della sintassi e staging per hunk"
+    },
+    "search": {
+      "title": "Ricerca",
+      "body": "Cerca commit, file e branch da un unico overlay.",
+      "alt": "Overlay di ricerca con l'elenco dei file corrispondenti"
+    },
+    "palette": {
+      "title": "Palette dei comandi",
+      "body": "Esegui fetch, pull, push, stash, merge, rebase e altro da ⌘K.",
+      "alt": "Palette dei comandi con l'elenco dei comandi Git"
+    },
+    "settings": {
+      "title": "Aspetto e temi",
+      "body": "Palette integrate chiare e scure, più una palette personalizzata con i tuoi colori.",
+      "alt": "Preferenze dell'aspetto con una griglia di palette di colori"
+    },
+    "lightbox": {
+      "open": "Espandi screenshot",
+      "close": "Chiudi screenshot",
+      "label": "Anteprima screenshot"
+    }
+  },
+  "compare": {
+    "eyebrow": "Perché Git Light?",
+    "title": "Lo stesso flusso di lavoro, senza zavorra",
+    "subtitle": "Funzionalità Git principali allo stesso livello — gratuito, open source e leggero.",
+    "note": "* GitHub Desktop è open source ma incentrato su GitHub. ** Nessuna build Linux ufficiale.",
+    "rows": [
+      {
+        "label": "Gratuito + open source (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ gratuito, ❌ closed source"
+      },
+      {
+        "label": "Nessun account richiesto",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Grafo dei commit + branch + staging",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "parziale",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Staging per hunk + editor dei conflitti",
+        "gitkraken": "✅",
+        "githubDesktop": "parziale",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Rebase interattivo",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Annulla / ripeti + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "parziale",
+        "sourcetree": "parziale"
+      },
+      {
+        "label": "Diff di immagini + blame + cronologia del file",
+        "gitkraken": "✅",
+        "githubDesktop": "parziale",
+        "sourcetree": "parziale"
+      },
+      {
+        "label": "Schede multi-repository",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Palette dei comandi + scorciatoie personalizzate",
+        "gitkraken": "parziale",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Leggero, offline-first",
+        "gitkraken": "❌ pesante",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ pesante"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Sotto il cofano",
+    "title": "Realizzato con strumenti moderni",
+    "subtitle": "Shell desktop Tauri 2, renderer Vue 3 e un livello di comandi Git tipizzato."
+  },
+  "install": {
+    "eyebrow": "Scarica l'app",
+    "title": "Scarica Git Light",
+    "subtitle": "App desktop gratuita per macOS, Windows e Linux — open source, nessun account richiesto.",
+    "copy": "Copia",
+    "copied": "Copiato!",
+    "copyAria": "Copia comando di installazione",
+    "note": "Installazione semplice con un comando — nessun prompt di Gatekeeper.",
+    "guideTitle": "Guida all'installazione",
+    "mac": {
+      "label": "Scarica per macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Consigliato:</strong> esegui il comando da una riga qui sopra nel Terminale — installa in Applicazioni senza prompt di Gatekeeper. Rieseguilo per aggiornare.",
+      "step2": "Oppure scarica il <strong>.dmg</strong> qui sopra (Apple Silicon), aprilo e trascina <strong>Git Light</strong> in <strong>Applicazioni</strong>.",
+      "step3": "Avvia l'app — poi usa <strong>Git Light → Verifica aggiornamenti…</strong> in qualsiasi momento per restare aggiornato."
+    },
+    "windows": {
+      "label": "Scarica per Windows",
+      "sub": "installer .exe",
+      "step1": "Scarica l'<strong>installer .exe</strong> qui sopra.",
+      "step2": "Eseguilo e segui la procedura guidata.",
+      "step3": "Avvia dal menu Start — poi usa <strong>Git Light → Verifica aggiornamenti…</strong> in qualsiasi momento per restare aggiornato."
+    },
+    "linux": {
+      "label": "Scarica per Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Scarica il file <strong>.AppImage</strong> o <strong>.deb</strong> qui sopra.",
+      "step2": "AppImage: rendilo eseguibile con <code>chmod +x *.AppImage</code> ed eseguilo. Deb: installa con <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Avvia l'app — poi usa <strong>Git Light → Verifica aggiornamenti…</strong> in qualsiasi momento per restare aggiornato."
+    },
+    "gatekeeper": {
+      "summary": "macOS dice \"spostalo nel Cestino\" o rifiuta di aprirlo?",
+      "p1": "I browser aggiungono un flag di quarantena ai file scaricati, che macOS blocca per le app senza un Apple Developer ID. Non c'è nulla di sbagliato nel tuo download:",
+      "p2": "<strong>Soluzione più semplice:</strong> usa invece il comando di installazione da una riga — i suoi download saltano del tutto il flag di quarantena. Se hai già installato dal <code>.dmg</code>, esegui una volta nel Terminale:"
+    },
+    "allReleases": {
+      "title": "Tutte le versioni",
+      "body": "Le versioni precedenti, i checksum e gli installer specifici per piattaforma (.dmg, .exe, .msi, .AppImage, .deb, .rpm) sono nella <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>pagina delle release GitHub</strong></a>."
+    },
+    "source": {
+      "title": "Compila dai sorgenti",
+      "comment": "Clona ed esegui"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Domande frequenti",
+    "subtitle": "Risposte rapide su Git Light."
+  },
+  "footer": {
+    "license": "Licenza MIT",
+    "builtBy": "Realizzato da",
+    "sponsor": "Sostieni su Ko-fi"
+  }
+}

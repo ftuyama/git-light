@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Git Light 앱 아이콘"
+  },
+  "nav": {
+    "screenshots": "스크린샷",
+    "compare": "비교",
+    "download": "다운로드",
+    "faq": "FAQ",
+    "github": "GitHub",
+    "language": "언어"
+  },
+  "hint": {
+    "message": "이 페이지는 {language}로도 볼 수 있습니다.",
+    "view": "{language}로 보기",
+    "close": "언어 제안 닫기"
+  },
+  "seo": {
+    "title": "Git Light — 커밋 그래프를 갖춘 무료 오픈소스 데스크톱 Git 클라이언트",
+    "description": "Git Light는 커밋 그래프, 브랜치 사이드바, 작업 트리, 대화형 리베이스, 실제 로컬 Git 작업을 갖춘 macOS, Windows, Linux용 무료 오픈소스 데스크톱 Git 클라이언트입니다. GitKraken과 Sourcetree의 가벼운 대안입니다.",
+    "keywords": "Git 클라이언트, 데스크톱 Git GUI, 커밋 그래프, Git 기록 뷰어, Tauri Git 앱, 오픈소스 Git 클라이언트, macOS Git 클라이언트, GitKraken 대안, Sourcetree 대안, 대화형 리베이스, 브랜치 관리",
+    "ogTitle": "Git Light — 무료 오픈소스 데스크톱 Git 클라이언트",
+    "ogDescription": "Git 기록을 더 가볍게 보는 방법. 커밋 그래프, 브랜치 사이드바, 작업 트리, 실제 로컬 Git 작업 — Tauri 2, Vue 3, TypeScript, Rust로 제작했습니다.",
+    "twitterDescription": "커밋 그래프, 브랜치 사이드바, 작업 트리, 실제 로컬 Git 작업. 오픈소스이며 무료입니다.",
+    "imageAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 커밋 그래프, 브랜치 사이드바, 작업 트리 포함",
+    "pageDescription": "macOS, Windows, Linux용 무료 데스크톱 Git 클라이언트. 커밋 그래프, 브랜치 사이드바, 작업 트리, 실제 로컬 Git 작업을 제공합니다.",
+    "softwareDescription": "커밋 그래프, 브랜치 사이드바, 작업 트리, 대화형 리베이스, 네이티브 Git CLI를 통한 실제 로컬 Git 작업을 갖춘 데스크톱 Git 클라이언트.",
+    "featureList": [
+      "가상화된 SVG 레인을 사용하는 커밋 그래프",
+      "URL에서 클론, 새 리포지토리 초기화, 폴더 검색",
+      "별칭, 닫은 탭 다시 열기, 키보드 탐색을 지원하는 다중 리포지토리 탭",
+      "폴더 그룹, 일괄 삭제, 병합/리베이스 끌어다 놓기를 지원하는 브랜치 사이드바",
+      "헌크 단위 스테이징을 지원하는 작업 트리",
+      "텍스트 Diff와 확대 및 라이트박스를 지원하는 이미지 미리보기",
+      "실행한 명령을 기록하는 Git 출력 로그",
+      "사용자 지정 가능한 키보드 단축키",
+      "설정 가능한 간격의 자동 페치",
+      "파일 기록이 있는 Blame 오버레이",
+      "대화형 리베이스",
+      "페치, 풀, 푸시, 동기화",
+      "리포지토리 루트에 내장된 터미널(⌘J)",
+      "기본 및 고급 UI 모드",
+      "영어, 포르투갈어(브라질), 중국어(간체), 스페인어, 프랑스어, 독일어, 일본어 UI"
+    ],
+    "faq": [
+      {
+        "q": "Git Light는 정말 무료인가요?",
+        "a": "예. MIT 라이선스이며 유료 등급, 체험판, 광고, 기능 제한이 없습니다. 이 페이지에 나열된 모든 기능을 무료 빌드에서 사용할 수 있습니다."
+      },
+      {
+        "q": "GitHub, GitLab 또는 Bitbucket 계정이 필요한가요?",
+        "a": "아니요. 로그인, 라이선스 키, 텔레메트리가 없습니다. Git Light는 디스크의 모든 리포지토리와, 이미 설정된 Git 리모트(HTTPS 또는 SSH)에서 작동합니다."
+      },
+      {
+        "q": "오프라인에서도 작동하나요?",
+        "a": "예. 기록 탐색, 커밋 그래프, 스테이징, Diff, 커밋, 브랜치, 병합, 리베이스, 스태시는 모두 로컬 작업입니다. 네트워크가 필요한 것은 페치, 풀, 푸시, 클론뿐입니다."
+      },
+      {
+        "q": "자체 Git 설치가 포함되어 있나요?",
+        "a": "아니요 — 시스템의 <code>git</code> 바이너리를 실행하므로 기존 설정, 별칭, 자격 증명 도우미, SSH 키, 훅, <code>.gitignore</code> 동작이 그대로 적용됩니다."
+      },
+      {
+        "q": "기존 리포지토리를 사용할 수 있나요?",
+        "a": "예. <code>.git</code> 디렉터리가 있는 폴더를 열거나 새로 클론/초기화하면 됩니다. Git Light는 독자적인 인덱스를 추가하거나 리포지토리에 추가 파일을 쓰지 않습니다."
+      },
+      {
+        "q": "Apple Silicon과 Intel Mac에서 작동하나요?",
+        "a": "Apple Silicon(arm64)은 완전히 지원됩니다. 현재 빌드는 Intel Mac을 지원하지 않습니다 — 릴리스 파이프라인은 <code>aarch64</code> <code>.dmg</code>만 생성합니다. Windows x64 및 Linux x86_64 빌드도 제공됩니다."
+      },
+      {
+        "q": "macOS에서 앱이 손상되었다고 하거나 휴지통으로 이동합니다.",
+        "a": "다운로드가 깨진 것이 아니라 ad-hoc 서명에 대한 Gatekeeper의 반응입니다 — <a href=\"#install\">macOS 설치 안내</a>를 참고하세요."
+      },
+      {
+        "q": "어떤 언어를 지원하나요?",
+        "a": "영어, 포르투갈어(브라질), 중국어(간체), 스페인어, 프랑스어, 독일어, 일본어, 이탈리아어, 한국어를 지원합니다. UI는 운영체제 언어를 따르며 설정에서 전환할 수 있습니다. 이 웹사이트는 같은 9개 언어로 제공됩니다."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · 오픈소스 · Tauri 데스크톱 앱",
+    "title": "Git Light — <span>Git 기록을 보는</span> 더 가벼운 방법",
+    "subtitle": "macOS, Windows, Linux용 무료 오픈소스 데스크톱 Git 클라이언트입니다. 빠른 그래프에서 커밋 기록을 살펴보고, 브랜치를 관리하고, 변경 사항을 스테이징하고, 로컬 리포지토리에서 실제 Git 명령을 실행하세요 — 계정이 필요 없습니다.",
+    "download": "다운로드",
+    "viewGithub": "GitHub에서 보기",
+    "getStarted": "시작하기",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 커밋 그래프, 브랜치 사이드바, 작업 트리, 크기 조절 가능한 3분할 레이아웃 포함"
+  },
+  "screenshots": {
+    "eyebrow": "스크린샷",
+    "title": "모든 화면을 한눈에",
+    "subtitle": "Diff 뷰어, 검색, 명령 팔레트, 모양 — README와 동일한 화면입니다."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Diff 뷰어",
+      "body": "구문 강조, Blame, 헌크별 스테이징/버리기를 지원하는 통합 또는 분할 Diff.",
+      "alt": "구문 강조와 헌크별 스테이징이 있는 Diff 뷰어"
+    },
+    "search": {
+      "title": "검색",
+      "body": "하나의 오버레이에서 커밋, 파일, 브랜치를 검색합니다.",
+      "alt": "일치하는 파일을 나열하는 검색 오버레이"
+    },
+    "palette": {
+      "title": "명령 팔레트",
+      "body": "⌘K에서 페치, 풀, 푸시, 스태시, 병합, 리베이스 등을 실행합니다.",
+      "alt": "Git 명령을 나열하는 명령 팔레트"
+    },
+    "settings": {
+      "title": "모양 및 테마",
+      "body": "기본 제공 밝은/어두운 팔레트와 직접 색상을 고르는 사용자 지정 팔레트.",
+      "alt": "색상 팔레트 그리드가 있는 모양 환경 설정"
+    },
+    "lightbox": {
+      "open": "스크린샷 확대",
+      "close": "스크린샷 닫기",
+      "label": "스크린샷 미리보기"
+    }
+  },
+  "compare": {
+    "eyebrow": "왜 Git Light인가요?",
+    "title": "불필요한 부담 없이 같은 워크플로",
+    "subtitle": "핵심 Git 기능은 동일하게 — 무료, 오픈소스, 가볍게.",
+    "note": "* GitHub Desktop은 오픈소스지만 GitHub 중심입니다. ** 공식 Linux 빌드가 없습니다.",
+    "rows": [
+      {
+        "label": "무료 + 오픈소스(MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ 무료, ❌ 클로즈드 소스"
+      },
+      {
+        "label": "계정 필요 없음",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "커밋 그래프 + 브랜치 + 스테이징",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "병합 / 리베이스 / 체리픽",
+        "gitkraken": "✅",
+        "githubDesktop": "일부",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "헌크 스테이징 + 충돌 편집기",
+        "gitkraken": "✅",
+        "githubDesktop": "일부",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "대화형 리베이스",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "실행 취소 / 다시 실행 + 스태시",
+        "gitkraken": "✅",
+        "githubDesktop": "일부",
+        "sourcetree": "일부"
+      },
+      {
+        "label": "이미지 Diff + Blame + 파일 기록",
+        "gitkraken": "✅",
+        "githubDesktop": "일부",
+        "sourcetree": "일부"
+      },
+      {
+        "label": "다중 리포지토리 탭",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "명령 팔레트 + 사용자 지정 단축키",
+        "gitkraken": "일부",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "가볍고 오프라인 우선",
+        "gitkraken": "❌ 무거움",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ 무거움"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "내부 구조",
+    "title": "최신 도구로 제작",
+    "subtitle": "Tauri 2 데스크톱 셸, Vue 3 렌더러, 타입이 지정된 Git 명령 계층."
+  },
+  "install": {
+    "eyebrow": "앱 받기",
+    "title": "Git Light 다운로드",
+    "subtitle": "macOS, Windows, Linux용 무료 데스크톱 앱 — 오픈소스이며 계정이 필요 없습니다.",
+    "copy": "복사",
+    "copied": "복사됨!",
+    "copyAria": "설치 명령 복사",
+    "note": "명령 한 줄로 간편하게 설치 — Gatekeeper 프롬프트가 없습니다.",
+    "guideTitle": "설치 안내",
+    "mac": {
+      "label": "macOS용 다운로드",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>권장:</strong> 위의 한 줄 명령을 터미널에서 실행하세요 — Gatekeeper 프롬프트 없이 Applications에 설치됩니다. 다시 실행하면 업데이트됩니다.",
+      "step2": "또는 위의 <strong>.dmg</strong>를 다운로드해 열고 <strong>Git Light</strong>를 <strong>Applications</strong>로 끌어다 놓으세요.",
+      "step3": "앱을 실행한 뒤 언제든 <strong>Git Light → 업데이트 확인…</strong>으로 최신 상태를 유지하세요."
+    },
+    "windows": {
+      "label": "Windows용 다운로드",
+      "sub": ".exe 설치 프로그램",
+      "step1": "위의 <strong>.exe 설치 프로그램</strong>을 다운로드하세요.",
+      "step2": "실행하고 설치 마법사를 따르세요.",
+      "step3": "시작 메뉴에서 실행한 뒤 언제든 <strong>Git Light → 업데이트 확인…</strong>으로 최신 상태를 유지하세요."
+    },
+    "linux": {
+      "label": "Linux용 다운로드",
+      "sub": ".AppImage · .deb",
+      "step1": "위의 <strong>.AppImage</strong> 또는 <strong>.deb</strong>를 다운로드하세요.",
+      "step2": "AppImage: <code>chmod +x *.AppImage</code>로 실행 권한을 부여하고 실행하세요. Deb: <code>sudo apt install ./git-light_*.deb</code>로 설치하세요.",
+      "step3": "앱을 실행한 뒤 언제든 <strong>Git Light → 업데이트 확인…</strong>으로 최신 상태를 유지하세요."
+    },
+    "gatekeeper": {
+      "summary": "macOS에서 \"휴지통으로 이동\"하라고 하거나 열기를 거부하나요?",
+      "p1": "브라우저는 다운로드한 파일에 격리 플래그를 붙이며, Apple Developer ID가 없는 앱은 macOS가 이를 차단합니다. 다운로드 자체에 문제는 없습니다:",
+      "p2": "<strong>가장 간단한 해결책:</strong> 대신 한 줄 설치 명령을 실행하세요 — 해당 다운로드는 격리 플래그를 건너뜁니다. 이미 <code>.dmg</code>로 설치했다면 터미널에서 한 번 실행하세요:"
+    },
+    "allReleases": {
+      "title": "모든 릴리스",
+      "body": "이전 버전, 체크섬, 플랫폼별 설치 프로그램(.dmg, .exe, .msi, .AppImage, .deb, .rpm)은 <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub 릴리스 페이지</strong></a>에 있습니다."
+    },
+    "source": {
+      "title": "소스에서 빌드",
+      "comment": "클론 및 실행"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "자주 묻는 질문",
+    "subtitle": "Git Light에 대한 빠른 답변."
+  },
+  "footer": {
+    "license": "MIT 라이선스",
+    "builtBy": "제작",
+    "sponsor": "Ko-fi에서 후원"
+  }
+}

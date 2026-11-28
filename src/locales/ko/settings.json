@@ -1,0 +1,277 @@
+{
+  "button": "설정",
+  "dialog": {
+    "title": "환경 설정",
+    "close": "환경 설정 닫기"
+  },
+  "categories": {
+    "general": "일반",
+    "appearance": "모양",
+    "interface": "인터페이스",
+    "language": "언어",
+    "views": "보기",
+    "commitGraph": "커밋 그래프",
+    "sidebar": "사이드바",
+    "repository": "리포지토리",
+    "changes": "변경 사항",
+    "commits": "커밋",
+    "sync": "동기화",
+    "application": "애플리케이션",
+    "privacy": "개인 정보",
+    "shortcuts": "단축키",
+    "credits": "크레딧"
+  },
+  "appearance": {
+    "theme": "색상 테마",
+    "themeDescription": "애플리케이션 인터페이스에 사용할 색상 팔레트를 선택하세요.",
+    "typography": "타이포그래피"
+  },
+  "interfaceMode": {
+    "title": "인터페이스 모드",
+    "description": "기본 모드는 스태시, 리베이스, 터미널 같은 고급 작업을 숨기고, 고급 모드는 모든 기능을 표시합니다.",
+    "basic": "기본",
+    "basicDescription": "필수 Git 작업만 표시합니다. 스태시, 리베이스, 체리픽, 태그 등은 숨깁니다.",
+    "advanced": "고급",
+    "advancedDescription": "전체 툴바, 사이드바 섹션, 커밋 작업을 표시합니다."
+  },
+  "fontSize": {
+    "title": "글꼴 크기",
+    "description": "앱 전체의 텍스트와 인터페이스 요소 크기를 조절합니다."
+  },
+  "language": {
+    "title": "언어",
+    "description": "앱 인터페이스 언어입니다.",
+    "system": "시스템",
+    "systemDescription": "운영체제 언어를 따릅니다. 현재 언어는 {language}입니다."
+  },
+  "avatars": {
+    "title": "아바타",
+    "authorAvatars": "작성자 아바타",
+    "authorAvatarsDescription": "커밋 작성자의 GitHub 및 Gravatar 이미지를 불러옵니다. 끄면 이니셜만 표시하고 아바타 요청을 보내지 않습니다.",
+    "clearCache": "아바타 캐시 지우기",
+    "clearCacheDescription": "캐시된 GitHub 로그인과 실패한 조회를 지운 뒤 아바타를 다시 확인합니다.",
+    "clear": "지우기",
+    "cleared": "지움"
+  },
+  "privacy": {
+    "description": "원격 이미지와 커밋 작성자에 대해 캐시되는 데이터를 제어합니다."
+  },
+  "layout": {
+    "panels": "패널",
+    "showLeftSidebar": "왼쪽 사이드바 표시",
+    "showLeftSidebarDescription": "왼쪽에 브랜치 사이드바를 표시합니다.",
+    "showRightPanel": "오른쪽 패널 표시",
+    "showRightPanelDescription": "오른쪽에 작업 트리와 Diff 패널을 표시합니다.",
+    "reset": "초기화",
+    "resetDescription": "기본 패널 크기를 복원하고 양쪽 사이드 패널을 펼칩니다.",
+    "resetAction": "패널 레이아웃 초기화"
+  },
+  "statusBar": {
+    "title": "상태 표시줄",
+    "description": "하단 상태 표시줄에 표시할 항목을 선택하세요.",
+    "version": "앱 버전",
+    "versionDescription": "왼쪽 끝에 앱 버전을 표시합니다.",
+    "zoom": "확대/축소 컨트롤",
+    "zoomDescription": "커밋 그래프 확대/축소 선택기를 표시합니다.",
+    "commits": "커밋 수",
+    "commitsDescription": "그래프에 불러온 커밋 수를 표시합니다.",
+    "output": "출력 전환",
+    "outputDescription": "Git 출력 패널을 여는 버튼을 표시합니다.",
+    "stagedChanged": "스테이징 및 변경된 파일",
+    "stagedChangedDescription": "스테이징된 파일과 변경된 파일 수를 표시합니다."
+  },
+  "changes": {
+    "description": "작업 트리와 커밋 패널에서 변경된 파일을 나열하는 방식을 제어합니다.",
+    "fileList": "파일 목록",
+    "treeView": "트리 보기",
+    "treeViewDescription": "변경된 파일을 접을 수 있는 폴더 계층으로 묶습니다."
+  },
+  "commits": {
+    "description": "새 커밋에 적용할 기본 옵션입니다.",
+    "options": "커밋 옵션",
+    "signOff": "커밋에 Sign-off 추가",
+    "signOffDescription": "커밋 메시지에 Signed-off-by 트레일러를 추가합니다(--signoff).",
+    "sign": "커밋 서명(GPG/SSH)",
+    "signDescription": "GPG/SSH 키로 서명합니다(-S). git config에 user.signingkey가 필요합니다."
+  },
+  "commitGraph": {
+    "description": "그래프에 표시할 커밋과 열을 제어합니다.",
+    "history": "기록",
+    "showAllBranches": "모든 브랜치 표시",
+    "showAllBranchesDescription": "체크아웃된 브랜치뿐 아니라 모든 브랜치의 커밋을 표시합니다.",
+    "recentCommits": "불러올 최근 커밋",
+    "recentCommitsSummary": "그래프에 가져올 최대 커밋 수입니다.",
+    "recentCommitsDescription": "그래프에 가져올 최대 커밋 수입니다. 최소 {min}, 권장 {recommended}.",
+    "columns": "열",
+    "columnsDescription": "그래프 행에 표시할 선택 열을 선택하세요.",
+    "indicators": "표시기",
+    "timeIndicators": "시간 표시",
+    "timeIndicatorsDescription": "그래프의 커밋 사이에 “일주일 전” 같은 구분선을 표시합니다.",
+    "mergeIndicators": "병합 표시",
+    "mergeIndicatorsDescription": "커밋 메시지 열에 병합 아이콘으로 병합 커밋을 표시합니다.",
+    "columnWidths": "열 너비",
+    "resetWidths": "너비 초기화",
+    "columnWidthsDescription": "정확한 픽셀 너비를 지정하거나 그래프 헤더에서 열 가장자리를 드래그하세요."
+  },
+  "columnDescriptions": {
+    "author": "각 행에 커밋 작성자의 아바타와 이름을 표시합니다.",
+    "sha": "각 행에 축약된 커밋 해시를 표시합니다.",
+    "when": "각 커밋이 얼마나 전에 만들어졌는지 표시합니다."
+  },
+  "sidebar": {
+    "description": "각 브랜치 사이드바 섹션을 펼침, 헤더만 남기고 접음, 완전히 숨김 중 어떻게 표시할지 선택하세요.",
+    "sections": "섹션"
+  },
+  "sectionDescriptions": {
+    "favorites": "사이드바 상단에 표시되는 고정된 브랜치입니다.",
+    "localBranches": "로컬 브랜치 목록과 브랜치 그룹입니다.",
+    "remoteBranches": "리모트별로 묶인 리모트 추적 브랜치입니다.",
+    "tags": "리포지토리의 주석 태그와 경량 태그입니다.",
+    "stashes": "메시지와 브랜치 컨텍스트가 있는 저장된 스태시입니다.",
+    "worktrees": "연결된 워크트리와 해당 체크아웃 경로입니다."
+  },
+  "sync": {
+    "description": "앱을 벗어나지 않고 리모트 추적 브랜치를 최신으로 유지합니다.",
+    "backgroundFetch": "백그라운드 페치",
+    "autoFetchInterval": "자동 페치 간격",
+    "autoFetchIntervalDescription": "일정에 따라 모든 리모트를 조용히 페치합니다. 배너도 알림도 없이 그래프만 갱신됩니다."
+  },
+  "intervals": {
+    "disabled": "사용 안 함",
+    "everyMinute": "1분마다",
+    "every5Minutes": "5분마다",
+    "every10Minutes": "10분마다",
+    "every30Minutes": "30분마다",
+    "everyHour": "1시간마다",
+    "every2Hours": "2시간마다"
+  },
+  "credits": {
+    "version": "버전 {version}",
+    "description": "무료 오픈소스 데스크톱 Git 클라이언트(Tauri 2, Vue 3, TypeScript, Rust) — 커밋 그래프, 브랜치, 스테이징과 실제 로컬 Git 작업을 갖춘 GitKraken의 그래프 우선 대안입니다.",
+    "builtBy": "제작",
+    "license": "{license} 라이선스",
+    "website": "웹사이트",
+    "sourceCode": "소스 코드",
+    "sponsor": "Ko-fi에서 후원",
+    "links": "링크",
+    "openSource": "오픈소스",
+    "openSourceDescription": "Git Light는 다음 프로젝트와 기여자들 덕분에 만들어집니다."
+  },
+  "columns": {
+    "author": "작성자",
+    "sha": "SHA",
+    "when": "시점"
+  },
+  "columnWidths": {
+    "refs": "브랜치 / 태그",
+    "graph": "그래프",
+    "commit": "커밋",
+    "author": "작성자",
+    "sha": "SHA",
+    "when": "시점",
+    "ariaLabel": "{name} 열 너비",
+    "hidden": "{range} · 숨김"
+  },
+  "sections": {
+    "favorites": "즐겨찾기",
+    "localBranches": "로컬",
+    "remoteBranches": "리모트",
+    "tags": "태그",
+    "stashes": "스태시",
+    "worktrees": "워크트리"
+  },
+  "sectionStates": {
+    "expanded": "펼침",
+    "collapsed": "접힘",
+    "hidden": "숨김"
+  },
+  "themes": {
+    "default": {
+      "label": "기본",
+      "description": "파란색 강조가 있는 어두운 팔레트."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "보라색과 분홍색 강조의 클래식 Dracula 테마."
+    },
+    "light": {
+      "label": "라이트",
+      "description": "GitHub과 VS Code에서 영감을 받은 깔끔한 밝은 팔레트."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "claude.ai에서 영감을 받은 따뜻한 차콜색 어두운 팔레트."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "선명한 파란색과 보라색 강조의 어두운 파란색 Tokyo Night 팔레트."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "서리 강조가 있는 차가운 북극 청회색 팔레트."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "굵은 노란색과 대지색 톤의 따뜻한 레트로 팔레트."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "부드러운 장미색과 아이리스 강조의 차분한 자정 팔레트."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "파란색 강조의 익숙한 Atom One Dark 팔레트."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Solarized의 저대비 따뜻한 밝은 팔레트."
+    },
+    "custom": {
+      "label": "사용자 지정",
+      "description": "기본 색상을 직접 선택하면 나머지는 자동으로 파생됩니다."
+    },
+    "system": {
+      "label": "시스템",
+      "description": "운영체제 모양에 맞춥니다."
+    }
+  },
+  "customTheme": {
+    "title": "사용자 지정 색상",
+    "description": "기본 색상을 선택하세요. 테두리, 호버 상태, 흐린 텍스트, 구문 강조는 여기서 파생됩니다.",
+    "reset": "색상 초기화",
+    "app": "배경",
+    "panel": "표면",
+    "fg": "텍스트",
+    "accent": "강조",
+    "success": "성공",
+    "warning": "경고",
+    "danger": "위험"
+  },
+  "shortcuts": {
+    "disable": "{name} 단축키 비활성화",
+    "reset": "{name} 단축키 초기화",
+    "conflictsWith": "충돌 대상: {names}",
+    "description": "단축키를 클릭해 새 단축키를 기록하세요. Esc로 취소합니다. 충돌은 강조 표시됩니다.",
+    "restoreDefaults": "기본값 복원",
+    "disableTooltip": "비활성화(단축키 지우기)",
+    "resetTooltip": "기본값으로 초기화",
+    "recordHint": "클릭하여 새 단축키 기록",
+    "recordingHint": "단축키 키를 누르세요. Esc로 취소합니다",
+    "recording": "키를 누르세요…"
+  },
+  "search": {
+    "title": "설정 검색",
+    "open": "설정 검색",
+    "openTooltip": "설정 검색(/)",
+    "placeholder": "설정 검색…",
+    "resultOne": "결과 {count}개",
+    "resultMany": "결과 {count}개",
+    "empty": "“{query}”와 일치하는 설정이 없습니다.",
+    "columnAuthor": "작성자 열",
+    "columnSha": "SHA 열",
+    "columnWhen": "시점 열",
+    "credits": "크레딧 및 버전",
+    "creditsDescription": "앱 버전, 작성자 링크, 타사 크레딧.",
+    "shortcutDescription": "단축키 · {category}"
+  }
+}

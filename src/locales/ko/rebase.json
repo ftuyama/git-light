@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "대화형 리베이스",
+    "ariaLabel": "대화형 리베이스",
+    "onto": "리베이스 대상",
+    "basePlaceholder": "HEAD~5, main 또는 커밋 SHA",
+    "load": "불러오기",
+    "commitsAfter": "{sha} 이후 커밋 {count}개",
+    "warning": "커밋 기록을 다시 작성합니다. 드래그하여 커밋 순서를 바꾸고 각 행의 작업을 선택한 뒤 리베이스를 시작하세요.",
+    "loading": "커밋을 불러오는 중…",
+    "empty": "베이스 ref를 입력하고 커밋을 불러와 리베이스 계획을 만드세요.",
+    "start": "리베이스 시작"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "드래그하여 순서 변경",
+    "messagePlaceholder": "새 커밋 메시지"
+  },
+  "toast": {
+    "baseRequired": "베이스 ref를 입력하세요(예: HEAD~5 또는 브랜치)"
+  }
+}

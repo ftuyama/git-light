@@ -1647,6 +1647,8 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
             if (tag === 'fr' || tag.indexOf('fr-') === 0) return 'fr';
             if (tag === 'de' || tag.indexOf('de-') === 0) return 'de';
             if (tag === 'ja' || tag.indexOf('ja-') === 0) return 'ja';
+            if (tag === 'it' || tag.indexOf('it-') === 0) return 'it';
+            if (tag === 'ko' || tag.indexOf('ko-') === 0) return 'ko';
             return null;
           }
           var candidates = (navigator.languages || []).concat(navigator.language || []);

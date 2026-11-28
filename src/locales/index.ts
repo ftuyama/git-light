@@ -106,6 +106,34 @@ import jaShell from './ja/shell.json'
 import jaShortcuts from './ja/shortcuts.json'
 import jaWorkingTree from './ja/workingTree.json'
 
+import itBranches from './it/branches.json'
+import itCommon from './it/common.json'
+import itConflicts from './it/conflicts.json'
+import itDiff from './it/diff.json'
+import itErrors from './it/errors.json'
+import itGraph from './it/graph.json'
+import itMenu from './it/menu.json'
+import itPalette from './it/palette.json'
+import itRebase from './it/rebase.json'
+import itSettings from './it/settings.json'
+import itShell from './it/shell.json'
+import itShortcuts from './it/shortcuts.json'
+import itWorkingTree from './it/workingTree.json'
+
+import koBranches from './ko/branches.json'
+import koCommon from './ko/common.json'
+import koConflicts from './ko/conflicts.json'
+import koDiff from './ko/diff.json'
+import koErrors from './ko/errors.json'
+import koGraph from './ko/graph.json'
+import koMenu from './ko/menu.json'
+import koPalette from './ko/palette.json'
+import koRebase from './ko/rebase.json'
+import koSettings from './ko/settings.json'
+import koShell from './ko/shell.json'
+import koShortcuts from './ko/shortcuts.json'
+import koWorkingTree from './ko/workingTree.json'
+
 /**
  * Catalogs are split by feature domain so a change to the commit graph never
  * touches the settings file (and so parallel work stays conflict-free).
@@ -217,6 +245,36 @@ const messages = {
     menu: jaMenu,
     shortcuts: jaShortcuts,
     errors: jaErrors,
+  },
+  it: {
+    common: itCommon,
+    shell: itShell,
+    graph: itGraph,
+    branches: itBranches,
+    workingTree: itWorkingTree,
+    diff: itDiff,
+    conflicts: itConflicts,
+    rebase: itRebase,
+    palette: itPalette,
+    settings: itSettings,
+    menu: itMenu,
+    shortcuts: itShortcuts,
+    errors: itErrors,
+  },
+  ko: {
+    common: koCommon,
+    shell: koShell,
+    graph: koGraph,
+    branches: koBranches,
+    workingTree: koWorkingTree,
+    diff: koDiff,
+    conflicts: koConflicts,
+    rebase: koRebase,
+    palette: koPalette,
+    settings: koSettings,
+    menu: koMenu,
+    shortcuts: koShortcuts,
+    errors: koErrors,
   },
 }
 

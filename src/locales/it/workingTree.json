@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "File modificati",
+    "files": "File",
+    "changes": "Modifiche ({count})",
+    "staged": "In staging ({count})",
+    "conflicts": "Conflitti ({count})"
+  },
+  "actions": {
+    "discardAll": "Scarta tutte le modifiche",
+    "stageAll": "Metti tutto in staging",
+    "unstageAll": "Rimuovi tutto dallo staging",
+    "stageSelected": "Metti in staging i selezionati ({count})",
+    "unstageSelected": "Rimuovi dallo staging i selezionati ({count})",
+    "discardSelected": "Scarta i selezionati ({count})",
+    "stage": "Metti in staging",
+    "unstage": "Rimuovi dallo staging",
+    "discard": "Scarta",
+    "clearSelection": "Cancella selezione",
+    "selectedCount": "{count} selezionati"
+  },
+  "state": {
+    "loadingFiles": "Caricamento file…",
+    "noFilesInCommit": "Nessun file modificato in questo commit",
+    "noChangesBetweenCommits": "Nessuna modifica ai file tra questi commit",
+    "noUnstaged": "Nessuna modifica fuori dallo staging",
+    "nothingStaged": "Metti i file in staging per committarli"
+  },
+  "changes": {
+    "summary": "{count} file modificato su {branch} | {count} file modificati su {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP su {branch}",
+    "wip": "WIP",
+    "close": "Chiudi file dello stash"
+  },
+  "commit": {
+    "summary": "Committa modifiche a {count} file | Committa modifiche a {count} file",
+    "summaryAmend": "Amend delle modifiche a {count} file | Amend delle modifiche a {count} file",
+    "summaryPlaceholder": "Riepilogo del commit",
+    "summaryPlaceholderAmend": "Riepilogo del commit (vuoto mantiene il messaggio precedente)",
+    "summaryLimit": "Fino a {count} caratteri",
+    "descriptionPlaceholder": "Descrizione",
+    "noCommitsToAmend": "Nessun commit da emendare",
+    "amend": "Emenda il commit precedente",
+    "commitAndPush": "Committa e push",
+    "amendAndPush": "Amend e push",
+    "commitAndForcePush": "Committa e force push (con lease)",
+    "amendAndForcePush": "Amend e force push (con lease)",
+    "pushOptions": "Opzioni di commit e push",
+    "shaCopied": "SHA copiato negli appunti",
+    "mergeCommit": "Commit di merge",
+    "parents": "Genitori:"
+  },
+  "compare": {
+    "title": "Confronto commit",
+    "filesChanged": "{count} file modificato | {count} file modificati",
+    "hint": "Maiusc+clic su un altro commit per confrontare",
+    "exit": "Esci dalla modalità confronto"
+  },
+  "fileHistory": {
+    "title": "Cronologia del file"
+  },
+  "fileMenu": {
+    "viewHistory": "Mostra cronologia del file",
+    "revealInFinder": "Mostra nel Finder",
+    "copyPath": "Copia percorso",
+    "pathCopied": "Percorso copiato negli appunti",
+    "viewDiff": "Mostra diff",
+    "restoreVersion": "Ripristina il file da questa versione",
+    "useOurs": "Usa Ours",
+    "useTheirs": "Usa Theirs",
+    "markResolved": "Segna come risolto",
+    "resolveConflict": "Risolvi conflitto",
+    "stage": "Metti modifiche in staging",
+    "unstage": "Rimuovi modifiche dallo staging",
+    "discard": "Scarta modifiche",
+    "ignore": "Ignora",
+    "ignoreFile": "Ignora '{name}'",
+    "ignoreFolder": "Tutti i file in '{folder}/'",
+    "ignoreExtension": "Tutti i file con l'estensione '{extension}'",
+    "stashFile": "Metti file in stash",
+    "fileBlame": "Blame del file",
+    "openFile": "Apri file",
+    "createPatch": "Crea patch…",
+    "deleteFile": "Elimina file",
+    "stageFile": "Metti file in staging",
+    "unstageFile": "Rimuovi file dallo staging"
+  },
+  "view": {
+    "aria": "Vista elenco file",
+    "path": "Percorso",
+    "tree": "Albero"
+  },
+  "status": {
+    "modified": "Modificato",
+    "added": "Aggiunto",
+    "deleted": "Eliminato",
+    "renamed": "Rinominato",
+    "conflicted": "In conflitto",
+    "copied": "Copiato",
+    "ignored": "Ignorato"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "columns": {
+    "refs": "Branch / tag",
+    "graph": "Grafo",
+    "sha": "SHA",
+    "when": "Quando"
+  },
+  "showColumns": "Mostra colonne",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Quando",
+    "timeIndicators": "Indicatori temporali",
+    "mergeIndicators": "Indicatori di merge"
+  },
+  "empty": {
+    "title": "Nessun commit",
+    "body": "Crea il tuo primo commit per vedere la cronologia apparire qui."
+  },
+  "loadingMore": "Caricamento altri commit…",
+  "commitRow": {
+    "hiddenRefs": "+{count} altri",
+    "mergeCommit": "Commit di merge"
+  },
+  "branchInput": {
+    "placeholder": "Inserisci il nome del branch"
+  },
+  "commitMenu": {
+    "checkout": "Esegui checkout del commit",
+    "createBranch": "Crea branch qui",
+    "tag": "Crea tag sul commit",
+    "cherryPick": "Cherry-pick",
+    "revert": "Revert del commit",
+    "mergeIntoCurrent": "Merge nel corrente",
+    "merge": "Merge",
+    "squashMerge": "Squash merge",
+    "rebaseFromHere": "Rebase da qui",
+    "interactiveRebase": "Rebase interattivo da qui",
+    "resetToHere": "Reimposta il branch corrente qui",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Copia SHA",
+    "openOnGithub": "Apri su GitHub"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Esegui checkout del branch locale",
+    "createBranch": "Crea branch qui",
+    "createWorktree": "Crea worktree dal branch",
+    "mergeIntoCurrent": "Merge nel corrente",
+    "rebaseCurrentOntoThis": "Esegui rebase del corrente su questo",
+    "interactiveRebaseOntoThis": "Rebase interattivo su questo…",
+    "cherryPickTip": "Cherry-pick del commit di punta",
+    "copyBranchName": "Copia nome del branch",
+    "copyTipSha": "Copia SHA del commit di punta",
+    "copyCommitLink": "Copia link al commit su GitHub",
+    "copyBranchLink": "Copia link al branch su GitHub",
+    "copy": "Copia",
+    "compareWithCurrent": "Confronta con il corrente",
+    "setUpstream": "Imposta upstream…",
+    "rename": "Rinomina…",
+    "pin": "Fissa nei preferiti",
+    "unpin": "Rimuovi dai preferiti",
+    "createTag": "Crea tag qui…",
+    "deleteRemote": "Elimina branch remoto",
+    "delete": "Elimina branch"
+  },
+  "stashMenu": {
+    "apply": "Applica stash",
+    "pop": "Pop stash",
+    "delete": "Elimina stash",
+    "editMessage": "Modifica messaggio dello stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP su {branch}",
+    "wip": "WIP",
+    "unknownBase": "base sconosciuta",
+    "hint": "base {sha} · fuori vista",
+    "hintWithSubject": "base {sha} · {subject} · fuori vista",
+    "title": "Stash creato su {base}. Questo commit non è nella finestra caricata (carica altri commit) o è stato riscritto da amend/rebase — in tal caso applica lo stash manualmente sul commit successore.",
+    "titleWithSubject": "Stash creato su {base}, “{subject}”. Questo commit non è nella finestra caricata (carica altri commit) o è stato riscritto da amend/rebase — in tal caso applica lo stash manualmente sul commit successore.",
+    "boxTitleNoBase": "Stash (base sconosciuta)",
+    "boxTitle": "Stash su {sha}",
+    "boxTitleOutsideView": "Stash su {sha} — fuori dalla vista caricata",
+    "boxTitleOutsideViewWithSubject": "Stash su {sha} “{subject}” — fuori dalla vista caricata"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Messaggio del commit",
+    "status": {
+      "modified": "Modificato",
+      "added": "Aggiunto",
+      "deleted": "Eliminato",
+      "renamed": "Rinominato",
+      "copied": "Copiato",
+      "conflicted": "In conflitto",
+      "ignored": "Ignorato"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA copiato negli appunti",
+    "openingOnGithub": "Apertura del commit su GitHub",
+    "noGithubRemote": "Nessun remoto GitHub configurato per questo repository",
+    "clipboardUnavailable": "Gli appunti non sono disponibili",
+    "copyFailed": "Impossibile copiare negli appunti",
+    "copied": "Copiato {target}"
+  },
+  "copyTarget": {
+    "branchName": "nome del branch",
+    "commitSha": "SHA del commit",
+    "link": "link"
+  },
+  "timeMarkers": {
+    "hour1": "1 ora fa",
+    "hours2": "2 ore fa",
+    "hours6": "6 ore fa",
+    "day1": "un giorno fa",
+    "days2": "2 giorni fa",
+    "week1": "una settimana fa",
+    "weeks2": "2 settimane fa",
+    "month1": "un mese fa",
+    "months2": "2 mesi fa",
+    "months3": "3 mesi fa",
+    "months6": "6 mesi fa",
+    "year1": "un anno fa",
+    "years2": "2 anni fa",
+    "years5": "5 anni fa"
+  },
+  "conflictBanner": {
+    "merge": "È stato rilevato un conflitto di file durante il merge in {target}",
+    "rebase": "È stato rilevato un conflitto di file durante il rebase",
+    "cherryPick": "È stato rilevato un conflitto di file durante il cherry-pick su {target}",
+    "revert": "È stato rilevato un conflitto di file durante il revert delle modifiche su {target}"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "변경된 파일",
+    "files": "파일",
+    "changes": "변경 사항 ({count})",
+    "staged": "스테이징됨 ({count})",
+    "conflicts": "충돌 ({count})"
+  },
+  "actions": {
+    "discardAll": "모든 변경 사항 버리기",
+    "stageAll": "모두 스테이징",
+    "unstageAll": "모두 스테이징 해제",
+    "stageSelected": "선택 항목 스테이징 ({count})",
+    "unstageSelected": "선택 항목 스테이징 해제 ({count})",
+    "discardSelected": "선택 항목 버리기 ({count})",
+    "stage": "스테이징",
+    "unstage": "스테이징 해제",
+    "discard": "버리기",
+    "clearSelection": "선택 해제",
+    "selectedCount": "{count}개 선택됨"
+  },
+  "state": {
+    "loadingFiles": "파일을 불러오는 중…",
+    "noFilesInCommit": "이 커밋에서 변경된 파일이 없습니다",
+    "noChangesBetweenCommits": "두 커밋 사이에 변경된 파일이 없습니다",
+    "noUnstaged": "스테이징되지 않은 변경 사항이 없습니다",
+    "nothingStaged": "커밋할 파일을 스테이징하세요"
+  },
+  "changes": {
+    "summary": "{branch}에서 파일 {count}개 변경됨"
+  },
+  "stash": {
+    "wipOn": "{branch}의 WIP",
+    "wip": "WIP",
+    "close": "스태시 파일 닫기"
+  },
+  "commit": {
+    "summary": "파일 {count}개 변경 사항 커밋",
+    "summaryAmend": "파일 {count}개 변경 사항 수정",
+    "summaryPlaceholder": "커밋 요약",
+    "summaryPlaceholderAmend": "커밋 요약(비워 두면 이전 메시지 유지)",
+    "summaryLimit": "최대 {count}자",
+    "descriptionPlaceholder": "설명",
+    "noCommitsToAmend": "아직 수정할 커밋이 없습니다",
+    "amend": "이전 커밋 수정",
+    "commitAndPush": "커밋 및 푸시",
+    "amendAndPush": "수정 및 푸시",
+    "commitAndForcePush": "커밋 및 강제 푸시(with lease)",
+    "amendAndForcePush": "수정 및 강제 푸시(with lease)",
+    "pushOptions": "커밋 및 푸시 옵션",
+    "shaCopied": "SHA를 클립보드에 복사했습니다",
+    "mergeCommit": "병합 커밋",
+    "parents": "부모:"
+  },
+  "compare": {
+    "title": "커밋 비교 중",
+    "filesChanged": "파일 {count}개 변경됨",
+    "hint": "Shift+클릭으로 다른 커밋을 비교하세요",
+    "exit": "비교 모드 종료"
+  },
+  "fileHistory": {
+    "title": "파일 기록"
+  },
+  "fileMenu": {
+    "viewHistory": "파일 기록 보기",
+    "revealInFinder": "Finder에서 보기",
+    "copyPath": "경로 복사",
+    "pathCopied": "경로를 클립보드에 복사했습니다",
+    "viewDiff": "Diff 보기",
+    "restoreVersion": "이 버전에서 파일 복원",
+    "useOurs": "ours 사용",
+    "useTheirs": "theirs 사용",
+    "markResolved": "해결됨으로 표시",
+    "resolveConflict": "충돌 해결",
+    "stage": "변경 사항 스테이징",
+    "unstage": "변경 사항 스테이징 해제",
+    "discard": "변경 사항 버리기",
+    "ignore": "무시",
+    "ignoreFile": "'{name}' 무시",
+    "ignoreFolder": "'{folder}/'의 모든 파일",
+    "ignoreExtension": "'{extension}' 확장자를 가진 모든 파일",
+    "stashFile": "파일 스태시",
+    "fileBlame": "파일 Blame",
+    "openFile": "파일 열기",
+    "createPatch": "패치 만들기…",
+    "deleteFile": "파일 삭제",
+    "stageFile": "파일 스테이징",
+    "unstageFile": "파일 스테이징 해제"
+  },
+  "view": {
+    "aria": "파일 목록 보기",
+    "path": "경로",
+    "tree": "트리"
+  },
+  "status": {
+    "modified": "수정됨",
+    "added": "추가됨",
+    "deleted": "삭제됨",
+    "renamed": "이름 변경됨",
+    "conflicted": "충돌",
+    "copied": "복사됨",
+    "ignored": "무시됨"
+  }
+}

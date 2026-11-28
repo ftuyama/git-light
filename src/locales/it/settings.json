@@ -1,0 +1,277 @@
+{
+  "button": "Impostazioni",
+  "dialog": {
+    "title": "Preferenze",
+    "close": "Chiudi preferenze"
+  },
+  "categories": {
+    "general": "Generale",
+    "appearance": "Aspetto",
+    "interface": "Interfaccia",
+    "language": "Lingua",
+    "views": "Viste",
+    "commitGraph": "Grafo dei commit",
+    "sidebar": "Barra laterale",
+    "repository": "Repository",
+    "changes": "Modifiche",
+    "commits": "Commit",
+    "sync": "Sincronizzazione",
+    "application": "Applicazione",
+    "privacy": "Privacy",
+    "shortcuts": "Scorciatoie",
+    "credits": "Crediti"
+  },
+  "appearance": {
+    "theme": "Tema colori",
+    "themeDescription": "Scegli una palette di colori per l'interfaccia dell'applicazione.",
+    "typography": "Tipografia"
+  },
+  "interfaceMode": {
+    "title": "Modalità interfaccia",
+    "description": "Base nasconde le azioni avanzate come stash, rebase e terminale. Avanzata mostra tutto.",
+    "basic": "Base",
+    "basicDescription": "Solo azioni Git essenziali. Nasconde stash, rebase, cherry-pick, tag e altro.",
+    "advanced": "Avanzata",
+    "advancedDescription": "Barra degli strumenti completa, sezioni della barra laterale e azioni sui commit."
+  },
+  "fontSize": {
+    "title": "Dimensione carattere",
+    "description": "Aumenta o riduci testo ed elementi dell'interfaccia in tutta l'app."
+  },
+  "language": {
+    "title": "Lingua",
+    "description": "Lingua dell'interfaccia dell'app.",
+    "system": "Sistema",
+    "systemDescription": "Segui la lingua del sistema operativo. Attualmente {language}."
+  },
+  "avatars": {
+    "title": "Avatar",
+    "authorAvatars": "Avatar degli autori",
+    "authorAvatarsDescription": "Carica immagini GitHub e Gravatar per gli autori dei commit. Disattiva per mostrare solo le iniziali e non inviare richieste di avatar.",
+    "clearCache": "Cancella cache degli avatar",
+    "clearCacheDescription": "Dimentica i login GitHub memorizzati e le ricerche fallite, poi risolvi di nuovo gli avatar.",
+    "clear": "Cancella",
+    "cleared": "Cancellato"
+  },
+  "privacy": {
+    "description": "Controlla le immagini remote e i dati memorizzati per gli autori dei commit."
+  },
+  "layout": {
+    "panels": "Pannelli",
+    "showLeftSidebar": "Mostra barra laterale sinistra",
+    "showLeftSidebarDescription": "Mostra la barra laterale dei branch a sinistra.",
+    "showRightPanel": "Mostra pannello destro",
+    "showRightPanelDescription": "Mostra il pannello dell'albero di lavoro e del diff a destra.",
+    "reset": "Reimposta",
+    "resetDescription": "Ripristina le dimensioni predefinite dei pannelli ed espandi entrambi i pannelli laterali.",
+    "resetAction": "Reimposta layout dei pannelli"
+  },
+  "statusBar": {
+    "title": "Barra di stato",
+    "description": "Scegli quali elementi compaiono nella barra di stato in basso.",
+    "version": "Versione dell'app",
+    "versionDescription": "Mostra la versione dell'app sul bordo sinistro.",
+    "zoom": "Controllo zoom",
+    "zoomDescription": "Mostra il selettore di zoom del grafo dei commit.",
+    "commits": "Numero di commit",
+    "commitsDescription": "Mostra quanti commit sono caricati nel grafo.",
+    "output": "Attiva/disattiva output",
+    "outputDescription": "Mostra il pulsante che apre il pannello di output Git.",
+    "stagedChanged": "File in staging e modificati",
+    "stagedChangedDescription": "Mostra i conteggi dei file in staging e modificati."
+  },
+  "changes": {
+    "description": "Controlla come i file modificati sono elencati nei pannelli dell'albero di lavoro e dei commit.",
+    "fileList": "Elenco file",
+    "treeView": "Vista ad albero",
+    "treeViewDescription": "Raggruppa i file modificati in una gerarchia di cartelle comprimibili."
+  },
+  "commits": {
+    "description": "Opzioni predefinite applicate ai nuovi commit.",
+    "options": "Opzioni dei commit",
+    "signOff": "Aggiungi sign-off al commit",
+    "signOffDescription": "Aggiungi un trailer Signed-off-by ai messaggi dei commit (--signoff).",
+    "sign": "Firma il commit (GPG/SSH)",
+    "signDescription": "Firma con chiave GPG/SSH (-S). Richiede user.signingkey nella configurazione git."
+  },
+  "commitGraph": {
+    "description": "Controlla quali commit compaiono nel grafo e quali colonne sono mostrate.",
+    "history": "Cronologia",
+    "showAllBranches": "Mostra tutti i branch",
+    "showAllBranchesDescription": "Mostra i commit di ogni branch, non solo di quello attualmente in checkout.",
+    "recentCommits": "Commit recenti da caricare",
+    "recentCommitsSummary": "Numero massimo di commit recuperati per il grafo.",
+    "recentCommitsDescription": "Numero massimo di commit recuperati per il grafo. Minimo {min}; consigliato {recommended}.",
+    "columns": "Colonne",
+    "columnsDescription": "Scegli quali colonne opzionali mostrare nelle righe del grafo.",
+    "indicators": "Indicatori",
+    "timeIndicators": "Indicatori temporali",
+    "timeIndicatorsDescription": "Mostra separatori come “una settimana fa” tra i commit nel grafo.",
+    "mergeIndicators": "Indicatori di merge",
+    "mergeIndicatorsDescription": "Contrassegna i commit di merge con un'icona di merge nella colonna del messaggio.",
+    "columnWidths": "Larghezza colonne",
+    "resetWidths": "Reimposta larghezze",
+    "columnWidthsDescription": "Larghezze esatte in pixel, oppure trascina i bordi delle colonne nell'intestazione del grafo."
+  },
+  "columnDescriptions": {
+    "author": "Mostra l'avatar e il nome dell'autore del commit in ogni riga.",
+    "sha": "Mostra l'hash abbreviato del commit in ogni riga.",
+    "when": "Mostra quanto tempo fa è stato creato ogni commit."
+  },
+  "sidebar": {
+    "description": "Scegli come mostrare ogni sezione della barra laterale dei branch: espansa, compressa all'intestazione o nascosta del tutto.",
+    "sections": "Sezioni"
+  },
+  "sectionDescriptions": {
+    "favorites": "Branch fissati mostrati in cima alla barra laterale.",
+    "localBranches": "Elenco dei branch locali e gruppi di branch.",
+    "remoteBranches": "Branch di tracciamento remoto raggruppati per remoto.",
+    "tags": "Tag annotati e leggeri nel repository.",
+    "stashes": "Stash salvati con messaggio e contesto del branch.",
+    "worktrees": "Worktree collegati e i loro percorsi di checkout."
+  },
+  "sync": {
+    "description": "Mantieni aggiornati i branch di tracciamento remoto senza uscire dall'app.",
+    "backgroundFetch": "Fetch in background",
+    "autoFetchInterval": "Intervallo di fetch automatico",
+    "autoFetchIntervalDescription": "Esegui il fetch di tutti i remoti in modo silenzioso secondo una pianificazione. Nessun banner, nessuna notifica — il grafo si aggiorna e basta."
+  },
+  "intervals": {
+    "disabled": "Disattivato",
+    "everyMinute": "Ogni minuto",
+    "every5Minutes": "Ogni 5 minuti",
+    "every10Minutes": "Ogni 10 minuti",
+    "every30Minutes": "Ogni 30 minuti",
+    "everyHour": "Ogni ora",
+    "every2Hours": "Ogni 2 ore"
+  },
+  "credits": {
+    "version": "Versione {version}",
+    "description": "Client Git desktop gratuito e open source (Tauri 2, Vue 3, TypeScript, Rust) — alternativa graph-first a GitKraken con grafo dei commit, branch, staging e vere operazioni Git locali.",
+    "builtBy": "Realizzato da",
+    "license": "Licenza {license}",
+    "website": "Sito web",
+    "sourceCode": "Codice sorgente",
+    "sponsor": "Sostieni su Ko-fi",
+    "links": "Link",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light è reso possibile da questi progetti e dai loro contributori."
+  },
+  "columns": {
+    "author": "Autore",
+    "sha": "SHA",
+    "when": "Quando"
+  },
+  "columnWidths": {
+    "refs": "Branch / tag",
+    "graph": "Grafo",
+    "commit": "Commit",
+    "author": "Autore",
+    "sha": "SHA",
+    "when": "Quando",
+    "ariaLabel": "Larghezza colonna {name}",
+    "hidden": "{range} · nascosta"
+  },
+  "sections": {
+    "favorites": "Preferiti",
+    "localBranches": "Locale",
+    "remoteBranches": "Remoto",
+    "tags": "Tag",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Espansa",
+    "collapsed": "Compressa",
+    "hidden": "Nascosta"
+  },
+  "themes": {
+    "default": {
+      "label": "Predefinito",
+      "description": "Palette scura con accenti blu."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Tema Dracula classico con accenti viola e rosa."
+    },
+    "light": {
+      "label": "Chiaro",
+      "description": "Palette chiara e pulita ispirata a GitHub e VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Palette scura color carbone caldo ispirata a claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Palette blu scuro Tokyo Night con accenti blu e viola vividi."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Palette blu-grigio artico con accenti frost."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Palette retrò calda con giallo audace e toni terrosi."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Palette notturna dai toni smorzati con accenti rosa e iris delicati."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "La familiare palette Atom One Dark con accento blu."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Palette chiara calda a basso contrasto di Solarized."
+    },
+    "custom": {
+      "label": "Personalizzato",
+      "description": "Scegli i tuoi colori di base e il resto viene derivato automaticamente."
+    },
+    "system": {
+      "label": "Sistema",
+      "description": "Segue l'aspetto del tuo sistema operativo."
+    }
+  },
+  "customTheme": {
+    "title": "Colori personalizzati",
+    "description": "Scegli i colori di base. Bordi, stati hover, testo attenuato ed evidenziazione della sintassi sono derivati da essi.",
+    "reset": "Reimposta colori",
+    "app": "Sfondo",
+    "panel": "Superficie",
+    "fg": "Testo",
+    "accent": "Accento",
+    "success": "Successo",
+    "warning": "Avviso",
+    "danger": "Pericolo"
+  },
+  "shortcuts": {
+    "disable": "Disattiva scorciatoia {name}",
+    "reset": "Reimposta scorciatoia {name}",
+    "conflictsWith": "In conflitto con: {names}",
+    "description": "Fai clic su una scorciatoia per registrarne una nuova. Esc annulla. I conflitti sono evidenziati.",
+    "restoreDefaults": "Ripristina predefiniti",
+    "disableTooltip": "Disattiva (rimuovi scorciatoia)",
+    "resetTooltip": "Ripristina predefinito",
+    "recordHint": "Fai clic per registrare una nuova scorciatoia",
+    "recordingHint": "Premi i tasti per la scorciatoia, Esc per annullare",
+    "recording": "Premi i tasti…"
+  },
+  "search": {
+    "title": "Cerca impostazioni",
+    "open": "Cerca impostazioni",
+    "openTooltip": "Cerca impostazioni (/)",
+    "placeholder": "Cerca impostazioni…",
+    "resultOne": "{count} risultato",
+    "resultMany": "{count} risultati",
+    "empty": "Nessuna impostazione corrisponde a “{query}”.",
+    "columnAuthor": "Colonna autore",
+    "columnSha": "Colonna SHA",
+    "columnWhen": "Colonna quando",
+    "credits": "Crediti e versione",
+    "creditsDescription": "Versione dell'app, link dell'autore e crediti di terze parti.",
+    "shortcutDescription": "Scorciatoia · {category}"
+  }
+}

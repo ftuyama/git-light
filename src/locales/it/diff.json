@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Chiudi file",
+    "diffView": "Vista diff",
+    "blameView": "Vista blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Diff unificato",
+    "split": "Diff affiancato",
+    "ignoreWhitespace": "Ignora spazi iniziali/finali",
+    "wordWrap": "A capo automatico",
+    "loading": "Caricamento diff…",
+    "tooLarge": "Il file è troppo grande per il diff nell'interfaccia.",
+    "binary": "File binario — nessun diff testuale disponibile."
+  },
+  "stage": {
+    "stage": "Metti in staging",
+    "unstage": "Rimuovi dallo staging",
+    "stageHunk": "Metti hunk in staging",
+    "unstageHunk": "Rimuovi hunk dallo staging",
+    "stageLine": "Metti riga in staging",
+    "unstageLine": "Rimuovi riga dallo staging"
+  },
+  "discard": {
+    "discardHunk": "Scarta hunk",
+    "discardLine": "Scarta riga"
+  },
+  "blame": {
+    "loading": "Caricamento blame…",
+    "empty": "Nessuna informazione di blame disponibile per questo file.",
+    "wordWrap": "A capo automatico",
+    "wordWrapAria": "A capo automatico nella vista blame"
+  },
+  "history": {
+    "title": "Cronologia del file",
+    "loading": "Caricamento cronologia…",
+    "empty": "Nessun commit trovato per questo file."
+  },
+  "image": {
+    "loading": "Caricamento anteprima immagine…",
+    "failed": "Impossibile caricare l'anteprima dell'immagine.",
+    "tooLarge": "L'immagine è troppo grande per l'anteprima nell'interfaccia.",
+    "unavailable": "L'anteprima dell'immagine non è disponibile per questa modifica.",
+    "added": "Aggiunto",
+    "before": "Prima",
+    "after": "Dopo",
+    "deleted": "Eliminato",
+    "beforeAlt": "Prima: {path}",
+    "afterAlt": "Dopo: {path}",
+    "noPrevious": "Nessuna versione precedente (file aggiunto).",
+    "noCurrent": "Nessuna versione corrente (file eliminato).",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "resetZoom": "Reimposta zoom",
+    "collapse": "Comprimi",
+    "backToSideBySide": "Torna alla vista affiancata",
+    "expand": "Fai clic per espandere",
+    "hint": "Scorri per ingrandire · trascina per spostare · doppio clic per alternare · Esc per comprimere"
+  },
+  "toast": {
+    "commitFilesFailed": "Impossibile caricare i file del commit: {detail}",
+    "compareFailed": "Impossibile confrontare i commit: {detail}",
+    "diffFailed": "Impossibile caricare il diff: {detail}",
+    "blameFailed": "Impossibile caricare il blame: {detail}",
+    "historyFailed": "Impossibile caricare la cronologia del file: {detail}",
+    "conflictFailed": "Impossibile caricare il conflitto: {detail}"
+  }
+}

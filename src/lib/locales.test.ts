@@ -20,7 +20,7 @@ describe('isAppLocale', () => {
   })
 
   it('rejects unknown or non-string values', () => {
-    expect(isAppLocale('it')).toBe(false)
+    expect(isAppLocale('ru')).toBe(false)
     expect(isAppLocale('en-US')).toBe(false)
     expect(isAppLocale(null)).toBe(false)
     expect(isAppLocale(undefined)).toBe(false)
@@ -75,8 +75,19 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('ja-JP')).toBe('ja')
   })
 
+  it('maps Italian variants', () => {
+    expect(normalizeLocale('it')).toBe('it')
+    expect(normalizeLocale('it-IT')).toBe('it')
+    expect(normalizeLocale('it-CH')).toBe('it')
+  })
+
+  it('maps Korean variants', () => {
+    expect(normalizeLocale('ko')).toBe('ko')
+    expect(normalizeLocale('ko-KR')).toBe('ko')
+  })
+
   it('returns null for unsupported or empty input', () => {
-    expect(normalizeLocale('it-IT')).toBeNull()
+    expect(normalizeLocale('ru-RU')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()
     expect(normalizeLocale(undefined)).toBeNull()

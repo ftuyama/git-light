@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Rebase interattivo",
+    "ariaLabel": "Rebase interattivo",
+    "onto": "Rebase su",
+    "basePlaceholder": "HEAD~5, main o SHA del commit",
+    "load": "Carica",
+    "commitsAfter": "{count} commit dopo {sha} | {count} commit dopo {sha}",
+    "warning": "Questo riscrive la cronologia dei commit. Riordina i commit trascinando, scegli un'azione per ogni riga, poi avvia il rebase.",
+    "loading": "Caricamento commit…",
+    "empty": "Inserisci un ref di base e carica i commit per costruire il piano di rebase.",
+    "start": "Avvia rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Trascina per riordinare",
+    "messagePlaceholder": "Nuovo messaggio del commit"
+  },
+  "toast": {
+    "baseRequired": "Inserisci un ref di base (ad es. HEAD~5 o un branch)"
+  }
+}

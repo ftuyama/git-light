@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "파일 닫기",
+    "diffView": "Diff 보기",
+    "blameView": "Blame 보기",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "통합 Diff",
+    "split": "분할 Diff",
+    "ignoreWhitespace": "앞뒤 공백 무시",
+    "wordWrap": "자동 줄바꿈",
+    "loading": "Diff를 불러오는 중…",
+    "tooLarge": "파일이 너무 커서 UI에서 Diff를 표시할 수 없습니다.",
+    "binary": "바이너리 파일입니다 — 텍스트 Diff를 표시할 수 없습니다."
+  },
+  "stage": {
+    "stage": "스테이징",
+    "unstage": "스테이징 해제",
+    "stageHunk": "헌크 스테이징",
+    "unstageHunk": "헌크 스테이징 해제",
+    "stageLine": "라인 스테이징",
+    "unstageLine": "라인 스테이징 해제"
+  },
+  "discard": {
+    "discardHunk": "헌크 버리기",
+    "discardLine": "라인 버리기"
+  },
+  "blame": {
+    "loading": "Blame을 불러오는 중…",
+    "empty": "이 파일에 대한 Blame 정보가 없습니다.",
+    "wordWrap": "자동 줄바꿈",
+    "wordWrapAria": "Blame 보기에서 자동 줄바꿈"
+  },
+  "history": {
+    "title": "파일 기록",
+    "loading": "기록을 불러오는 중…",
+    "empty": "이 파일에 대한 커밋이 없습니다."
+  },
+  "image": {
+    "loading": "이미지 미리보기를 불러오는 중…",
+    "failed": "이미지 미리보기를 불러오지 못했습니다.",
+    "tooLarge": "이미지가 너무 커서 UI에서 미리 볼 수 없습니다.",
+    "unavailable": "이 변경 사항에는 이미지 미리보기를 사용할 수 없습니다.",
+    "added": "추가됨",
+    "before": "이전",
+    "after": "이후",
+    "deleted": "삭제됨",
+    "beforeAlt": "이전: {path}",
+    "afterAlt": "이후: {path}",
+    "noPrevious": "이전 버전이 없습니다(파일 추가됨).",
+    "noCurrent": "현재 버전이 없습니다(파일 삭제됨).",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "resetZoom": "확대/축소 초기화",
+    "collapse": "접기",
+    "backToSideBySide": "나란히 보기로 돌아가기",
+    "expand": "클릭하여 펼치기",
+    "hint": "스크롤하여 확대 · 드래그하여 이동 · 더블클릭하여 전환 · Esc로 접기"
+  },
+  "toast": {
+    "commitFilesFailed": "커밋 파일을 불러오지 못했습니다: {detail}",
+    "compareFailed": "커밋을 비교하지 못했습니다: {detail}",
+    "diffFailed": "Diff를 불러오지 못했습니다: {detail}",
+    "blameFailed": "Blame을 불러오지 못했습니다: {detail}",
+    "historyFailed": "파일 기록을 불러오지 못했습니다: {detail}",
+    "conflictFailed": "충돌을 불러오지 못했습니다: {detail}"
+  }
+}

@@ -18,6 +18,8 @@
     <link rel="alternate" hreflang="de" href="https://ftuyama.github.io/git-light/de/" />
     <link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/git-light/zh-CN/" />
     <link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/git-light/ja/" />
+    <link rel="alternate" hreflang="it" href="https://ftuyama.github.io/git-light/it/" />
+    <link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/git-light/ko/" />
     <link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/git-light/" />
     <title>Git Light — cliente Git de escritorio gratuito y de código abierto con grafo de commits</title>
 
@@ -38,6 +40,8 @@
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ko_KR" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -1224,7 +1228,7 @@
     "name": "¿Qué idiomas son compatibles?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Inglés, portugués (Brasil), chino simplificado, español, francés, alemán y japonés. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos siete idiomas."
+      "text": "Inglés, portugués (Brasil), chino simplificado, español, francés, alemán, japonés, italiano y coreano. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos nueve idiomas."
     }
   }
 ]
@@ -1254,6 +1258,8 @@
             <option value="../de/">Deutsch</option>
             <option value="../zh-CN/">简体中文</option>
             <option value="../ja/">日本語</option>
+            <option value="../it/">Italiano</option>
+            <option value="../ko/">한국어</option>
           </select>
           <a
             class="btn btn-ghost"
@@ -1721,7 +1727,7 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
             </article>
             <article class="faq-item">
               <h3>¿Qué idiomas son compatibles?</h3>
-              <p>Inglés, portugués (Brasil), chino simplificado, español, francés, alemán y japonés. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos siete idiomas.</p>
+              <p>Inglés, portugués (Brasil), chino simplificado, español, francés, alemán, japonés, italiano y coreano. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos nueve idiomas.</p>
             </article>
           </div>
         </div>
@@ -1807,6 +1813,20 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
       "href": "https://ftuyama.github.io/git-light/ja/",
       "hint": "このページは{language}でも閲覧できます。",
       "view": "{language}で表示"
+    },
+    "it": {
+      "label": "Italiano",
+      "htmlLang": "it",
+      "href": "https://ftuyama.github.io/git-light/it/",
+      "hint": "Questa pagina è disponibile anche in {language}.",
+      "view": "Visualizza in {language}"
+    },
+    "ko": {
+      "label": "한국어",
+      "htmlLang": "ko",
+      "href": "https://ftuyama.github.io/git-light/ko/",
+      "hint": "이 페이지는 {language}로도 볼 수 있습니다.",
+      "view": "{language}로 보기"
     }
   }
 };</script>
@@ -1890,6 +1910,8 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
             if (tag === 'fr' || tag.indexOf('fr-') === 0) return 'fr';
             if (tag === 'de' || tag.indexOf('de-') === 0) return 'de';
             if (tag === 'ja' || tag.indexOf('ja-') === 0) return 'ja';
+            if (tag === 'it' || tag.indexOf('it-') === 0) return 'it';
+            if (tag === 'ko' || tag.indexOf('ko-') === 0) return 'ko';
             return null;
           }
           var candidates = (navigator.languages || []).concat(navigator.language || []);

@@ -1,0 +1,59 @@
+{
+  "actions": {
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "delete": "Elimina",
+    "remove": "Rimuovi",
+    "rename": "Rinomina",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "retry": "Riprova",
+    "refresh": "Aggiorna",
+    "open": "Apri",
+    "apply": "Applica",
+    "discard": "Scarta",
+    "confirm": "Conferma",
+    "create": "Crea",
+    "edit": "Modifica",
+    "add": "Aggiungi",
+    "select": "Seleziona",
+    "search": "Cerca",
+    "clear": "Cancella",
+    "learnMore": "Scopri di più",
+    "showMore": "Mostra di più",
+    "showLess": "Mostra meno"
+  },
+  "labels": {
+    "author": "Autore",
+    "date": "Data",
+    "message": "Messaggio",
+    "path": "Percorso",
+    "branch": "Branch",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repository",
+    "remote": "Remoto",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "changes": "Modifiche",
+    "conflict": "Conflitto",
+    "file": "File",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "state": {
+    "loading": "Caricamento…",
+    "empty": "Niente da mostrare qui",
+    "error": "Qualcosa è andato storto",
+    "unknown": "Sconosciuto",
+    "upToDate": "Aggiornato"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commit",
+    "files": "{count} file | {count} file",
+    "changes": "{count} modifica | {count} modifiche",
+    "conflicts": "{count} conflitto | {count} conflitti",
+    "branches": "{count} branch | {count} branch"
+  }
+}
