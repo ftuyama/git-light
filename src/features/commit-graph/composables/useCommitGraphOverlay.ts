@@ -147,6 +147,18 @@ export function useCommitGraphOverlay(options: {
       return x2 + Math.sign(x1 - x2) * Math.min(inset, Math.abs(x1 - x2))
     }
 
+    /**
+     * Vertical inset for an edge end that touches a node in the given row and
+     * lane. Straight strokes otherwise reach the node center and show through
+     * the transparent edge of the avatar as a sliver of the branch color.
+     */
+    const nodeEndInset = (row: number, lane: number): number => {
+      const node = repo.layout.nodes[row]
+      const commit = repo.commits[row]
+      if (!node || !commit || node.lane !== lane) return 0
+      return nodeEdgeEndInset(nodeSize.value, commit.isMerge)
+    }
+
     const visibleCommitIndices = items
       .map((item) => resolveCommitIndex(item.index))
       .filter((index): index is number => index !== null)
@@ -178,7 +190,27 @@ export function useCommitGraphOverlay(options: {
             seg.kind === 'converge' && x2e !== x2
               ? Math.min(Math.abs(x1 - x2e), laneWidth.value * 0.5)
               : Math.min(seg.kind === 'merge' ? 9 : 6, laneWidth.value * 0.35)
-          const d = graphEdgePath(x1, y1, x2e, y2, cornerRadius, seg.kind)
+          // Stop the stroke at the ring of a node it starts from (straight or
+          // converge) or lands on (straight or merge). A convergence already
+          // stops short horizontally through `convergeEndX`.
+          const gap = Math.abs(y2 - y1)
+          const sy = y2 >= y1 ? 1 : -1
+          const startInset =
+            seg.kind === 'straight' || seg.kind === 'converge'
+              ? Math.min(nodeEndInset(band, seg.fromLane), gap / 2)
+              : 0
+          const endInset =
+            seg.kind === 'straight' || seg.kind === 'merge'
+              ? Math.min(nodeEndInset(band + 1, seg.toLane), gap / 2)
+              : 0
+          const d = graphEdgePath(
+            x1,
+            y1 + sy * startInset,
+            x2e,
+            y2 - sy * endInset,
+            cornerRadius,
+            seg.kind,
+          )
           edges.push({ key: `${band}-${i}`, d, color: seg.color, dimmed: isCommitDimmed(band) })
         }
       }
@@ -197,9 +229,13 @@ export function useCommitGraphOverlay(options: {
           const x = laneX(headNode.lane, laneWidth)
           const y1 = rowCenterY(pendingVirtual, rowHeight)
           const y2 = rowCenterY(headVirtual, rowHeight)
+          const headInset = Math.min(
+            nodeEndInset(headIndex.value, headNode.lane),
+            Math.abs(y2 - y1) / 2,
+          )
           edges.push({
             key: 'pending-head',
-            d: graphEdgePath(x, y1, x, y2),
+            d: graphEdgePath(x, y1, x, y2 - headInset),
             color: headNode.color,
             dashed: true,
           })
@@ -215,13 +251,18 @@ export function useCommitGraphOverlay(options: {
             const firstVisible = items[0].index
             const lastVisible = items[items.length - 1].index
             if (sourceVirtual >= firstVisible && sourceVirtual <= lastVisible) {
+              const sourceY = rowCenterY(sourceVirtual, rowHeight)
+              const sourceInset = Math.min(
+                nodeEndInset(sourceIndex, sourceNode.lane),
+                Math.abs(sourceY - y1) / 2,
+              )
               edges.push({
                 key: 'merge-conflict-source',
                 d: graphEdgePath(
                   x,
                   y1,
                   laneX(sourceNode.lane, laneWidth),
-                  rowCenterY(sourceVirtual, rowHeight),
+                  sourceY - (sourceY >= y1 ? sourceInset : -sourceInset),
                   9,
                   'merge',
                 ),

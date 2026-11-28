@@ -30,6 +30,7 @@ import type { Commit, Ref } from '@/types/git'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import type { GraphNode } from '@/lib/graph/computeGraphLayout'
 import { findLaneBranchPreview } from '@/lib/graph/commitLaneBranchPreview'
+import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { useRepositoryStore } from '@/stores/repository'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
 import { useSelectionStore, PENDING_BRANCH_ROW } from '@/stores/selection'
@@ -170,18 +171,32 @@ const connectorColor = computed((): Record<string, string> | null => {
 })
 
 const REFS_RIGHT_PADDING = 8
+/** Matches the `border-l-2` on commit rows; the graph overlay ignores it. */
+const ROW_LEFT_BORDER = 2
 
-const connectorStyle = computed((): Record<string, string> | null => {
-  if (!connectorColor.value) return null
+/**
+ * Distance from the ref chip to the node's opaque edge. Stops at the same ring
+ * as the graph edges so the connector never paints inside the commit circle.
+ */
+const connectorWidth = computed((): number => {
+  const inset = nodeEdgeEndInset(props.nodeSize, props.commit.isMerge)
   const toNode =
-    REFS_RIGHT_PADDING + props.nodeX - props.nodeSize / 2 - ROW_LEFT_PADDING
-  const width = Math.max(
+    REFS_RIGHT_PADDING +
+    props.nodeX -
+    inset -
+    ROW_LEFT_PADDING -
+    ROW_LEFT_BORDER
+  return Math.max(
     0,
     Math.min(toNode, props.graphWidth + REFS_RIGHT_PADDING - ROW_LEFT_PADDING),
   )
+})
+
+const connectorStyle = computed((): Record<string, string> | null => {
+  if (!connectorColor.value) return null
   return {
     ...connectorColor.value,
-    width: `${width}px`,
+    width: `${connectorWidth.value}px`,
   }
 })
 
@@ -199,15 +214,9 @@ const showPreviewConnector = computed(
 
 const previewConnectorStyle = computed((): Record<string, string> | null => {
   if (!showPreviewConnector.value || !props.graphNode) return null
-  const toNode =
-    REFS_RIGHT_PADDING + props.nodeX - props.nodeSize / 2 - ROW_LEFT_PADDING
-  const width = Math.max(
-    0,
-    Math.min(toNode, props.graphWidth + REFS_RIGHT_PADDING - ROW_LEFT_PADDING),
-  )
   return {
     backgroundColor: props.graphNode.color,
-    width: `${width}px`,
+    width: `${connectorWidth.value}px`,
   }
 })
 
