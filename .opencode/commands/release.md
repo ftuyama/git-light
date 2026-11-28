@@ -78,12 +78,13 @@ Run before committing:
 ```bash
 npm run typecheck
 npm run test
+npm run build
 cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo fmt --check
 npm run sync-version -- --check
 ```
 
-Fix any failures before proceeding. Do not tag a broken tree.
+`npm run build` is the production Vite build (`vite build`); the Rust side is compiled by `cargo clippy`. Fix any failures before proceeding. Do not tag a broken tree.
 
 ## Phase 4 — Commit and tag
 
@@ -130,7 +131,7 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 - [ ] Screenshots at 1440×900 refreshed **only if the UI changed visually** (`docs/screenshot.png` + all four gallery assets; README captions and landing page alt/titlebar/gallery copy synced alongside); otherwise the existing assets are kept
 - [ ] Version bumped in `package.json`
 - [ ] `npm run sync-version` run (`package-lock.json`, `docs/llms.txt`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` match; `docs/` site regenerated)
-- [ ] `npm run typecheck`, `npm run test`, `cargo clippy`, `cargo fmt --check` pass
+- [ ] `npm run typecheck`, `npm run test`, `npm run build`, `cargo clippy`, `cargo fmt --check` pass
 - [ ] All pending changes staged (`git add -A`) and included in release commit
 - [ ] Commit created with release message
 - [ ] Annotated tag `vX.Y.Z` created
