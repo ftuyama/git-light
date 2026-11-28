@@ -198,7 +198,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           <div
             v-if="hunkAt(item.index)"
             class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-mono text-[11px] leading-5 font-medium text-[var(--color-info)]"
-            :class="wordWrap ? 'right-0' : 'min-w-full'"
+            :class="wordWrap ? 'right-0' : 'min-w-full w-max'"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
@@ -225,7 +225,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           <div
             v-else-if="lineAt(item.index)"
             class="diff-row group/diff-row absolute left-0 flex font-mono text-[11px] leading-5"
-            :class="[sideClass(lineAt(item.index)!.left.type), wordWrap ? 'right-0' : 'min-w-full']"
+            :class="[sideClass(lineAt(item.index)!.left.type), wordWrap ? 'right-0' : 'min-w-full w-max']"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
@@ -273,7 +273,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           <div
             v-if="hunkAt(item.index)"
             class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-mono text-[11px] leading-5 font-medium text-[var(--color-info)]"
-            :class="wordWrap ? 'right-0' : 'min-w-full'"
+            :class="wordWrap ? 'right-0' : 'min-w-full w-max'"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
@@ -300,7 +300,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           <div
             v-else-if="lineAt(item.index)"
             class="diff-row group/diff-row absolute left-0 flex font-mono text-[11px] leading-5"
-            :class="[sideClass(lineAt(item.index)!.right.type), wordWrap ? 'right-0' : 'min-w-full']"
+            :class="[sideClass(lineAt(item.index)!.right.type), wordWrap ? 'right-0' : 'min-w-full w-max']"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span

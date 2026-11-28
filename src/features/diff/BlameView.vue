@@ -125,17 +125,6 @@ function rowHeight(index: number): number {
   return rowHeightForIndex.value?.(index) ?? DIFF_ROW_HEIGHT
 }
 
-function blockHeight(block: BlameBlock): string {
-  if (!wordWrap.value) {
-    return `${block.lineCount * DIFF_ROW_HEIGHT}px`
-  }
-  let height = 0
-  for (let i = block.startLineIndex; i < block.startLineIndex + block.lineCount; i++) {
-    height += rowHeight(i)
-  }
-  return `${height}px`
-}
-
 function showBlockMeta(index: number): boolean {
   const block = blockAt(index)
   return Boolean(block && isBlockStart(block, index))
@@ -170,8 +159,7 @@ function showBlockMeta(index: number): boolean {
             >
               <div
                 v-if="showBlockMeta(item.index)"
-                class="absolute top-0 left-0 flex w-full items-center justify-center"
-                :style="{ height: blockHeight(blockAt(item.index)!) }"
+                class="absolute top-0 left-0 flex h-full w-full items-center justify-center"
               >
                 <Tooltip :label="authorTooltip(blockAt(item.index)!)" side="right">
                   <Avatar :author="authorForBlock(blockAt(item.index)!)" :size="16" />
@@ -187,8 +175,7 @@ function showBlockMeta(index: number): boolean {
             >
               <div
                 v-if="showBlockMeta(item.index)"
-                class="absolute top-0 left-0 flex w-full items-center overflow-hidden"
-                :style="{ height: blockHeight(blockAt(item.index)!) }"
+                class="absolute top-0 left-0 flex h-full w-full items-center overflow-hidden"
               >
                 <span
                   class="truncate text-[var(--color-fg-muted)]"
@@ -204,8 +191,7 @@ function showBlockMeta(index: number): boolean {
             >
               <div
                 v-if="showBlockMeta(item.index)"
-                class="absolute top-0 left-0 flex w-full items-center overflow-hidden"
-                :style="{ height: blockHeight(blockAt(item.index)!) }"
+                class="absolute top-0 left-0 flex h-full w-full items-center overflow-hidden"
               >
                 <span
                   class="truncate text-[var(--color-fg-subtle)]"

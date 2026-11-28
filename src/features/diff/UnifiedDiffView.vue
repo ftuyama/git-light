@@ -173,7 +173,7 @@ function onLineAction(hunkIndex: number, lineIndex: number): void {
         v-for="item in virtualItems"
         :key="lines[item.index].key"
         class="diff-row group/diff-row absolute left-0 flex font-mono text-[11px] leading-5"
-        :class="[lineClass(lines[item.index].type), wordWrap ? 'right-0' : 'min-w-full']"
+        :class="[lineClass(lines[item.index].type), wordWrap ? 'right-0' : 'min-w-full w-max']"
         :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
       >
         <span
