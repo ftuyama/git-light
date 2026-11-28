@@ -5,6 +5,7 @@ src-tauri/gen
 *.log
 .DS_Store
 coverage
+.vitest/
 tmp/
 worktrees/
 .playwright-mcp/
