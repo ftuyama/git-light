@@ -66,6 +66,20 @@
     "resetDescription": "Rétablir les tailles de panneaux par défaut et déployer les deux panneaux latéraux.",
     "resetAction": "Réinitialiser la disposition des panneaux"
   },
+  "statusBar": {
+    "title": "Barre d’état",
+    "description": "Choisissez les éléments affichés dans la barre d’état inférieure.",
+    "version": "Version de l’application",
+    "versionDescription": "Afficher la version de l’application sur le bord gauche.",
+    "zoom": "Contrôle du zoom",
+    "zoomDescription": "Afficher le sélecteur de zoom du graphe de commits.",
+    "commits": "Nombre de commits",
+    "commitsDescription": "Afficher le nombre de commits chargés dans le graphe.",
+    "output": "Bascule de sortie",
+    "outputDescription": "Afficher le bouton qui ouvre le panneau de sortie Git.",
+    "stagedChanged": "Fichiers indexés et modifiés",
+    "stagedChangedDescription": "Afficher le nombre de fichiers indexés et modifiés."
+  },
   "changes": {
     "description": "Contrôlez la façon dont les fichiers modifiés sont listés dans l’arbre de travail et les panneaux de commit.",
     "fileList": "Liste de fichiers",

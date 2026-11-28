@@ -252,7 +252,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
     <SidebarVirtualList v-else :count="rows.length" :row-height="ROW_HEIGHT">
       <template #default="{ start, end }">
         <template v-for="row in rows.slice(start, end)" :key="row.key">
-          <BranchRow v-if="row.kind === 'branch'" :branch="row.branch" :depth="row.depth" />
+          <BranchRow v-if="row.kind === 'branch'" :branch="row.branch" :depth="row.depth" :query="normalizedQuery" />
 
           <ContextMenu
             v-else-if="row.kind === 'group' && !row.remote"

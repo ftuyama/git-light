@@ -15,6 +15,7 @@
     "core:webview:allow-set-webview-zoom",
     "dialog:default",
     "opener:default",
+    "opener:allow-open-path",
     "os:default"
   ]
 }

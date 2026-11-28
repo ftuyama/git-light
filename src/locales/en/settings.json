@@ -66,6 +66,20 @@
     "resetDescription": "Restore default panel sizes and expand both side panels.",
     "resetAction": "Reset panel layout"
   },
+  "statusBar": {
+    "title": "Status bar",
+    "description": "Choose which items appear in the bottom status bar.",
+    "version": "App version",
+    "versionDescription": "Show the app version at the left edge.",
+    "zoom": "Zoom control",
+    "zoomDescription": "Show the commit graph zoom selector.",
+    "commits": "Commit count",
+    "commitsDescription": "Show how many commits are loaded in the graph.",
+    "output": "Output toggle",
+    "outputDescription": "Show the button that opens the Git output panel.",
+    "stagedChanged": "Staged and changed files",
+    "stagedChangedDescription": "Show the staged and changed file counts."
+  },
   "changes": {
     "description": "Control how changed files are listed in the working tree and commit panels.",
     "fileList": "File list",

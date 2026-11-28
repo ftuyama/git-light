@@ -43,6 +43,8 @@ import {
   SECTION_LABEL_KEYS,
   SIDEBAR_SECTION_STATE_LABEL_KEYS,
   SIDEBAR_SECTION_STATES,
+  STATUS_BAR_ITEM_KEYS,
+  STATUS_BAR_ITEM_LABEL_KEYS,
   type CommitColumnKey,
   type CommitColumnWidthKey,
   type SectionKey,
@@ -268,6 +270,14 @@ const sectionDescriptions: Partial<Record<SectionKey, string>> = {
 function sectionDescription(key: SectionKey): string {
   const descriptionKey = sectionDescriptions[key]
   return descriptionKey ? t(descriptionKey) : ''
+}
+
+const statusBarDescriptions: Record<(typeof STATUS_BAR_ITEM_KEYS)[number], string> = {
+  version: 'settings.statusBar.versionDescription',
+  zoom: 'settings.statusBar.zoomDescription',
+  commits: 'settings.statusBar.commitsDescription',
+  output: 'settings.statusBar.outputDescription',
+  stagedChanged: 'settings.statusBar.stagedChangedDescription',
 }
 
 interface LanguageOption {
@@ -626,6 +636,25 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         :description="$t('settings.layout.showRightPanelDescription')"
                         :model-value="!rightCollapsed"
                         @update:model-value="ui.setRightVisible($event)"
+                      />
+                    </section>
+                    <section class="mt-6 space-y-0.5">
+                      <h3
+                        class="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.statusBar.title') }}
+                      </h3>
+                      <p class="px-3 pb-1 text-[12px] text-[var(--color-fg-muted)]">
+                        {{ $t('settings.statusBar.description') }}
+                      </p>
+                      <SettingsRow
+                        v-for="key in STATUS_BAR_ITEM_KEYS"
+                        :key="key"
+                        :anchor="`settings-status-bar-${key}`"
+                        :label="$t(STATUS_BAR_ITEM_LABEL_KEYS[key])"
+                        :description="$t(statusBarDescriptions[key])"
+                        :model-value="ui.isStatusBarItemVisible(key)"
+                        @update:model-value="ui.setStatusBarItemVisible(key, $event)"
                       />
                     </section>
                     <section class="mt-6 space-y-2 px-3">

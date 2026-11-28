@@ -9,7 +9,15 @@
   "actions": {
     "discardAll": "すべての変更を破棄",
     "stageAll": "すべてステージ",
-    "unstageAll": "すべてステージ解除"
+    "unstageAll": "すべてステージ解除",
+    "stageSelected": "選択項目をステージ（{count}）",
+    "unstageSelected": "選択項目のステージを解除（{count}）",
+    "discardSelected": "選択項目の変更を破棄（{count}）",
+    "stage": "ステージ",
+    "unstage": "ステージ解除",
+    "discard": "破棄",
+    "clearSelection": "選択をクリア",
+    "selectedCount": "{count}件選択中"
   },
   "state": {
     "loadingFiles": "ファイルを読み込み中…",
@@ -67,6 +75,15 @@
     "stage": "変更をステージ",
     "unstage": "変更のステージを解除",
     "discard": "変更を破棄",
+    "ignore": "無視",
+    "ignoreFile": "'{name}' を無視",
+    "ignoreFolder": "'{folder}/' 内のすべてのファイル",
+    "ignoreExtension": "拡張子 '{extension}' のすべてのファイル",
+    "stashFile": "ファイルをスタッシュ",
+    "fileBlame": "ファイルの blame",
+    "openFile": "ファイルを開く",
+    "createPatch": "パッチを作成…",
+    "deleteFile": "ファイルを削除",
     "stageFile": "ファイルをステージ",
     "unstageFile": "ファイルのステージを解除"
   },

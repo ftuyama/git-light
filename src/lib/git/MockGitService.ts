@@ -47,6 +47,10 @@ const ACTION_MESSAGES: Partial<Record<GitActionKind, (target?: string) => string
   'commit-and-push': () => 'Committed and pushed',
   'commit-and-force-push': () => 'Committed and force-pushed',
   'restore-file': (t) => `Restored ${t ?? 'file'}`,
+  'stash-file': (t) => `Stashed ${t ?? 'file'}`,
+  'ignore-file': (t) => `Ignored ${t ?? 'file'}`,
+  'create-patch': (t) => `Exported patch for ${t ?? 'file'}`,
+  'delete-file': (t) => `Deleted ${t ?? 'file'}`,
   'worktree-add': () => 'Added worktree',
   'worktree-remove': (t) => `Removed worktree at ${t ?? ''}`.trim(),
   'fetch-all': () => 'Fetched all remotes',
@@ -287,6 +291,8 @@ export class MockGitService implements GitService {
   async openTerminal(): Promise<boolean> {
     return true
   }
+
+  async openPath(): Promise<void> {}
 
   async revealPath(): Promise<void> {}
 

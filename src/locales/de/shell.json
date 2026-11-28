@@ -130,6 +130,12 @@
     "pull": "Pull",
     "push": "Push",
     "fetch": "Fetch",
+    "pullModeHint": "Standardmäßige Pull-/Fetch-Operation auswählen, die beim Klicken auf diese Schaltfläche ausgeführt wird",
+    "setAsDefault": "Als Standard festlegen",
+    "pullFf": "Pull (Fast-Forward wenn möglich)",
+    "pullFfOnly": "Pull (nur Fast-Forward)",
+    "pullRebase": "Pull (Rebase)",
+    "pullOptions": "Pull-Optionen",
     "moreRemote": "Weitere Remote-Aktionen",
     "stash": "Stash",
     "popStash": "Stash poppen",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "Möchten Sie wirklich {action}{target} ausführen? Verwendet --force-with-lease, um nicht gepullte Remote-Arbeit zu schützen. Dies kann nicht rückgängig gemacht werden.",
       "discard": "Möchten Sie wirklich {action}{target} ausführen? Änderungen im Arbeitsbaum gehen dauerhaft verloren und können nicht rückgängig gemacht werden.",
+      "deleteFile": "Möchten Sie{target} wirklich löschen? Die Datei wird von der Festplatte entfernt und kann nicht wiederhergestellt werden.",
       "dropStash": "Möchten Sie wirklich den Stash{target} verwerfen? Der Stash-Eintrag wird dauerhaft gelöscht und kann nicht rückgängig gemacht werden.",
       "resetHard": "Möchten Sie wirklich reset-hard{target} ausführen? Änderungen im Arbeitsbaum gehen verloren. HEAD kann mit „Rückgängig“ wiederhergestellt werden.",
       "fallback": "Möchten Sie wirklich {action}{target} ausführen? Dies kann nicht rückgängig gemacht werden."

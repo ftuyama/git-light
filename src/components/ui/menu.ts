@@ -3,12 +3,21 @@ import type { Component } from 'vue'
 export interface MenuItem {
   /** When true, render a divider instead of an actionable row. */
   separator?: boolean
+  /** When true, render `label` as muted, non-interactive explanatory text. */
+  heading?: boolean
   label?: string
   icon?: Component
   shortcut?: string
   danger?: boolean
   disabled?: boolean
   checked?: boolean
+  /**
+   * Turns the row's leading indicator into a radio button with its own hit
+   * area. Clicking it calls this without selecting the row or closing the menu.
+   */
+  onSetDefault?: () => void
+  /** Tooltip for the radio indicator. */
+  radioTitle?: string
   onSelect?: () => void
   /**
    * Optional: called when the row is hovered/highlighted by the pointer. Used

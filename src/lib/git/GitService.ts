@@ -99,6 +99,7 @@ export interface GitService {
   search(query: SearchQuery): Promise<SearchResults>
   getRebaseCommits(request: RebaseCommitsRequest): Promise<RebaseCommitsResult>
   openTerminal(path?: string): Promise<boolean>
+  openPath(path: string): Promise<void>
   revealPath(path: string): Promise<void>
   cancelActiveOperation(): Promise<void>
   readonly commitPage: CommitPageInfo

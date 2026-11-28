@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import type { BlameResult, ConflictResult, DiffResult, FileHistoryEntry } from '@shared/git/models'
 import type { WorkingTreeFile } from '@/types/git'
+import { fileSelectionKey, selectionRangeKeys } from '@/features/working-tree/fileSelection'
 import { gitService } from '@/lib/git'
 import { translate } from '@/locales'
 import { useRepositoryStore } from './repository'
@@ -14,6 +15,9 @@ export const useRepoDiffStore = defineStore('repoDiff', {
   state: () => ({
     selectedFilePath: null as string | null,
     selectedFileStaged: null as boolean | null,
+    /** Rows highlighted in the working tree; the primary file is always one of them. */
+    selectedFileKeys: [] as string[],
+    selectionAnchorKey: null as string | null,
     panelMode: 'diff' as FilePanelMode,
     commitFiles: [] as WorkingTreeFile[],
     commitFilesLoading: false,
@@ -39,6 +43,12 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       const file = repo.workingTree.find((f) => f.path === this.selectedFilePath)
       return file?.status === 'conflicted'
     },
+    isFileSelected: (state) => (file: Pick<WorkingTreeFile, 'path' | 'staged'>): boolean =>
+      state.selectedFileKeys.includes(fileSelectionKey(file)),
+    selectedFiles(): WorkingTreeFile[] {
+      const keys = new Set(this.selectedFileKeys)
+      return useRepositoryStore().workingTree.filter((file) => keys.has(fileSelectionKey(file)))
+    },
   },
 
   actions: {
@@ -55,14 +65,33 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       }
     },
 
+    /** Select a file and switch the detail panel straight to its blame view. */
+    openFileBlame(path: string, options?: { staged?: boolean }): void {
+      this.panelMode = 'blame'
+      this.selectFile(path, options)
+    },
+
     selectFile(path: string | null, options?: { staged?: boolean }): void {
+      this.setPrimaryFile(path, options?.staged)
+      if (path == null) {
+        this.selectedFileKeys = []
+        this.selectionAnchorKey = null
+        return
+      }
+      const key = fileSelectionKey({ path, staged: this.selectedFileStaged ?? false })
+      this.selectedFileKeys = [key]
+      this.selectionAnchorKey = key
+    },
+
+    /** Opens one file without touching the multi-selection. */
+    setPrimaryFile(path: string | null, staged?: boolean): void {
       this.selectedFilePath = path
       this.blameRevisionSha = null
       const repo = useRepositoryStore()
       if (path == null) {
         this.selectedFileStaged = null
-      } else if (options?.staged !== undefined) {
-        this.selectedFileStaged = options.staged
+      } else if (staged !== undefined) {
+        this.selectedFileStaged = staged
       } else {
         const file = repo.workingTree.find((f) => f.path === path)
         this.selectedFileStaged = file?.staged ?? false
@@ -81,10 +110,59 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       }
     },
 
+    /** Cmd/Ctrl-click: add or remove one row, keeping the anchor for later Shift-clicks. */
+    toggleFileSelection(path: string, staged: boolean): void {
+      const key = fileSelectionKey({ path, staged })
+      if (this.selectedFileKeys.includes(key)) {
+        this.selectedFileKeys = this.selectedFileKeys.filter((k) => k !== key)
+        if (this.selectionAnchorKey === key) {
+          this.selectionAnchorKey = this.selectedFileKeys.at(-1) ?? null
+        }
+        if (this.selectedFilePath === path && this.selectedFileStaged === staged) {
+          const next = this.selectedFiles[this.selectedFiles.length - 1]
+          this.setPrimaryFile(next?.path ?? null, next?.staged)
+        }
+        return
+      }
+      this.selectedFileKeys = [...this.selectedFileKeys, key]
+      this.selectionAnchorKey = key
+      this.setPrimaryFile(path, staged)
+    },
+
+    /** Shift-click: select every visible row between the anchor and this one. */
+    selectFileRange(path: string, staged: boolean, files: WorkingTreeFile[]): void {
+      const keys = this.selectionAnchorKey
+        ? selectionRangeKeys(files, this.selectionAnchorKey, fileSelectionKey({ path, staged }))
+        : null
+      if (!keys) {
+        this.selectFile(path, { staged })
+        return
+      }
+      this.selectedFileKeys = keys
+      this.setPrimaryFile(path, staged)
+    },
+
+    clearFileSelection(): void {
+      this.selectedFileKeys = []
+      this.selectionAnchorKey = null
+    },
+
+    /** Drop rows removed by a refresh (e.g. a staged file moved to the other pane). */
+    pruneFileSelection(): void {
+      if (this.selectedFileKeys.length === 0) return
+      const valid = new Set(useRepositoryStore().workingTree.map(fileSelectionKey))
+      this.selectedFileKeys = this.selectedFileKeys.filter((key) => valid.has(key))
+      if (this.selectionAnchorKey && !valid.has(this.selectionAnchorKey)) {
+        this.selectionAnchorKey = null
+      }
+    },
+
     async loadCommitFiles(sha: string): Promise<void> {
       this.commitFilesLoading = true
       this.selectedFilePath = null
       this.selectedFileStaged = null
+      this.selectedFileKeys = []
+      this.selectionAnchorKey = null
       this.diff = null
       this.blame = null
       this.compareFiles = []
@@ -104,6 +182,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.commitFiles = []
       this.selectedFilePath = null
       this.selectedFileStaged = null
+      this.selectedFileKeys = []
+      this.selectionAnchorKey = null
       this.diff = null
       this.blame = null
       try {
@@ -124,6 +204,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.compareFilesLoading = false
       this.selectedFilePath = null
       this.selectedFileStaged = null
+      this.selectedFileKeys = []
+      this.selectionAnchorKey = null
       this.diff = null
       this.blame = null
     },
@@ -328,6 +410,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     resetOnRepoClose(): void {
       this.selectedFilePath = null
       this.selectedFileStaged = null
+      this.selectedFileKeys = []
+      this.selectionAnchorKey = null
       this.panelMode = 'diff'
       this.commitFiles = []
       this.compareFiles = []

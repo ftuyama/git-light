@@ -32,8 +32,14 @@ defineProps<{ items: MenuItem[] }>()
     <ContextMenuPortal>
       <ContextMenuContent :class="MENU_CONTENT_CLASS">
         <template v-for="(item, index) in items" :key="index">
+          <div
+            v-if="item.heading"
+            class="max-w-[240px] px-2 pt-1 pb-2 text-[11px] leading-snug text-[var(--color-fg-subtle)] select-none"
+          >
+            {{ item.label }}
+          </div>
           <ContextMenuSeparator
-            v-if="item.separator"
+            v-else-if="item.separator"
             class="my-1 h-px bg-[var(--color-border)]"
           />
           <ContextMenuSub v-else-if="item.children">
@@ -49,8 +55,12 @@ defineProps<{ items: MenuItem[] }>()
             <ContextMenuPortal>
               <ContextMenuSubContent :class="MENU_SUB_CONTENT_CLASS">
                 <template v-for="(child, childIndex) in item.children" :key="childIndex">
+                  <ContextMenuSeparator
+                    v-if="child.separator"
+                    class="my-1 h-px bg-[var(--color-border)]"
+                  />
                   <ContextMenuCheckboxItem
-                    v-if="child.checked !== undefined"
+                    v-else-if="child.checked !== undefined"
                     :model-value="child.checked"
                     :class="MENU_ITEM_CLASS"
                     :disabled="child.disabled"

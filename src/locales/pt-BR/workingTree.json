@@ -9,7 +9,15 @@
   "actions": {
     "discardAll": "Descartar todas as alterações",
     "stageAll": "Preparar tudo",
-    "unstageAll": "Remover tudo do staging"
+    "unstageAll": "Remover tudo do staging",
+    "stageSelected": "Preparar selecionados ({count})",
+    "unstageSelected": "Remover selecionados do staging ({count})",
+    "discardSelected": "Descartar selecionados ({count})",
+    "stage": "Preparar",
+    "unstage": "Remover do staging",
+    "discard": "Descartar",
+    "clearSelection": "Limpar seleção",
+    "selectedCount": "{count} selecionados"
   },
   "state": {
     "loadingFiles": "Carregando arquivos…",
@@ -67,6 +75,15 @@
     "stage": "Preparar alterações",
     "unstage": "Remover alterações do staging",
     "discard": "Descartar alterações",
+    "ignore": "Ignorar",
+    "ignoreFile": "Ignorar '{name}'",
+    "ignoreFolder": "Todos os arquivos em '{folder}/'",
+    "ignoreExtension": "Todos os arquivos com a extensão '{extension}'",
+    "stashFile": "Guardar arquivo no stash",
+    "fileBlame": "Blame do arquivo",
+    "openFile": "Abrir arquivo",
+    "createPatch": "Criar patch…",
+    "deleteFile": "Excluir arquivo",
     "stageFile": "Preparar arquivo",
     "unstageFile": "Remover arquivo do staging"
   },

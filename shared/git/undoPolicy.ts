@@ -28,6 +28,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'pop-stash': 'head',
   'apply-stash': 'head',
   stash: 'index',
+  'stash-file': 'index',
   stage: 'index',
   unstage: 'index',
   'stage-all': 'index',
@@ -93,6 +94,8 @@ export function journalLabel(action: GitAction): string {
         : 'Create branch'
     case 'stash':
       return 'Stash changes'
+    case 'stash-file':
+      return target ? `Stash ${target}` : 'Stash file'
     case 'pop-stash':
       return 'Pop stash'
     case 'apply-stash':

@@ -66,6 +66,20 @@
     "resetDescription": "Restaura os tamanhos padrão dos painéis e expande os dois painéis laterais.",
     "resetAction": "Restaurar layout dos painéis"
   },
+  "statusBar": {
+    "title": "Barra de status",
+    "description": "Escolha quais itens aparecem na barra de status inferior.",
+    "version": "Versão do app",
+    "versionDescription": "Exibe a versão do app na borda esquerda.",
+    "zoom": "Controle de zoom",
+    "zoomDescription": "Exibe o seletor de zoom do grafo de commits.",
+    "commits": "Contagem de commits",
+    "commitsDescription": "Exibe quantos commits estão carregados no grafo.",
+    "output": "Alternar saída",
+    "outputDescription": "Exibe o botão que abre o painel de saída do Git.",
+    "stagedChanged": "Arquivos preparados e alterados",
+    "stagedChangedDescription": "Exibe as contagens de arquivos preparados e alterados."
+  },
   "changes": {
     "description": "Controle como os arquivos alterados são listados na árvore de trabalho e nos painéis de commit.",
     "fileList": "Lista de arquivos",

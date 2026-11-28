@@ -130,6 +130,12 @@
     "pull": "Pull",
     "push": "Push",
     "fetch": "Fetch",
+    "pullModeHint": "Selecciona la operación de pull/fetch predeterminada que se ejecutará al hacer clic en este botón",
+    "setAsDefault": "Establecer como predeterminado",
+    "pullFf": "Pull (fast-forward si es posible)",
+    "pullFfOnly": "Pull (solo fast-forward)",
+    "pullRebase": "Pull (rebase)",
+    "pullOptions": "Opciones de pull",
     "moreRemote": "Más acciones de remoto",
     "stash": "Stash",
     "popStash": "Pop de stash",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "¿Seguro que quieres ejecutar {action}{target}? Usa --force-with-lease para proteger el trabajo remoto sin descargar. Esta acción no se puede deshacer.",
       "discard": "¿Seguro que quieres ejecutar {action}{target}? Los cambios del árbol de trabajo se perderán de forma permanente y no se podrán recuperar.",
+      "deleteFile": "¿Seguro que quieres eliminar{target}? El archivo se borrará del disco y no se podrá recuperar.",
       "dropStash": "¿Seguro que quieres descartar el stash{target}? La entrada del stash se eliminará de forma permanente y no se podrá recuperar.",
       "resetHard": "¿Seguro que quieres ejecutar reset-hard{target}? Los cambios del árbol de trabajo se perderán. HEAD se puede restaurar con Deshacer.",
       "fallback": "¿Seguro que quieres ejecutar {action}{target}? Esta acción no se puede deshacer."

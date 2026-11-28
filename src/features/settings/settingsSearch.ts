@@ -4,7 +4,10 @@ import {
   ADVANCED_SECTION_KEYS,
   SECTION_KEYS,
   SECTION_LABEL_KEYS,
+  STATUS_BAR_ITEM_KEYS,
+  STATUS_BAR_ITEM_LABEL_KEYS,
   type SectionKey,
+  type StatusBarItemKey,
 } from '@/lib/preferences'
 
 // Searchable catalog for the settings dialog. Entries mirror the rows rendered in
@@ -273,6 +276,17 @@ const SIDEBAR_ENTRIES: SearchEntrySource[] = SECTION_KEYS.map((key: SectionKey) 
   advanced: ADVANCED_SECTION_KEYS.includes(key as (typeof ADVANCED_SECTION_KEYS)[number]),
 }))
 
+const STATUS_BAR_ENTRIES: SearchEntrySource[] = STATUS_BAR_ITEM_KEYS.map(
+  (key: StatusBarItemKey) => ({
+    id: `status-bar-${key}`,
+    category: 'interface',
+    labelKey: STATUS_BAR_ITEM_LABEL_KEYS[key],
+    descriptionKey: `settings.statusBar.${key}Description`,
+    anchor: `settings-status-bar-${key}`,
+    keywords: ['status bar', 'footer', 'bottom', 'hide', 'show'],
+  }),
+)
+
 function resolveEntry(source: SearchEntrySource): SettingsSearchEntry {
   return {
     id: source.id,
@@ -290,7 +304,7 @@ export function settingsCategoryLabel(category: SettingsCategory): string {
 }
 
 export function buildSettingsSearchEntries(options: { isAdvanced: boolean }): SettingsSearchEntry[] {
-  const entries = [...BASE_ENTRIES, ...SIDEBAR_ENTRIES]
+  const entries = [...BASE_ENTRIES, ...SIDEBAR_ENTRIES, ...STATUS_BAR_ENTRIES]
     .filter((entry) => options.isAdvanced || !entry.advanced)
     .map(resolveEntry)
 

@@ -38,6 +38,7 @@ import { useTerminalStore } from '@/stores/terminal'
 import { useUiStore } from '@/stores/ui'
 import type { GitActionKind } from '@/types/git'
 import { formatBindings } from '@/lib/keybindings'
+import type { PullDefault } from '@/lib/preferences'
 
 const repo = useRepositoryStore()
 const { repoMenu } = useRepoMenu()
@@ -61,6 +62,39 @@ function run(kind: GitActionKind, target?: string): void {
 }
 
 const isBusy = (kind: GitActionKind): boolean => repo.busyAction === kind
+
+const PULL_DEFAULT_OPTIONS: { value: PullDefault; labelKey: string }[] = [
+  { value: 'fetch-all', labelKey: 'shell.toolbar.fetchAll' },
+  { value: 'ff', labelKey: 'shell.toolbar.pullFf' },
+  { value: 'ff-only', labelKey: 'shell.toolbar.pullFfOnly' },
+  { value: 'rebase', labelKey: 'shell.toolbar.pullRebase' },
+]
+
+const pullDefaultLabel = computed(
+  () =>
+    PULL_DEFAULT_OPTIONS.find((option) => option.value === ui.pullDefault)?.labelKey ??
+    'shell.toolbar.pull',
+)
+
+const pullLabel = computed(() => t(pullDefaultLabel.value))
+
+const pullBusy = computed(() => isBusy('pull') || isBusy('fetch-all'))
+
+/** The split button runs the selected default pull/fetch operation. */
+function runPull(): void {
+  void repo.runPullDefault()
+}
+
+const pullMenu = computed<MenuItem[]>(() => [
+  { heading: true, label: t('shell.toolbar.pullModeHint') },
+  ...PULL_DEFAULT_OPTIONS.map((option) => ({
+    label: t(option.labelKey),
+    checked: ui.pullDefault === option.value,
+    radioTitle: t('shell.toolbar.setAsDefault'),
+    onSetDefault: () => ui.setPullDefault(option.value),
+    onSelect: () => void repo.runPullMode(option.value),
+  })),
+])
 
 const branchSwitching = computed(() => repo.branchSwitching)
 
@@ -195,7 +229,28 @@ const moreMenu = computed<MenuItem[]>(() => {
 
       <div class="mx-1 h-6 w-px bg-[var(--color-border)]" />
 
-      <IconButton :caption="$t('shell.toolbar.pull')" :icon="ArrowDown" :label="$t('shell.toolbar.pull')" :shortcut="pullShortcut" :busy="isBusy('pull')" @click="run('pull')" />
+      <div
+        class="flex items-center [&:hover>button]:rounded-none [&:hover>button]:bg-[var(--color-hover)] [&:hover>button]:text-[var(--color-fg)]"
+      >
+        <IconButton
+          :caption="$t('shell.toolbar.pull')"
+          :icon="ArrowDown"
+          :label="pullLabel"
+          :shortcut="pullShortcut"
+          :busy="pullBusy"
+          @click="runPull()"
+        />
+        <DropdownMenu :items="pullMenu" align="start" :align-offset="-36">
+          <button
+            type="button"
+            class="app-no-drag focus-ring flex h-10 w-4 items-center justify-center text-[var(--color-fg-subtle)] transition-colors"
+            :aria-label="$t('shell.toolbar.pullOptions')"
+            :title="$t('shell.toolbar.pullOptions')"
+          >
+            <ChevronDown :size="12" />
+          </button>
+        </DropdownMenu>
+      </div>
       <IconButton :caption="$t('shell.toolbar.push')" :icon="ArrowUp" :label="$t('shell.toolbar.push')" :shortcut="pushShortcut" :busy="isBusy('push')" @click="run('push')" />
       <IconButton :caption="$t('shell.toolbar.fetch')" :icon="CloudDownload" :label="$t('shell.toolbar.fetch')" :busy="isBusy('fetch')" @click="run('fetch')" />
       <DropdownMenu :items="remoteMenu" align="start">

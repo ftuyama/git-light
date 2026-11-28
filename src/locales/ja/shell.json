@@ -130,6 +130,12 @@
     "pull": "プル",
     "push": "プッシュ",
     "fetch": "フェッチ",
+    "pullModeHint": "このボタンをクリックしたときに実行するデフォルトのプル/フェッチ操作を選択",
+    "setAsDefault": "デフォルトに設定",
+    "pullFf": "プル（可能なら fast-forward）",
+    "pullFfOnly": "プル（fast-forward のみ）",
+    "pullRebase": "プル（リベース）",
+    "pullOptions": "プルのオプション",
     "moreRemote": "その他のリモート操作",
     "stash": "スタッシュ",
     "popStash": "スタッシュをポップ",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "{action}{target}を実行しますか？未プルのリモートの作業を保護するため --force-with-lease を使用します。この操作は元に戻せません。",
       "discard": "{action}{target}を実行しますか？作業ツリーの変更は完全に失われ、元に戻せません。",
+      "deleteFile": "{target} を削除してもよろしいですか？ファイルはディスクから削除され、復元できません。",
       "dropStash": "スタッシュ{target}をドロップしますか？スタッシュのエントリは完全に削除され、元に戻せません。",
       "resetHard": "reset-hard{target}を実行しますか？作業ツリーの変更は失われます。HEAD は「元に戻す」で復元できます。",
       "fallback": "{action}{target}を実行しますか？この操作は元に戻せません。"

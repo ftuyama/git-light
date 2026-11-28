@@ -52,6 +52,33 @@ export const SIDEBAR_SECTION_STATE_LABEL_KEYS: Record<SidebarSectionState, strin
   hidden: 'settings.sectionStates.hidden',
 }
 
+export const STATUS_BAR_ITEM_KEYS = [
+  'version',
+  'zoom',
+  'commits',
+  'output',
+  'stagedChanged',
+] as const
+
+export type StatusBarItemKey = (typeof STATUS_BAR_ITEM_KEYS)[number]
+
+/** Catalog keys (`settings.statusBar.*`); translate at render time. */
+export const STATUS_BAR_ITEM_LABEL_KEYS: Record<StatusBarItemKey, string> = {
+  version: 'settings.statusBar.version',
+  zoom: 'settings.statusBar.zoom',
+  commits: 'settings.statusBar.commits',
+  output: 'settings.statusBar.output',
+  stagedChanged: 'settings.statusBar.stagedChanged',
+}
+
+export const DEFAULT_STATUS_BAR_ITEMS: Record<StatusBarItemKey, boolean> = {
+  version: true,
+  zoom: true,
+  commits: true,
+  output: true,
+  stagedChanged: true,
+}
+
 export const DEFAULT_VISIBLE_SECTIONS: Record<SectionKey, boolean> = {
   favorites: true,
   localBranches: true,
@@ -93,6 +120,20 @@ export function clampFontScale(value: unknown): number {
   return typeof value === 'number' && (FONT_SCALE_OPTIONS as readonly number[]).includes(value)
     ? value
     : DEFAULT_FONT_SCALE
+}
+
+/**
+ * What the toolbar pull button does. `fetch-all` only fetches; the rest run
+ * `git pull` with the matching fast-forward policy.
+ */
+export type PullDefault = 'fetch-all' | 'ff' | 'ff-only' | 'rebase'
+
+export const DEFAULT_PULL_DEFAULT: PullDefault = 'ff'
+
+export function sanitizePullDefault(value: unknown): PullDefault {
+  return value === 'fetch-all' || value === 'ff' || value === 'ff-only' || value === 'rebase'
+    ? value
+    : DEFAULT_PULL_DEFAULT
 }
 
 export const AUTO_FETCH_INTERVAL_OPTIONS = [0, 60, 300, 600, 1800, 3600, 7200] as const
@@ -182,6 +223,7 @@ export interface UserPreferences {
   rightCollapsed: boolean
   sections: Record<string, boolean>
   visibleSections: Record<string, boolean>
+  statusBarItems: Record<string, boolean>
   columns: CommitColumnPrefs
   columnWidths: CommitColumnWidths
   graphScopeAll: boolean
@@ -207,6 +249,7 @@ export interface UserPreferences {
   signCommit: boolean
   remoteAvatars: boolean
   autoFetchIntervalSec: number
+  pullDefault: PullDefault
   keybindings?: Keymap
 }
 
@@ -280,6 +323,7 @@ export function defaultPreferences(): UserPreferences {
     rightCollapsed: false,
     sections: { ...DEFAULT_SECTIONS },
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS },
+    statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS },
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
@@ -304,6 +348,7 @@ export function defaultPreferences(): UserPreferences {
     signCommit: false,
     remoteAvatars: true,
     autoFetchIntervalSec: DEFAULT_AUTO_FETCH_INTERVAL_SEC,
+    pullDefault: DEFAULT_PULL_DEFAULT,
     keybindings: undefined,
   }
 }
@@ -321,6 +366,7 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     rightCollapsed: saved.rightCollapsed ?? defaults.rightCollapsed,
     sections: { ...DEFAULT_SECTIONS, ...(saved.sections ?? {}) },
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS, ...(saved.visibleSections ?? {}) },
+    statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS, ...(saved.statusBarItems ?? {}) },
     columns: { ...DEFAULT_COLUMNS, ...(saved.columns ?? {}) },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS, ...(saved.columnWidths ?? {}) },
     graphScopeAll: saved.graphScopeAll ?? defaults.graphScopeAll,
@@ -359,6 +405,7 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     autoFetchIntervalSec: clampAutoFetchIntervalSec(
       saved.autoFetchIntervalSec ?? defaults.autoFetchIntervalSec,
     ),
+    pullDefault: sanitizePullDefault(saved.pullDefault),
     keybindings: saved.keybindings !== undefined ? sanitizeKeymap(saved.keybindings) : undefined,
   }
 }

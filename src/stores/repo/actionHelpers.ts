@@ -4,7 +4,14 @@ import type { GitAction } from '@/types/git'
 export { scopesForAction } from '@shared/git/snapshotScopes'
 
 export function describeAction(action: GitAction): string {
-  const target = action.target ? ` "${action.target}"` : ''
+  const paths = Array.isArray(action.meta?.paths)
+    ? action.meta.paths.filter((path): path is string => typeof path === 'string')
+    : []
+  const target = action.target
+    ? ` "${action.target}"`
+    : paths.length > 1
+      ? ` (${paths.length} files)`
+      : ''
   const params = { action: action.kind, target }
   switch (action.kind) {
     case 'force-push':
@@ -14,6 +21,8 @@ export function describeAction(action: GitAction): string {
     case 'discard-all':
     case 'discard-patch':
       return translate('shell.operations.describe.discard', params)
+    case 'delete-file':
+      return translate('shell.operations.describe.deleteFile', params)
     case 'drop-stash':
       return translate('shell.operations.describe.dropStash', params)
     case 'reset-hard':

@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { Splitpanes, Pane, type SplitpanesResizedPayload } from 'splitpanes'
-import { CheckCheck, ChevronRight, Loader2, Trash2, X } from '@lucide/vue'
+import { CheckCheck, ChevronRight, Loader2, Minus, Plus, Trash2, X } from '@lucide/vue'
 import IconButton from '@/components/ui/IconButton.vue'
 import FileList from './FileList.vue'
 import CommitDetailHeader from './CommitDetailHeader.vue'
@@ -82,6 +82,18 @@ const canDiscardAll = computed(() => changedFileCount.value > 0 && conflicts.val
 
 const commitEmptyMessage = computed(() => t('workingTree.state.noFilesInCommit'))
 
+const selectedFiles = computed(() => diffStore.selectedFiles)
+const selectedFileCount = computed(() => selectedFiles.value.length)
+const stageableSelectedCount = computed(
+  () => selectedFiles.value.filter((f) => !f.staged && f.status !== 'conflicted').length,
+)
+const unstageableSelectedCount = computed(
+  () => selectedFiles.value.filter((f) => f.staged).length,
+)
+const discardableSelectedCount = computed(
+  () => selectedFiles.value.filter((f) => f.status !== 'conflicted').length,
+)
+
 function discardAllChanges(): void {
   void repo.discardAllChanges()
 }
@@ -121,6 +133,12 @@ watch(selectedStash, (id) => {
 watch(compareRange, (range) => {
   if (range) void diffStore.loadCompareFiles(range.fromSha, range.toSha)
 })
+
+// Rows move between panes after stage/unstage, so drop keys that no longer exist.
+watch(
+  () => repo.workingTree,
+  () => diffStore.pruneFileSelection(),
+)
 </script>
 
 <template>
@@ -300,6 +318,44 @@ watch(compareRange, (range) => {
         </p>
         <FileListViewToggle />
       </header>
+
+      <div
+        v-if="selectedFileCount > 1"
+        class="flex shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
+      >
+        <span class="shrink-0 text-[11px] font-medium text-[var(--color-fg)]">
+          {{ $t('workingTree.actions.selectedCount', { count: selectedFileCount }) }}
+        </span>
+        <button
+          v-if="stageableSelectedCount"
+          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/10"
+          @click="repo.stageSelectedFiles()"
+        >
+          <Plus :size="13" /> {{ $t('workingTree.actions.stage') }}
+        </button>
+        <button
+          v-if="unstageableSelectedCount"
+          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+          @click="repo.unstageSelectedFiles()"
+        >
+          <Minus :size="13" /> {{ $t('workingTree.actions.unstage') }}
+        </button>
+        <button
+          v-if="discardableSelectedCount"
+          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10"
+          @click="repo.discardSelectedFiles()"
+        >
+          <Trash2 :size="13" /> {{ $t('workingTree.actions.discard') }}
+        </button>
+        <button
+          class="focus-ring ml-auto flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          :title="$t('workingTree.actions.clearSelection')"
+          :aria-label="$t('workingTree.actions.clearSelection')"
+          @click="diffStore.clearFileSelection()"
+        >
+          <X :size="13" />
+        </button>
+      </div>
 
       <Splitpanes
         horizontal

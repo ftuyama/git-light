@@ -112,7 +112,12 @@ function onListKeydown(event: KeyboardEvent): void {
         <span class="truncate text-[12px] text-[var(--color-fg-muted)]">{{ row.folder.name }}</span>
       </button>
       <div v-else-if="row.file" :style="{ paddingLeft: `${8 + row.depth * 14}px` }">
-        <FileRow :file="row.file" :readonly="readonly" view="tree" />
+        <FileRow
+          :file="row.file"
+          :readonly="readonly"
+          :ordered-files="visibleFiles"
+          view="tree"
+        />
       </div>
     </template>
   </div>

@@ -122,7 +122,12 @@ function onListKeydown(event: KeyboardEvent): void {
           class="absolute right-0 left-0"
           :style="{ height: `${item.size}px`, transform: `translateY(${item.start}px)` }"
         >
-          <FileRow :file="sorted[item.index]" :readonly="readonly" view="path" />
+          <FileRow
+            :file="sorted[item.index]"
+            :readonly="readonly"
+            :ordered-files="sorted"
+            view="path"
+          />
         </div>
       </div>
     </template>
@@ -132,6 +137,7 @@ function onListKeydown(event: KeyboardEvent): void {
         :key="file.id"
         :file="file"
         :readonly="readonly"
+        :ordered-files="sorted"
         view="path"
       />
     </template>

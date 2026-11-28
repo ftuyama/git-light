@@ -130,6 +130,12 @@
     "pull": "Pull",
     "push": "Push",
     "fetch": "Fetch",
+    "pullModeHint": "Choisissez l'opération pull/fetch par défaut exécutée en cliquant sur ce bouton",
+    "setAsDefault": "Définir par défaut",
+    "pullFf": "Pull (fast-forward si possible)",
+    "pullFfOnly": "Pull (fast-forward uniquement)",
+    "pullRebase": "Pull (rebase)",
+    "pullOptions": "Options de pull",
     "moreRemote": "Plus d’actions distantes",
     "stash": "Stash",
     "popStash": "Dépiler le stash",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "Voulez-vous vraiment exécuter {action}{target} ? Utilisez --force-with-lease pour protéger le travail distant non récupéré. Cette action est irréversible.",
       "discard": "Voulez-vous vraiment exécuter {action}{target} ? Les modifications de l’arbre de travail seront définitivement perdues et ne pourront pas être annulées.",
+      "deleteFile": "Voulez-vous vraiment supprimer{target} ? Le fichier sera retiré du disque et ne pourra pas être récupéré.",
       "dropStash": "Voulez-vous vraiment supprimer le stash{target} ? L’entrée de stash sera définitivement supprimée et ne pourra pas être restaurée.",
       "resetHard": "Voulez-vous vraiment exécuter reset-hard{target} ? Les modifications de l’arbre de travail seront perdues. HEAD peut être restauré avec Annuler.",
       "fallback": "Voulez-vous vraiment exécuter {action}{target} ? Cette action est irréversible."

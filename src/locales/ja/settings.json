@@ -66,6 +66,20 @@
     "resetDescription": "パネルのサイズを既定に戻し、両側のパネルを展開します。",
     "resetAction": "パネルレイアウトをリセット"
   },
+  "statusBar": {
+    "title": "ステータスバー",
+    "description": "下部のステータスバーに表示する項目を選択します。",
+    "version": "アプリのバージョン",
+    "versionDescription": "左端にアプリのバージョンを表示します。",
+    "zoom": "ズームコントロール",
+    "zoomDescription": "コミットグラフのズームセレクターを表示します。",
+    "commits": "コミット数",
+    "commitsDescription": "グラフに読み込まれているコミット数を表示します。",
+    "output": "出力の切り替え",
+    "outputDescription": "Git 出力パネルを開くボタンを表示します。",
+    "stagedChanged": "ステージ済みと変更済みのファイル",
+    "stagedChangedDescription": "ステージ済みと変更済みのファイル数を表示します。"
+  },
   "changes": {
     "description": "作業ツリーとコミットパネルでの変更ファイルの表示方法を管理します。",
     "fileList": "ファイルリスト",

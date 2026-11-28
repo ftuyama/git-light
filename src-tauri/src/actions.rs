@@ -609,6 +609,7 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
         | "pop-stash"
         | "apply-stash" => Some(JournalCapture::Head),
         "stash"
+        | "stash-file"
         | "stage"
         | "unstage"
         | "stage-all"
@@ -676,6 +677,10 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             }
         }
         "stash" => "Stash changes".to_string(),
+        "stash-file" => match target {
+            Some(t) if !t.is_empty() => format!("Stash {t}"),
+            _ => "Stash file".to_string(),
+        },
         "pop-stash" => "Pop stash".to_string(),
         "apply-stash" => "Apply stash".to_string(),
         "stage" | "stage-patch" => match target {
@@ -1000,6 +1005,46 @@ fn s_arg(value: &str) -> String {
     value.to_string()
 }
 
+/// Paths carried by a working-tree action: `meta.paths` for a batch selection,
+/// otherwise the single `target` path.
+fn action_paths(target: Option<&str>, meta: &serde_json::Value) -> Vec<String> {
+    let from_meta: Vec<String> = meta
+        .get("paths")
+        .and_then(|v| v.as_array())
+        .map(|paths| {
+            paths
+                .iter()
+                .filter_map(|v| v.as_str())
+                .map(str::to_string)
+                .collect()
+        })
+        .unwrap_or_default();
+    if from_meta.is_empty() {
+        target.map(str::to_string).into_iter().collect()
+    } else {
+        from_meta
+    }
+}
+
+fn stage_message(verb: &str, paths: &[String]) -> String {
+    if paths.len() == 1 {
+        format!("{verb} {}", paths[0])
+    } else {
+        format!("{verb} {} files", paths.len())
+    }
+}
+
+/// `git pull` argv for the fast-forward policy selected in the toolbar.
+/// Unknown values are rejected instead of silently falling back.
+fn pull_args(mode: Option<&str>) -> Result<Vec<String>, GitError> {
+    match mode {
+        None | Some("ff-only") => Ok(vec![s_arg("pull"), s_arg("--ff-only")]),
+        Some("ff") => Ok(vec![s_arg("pull"), s_arg("--ff")]),
+        Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--rebase")]),
+        Some(other) => Err(GitError::unknown(format!("Unknown pull mode: {other}."))),
+    }
+}
+
 /// Cap for captured git output (stdout/stderr each). Prevents a huge
 /// `git log/diff/status` from ballooning renderer memory.
 pub const MAX_OUTPUT_BYTES: usize = 8 * 1024 * 1024;
@@ -1128,8 +1173,17 @@ pub async fn execute_action(
         Ok(message) => {
             if let Some(cp) = checkpoint {
                 if is_journalable_action(kind) {
-                    let label =
-                        journal_label(kind, target, meta.get("name").and_then(|v| v.as_str()));
+                    // A batch action has no `target`; label it by its path count.
+                    let batch = meta
+                        .get("paths")
+                        .and_then(|v| v.as_array())
+                        .filter(|paths| paths.len() > 1)
+                        .map(|paths| format!("{} files", paths.len()));
+                    let label = journal_label(
+                        kind,
+                        batch.as_deref().or(target),
+                        meta.get("name").and_then(|v| v.as_str()),
+                    );
                     journal.lock().await.push_undo(cp, label);
                 }
             }
@@ -1270,7 +1324,8 @@ async fn route_action(
             Ok("Fetched and pruned remotes".to_string())
         }
         "pull" => {
-            run_stream(vec![s_arg("pull"), s_arg("--ff-only")], "pull").await?;
+            let args = pull_args(meta_str(meta, "mode"))?;
+            run_stream(args, "pull").await?;
             Ok("Pulled latest changes".to_string())
         }
         "push" => {
@@ -1315,6 +1370,107 @@ async fn route_action(
             }
             run(args).await?;
             Ok("Saved working tree to stash".to_string())
+        }
+        "stash-file" => {
+            let t = target.ok_or_else(no_target)?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let msg = meta_str(meta, "message").unwrap_or("WIP");
+            run(vec![
+                s_arg("stash"),
+                s_arg("push"),
+                s_arg("--include-untracked"),
+                s_arg("-m"),
+                s_arg(msg),
+                s_arg("--"),
+                s_arg(&safe),
+            ])
+            .await?;
+            Ok(format!("Stashed {t}"))
+        }
+        "ignore-file" => {
+            let t = target.ok_or_else(no_target)?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let pattern = match meta_str(meta, "scope").unwrap_or("file") {
+                "folder" => match safe.rsplit_once('/') {
+                    Some((dir, _)) if !dir.is_empty() => format!("{dir}/"),
+                    _ => return Err(GitError::unknown("This file has no folder.".to_string())),
+                },
+                "extension" => {
+                    let ext = Path::new(&safe)
+                        .extension()
+                        .and_then(|e| e.to_str())
+                        .unwrap_or("");
+                    if ext.is_empty() {
+                        return Err(GitError::unknown("This file has no extension.".to_string()));
+                    }
+                    format!("*.{ext}")
+                }
+                _ => safe.clone(),
+            };
+            let gitignore = cwd.join(".gitignore");
+            let mut content = match tokio::fs::read_to_string(&gitignore).await {
+                Ok(existing) => existing,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+                Err(error) => {
+                    return Err(GitError::unknown(format!(
+                        "Could not read .gitignore: {error}"
+                    )))
+                }
+            };
+            if content.lines().any(|line| line.trim() == pattern) {
+                return Ok(format!("{pattern} is already ignored"));
+            }
+            if !content.is_empty() && !content.ends_with('\n') {
+                content.push('\n');
+            }
+            content.push_str(&pattern);
+            content.push('\n');
+            tokio::fs::write(&gitignore, content)
+                .await
+                .map_err(|e| GitError::unknown(format!("Could not update .gitignore: {e}")))?;
+            Ok(format!("Ignored {pattern}"))
+        }
+        "create-patch" => {
+            let t = target.ok_or_else(no_target)?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let save_path = meta_str(meta, "savePath")
+                .map(str::trim)
+                .filter(|p| !p.is_empty() && !p.contains('\0'))
+                .ok_or_else(|| GitError::unknown("No save location specified.".to_string()))?;
+            let result = run(vec![
+                s_arg("diff"),
+                s_arg("HEAD"),
+                s_arg("--"),
+                s_arg(&safe),
+            ])
+            .await?;
+            if result.stdout.trim().is_empty() {
+                return Err(GitError::unknown(
+                    "No tracked changes to export for this file.".to_string(),
+                ));
+            }
+            tokio::fs::write(save_path, result.stdout)
+                .await
+                .map_err(|e| GitError::unknown(format!("Could not write patch: {e}")))?;
+            Ok(format!("Exported patch to {save_path}"))
+        }
+        "delete-file" => {
+            let t = target.ok_or_else(no_target)?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let full = cwd.join(&safe);
+            let metadata = tokio::fs::symlink_metadata(&full)
+                .await
+                .map_err(|e| GitError::unknown(format!("Could not delete file: {e}")))?;
+            if metadata.file_type().is_dir() {
+                tokio::fs::remove_dir_all(&full)
+                    .await
+                    .map_err(|e| GitError::unknown(format!("Could not delete folder: {e}")))?;
+            } else {
+                tokio::fs::remove_file(&full)
+                    .await
+                    .map_err(|e| GitError::unknown(format!("Could not delete file: {e}")))?;
+            }
+            Ok(format!("Deleted {t}"))
         }
         "pop-stash" => {
             let stash_ref = checked_rev(target.unwrap_or("stash@{0}"), "stash")?;
@@ -1364,22 +1520,34 @@ async fn route_action(
         }
 
         "stage" => {
-            let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
-            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
-            run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
-            Ok(format!("Staged {t}"))
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No file specified.".to_string()));
+            }
+            let mut args = vec![s_arg("add"), s_arg("--")];
+            for path in &paths {
+                args.push(s_arg(&crate::diff::assert_path_inside_repo(
+                    &cwd.to_string_lossy(),
+                    path,
+                )?));
+            }
+            run(args).await?;
+            Ok(stage_message("Staged", &paths))
         }
         "unstage" => {
-            let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
-            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
-            run(vec![
-                s_arg("restore"),
-                s_arg("--staged"),
-                s_arg("--"),
-                s_arg(&safe),
-            ])
-            .await?;
-            Ok(format!("Unstaged {t}"))
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No file specified.".to_string()));
+            }
+            let mut args = vec![s_arg("restore"), s_arg("--staged"), s_arg("--")];
+            for path in &paths {
+                args.push(s_arg(&crate::diff::assert_path_inside_repo(
+                    &cwd.to_string_lossy(),
+                    path,
+                )?));
+            }
+            run(args).await?;
+            Ok(stage_message("Unstaged", &paths))
         }
         "stage-all" => {
             run(vec![s_arg("add"), s_arg("-A")]).await?;
@@ -1396,33 +1564,38 @@ async fn route_action(
             Ok("Unstaged all changes".to_string())
         }
         "discard-file" => {
-            let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
-            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
-            let attempt = run(vec![
-                s_arg("restore"),
-                s_arg("--source=HEAD"),
-                s_arg("--staged"),
-                s_arg("--worktree"),
-                s_arg("--"),
-                s_arg(&safe),
-            ])
-            .await;
-            if let Err(error) = attempt {
-                // Untracked files are unknown to git — restore fails with a
-                // pathspec error, so delete them from disk instead.
-                let msg = error.message.to_lowercase();
-                if msg.contains("did not match any file") && msg.contains("known to git") {
-                    let full = cwd.join(&safe);
-                    let _ = if full.is_dir() {
-                        std::fs::remove_dir_all(&full)
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No file specified.".to_string()));
+            }
+            for path in &paths {
+                let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), path)?;
+                let attempt = run(vec![
+                    s_arg("restore"),
+                    s_arg("--source=HEAD"),
+                    s_arg("--staged"),
+                    s_arg("--worktree"),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await;
+                if let Err(error) = attempt {
+                    // Untracked files are unknown to git — restore fails with a
+                    // pathspec error, so delete them from disk instead.
+                    let msg = error.message.to_lowercase();
+                    if msg.contains("did not match any file") && msg.contains("known to git") {
+                        let full = cwd.join(&safe);
+                        let _ = if full.is_dir() {
+                            std::fs::remove_dir_all(&full)
+                        } else {
+                            std::fs::remove_file(&full)
+                        };
                     } else {
-                        std::fs::remove_file(&full)
-                    };
-                } else {
-                    return Err(error);
+                        return Err(error);
+                    }
                 }
             }
-            Ok(format!("Discarded changes in {t}"))
+            Ok(stage_message("Discarded changes in", &paths))
         }
         "discard-all" => {
             run(vec![
@@ -2139,9 +2312,8 @@ async fn route_action(
             }
             journal.lock().await.redo(cwd).await
         }
-        "open-terminal" | "reveal-in-finder" | "open-remote" | "copy-sha" | "open-on-github" => {
-            Ok("Handled in renderer".to_string())
-        }
+        "open-terminal" | "reveal-in-finder" | "open-file" | "open-remote" | "copy-sha"
+        | "open-on-github" => Ok("Handled in renderer".to_string()),
         _ => Err(GitError::unknown(format!("Unsupported action: {kind}"))),
     }
 }
@@ -2560,6 +2732,43 @@ mod tests {
         let env = h.exec("undo", None, &null_meta()).await;
         assert!(!env.ok);
         assert!(env.message.contains("Nothing to undo"));
+    }
+
+    #[test]
+    fn action_paths_prefers_batch_meta() {
+        let single = serde_json::json!({});
+        assert_eq!(action_paths(Some("a.ts"), &single), vec!["a.ts"]);
+        assert!(action_paths(None, &single).is_empty());
+
+        let batch = serde_json::json!({ "paths": ["a.ts", "b.ts"] });
+        assert_eq!(
+            action_paths(Some("ignored.ts"), &batch),
+            vec!["a.ts", "b.ts"]
+        );
+    }
+
+    #[test]
+    fn stage_message_labels_batches() {
+        assert_eq!(
+            stage_message("Staged", &["a.ts".to_string()]),
+            "Staged a.ts"
+        );
+        assert_eq!(
+            stage_message("Staged", &["a.ts".to_string(), "b.ts".to_string()]),
+            "Staged 2 files"
+        );
+    }
+
+    #[test]
+    fn pull_modes_map_to_git_flags() {
+        assert_eq!(pull_args(None).unwrap(), vec!["pull", "--ff-only"]);
+        assert_eq!(
+            pull_args(Some("ff-only")).unwrap(),
+            vec!["pull", "--ff-only"]
+        );
+        assert_eq!(pull_args(Some("ff")).unwrap(), vec!["pull", "--ff"]);
+        assert_eq!(pull_args(Some("rebase")).unwrap(), vec!["pull", "--rebase"]);
+        assert!(pull_args(Some("merge")).is_err());
     }
 
     #[test]

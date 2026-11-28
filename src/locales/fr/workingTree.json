@@ -9,7 +9,15 @@
   "actions": {
     "discardAll": "Annuler toutes les modifications",
     "stageAll": "Tout indexer",
-    "unstageAll": "Tout désindexer"
+    "unstageAll": "Tout désindexer",
+    "stageSelected": "Indexer la sélection ({count})",
+    "unstageSelected": "Désindexer la sélection ({count})",
+    "discardSelected": "Annuler la sélection ({count})",
+    "stage": "Indexer",
+    "unstage": "Désindexer",
+    "discard": "Annuler",
+    "clearSelection": "Effacer la sélection",
+    "selectedCount": "{count} sélectionné(s)"
   },
   "state": {
     "loadingFiles": "Chargement des fichiers…",
@@ -67,6 +75,15 @@
     "stage": "Indexer les modifications",
     "unstage": "Désindexer les modifications",
     "discard": "Annuler les modifications",
+    "ignore": "Ignorer",
+    "ignoreFile": "Ignorer '{name}'",
+    "ignoreFolder": "Tous les fichiers dans '{folder}/'",
+    "ignoreExtension": "Tous les fichiers avec l’extension '{extension}'",
+    "stashFile": "Remiser le fichier",
+    "fileBlame": "Blame du fichier",
+    "openFile": "Ouvrir le fichier",
+    "createPatch": "Créer un patch…",
+    "deleteFile": "Supprimer le fichier",
     "stageFile": "Indexer le fichier",
     "unstageFile": "Désindexer le fichier"
   },

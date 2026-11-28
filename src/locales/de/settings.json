@@ -66,6 +66,20 @@
     "resetDescription": "Standardgrößen der Bereiche wiederherstellen und beide Seitenbereiche ausklappen.",
     "resetAction": "Bereichslayout zurücksetzen"
   },
+  "statusBar": {
+    "title": "Statusleiste",
+    "description": "Wähle aus, welche Elemente in der unteren Statusleiste erscheinen.",
+    "version": "App-Version",
+    "versionDescription": "Die App-Version am linken Rand anzeigen.",
+    "zoom": "Zoom-Steuerung",
+    "zoomDescription": "Die Zoom-Auswahl des Commit-Graphen anzeigen.",
+    "commits": "Commit-Anzahl",
+    "commitsDescription": "Anzeigen, wie viele Commits im Graphen geladen sind.",
+    "output": "Ausgabe-Umschalter",
+    "outputDescription": "Die Schaltfläche zum Öffnen des Git-Ausgabebereichs anzeigen.",
+    "stagedChanged": "Bereitgestellte und geänderte Dateien",
+    "stagedChangedDescription": "Die Anzahl bereitgestellter und geänderter Dateien anzeigen."
+  },
   "changes": {
     "description": "Steuern, wie geänderte Dateien im Arbeitsbaum und in Commit-Bereichen aufgelistet werden.",
     "fileList": "Dateiliste",

@@ -1,3 +1,4 @@
+import { openPath } from '@tauri-apps/plugin-opener'
 import { GitError } from '@shared/git/errors'
 import { translate } from '@/locales'
 import type {
@@ -348,6 +349,10 @@ export class TauriGitService implements GitService {
   async openTerminal(path?: string): Promise<boolean> {
     const result = (await this.invoker('git_open_terminal_external', { path })) as { ok: boolean }
     return result.ok
+  }
+
+  async openPath(path: string): Promise<void> {
+    await openPath(path)
   }
 
   async revealPath(path: string): Promise<void> {

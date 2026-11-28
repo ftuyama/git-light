@@ -9,7 +9,15 @@
   "actions": {
     "discardAll": "丢弃所有更改",
     "stageAll": "全部暂存",
-    "unstageAll": "全部取消暂存"
+    "unstageAll": "全部取消暂存",
+    "stageSelected": "暂存所选（{count}）",
+    "unstageSelected": "取消暂存所选（{count}）",
+    "discardSelected": "丢弃所选更改（{count}）",
+    "stage": "暂存",
+    "unstage": "取消暂存",
+    "discard": "丢弃",
+    "clearSelection": "清除选择",
+    "selectedCount": "已选择 {count} 项"
   },
   "state": {
     "loadingFiles": "正在加载文件…",
@@ -67,6 +75,15 @@
     "stage": "暂存更改",
     "unstage": "取消暂存更改",
     "discard": "丢弃更改",
+    "ignore": "忽略",
+    "ignoreFile": "忽略 '{name}'",
+    "ignoreFolder": "忽略 '{folder}/' 中的所有文件",
+    "ignoreExtension": "忽略所有扩展名为 '{extension}' 的文件",
+    "stashFile": "贮藏文件",
+    "fileBlame": "文件追溯",
+    "openFile": "打开文件",
+    "createPatch": "创建补丁…",
+    "deleteFile": "删除文件",
     "stageFile": "暂存文件",
     "unstageFile": "取消暂存文件"
   },

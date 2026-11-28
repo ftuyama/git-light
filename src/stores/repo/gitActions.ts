@@ -21,6 +21,7 @@ import {
 import { headCommitIndex as computeHeadCommitIndex } from '@/lib/graph/pendingGraphRow'
 import { suppressWatcherRefresh } from './refreshScheduler'
 import type { RepositoryState } from './types'
+import type { PullDefault } from '@/lib/preferences'
 
 /** Silent background fetch (auto-fetch) bookkeeping. A `setTimeout` chain
  * (not `setInterval`) so a slow fetch never overlaps the next tick. */
@@ -40,6 +41,22 @@ export function isAutoFetchInFlight(): boolean {
   return autoFetchInFlight
 }
 
+/** Resolve a repo-relative path for filesystem/shell APIs, rejecting traversal. */
+function resolveRepoPath(root: string, target: string): string | null {
+  const full = target.startsWith('/') ? target : `${root}/${target}`
+  const resolved: string[] = []
+  for (const part of full.split('/')) {
+    if (part === '..') {
+      if (resolved.length === 0 || resolved[resolved.length - 1] === '..') return null
+      resolved.pop()
+    } else {
+      resolved.push(part)
+    }
+  }
+  const safe = resolved.join('/')
+  return safe.startsWith(root) ? safe : null
+}
+
 type GitActionsStore = RepositoryState & {
   inProgressOperation: boolean
   refreshSnapshot: (
@@ -47,6 +64,8 @@ type GitActionsStore = RepositoryState & {
     extra?: Pick<import('@shared/git/models').SnapshotOptions, 'invalidateCommits'>,
   ) => Promise<void>
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
+  runPullDefault(): Promise<boolean>
+  runPullMode(mode: PullDefault): Promise<boolean>
   restartAutoFetch(): void
   stopAutoFetch(): void
   runAutoFetch(): Promise<void>
@@ -84,29 +103,30 @@ export const gitActions = {
     }
 
     if (action.kind === 'reveal-in-finder' && action.target && this.repository) {
-      const full = action.target.startsWith('/')
-        ? action.target
-        : `${this.repository.path}/${action.target}`
-      // Keep the resolved path inside the repo: reject parent traversal.
-      const parts = full.split('/')
-      const resolved: string[] = []
-      for (const part of parts) {
-        if (part === '..') {
-          if (resolved.length === 0 || resolved[resolved.length - 1] === '..') {
-            useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
-            return false
-          }
-          resolved.pop()
-        } else {
-          resolved.push(part)
-        }
-      }
-      const safe = resolved.join('/')
-      if (!safe.startsWith(this.repository.path)) {
+      const safe = resolveRepoPath(this.repository.path, action.target)
+      if (!safe) {
         useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
         return false
       }
       await gitService.revealPath(safe)
+      return true
+    }
+
+    if (action.kind === 'open-file' && action.target && this.repository) {
+      const safe = resolveRepoPath(this.repository.path, action.target)
+      if (!safe) {
+        useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
+        return false
+      }
+      try {
+        await gitService.openPath(safe)
+      } catch {
+        useToastStore().push(
+          translate('shell.toasts.couldNotOpen', { path: action.target }),
+          'error',
+        )
+        return false
+      }
       return true
     }
 
@@ -175,6 +195,17 @@ export const gitActions = {
     }
 
     return result.ok
+  },
+
+  /** Runs the pull/fetch operation selected in the toolbar chevron. */
+  async runPullDefault(this: GitActionsStore): Promise<boolean> {
+    return this.runPullMode(useUiStore().pullDefault)
+  },
+
+  /** Runs one pull/fetch mode once, regardless of the saved default. */
+  async runPullMode(this: GitActionsStore, mode: PullDefault): Promise<boolean> {
+    if (mode === 'fetch-all') return this.runAction({ kind: 'fetch-all' })
+    return this.runAction({ kind: 'pull', meta: { mode } })
   },
 
   restartAutoFetch(this: GitActionsStore): void {

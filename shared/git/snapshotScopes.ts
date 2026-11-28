@@ -21,7 +21,14 @@ export function scopesForAction(kind: GitActionKind): SnapshotScope[] | undefine
     return ['commits', 'status']
   }
   if (kind.includes('stash')) return ['stashes', 'status']
-  if (kind.includes('stage') || kind.includes('discard') || kind.includes('conflict') || kind === 'restore-file') {
+  if (
+    kind.includes('stage') ||
+    kind.includes('discard') ||
+    kind.includes('conflict') ||
+    kind === 'restore-file' ||
+    kind === 'delete-file' ||
+    kind === 'ignore-file'
+  ) {
     return ['status']
   }
   if (kind.startsWith('worktree')) return ['worktrees']

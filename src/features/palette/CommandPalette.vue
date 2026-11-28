@@ -25,7 +25,7 @@ const allCommands = computed<PaletteCommand[]>(() => {
   const commands: PaletteCommand[] = [
     { id: 'fetch', title: t('palette.commands.fetch'), keywords: 'download remote update', run: () => repo.runAction({ kind: 'fetch' }) },
     { id: 'fetch-all', title: t('palette.commands.fetchAll'), keywords: 'download remote update prune', run: () => repo.runAction({ kind: 'fetch-all' }) },
-    { id: 'pull', title: t('palette.commands.pull'), keywords: 'download merge fast-forward', run: () => repo.runAction({ kind: 'pull' }) },
+    { id: 'pull', title: t('palette.commands.pull'), keywords: 'download merge fast-forward', run: () => repo.runPullDefault() },
     { id: 'push', title: t('palette.commands.push'), keywords: 'upload remote publish', run: () => repo.runAction({ kind: 'push' }) },
     { id: 'push-tags', title: t('palette.commands.pushTags'), keywords: 'upload remote publish tags', run: () => repo.runAction({ kind: 'push-tags' }) },
     { id: 'prune', title: t('palette.commands.prune'), keywords: 'clean remote prune', run: () => repo.runAction({ kind: 'prune' }) },

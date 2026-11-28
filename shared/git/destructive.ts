@@ -10,6 +10,7 @@ const DESTRUCTIVE = new Set<GitActionKind>([
   'discard-file',
   'discard-all',
   'discard-patch',
+  'delete-file',
   'restore-file',
   'worktree-remove',
   'lfs-prune',

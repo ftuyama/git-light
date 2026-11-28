@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { ArrowDown, ArrowUp, Check, Cloud, GitBranch, Star } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import { branchMenuItems } from './branchMenuItems'
+import { highlightBranchName } from './branchNameHighlight'
 import { cn, laneColor } from '@/lib/utils'
 import type { Branch } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
@@ -15,7 +16,7 @@ import {
   setBranchDragPayload,
 } from './useBranchDragDrop'
 
-const props = defineProps<{ branch: Branch; depth?: number }>()
+const props = defineProps<{ branch: Branch; depth?: number; query?: string }>()
 const repo = useRepositoryStore()
 const selection = useSelectionStore()
 const branchDrag = useBranchDragStore()
@@ -86,6 +87,7 @@ const displayName = computed(() => {
   if (isRemote.value || !props.depth) return props.branch.name
   return props.branch.name.split('/').slice(1).join('/')
 })
+const nameSegments = computed(() => highlightBranchName(displayName.value, props.query ?? ''))
 
 const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key)))
 </script>
@@ -119,7 +121,10 @@ const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key))
         class="flex-1 truncate"
         :class="branch.isCurrent ? 'font-semibold text-[var(--color-fg)]' : 'text-[var(--color-fg-muted)]'"
       >
-        {{ displayName }}
+        <template v-for="(segment, index) in nameSegments" :key="index">
+          <mark v-if="segment.match" class="branch-search-match">{{ segment.text }}</mark>
+          <template v-else>{{ segment.text }}</template>
+        </template>
       </span>
 
       <Check
@@ -154,3 +159,12 @@ const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key))
     </div>
   </ContextMenu>
 </template>
+
+<style scoped>
+.branch-search-match {
+  border-radius: 2px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  padding: 0 1px;
+}
+</style>

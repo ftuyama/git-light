@@ -1,4 +1,4 @@
-import type { Commit, GitAction } from '@/types/git'
+import type { Commit, GitAction, WorkingTreeFile } from '@/types/git'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import { useUiStore } from '@/stores/ui'
 import type { RepositoryState } from './types'
@@ -9,6 +9,18 @@ type CommitBoxStore = RepositoryState & {
   stagedFiles: { length: number }
   workingTree: RepositoryState['workingTree']
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
+}
+
+/** One action for the whole selection; `meta.paths` avoids a snapshot per file. */
+function pathsAction(
+  kind: GitAction['kind'],
+  files: WorkingTreeFile[],
+): GitAction {
+  // A partially staged file can appear in both panes; act on its path once.
+  const paths = [...new Set(files.map((file) => file.path))]
+  return paths.length === 1
+    ? { kind, target: paths[0] }
+    : { kind, meta: { paths } }
 }
 
 export const commitBoxActions = {
@@ -44,6 +56,34 @@ export const commitBoxActions = {
   async markConflictResolved(this: CommitBoxStore, path: string): Promise<void> {
     await this.runAction({ kind: 'mark-conflict-resolved', target: path }, { skipConfirm: true })
     await useRepoDiffStore().afterConflictAction(path)
+  },
+
+  async stageSelectedFiles(this: CommitBoxStore): Promise<boolean> {
+    const files = useRepoDiffStore().selectedFiles.filter(
+      (file) => !file.staged && file.status !== 'conflicted',
+    )
+    if (files.length === 0) return false
+    const ok = await this.runAction(pathsAction('stage', files))
+    if (ok) useRepoDiffStore().clearFileSelection()
+    return ok
+  },
+
+  async unstageSelectedFiles(this: CommitBoxStore): Promise<boolean> {
+    const files = useRepoDiffStore().selectedFiles.filter((file) => file.staged)
+    if (files.length === 0) return false
+    const ok = await this.runAction(pathsAction('unstage', files))
+    if (ok) useRepoDiffStore().clearFileSelection()
+    return ok
+  },
+
+  async discardSelectedFiles(this: CommitBoxStore): Promise<boolean> {
+    const files = useRepoDiffStore().selectedFiles.filter(
+      (file) => file.status !== 'conflicted',
+    )
+    if (files.length === 0) return false
+    const ok = await this.runAction(pathsAction('discard-file', files))
+    if (ok) useRepoDiffStore().clearFileSelection()
+    return ok
   },
 
   stageAll(this: CommitBoxStore): void {

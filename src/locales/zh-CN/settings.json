@@ -66,6 +66,20 @@
     "resetDescription": "恢复默认面板大小并展开两侧面板。",
     "resetAction": "重置面板布局"
   },
+  "statusBar": {
+    "title": "状态栏",
+    "description": "选择底部状态栏中显示的项目。",
+    "version": "应用版本",
+    "versionDescription": "在左边缘显示应用版本。",
+    "zoom": "缩放控件",
+    "zoomDescription": "显示提交图表缩放选择器。",
+    "commits": "提交数量",
+    "commitsDescription": "显示图表中已加载的提交数量。",
+    "output": "输出开关",
+    "outputDescription": "显示打开 Git 输出面板的按钮。",
+    "stagedChanged": "已暂存和已更改的文件",
+    "stagedChangedDescription": "显示已暂存和已更改的文件数量。"
+  },
   "changes": {
     "description": "控制更改的文件在工作区和提交面板中的列出方式。",
     "fileList": "文件列表",

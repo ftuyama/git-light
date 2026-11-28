@@ -130,6 +130,12 @@
     "pull": "拉取",
     "push": "推送",
     "fetch": "获取",
+    "pullModeHint": "选择点击此按钮时执行的默认拉取/获取操作",
+    "setAsDefault": "设为默认",
+    "pullFf": "拉取（尽可能快进）",
+    "pullFfOnly": "拉取（仅快进）",
+    "pullRebase": "拉取（变基）",
+    "pullOptions": "拉取选项",
     "moreRemote": "更多远程操作",
     "stash": "贮藏",
     "popStash": "弹出贮藏",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "确定要执行 {action}{target} 吗？将使用 --force-with-lease 保护尚未拉取的远程工作。此操作无法撤销。",
       "discard": "确定要执行 {action}{target} 吗？工作区中的更改将永久丢失，且无法撤销。",
+      "deleteFile": "确定要删除{target} 吗？文件将从磁盘移除且无法恢复。",
       "dropStash": "确定要丢弃贮藏{target} 吗？该贮藏条目将被永久删除，且无法撤销。",
       "resetHard": "确定要执行 reset-hard{target} 吗？工作区中的更改将丢失。可通过“撤销”恢复 HEAD。",
       "fallback": "确定要执行 {action}{target} 吗？此操作无法撤销。"

@@ -17,18 +17,23 @@ import {
   shouldCollapseRightSidebar,
   DEFAULT_COLUMNS,
   DEFAULT_COLUMN_WIDTHS,
+  DEFAULT_PULL_DEFAULT,
   DEFAULT_SECTIONS,
+  DEFAULT_STATUS_BAR_ITEMS,
   DEFAULT_VISIBLE_SECTIONS,
   defaultPreferences,
   mergePreferences,
   PREFERENCES_KEY,
+  sanitizePullDefault,
   type CommitColumnKey,
   type CommitColumnWidthKey,
   type DiffViewMode,
   type FileListView,
+  type PullDefault,
   type RepoTabPref,
   type SectionKey,
   type SidebarSectionState,
+  type StatusBarItemKey,
   type UiMode,
   type UserPreferences,
 } from '@/lib/preferences'
@@ -65,6 +70,7 @@ function snapshot(state: {
   rightCollapsed: boolean
   sections: Record<string, boolean>
   visibleSections: Record<string, boolean>
+  statusBarItems: Record<string, boolean>
   columns: UserPreferences['columns']
   columnWidths: UserPreferences['columnWidths']
   graphScopeAll: boolean
@@ -87,6 +93,7 @@ function snapshot(state: {
   signCommit: boolean
   remoteAvatars: boolean
   autoFetchIntervalSec: number
+  pullDefault: PullDefault
   keybindings: Keymap
 }): UserPreferences {
   return {
@@ -97,6 +104,7 @@ function snapshot(state: {
     rightCollapsed: state.rightCollapsed,
     sections: state.sections,
     visibleSections: state.visibleSections,
+    statusBarItems: state.statusBarItems,
     columns: state.columns,
     columnWidths: state.columnWidths,
     graphScopeAll: state.graphScopeAll,
@@ -119,6 +127,7 @@ function snapshot(state: {
     signCommit: state.signCommit,
     remoteAvatars: state.remoteAvatars,
     autoFetchIntervalSec: state.autoFetchIntervalSec,
+    pullDefault: state.pullDefault,
     keybindings: state.keybindings,
   }
 }
@@ -132,6 +141,7 @@ export const useUiStore = defineStore('ui', {
     rightCollapsed: false,
     sections: { ...DEFAULT_SECTIONS } as Record<string, boolean>,
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS } as Record<string, boolean>,
+    statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS } as Record<string, boolean>,
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
@@ -156,6 +166,7 @@ export const useUiStore = defineStore('ui', {
     signCommit: false,
     remoteAvatars: true,
     autoFetchIntervalSec: defaultPreferences().autoFetchIntervalSec,
+    pullDefault: DEFAULT_PULL_DEFAULT as PullDefault,
     keybindings: defaultKeymap(),
     commandPaletteOpen: false,
     settingsOpen: false,
@@ -189,6 +200,7 @@ export const useUiStore = defineStore('ui', {
       this.rightCollapsed = saved.rightCollapsed
       this.sections = { ...saved.sections }
       this.visibleSections = { ...saved.visibleSections }
+      this.statusBarItems = { ...saved.statusBarItems }
       this.columns = saved.columns
       this.columnWidths = saved.columnWidths
       this.graphScopeAll = saved.graphScopeAll
@@ -212,6 +224,7 @@ export const useUiStore = defineStore('ui', {
       this.remoteAvatars = saved.remoteAvatars
       setRemoteAvatarsEnabled(saved.remoteAvatars)
       this.autoFetchIntervalSec = saved.autoFetchIntervalSec
+      this.pullDefault = saved.pullDefault
       this.keybindings = saved.keybindings ? sanitizeKeymap(saved.keybindings) : defaultKeymap()
       syncThemePreference(this.theme, this.customTheme)
       void applyFontScale(this.fontScale)
@@ -235,6 +248,7 @@ export const useUiStore = defineStore('ui', {
           rightCollapsed: this.rightCollapsed,
           sections: this.sections,
           visibleSections: this.visibleSections,
+          statusBarItems: this.statusBarItems,
           columns: this.columns,
           columnWidths: this.columnWidths,
           graphScopeAll: this.graphScopeAll,
@@ -257,6 +271,7 @@ export const useUiStore = defineStore('ui', {
           signCommit: this.signCommit,
           remoteAvatars: this.remoteAvatars,
           autoFetchIntervalSec: this.autoFetchIntervalSec,
+          pullDefault: this.pullDefault,
           keybindings: this.keybindings,
         }),
       )
@@ -342,6 +357,12 @@ export const useUiStore = defineStore('ui', {
     },
     setSectionVisible(key: string, visible: boolean): void {
       this.visibleSections = { ...this.visibleSections, [key]: visible }
+    },
+    isStatusBarItemVisible(key: StatusBarItemKey): boolean {
+      return this.statusBarItems[key] ?? DEFAULT_STATUS_BAR_ITEMS[key]
+    },
+    setStatusBarItemVisible(key: StatusBarItemKey, visible: boolean): void {
+      this.statusBarItems = { ...this.statusBarItems, [key]: visible }
     },
     isColumnVisible(key: CommitColumnKey): boolean {
       return this.columns[key] ?? DEFAULT_COLUMNS[key]
@@ -434,6 +455,9 @@ export const useUiStore = defineStore('ui', {
     },
     setAutoFetchIntervalSec(value: number): void {
       this.autoFetchIntervalSec = clampAutoFetchIntervalSec(value)
+    },
+    setPullDefault(value: PullDefault): void {
+      this.pullDefault = sanitizePullDefault(value)
     },
     setFileListView(view: FileListView): void {
       this.fileListView = view

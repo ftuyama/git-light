@@ -205,7 +205,7 @@ const dynamicShortcuts = computed<ShortcutHandler[]>(() => {
   push('commandPalette', () => ui.toggleCommandPalette())
   push('openTerminal', () => terminalStore.toggle())
   push('refresh', () => void repo.runAction({ kind: 'refresh' }))
-  push('pull', () => void repo.runAction({ kind: 'pull' }))
+  push('pull', () => void repo.runPullDefault())
   push('push', () => void repo.runAction({ kind: 'push' }))
   push('undo', () => { if (repo.canUndo) void repo.runAction({ kind: 'undo' }) })
   push('redo', () => { if (repo.canRedo) void repo.runAction({ kind: 'redo' }) })

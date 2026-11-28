@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Copy, ExternalLink, FileX, FolderOpen, GitMerge, History, Minus, Plus, RotateCcw } from '@lucide/vue'
+import { Archive, Copy, ExternalLink, EyeOff, FileCode, FileDiff, FileX, FolderOpen, GitMerge, History, Minus, Plus, RotateCcw, Trash2, UserRound } from '@lucide/vue'
+import { save } from '@tauri-apps/plugin-dialog'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
 import { cn } from '@/lib/utils'
@@ -15,7 +16,13 @@ import { useSelectionStore } from '@/stores/selection'
 import { useToastStore } from '@/stores/toast'
 
 const props = withDefaults(
-  defineProps<{ file: WorkingTreeFile; readonly?: boolean; view?: FileListView }>(),
+  defineProps<{
+    file: WorkingTreeFile
+    readonly?: boolean
+    view?: FileListView
+    /** Visible rows in display order, used for Shift-click range selection. */
+    orderedFiles?: WorkingTreeFile[]
+  }>(),
   { view: 'path' },
 )
 const repo = useRepositoryStore()
@@ -25,9 +32,24 @@ const toast = useToastStore()
 const { t } = useI18n()
 
 const meta = computed(() => STATUS_META[props.file.status])
+/** Row that owns the open diff (also drives scroll-into-view in the lists). */
 const selected = computed(
   () => diffStore.selectedFilePath === props.file.path && diffStore.selectedFileStaged === props.file.staged,
 )
+const isSelected = computed(() =>
+  props.readonly ? selected.value : diffStore.isFileSelected(props.file),
+)
+const batchActions = computed(() => {
+  if (props.readonly || !isSelected.value) return null
+  const files = diffStore.selectedFiles
+  if (files.length < 2) return null
+  return {
+    count: files.length,
+    stageable: files.filter((f) => !f.staged && f.status !== 'conflicted'),
+    unstageable: files.filter((f) => f.staged),
+    discardable: files.filter((f) => f.status !== 'conflicted'),
+  }
+})
 const hasDiffStats = computed(() => props.file.additions > 0 || props.file.deletions > 0)
 const diffStatsTitle = computed(
   () => `+${props.file.additions} −${props.file.deletions}`,
@@ -39,13 +61,25 @@ const menu = computed<MenuItem[]>(() => {
     icon: History,
     onSelect: () => void diffStore.openFileHistory(props.file.path),
   }
+  const blameItem: MenuItem = {
+    label: t('workingTree.fileMenu.fileBlame'),
+    icon: UserRound,
+    onSelect: () => diffStore.openFileBlame(props.file.path, { staged: props.file.staged }),
+  }
+  const openFileItem: MenuItem = {
+    label: t('workingTree.fileMenu.openFile'),
+    icon: FileCode,
+    onSelect: openFile,
+  }
 
   if (props.readonly) {
     const items: MenuItem[] = [
+      openFileItem,
       { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
       { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
       { label: t('workingTree.fileMenu.viewDiff'), icon: ExternalLink, onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }) },
       historyItem,
+      blameItem,
     ]
     if (selection.selectedSha) {
       items.push({
@@ -79,6 +113,7 @@ const menu = computed<MenuItem[]>(() => {
         onSelect: () => void repo.markConflictResolved(props.file.path),
       },
       { separator: true },
+      openFileItem,
       { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
       { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
       {
@@ -88,6 +123,61 @@ const menu = computed<MenuItem[]>(() => {
       },
     ]
   }
+  const batch = batchActions.value
+  if (batch) {
+    const items: MenuItem[] = []
+    if (batch.stageable.length) {
+      items.push({
+        label: t('workingTree.actions.stageSelected', { count: batch.stageable.length }),
+        onSelect: () => void repo.stageSelectedFiles(),
+      })
+    }
+    if (batch.unstageable.length) {
+      items.push({
+        label: t('workingTree.actions.unstageSelected', { count: batch.unstageable.length }),
+        onSelect: () => void repo.unstageSelectedFiles(),
+      })
+    }
+    if (batch.discardable.length) {
+      items.push({
+        label: t('workingTree.actions.discardSelected', { count: batch.discardable.length }),
+        icon: FileX,
+        danger: true,
+        onSelect: () => void repo.discardSelectedFiles(),
+      })
+    }
+    items.push({ separator: true })
+    items.push(
+      { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
+      { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
+      {
+        label: t('workingTree.fileMenu.viewDiff'),
+        icon: ExternalLink,
+        onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }),
+      },
+      historyItem,
+    )
+    return items
+  }
+  const ignoreItems: MenuItem[] = [
+    {
+      label: t('workingTree.fileMenu.ignoreFile', { name: props.file.fileName }),
+      onSelect: () => ignorePath('file'),
+    },
+  ]
+  if (props.file.directory) {
+    ignoreItems.push({
+      label: t('workingTree.fileMenu.ignoreFolder', { folder: props.file.directory }),
+      onSelect: () => ignorePath('folder'),
+    })
+  }
+  if (extension.value) {
+    ignoreItems.push({
+      label: t('workingTree.fileMenu.ignoreExtension', { extension: `.${extension.value}` }),
+      onSelect: () => ignorePath('extension'),
+    })
+  }
+
   return [
     {
       label: t(props.file.staged ? 'workingTree.fileMenu.unstage' : 'workingTree.fileMenu.stage'),
@@ -100,6 +190,21 @@ const menu = computed<MenuItem[]>(() => {
       onSelect: () => void repo.runAction({ kind: 'discard-file', target: props.file.path }),
     },
     { separator: true },
+    {
+      label: t('workingTree.fileMenu.ignore'),
+      icon: EyeOff,
+      children: ignoreItems,
+    },
+    {
+      label: t('workingTree.fileMenu.stashFile'),
+      icon: Archive,
+      onSelect: stashFile,
+    },
+    { separator: true },
+    historyItem,
+    blameItem,
+    { separator: true },
+    openFileItem,
     { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
     { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
     {
@@ -107,13 +212,43 @@ const menu = computed<MenuItem[]>(() => {
       icon: ExternalLink,
       onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }),
     },
-    historyItem,
+    { separator: true },
+    {
+      label: t('workingTree.fileMenu.createPatch'),
+      icon: FileDiff,
+      onSelect: createPatch,
+    },
+    {
+      label: t('workingTree.fileMenu.deleteFile'),
+      icon: Trash2,
+      danger: true,
+      onSelect: deleteFile,
+    },
   ]
+})
+
+const extension = computed(() => {
+  const dot = props.file.fileName.lastIndexOf('.')
+  return dot > 0 ? props.file.fileName.slice(dot + 1) : ''
 })
 
 /** Focus the row so arrow keys can walk the list without leaving it. */
 function onRowClick(event: MouseEvent): void {
   if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus()
+  if (!props.readonly && (event.metaKey || event.ctrlKey)) {
+    diffStore.toggleFileSelection(props.file.path, props.file.staged)
+    return
+  }
+  if (!props.readonly && event.shiftKey && props.orderedFiles) {
+    diffStore.selectFileRange(props.file.path, props.file.staged, props.orderedFiles)
+    return
+  }
+  diffStore.selectFile(props.file.path, { staged: props.file.staged })
+}
+
+/** Right-clicking outside the current selection selects the row before its menu opens. */
+function onRowContextMenu(): void {
+  if (props.readonly || isSelected.value) return
   diffStore.selectFile(props.file.path, { staged: props.file.staged })
 }
 
@@ -129,17 +264,47 @@ function copyPath(): void {
   void navigator.clipboard?.writeText(props.file.path)
   toast.push(t('workingTree.fileMenu.pathCopied'), 'info')
 }
+
+function openFile(): void {
+  void repo.runAction({ kind: 'open-file', target: props.file.path })
+}
+
+function ignorePath(scope: 'file' | 'folder' | 'extension'): void {
+  void repo.runAction({ kind: 'ignore-file', target: props.file.path, meta: { scope } })
+}
+
+function stashFile(): void {
+  void repo.runAction({ kind: 'stash-file', target: props.file.path })
+}
+
+async function createPatch(): Promise<void> {
+  const destination = await save({
+    defaultPath: `${props.file.fileName}.patch`,
+    filters: [{ name: 'Patch', extensions: ['patch'] }],
+  })
+  if (!destination) return
+  await repo.runAction({
+    kind: 'create-patch',
+    target: props.file.path,
+    meta: { savePath: destination },
+  })
+}
+
+function deleteFile(): void {
+  void repo.runAction({ kind: 'delete-file', target: props.file.path })
+}
 </script>
 
 <template>
   <ContextMenu :items="menu">
     <div
       class="group/file flex h-7 cursor-pointer items-center gap-2 rounded-md px-2 transition-colors outline-none hover:bg-[var(--color-hover)]"
-      :class="cn(selected && 'bg-[var(--color-accent-soft)]')"
+      :class="cn(isSelected && 'bg-[var(--color-accent-soft)]')"
       tabindex="-1"
       :data-file-row-id="file.id"
       :data-file-selected="selected ? 'true' : undefined"
       @click="onRowClick"
+      @contextmenu="onRowContextMenu"
     >
       <span
         class="flex size-4 shrink-0 items-center justify-center"
@@ -185,7 +350,7 @@ function copyPath(): void {
         type="button"
         class="focus-ring ml-auto shrink-0 rounded p-1 opacity-0 transition-opacity group-hover/file:opacity-100"
         :class="cn(
-          selected && 'opacity-100',
+          isSelected && 'opacity-100',
           file.staged
             ? 'text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]'
             : 'text-[var(--color-success)] hover:bg-[var(--color-success)]/10',

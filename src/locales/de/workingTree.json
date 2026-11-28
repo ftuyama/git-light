@@ -9,7 +9,15 @@
   "actions": {
     "discardAll": "Alle Änderungen verwerfen",
     "stageAll": "Alle stagen",
-    "unstageAll": "Alle unstagen"
+    "unstageAll": "Alle unstagen",
+    "stageSelected": "Ausgewählte stagen ({count})",
+    "unstageSelected": "Ausgewählte unstagen ({count})",
+    "discardSelected": "Ausgewählte verwerfen ({count})",
+    "stage": "Stagen",
+    "unstage": "Unstagen",
+    "discard": "Verwerfen",
+    "clearSelection": "Auswahl aufheben",
+    "selectedCount": "{count} ausgewählt"
   },
   "state": {
     "loadingFiles": "Dateien werden geladen…",
@@ -67,6 +75,15 @@
     "stage": "Änderungen stagen",
     "unstage": "Änderungen unstagen",
     "discard": "Änderungen verwerfen",
+    "ignore": "Ignorieren",
+    "ignoreFile": "'{name}' ignorieren",
+    "ignoreFolder": "Alle Dateien in '{folder}/'",
+    "ignoreExtension": "Alle Dateien mit der Erweiterung '{extension}'",
+    "stashFile": "Datei stashen",
+    "fileBlame": "Datei-Blame",
+    "openFile": "Datei öffnen",
+    "createPatch": "Patch erstellen…",
+    "deleteFile": "Datei löschen",
     "stageFile": "Datei stagen",
     "unstageFile": "Datei unstagen"
   },

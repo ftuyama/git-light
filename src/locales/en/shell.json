@@ -130,6 +130,12 @@
     "pull": "Pull",
     "push": "Push",
     "fetch": "Fetch",
+    "pullModeHint": "Select a default pull/fetch operation to execute when clicking this button",
+    "setAsDefault": "Set as default",
+    "pullFf": "Pull (fast-forward if possible)",
+    "pullFfOnly": "Pull (fast-forward only)",
+    "pullRebase": "Pull (rebase)",
+    "pullOptions": "Pull options",
     "moreRemote": "More remote actions",
     "stash": "Stash",
     "popStash": "Pop Stash",
@@ -212,6 +218,7 @@
     "describe": {
       "forcePush": "Are you sure you want to run {action}{target}? Uses --force-with-lease to protect unpulled remote work. This cannot be undone.",
       "discard": "Are you sure you want to run {action}{target}? Working-tree changes will be lost permanently and cannot be undone.",
+      "deleteFile": "Are you sure you want to delete{target}? The file will be removed from disk and cannot be recovered.",
       "dropStash": "Are you sure you want to drop stash{target}? The stash entry will be permanently deleted and cannot be undone.",
       "resetHard": "Are you sure you want to run reset-hard{target}? Working-tree changes will be lost. HEAD can be restored with Undo.",
       "fallback": "Are you sure you want to run {action}{target}? This cannot be undone."
