@@ -147,6 +147,10 @@ export const gitActions = {
 
     const toast = useToastStore()
     const switchingBranch = isBranchSwitchAction(action.kind)
+    // Git emits HEAD/index events while the action runs; pause watcher-driven
+    // refreshes for the whole action and let the post-action refresh below
+    // paint the final state once.
+    suppressWatcherRefresh()
     this.busyAction = action.kind
     this.operation = labelForOperation(action)
     this.branchSwitching = switchingBranch
@@ -178,8 +182,10 @@ export const gitActions = {
     const toastMessage = hint ? `${result.message} — ${hint}` : result.message
     toast.push(toastMessage, result.ok ? 'success' : 'error')
     useGitOutputStore().log(this.repository?.path, action, result)
+    // Git may still deliver debounced events from the action; keep the
+    // watcher quiet until the refresh below has painted the final state.
+    suppressWatcherRefresh()
     if (result.ok) {
-      suppressWatcherRefresh()
       this.refreshing = true
       try {
         await this.refreshSnapshot(scopesForAction(action.kind))

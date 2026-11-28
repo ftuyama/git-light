@@ -7,14 +7,13 @@ let pendingRefreshScopes: SnapshotScope[] | undefined
 let pendingFullRefresh = false
 let suppressWatcherUntil = 0
 
-/** Skip watcher-driven status-only refreshes briefly after an in-app git action. */
-export function suppressWatcherRefresh(ms = 500): void {
+/** Skip watcher-driven refreshes briefly after an in-app git action. */
+export function suppressWatcherRefresh(ms = 1500): void {
   suppressWatcherUntil = Date.now() + ms
 }
 
-function isWatcherRefreshSuppressed(scopes?: SnapshotScope[]): boolean {
-  if (Date.now() >= suppressWatcherUntil) return false
-  return scopes?.length === 1 && scopes[0] === 'status'
+function isWatcherRefreshSuppressed(): boolean {
+  return Date.now() < suppressWatcherUntil
 }
 
 export function graphSnapshotOptions(
@@ -32,7 +31,7 @@ export function scheduleSnapshotRefresh(
   refresh: (scopes?: SnapshotScope[]) => Promise<void>,
   scopes?: SnapshotScope[],
 ): void {
-  if (isWatcherRefreshSuppressed(scopes)) return
+  if (isWatcherRefreshSuppressed()) return
   if (refreshTimer) clearTimeout(refreshTimer)
   if (scopes === undefined) {
     pendingFullRefresh = true

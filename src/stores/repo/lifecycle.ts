@@ -16,6 +16,7 @@ import { isAutoFetchInFlight } from './gitActions'
 import { useRepoTabsStore } from '@/stores/repoTabs'
 import { applyCachedTabState, useRepoTabCacheStore, type CachedTabState } from '@/stores/repoTabCache'
 import { markBackendRepoPending, whenBackendRepoReady } from '@/lib/tauri/backendGate'
+import { onWindowFocus } from '@/lib/tauri/windowFocus'
 import { syncGithubAuthors } from '@/lib/githubAvatarSync'
 import type { RepositoryState } from './types'
 import { sameRepoPath } from '@/lib/git/repoPath'
@@ -45,6 +46,7 @@ type LifecycleStore = RepositoryState & {
 
 let changeUnsub: (() => void) | null = null
 let progressUnsub: (() => void) | null = null
+let focusUnsub: (() => void) | null = null
 
 /**
  * Monotonic token for "which repository switch is the newest". The backend
@@ -180,6 +182,7 @@ export const lifecycleActions = {
     this.recentRepos = await gitService.recentRepos()
     changeUnsub?.()
     progressUnsub?.()
+    focusUnsub?.()
     changeUnsub = gitService.onRepositoryChanged((event) => {
       // The backend watches exactly one repo. A stale watcher (tab preloads,
       // re-points that are still settling) can emit events for another
@@ -187,7 +190,18 @@ export const lifecycleActions = {
       if (this.repository && event.path && !sameRepoPath(event.path, this.repository.path)) {
         return
       }
+      // In-app git actions already refresh once when they finish; their
+      // HEAD/index events would otherwise paint the intermediate state.
+      if (this.busyAction || this.refreshing) return
       scheduleSnapshotRefresh((scopes) => this.refreshSnapshot(scopes), event.scopes)
+    })
+    focusUnsub = onWindowFocus(() => {
+      if (!this.repository || this.busyAction || this.refreshing || this.loading) return
+      // FSEvents can coalesce/drop events while the app is in the background.
+      scheduleSnapshotRefresh(
+        (scopes) => this.refreshSnapshot(scopes),
+        ['commits', 'branches', 'status'],
+      )
     })
     progressUnsub = gitService.onProgress((progress) => this.onProgress(progress))
   },
