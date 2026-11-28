@@ -259,6 +259,14 @@ fn parse_range(s: &str) -> Option<(u32, u32)> {
     Some((start, count))
 }
 
+/// `git blame` wraps the author email in angle brackets: `<user@example.com>`.
+fn strip_angle_brackets(value: &str) -> &str {
+    value
+        .strip_prefix('<')
+        .and_then(|rest| rest.strip_suffix('>'))
+        .unwrap_or(value)
+}
+
 /// Parses `git blame --line-porcelain` (mirrors `blameParser`).
 pub fn parse_blame_porcelain(stdout: &str) -> Vec<WireBlameLine> {
     let mut lines = Vec::new();
@@ -288,7 +296,7 @@ pub fn parse_blame_porcelain(stdout: &str) -> Vec<WireBlameLine> {
             if let Some(rest) = line.strip_prefix("author ") {
                 author = rest.to_string();
             } else if let Some(rest) = line.strip_prefix("author-mail ") {
-                author_email = rest.to_string();
+                author_email = strip_angle_brackets(rest.trim()).to_string();
             } else if let Some(rest) = line.strip_prefix("author-time ") {
                 author_time = rest.trim().parse().unwrap_or(0);
             } else if let Some(rest) = line.strip_prefix("summary ") {
@@ -1133,6 +1141,7 @@ mod tests {
         assert_eq!(lines[0].line_number, 1);
         assert_eq!(lines[0].short_sha, "abc1234");
         assert_eq!(lines[0].author, "Ada");
+        assert_eq!(lines[0].author_email, "ada@x");
         assert_eq!(lines[0].content, "line one");
     }
 
