@@ -105,6 +105,17 @@ function cachedLogin(entry: AvatarCacheEntry | undefined): string | null {
 }
 
 /**
+ * Device pixels needed to render an avatar sharply. Sources cap their own
+ * response size, so a CSS-pixel size would look blurry on Retina displays.
+ */
+export function avatarRequestSize(
+  cssSize: number,
+  ratio = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1,
+): number {
+  return Math.round(cssSize * Math.max(1, ratio))
+}
+
+/**
  * Resolve the best avatar URL for a commit author, in GitKraken-like order:
  * explicit provider URL → GitHub login → Gravatar → none (initials).
  */

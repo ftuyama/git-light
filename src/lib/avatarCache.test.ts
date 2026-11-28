@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { githubAvatarUrlForUsername, githubAvatarUrl, gravatarUrl } from '@shared/git/avatar'
 import {
   avatarCacheVersion,
+  avatarRequestSize,
   clearAvatarCache,
   clearAvatarCacheForTests,
   markAvatarSourceMissing,
@@ -120,6 +121,22 @@ describe('avatar source failures', () => {
 
     vi.setSystemTime(new Date('2026-01-09T00:00:00Z'))
     expect(resolveAuthorAvatarUrl(OTHER_EMAIL, '', 40)).toBe(gravatarUrl(OTHER_EMAIL, 40))
+  })
+})
+
+describe('avatarRequestSize', () => {
+  it('scales CSS pixels by the device pixel ratio', () => {
+    expect(avatarRequestSize(18, 2)).toBe(36)
+    expect(avatarRequestSize(22, 1.5)).toBe(33)
+  })
+
+  it('never downsizes below the CSS size', () => {
+    expect(avatarRequestSize(20, 1)).toBe(20)
+    expect(avatarRequestSize(20, 0.75)).toBe(20)
+  })
+
+  it('defaults to the current device pixel ratio', () => {
+    expect(avatarRequestSize(18)).toBe(18 * Math.max(1, globalThis.devicePixelRatio || 1))
   })
 })
 

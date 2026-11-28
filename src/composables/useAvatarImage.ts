@@ -1,6 +1,7 @@
 import { ref, watch, type MaybeRefOrGetter, toValue } from 'vue'
 import {
   avatarCacheVersion,
+  avatarRequestSize,
   markAvatarSourceMissing,
   resolveAuthorAvatarUrl,
 } from '@/lib/avatarCache'
@@ -18,7 +19,7 @@ export function useAvatarImage(
       resolvedUrl.value = resolveAuthorAvatarUrl(
         toValue(email),
         toValue(avatarUrl),
-        toValue(size),
+        avatarRequestSize(toValue(size)),
       )
     },
     { immediate: true },
