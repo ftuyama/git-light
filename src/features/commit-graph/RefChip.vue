@@ -173,7 +173,7 @@ onUnmounted(() => {
           v-if="showLocalIcon && worktree"
           :size="12"
           class="opacity-90"
-          :aria-label="$t('common.checkedOutInWorktree', { path: worktree.path })"
+          :aria-label="$t('common.labels.checkedOutInWorktree', { path: worktree.path })"
         />
         <Monitor v-else-if="showLocalIcon" :size="12" class="opacity-90" />
         <RemoteProviderIcon
@@ -185,38 +185,40 @@ onUnmounted(() => {
         <Cloud v-else-if="showRemoteIcon" :size="12" class="opacity-90" />
       </span>
     </span>
-  </span>
 
-  <Teleport to="body">
-    <span
-      v-if="expanded"
-      class="pointer-events-none fixed z-40 inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 text-[12px] font-medium drop-shadow-md transition-[color,background-color,border-color,box-shadow] duration-150 ease-out select-none"
-      :style="{
-        ...chipStyle,
-        top: `${anchorRect.top}px`,
-        left: `${anchorRect.left}px`,
-        height: `${anchorRect.height}px`,
-      }"
-    >
-      <Check v-if="isCurrent" :size="12" class="shrink-0" />
-      <TagIcon v-if="showTagIcon" :size="12" class="shrink-0 opacity-90" />
-      <span :class="isCurrent ? 'font-semibold' : 'font-medium'">{{ label }}</span>
-      <span v-if="showLocalIcon || showRemoteIcon" class="ml-auto flex shrink-0 items-center gap-1">
-        <TreePine
-          v-if="showLocalIcon && worktree"
-          :size="12"
-          class="opacity-90"
-          :aria-label="$t('common.checkedOutInWorktree', { path: worktree.path })"
-        />
-        <Monitor v-else-if="showLocalIcon" :size="12" class="opacity-90" />
-        <RemoteProviderIcon
-          v-if="showRemoteIcon && remoteIcon"
-          :provider="remoteIcon"
-          :size="12"
-          class="opacity-90"
-        />
-        <Cloud v-else-if="showRemoteIcon" :size="12" class="opacity-90" />
+    <!-- Teleport stays inside the root so the chip remains single-root and
+         still inherits classes from callers (e.g. `shrink-0 overflow-hidden`). -->
+    <Teleport to="body">
+      <span
+        v-if="expanded"
+        class="pointer-events-none fixed z-40 inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 text-[12px] font-medium drop-shadow-md transition-[color,background-color,border-color,box-shadow] duration-150 ease-out select-none"
+        :style="{
+          ...chipStyle,
+          top: `${anchorRect.top}px`,
+          left: `${anchorRect.left}px`,
+          height: `${anchorRect.height}px`,
+        }"
+      >
+        <Check v-if="isCurrent" :size="12" class="shrink-0" />
+        <TagIcon v-if="showTagIcon" :size="12" class="shrink-0 opacity-90" />
+        <span :class="isCurrent ? 'font-semibold' : 'font-medium'">{{ label }}</span>
+        <span v-if="showLocalIcon || showRemoteIcon" class="ml-auto flex shrink-0 items-center gap-1">
+          <TreePine
+            v-if="showLocalIcon && worktree"
+            :size="12"
+            class="opacity-90"
+            :aria-label="$t('common.labels.checkedOutInWorktree', { path: worktree.path })"
+          />
+          <Monitor v-else-if="showLocalIcon" :size="12" class="opacity-90" />
+          <RemoteProviderIcon
+            v-if="showRemoteIcon && remoteIcon"
+            :provider="remoteIcon"
+            :size="12"
+            class="opacity-90"
+          />
+          <Cloud v-else-if="showRemoteIcon" :size="12" class="opacity-90" />
+        </span>
       </span>
-    </span>
-  </Teleport>
+    </Teleport>
+  </span>
 </template>
