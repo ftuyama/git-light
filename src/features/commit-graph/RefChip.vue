@@ -173,7 +173,7 @@ onUnmounted(() => {
           v-if="showLocalIcon && worktree"
           :size="12"
           class="opacity-90"
-          :aria-label="`Checked out in worktree ${worktree.path}`"
+          :aria-label="$t('common.checkedOutInWorktree', { path: worktree.path })"
         />
         <Monitor v-else-if="showLocalIcon" :size="12" class="opacity-90" />
         <RemoteProviderIcon
@@ -206,7 +206,7 @@ onUnmounted(() => {
           v-if="showLocalIcon && worktree"
           :size="12"
           class="opacity-90"
-          :aria-label="`Checked out in worktree ${worktree.path}`"
+          :aria-label="$t('common.checkedOutInWorktree', { path: worktree.path })"
         />
         <Monitor v-else-if="showLocalIcon" :size="12" class="opacity-90" />
         <RemoteProviderIcon

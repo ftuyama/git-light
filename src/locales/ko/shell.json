@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "{path} 경로를 열지 못했습니다.",
     "invalidPath": "잘못된 경로입니다.",
+    "favoriteFailed": "즐겨찾기를 저장하지 못했습니다.",
     "refreshed": "리포지토리를 새로 고쳤습니다",
     "noCommit": "브랜치를 만들 커밋이 없습니다",
     "operationInProgress": "진행 중인 작업을 먼저 끝내세요",

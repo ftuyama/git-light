@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "{path}を開けませんでした。",
     "invalidPath": "パスが無効です。",
+    "favoriteFailed": "お気に入りを保存できませんでした。",
     "refreshed": "リポジトリを更新しました",
     "noCommit": "ブランチを作成するコミットがありません",
     "operationInProgress": "先に現在の操作を完了してください",

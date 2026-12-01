@@ -277,7 +277,9 @@ export class TauriGitService implements GitService {
       options: toSnapshotOptions(scopes, options),
     })) as Parameters<typeof wireSnapshotToRepositoryData>[0]
     const data = wireSnapshotToRepositoryData(snapshot)
-    this.page = data.page
+    // A scoped refresh (e.g. status only) carries an empty page; keeping it
+    // would make the commit pagination believe the history is exhausted.
+    if (!scopes || scopes.includes('commits')) this.page = data.page
     return data
   }
 

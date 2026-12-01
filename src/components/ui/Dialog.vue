@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { X } from '@lucide/vue'
 import Button from './Button.vue'
 
@@ -14,18 +14,49 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
-const inputRef = ref<HTMLInputElement>()
+const panelRef = ref<HTMLElement>()
+
+function focusables(): HTMLElement[] {
+  const panel = panelRef.value
+  if (!panel) return []
+  return Array.from(
+    panel.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  )
+}
 
 watch(
   () => props.open,
-  (open) => {
-    if (open) setTimeout(() => inputRef.value?.focus(), 0)
+  async (open) => {
+    if (!open) return
+    await nextTick()
+    // Prefer the text field: a prompt should be editable as soon as it opens.
+    const target =
+      panelRef.value?.querySelector<HTMLElement>('input, textarea, select') ??
+      focusables()[0]
+    target?.focus()
   },
 )
 
 function onKeydown(event: KeyboardEvent): void {
-  if (!props.open || event.key !== 'Escape') return
-  emit('cancel')
+  if (!props.open) return
+  if (event.key === 'Escape') {
+    emit('cancel')
+    return
+  }
+  if (event.key !== 'Tab') return
+  const items = focusables()
+  if (items.length === 0) return
+  const first = items[0]!
+  const last = items[items.length - 1]!
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 onMounted(() => document.addEventListener('keydown', onKeydown))
@@ -40,6 +71,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
       @click.self="emit('cancel')"
     >
       <div
+        ref="panelRef"
         class="w-full max-w-md rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-panel)] shadow-2xl"
         role="dialog"
         aria-modal="true"

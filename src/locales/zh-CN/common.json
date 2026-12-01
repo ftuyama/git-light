@@ -36,6 +36,7 @@
     "remote": "远程",
     "stash": "贮藏",
     "worktree": "工作树",
+    "checkedOutInWorktree": "已在工作树中检出：{path}",
     "changes": "更改",
     "conflict": "冲突",
     "file": "文件",

@@ -48,6 +48,7 @@ function toCachedEntry(data: RepositoryData, page: CommitPageInfo): CachedTabSta
     commitMessage: '',
     commitDescription: '',
     amend: false,
+    preAmendDraft: null,
     savedAt: Date.now(),
   }
 }

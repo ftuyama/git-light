@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "无法打开 {path}。",
     "invalidPath": "路径无效。",
+    "favoriteFailed": "无法保存收藏。",
     "refreshed": "仓库已刷新",
     "noCommit": "没有可用于创建分支的提交",
     "operationInProgress": "请先完成当前操作",

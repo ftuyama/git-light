@@ -484,24 +484,23 @@ export const lifecycleActions = {
       result = await perfAsync('switch: git_open_repo', () => opening)
     } catch (err) {
       console.error('[git-light] open repository failed:', err)
-      this.loading = false
       // The ticket names this open, so a superseded or failed open drops its own
       // skeleton instead of leaving the tab the user moved on to covered.
       if (skeleton !== null) clearSkeleton(this, skeleton)
       // A newer switch is in charge of the UI; stay quiet.
       if (switchToken !== token) return false
+      this.loading = false
       if (!options?.silent) toast.push(translate('shell.toasts.couldNotOpen', { path }), 'error')
+      return false
+    }
+    if (switchToken !== token) {
+      if (skeleton !== null) clearSkeleton(this, skeleton)
       return false
     }
     this.loading = false
     if (!result.ok || !result.data) {
       if (skeleton !== null) clearSkeleton(this, skeleton)
-      if (switchToken !== token) return false
       if (!options?.silent) toast.push(result.message, 'error')
-      return false
-    }
-    if (switchToken !== token) {
-      if (skeleton !== null) clearSkeleton(this, skeleton)
       return false
     }
     const data = result.data
@@ -693,7 +692,11 @@ export const lifecycleActions = {
       // branches and the repo name itself would leak into this tab. Discard
       // it and re-point the backend so the next refresh targets the view.
       if (!sameRepoPath(data.repository?.path, targetPath)) {
-        if (switchToken === token) void this.activateBackend(targetPath)
+        // Only re-point the backend if this response still belongs to the
+        // repository on screen; a switch may have landed while we awaited.
+        if (switchToken === token && sameRepoPath(this.repository?.path, targetPath)) {
+          void this.activateBackend(targetPath)
+        }
         return
       }
       const full = !scopes || scopes.length === 0
@@ -760,7 +763,12 @@ export const lifecycleActions = {
       const existing = new Set(this.commits.map((c) => c.sha))
       const newCommits = result.commits.filter((c) => !existing.has(c.sha))
       if (newCommits.length === 0) {
-        this.commitPage = { ...this.commitPage, hasMore: false }
+        // Duplicates happen when `skip` drifts (new commits at the top).
+        // Advance the cursor instead of claiming the history ended.
+        const advanced = Boolean(result.page.oldestSha) && result.page.oldestSha !== oldestSha
+        this.commitPage = advanced
+          ? result.page
+          : { ...this.commitPage, hasMore: false }
         return
       }
       const prevCommits = this.commits

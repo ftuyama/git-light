@@ -8,7 +8,7 @@ use crate::git::{
 };
 use crate::refs::parse_numstat;
 
-pub const REBASE_LOG_FORMAT: &str = "%H\x1f%h\x1f%s\x1f%an\x1f%at\x1e";
+pub const REBASE_LOG_FORMAT: &str = "%H%x00%h%x00%s%x00%an%x00%at%x00%x00";
 
 const EXTENSION_MAP: &[(&str, &str)] = &[
     ("ts", "typescript"),
@@ -112,6 +112,10 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
         hunks: Vec::new(),
         additions: 0,
         deletions: 0,
+        new_file: false,
+        deleted_file: false,
+        file_mode: 0,
+        crlf: false,
     };
     if raw.trim().is_empty() {
         return empty();
@@ -130,9 +134,18 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
     let mut current: Option<DiffHunk> = None;
     let mut old_line: u32 = 0;
     let mut new_line: u32 = 0;
+    // Remaining body lines announced by the current hunk header. They are the
+    // authority on where a hunk ends: a body line can itself start with
+    // `--- `/`+++ ` (e.g. deleting a `-- comment`), which is not a file header.
+    let mut old_left: u32 = 0;
+    let mut new_left: u32 = 0;
     let mut additions: u32 = 0;
     let mut deletions: u32 = 0;
     let mut old_path: Option<String> = None;
+    let mut new_file = false;
+    let mut deleted_file = false;
+    let mut file_mode: u32 = 0;
+    let mut crlf = false;
 
     let line_entry =
         |t: DiffLineType, content: String, old: Option<u32>, new: Option<u32>| DiffLine {
@@ -143,17 +156,18 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
         };
 
     for (idx, raw_line) in lines.iter().enumerate() {
+        if raw_line.ends_with('\r') {
+            crlf = true;
+        }
         let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
         let is_last = idx == lines.len() - 1;
-        if line.starts_with("+++ ") {
-            continue;
-        }
-        if let Some(stripped) = line.strip_prefix("--- ") {
-            let p = stripped.trim();
-            if let Some(rest) = p.strip_prefix("a/") {
-                old_path = Some(rest.to_string());
-            } else if p != "/dev/null" {
-                old_path = Some(p.to_string());
+
+        // `\ No newline at end of file` annotates the previous body line and
+        // never consumes a hunk line.
+        if line.starts_with('\\') {
+            if let Some(hunk) = current.as_mut() {
+                hunk.lines
+                    .push(line_entry(DiffLineType::Meta, line.to_string(), None, None));
             }
             continue;
         }
@@ -163,6 +177,8 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
             }
             old_line = o_start;
             new_line = n_start;
+            old_left = o_lines;
+            new_left = n_lines;
             current = Some(DiffHunk {
                 header: line.to_string(),
                 old_start: o_start,
@@ -173,46 +189,93 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
             });
             continue;
         }
+
+        let in_hunk = current.is_some() && (old_left > 0 || new_left > 0);
+        if in_hunk {
+            let Some(hunk) = current.as_mut() else {
+                continue;
+            };
+            if let Some(content) = line.strip_prefix('+') {
+                let n = new_line;
+                new_line += 1;
+                new_left = new_left.saturating_sub(1);
+                hunk.lines.push(line_entry(
+                    DiffLineType::Add,
+                    content.to_string(),
+                    None,
+                    Some(n),
+                ));
+                additions += 1;
+            } else if let Some(content) = line.strip_prefix('-') {
+                let n = old_line;
+                old_line += 1;
+                old_left = old_left.saturating_sub(1);
+                hunk.lines.push(line_entry(
+                    DiffLineType::Del,
+                    content.to_string(),
+                    Some(n),
+                    None,
+                ));
+                deletions += 1;
+            } else if let Some(content) = line.strip_prefix(' ') {
+                let (o, n) = (old_line, new_line);
+                old_line += 1;
+                new_line += 1;
+                old_left = old_left.saturating_sub(1);
+                new_left = new_left.saturating_sub(1);
+                hunk.lines.push(line_entry(
+                    DiffLineType::Context,
+                    content.to_string(),
+                    Some(o),
+                    Some(n),
+                ));
+            } else if line.is_empty() && !is_last {
+                let (o, n) = (old_line, new_line);
+                old_line += 1;
+                new_line += 1;
+                old_left = old_left.saturating_sub(1);
+                new_left = new_left.saturating_sub(1);
+                hunk.lines.push(line_entry(
+                    DiffLineType::Context,
+                    String::new(),
+                    Some(o),
+                    Some(n),
+                ));
+            }
+            continue;
+        }
+
+        // Outside a hunk: file headers and patch metadata.
+        if let Some(rest) = line.strip_prefix("+++ ") {
+            if rest.trim() == "/dev/null" {
+                deleted_file = true;
+            }
+            continue;
+        }
+        if let Some(stripped) = line.strip_prefix("--- ") {
+            let p = stripped.trim();
+            if p == "/dev/null" {
+                new_file = true;
+            } else if let Some(rest) = p.strip_prefix("a/") {
+                old_path = Some(rest.to_string());
+            } else {
+                old_path = Some(p.to_string());
+            }
+            continue;
+        }
+        if let Some(rest) = line.strip_prefix("new file mode ") {
+            new_file = true;
+            file_mode = rest.trim().parse().unwrap_or(100644);
+            continue;
+        }
+        if let Some(rest) = line.strip_prefix("deleted file mode ") {
+            deleted_file = true;
+            file_mode = rest.trim().parse().unwrap_or(100644);
+            continue;
+        }
         // Combined diff (merge) headers use `@@@`; skip without losing the file.
         if line.starts_with("@@@") {
             continue;
-        }
-        let Some(hunk) = current.as_mut() else {
-            continue;
-        };
-        if line.starts_with('+') && !line.starts_with("+++") {
-            let n = new_line;
-            new_line += 1;
-            hunk.lines.push(line_entry(
-                DiffLineType::Add,
-                line[1..].to_string(),
-                None,
-                Some(n),
-            ));
-            additions += 1;
-        } else if line.starts_with('-') && !line.starts_with("---") {
-            let n = old_line;
-            old_line += 1;
-            hunk.lines.push(line_entry(
-                DiffLineType::Del,
-                line[1..].to_string(),
-                Some(n),
-                None,
-            ));
-            deletions += 1;
-        } else if line.starts_with(' ') || (line.is_empty() && !is_last) {
-            let (o, n) = (old_line, new_line);
-            old_line += 1;
-            new_line += 1;
-            hunk.lines.push(line_entry(
-                DiffLineType::Context,
-                line[1..].to_string(),
-                Some(o),
-                Some(n),
-            ));
-        } else if line.starts_with('\\') {
-            hunk.lines
-                .push(line_entry(DiffLineType::Meta, line.to_string(), None, None));
         }
     }
 
@@ -228,6 +291,10 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
         hunks,
         additions,
         deletions,
+        new_file,
+        deleted_file,
+        file_mode,
+        crlf,
     }
 }
 
@@ -339,7 +406,7 @@ pub fn parse_file_history(stdout: &str) -> Vec<FileHistoryEntry> {
             continue;
         }
         let cleaned = line.strip_suffix('\r').unwrap_or(line);
-        let mut fields = cleaned.split('\x1f');
+        let mut fields = cleaned.split('\x00');
         let (sha, subject, author, at) = (
             fields.next().unwrap_or(""),
             fields.next(),
@@ -389,10 +456,19 @@ pub fn apply_conflict_resolution(
         &block.ours
     };
     let lines: Vec<&str> = content.split('\n').collect();
+    let crlf = content.contains("\r\n");
     let mut out: Vec<&str> = Vec::new();
     out.extend_from_slice(&lines[..block.start_line as usize - 1]);
-    let new_lines: Vec<&str> = replacement.split('\n').collect();
-    out.extend(new_lines);
+    // `parse_conflict_markers` strips `\r`; put it back so a CRLF file stays CRLF.
+    let restored: Vec<String> = if crlf {
+        replacement
+            .split('\n')
+            .map(|line| format!("{line}\r"))
+            .collect()
+    } else {
+        replacement.split('\n').map(str::to_string).collect()
+    };
+    out.extend(restored.iter().map(String::as_str));
     out.extend_from_slice(&lines[block.end_line as usize..]);
     Ok(out.join("\n"))
 }
@@ -480,12 +556,12 @@ pub fn parse_rebase_commits(stdout: &str) -> Vec<RebaseCommitEntry> {
     if trimmed.is_empty() {
         return commits;
     }
-    for record in trimmed.split('\x1e') {
+    for record in trimmed.split("\x00\x00") {
         let line = record.trim_matches(|c| c == '\r' || c == '\n');
         if line.is_empty() {
             continue;
         }
-        let mut fields = line.split('\x1f');
+        let mut fields = line.split('\x00');
         let (sha, short_sha, subject, author_name, at) = (
             fields.next().unwrap_or(""),
             fields.next().unwrap_or(""),
@@ -749,7 +825,7 @@ pub async fn fetch_file_history(
         &[
             "log",
             "--follow",
-            "--format=%H\x1f%s\x1f%an\x1f%at",
+            "--format=%H%x00%s%x00%an%x00%at",
             "-n",
             &limit_str,
             "--",
@@ -969,26 +1045,49 @@ pub async fn fetch_search(cwd: &Path, req: &SearchFetch) -> Result<SearchResults
         });
     }
     let limit_str = req.limit.to_string();
+    // A hex-looking word is only a SHA if git can resolve it to a commit.
+    // Otherwise `facade` or `dead` would replace the text search with a path
+    // revision and silently return unrelated history.
+    let looks_like_sha =
+        (4..=40).contains(&text.len()) && text.chars().all(|c| c.is_ascii_hexdigit());
+    let is_sha = if looks_like_sha {
+        match git_text(
+            cwd,
+            &["rev-parse", "--verify", &format!("{text}^{{commit}}")],
+        )
+        .await
+        {
+            Ok((true, out, _)) => !out.trim().is_empty(),
+            _ => false,
+        }
+    } else {
+        false
+    };
     let mut args: Vec<String> = vec![
         "log".to_string(),
-        "--format=%H\x1f%s\x1f%an\x1f%at".to_string(),
-        "-n".to_string(),
-        limit_str,
+        "--format=%H%x00%s%x00%an%x00%at".to_string(),
     ];
-    if req.graph_all {
-        args.insert(1, "--all".to_string());
-    }
-    let is_sha = text.len() >= 4 && text.len() <= 40 && text.chars().all(|c| c.is_ascii_hexdigit());
     if is_sha {
+        // `--all` is a union: `log --all -n 40 <sha>` returns the newest
+        // commits of the whole repository instead of the requested one.
+        args.push("-n".to_string());
+        args.push("1".to_string());
         args.push(text.to_string());
-    } else if req.regex {
-        args.push("--extended-regexp".to_string());
-        args.push(format!("--grep={text}"));
     } else {
+        args.push("-n".to_string());
+        args.push(limit_str);
+        if req.graph_all {
+            args.insert(1, "--all".to_string());
+        }
+        if req.regex {
+            args.push("--extended-regexp".to_string());
+        } else {
+            args.push("--fixed-strings".to_string());
+        }
         args.push(format!("--grep={text}"));
-    }
-    if req.author_field {
-        args.push(format!("--author={text}"));
+        if req.author_field {
+            args.push(format!("--author={text}"));
+        }
     }
     let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
     let (_, stdout, _) = git_text(cwd, &arg_refs).await?;
@@ -997,7 +1096,7 @@ pub async fn fetch_search(cwd: &Path, req: &SearchFetch) -> Result<SearchResults
         if line.is_empty() {
             continue;
         }
-        let mut fields = line.split('\x1f');
+        let mut fields = line.split('\x00');
         let (sha, subject, author, at) = (
             fields.next().unwrap_or(""),
             fields.next().unwrap_or(""),
@@ -1134,6 +1233,46 @@ mod tests {
     }
 
     #[test]
+    fn treats_header_like_body_lines_as_content() {
+        // Deleting `-- comment` renders as `--- comment`, which used to be
+        // swallowed as a file header.
+        let raw = "--- a/a.sql\n+++ b/a.sql\n@@ -1,2 +1,1 @@\n--- comment\n select 1;\n";
+        let result = parse_unified_diff("a.sql", raw);
+        assert_eq!(result.hunks.len(), 1);
+        assert_eq!(result.additions, 0);
+        assert_eq!(result.deletions, 1);
+        assert_eq!(result.hunks[0].lines[0].content, "-- comment");
+        assert_eq!(result.old_path.as_deref(), Some("a.sql"));
+    }
+
+    #[test]
+    fn detects_new_and_deleted_files() {
+        let new_raw = "diff --git a/n.txt b/n.txt\nnew file mode 100644\n--- /dev/null\n+++ b/n.txt\n@@ -0,0 +1,2 @@\n+one\n+two\n";
+        let new_file = parse_unified_diff("n.txt", new_raw);
+        assert!(new_file.new_file);
+        assert!(!new_file.deleted_file);
+        assert_eq!(new_file.file_mode, 100644);
+        assert_eq!(new_file.old_path, None);
+
+        let deleted_raw = "diff --git a/d.sh b/d.sh\ndeleted file mode 100755\n--- a/d.sh\n+++ /dev/null\n@@ -1,1 +0,0 @@\n-gone\n";
+        let deleted = parse_unified_diff("d.sh", deleted_raw);
+        assert!(!deleted.new_file);
+        assert!(deleted.deleted_file);
+        assert_eq!(deleted.file_mode, 100755);
+        assert_eq!(deleted.deletions, 1);
+        assert_eq!(deleted.old_path.as_deref(), Some("d.sh"));
+    }
+
+    #[test]
+    fn flags_crlf_diffs_without_leaking_carriage_returns() {
+        let raw = "--- a/win.txt\r\n+++ b/win.txt\r\n@@ -1,1 +1,1 @@\r\n-old\r\n+new\r\n";
+        let result = parse_unified_diff("win.txt", raw);
+        assert!(result.crlf);
+        assert_eq!(result.hunks.len(), 1);
+        assert_eq!(result.hunks[0].lines[1].content, "new");
+    }
+
+    #[test]
     fn parses_blame_porcelain() {
         let raw = "abc1234567 1 1 1\nauthor Ada\nauthor-mail <ada@x>\nauthor-time 1700000000\nsummary fix\n\tline one\n";
         let lines = parse_blame_porcelain(raw);
@@ -1147,7 +1286,7 @@ mod tests {
 
     #[test]
     fn parses_file_history() {
-        let raw = "abc123\x1fsubject\x1fAda\x1f1700000000\nbadline\n\x1f";
+        let raw = "abc123\x00subject\x00Ada\x001700000000\nbadline\n\x00";
         let entries = parse_file_history(raw);
         assert_eq!(entries.len(), 1);
         assert_eq!(entries[0].date, "2023-11-14T22:13:20.000Z");
@@ -1176,7 +1315,7 @@ mod tests {
 
     #[test]
     fn parses_rebase_commits() {
-        let raw = "abc123\x1fabc\x1fsubject\x1fAda\x1f1700000000\x1e";
+        let raw = "abc123\x00abc\x00subject\x00Ada\x001700000000\x00\x00";
         let commits = parse_rebase_commits(raw);
         assert_eq!(commits.len(), 1);
         assert_eq!(commits[0].short_sha, "abc");

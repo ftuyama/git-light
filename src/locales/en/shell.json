@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "Could not open {path}.",
     "invalidPath": "Invalid path.",
+    "favoriteFailed": "Could not save favorites.",
     "refreshed": "Refreshed repository",
     "noCommit": "No commit to create branch from",
     "operationInProgress": "Finish the current operation first",

@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "Impossible d’ouvrir {path}.",
     "invalidPath": "Chemin invalide.",
+    "favoriteFailed": "Impossible d'enregistrer les favoris.",
     "refreshed": "Dépôt actualisé",
     "noCommit": "Aucun commit à partir duquel créer une branche",
     "operationInProgress": "Terminez d’abord l’opération en cours",

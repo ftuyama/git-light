@@ -204,6 +204,7 @@
   "toasts": {
     "couldNotOpen": "No se pudo abrir {path}.",
     "invalidPath": "Ruta no válida.",
+    "favoriteFailed": "No se pudieron guardar los favoritos.",
     "refreshed": "Repositorio actualizado",
     "noCommit": "No hay ningún commit desde el que crear la rama",
     "operationInProgress": "Termina primero la operación actual",

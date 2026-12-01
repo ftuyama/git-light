@@ -322,6 +322,12 @@ pub struct DiffResult {
     pub hunks: Vec<DiffHunk>,
     pub additions: u32,
     pub deletions: u32,
+    /// Patch metadata the client needs to rebuild a `git apply` payload.
+    pub new_file: bool,
+    pub deleted_file: bool,
+    pub file_mode: u32,
+    /// Diff content uses CRLF; rebuild line endings when applying a patch.
+    pub crlf: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]

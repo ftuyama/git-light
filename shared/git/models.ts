@@ -262,6 +262,12 @@ export interface DiffResult {
   hunks: DiffHunk[]
   additions: number
   deletions: number
+  /** Patch metadata used to rebuild `git apply` payloads. */
+  newFile?: boolean
+  deletedFile?: boolean
+  fileMode?: number
+  /** Diff content uses CRLF; patches must restore `\r` on body lines. */
+  crlf?: boolean
 }
 
 /* ------------------------- Image preview models ------------------------ */

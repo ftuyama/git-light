@@ -11,6 +11,15 @@ import { useUiStore } from './ui'
 
 export type FilePanelMode = 'diff' | 'blame'
 
+/**
+ * Monotonic guards for the detail panel. Each new request invalidates the
+ * responses of older ones so a slow IPC call can never paint a file the user
+ * already navigated away from.
+ */
+let viewSeq = 0
+let listSeq = 0
+let historySeq = 0
+
 export const useRepoDiffStore = defineStore('repoDiff', {
   state: () => ({
     selectedFilePath: null as string | null,
@@ -85,6 +94,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
 
     /** Opens one file without touching the multi-selection. */
     setPrimaryFile(path: string | null, staged?: boolean): void {
+      viewSeq += 1
       this.selectedFilePath = path
       this.blameRevisionSha = null
       const repo = useRepositoryStore()
@@ -158,7 +168,10 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     async loadCommitFiles(sha: string): Promise<void> {
+      const seq = ++listSeq
+      viewSeq += 1
       this.commitFilesLoading = true
+      this.compareFilesLoading = false
       this.selectedFilePath = null
       this.selectedFileStaged = null
       this.selectedFileKeys = []
@@ -167,18 +180,24 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.blame = null
       this.compareFiles = []
       try {
-        this.commitFiles = await gitService.getCommitFiles(sha)
+        const files = await gitService.getCommitFiles(sha)
+        if (seq !== listSeq) return
+        this.commitFiles = files
       } catch (error) {
+        if (seq !== listSeq) return
         this.commitFiles = []
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.commitFilesFailed', { detail }), 'error')
       } finally {
-        this.commitFilesLoading = false
+        if (seq === listSeq) this.commitFilesLoading = false
       }
     },
 
     async loadCompareFiles(fromSha: string, toSha: string): Promise<void> {
+      const seq = ++listSeq
+      viewSeq += 1
       this.compareFilesLoading = true
+      this.commitFilesLoading = false
       this.commitFiles = []
       this.selectedFilePath = null
       this.selectedFileStaged = null
@@ -187,13 +206,16 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.diff = null
       this.blame = null
       try {
-        this.compareFiles = await gitService.getCompareFiles(fromSha, toSha)
+        const files = await gitService.getCompareFiles(fromSha, toSha)
+        if (seq !== listSeq) return
+        this.compareFiles = files
       } catch (error) {
+        if (seq !== listSeq) return
         this.compareFiles = []
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.compareFailed', { detail }), 'error')
       } finally {
-        this.compareFilesLoading = false
+        if (seq === listSeq) this.compareFilesLoading = false
       }
     },
 
@@ -294,51 +316,66 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     async loadDiff(path: string): Promise<void> {
+      const seq = ++viewSeq
       this.diffLoading = true
+      this.blameLoading = false
+      this.conflictLoading = false
       this.conflict = null
       this.blame = null
       try {
-        this.diff = await gitService.getDiff(this.diffRequestForPath(path))
+        const diff = await gitService.getDiff(this.diffRequestForPath(path))
+        if (seq !== viewSeq) return
+        this.diff = diff
       } catch (error) {
+        if (seq !== viewSeq) return
         this.diff = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.diffFailed', { detail }), 'error')
       } finally {
-        this.diffLoading = false
+        if (seq === viewSeq) this.diffLoading = false
       }
     },
 
     async loadBlame(path: string): Promise<void> {
+      const seq = ++viewSeq
       this.blameLoading = true
+      this.diffLoading = false
+      this.conflictLoading = false
       this.conflict = null
       this.diff = null
       void this.loadFileHistory(path)
       try {
-        this.blame = await gitService.getBlame(this.blameRequestForPath(path))
+        const blame = await gitService.getBlame(this.blameRequestForPath(path))
+        if (seq !== viewSeq) return
+        this.blame = blame
       } catch (error) {
+        if (seq !== viewSeq) return
         this.blame = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.blameFailed', { detail }), 'error')
       } finally {
-        this.blameLoading = false
+        if (seq === viewSeq) this.blameLoading = false
       }
     },
 
     async loadFileHistory(path: string): Promise<void> {
+      const seq = ++historySeq
       this.fileHistoryPath = path
       this.fileHistoryLoading = true
       this.fileHistoryEntries = []
       try {
         const result = await gitService.getFileHistory({ path, limit: 50 })
+        if (seq !== historySeq) return
         this.fileHistoryEntries = result.entries
       } catch (error) {
+        if (seq !== historySeq) return
         this.fileHistoryEntries = []
         if (this.fileHistoryOpen) {
           const detail = error instanceof Error ? error.message : String(error)
           useToastStore().push(translate('diff.toast.historyFailed', { detail }), 'error')
         }
       } finally {
-        this.fileHistoryLoading = false
+        if (seq === historySeq) this.fileHistoryLoading = false
       }
     },
 
@@ -380,17 +417,23 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     async loadConflict(path: string): Promise<void> {
+      const seq = ++viewSeq
       this.conflictLoading = true
+      this.diffLoading = false
+      this.blameLoading = false
       this.diff = null
       this.blame = null
       try {
-        this.conflict = await gitService.getConflict({ path })
+        const conflict = await gitService.getConflict({ path })
+        if (seq !== viewSeq) return
+        this.conflict = conflict
       } catch (error) {
+        if (seq !== viewSeq) return
         this.conflict = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.conflictFailed', { detail }), 'error')
       } finally {
-        this.conflictLoading = false
+        if (seq === viewSeq) this.conflictLoading = false
       }
     },
 
@@ -408,6 +451,9 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     resetOnRepoClose(): void {
+      viewSeq += 1
+      listSeq += 1
+      historySeq += 1
       this.selectedFilePath = null
       this.selectedFileStaged = null
       this.selectedFileKeys = []

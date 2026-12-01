@@ -36,6 +36,7 @@
     "remote": "リモート",
     "stash": "スタッシュ",
     "worktree": "ワークツリー",
+    "checkedOutInWorktree": "ワークツリーでチェックアウト済み: {path}",
     "changes": "変更",
     "conflict": "競合",
     "file": "ファイル",

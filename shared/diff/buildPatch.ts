@@ -1,19 +1,42 @@
 import type { DiffHunk, DiffLine } from '@shared/git/models'
 
+export interface PatchFileInfo {
+  /** Renamed-from path, when the diff spans a rename. */
+  oldPath?: string
+  /** The patch creates the file (`--- /dev/null`). */
+  newFile?: boolean
+  /** The patch deletes the file (`+++ /dev/null`). */
+  deletedFile?: boolean
+  /** File mode reported by git (e.g. 100644); defaults to 100644. */
+  fileMode?: number
+  /** Diff content uses CRLF; body lines get their `\r` back. */
+  crlf?: boolean
+}
+
 /** Builds a unified diff patch for `git apply --cached`. */
-function buildPatch(path: string, hunks: DiffHunk[], oldPath?: string): string {
-  const aPath = oldPath ?? path
+function buildPatch(path: string, hunks: DiffHunk[], info: PatchFileInfo = {}): string {
+  const aPath = info.oldPath ?? path
+  const eol = info.crlf ? '\r' : ''
   let out = `diff --git a/${aPath} b/${path}\n`
-  out += `--- a/${aPath}\n`
-  out += `+++ b/${path}\n`
+  if (info.newFile) {
+    out += `new file mode ${info.fileMode || 100644}\n`
+  } else if (info.deletedFile) {
+    out += `deleted file mode ${info.fileMode || 100644}\n`
+  }
+  out += info.newFile ? '--- /dev/null\n' : `--- a/${aPath}\n`
+  out += info.deletedFile ? '+++ /dev/null\n' : `+++ b/${path}\n`
   for (const hunk of hunks) {
-    out += formatHunk(hunk)
+    out += formatHunk(hunk, eol)
   }
   return out
 }
 
-export function buildPatchFromHunk(path: string, hunk: DiffHunk, oldPath?: string): string {
-  return buildPatch(path, [hunk], oldPath)
+export function buildPatchFromHunk(
+  path: string,
+  hunk: DiffHunk,
+  info?: PatchFileInfo,
+): string {
+  return buildPatch(path, [hunk], info)
 }
 
 /** Builds a patch containing only the selected change lines (plus bridging context). */
@@ -21,13 +44,13 @@ export function buildPatchFromHunkLines(
   path: string,
   hunk: DiffHunk,
   lineIndices: number[],
-  oldPath?: string,
+  info?: PatchFileInfo,
 ): string {
   const subset = subsetHunkLines(hunk, lineIndices)
-  return buildPatch(path, [subset], oldPath)
+  return buildPatch(path, [subset], info)
 }
 
-function formatHunk(hunk: DiffHunk): string {
+function formatHunk(hunk: DiffHunk, eol = ''): string {
   const clean = (s: string): string => (s.endsWith('\r') ? s.slice(0, -1) : s)
   let out = `${clean(hunk.header)}\n`
   for (const line of hunk.lines) {
@@ -35,11 +58,11 @@ function formatHunk(hunk: DiffHunk): string {
     if (line.type === 'meta') {
       out += `${content}\n`
     } else if (line.type === 'add') {
-      out += `+${content}\n`
+      out += `+${content}${eol}\n`
     } else if (line.type === 'del') {
-      out += `-${content}\n`
+      out += `-${content}${eol}\n`
     } else {
-      out += ` ${content}\n`
+      out += ` ${content}${eol}\n`
     }
   }
   return out
@@ -57,14 +80,24 @@ function subsetHunkLines(hunk: DiffHunk, lineIndices: number[]): DiffHunk {
   const { start, end } = extendRangeWithContext(hunk, min, max)
 
   const lines: DiffLine[] = []
+  let lastIncluded = -1
   for (let i = start; i <= end; i++) {
     const line = hunk.lines[i]
     if (!line) continue
-    if (line.type === 'context') {
+    if (line.type === 'meta') {
+      // `\ No newline at end of file` belongs to the line above it: keep it
+      // only when that line survived the selection.
+      if (lastIncluded === i - 1) lines.push(line)
+    } else if (line.type === 'context' || selected.has(i)) {
       lines.push(line)
-    } else if (line.type === 'add' || line.type === 'del') {
-      if (selected.has(i)) lines.push(line)
+      lastIncluded = i
     }
+  }
+  // A trailing meta line sits just past the extended range, so it needs its
+  // own check against the last line that made it into the subset.
+  const afterRange = hunk.lines[end + 1]
+  if (afterRange?.type === 'meta' && lastIncluded === end) {
+    lines.push(afterRange)
   }
 
   if (lines.length === 0) {
@@ -92,9 +125,6 @@ function extendRangeWithContext(
   ) {
     start--
     leadingContext++
-  }
-  if (leadingContext === 0 && start > 0 && hunk.lines[start - 1]?.type === 'context') {
-    start--
   }
 
   let trailingContext = 0
@@ -141,7 +171,9 @@ function hunkStart(lines: DiffLine[]): { oldStart: number; newStart: number } {
   }
   for (const line of lines) {
     if (line.type === 'add' && line.newLine != null) {
-      return { oldStart: Math.max(1, line.newLine - 1), newStart: line.newLine }
+      // A zero-length old range starts at the line *before* the insertion;
+      // inserting at the very top of the file starts at 0 (`-0,0`).
+      return { oldStart: line.newLine - 1, newStart: line.newLine }
     }
   }
   return { oldStart: 1, newStart: 1 }

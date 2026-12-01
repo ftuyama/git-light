@@ -1,7 +1,7 @@
 import type { GitAction, GitActionKind } from './actions'
 
 /** What to snapshot before a journalable action runs. */
-export type JournalCapture = 'head' | 'index'
+export type JournalCapture = 'head' | 'index' | 'stash'
 
 const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   commit: 'head',
@@ -27,8 +27,8 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'create-branch': 'head',
   'pop-stash': 'head',
   'apply-stash': 'head',
-  stash: 'index',
-  'stash-file': 'index',
+  stash: 'stash',
+  'stash-file': 'stash',
   stage: 'index',
   unstage: 'index',
   'stage-all': 'index',

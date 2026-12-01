@@ -89,11 +89,21 @@ pub fn scopes_for_path(repo_path: &str, file_path: &str) -> Vec<String> {
     if in_git
         && (git_parts.last().is_some_and(|part| *part == "HEAD") || git_parts.contains(&"refs"))
     {
-        return scopes(&["commits", "branches", "status"]);
+        let mut values = vec!["commits", "branches", "status"];
+        // Tag and stash refs live under `refs/` too, but they do not move the
+        // commit graph; without these scopes a tag/stash created outside the
+        // app (embedded terminal) left the sidebar stale.
+        if git_parts.iter().skip(1).any(|part| *part == "tags") {
+            values.push("tags");
+        }
+        if git_parts.contains(&"stash") {
+            values.push("stashes");
+        }
+        return scopes(&values);
     }
 
     if in_git && git_parts.contains(&"packed-refs") {
-        return scopes(&["commits", "branches"]);
+        return scopes(&["commits", "branches", "tags"]);
     }
 
     // Index-only changes affect the working tree, not the commit graph.
@@ -338,11 +348,37 @@ mod tests {
     fn packed_refs_and_index_refresh_only_what_changed() {
         assert_eq!(
             scopes_for_path("/repo", "/repo/.git/packed-refs"),
-            vec!["commits".to_string(), "branches".to_string()]
+            vec![
+                "commits".to_string(),
+                "branches".to_string(),
+                "tags".to_string()
+            ]
         );
         assert_eq!(
             scopes_for_path("/repo", "/repo/.git/index"),
             vec!["status".to_string()]
+        );
+    }
+
+    #[test]
+    fn tag_and_stash_refs_refresh_their_own_scope() {
+        assert_eq!(
+            scopes_for_path("/repo", "/repo/.git/refs/tags/v1.0.0"),
+            vec![
+                "commits".to_string(),
+                "branches".to_string(),
+                "status".to_string(),
+                "tags".to_string()
+            ]
+        );
+        assert_eq!(
+            scopes_for_path("/repo", "/repo/.git/refs/stash"),
+            vec![
+                "commits".to_string(),
+                "branches".to_string(),
+                "status".to_string(),
+                "stashes".to_string()
+            ]
         );
     }
 

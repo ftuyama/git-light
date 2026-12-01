@@ -129,6 +129,10 @@ fn recents_file(app: &AppHandle) -> Option<PathBuf> {
         .map(|dir| dir.join("recent-repos.json"))
 }
 
+/// Serializes the read-modify-write of `recent-repos.json`: an open landing
+/// while a close is pruning would otherwise resurrect the closed tab.
+static RECENTS_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 /// App-data JSON files are read from `async` commands (open/activate/snapshot),
 /// so they go through `tokio::fs`: a synchronous read here would block a
 /// runtime worker thread for the duration of the disk access.
@@ -333,14 +337,14 @@ async fn do_open_repo(
     options: &Option<serde_json::Value>,
 ) -> OpenRepoEnvelope {
     let started = std::time::Instant::now();
+    // Claim the generation before anything can await: resolving the repository
+    // spawns git on first open, and an older open landing late must never
+    // supersede the switch the user made afterwards.
+    let generation = bump_generation(state);
     let info = match resolve_repo_info(state, Path::new(path)).await {
         Ok(info) => info,
         Err(error) => return OpenRepoEnvelope::err(error),
     };
-    // Claim the generation before the (possibly multi-second) snapshot build:
-    // if the user switches again meanwhile, this open is stale and must not
-    // re-point the backend's `current` when it finally lands.
-    let generation = bump_generation(state);
     perf_log("open: resolve_repo_info", started);
     let opts = snapshot_options_from(options);
     let repo_path = info.path.to_string_lossy().into_owned();
@@ -365,8 +369,12 @@ async fn do_open_repo(
             }
             perf_log("open: watcher.watch", watch_at);
             apply_journal_state(state, &mut snapshot).await;
-            let merged = git::merge_recent(read_recents(app).await, &repo_path, git::now_millis());
-            write_recents(app, &merged).await;
+            {
+                let _recents = RECENTS_LOCK.lock().await;
+                let merged =
+                    git::merge_recent(read_recents(app).await, &repo_path, git::now_millis());
+                write_recents(app, &merged).await;
+            }
             perf_log("open: total", started);
             OpenRepoEnvelope::ok(snapshot)
         }
@@ -405,6 +413,10 @@ async fn do_activate_repo(
     path: &str,
 ) -> Result<PathBuf, GitError> {
     let started = std::time::Instant::now();
+    // Activation is the frontend's latest word on which repository is on
+    // screen, so it supersedes any open still building its snapshot. Claim the
+    // generation before resolving so a slow older activation cannot win later.
+    let generation = bump_generation(state);
     // Served from the validation cache when the repository was opened before,
     // which is the common case for a tab switch: no git process at all.
     let root = resolve_repo_info(state, Path::new(path))
@@ -417,9 +429,6 @@ async fn do_activate_repo(
         })?
         .path;
     perf_log("activate: resolve_repo_info", started);
-    // Activation is the frontend's latest word on which repository is on
-    // screen, so it supersedes any open still building its snapshot.
-    let generation = bump_generation(state);
     {
         let current = state
             .current
@@ -642,6 +651,9 @@ async fn git_discover_repos(
 
 #[tauri::command]
 async fn git_close_repo(state: State<'_, AppState>) -> Result<(), String> {
+    // Invalidate opens still in flight so they cannot re-point `current` after
+    // the user closed the repository.
+    bump_generation(&state);
     set_current(&state, None);
     state.journal.lock().await.clear();
     if let Ok(mut watcher) = state.watcher.lock() {
@@ -752,7 +764,9 @@ async fn git_commit_page(
     let (end_rev_opt, skip) = if all {
         (None, skip)
     } else {
-        end_rev = format!("{before}^");
+        // `^@` = every parent. `^` is first-parent only, which silently drops
+        // side-branch history when the page boundary is a merge commit.
+        end_rev = format!("{before}^@");
         (Some(end_rev.as_str()), 0)
     };
     let bundle = log::fetch_commit_log(&path, limit, all, end_rev_opt, skip).await?;
@@ -806,6 +820,16 @@ async fn git_execute_action(
     };
     let meta = action.meta.unwrap_or(serde_json::Value::Null);
     let operation_id = uuid::Uuid::new_v4().to_string();
+    let active_cwd = cwd.clone();
+    let state_ref = state.inner();
+    let repo_active = move || {
+        state_ref
+            .current
+            .lock()
+            .ok()
+            .and_then(|guard| guard.clone())
+            .is_some_and(|path| actions::same_repo(&path, &active_cwd))
+    };
     let operation_kind = action.kind.clone();
     let emit = |phase: &str, percent: Option<u32>, done: bool| {
         let payload = ProgressPayload {
@@ -827,6 +851,7 @@ async fn git_execute_action(
         &state.journal,
         &state.operations,
         &emit,
+        &repo_active,
     )
     .await)
 }
@@ -838,6 +863,7 @@ async fn git_recent_repos(app: AppHandle) -> Vec<RecentRepository> {
 
 #[tauri::command]
 async fn git_remove_recent(app: AppHandle, path: String) -> Vec<RecentRepository> {
+    let _recents = RECENTS_LOCK.lock().await;
     let list: Vec<RecentRepository> = read_recents(&app)
         .await
         .into_iter()

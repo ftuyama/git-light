@@ -2,13 +2,27 @@ use std::collections::HashMap;
 
 use crate::git::{WireAuthor, WireCommit, WireRef, WireRefType};
 
-pub const FIELD: char = '\x1f';
-pub const RECORD: char = '\x1e';
+pub const FIELD: char = '\x00';
+/// Terminates each record in test fixtures. Commit messages cannot contain
+/// NUL, so the nine NUL-separated fields of a record are unambiguous.
+#[cfg(test)]
+pub const RECORD: &str = "\x00";
 
 /// Pretty-format for `git log`. Must stay in sync with the TS `LOG_FORMAT`.
 pub fn log_format() -> String {
-    ["%H", "%P", "%an", "%ae", "%cn", "%ce", "%at", "%D", "%B"].join(&FIELD.to_string())
-        + &RECORD.to_string()
+    [
+        "%H",
+        "%P",
+        "%an",
+        "%ae",
+        "%cn",
+        "%ce",
+        "%at",
+        "%(decorate:separator=%x01)",
+        "%B",
+    ]
+    .join("%x00")
+        + "%x00"
 }
 
 const AVATAR_COLORS: [&str; 8] = [
@@ -219,7 +233,7 @@ fn parse_decorations(raw: &str) -> Vec<WireRef> {
     if trimmed.is_empty() {
         return refs;
     }
-    for entry_raw in trimmed.split(',') {
+    for entry_raw in trimmed.split('\x01') {
         let entry = entry_raw.trim();
         if entry.is_empty() {
             continue;
@@ -232,17 +246,19 @@ fn parse_decorations(raw: &str) -> Vec<WireRef> {
 /// Parses raw `git log` output (using [`log_format`]) into wire commits.
 pub fn parse_commits(stdout: &str, authors: &mut AuthorRegistry) -> Vec<WireCommit> {
     let mut commits = Vec::new();
-    for record in stdout.split(RECORD) {
-        let cleaned = record.trim_start_matches(['\r', '\n']);
-        if cleaned.trim().is_empty() {
-            continue;
-        }
-        let fields: Vec<&str> = cleaned.split(FIELD).collect();
+    // NUL can never appear in a commit message, so every record is exactly
+    // nine NUL-separated tokens (the last one terminated by the field itself).
+    let tokens: Vec<&str> = stdout.split(FIELD).collect();
+    for fields in tokens.chunks(9) {
         if fields.len() < 9 {
             continue;
         }
+        let cleaned = fields[0].trim_start_matches(['\r', '\n']);
+        if cleaned.trim().is_empty() {
+            continue;
+        }
         let (sha, parents_raw, an, ae, cn, ce, at, decorations, message) = (
-            fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], fields[6], fields[7],
+            cleaned, fields[1], fields[2], fields[3], fields[4], fields[5], fields[6], fields[7],
             fields[8],
         );
         if sha.is_empty() {
@@ -314,9 +330,9 @@ pub fn filter_graph_commits(commits: Vec<WireCommit>) -> Vec<WireCommit> {
                 return false;
             }
             let lower = c.subject.to_lowercase();
-            !(lower.starts_with("wip on ")
-                || lower.starts_with("on ")
-                || lower.starts_with("index on "))
+            // Stash helper commits only; `on ` used to hide legitimate
+            // subjects such as "on startup, migrate the config".
+            !(lower.starts_with("wip on ") || lower.starts_with("index on "))
         })
         .collect()
 }
@@ -468,7 +484,7 @@ mod tests {
             "subject",
         ]
         .join(&FIELD.to_string())
-            + &RECORD.to_string()
+            + RECORD
     }
 
     fn parse_one(decorations: &str) -> WireCommit {
@@ -480,14 +496,49 @@ mod tests {
 
     #[test]
     fn log_format_ends_with_record_marker() {
-        assert!(log_format().ends_with(RECORD));
+        assert!(log_format().ends_with("%x00"));
     }
 
     #[test]
     fn preserves_folder_branch_names() {
-        let commit = parse_one("HEAD -> refs/heads/ENG/bla, refs/remotes/origin/ENG/bla");
+        let commit = parse_one("HEAD -> refs/heads/ENG/bla\x01refs/remotes/origin/ENG/bla");
         let labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
         assert_eq!(labels, vec!["ENG/bla", "ENG/bla"]);
+    }
+
+    #[test]
+    fn keeps_commas_inside_branch_names() {
+        // `%D` used to split on commas, truncating legal ref names.
+        let commit = parse_one("HEAD -> release,2024\x01tag: v1");
+        let labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
+        assert_eq!(labels, vec!["release,2024", "v1"]);
+    }
+
+    #[test]
+    fn commit_message_with_control_characters_does_not_split_records() {
+        let mut authors = AuthorRegistry::default();
+        let message = "subject\n\nbody \u{1f} with \u{1e} separators";
+        let record = [
+            "abc1234567890abcdef1234567890abcdef1234567",
+            "",
+            "Author",
+            "author@example.com",
+            "Author",
+            "author@example.com",
+            "1700000000",
+            "",
+            message,
+        ]
+        .join(&FIELD.to_string())
+            + RECORD;
+        let commits = parse_commits(&record, &mut authors);
+        assert_eq!(commits.len(), 1);
+        assert_eq!(commits[0].subject, "subject");
+        assert!(commits[0]
+            .body
+            .as_deref()
+            .unwrap_or_default()
+            .contains("body \u{1f} with \u{1e} separators"));
     }
 
     #[test]
@@ -502,14 +553,14 @@ mod tests {
 
     #[test]
     fn parses_short_decorate_output() {
-        let commit = parse_one("HEAD -> ENG/bla, origin/ENG/bla");
+        let commit = parse_one("HEAD -> ENG/bla\x01origin/ENG/bla");
         let labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
         assert_eq!(labels, vec!["ENG/bla", "ENG/bla"]);
     }
 
     #[test]
     fn hides_head_pseudo_ref_but_keeps_is_head() {
-        let commit = parse_one("HEAD -> ENG/bla, origin/ENG/bla");
+        let commit = parse_one("HEAD -> ENG/bla\x01origin/ENG/bla");
         assert!(!commit
             .refs
             .iter()
@@ -532,7 +583,7 @@ mod tests {
     #[test]
     fn hides_symbolic_origin_head_full() {
         let commit = parse_one(
-            "HEAD -> refs/heads/main, refs/remotes/origin/HEAD, refs/remotes/origin/main",
+            "HEAD -> refs/heads/main\x01refs/remotes/origin/HEAD\x01refs/remotes/origin/main",
         );
         assert!(!commit.refs.iter().any(|r| r.label == "HEAD"));
         let mut labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
@@ -542,7 +593,7 @@ mod tests {
 
     #[test]
     fn hides_symbolic_origin_head_short() {
-        let commit = parse_one("HEAD -> main, origin/HEAD, origin/main");
+        let commit = parse_one("HEAD -> main\x01origin/HEAD\x01origin/main");
         assert!(!commit.refs.iter().any(|r| r.label == "HEAD"));
         let mut labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
         labels.sort();
@@ -590,7 +641,7 @@ mod tests {
             "Add a feature\n- first change\n- second change",
         ]
         .join(&FIELD.to_string())
-            + &RECORD.to_string();
+            + RECORD;
         let mut authors = AuthorRegistry::default();
         let commits = parse_commits(&record, &mut authors);
         assert_eq!(commits[0].subject, "Add a feature");
@@ -614,7 +665,7 @@ mod tests {
             "Add a feature\n\nDetails of the change.",
         ]
         .join(&FIELD.to_string())
-            + &RECORD.to_string();
+            + RECORD;
         let mut authors = AuthorRegistry::default();
         let commits = parse_commits(&record, &mut authors);
         assert_eq!(commits[0].subject, "Add a feature");
@@ -636,7 +687,7 @@ mod tests {
             "fix\n\n(cherry picked from commit deadbeef1234)",
         ]
         .join(&FIELD.to_string())
-            + &RECORD.to_string();
+            + RECORD;
         let commits = parse_commits(&body_record, &mut authors);
         assert!(commits[0].is_cherry_pick);
     }

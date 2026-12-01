@@ -30,6 +30,7 @@ export interface CachedTabState {
   commitMessage: string
   commitDescription: string
   amend: boolean
+  preAmendDraft: { message: string; description: string } | null
   /** Epoch ms of the last successful save; used to skip aggressive revalidation. */
   savedAt: number
 }
@@ -52,6 +53,7 @@ type CacheableStore = Pick<
   | 'commitMessage'
   | 'commitDescription'
   | 'amend'
+  | 'preAmendDraft'
 >
 
 /**
@@ -85,6 +87,7 @@ function captureTabState(store: CacheableStore): CachedTabState | null {
     commitMessage: store.commitMessage,
     commitDescription: store.commitDescription,
     amend: store.amend,
+    preAmendDraft: store.preAmendDraft ? { ...store.preAmendDraft } : null,
     savedAt: Date.now(),
   }
 }
@@ -106,6 +109,7 @@ export function applyCachedTabState(store: CacheableStore, cached: CachedTabStat
     commitMessage: cached.commitMessage,
     commitDescription: cached.commitDescription,
     amend: cached.amend,
+    preAmendDraft: cached.preAmendDraft ? { ...cached.preAmendDraft } : null,
   }
   const maybePatchable = store as CacheableStore & {
     $patch?: (patch: Partial<CacheableStore>) => void

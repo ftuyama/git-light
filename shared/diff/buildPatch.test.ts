@@ -28,8 +28,35 @@ describe('buildPatchFromHunk', () => {
     expect(patch).toContain('+new line')
   })
 
+  it('emits new-file metadata', () => {
+    const patch = buildPatchFromHunk('src/new.ts', sampleHunk, {
+      newFile: true,
+      fileMode: 100644,
+    })
+    expect(patch).toContain('new file mode 100644')
+    expect(patch).toContain('--- /dev/null')
+    expect(patch).toContain('+++ b/src/new.ts')
+  })
+
+  it('emits deleted-file metadata', () => {
+    const patch = buildPatchFromHunk('src/gone.ts', sampleHunk, {
+      deletedFile: true,
+      fileMode: 100755,
+    })
+    expect(patch).toContain('deleted file mode 100755')
+    expect(patch).toContain('--- a/src/gone.ts')
+    expect(patch).toContain('+++ /dev/null')
+  })
+
+  it('restores CRLF endings on body lines', () => {
+    const patch = buildPatchFromHunk('win.txt', sampleHunk, { crlf: true })
+    expect(patch).toContain('-old line\r\n')
+    expect(patch).toContain('+new line\r\n')
+    expect(patch).toContain(' line1\r\n')
+  })
+
   it('uses oldPath for renames', () => {
-    const patch = buildPatchFromHunk('src/new.ts', sampleHunk, 'src/old.ts')
+    const patch = buildPatchFromHunk('src/new.ts', sampleHunk, { oldPath: 'src/old.ts' })
     expect(patch).toContain('diff --git a/src/old.ts b/src/new.ts')
     expect(patch).toContain('--- a/src/old.ts')
     expect(patch).toContain('+++ b/src/new.ts')
@@ -64,6 +91,23 @@ describe('buildPatchFromHunkLines', () => {
     expect(patch).toContain('@@ -3,1 +3,2 @@')
   })
 
+  it('keeps the no-newline marker for a selected last line', () => {
+    const hunk: DiffHunk = {
+      header: '@@ -1,1 +1,1 @@',
+      oldStart: 1,
+      oldLines: 1,
+      newStart: 1,
+      newLines: 1,
+      lines: [
+        { type: 'del', content: 'old', oldLine: 1, newLine: null },
+        { type: 'add', content: 'new', oldLine: null, newLine: 1 },
+        { type: 'meta', content: '\\ No newline at end of file', oldLine: null, newLine: null },
+      ],
+    }
+    const patch = buildPatchFromHunkLines('file.txt', hunk, [0, 1])
+    expect(patch).toContain('\\ No newline at end of file')
+  })
+
   it('anchors add-only selection with preceding context', () => {
     const midFileHunk: DiffHunk = {
       header: '@@ -10,3 +10,4 @@',
@@ -82,5 +126,21 @@ describe('buildPatchFromHunkLines', () => {
     expect(patch).toContain(' anchor')
     expect(patch).toContain('+inserted')
     expect(patch).toContain('@@ -10,3 +10,4 @@')
+  })
+
+  it('uses -0,0 when the selection inserts at the top of the file', () => {
+    const topHunk: DiffHunk = {
+      header: '@@ -0,0 +1,2 @@',
+      oldStart: 0,
+      oldLines: 0,
+      newStart: 1,
+      newLines: 2,
+      lines: [
+        { type: 'add', content: 'a', oldLine: null, newLine: 1 },
+        { type: 'add', content: 'b', oldLine: null, newLine: 2 },
+      ],
+    }
+    const patch = buildPatchFromHunkLines('file.txt', topHunk, [0])
+    expect(patch).toContain('@@ -0,0 +1,1 @@')
   })
 })

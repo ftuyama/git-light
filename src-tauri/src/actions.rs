@@ -178,6 +178,19 @@ fn base_argv(args: &[String]) -> Vec<String> {
     full
 }
 
+/// Collects a drained pipe, but never hangs: a grandchild that inherited the
+/// stdout/stderr pipe can keep it open long after git exits (or is killed).
+async fn drain_or_timeout(handle: tokio::task::JoinHandle<Vec<u8>>) -> Vec<u8> {
+    let mut handle = handle;
+    match tokio::time::timeout(std::time::Duration::from_secs(5), &mut handle).await {
+        Ok(Ok(buf)) => buf,
+        _ => {
+            handle.abort();
+            Vec::new()
+        }
+    }
+}
+
 /// Throwing invocation (mirrors `gitCli.run`): non-zero exit without
 /// `allow_failure` becomes a classified `GitError`; cancel/timeout kill.
 pub async fn run_git(
@@ -269,8 +282,8 @@ pub async fn run_git(
         }
         WaitEnd::Exited(_) => false,
     };
-    let stdout = String::from_utf8_lossy(&out_handle.await.unwrap_or_default()).into_owned();
-    let stderr = String::from_utf8_lossy(&err_handle.await.unwrap_or_default()).into_owned();
+    let stdout = String::from_utf8_lossy(&drain_or_timeout(out_handle).await).into_owned();
+    let stderr = String::from_utf8_lossy(&drain_or_timeout(err_handle).await).into_owned();
 
     if killed {
         return Err(if matches!(wait_end, WaitEnd::TimedOut) {
@@ -356,6 +369,8 @@ pub async fn probe(cwd: &Path, args: &[&str]) -> (bool, String) {
 pub enum JournalCapture {
     Head,
     Index,
+    /// Index plus a snapshot of the working tree (stash rewrites the worktree).
+    Stash,
 }
 
 #[derive(Debug, Clone)]
@@ -364,12 +379,17 @@ pub struct Checkpoint {
     pub branch: String,
     pub index_tree_sha: Option<String>,
     pub reset_mode: Option<String>,
+    /// Tree of the working tree captured for `Stash` entries.
+    pub worktree_tree_sha: Option<String>,
+    pub capture: JournalCapture,
 }
 
 #[derive(Debug, Clone)]
 pub struct JournalEntry {
     pub checkpoint: Checkpoint,
     pub label: String,
+    /// Repository the entry belongs to; guards undo after a tab switch.
+    pub repo: PathBuf,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -407,8 +427,12 @@ impl Journal {
         }
     }
 
-    pub fn push_undo(&mut self, checkpoint: Checkpoint, label: String) {
-        self.undo_stack.push(JournalEntry { checkpoint, label });
+    pub fn push_undo(&mut self, checkpoint: Checkpoint, label: String, repo: &Path) {
+        self.undo_stack.push(JournalEntry {
+            checkpoint,
+            label,
+            repo: repo.to_path_buf(),
+        });
         self.redo_stack.clear();
     }
 
@@ -424,13 +448,18 @@ impl Journal {
             return Err(GitError::unknown("Could not read HEAD.".to_string()));
         }
         let mut index_tree_sha = None;
-        if *capture == JournalCapture::Index {
+        if matches!(capture, JournalCapture::Index | JournalCapture::Stash) {
             let (_, tree_out) = probe(cwd, &["write-tree"]).await;
             let tree = tree_out.trim().to_string();
             if !tree.is_empty() {
                 index_tree_sha = Some(tree);
             }
         }
+        let worktree_tree_sha = if *capture == JournalCapture::Stash {
+            capture_worktree_tree(cwd).await
+        } else {
+            None
+        };
         Ok(Checkpoint {
             head_sha,
             branch: {
@@ -443,54 +472,119 @@ impl Journal {
             },
             index_tree_sha,
             reset_mode: None,
+            worktree_tree_sha,
+            capture: capture.clone(),
         })
     }
 
     pub async fn undo(&mut self, cwd: &Path) -> Result<String, GitError> {
         let entry = self
             .undo_stack
-            .pop()
+            .last()
+            .cloned()
             .ok_or_else(|| GitError::unknown("Nothing to undo.".to_string()))?;
-        let current = self
-            .capture(
-                cwd,
-                &if entry.checkpoint.index_tree_sha.is_some() {
-                    JournalCapture::Index
-                } else {
-                    JournalCapture::Head
-                },
-            )
-            .await?;
+        ensure_same_repo(&entry, cwd)?;
+        let current = self.capture(cwd, &entry.checkpoint.capture).await?;
+        // Only touch the stacks once the repository is actually restored; a
+        // failed restore must leave the entry available for a retry.
+        restore(cwd, &entry.checkpoint).await?;
+        self.undo_stack.pop();
         self.redo_stack.push(JournalEntry {
             checkpoint: current,
             label: entry.label.clone(),
+            repo: entry.repo.clone(),
         });
-        restore(cwd, &entry.checkpoint).await?;
         Ok(format!("Undid {}", entry.label))
     }
 
     pub async fn redo(&mut self, cwd: &Path) -> Result<String, GitError> {
         let entry = self
             .redo_stack
-            .pop()
+            .last()
+            .cloned()
             .ok_or_else(|| GitError::unknown("Nothing to redo.".to_string()))?;
-        let current = self
-            .capture(
-                cwd,
-                &if entry.checkpoint.index_tree_sha.is_some() {
-                    JournalCapture::Index
-                } else {
-                    JournalCapture::Head
-                },
-            )
-            .await?;
+        ensure_same_repo(&entry, cwd)?;
+        let current = self.capture(cwd, &entry.checkpoint.capture).await?;
+        restore(cwd, &entry.checkpoint).await?;
+        self.redo_stack.pop();
         self.undo_stack.push(JournalEntry {
             checkpoint: current,
             label: entry.label.clone(),
+            repo: entry.repo.clone(),
         });
-        restore(cwd, &entry.checkpoint).await?;
         Ok(format!("Redid {}", entry.label))
     }
+}
+
+fn ensure_same_repo(entry: &JournalEntry, cwd: &Path) -> Result<(), GitError> {
+    if same_repo(&entry.repo, cwd) {
+        return Ok(());
+    }
+    Err(GitError::new(
+        "Unknown",
+        "This undo entry belongs to another repository.".to_string(),
+    ))
+}
+
+pub fn same_repo(a: &Path, b: &Path) -> bool {
+    match (a.canonicalize(), b.canonicalize()) {
+        (Ok(a), Ok(b)) => a == b,
+        _ => a == b,
+    }
+}
+
+/// Snapshot the full working tree (tracked + untracked) into a tree object,
+/// using a throwaway index so the real index is untouched.
+async fn capture_worktree_tree(cwd: &Path) -> Option<String> {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = std::env::temp_dir().join(format!("git-light-index-{}-{nanos}", std::process::id()));
+    let env = vec![(
+        "GIT_INDEX_FILE".to_string(),
+        tmp.to_string_lossy().to_string(),
+    )];
+    let tmp = tmp.to_string_lossy().to_string();
+    let add = run_git(
+        cwd,
+        vec!["add".into(), "-A".into()],
+        RunOptions {
+            allow_failure: true,
+            extra_env: env.clone(),
+            ..RunOptions::default()
+        },
+        None,
+        None,
+    )
+    .await;
+    let tree = match add {
+        Ok(res) if res.exit_code == Some(0) => {
+            let write = run_git(
+                cwd,
+                vec!["write-tree".into()],
+                RunOptions {
+                    allow_failure: true,
+                    extra_env: env,
+                    ..RunOptions::default()
+                },
+                None,
+                None,
+            )
+            .await;
+            match write {
+                Ok(res) if res.exit_code == Some(0) => {
+                    let sha = res.stdout.trim().to_string();
+                    (!sha.is_empty()).then_some(sha)
+                }
+                _ => None,
+            }
+        }
+        _ => None,
+    };
+    let _ = std::fs::remove_file(&tmp);
+    let _ = std::fs::remove_file(format!("{tmp}.lock"));
+    tree
 }
 
 async fn current_head(cwd: &Path) -> Result<String, GitError> {
@@ -503,6 +597,9 @@ async fn current_head(cwd: &Path) -> Result<String, GitError> {
 
 async fn restore(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     let opts = RunOptions::default();
+    if entry.capture == JournalCapture::Stash {
+        return restore_stash(cwd, entry).await;
+    }
     if entry.index_tree_sha.is_some() && entry.head_sha == current_head(cwd).await? {
         run_git(
             cwd,
@@ -519,6 +616,18 @@ async fn restore(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
         Some("mixed") => "--mixed",
         _ => "--hard",
     };
+    if reset_flag == "--hard" {
+        // `reset --hard` wipes tracked modifications. Refuse instead of
+        // silently destroying work the user has not committed.
+        let (ok, status) = probe(cwd, &["status", "--porcelain", "--untracked-files=no"]).await;
+        if ok && !status.trim().is_empty() {
+            return Err(GitError::new(
+                "DirtyWorktree",
+                "Undoing this action would discard uncommitted changes. Commit or stash them first."
+                    .to_string(),
+            ));
+        }
+    }
     if !entry.branch.is_empty() && entry.branch != "HEAD" {
         let checkout = run_git(
             cwd,
@@ -574,6 +683,61 @@ async fn restore(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     Ok(())
 }
 
+/// Restores the index and the working tree captured before a stash.
+async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
+    if let Some(tree) = &entry.index_tree_sha {
+        run_git(
+            cwd,
+            vec!["read-tree".into(), tree.clone()],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await?;
+    }
+    let Some(tree) = &entry.worktree_tree_sha else {
+        return Ok(());
+    };
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = std::env::temp_dir().join(format!("git-light-index-{}-{nanos}", std::process::id()));
+    let env = vec![(
+        "GIT_INDEX_FILE".to_string(),
+        tmp.to_string_lossy().to_string(),
+    )];
+    let read = run_git(
+        cwd,
+        vec!["read-tree".into(), tree.clone()],
+        RunOptions {
+            extra_env: env.clone(),
+            ..RunOptions::default()
+        },
+        None,
+        None,
+    )
+    .await;
+    let result = match read {
+        Ok(_) => run_git(
+            cwd,
+            vec!["checkout-index".into(), "--all".into(), "--force".into()],
+            RunOptions {
+                extra_env: env,
+                ..RunOptions::default()
+            },
+            None,
+            None,
+        )
+        .await
+        .map(|_| ()),
+        Err(err) => Err(err),
+    };
+    let _ = std::fs::remove_file(&tmp);
+    let _ = std::fs::remove_file(format!("{}.lock", tmp.to_string_lossy()));
+    result
+}
+
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
     !state.merging
         && !state.rebasing
@@ -608,9 +772,8 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
         | "create-branch"
         | "pop-stash"
         | "apply-stash" => Some(JournalCapture::Head),
-        "stash"
-        | "stash-file"
-        | "stage"
+        "stash" | "stash-file" => Some(JournalCapture::Stash),
+        "stage"
         | "unstage"
         | "stage-all"
         | "unstage-all"
@@ -1124,6 +1287,7 @@ pub async fn execute_action(
     journal: &tokio::sync::Mutex<Journal>,
     ops: &tokio::sync::Mutex<Operations>,
     emit: &(dyn Fn(&str, Option<u32>, bool) + Send + Sync),
+    repo_active: &(dyn Fn() -> bool + Send + Sync),
 ) -> ActionEnvelope {
     let cancel_rx = ops.lock().await.register(operation_id);
     let repo_state = read_repo_state(git_dir);
@@ -1168,29 +1332,49 @@ pub async fn execute_action(
     .await;
     ops.lock().await.unregister(operation_id);
     let commands = command_log.into_inner().unwrap_or_default();
+    let journalizable = is_journalable_action(kind);
+    let undo_label = || {
+        // A batch action has no `target`; label it by its path count.
+        let batch = meta
+            .get("paths")
+            .and_then(|v| v.as_array())
+            .filter(|paths| paths.len() > 1)
+            .map(|paths| format!("{} files", paths.len()));
+        journal_label(
+            kind,
+            batch.as_deref().or(target),
+            meta.get("name").and_then(|v| v.as_str()),
+        )
+    };
 
     match result {
         Ok(message) => {
             if let Some(cp) = checkpoint {
-                if is_journalable_action(kind) {
-                    // A batch action has no `target`; label it by its path count.
-                    let batch = meta
-                        .get("paths")
-                        .and_then(|v| v.as_array())
-                        .filter(|paths| paths.len() > 1)
-                        .map(|paths| format!("{} files", paths.len()));
-                    let label = journal_label(
-                        kind,
-                        batch.as_deref().or(target),
-                        meta.get("name").and_then(|v| v.as_str()),
-                    );
-                    journal.lock().await.push_undo(cp, label);
+                // A concurrent tab switch can land here after the backend
+                // moved on; never journal into another repository's stack.
+                if journalizable && repo_active() {
+                    let label = undo_label();
+                    journal.lock().await.push_undo(cp, label, cwd);
                 }
             }
             emit("Done", Some(100), true);
             ActionEnvelope::ok(message).with_commands(commands)
         }
         Err(error) => {
+            // `commit-and-push` commits first and pushes second: a failed push
+            // must not lose the undo entry for the commit that did land.
+            if matches!(kind, "commit-and-push" | "commit-and-force-push") {
+                if let Some(cp) = checkpoint {
+                    let head_moved = current_head(cwd)
+                        .await
+                        .map(|head| head != cp.head_sha)
+                        .unwrap_or(false);
+                    if head_moved && repo_active() {
+                        let label = undo_label();
+                        journal.lock().await.push_undo(cp, label, cwd);
+                    }
+                }
+            }
             emit("Done", Some(100), true);
             ActionEnvelope::err(error).with_commands(commands)
         }
@@ -2585,6 +2769,7 @@ mod tests {
                 &self.journal,
                 &self.ops,
                 &emit,
+                &|| true,
             )
             .await
         }
@@ -2734,6 +2919,52 @@ mod tests {
         assert!(env.message.contains("Nothing to undo"));
     }
 
+    #[tokio::test]
+    async fn undo_of_stash_restores_the_worktree() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "changed\n").unwrap();
+        let env = h.exec("stash", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "changed\n"
+        );
+    }
+
+    #[tokio::test]
+    async fn undo_refuses_to_discard_uncommitted_work() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        assert!(h.exec("stage", Some("b.txt"), &null_meta()).await.ok);
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        // New work on top of the commit would be wiped by `reset --hard`.
+        std::fs::write(h.cwd.join("a.txt"), "precious\n").unwrap();
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(!env.ok);
+        assert!(
+            env.message.contains("uncommitted changes"),
+            "{}",
+            env.message
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "precious\n"
+        );
+        // The entry survives the refusal, so undo works once the tree is clean.
+        std::fs::write(h.cwd.join("a.txt"), "one\n").unwrap();
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+    }
+
     #[test]
     fn action_paths_prefers_batch_meta() {
         let single = serde_json::json!({});
@@ -2840,6 +3071,7 @@ mod tests {
                 &h.journal,
                 &h.ops,
                 &emit,
+                &|| true,
             )
             .await;
             (env, phases.into_inner().unwrap())

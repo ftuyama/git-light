@@ -11,6 +11,7 @@ import { useToastStore } from '@/stores/toast'
 import { useUiStore } from '@/stores/ui'
 import { useGitOutputStore } from '@/stores/gitOutput'
 import { mergeMetaForMode, type MergeMode } from '@/lib/mergeMode'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import { translate } from '@/locales'
 import {
   describeAction,
@@ -27,6 +28,8 @@ import type { PullDefault } from '@/lib/preferences'
  * (not `setInterval`) so a slow fetch never overlaps the next tick. */
 let autoFetchTimer: ReturnType<typeof setTimeout> | undefined
 let autoFetchInFlight = false
+/** Serializes favorite writes so rapid toggles cannot land out of order. */
+let favoritesQueue: Promise<void> = Promise.resolve()
 
 function clearAutoFetchTimer(): void {
   if (autoFetchTimer !== undefined) {
@@ -54,7 +57,9 @@ function resolveRepoPath(root: string, target: string): string | null {
     }
   }
   const safe = resolved.join('/')
-  return safe.startsWith(root) ? safe : null
+  // Boundary check: `/x/repo` must not accept `/x/repo-evil/file`.
+  const rootPrefix = root.endsWith('/') ? root : `${root}/`
+  return safe === root || safe.startsWith(rootPrefix) ? safe : null
 }
 
 type GitActionsStore = RepositoryState & {
@@ -80,7 +85,12 @@ export const gitActions = {
     action: GitAction,
     options?: { skipConfirm?: boolean },
   ): Promise<boolean> {
+    // One git action at a time: two concurrent runs would clobber the shared
+    // operation banner and let a second `git` race the first one.
+    if (this.busyAction) return false
+    const startPath = this.repository?.path
     if (!options?.skipConfirm && isDestructiveAction(action.kind)) {
+      if (!startPath) return false
       // Defer until after context menus restore focus to their trigger.
       await new Promise<void>((resolve) => {
         requestAnimationFrame(() => {
@@ -94,6 +104,10 @@ export const gitActions = {
         danger: true,
       })
       if (!ok) return false
+      // The dialog is not modal to the tab bar: if the user switched
+      // repositories while it was open, the action must not run against the
+      // repository they are now looking at.
+      if (!sameRepoPath(startPath, this.repository?.path)) return false
     }
 
     if (action.kind === 'open-terminal') {
@@ -181,7 +195,10 @@ export const gitActions = {
     const hint = !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
     const toastMessage = hint ? `${result.message} — ${hint}` : result.message
     toast.push(toastMessage, result.ok ? 'success' : 'error')
-    useGitOutputStore().log(this.repository?.path, action, result)
+    useGitOutputStore().log(startPath, action, result)
+    // A switch while the action ran means the result belongs to the outgoing
+    // repository: leave the tab on screen untouched.
+    if (!sameRepoPath(startPath, this.repository?.path)) return result.ok
     // Git may still deliver debounced events from the action; keep the
     // watcher quiet until the refresh below has painted the final state.
     suppressWatcherRefresh()
@@ -654,12 +671,26 @@ export const gitActions = {
     await this.runAction({ kind: 'lfs-prune' })
   },
 
-  toggleFavorite(this: GitActionsStore, branchId: string): void {
+  async toggleFavorite(this: GitActionsStore, branchId: string): Promise<void> {
     const branch = this.branches.find((b) => b.id === branchId)
     if (!branch || !this.repository) return
-    branch.isFavorite = !branch.isFavorite
-    const favorites = this.branches.filter((b) => b.isFavorite).map((b) => b.name)
-    void saveBranchFavorites(this.repository.path, favorites)
+    const repoPath = this.repository.path
+    const previous = branch.isFavorite
+    branch.isFavorite = !previous
+    // Serialize writes per toggle and roll the optimistic flip back when the
+    // backend rejects it, so the UI never claims a favorite that was not saved.
+    favoritesQueue = favoritesQueue.then(async () => {
+      const favorites = this.branches.filter((b) => b.isFavorite).map((b) => b.name)
+      try {
+        await saveBranchFavorites(repoPath, favorites)
+      } catch (error) {
+        const target = this.branches.find((b) => b.id === branchId)
+        if (target) target.isFavorite = previous
+        const detail = error instanceof Error ? error.message : String(error)
+        useToastStore().push(translate('shell.toasts.favoriteFailed', { detail }), 'error')
+      }
+    })
+    await favoritesQueue
   },
 
   checkoutBranch(this: GitActionsStore, name: string): void {

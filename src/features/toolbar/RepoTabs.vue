@@ -160,7 +160,9 @@ async function closeTab(path: string, event?: MouseEvent): Promise<void> {
   event?.stopPropagation()
   const wasActive = activePath.value === path
   const nextPath = tabsStore.removeTab(path)
-  void repo.removeRecent(path)
+  // Await the recents write before any open: the backend merges recents
+  // read-modify-write, and an open landing first would re-add this tab.
+  await repo.removeRecent(path)
   if (!wasActive) return
   if (nextPath) {
     await switchTo(nextPath)
@@ -172,7 +174,7 @@ async function closeTab(path: string, event?: MouseEvent): Promise<void> {
 async function closeOtherTabs(tab: RepoTab): Promise<void> {
   const wasActive = activePath.value === tab.path
   const removed = tabsStore.closeOtherTabs(tab.path)
-  void pruneRecents(removed)
+  await pruneRecents(removed)
   if (!wasActive) await switchTo(tab.path)
 }
 
@@ -183,7 +185,7 @@ async function closeTabsToRight(tab: RepoTab): Promise<void> {
   const closing = tabs.value.slice(index + 1).map((item) => item.path)
   const activeClosed = activePath.value != null && closing.includes(activePath.value)
   const removed = tabsStore.closeTabsToRight(tab.path)
-  void pruneRecents(removed)
+  await pruneRecents(removed)
   if (activeClosed) await switchTo(tab.path)
 }
 

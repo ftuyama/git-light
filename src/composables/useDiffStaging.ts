@@ -1,6 +1,10 @@
 import { computed, type Ref } from 'vue'
 import type { DiffHunk, DiffResult } from '@shared/git/models'
-import { buildPatchFromHunk, buildPatchFromHunkLines } from '@shared/diff/buildPatch'
+import {
+  buildPatchFromHunk,
+  buildPatchFromHunkLines,
+  type PatchFileInfo,
+} from '@shared/diff/buildPatch'
 import { useRepositoryStore } from '@/stores/repository'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import { useSelectionStore } from '@/stores/selection'
@@ -44,6 +48,16 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
     return diff.value.hunks[index]
   }
 
+  function patchInfo(): PatchFileInfo {
+    return {
+      oldPath: diff.value.oldPath,
+      newFile: diff.value.newFile,
+      deletedFile: diff.value.deletedFile,
+      fileMode: diff.value.fileMode,
+      crlf: diff.value.crlf,
+    }
+  }
+
   async function stageHunk(hunkIndex: number): Promise<void> {
     const path = diffStore.selectedFilePath
     const hunk = hunkAt(hunkIndex)
@@ -56,7 +70,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
         kind: 'stage-patch',
         target: path,
         meta: {
-          patch: buildPatchFromHunk(path, hunk, diff.value.oldPath),
+          patch: buildPatchFromHunk(path, hunk, patchInfo()),
           intentToAdd: file?.status === 'untracked',
         },
       },
@@ -72,7 +86,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
       {
         kind: 'unstage-patch',
         target: path,
-        meta: { patch: buildPatchFromHunk(path, hunk, diff.value.oldPath) },
+        meta: { patch: buildPatchFromHunk(path, hunk, patchInfo()) },
       },
       { skipConfirm: true },
     )
@@ -90,7 +104,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
         kind: 'stage-patch',
         target: path,
         meta: {
-          patch: buildPatchFromHunkLines(path, hunk, lineIndices, diff.value.oldPath),
+          patch: buildPatchFromHunkLines(path, hunk, lineIndices, patchInfo()),
           intentToAdd: file?.status === 'untracked',
         },
       },
@@ -106,7 +120,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
       {
         kind: 'unstage-patch',
         target: path,
-        meta: { patch: buildPatchFromHunkLines(path, hunk, lineIndices, diff.value.oldPath) },
+        meta: { patch: buildPatchFromHunkLines(path, hunk, lineIndices, patchInfo()) },
       },
       { skipConfirm: true },
     )
@@ -123,7 +137,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
       kind: 'discard-patch',
       target: path,
       meta: {
-        patch: buildPatchFromHunk(path, hunk, diff.value.oldPath),
+        patch: buildPatchFromHunk(path, hunk, patchInfo()),
         intentToAdd: file?.status === 'untracked',
       },
     })

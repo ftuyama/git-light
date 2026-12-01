@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia'
 import { Terminal, Trash2, X } from '@lucide/vue'
 import { useGitOutputStore } from '@/stores/gitOutput'
 import { useRepositoryStore } from '@/stores/repository'
+import { i18n } from '@/locales'
 
 const output = useGitOutputStore()
 const repo = useRepositoryStore()
@@ -12,7 +13,8 @@ const { open } = storeToRefs(output)
 const entries = computed(() => output.entriesFor(repo.repository?.path))
 
 function formatTime(ts: number): string {
-  return new Date(ts).toLocaleTimeString()
+  // Match the app language instead of the OS locale.
+  return new Date(ts).toLocaleTimeString(i18n.global.locale.value)
 }
 </script>
 

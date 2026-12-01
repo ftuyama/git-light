@@ -82,7 +82,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <Teleport to="body">
     <div
       v-if="repo.searchOpen"
-      class="pointer-events-none fixed inset-0 z-[180] flex items-start justify-center p-6 pt-[12vh]"
+      class="pointer-events-auto fixed inset-0 z-[180] flex items-start justify-center p-6 pt-[12vh]"
+      @click.self="repo.closeSearch()"
     >
       <div
         class="pointer-events-auto w-full max-w-xl overflow-hidden rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-panel)] shadow-2xl"

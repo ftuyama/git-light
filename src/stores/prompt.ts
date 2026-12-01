@@ -47,6 +47,8 @@ export const usePromptStore = defineStore('prompt', {
   actions: {
     confirm(options: ConfirmOptions): Promise<boolean> {
       return new Promise((resolve) => {
+        // A second dialog must not orphan the previous caller's promise.
+        if (this.resolver) this.cancel()
         this.open = true
         this.mode = 'confirm'
         this.title = options.title
@@ -60,6 +62,8 @@ export const usePromptStore = defineStore('prompt', {
 
     prompt(options: PromptOptions): Promise<string | null> {
       return new Promise((resolve) => {
+        // A second dialog must not orphan the previous caller's promise.
+        if (this.resolver) this.cancel()
         this.open = true
         this.mode = 'prompt'
         this.title = options.title

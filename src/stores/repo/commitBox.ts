@@ -149,8 +149,11 @@ export const commitBoxActions = {
         amend: this.amend,
       },
     })
+    // Keep the draft when the commit fails (hook, auth, signing): the message
+    // the user typed must survive so they can fix the problem and retry.
+    if (!ok) return
     // Close the open working-tree file diff so the commit graph is visible again.
-    if (ok) useRepoDiffStore().selectFile(null)
+    useRepoDiffStore().selectFile(null)
     this.commitMessage = ''
     this.commitDescription = ''
     this.amend = false
