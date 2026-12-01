@@ -18,7 +18,9 @@ pub fn log_format() -> String {
         "%cn",
         "%ce",
         "%at",
-        "%(decorate:separator=%x01)",
+        // No wrapping parentheses: they would glue onto the first/last ref
+        // (`(HEAD -> main`, `v1)`), and a ref may legitimately end with `)`.
+        "%(decorate:prefix=,suffix=,separator=%x01)",
         "%B",
     ]
     .join("%x00")
@@ -556,6 +558,21 @@ mod tests {
         let commit = parse_one("HEAD -> ENG/bla\x01origin/ENG/bla");
         let labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
         assert_eq!(labels, vec!["ENG/bla", "ENG/bla"]);
+    }
+
+    #[test]
+    fn decorate_format_does_not_wrap_refs_in_parentheses() {
+        // `--decorate=full` + a bare `%(decorate)` yields ` (HEAD -> refs/heads/x`
+        // and `refs/tags/v1)`, which the parser would turn into `heads/x`.
+        assert!(log_format().contains("%(decorate:prefix=,suffix=,separator=%x01)"));
+    }
+
+    #[test]
+    fn parses_full_decorate_names_including_a_trailing_paren() {
+        let commit =
+            parse_one("HEAD -> refs/heads/main\x01tag: refs/tags/v1.4.0\x01refs/heads/before)");
+        let labels: Vec<_> = commit.refs.iter().map(|r| r.label.as_str()).collect();
+        assert_eq!(labels, vec!["main", "v1.4.0", "before)"]);
     }
 
     #[test]
