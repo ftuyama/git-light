@@ -3,8 +3,7 @@ import { computed, onUnmounted, ref, useTemplateRef } from 'vue'
 import { Check, Cloud, Monitor, Tag as TagIcon, TreePine } from '@lucide/vue'
 import { formatRefLabel } from '@shared/git/refLabel'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
-import { remoteRefKey } from '@/features/branch-sidebar/branchRefUtils'
-import { remoteProviderFor } from '@/lib/git/remoteProvider'
+import { remoteNameFromRef, remoteProviderFor } from '@/lib/git/remoteProvider'
 import type { Ref } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 
@@ -15,6 +14,8 @@ const props = defineProps<{
   hasLocal?: boolean
   /** When set, overrides type-based remote icon visibility (e.g. merged local+remote). */
   hasRemote?: boolean
+  /** Remote behind the remote icon; merged local+remote chips carry the remote branch's name. */
+  remoteName?: string
   /** Reduced opacity for hover preview chips that are not branch tips. */
   muted?: boolean
 }>()
@@ -38,11 +39,10 @@ const showTagIcon = computed(() => props.refData.type === 'tag')
 
 /** Provider logo shown on remote branch chips, e.g. origin + github.com -> GitHub. */
 const remoteIcon = computed(() => {
-  if (props.refData.type !== 'remoteBranch') return null
-  const key = remoteRefKey(props.refData.name)
-  const slash = key.indexOf('/')
-  if (slash === -1) return null
-  return remoteProviderFor(repo.repository, key.slice(0, slash))
+  if (!showRemoteIcon.value) return null
+  const remoteName = props.remoteName ?? remoteNameFromRef(props.refData)
+  if (!remoteName) return null
+  return remoteProviderFor(repo.repository, remoteName)
 })
 
 /** Linked worktree holding this local branch, when it is not the checkout this app has open. */

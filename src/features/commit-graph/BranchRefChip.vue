@@ -15,6 +15,8 @@ const props = defineProps<{
   commitSha?: string
   hasLocal?: boolean
   hasRemote?: boolean
+  /** Remote behind the remote icon when the chip merges local and remote refs. */
+  remoteName?: string
   muted?: boolean
 }>()
 
@@ -44,6 +46,7 @@ const menu = computed(() => {
         :color="color"
         :has-local="hasLocal"
         :has-remote="hasRemote"
+        :remote-name="remoteName"
         :muted="muted"
       />
     </div>
@@ -54,6 +57,7 @@ const menu = computed(() => {
     :color="color"
     :has-local="hasLocal"
     :has-remote="hasRemote"
+    :remote-name="remoteName"
     :muted="muted"
   />
 </template>

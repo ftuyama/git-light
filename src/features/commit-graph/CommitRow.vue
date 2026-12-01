@@ -30,6 +30,7 @@ import type { Commit, Ref } from '@/types/git'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import type { GraphNode } from '@/lib/graph/computeGraphLayout'
 import { findLaneBranchPreview } from '@/lib/graph/commitLaneBranchPreview'
+import { remoteNameFromRef } from '@/lib/git/remoteProvider'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { useRepositoryStore } from '@/stores/repository'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
@@ -75,12 +76,15 @@ interface DisplayRef {
   ref: Ref
   hasLocal: boolean
   hasRemote: boolean
+  remoteName?: string
 }
 
-function branchPresence(refs: Ref[]): { hasLocal: boolean; hasRemote: boolean } {
+function branchPresence(refs: Ref[]): { hasLocal: boolean; hasRemote: boolean; remoteName?: string } {
+  const remote = refs.find((r) => r.type === 'remoteBranch')
   return {
     hasLocal: refs.some((r) => r.type === 'localBranch'),
-    hasRemote: refs.some((r) => r.type === 'remoteBranch'),
+    hasRemote: remote != null,
+    remoteName: remote ? remoteNameFromRef(remote) : undefined,
   }
 }
 
@@ -352,7 +356,7 @@ function openOnGithub(): void {
   <ContextMenu :items="menu">
     <div class="relative flex h-full items-center pr-3 pl-3 text-[13px]">
       <div
-        class="group/refs relative z-20 flex min-w-0 items-center gap-1 px-2"
+        class="group/refs relative z-20 flex min-w-0 items-center gap-1 px-2 hover:z-30"
         :style="{ width: `${columnWidths.refs}px` }"
       >
         <RefChip
@@ -385,6 +389,7 @@ function openOnGithub(): void {
               :commit-sha="commit.sha"
               :has-local="previewBranch.hasLocal"
               :has-remote="previewBranch.hasRemote"
+              :remote-name="previewBranch.remoteName"
               muted
             />
           </div>
@@ -401,26 +406,28 @@ function openOnGithub(): void {
             class="relative flex min-w-0 flex-1 items-center gap-1"
             @dblclick.stop="checkoutPrimaryBranch()"
           >
-            <div class="w-fit min-w-0 max-w-full shrink">
-              <BranchRefChip
-                :ref-data="primaryRef.ref"
-                :color="chipColor"
-                :commit-sha="commit.sha"
-                :has-local="primaryRef.hasLocal"
-                :has-remote="primaryRef.hasRemote"
-              />
-            </div>
-            <div class="group/extra contents">
+            <!-- Hovering the chip or the badge reveals the hidden refs under the chip. -->
+            <div class="group/extra flex min-w-0 items-center gap-1">
+              <div class="w-fit min-w-0 max-w-full shrink">
+                <BranchRefChip
+                  :ref-data="primaryRef.ref"
+                  :color="chipColor"
+                  :commit-sha="commit.sha"
+                  :has-local="primaryRef.hasLocal"
+                  :has-remote="primaryRef.hasRemote"
+                  :remote-name="primaryRef.remoteName"
+                />
+              </div>
               <span
                 v-if="hiddenCount"
                 class="flex h-[22px] min-w-[22px] shrink-0 cursor-default items-center justify-center rounded-md border border-[var(--color-border-strong)] bg-[var(--color-panel-raised)] px-1 text-[11px] font-semibold text-[var(--color-fg-muted)] transition-opacity group-hover/extra:opacity-0"
-                :title="$t('graph.commitRow.hiddenRefs', { count: hiddenCount })"
+                :aria-label="$t('graph.commitRow.hiddenRefs', { count: hiddenCount })"
               >
                 +{{ hiddenCount }}
               </span>
               <div
                 v-if="hiddenCount"
-                class="absolute top-full left-0 z-50 mt-1 hidden min-w-max flex-col items-start gap-1 group-hover/extra:flex"
+                class="animate-pop absolute top-full left-0 z-50 mt-1 hidden min-w-max flex-col items-start gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] p-1 shadow-xl shadow-black/50 group-hover/extra:flex"
               >
                 <BranchRefChip
                   v-for="(entry, i) in hiddenRefs"
@@ -430,6 +437,7 @@ function openOnGithub(): void {
                   :commit-sha="commit.sha"
                   :has-local="entry.hasLocal"
                   :has-remote="entry.hasRemote"
+                  :remote-name="entry.remoteName"
                 />
               </div>
             </div>

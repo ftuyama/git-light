@@ -1,4 +1,4 @@
-import type { Repository } from '@/types/git'
+import type { Ref, Repository } from '@/types/git'
 
 export type RemoteProvider = 'github' | 'gitlab' | 'bitbucket' | 'gitea'
 
@@ -17,6 +17,16 @@ const HOST_HINTS: Array<[RemoteProvider, string]> = [
   ['bitbucket', 'bitbucket'],
   ['gitea', 'gitea'],
 ]
+
+/** Remote name behind a remote branch ref (e.g. `origin`), or undefined for other refs. */
+export function remoteNameFromRef(ref: Ref): string | undefined {
+  if (ref.type !== 'remoteBranch') return undefined
+  const key = ref.name.startsWith('refs/remotes/')
+    ? ref.name.slice('refs/remotes/'.length)
+    : ref.name
+  const slash = key.indexOf('/')
+  return slash === -1 ? undefined : key.slice(0, slash)
+}
 
 /** Resolve the hosted Git provider for a named remote (`origin`, `upstream`, ...). */
 export function remoteProviderFor(

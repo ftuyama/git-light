@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Repository } from '@/types/git'
-import { remoteProvider, remoteProviderFor } from './remoteProvider'
+import type { Ref, Repository } from '@/types/git'
+import { remoteNameFromRef, remoteProvider, remoteProviderFor } from './remoteProvider'
 
 describe('remoteProvider', () => {
   it.each([
@@ -22,6 +22,20 @@ describe('remoteProvider', () => {
     expect(remoteProvider('git@example.com:owner/repo.git')).toBeNull()
     expect(remoteProvider('')).toBeNull()
     expect(remoteProvider(null)).toBeNull()
+  })
+})
+
+describe('remoteNameFromRef', () => {
+  it('reads the remote name from long and short remote refs', () => {
+    const long: Ref = { type: 'remoteBranch', name: 'refs/remotes/origin/main', label: 'main' }
+    const short: Ref = { type: 'remoteBranch', name: 'upstream/main', label: 'main' }
+    expect(remoteNameFromRef(long)).toBe('origin')
+    expect(remoteNameFromRef(short)).toBe('upstream')
+  })
+
+  it('returns undefined for local refs and refs without a remote', () => {
+    expect(remoteNameFromRef({ type: 'localBranch', name: 'refs/heads/main', label: 'main' })).toBeUndefined()
+    expect(remoteNameFromRef({ type: 'remoteBranch', name: 'main', label: 'main' })).toBeUndefined()
   })
 })
 

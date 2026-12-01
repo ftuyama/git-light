@@ -504,7 +504,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
         <div
           v-for="item in virtualItems"
           :key="item.index"
-          class="absolute right-0 left-0"
+          class="absolute right-0 left-0 hover:z-10"
           :style="{ height: `${item.size}px`, transform: `translateY(${item.start}px)` }"
         >
           <div

@@ -1,4 +1,5 @@
 import { isHeadBranch, isHeadSymbolicRef } from '@/lib/git/headRef'
+import { remoteNameFromRef } from '@/lib/git/remoteProvider'
 import { formatRefLabel } from '@shared/git/refLabel'
 import type { Branch, Commit, Ref } from '@/types/git'
 import type { GraphLayout } from './computeGraphLayout'
@@ -7,6 +8,7 @@ export interface BranchPreview {
   ref: Ref
   hasLocal: boolean
   hasRemote: boolean
+  remoteName?: string
 }
 
 function refDisplayLabel(ref: Ref): string {
@@ -20,10 +22,12 @@ function refPriority(ref: Ref): number {
   return 3
 }
 
-function branchPresence(refs: Ref[]): { hasLocal: boolean; hasRemote: boolean } {
+function branchPresence(refs: Ref[]): { hasLocal: boolean; hasRemote: boolean; remoteName?: string } {
+  const remote = refs.find((r) => r.type === 'remoteBranch')
   return {
     hasLocal: refs.some((r) => r.type === 'localBranch'),
-    hasRemote: refs.some((r) => r.type === 'remoteBranch'),
+    hasRemote: remote != null,
+    remoteName: remote ? remoteNameFromRef(remote) : undefined,
   }
 }
 

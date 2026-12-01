@@ -4,6 +4,8 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { ArrowDown, ArrowUp, Check, Cloud, GitBranch, Star } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
+import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
+import { remoteProviderFor } from '@/lib/git/remoteProvider'
 import { branchMenuItems } from './branchMenuItems'
 import { highlightBranchName } from './branchNameHighlight'
 import { cn, laneColor } from '@/lib/utils'
@@ -82,6 +84,11 @@ function onDrop(event: DragEvent): void {
 const dotColor = computed(() => laneColor(props.branch.laneColorIndex))
 const indent = computed(() => `${(props.depth ?? 0) * 14 + 24}px`)
 const isRemote = computed(() => props.branch.kind === 'remote')
+const remoteProvider = computed(() =>
+  isRemote.value && props.branch.remote
+    ? remoteProviderFor(repo.repository, props.branch.remote)
+    : null,
+)
 const isSidebarSelected = computed(() => selectedBranchId.value === props.branch.id)
 const displayName = computed(() => {
   if (isRemote.value || !props.depth) return props.branch.name
@@ -115,7 +122,13 @@ const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key))
       @click="onClick"
       @dblclick="isRemote ? repo.checkoutRemoteBranch(branch) : repo.checkoutBranch(branch.name)"
     >
-      <Cloud v-if="isRemote" :size="12" class="shrink-0 text-[var(--color-fg-subtle)]" />
+      <RemoteProviderIcon
+        v-if="isRemote && remoteProvider"
+        :provider="remoteProvider"
+        :size="12"
+        class="shrink-0 text-[var(--color-fg-subtle)]"
+      />
+      <Cloud v-else-if="isRemote" :size="12" class="shrink-0 text-[var(--color-fg-subtle)]" />
       <GitBranch v-else :size="12" class="shrink-0" :style="{ color: dotColor }" />
       <span
         class="flex-1 truncate"
