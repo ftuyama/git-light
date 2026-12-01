@@ -78,7 +78,7 @@ fi
 # --- Resolve latest tag (no API/JSON parsing needed) --------------------------
 say "Resolving latest release..."
 LATEST_URL="$BASE/releases/latest"
-TAG=$(curl -fsSL -o /dev/null -w '%{url_effective}' "$LATEST_URL" | sed -E 's|^.*/tag/||')
+TAG=$(curl --proto '=https' -fsSL -o /dev/null -w '%{url_effective}' "$LATEST_URL" | sed -E 's|^.*/tag/||')
 [ -n "$TAG" ] || { say "Error: could not resolve the latest release tag."; exit 1; }
 say "Latest release: $TAG"
 
@@ -92,7 +92,7 @@ trap cleanup EXIT
 
 # --- Download -----------------------------------------------------------------
 say "Downloading $ASSET..."
-curl -fsSL --retry 3 -o "$TMP_DIR/$ASSET" "$ASSET_URL" || {
+curl --proto '=https' -fsSL --retry 3 -o "$TMP_DIR/$ASSET" "$ASSET_URL" || {
   say "Error: download failed from $ASSET_URL"
   exit 1
 }
@@ -100,7 +100,7 @@ curl -fsSL --retry 3 -o "$TMP_DIR/$ASSET" "$ASSET_URL" || {
 # --- Verify checksum (if the release has CHECKSUMS.txt) ------------------------
 # CHECKSUMS.txt contains an entry for every release asset, but only the macOS
 # tarball was downloaded — so extract just that entry before running shasum -c.
-if curl -fsSL -o "$TMP_DIR/CHECKSUMS.txt" "$BASE/releases/download/$TAG/CHECKSUMS.txt" 2>/dev/null; then
+if curl --proto '=https' -fsSL -o "$TMP_DIR/CHECKSUMS.txt" "$BASE/releases/download/$TAG/CHECKSUMS.txt" 2>/dev/null; then
   say "Verifying checksum..."
   ( cd "$TMP_DIR" && grep -E "^[0-9a-fA-F]{64}[[:space:]]+${ASSET}\$" CHECKSUMS.txt | shasum -a 256 -c --status ) || {
     say "Error: checksum mismatch — the download may be corrupted. Aborting."

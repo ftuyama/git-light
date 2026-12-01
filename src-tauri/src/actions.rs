@@ -964,7 +964,7 @@ pub fn create_rebase_editor_bundle(
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&seq, std::fs::Permissions::from_mode(0o755));
+            let _ = std::fs::set_permissions(&seq, std::fs::Permissions::from_mode(0o700));
         }
         let msg_dir = dir.join("msgs");
         std::fs::create_dir_all(&msg_dir).map_err(|e| GitError::unknown(e.to_string()))?;
@@ -992,7 +992,7 @@ pub fn create_rebase_editor_bundle(
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&msg, std::fs::Permissions::from_mode(0o755));
+            let _ = std::fs::set_permissions(&msg, std::fs::Permissions::from_mode(0o700));
         }
         (
             format!("sh \"{}\"", seq.display()),
