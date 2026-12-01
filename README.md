@@ -2,15 +2,44 @@
   <img src="docs/icon.png" alt="Git Light" width="96" height="96" />
 </p>
 
-# Git Light
+<h1 align="center">Git Light</h1>
 
-> Free, open-source desktop Git client — commit graph, branches, staging and real local Git operations. No account required.
+<p align="center">
+  <b>Free, open-source desktop Git client.</b><br>
+  Commit graph, branches, staging and real local Git operations — no account required.
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/ftuyama/git-light)](https://github.com/ftuyama/git-light/releases) [![License: MIT](https://img.shields.io/github/license/ftuyama/git-light)](LICENSE) [![Downloads](https://img.shields.io/github/downloads/ftuyama/git-light/total)](https://github.com/ftuyama/git-light/releases) [![Stars](https://img.shields.io/github/stars/ftuyama/git-light?style=flat)](https://github.com/ftuyama/git-light/stargazers) [![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/ftuyama/git-light/releases) [![Website](https://img.shields.io/badge/website-ftuyama.github.io%2Fgit--light-blue)](https://ftuyama.github.io/git-light/) [![Scanned by SonarCloud](https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5)](https://sonarcloud.io/project/overview?id=ftuyama_git-light) [![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=ftuyama_git-light&metric=alert_status)](https://sonarcloud.io/project/overview?id=ftuyama_git-light)
+<p align="center">
+  <a href="https://github.com/ftuyama/git-light/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ftuyama/git-light?style=flat-square&color=20a5b5"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/ftuyama/git-light?style=flat-square&color=555"></a>
+  <a href="https://github.com/ftuyama/git-light/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ftuyama/git-light/total?style=flat-square&color=357ec7"></a>
+  <a href="https://github.com/ftuyama/git-light/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ftuyama/git-light?style=flat-square&color=357ec7"></a>
+  <a href="https://github.com/ftuyama/git-light/releases"><img alt="macOS · Windows · Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-desktop-357ec7?style=flat-square"></a>
+  <br>
+  <a href="https://ftuyama.github.io/git-light/"><img alt="Website" src="https://img.shields.io/badge/website-ftuyama.github.io%2Fgit--light-20a5b5?style=flat-square"></a>
+  <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
+  <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="SonarCloud quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=ftuyama_git-light&metric=alert_status"></a>
+</p>
 
-**Website: [https://ftuyama.github.io/git-light/](https://ftuyama.github.io/git-light/)** — screenshots, FAQ and downloads · MIT License · Built with Tauri 2, Vue 3, TypeScript, Rust
+<p align="center">
+  <a href="https://github.com/ftuyama/git-light/releases/latest"><b>Download Git Light</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#why-git-light">Why Git Light</a> ·
+  <a href="#download">Install</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="https://ftuyama.github.io/git-light/">Website</a>
+</p>
 
-![Git Light — AwesomeShop repository with repo tabs, commit graph, branch sidebar, and working tree](docs/screenshot.png)
+<p align="center">
+  <sub><b>Website:</b> <a href="https://ftuyama.github.io/git-light/">ftuyama.github.io/git-light</a> — screenshots, FAQ and downloads · MIT License · Built with Tauri 2, Vue 3, TypeScript, Rust</sub>
+</p>
+
+<p align="center">
+  <img width="100%" alt="Git Light — AwesomeShop repository with repo tabs, commit graph, branch sidebar, and working tree" src="docs/screenshot.png" />
+  <br>
+  <sub>Branches, history and changes — together in one view.</sub>
+</p>
 
 Git Light is a lightweight app for browsing history, managing branches, staging changes and running fetch/pull/push — using real Git commands on your local repos. Open a folder, clone a URL, or init a new repo.
 
