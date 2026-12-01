@@ -4,6 +4,7 @@ import { Check, ChevronRight, GitCommitHorizontal, Heart, Keyboard, Languages, P
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import Button from '@/components/ui/Button.vue'
+import LocaleFlag from '@/components/ui/LocaleFlag.vue'
 import SearchInput from '@/components/ui/SearchInput.vue'
 import SettingsCreditsPanel from './SettingsCreditsPanel.vue'
 import SettingsRow from './SettingsRow.vue'
@@ -694,6 +695,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                           :aria-pressed="ui.locale === option.value"
                           @click="selectLanguage(option.value)"
                         >
+                          <LocaleFlag :locale="option.value" class="mt-0.5" />
                           <div class="flex min-w-0 flex-1 flex-col gap-1">
                             <div class="flex items-center gap-2">
                               <span class="text-[13px] font-medium text-[var(--color-fg)]">
