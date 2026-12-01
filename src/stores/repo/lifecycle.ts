@@ -287,6 +287,12 @@ export const lifecycleActions = {
       ++switchToken
       cancelSkeleton(this)
       useRepoTabsStore().setActive(path)
+      // The in-flight open we just abandoned still commits the backend's
+      // `current` when its snapshot finishes, so re-assert the visible
+      // repository and hold repo-scoped commands until the activation
+      // settles: the next `git_snapshot`/`git_commit_page` must not answer
+      // for the repository we are staying on.
+      markBackendRepoPending(this.activateBackend(path))
       return true
     }
 
@@ -394,6 +400,10 @@ export const lifecycleActions = {
           const result = await gitService.openRepository(activePath, graphSnapshotOptions())
           if (switchToken !== token) return
           if (result.ok && result.data) {
+            // A stray open may answer for another repository (the backend only
+            // commits `current` when the open finishes); never paint that over
+            // this tab. Drop the cache only when the open genuinely failed.
+            if (!sameRepoPath(result.data.repository?.path, activePath)) return
             this.applySnapshot(result.data)
             try {
               useRepoTabCacheStore().save(this)
@@ -719,6 +729,7 @@ export const lifecycleActions = {
 
     this.loadingMoreCommits = true
     const token = switchToken
+    const targetPath = this.repository?.path
     try {
       const ui = useUiStore()
       const result = await gitService.loadMoreCommits({
@@ -734,7 +745,14 @@ export const lifecycleActions = {
       })
       // The page belongs to the repo selected when the request started; a
       // meanwhile-completed switch must not receive the old repo's commits.
-      if (switchToken !== token) return
+      // The backend also reports which repository answered: a divergent
+      // `current` (a superseded open that finished late) would otherwise
+      // append another repository's history to this graph.
+      if (switchToken !== token || !sameRepoPath(this.repository?.path, targetPath)) return
+      if (result.repositoryPath && !sameRepoPath(result.repositoryPath, targetPath)) {
+        if (targetPath) markBackendRepoPending(this.activateBackend(targetPath))
+        return
+      }
       if (result.commits.length === 0) {
         this.commitPage = { ...this.commitPage, hasMore: false }
         return

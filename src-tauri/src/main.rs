@@ -20,6 +20,10 @@ use git::{GitError, RecentRepository, WireSnapshot};
 
 struct AppState {
     current: Mutex<Option<PathBuf>>,
+    /// Which repository the frontend last asked for. Bumped by every open and
+    /// activation; a slow open that finishes after a newer request must not
+    /// re-point `current` (the frontend already discarded its result).
+    open_generation: Mutex<u64>,
     journal: tokio::sync::Mutex<actions::Journal>,
     operations: tokio::sync::Mutex<actions::Operations>,
     watcher: std::sync::Mutex<watcher::RepoWatcher>,
@@ -33,6 +37,7 @@ impl Default for AppState {
     fn default() -> Self {
         Self {
             current: Mutex::new(None),
+            open_generation: Mutex::new(0),
             journal: tokio::sync::Mutex::new(actions::Journal::default()),
             operations: tokio::sync::Mutex::new(actions::Operations::default()),
             watcher: std::sync::Mutex::new(watcher::RepoWatcher::default()),
@@ -218,6 +223,25 @@ fn set_current(state: &State<'_, AppState>, path: Option<PathBuf>) {
     }
 }
 
+/// Claims the next "repository the user wants" generation. An open/activation
+/// only commits `current` while it still owns the newest generation.
+fn bump_generation(state: &State<'_, AppState>) -> u64 {
+    let mut generation = state
+        .open_generation
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    *generation += 1;
+    *generation
+}
+
+fn generation_is_current(state: &State<'_, AppState>, generation: u64) -> bool {
+    state
+        .open_generation
+        .lock()
+        .map(|current| *current == generation)
+        .unwrap_or(false)
+}
+
 /// Validated `RepoInfo` for `path`, cached per canonical path for the rest of
 /// the run. Validation spawns git, so re-resolving a repository we already
 /// opened (every tab switch, every snapshot, every action) would otherwise
@@ -313,6 +337,10 @@ async fn do_open_repo(
         Ok(info) => info,
         Err(error) => return OpenRepoEnvelope::err(error),
     };
+    // Claim the generation before the (possibly multi-second) snapshot build:
+    // if the user switches again meanwhile, this open is stale and must not
+    // re-point the backend's `current` when it finally lands.
+    let generation = bump_generation(state);
     perf_log("open: resolve_repo_info", started);
     let opts = snapshot_options_from(options);
     let repo_path = info.path.to_string_lossy().into_owned();
@@ -322,6 +350,13 @@ async fn do_open_repo(
     perf_log("open: build_snapshot", snapshot_at);
     match snapshot {
         Ok(mut snapshot) => {
+            if !generation_is_current(state, generation) {
+                // Superseded while building: answer with the data (the caller
+                // decides) but leave `current`, the journal, the watcher and
+                // the recents to whoever claimed the newer generation.
+                perf_log("open: superseded", started);
+                return OpenRepoEnvelope::ok(snapshot);
+            }
             set_current(state, Some(info.path.clone()));
             state.journal.lock().await.clear();
             let watch_at = std::time::Instant::now();
@@ -382,6 +417,9 @@ async fn do_activate_repo(
         })?
         .path;
     perf_log("activate: resolve_repo_info", started);
+    // Activation is the frontend's latest word on which repository is on
+    // screen, so it supersedes any open still building its snapshot.
+    let generation = bump_generation(state);
     {
         let current = state
             .current
@@ -390,6 +428,9 @@ async fn do_activate_repo(
         if *current == Some(root.clone()) {
             return Ok(root);
         }
+    }
+    if !generation_is_current(state, generation) {
+        return Ok(root);
     }
     set_current(state, Some(root.clone()));
     state.journal.lock().await.clear();
@@ -680,6 +721,10 @@ struct PageRequest {
 struct PageResult {
     commits: Vec<git::WireCommit>,
     page: git::CommitPageInfo,
+    /// Repository that produced this page. The backend serves a single open
+    /// repository, so the caller compares it with the repo on screen and drops
+    /// pages that belong to another one.
+    repository_path: String,
 }
 
 #[tauri::command]
@@ -691,6 +736,7 @@ async fn git_commit_page(
     let Some(path) = current else {
         return Err(GitError::unknown("No repository open.".to_string()));
     };
+    let repository_path = path.to_string_lossy().into_owned();
     let limit = request.limit.unwrap_or(100).clamp(1, 1000);
     let skip = request.skip.unwrap_or(0).min(1_000_000);
     let all = request.graph_scope.as_deref().unwrap_or("all") != "head";
@@ -717,6 +763,7 @@ async fn git_commit_page(
             has_more: bundle.has_more,
             total: None,
         },
+        repository_path,
     })
 }
 

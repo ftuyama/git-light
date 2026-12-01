@@ -136,6 +136,7 @@ export class MockGitService implements GitService {
   async loadMoreCommits(request: CommitPageRequest): Promise<{
     commits: RepositoryData['commits']
     page: CommitPageInfo
+    repositoryPath?: string
   }> {
     await delay(200)
     if (!this.data) return { commits: [], page: this.page }
@@ -153,7 +154,7 @@ export class MockGitService implements GitService {
       total: null,
     }
     this.page = page
-    return { commits, page }
+    return { commits, page, repositoryPath: this.data.repository.path }
   }
 
   async getDiff(request: DiffRequest): Promise<DiffResult> {

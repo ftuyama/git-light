@@ -284,13 +284,19 @@ export class TauriGitService implements GitService {
   async loadMoreCommits(request: CommitPageRequest): Promise<{
     commits: RepositoryData['commits']
     page: CommitPageInfo
+    repositoryPath?: string
   }> {
     const result = (await this.invoker('git_commit_page', { request })) as {
       commits: Parameters<typeof reviveCommits>[0]
       page: CommitPageInfo
+      repositoryPath?: string
     }
     this.page = result.page
-    return { commits: reviveCommits(result.commits), page: result.page }
+    return {
+      commits: reviveCommits(result.commits),
+      page: result.page,
+      repositoryPath: result.repositoryPath,
+    }
   }
 
   /** @deprecated Use openRepository / refreshSnapshot instead. */

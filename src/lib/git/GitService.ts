@@ -88,6 +88,7 @@ export interface GitService {
   loadMoreCommits(request: CommitPageRequest): Promise<{
     commits: RepositoryData['commits']
     page: CommitPageInfo
+    repositoryPath?: string
   }>
   getDiff(request: DiffRequest): Promise<DiffResult>
   getImagePreview(request: ImagePreviewRequest): Promise<ImagePreviewResult>

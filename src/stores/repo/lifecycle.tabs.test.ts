@@ -9,12 +9,19 @@ const fakeBackend = vi.hoisted(() => ({
   refreshSnapshotImpl: null as null | ((scopes?: unknown) => Promise<RepositoryData>),
   activateImpl: null as null | (() => Promise<{ ok: boolean; path?: string; message: string }>),
   changeHandler: null as null | ((event: { path: string; scopes: unknown[] }) => void),
+  commitPage: { oldestSha: 'paginated-sha' as string | null, hasMore: true, total: null },
+  activatedPaths: [] as string[],
+  loadMoreCommitsImpl: null as null | (() => Promise<{
+    commits: RepositoryData['commits']
+    page: { oldestSha: string | null; hasMore: boolean; total: number | null }
+    repositoryPath?: string
+  }>),
 }))
 
 vi.mock('@/lib/git', () => ({
   gitService: {
     get commitPage() {
-      return { oldestSha: null, hasMore: false, total: null }
+      return fakeBackend.commitPage
     },
     recentRepos: async () => [],
     removeRecent: async () => [],
@@ -24,9 +31,13 @@ vi.mock('@/lib/git', () => ({
     },
     onProgress: () => () => {},
     activateRepository: async (path: string) => {
+      fakeBackend.activatedPaths.push(path)
       if (!fakeBackend.activateImpl) return { ok: false, message: 'no impl' }
-      void path
       return fakeBackend.activateImpl()
+    },
+    loadMoreCommits: () => {
+      if (!fakeBackend.loadMoreCommitsImpl) throw new Error('no loadMoreCommits impl set')
+      return fakeBackend.loadMoreCommitsImpl()
     },
     openRepository: (path: string, _options?: unknown) => {
       void _options
@@ -192,8 +203,7 @@ describe('tab switching (switchRepository)', () => {
     expect(repo.repository?.path).toBe('/repo-b')
   })
 
-  it('clears the skeleton flag and restores the previous tab when a cold switch fails', async () => {
-    const repo = useRepositoryStore()
+  it('clears the skeleton flag and restores the previous tab when a cold switch fails', async () => {    const repo = useRepositoryStore()
     const tabs = useRepoTabsStore()
     await openRepo('/repo-a')
     tabs.addTab('/broken', 'broken')
@@ -418,5 +428,57 @@ describe('stale open/switch results', () => {
     // The losing open must not win the store / tab bar.
     expect(repo.repository?.path).toBe('/repo-b')
     expect(useRepoTabsStore().activePath).toBe('/repo-b')
+  })
+})
+
+describe('backend re-pointing (abandoned opens)', () => {
+  it('re-points the backend when the on-screen repository is re-selected', async () => {
+    const repo = useRepositoryStore()
+    await openRepo('/repo-a')
+    fakeBackend.activatedPaths.length = 0
+
+    await expect(repo.switchRepository('/repo-a')).resolves.toBe(true)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    // An abandoned `git_open_repo` still commits the backend's `current` when
+    // it finishes; re-selecting the visible tab must re-assert it.
+    expect(fakeBackend.activatedPaths).toContain('/repo-a')
+  })
+})
+
+describe('commit page repo guard (loadMoreCommits)', () => {
+  it('appends a page that belongs to the repository on screen', async () => {
+    const repo = useRepositoryStore()
+    await openRepo('/repo-a')
+    const page = repoData('/repo-a', 'repo-a').commits[0]!
+    fakeBackend.loadMoreCommitsImpl = async () => ({
+      commits: [{ ...page, sha: 'older-sha', shortSha: 'older' }],
+      page: { oldestSha: 'older-sha', hasMore: false, total: null },
+      repositoryPath: '/repo-a',
+    })
+
+    await repo.loadMoreCommits()
+
+    expect(repo.commits.map((commit) => commit.sha)).toContain('older-sha')
+  })
+
+  it('drops a page the backend produced for another repository', async () => {
+    const repo = useRepositoryStore()
+    await openRepo('/repo-a')
+    const page = repoData('/repo-a', 'repo-a').commits[0]!
+    fakeBackend.loadMoreCommitsImpl = async () => ({
+      commits: [{ ...page, sha: 'foreign-sha', shortSha: 'foreig' }],
+      page: { oldestSha: 'foreign-sha', hasMore: true, total: null },
+      repositoryPath: '/repo-b',
+    })
+    fakeBackend.activatedPaths.length = 0
+
+    await repo.loadMoreCommits()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    // A divergent backend `current` would otherwise splice another repo's
+    // history into this graph (the old repo was still painted on this tab).
+    expect(repo.commits.map((commit) => commit.sha)).not.toContain('foreign-sha')
+    expect(fakeBackend.activatedPaths).toContain('/repo-a')
   })
 })

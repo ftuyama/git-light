@@ -252,7 +252,9 @@ useKeyboardShortcuts(dynamicShortcuts)
         The skeleton is an overlay, not a replacement for the panes: tearing
         them down threw away mounted components (and made the first paint of a
         big repository slower), while as an overlay it also covers the *outgoing*
-        repository for the whole (main-thread blocking) render.
+        repository for the whole (main-thread blocking) render. It covers the
+        toolbar too: the outgoing repo's name and branch would otherwise stay
+        on screen next to the already-highlighted incoming tab.
       -->
       <div class="relative flex min-h-0 flex-1 flex-col">
         <Toolbar />
@@ -294,13 +296,13 @@ useKeyboardShortcuts(dynamicShortcuts)
           <SidebarRail v-if="rightCollapsed" side="right" @expand="ui.toggleRight()" />
 
           <BlameOverlay v-if="showBlameOverlay" />
-
-          <RepoLoadingSkeleton
-            v-if="showRepoSwitchSkeleton"
-            class="absolute inset-0 z-30"
-            :repo-name="switchingRepoName"
-          />
         </div>
+
+        <RepoLoadingSkeleton
+          v-if="showRepoSwitchSkeleton"
+          class="absolute inset-0 z-30"
+          :repo-name="switchingRepoName"
+        />
       </div>
 
       <GitOutputDrawer />

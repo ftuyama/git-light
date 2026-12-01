@@ -11,6 +11,7 @@ import AppSettingsMenu from '@/features/settings/AppSettingsMenu.vue'
 import { useRepoMenu } from '@/features/toolbar/useRepoMenu'
 import { reopenClosedRepositoryTab } from '@/composables/useRepoActions'
 import { formatBindings } from '@/lib/keybindings'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import { usePromptStore } from '@/stores/prompt'
 import { useRepositoryStore } from '@/stores/repository'
 import { useRepoTabsStore, type RepoTab } from '@/stores/repoTabs'
@@ -133,7 +134,12 @@ async function switchTo(path: string): Promise<void> {
 
 async function selectTab(path: string): Promise<void> {
   if (suppressClick) return
-  if (path === activePath.value) return
+  // The tab highlight can run ahead of the store: `setActive`, `cycleTab` and
+  // a superseded cold switch all move `activePath` before (or without) the
+  // repository's data landing. Comparing against the tab alone would make a
+  // click on the highlighted tab a no-op, stranding the previous repository on
+  // screen with no way to retry. Only skip when the data is actually here.
+  if (path === activePath.value && sameRepoPath(repo.repository?.path, path)) return
   await switchTo(path)
 }
 
