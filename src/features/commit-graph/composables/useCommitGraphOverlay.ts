@@ -6,6 +6,7 @@ import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
 import { resolveStashLanes } from '@/lib/graph/stashLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
+import { nodeCenterX } from '@/lib/graph/graphViewport'
 import type { GraphRow } from '@/lib/graph/stashGraphRows'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
@@ -18,6 +19,8 @@ export interface VisibleEdge {
   color: string
   dashed?: boolean
   dimmed?: boolean
+  /** Both ends sit on nodes, so it stays drawn above the lane fade. */
+  pinned?: boolean
 }
 
 export interface VisibleNode {
@@ -43,6 +46,7 @@ export function useCommitGraphOverlay(options: {
   rowHeight: ComputedRef<number>
   laneWidth: ComputedRef<number>
   nodeSize: ComputedRef<number>
+  graphColumnWidth: ComputedRef<number>
   resolveCommitIndex: (virtualIndex: number) => number | null
   resolveStashIndex: (virtualIndex: number) => number | null
   virtualIndexForCommitIndex: (commitIndex: number) => number
@@ -59,10 +63,23 @@ export function useCommitGraphOverlay(options: {
     rowHeight,
     laneWidth,
     nodeSize,
+    graphColumnWidth,
     resolveCommitIndex,
     resolveStashIndex,
     virtualIndexForCommitIndex,
   } = options
+
+  /**
+   * A squeezed column pins commit nodes inside its right edge instead of
+   * letting them scroll out (GitKraken/GitCraft), so their own lane has to
+   * bend in to reach them. Through-lanes keep their position and are clipped
+   * by the column edge.
+   */
+  const nodeX = (lane: number): number =>
+    nodeCenterX(laneX(lane, laneWidth.value), nodeSize.value, graphColumnWidth.value)
+
+  const laneXAtRow = (row: number, lane: number): number =>
+    repo.layout.nodes[row]?.lane === lane ? nodeX(lane) : laneX(lane, laneWidth.value)
 
   const commitIndexBySha = computed(() => buildCommitIndex(repo.commits))
 
@@ -75,7 +92,7 @@ export function useCommitGraphOverlay(options: {
     }),
   )
   const stashBoxX = (stashIndex: number): number =>
-    laneX(stashLanes.value[stashIndex] ?? 0, laneWidth.value)
+    nodeX(stashLanes.value[stashIndex] ?? 0)
   const stashLaneCount = computed(() =>
     stashLanes.value.reduce((count, lane) => Math.max(count, lane + 1), 0),
   )
@@ -179,8 +196,8 @@ export function useCommitGraphOverlay(options: {
         const y2 = rowCenterY(nextVirtual, rowHeight)
         for (let i = 0; i < segments.length; i++) {
           const seg = segments[i]
-          const x1 = laneX(seg.fromLane, laneWidth)
-          const x2 = laneX(seg.toLane, laneWidth)
+          const x1 = laneXAtRow(band, seg.fromLane)
+          const x2 = laneXAtRow(band + 1, seg.toLane)
           const x2e =
             seg.kind === 'converge' ? convergeEndX(band, seg.toLane, x1, x2) : x2
           // A converging edge that lands on a node should sweep into it: take
@@ -226,7 +243,7 @@ export function useCommitGraphOverlay(options: {
       if (items[items.length - 1].index >= headVirtual && headVirtual >= 0) {
         const headNode = repo.layout.nodes[headIndex.value]
         if (headNode) {
-          const x = laneX(headNode.lane, laneWidth)
+          const x = nodeX(headNode.lane)
           const y1 = rowCenterY(pendingVirtual, rowHeight)
           const y2 = rowCenterY(headVirtual, rowHeight)
           const headInset = Math.min(
@@ -238,6 +255,7 @@ export function useCommitGraphOverlay(options: {
             d: graphEdgePath(x, y1, x, y2 - headInset),
             color: headNode.color,
             dashed: true,
+            pinned: true,
           })
 
           // Dashed merge edge from the WIP node to the tip of the branch that
@@ -261,13 +279,14 @@ export function useCommitGraphOverlay(options: {
                 d: graphEdgePath(
                   x,
                   y1,
-                  laneX(sourceNode.lane, laneWidth),
+                  nodeX(sourceNode.lane),
                   sourceY - (sourceY >= y1 ? sourceInset : -sourceInset),
                   9,
                   'merge',
                 ),
                 color: sourceNode.color,
                 dashed: true,
+                pinned: true,
               })
             }
           }
@@ -294,7 +313,7 @@ export function useCommitGraphOverlay(options: {
         if (!baseNode) return
         const baseVirtual = virtualIndexForCommitIndex(baseIndex)
         if (baseVirtual < firstVisible || baseVirtual > lastVisible) return
-        const baseX = laneX(baseNode.lane, laneWidth)
+        const baseX = nodeX(baseNode.lane)
         const boxX = stashBoxX(stashIndex)
         const stashY = rowCenterY(stashVirtual, rowHeight)
         const baseY = rowCenterY(baseVirtual, rowHeight)
@@ -303,6 +322,7 @@ export function useCommitGraphOverlay(options: {
           d: graphEdgePath(baseX, baseY, boxX, stashY, 9, 'merge'),
           color: 'var(--color-info)',
           dashed: true,
+          pinned: true,
           dimmed: filtering && !stashMatchesFilter(stash, graphFilter.value),
         })
       })
@@ -324,7 +344,7 @@ export function useCommitGraphOverlay(options: {
       if (visible && headNode) {
         nodes.push({
           key: 'pending',
-          cx: laneX(headNode.lane, laneWidth),
+          cx: nodeX(headNode.lane),
           cy: rowCenterY(pendingVirtual, rowHeight),
           color: headNode.color,
           selected: pendingRowSelected.value,
@@ -358,7 +378,7 @@ export function useCommitGraphOverlay(options: {
       if (!node || !commit) continue
       nodes.push({
         key: node.sha,
-        cx: laneX(node.lane, laneWidth),
+        cx: nodeX(node.lane),
         cy: rowCenterY(item.index, rowHeight),
         color: node.color,
         selected: node.sha === selectedSha.value,
@@ -371,5 +391,5 @@ export function useCommitGraphOverlay(options: {
     return nodes
   })
 
-  return { graphContentWidth, visibleEdges, visibleNodes, laneX: (lane: number) => laneX(lane, laneWidth) }
+  return { graphContentWidth, visibleEdges, visibleNodes, laneX: nodeX }
 }

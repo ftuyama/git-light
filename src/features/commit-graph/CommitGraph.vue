@@ -37,6 +37,8 @@ import { useUiStore } from '@/stores/ui'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { buildTimeMarkers } from '@/lib/graph/timeMarkers'
+import { nodeStripWidth } from '@/lib/graph/graphViewport'
+import { resolveTheme } from '@/lib/themes'
 
 const { t } = useI18n()
 const diffStore = useRepoDiffStore()
@@ -125,12 +127,54 @@ const { graphContentWidth, visibleEdges, visibleNodes, laneX } = useCommitGraphO
   rowHeight,
   laneWidth,
   nodeSize,
+  graphColumnWidth,
   resolveCommitIndex,
   resolveStashIndex,
   virtualIndexForCommitIndex,
 })
 
 const stashBoxSize = computed(() => Math.max(20, nodeSize.value))
+
+/**
+ * The column can be squeezed below the width its lanes need. Lanes past the
+ * edge keep their position (only the commit's own lane bends into its node),
+ * so they fade out where the avatars are pinned and the strip starts with a
+ * soft shadow crease. Nothing is filled: the pinned strip must read as part of
+ * the graph, not as a block pasted over it.
+ */
+const nodeRail = computed(() => {
+  if (graphContentWidth.value <= graphColumnWidth.value) return null
+  const width = Math.min(graphColumnWidth.value, nodeStripWidth(nodeSize.value))
+  return { left: graphColumnWidth.value - width, width }
+})
+
+/** Lanes dissolve under the pinned strip; node-anchored edges must not. */
+const laneEdges = computed(() => visibleEdges.value.filter((edge) => !edge.pinned))
+const pinnedEdges = computed(() => visibleEdges.value.filter((edge) => edge.pinned))
+
+/** Mask on the lane layer, so hidden lanes dissolve instead of being covered. */
+const laneFadeStyle = computed(() => {
+  if (!nodeRail.value) return {}
+  const from = Math.max(0, nodeRail.value.left - 8)
+  const to = nodeRail.value.left + 2
+  const gradient = `linear-gradient(to right, #000 ${from}px, transparent ${to}px)`
+  return { maskImage: gradient, WebkitMaskImage: gradient }
+})
+
+const isLightTheme = computed(() => resolveTheme(ui.theme) === 'light')
+
+/** A soft shadow cast by the pinned strip marks its start, as in GitKraken. */
+const nodeRailShadowStyle = computed(() => {
+  const width = 20
+  const left = Math.max(0, (nodeRail.value?.left ?? 0) + 2 - width)
+  const peak = isLightTheme.value ? 'rgba(31, 35, 40, 0.16)' : 'rgba(0, 0, 0, 0.55)'
+  return {
+    left: `${left}px`,
+    width: `${width}px`,
+    height: `${totalSize.value}px`,
+    background: `linear-gradient(to right, rgba(0, 0, 0, 0) 0%, ${peak} 100%)`,
+  }
+})
 
 /** SHA -> commit index, rebuilt only when the commit list changes. */
 const commitIndexBySha = computed(() => buildCommitIndex(repo.commits))
@@ -347,15 +391,37 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
           }"
           aria-hidden="true"
         >
-          <svg :width="graphContentWidth" :height="totalSize">
+          <svg
+            class="absolute top-0 left-0"
+            :width="graphContentWidth"
+            :height="totalSize"
+            :style="laneFadeStyle"
+          >
             <path
-              v-for="edge in visibleEdges"
+              v-for="edge in laneEdges"
               :key="edge.key"
               :d="edge.d"
               :stroke="edge.color"
               stroke-width="2"
               fill="none"
               :stroke-linecap="edge.dashed ? 'round' : 'butt'"
+              stroke-linejoin="round"
+              :stroke-dasharray="edge.dashed ? '5 4' : undefined"
+              :opacity="edge.dimmed ? 0.2 : 1"
+            />
+          </svg>
+
+          <!-- Edges between pinned nodes and node rings skip the lane mask: they
+               belong to the nodes, not to the lanes fading behind them. -->
+          <svg class="absolute top-0 left-0" :width="graphContentWidth" :height="totalSize">
+            <path
+              v-for="edge in pinnedEdges"
+              :key="edge.key"
+              :d="edge.d"
+              :stroke="edge.color"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
               stroke-linejoin="round"
               :stroke-dasharray="edge.dashed ? '5 4' : undefined"
               :opacity="edge.dimmed ? 0.2 : 1"
@@ -383,6 +449,9 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
               />
             </template>
           </svg>
+
+          <!-- Pinned node strip: a soft crease marks it, lanes fade under it. -->
+          <div v-if="nodeRail" class="absolute top-0" :style="nodeRailShadowStyle" />
 
           <div
             class="absolute top-0 left-0"
