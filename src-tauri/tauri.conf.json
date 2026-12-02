@@ -22,7 +22,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://*.githubusercontent.com"
+      "csp": "default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'"
     }
   },
   "bundle": {

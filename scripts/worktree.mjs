@@ -7,13 +7,22 @@
 //   npm run wt:prune
 
 import { spawnSync } from 'node:child_process'
-import { dirname, join, resolve } from 'node:path'
+import { delimiter, dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { existsSync, mkdirSync } from 'node:fs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const WORKTREES_DIR = join(ROOT, 'worktrees')
 const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+
+// npm inherits PATH from the user's shell, and a relative entry (`.` or `bin`)
+// would let a file inside the repo shadow `git`/`npm`. Only absolute entries
+// are passed on to the child processes this script spawns.
+const SAFE_PATH = (process.env.PATH ?? '')
+  .split(delimiter)
+  .filter((dir) => dir !== '' && isAbsolute(dir))
+  .join(delimiter)
+const CHILD_ENV = { ...process.env, PATH: SAFE_PATH }
 
 const USAGE = `Usage:
   npm run wt:add  -- <name> [--base <ref>] [--install]   create branch + worktrees/<name>
@@ -25,11 +34,11 @@ Worktrees live in worktrees/ (gitignored); each one gets its own npm install and
 Rust build directory.`
 
 function git(args, options = {}) {
-  return spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', ...options })
+  return spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', env: CHILD_ENV, ...options })
 }
 
 function run(args, cwd) {
-  const result = spawnSync(args[0], args.slice(1), { cwd, stdio: 'inherit' })
+  const result = spawnSync(args[0], args.slice(1), { cwd, stdio: 'inherit', env: CHILD_ENV })
   if (result.status !== 0) {
     fail(`command failed: ${args.join(' ')}`)
   }
