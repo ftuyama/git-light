@@ -688,7 +688,7 @@ pub async fn fetch_diff(cwd: &Path, req: &DiffFetch) -> Result<DiffResult, GitEr
 
     // Mirror the 512 KiB guard (worktree files only; TS checks the FS file).
     if req.source == DiffSource::Worktree {
-        if let Ok(meta) = std::fs::metadata(cwd.join(&safe_path)) {
+        if let Ok(meta) = tokio::fs::metadata(cwd.join(&safe_path)).await {
             if meta.len() > 512 * 1024 && !req.ignore_whitespace {
                 let mut result = parse_unified_diff(&safe_path, "");
                 result.too_large = true;
@@ -865,12 +865,12 @@ async fn read_stage_version(cwd: &Path, stage: u8, path: &str) -> Option<String>
 pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, GitError> {
     let safe_path = assert_path_inside_repo(&cwd.to_string_lossy(), path)?;
     let full = cwd.join(&safe_path);
-    match std::fs::metadata(&full) {
+    match tokio::fs::metadata(&full).await {
         Ok(meta) if meta.len() > 512 * 1024 => return Ok(empty_conflict(&safe_path, true)),
         Err(_) => return Ok(empty_conflict(&safe_path, false)),
         _ => {}
     }
-    let content = match std::fs::read_to_string(&full) {
+    let content = match tokio::fs::read_to_string(&full).await {
         Ok(c) => c,
         Err(_) => return Ok(empty_conflict(&safe_path, false)),
     };
