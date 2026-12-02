@@ -11,8 +11,9 @@ import {
 } from '@/lib/preferences'
 
 // Searchable catalog for the settings dialog. Entries mirror the rows rendered in
-// AppSettingsDialog.vue: keep labels and descriptions in sync when adding a setting,
-// and set `anchor` to the DOM id of the row so search results can scroll to it.
+// AppSettingsDialog.vue: keep labels and descriptions in sync when adding a setting.
+// The DOM id of each row defaults to `settings-<id>`; set `anchor` only for rows
+// that share an id with another setting.
 
 export type SettingsCategory =
   | 'appearance'
@@ -64,6 +65,7 @@ interface SearchEntrySource {
   category: SettingsCategory
   labelKey: string
   descriptionKey?: string
+  /** DOM id of the row; defaults to `settings-${id}`. */
   anchor?: string
   keywords?: string[]
   advanced?: boolean
@@ -75,7 +77,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'interface',
     labelKey: 'settings.interfaceMode.title',
     descriptionKey: 'settings.interfaceMode.description',
-    anchor: 'settings-interface-mode',
     keywords: ['basic', 'advanced', 'expert', 'mode'],
   },
   {
@@ -83,7 +84,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'appearance',
     labelKey: 'settings.appearance.theme',
     descriptionKey: 'settings.appearance.themeDescription',
-    anchor: 'settings-theme',
     keywords: ['palette', 'dark', 'light', 'colors', 'nord', 'gruvbox', 'rose-pine', 'one-dark', 'solarized'],
   },
   {
@@ -99,7 +99,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'appearance',
     labelKey: 'settings.fontSize.title',
     descriptionKey: 'settings.fontSize.description',
-    anchor: 'settings-font-size',
     keywords: ['font', 'text', 'zoom', 'size', 'accessibility', 'readability'],
   },
   {
@@ -107,7 +106,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'privacy',
     labelKey: 'settings.avatars.authorAvatars',
     descriptionKey: 'settings.avatars.authorAvatarsDescription',
-    anchor: 'settings-remote-avatars',
     keywords: ['gravatar', 'github', 'images'],
   },
   {
@@ -115,7 +113,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'privacy',
     labelKey: 'settings.avatars.clearCache',
     descriptionKey: 'settings.avatars.clearCacheDescription',
-    anchor: 'settings-avatar-cache',
     keywords: ['gravatar', 'github'],
   },
   {
@@ -123,7 +120,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'language',
     labelKey: 'settings.language.title',
     descriptionKey: 'settings.language.description',
-    anchor: 'settings-language',
     keywords: [
       'locale',
       'translation',
@@ -141,7 +137,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'interface',
     labelKey: 'settings.layout.showLeftSidebar',
     descriptionKey: 'settings.layout.showLeftSidebarDescription',
-    anchor: 'settings-left-sidebar',
     keywords: ['panel', 'branches'],
   },
   {
@@ -149,7 +144,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'interface',
     labelKey: 'settings.layout.showRightPanel',
     descriptionKey: 'settings.layout.showRightPanelDescription',
-    anchor: 'settings-right-panel',
     keywords: ['panel', 'diff', 'working tree'],
   },
   {
@@ -157,7 +151,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'interface',
     labelKey: 'settings.layout.resetAction',
     descriptionKey: 'settings.layout.resetDescription',
-    anchor: 'settings-reset-layout',
     keywords: ['restore', 'default'],
   },
   {
@@ -165,7 +158,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'changes',
     labelKey: 'settings.changes.treeView',
     descriptionKey: 'settings.changes.treeViewDescription',
-    anchor: 'settings-tree-view',
     keywords: ['files', 'folders', 'working tree'],
   },
   {
@@ -173,7 +165,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commits',
     labelKey: 'settings.commits.signOff',
     descriptionKey: 'settings.commits.signOffDescription',
-    anchor: 'settings-sign-off',
     keywords: ['signoff', 'trailer'],
   },
   {
@@ -181,7 +172,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commits',
     labelKey: 'settings.commits.sign',
     descriptionKey: 'settings.commits.signDescription',
-    anchor: 'settings-sign-commit',
     keywords: ['gpg', 'ssh', 'signing', 'signingkey'],
   },
   {
@@ -189,7 +179,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.commitGraph.showAllBranches',
     descriptionKey: 'settings.commitGraph.showAllBranchesDescription',
-    anchor: 'settings-graph-scope',
     keywords: ['history', 'scope'],
   },
   {
@@ -197,7 +186,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.commitGraph.recentCommits',
     descriptionKey: 'settings.commitGraph.recentCommitsSummary',
-    anchor: 'settings-graph-limit',
     keywords: ['history', 'limit', 'maximum'],
   },
   {
@@ -205,7 +193,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.search.columnAuthor',
     descriptionKey: 'settings.columnDescriptions.author',
-    anchor: 'settings-column-author',
     keywords: ['username', 'avatar'],
   },
   {
@@ -213,7 +200,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.search.columnSha',
     descriptionKey: 'settings.columnDescriptions.sha',
-    anchor: 'settings-column-sha',
     keywords: ['hash', 'abbreviated'],
   },
   {
@@ -221,7 +207,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.search.columnWhen',
     descriptionKey: 'settings.columnDescriptions.when',
-    anchor: 'settings-column-when',
     keywords: ['date', 'time', 'age'],
   },
   {
@@ -229,7 +214,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.commitGraph.timeIndicators',
     descriptionKey: 'settings.commitGraph.timeIndicatorsDescription',
-    anchor: 'settings-time-markers',
     keywords: ['markers', 'date', 'dividers'],
   },
   {
@@ -237,7 +221,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.commitGraph.mergeIndicators',
     descriptionKey: 'settings.commitGraph.mergeIndicatorsDescription',
-    anchor: 'settings-merge-indicators',
     keywords: ['merge commits', 'icon'],
   },
   {
@@ -245,7 +228,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'commit-graph',
     labelKey: 'settings.commitGraph.columnWidths',
     descriptionKey: 'settings.commitGraph.columnWidthsDescription',
-    anchor: 'settings-column-widths',
     keywords: ['resize', 'pixels', 'graph header'],
   },
   {
@@ -253,7 +235,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'sync',
     labelKey: 'settings.sync.autoFetchInterval',
     descriptionKey: 'settings.sync.autoFetchIntervalDescription',
-    anchor: 'settings-auto-fetch',
     keywords: ['background fetch', 'remote', 'schedule', 'poll'],
   },
   {
@@ -261,7 +242,6 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     category: 'credits',
     labelKey: 'settings.search.credits',
     descriptionKey: 'settings.search.creditsDescription',
-    anchor: 'settings-credits',
     keywords: ['about', 'version', 'license', 'links'],
   },
 ]
@@ -293,7 +273,7 @@ function resolveEntry(source: SearchEntrySource): SettingsSearchEntry {
     category: source.category,
     label: translate(source.labelKey),
     description: source.descriptionKey ? translate(source.descriptionKey) : undefined,
-    anchor: source.anchor,
+    anchor: source.anchor ?? `settings-${source.id}`,
     keywords: source.keywords,
     advanced: source.advanced,
   }

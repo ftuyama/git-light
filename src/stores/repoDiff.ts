@@ -1,5 +1,11 @@
 import { defineStore } from 'pinia'
-import type { BlameResult, ConflictResult, DiffResult, FileHistoryEntry } from '@shared/git/models'
+import type {
+  BlameResult,
+  ConflictResult,
+  DiffRequest,
+  DiffResult,
+  FileHistoryEntry,
+} from '@shared/git/models'
 import type { WorkingTreeFile } from '@/types/git'
 import { fileSelectionKey, selectionRangeKeys } from '@/features/working-tree/fileSelection'
 import { gitService } from '@/lib/git'
@@ -232,86 +238,47 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.blame = null
     },
 
+    /**
+     * Which revision the detail panel should read for `path`: an explicit
+     * comparison range, the commit/stash the file was listed from, or the
+     * index/worktree depending on how the row is staged.
+     */
+    fileSourceForPath(path: string): Pick<DiffRequest, 'source' | 'sha' | 'toSha'> {
+      const selection = useSelectionStore()
+      const compare = selection.compareRange
+      const commitSha = selection.selectedSha
+      const stashRef = selection.selectedStash
+      const listedInCommit = this.commitFiles.some((f) => f.path === path)
+
+      if (compare && this.compareFiles.some((f) => f.path === path)) {
+        return { source: 'range', sha: compare.fromSha, toSha: compare.toSha }
+      }
+      if (commitSha && !compare && listedInCommit) {
+        return { source: 'commit', sha: commitSha }
+      }
+      if (stashRef && !commitSha && !compare && listedInCommit) {
+        return { source: 'commit', sha: stashRef }
+      }
+
+      const staged =
+        this.selectedFileStaged ??
+        useRepositoryStore().workingTree.find((f) => f.path === path && f.staged)?.staged ??
+        false
+      return { source: staged ? 'index' : 'worktree' }
+    },
+
     blameRequestForPath(path: string) {
       if (this.blameRevisionSha) {
         return { path, source: 'commit' as const, sha: this.blameRevisionSha }
       }
-
-      const selection = useSelectionStore()
-      const compare = selection.compareRange
-      const viewingCompareFile = Boolean(compare) && this.compareFiles.some((f) => f.path === path)
-      const commitSha = selection.selectedSha
-      const viewingCommitFile =
-        Boolean(commitSha) && !compare && this.commitFiles.some((f) => f.path === path)
-      const stashRef = selection.selectedStash
-      const viewingStashFile =
-        Boolean(stashRef) &&
-        !commitSha &&
-        !compare &&
-        this.commitFiles.some((f) => f.path === path)
-      const staged =
-        this.selectedFileStaged ??
-        useRepositoryStore().workingTree.find((f) => f.path === path && f.staged)?.staged ??
-        false
-
-      if (viewingCompareFile && compare) {
-        return {
-          path,
-          source: 'range' as const,
-          sha: compare.fromSha,
-          toSha: compare.toSha,
-        }
-      }
-      if (viewingCommitFile) {
-        return { path, source: 'commit' as const, sha: commitSha! }
-      }
-      if (viewingStashFile) {
-        return { path, source: 'commit' as const, sha: stashRef! }
-      }
-      return {
-        path,
-        source: staged ? ('index' as const) : ('worktree' as const),
-      }
+      return { path, ...this.fileSourceForPath(path) }
     },
 
     diffRequestForPath(path: string) {
-      const selection = useSelectionStore()
-      const compare = selection.compareRange
-      const viewingCompareFile = Boolean(compare) && this.compareFiles.some((f) => f.path === path)
-      const commitSha = selection.selectedSha
-      const viewingCommitFile =
-        Boolean(commitSha) && !compare && this.commitFiles.some((f) => f.path === path)
-      const stashRef = selection.selectedStash
-      const viewingStashFile =
-        Boolean(stashRef) &&
-        !commitSha &&
-        !compare &&
-        this.commitFiles.some((f) => f.path === path)
-      const staged =
-        this.selectedFileStaged ??
-        useRepositoryStore().workingTree.find((f) => f.path === path && f.staged)?.staged ??
-        false
-      const ignoreWhitespace = useUiStore().ignoreWhitespace
-
-      if (viewingCompareFile && compare) {
-        return {
-          path,
-          source: 'range' as const,
-          sha: compare.fromSha,
-          toSha: compare.toSha,
-          ignoreWhitespace,
-        }
-      }
-      if (viewingCommitFile) {
-        return { path, source: 'commit' as const, sha: commitSha!, ignoreWhitespace }
-      }
-      if (viewingStashFile) {
-        return { path, source: 'commit' as const, sha: stashRef!, ignoreWhitespace }
-      }
       return {
         path,
-        source: staged ? ('index' as const) : ('worktree' as const),
-        ignoreWhitespace,
+        ...this.fileSourceForPath(path),
+        ignoreWhitespace: useUiStore().ignoreWhitespace,
       }
     },
 
