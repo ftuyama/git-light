@@ -6,7 +6,9 @@
  * so a repo opened under one spelling still matches its canonical form.
  */
 export function normalizeRepoPath(path: string): string {
-  return path.replace(/\/+$/, '')
+  let end = path.length
+  while (end > 0 && path[end - 1] === '/') end--
+  return path.slice(0, end)
 }
 
 export function sameRepoPath(a?: string | null, b?: string | null): boolean {

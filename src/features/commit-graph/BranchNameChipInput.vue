@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, onMounted, ref, useId, useTemplateRef } from 'vue'
 import { Monitor } from '@lucide/vue'
 
 const FOCUS_GRACE_MS = 600
@@ -15,6 +15,7 @@ const emit = defineEmits<{
 
 const value = ref('')
 const inputRef = useTemplateRef('inputRef')
+const inputId = useId()
 let ignoreBlurUntil = 0
 let focusSession = 0
 
@@ -98,7 +99,9 @@ function onBlur(): void {
     class="inline-flex h-[18px] w-full max-w-full min-w-0 items-center gap-0.5 overflow-hidden rounded px-1.5 text-[11px] font-medium"
     :style="chipStyle"
   >
+    <label class="sr-only" :for="inputId">{{ $t('graph.branchInput.placeholder') }}</label>
     <input
+      :id="inputId"
       ref="inputRef"
       v-model="value"
       type="text"

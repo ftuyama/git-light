@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { useId } from 'vue'
 import { storeToRefs } from 'pinia'
 import Dialog from '@/components/ui/Dialog.vue'
 import Button from '@/components/ui/Button.vue'
 import { usePromptStore } from '@/stores/prompt'
 
 const prompt = usePromptStore()
+const inputId = useId()
 const { open, mode, title, message, placeholder, value, confirmLabel, cancelLabel, danger } =
   storeToRefs(prompt)
 </script>
@@ -18,8 +20,10 @@ const { open, mode, title, message, placeholder, value, confirmLabel, cancelLabe
     @cancel="prompt.cancel()"
   >
     <p v-if="message" class="text-sm text-[var(--color-fg-muted)]">{{ message }}</p>
+    <label v-if="mode === 'prompt'" class="sr-only" :for="inputId">{{ placeholder || title }}</label>
     <input
       v-if="mode === 'prompt'"
+      :id="inputId"
       v-model="value"
       type="text"
       class="focus-ring w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-panel-raised)] px-3 py-2 text-sm text-[var(--color-fg)] outline-none"

@@ -507,7 +507,7 @@ pub async fn git_bytes(cwd: &Path, args: &[&str]) -> Result<(bool, Vec<u8>), Git
 /// (`rev-parse --show-toplevel`) so opening a nested folder lands on the repo
 /// root instead of the subfolder.
 pub async fn validate_repo(path: &Path) -> Result<RepoInfo, GitError> {
-    let canonical = std::fs::canonicalize(path).map_err(|_| {
+    let canonical = tokio::fs::canonicalize(path).await.map_err(|_| {
         GitError::new(
             "RepositoryNotFound",
             "The repository could not be found.".to_string(),
@@ -543,7 +543,9 @@ pub async fn validate_repo(path: &Path) -> Result<RepoInfo, GitError> {
             if trimmed.is_empty() {
                 canonical.clone()
             } else {
-                std::fs::canonicalize(trimmed).unwrap_or_else(|_| PathBuf::from(trimmed))
+                tokio::fs::canonicalize(trimmed)
+                    .await
+                    .unwrap_or_else(|_| PathBuf::from(trimmed))
             }
         }
         _ => canonical.clone(),

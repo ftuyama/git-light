@@ -11,7 +11,7 @@ import { isTauri } from '@/lib/backend'
  * empty (black screen) when the module graph failed to evaluate in the
  * Tauri webview.
  */
-export let gitService: GitService = tauriGitService
+export let gitService: GitService = tauriGitService // NOSONAR: deliberate live binding, see the note above
 
 /**
  * Activates the mock backend when running plain `vite dev` in a browser with

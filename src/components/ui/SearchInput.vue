@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useId } from 'vue'
 import { Search, X } from '@lucide/vue'
 
 withDefaults(
@@ -13,6 +13,7 @@ withDefaults(
 
 const emit = defineEmits<{ 'update:modelValue': [string] }>()
 const input = ref<HTMLInputElement>()
+const inputId = useId()
 
 defineExpose({
   focus: () => input.value?.focus(),
@@ -24,7 +25,9 @@ defineExpose({
     class="group flex h-8 items-center gap-2 rounded-md border border-transparent bg-[var(--color-panel)] px-2.5 transition-colors focus-within:border-[var(--color-accent-strong)] focus-within:bg-[var(--color-app)]"
   >
     <Search :size="14" class="shrink-0 text-[var(--color-fg-subtle)]" />
+    <label class="sr-only" :for="inputId">{{ placeholder || $t('common.actions.search') }}</label>
     <input
+      :id="inputId"
       ref="input"
       :value="modelValue"
       :placeholder="placeholder || $t('common.actions.search')"

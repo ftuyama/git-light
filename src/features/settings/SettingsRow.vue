@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Checkbox from '@/components/ui/Checkbox.vue'
+import { useId } from 'vue'
 
 defineProps<{
   label: string
@@ -10,11 +11,14 @@ defineProps<{
 }>()
 
 defineEmits<{ 'update:modelValue': [boolean] }>()
+
+const checkboxId = useId()
 </script>
 
 <template>
   <label
     :id="anchor"
+    :for="checkboxId"
     class="flex cursor-pointer items-start justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--color-hover)]"
   >
     <div class="min-w-0 pt-0.5">
@@ -24,6 +28,7 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
       </p>
     </div>
     <Checkbox
+      :id="checkboxId"
       :model-value="modelValue"
       :aria-label="label"
       @update:model-value="$emit('update:modelValue', $event)"

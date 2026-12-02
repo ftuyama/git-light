@@ -582,8 +582,8 @@ async fn capture_worktree_tree(cwd: &Path) -> Option<String> {
         }
         _ => None,
     };
-    let _ = std::fs::remove_file(&tmp);
-    let _ = std::fs::remove_file(format!("{tmp}.lock"));
+    let _ = tokio::fs::remove_file(&tmp).await;
+    let _ = tokio::fs::remove_file(format!("{tmp}.lock")).await;
     tree
 }
 
@@ -733,8 +733,8 @@ async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
         .map(|_| ()),
         Err(err) => Err(err),
     };
-    let _ = std::fs::remove_file(&tmp);
-    let _ = std::fs::remove_file(format!("{}.lock", tmp.to_string_lossy()));
+    let _ = tokio::fs::remove_file(&tmp).await;
+    let _ = tokio::fs::remove_file(format!("{}.lock", tmp.to_string_lossy())).await;
     result
 }
 
@@ -1769,11 +1769,11 @@ async fn route_action(
                     let msg = error.message.to_lowercase();
                     if msg.contains("did not match any file") && msg.contains("known to git") {
                         let full = cwd.join(&safe);
-                        let _ = if full.is_dir() {
-                            std::fs::remove_dir_all(&full)
-                        } else {
-                            std::fs::remove_file(&full)
-                        };
+                        // `remove_file` fails on a directory, so the file
+                        // attempt doubles as the is-a-dir check.
+                        if tokio::fs::remove_file(&full).await.is_err() {
+                            let _ = tokio::fs::remove_dir_all(&full).await;
+                        }
                     } else {
                         return Err(error);
                     }
@@ -1928,10 +1928,12 @@ async fn route_action(
                 ));
             }
             let full = cwd.join(&safe);
-            let content = std::fs::read_to_string(&full)
+            let content = tokio::fs::read_to_string(&full)
+                .await
                 .map_err(|e| GitError::unknown(format!("could not read conflicted file: {e}")))?;
             let updated = crate::diff::apply_conflict_resolution(&content, block_index, side)?;
-            std::fs::write(&full, updated.as_bytes())
+            tokio::fs::write(&full, updated.as_bytes())
+                .await
                 .map_err(|e| GitError::unknown(format!("could not write conflicted file: {e}")))?;
             if !crate::diff::parse_conflict_markers(&updated).has_markers {
                 run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;

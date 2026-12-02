@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { GripVertical } from '@lucide/vue'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
@@ -18,6 +18,7 @@ const props = defineProps<{
 }>()
 
 const rebase = useInteractiveRebaseStore()
+const messageId = useId()
 const { t } = useI18n()
 
 const actionMenu = computed<MenuItem[]>(() =>
@@ -91,8 +92,12 @@ function onDragEnd(): void {
         <span>{{ relativeTime(new Date(entry.date)) }}</span>
       </div>
 
+      <label v-if="entry.action === 'reword'" class="sr-only" :for="messageId">
+        {{ $t('rebase.row.messagePlaceholder') }}
+      </label>
       <input
         v-if="entry.action === 'reword'"
+        :id="messageId"
         :value="entry.message"
         type="text"
         class="focus-ring app-no-drag w-full rounded-md border border-[var(--color-border-strong)] bg-[var(--color-panel)] px-2.5 py-1.5 text-sm text-[var(--color-fg)] outline-none"

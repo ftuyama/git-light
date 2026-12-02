@@ -156,9 +156,13 @@ function hasSpans(parts: string[]): boolean {
 
 const VUE_BLOCK_MARKER = /<\/?(template|script|style)[\s>/]/i
 const HTML_TAG = /<\/?[a-z][^>]*>/i
-const VUE_INTERPOLATION = /\{\{.*\}\}/
+/** `{{ … }}` on the line. Index scanning keeps the check linear in the line length. */
+function hasVueInterpolation(line: string): boolean {
+  const open = line.indexOf('{{')
+  return open !== -1 && line.indexOf('}}', open + 2) !== -1
+}
 const CSS_LINE = /^\s*([.#@:a-z-][^{};]*\{|@media|@import|@keyframes)/i
-const CSS_DECLARATION = /^\s*[a-z-]+\s*:\s*[^;]+;\s*$/i
+const CSS_DECLARATION = /^\s*[a-z-]+\s*:[^;]+;\s*$/i
 // Script signals must win over the CSS heuristics: `if (...) {` and arrow
 // callbacks like `() => {` match CSS_LINE but are far more likely to be
 // `<script>` code in a marker-less hunk. (?<!@) keeps CSS `@import` out.
@@ -180,7 +184,7 @@ function highlightVueLines(contents: string[]): string[] {
   if (xmlParts && hasSpans(xmlParts)) return xmlParts
 
   const looksTemplate = contents.some(
-    (line) => HTML_TAG.test(line) || VUE_INTERPOLATION.test(line),
+    (line) => HTML_TAG.test(line) || hasVueInterpolation(line),
   )
   if (looksTemplate && xmlParts) return xmlParts
 
