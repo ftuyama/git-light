@@ -53,7 +53,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 
         <div class="space-y-4 overflow-y-auto px-4 py-4">
           <div class="space-y-2">
-            <label class="text-xs font-medium text-[var(--color-fg-muted)]">{{ $t('rebase.dialog.onto') }}</label>
+            <span class="text-xs font-medium text-[var(--color-fg-muted)]">{{ $t('rebase.dialog.onto') }}</span>
             <div class="flex gap-2" @keydown.enter.prevent="rebase.loadCommits()">
               <SearchInput
                 :model-value="base"

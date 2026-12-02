@@ -4,6 +4,7 @@ import { Check, Cloud, Monitor, Tag as TagIcon, TreePine } from '@lucide/vue'
 import { formatRefLabel } from '@shared/git/refLabel'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import { remoteNameFromRef, remoteProviderFor } from '@/lib/git/remoteProvider'
+import { normalizeRepoPath } from '@/lib/git/repoPath'
 import type { Ref } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 
@@ -49,9 +50,9 @@ const remoteIcon = computed(() => {
 const worktree = computed(() => {
   if (props.refData.type !== 'localBranch') return undefined
   const name = formatRefLabel(props.refData.name, 'localBranch')
-  const repoPath = repo.repository?.path?.replace(/\/+$/, '')
+  const repoPath = repo.repository?.path ? normalizeRepoPath(repo.repository.path) : undefined
   return repo.worktrees.find(
-    (entry) => entry.branch === name && entry.path.replace(/\/+$/, '') !== repoPath,
+    (entry) => entry.branch === name && normalizeRepoPath(entry.path) !== repoPath,
   )
 })
 

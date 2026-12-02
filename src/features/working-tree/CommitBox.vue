@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { ChevronDown, GitCommitHorizontal } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
@@ -12,6 +12,9 @@ import { useRepositoryStore } from '@/stores/repository'
 const repo = useRepositoryStore()
 const { t } = useI18n()
 const { commitMessage, commitDescription, amend } = storeToRefs(repo)
+const summaryId = useId()
+const descriptionId = useId()
+const amendId = useId()
 
 const commitBusy = computed(
   () =>
@@ -68,7 +71,9 @@ const pushMenu = computed<MenuItem[]>(() => {
       class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-app)] focus-within:border-[var(--color-accent-strong)]"
     >
       <div class="relative">
+        <label class="sr-only" :for="summaryId">{{ summaryPlaceholder }}</label>
         <input
+          :id="summaryId"
           v-model="commitMessage"
           type="text"
           :placeholder="summaryPlaceholder"
@@ -83,7 +88,9 @@ const pushMenu = computed<MenuItem[]>(() => {
           {{ summaryRemaining }}
         </span>
       </div>
+      <label class="sr-only" :for="descriptionId">{{ $t('workingTree.commit.descriptionPlaceholder') }}</label>
       <textarea
+        :id="descriptionId"
         v-model="commitDescription"
         :placeholder="$t('workingTree.commit.descriptionPlaceholder')"
         rows="2"
@@ -93,10 +100,12 @@ const pushMenu = computed<MenuItem[]>(() => {
     </div>
 
     <label
+      :for="amendId"
       class="mt-2 flex items-center gap-2 text-[12px] text-[var(--color-fg-muted)]"
       :title="repo.canAmend ? undefined : $t('workingTree.commit.noCommitsToAmend')"
     >
       <Checkbox
+        :id="amendId"
         :model-value="amend"
         :disabled="!repo.canAmend && !amend"
         :aria-label="$t('workingTree.commit.amend')"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { Loader2, Rows3, UserSearch } from '@lucide/vue'
 import { Splitpanes, Pane } from 'splitpanes'
 import { useRepoDiffStore } from '@/stores/repoDiff'
@@ -11,6 +11,7 @@ import BlameHistoryPanel from './BlameHistoryPanel.vue'
 
 const diffStore = useRepoDiffStore()
 const ui = useUiStore()
+const wordWrapId = useId()
 
 const blame = computed(() => diffStore.blame)
 const loading = computed(() => diffStore.blameLoading)
@@ -68,9 +69,11 @@ const revisionLabel = computed(() => {
         </Tooltip>
       </div>
       <label
+        :for="wordWrapId"
         class="flex items-center gap-1.5 text-[10px] font-normal normal-case text-[var(--color-fg-subtle)]"
       >
         <Checkbox
+          :id="wordWrapId"
           :model-value="ui.blameWordWrap"
           :aria-label="$t('diff.blame.wordWrapAria')"
           @update:model-value="ui.setBlameWordWrap"

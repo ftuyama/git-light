@@ -292,7 +292,7 @@ export const lifecycleActions = {
       // repository and hold repo-scoped commands until the activation
       // settles: the next `git_snapshot`/`git_commit_page` must not answer
       // for the repository we are staying on.
-      markBackendRepoPending(this.activateBackend(path))
+      void markBackendRepoPending(this.activateBackend(path))
       return true
     }
 
@@ -480,7 +480,7 @@ export const lifecycleActions = {
       // `git_open_repo` lands. Hold repo-scoped commands (diff, blame, and
       // destructive actions above all) for that round-trip, exactly like a
       // cached switch holds them for `git_activate_repo`.
-      if (isSwitch) markBackendRepoPending(opening)
+      if (isSwitch) void markBackendRepoPending(opening)
       result = await perfAsync('switch: git_open_repo', () => opening)
     } catch (err) {
       console.error('[git-light] open repository failed:', err)
@@ -753,7 +753,7 @@ export const lifecycleActions = {
       // append another repository's history to this graph.
       if (switchToken !== token || !sameRepoPath(this.repository?.path, targetPath)) return
       if (result.repositoryPath && !sameRepoPath(result.repositoryPath, targetPath)) {
-        if (targetPath) markBackendRepoPending(this.activateBackend(targetPath))
+        if (targetPath) void markBackendRepoPending(this.activateBackend(targetPath))
         return
       }
       if (result.commits.length === 0) {

@@ -163,7 +163,7 @@ function resolveToken(catalog, type, key) {
 }
 
 function stripTags(value) {
-  return value.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+  return value.replace(/<[^<>]+>/g, '').replace(/\s+/g, ' ').trim()
 }
 
 function renderFaqItems(catalog) {
