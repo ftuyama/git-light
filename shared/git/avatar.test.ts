@@ -71,6 +71,8 @@ describe('gravatarUrl', () => {
 describe('avatar URL detection', () => {
   it('distinguishes GitHub, Gravatar and direct URLs', () => {
     expect(isGithubAvatarUrl('https://github.com/octocat.png?size=40')).toBe(true)
+    expect(isGithubAvatarUrl('https://evil.example/github.com/octocat.png')).toBe(false)
+    expect(isGithubAvatarUrl('https://github.com.evil.example/octocat.png')).toBe(false)
     expect(isGithubAvatarUrl(gravatarUrl('user@example.com'))).toBe(false)
     expect(isGravatarUrl(gravatarUrl('user@example.com'))).toBe(true)
     expect(isGravatarUrl('https://www.gravatar.com/avatar/abc?d=404')).toBe(true)
