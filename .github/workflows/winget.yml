@@ -3,9 +3,14 @@ name: winget
 # Kept out of release.yml on purpose: a failure here must not mark a release
 # red, and the first submission of a new package still has to go through a
 # manual PR to winget-pkgs (wingetcreate only updates existing packages).
+#
+# Triggered by the Release run finishing, not by `release: published`: the
+# release is created by tauri-action with GITHUB_TOKEN, and events produced by
+# GITHUB_TOKEN do not start new workflow runs.
 on:
-  release:
-    types: [published]
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
   workflow_dispatch:
     inputs:
       tag:
@@ -17,6 +22,7 @@ permissions:
 
 jobs:
   update:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: windows-latest
     timeout-minutes: 15
     env:
@@ -28,7 +34,7 @@ jobs:
         id: release
         shell: pwsh
         run: |
-          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          $tag = "${{ inputs.tag || github.event.workflow_run.head_branch }}"
           if (-not $tag) { throw "No release tag to publish." }
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($tag -replace '^v', '')" >> $env:GITHUB_OUTPUT
