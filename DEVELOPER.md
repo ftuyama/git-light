@@ -1,6 +1,6 @@
 # Developer guide
 
-**Requirements:** Node.js 20+, Rust stable (via rustup) + `cargo`, Git installed on your PATH
+**Requirements:** Node.js 20+, Rust stable (via rustup) with `cargo`, and Git on your `PATH`.
 
 ## Build from source
 
@@ -13,13 +13,16 @@ npm run dev
 
 `npm run dev` = `tauri dev` (Vite on :1420 + native window).
 
-## Mock data mode (browser / UI-only)
+## Mock data mode (browser or UI only)
 
-To run the generated AwesomeShop mock data without the Tauri backend:
+Run the generated AwesomeShop mock data without the Rust backend:
 
 ```bash
-VITE_USE_MOCK=true npm run dev
+VITE_USE_MOCK=true npm run dev:tauri
 ```
+
+Open <http://localhost:1420>. `VITE_USE_MOCK=true npm run dev` opens the Tauri
+window on the same mock data instead.
 
 ## Scripts
 
@@ -28,22 +31,24 @@ VITE_USE_MOCK=true npm run dev
 | `npm run dev` | Start Tauri dev window + Vite dev server |
 | `npm run dev:tauri` | Vite only in Tauri mode (no native window) |
 | `npm run build` | Frontend-only production build (`dist/`, web preview) |
-| `npm run build:tauri` | Frontend build used by Tauri (`tauri.conf.json` `beforeBuildCommand`, outputs `dist/`) |
+| `npm run build:tauri` | Same as `build`; Tauri calls it through `beforeBuildCommand` |
 | `npm run dist:tauri` | Full Tauri bundle (`tauri build`) |
 | `npm run icons` | Regenerate app icons (`src-tauri/icons/`) from `docs/icon.svg` via the [icon manifest](src-tauri/app-icon.json) |
 | `npm run preview` | Preview production build |
-| `npm run site` | Serve the generated website (`docs/`, GitHub Pages source) at http://localhost:4173 with Python's SimpleHTTPServer |
+| `npm run site` | Serve the generated website (`docs/`, GitHub Pages source) at http://localhost:4173 with Python's `http.server` |
 | `npm run site:build` | Render `site/index.html` + `site/locales/*.json` into `docs/` (all locales, sitemap) |
 | `npm run site:check` | Fail when the generated website is stale or a locale catalog has missing/extra/empty keys |
 | `npm run typecheck` | TypeScript check |
 | `npm run i18n:audit` | Fail when new hardcoded UI strings appear (see [Translations](#translations-i18n)) |
-| `npm run test` | Unit tests (graph layout, Tauri bridges, shared contracts) |
+| `npm run test` | Unit tests (graph layout, Git bridge, i18n parity, shared contracts) |
 | `npm run test:watch` | Run tests in watch mode |
+| `npm run sync-version` | Propagate the `package.json` version to the lockfile, Tauri config, docs, then rebuild the site |
 | `npm run rust:check` | `cargo check` (Tauri backend) |
-| `npm run rust:clippy` | `cargo clippy -D warnings` |
+| `npm run rust:clippy` | `cargo clippy -- -D warnings` |
+| `npm run rust:fmt` | `cargo fmt` |
 | `npm run rust:fmt:check` | `cargo fmt --check` |
 | `npm run rust:test` | `cargo test` |
-| `npm run check` | `typecheck` + `clippy` + `fmt:check` |
+| `npm run check` | `typecheck` + `test` + `sync-version --check` + `clippy` + `fmt:check` |
 | `npm run wt:add -- <name>` | Create branch `<name>` checked out at `worktrees/<name>` |
 | `npm run wt:ls` | List worktrees |
 | `npm run wt:rm -- <name>` | Remove `worktrees/<name>` (keeps the branch) |
@@ -54,8 +59,8 @@ VITE_USE_MOCK=true npm run dev
 Worktrees live in `worktrees/` at the repo root (gitignored); the root checkout stays on `main` and each worktree owns one branch.
 
 ```bash
-npm run wt:add -- feature/graph-zoom --base main   # branch + worktrees/feature/graph-zoom
-cd worktrees/feature/graph-zoom
+npm run wt:add -- graph-zoom --base main   # branch + worktrees/graph-zoom
+cd worktrees/graph-zoom
 npm install
 npm run dev
 ```
@@ -64,7 +69,7 @@ Notes:
 
 - `node_modules` and `src-tauri/target/` are per worktree; the first Rust build in a new worktree is a full rebuild. Do not share `CARGO_TARGET_DIR` between concurrently built worktrees.
 - Vite is `strictPort` on `:1420`, so only one `npm run dev` (Tauri window) runs at a time. For a second worktree use `VITE_USE_MOCK=true npx vite --port 1421` (UI-only) or `npx tauri dev --config '{"build":{"devUrl":"http://localhost:1421"}}'`.
-- `npm run wt:rm -- <name> --delete-branch` also deletes the branch (uses `git branch -d`, so unmerged branches are kept).
+- `npm run wt:rm -- <name> --delete-branch` also deletes the branch with `git branch -d`; unmerged branches are left in place.
 
 ## Translations (i18n)
 
@@ -72,9 +77,8 @@ The UI ships in English (`en`), Brazilian Portuguese (`pt-BR`), Simplified
 Chinese (`zh-CN`), Spanish (`es`), French (`fr`), German (`de`), Japanese
 (`ja`), Italian (`it`), Korean (`ko`), Russian (`ru`), Turkish (`tr`), Polish
 (`pl`), Dutch (`nl`), Indonesian (`id`) and Vietnamese (`vi`) through `vue-i18n`
-in Composition API mode. The language is a normal
-preference; when unset the app follows the OS locale (`plugin-os`), then the
-browser locale, then English.
+in Composition API mode. The language is a normal preference; when unset the app
+follows the OS locale (`plugin-os`), then the browser locale, then English.
 
 - Messages live in `src/locales/<locale>/<domain>.json`, one file per feature
   domain, so a feature can be translated without touching the others.
@@ -100,7 +104,7 @@ the language names to the `language` keywords in
 ko, zh-CN, tr, id, vi) use a single form instead of `singular | plural`; Russian
 and Polish use three forms (`one | few | many`).
 
-### Website
+## Website
 
 The GitHub Pages landing page is localized statically, one page per locale:
 
@@ -133,7 +137,7 @@ Releases are versioned with git tags (`v*`). Pushing a tag triggers GitHub Actio
 
 ```text
 1. Update docs & bump version in package.json
-2. Run tests
+2. Run checks
 3. Commit → tag vX.Y.Z → push commit + tag
 4. CI builds macOS .dmg, Windows .exe, Linux .AppImage + .deb and publishes the release
 ```
@@ -170,19 +174,13 @@ Before bumping the version:
 3. **Verify** the tree is healthy:
 
    ```bash
-   npm run typecheck
-   npm run test
+   npm run check
    ```
 
 ### 2. Bump the version
 
-Update `"version"` in [package.json](package.json) only, then sync derived markers:
-
-```bash
-npm run sync-version
-```
-
-Use [semver](https://semver.org/):
+Update `"version"` in [package.json](package.json) only, following
+[semver](https://semver.org/):
 
 | Bump | Example |
 |------|---------|
@@ -190,7 +188,7 @@ Use [semver](https://semver.org/):
 | Minor | `0.1.2` → `0.2.0` |
 | Major | `0.1.2` → `1.0.0` |
 
-Then sync version markers across docs:
+Then sync derived markers:
 
 ```bash
 npm run sync-version
@@ -231,7 +229,7 @@ git push origin main
 git push origin vX.Y.Z
 ```
 
-The [Release workflow](.github/workflows/release.yml) runs on every OS in the matrix when a `v*` tag is pushed. It runs `npm ci` plus the typecheck/test/clippy/fmt gates, then builds Tauri bundles via `tauri-apps/tauri-action` and attaches them to the GitHub Release.
+The [Release workflow](.github/workflows/release.yml) runs on every OS in the matrix when a `v*` tag is pushed. It runs `npm ci` plus the typecheck, test, version-sync, rustfmt and clippy gates, then builds Tauri bundles via `tauri-apps/tauri-action` and attaches them to the GitHub Release.
 
 Monitor the run under **Actions** on GitHub. When it succeeds, the DMG appears on the release page.
 
@@ -250,8 +248,6 @@ Release builds are signed by Tauri at `tauri build` time from environment secret
 | None | Ad-hoc signed DMG (valid bundle signature; first launch may need **Right-click → Open**) |
 | Apple certificate only | Developer ID signed DMG |
 | Apple certificate + notarization secrets | Developer ID signed + notarized DMG (opens normally for all users) |
-
-CI verifies every release with the typecheck/test/clippy/fmt gates in `release.yml` so broken bundles cannot ship.
 
 #### Notarized releases (recommended)
 
@@ -284,7 +280,7 @@ env:
 
 To test signed packaging locally, export the same env vars and run `npm run dist:tauri`.
 
-### Build a bundle locally (optional)
+### Build a bundle locally
 
 To test packaging before pushing a tag:
 
@@ -293,7 +289,3 @@ npm run dist:tauri
 ```
 
 Output lands in `src-tauri/target/release/bundle/` (e.g. `.dmg` on macOS). Local builds use ad-hoc signing unless Apple certificate env vars are set.
-
-### Release command
-
-Release automation lives in `scripts/sync-version.mjs` (invoked via `npm run sync-version`). There is no `.cursor/commands/release.md` in this repo; follow the steps above to bump, verify, commit, and tag. You still need to push the commit and tag yourself to trigger CI.
