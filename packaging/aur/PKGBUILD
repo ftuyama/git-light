@@ -1,7 +1,7 @@
 # Maintainer: Felipe Tuyama <ftuyama@users.noreply.github.com>
 
 pkgname=git-light-bin
-pkgver=1.4.2
+pkgver=1.4.3
 pkgrel=1
 pkgdesc="Free, open-source desktop Git client with a graph-first UI"
 arch=('x86_64')
@@ -23,7 +23,7 @@ conflicts=('git-light')
 options=('!strip' '!debug')
 install="${pkgname}.install"
 source_x86_64=("${url}/releases/download/v${pkgver}/Git.Light_${pkgver}_amd64.deb")
-sha256sums_x86_64=('5325b657caabbeb7207260dfbdaa386a9dc9c11f7ff59b17522ec6014bd0f8a6')
+sha256sums_x86_64=('dfe7bf32d638728dbd91f436ca589428a8da9e0eeedd74c463dfaf0849b75cb7')
 
 package() {
   bsdtar -xf data.tar.gz -C "${pkgdir}"

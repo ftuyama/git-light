@@ -1,13 +1,13 @@
 {
-    "version": "1.4.2",
+    "version": "1.4.3",
     "description": "Free, open-source, graph-first desktop Git client.",
     "homepage": "https://github.com/ftuyama/git-light",
     "license": "MIT",
-    "notes": "Git Light runs the system Git binary. Install Git for Windows first: scoop install git",
+    "depends": "git",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ftuyama/git-light/releases/download/v1.4.2/Git.Light_1.4.2_x64-setup.exe",
-            "hash": "9a3ca2ec1bc40d78ddcc3292212c49f62b8838c62d30f9fd22d6033d698dc4ab"
+            "url": "https://github.com/ftuyama/git-light/releases/download/v1.4.3/Git.Light_1.4.3_x64-setup.exe",
+            "hash": "1da87913d52600fab453356fee0fe832338052e7715cd17d1808601dc9535d5f"
         }
     },
     "installer": {

@@ -1,6 +1,6 @@
 pkgbase = git-light-bin
 	pkgdesc = Free, open-source desktop Git client with a graph-first UI
-	pkgver = 1.4.2
+	pkgver = 1.4.3
 	pkgrel = 1
 	url = https://github.com/ftuyama/git-light
 	install = git-light-bin.install
@@ -19,7 +19,7 @@ pkgbase = git-light-bin
 	conflicts = git-light
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/ftuyama/git-light/releases/download/v1.4.2/Git.Light_1.4.2_amd64.deb
-	sha256sums_x86_64 = 5325b657caabbeb7207260dfbdaa386a9dc9c11f7ff59b17522ec6014bd0f8a6
+	source_x86_64 = https://github.com/ftuyama/git-light/releases/download/v1.4.3/Git.Light_1.4.3_amd64.deb
+	sha256sums_x86_64 = dfe7bf32d638728dbd91f436ca589428a8da9e0eeedd74c463dfaf0849b75cb7
 
 pkgname = git-light-bin
