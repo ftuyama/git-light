@@ -1,0 +1,37 @@
+# Version updates only. Security updates are a repository setting
+# ("Dependabot security updates"), not a config in this file.
+#
+# Minor and patch bumps land as one grouped PR per ecosystem so a quiet week
+# stays one review. Majors stay individual: a Tauri or Vite major is a code
+# change, not a bump.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      cargo-minor:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  # Actions are pinned by commit SHA, so only Dependabot can keep them current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions-minor:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
