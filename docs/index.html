@@ -1965,7 +1965,7 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
           langSwitch.addEventListener('change', function () {
             /* Prefix keeps the target relative to this page, so a tampered value
                can never turn into an absolute or script URL. */
-            if (langSwitch.value) window.location.href = './' + langSwitch.value;
+            if (langSwitch.value) window.location.href = encodeURI('./' + langSwitch.value);
           });
         }
 
