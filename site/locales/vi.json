@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Biểu tượng ứng dụng Git Light"
+  },
+  "nav": {
+    "screenshots": "Ảnh chụp màn hình",
+    "compare": "So sánh",
+    "download": "Tải xuống",
+    "faq": "Câu hỏi thường gặp",
+    "github": "GitHub",
+    "language": "Ngôn ngữ"
+  },
+  "hint": {
+    "message": "Trang này cũng có sẵn bằng {language}.",
+    "view": "Xem bằng {language}",
+    "close": "Bỏ qua gợi ý ngôn ngữ"
+  },
+  "seo": {
+    "title": "Git Light — Ứng dụng Git desktop mã nguồn mở miễn phí với đồ thị commit",
+    "description": "Git Light là ứng dụng Git desktop miễn phí, mã nguồn mở cho macOS, Windows và Linux với đồ thị commit, thanh bên nhánh, cây làm việc, rebase tương tác và các thao tác Git cục bộ thực sự. Lựa chọn thay thế nhẹ hơn GitKraken và Sourcetree.",
+    "keywords": "ứng dụng Git, Git GUI desktop, đồ thị commit, trình xem lịch sử Git, ứng dụng Git Tauri, ứng dụng Git mã nguồn mở, ứng dụng Git macOS, thay thế GitKraken, thay thế Sourcetree, rebase tương tác, quản lý nhánh",
+    "ogTitle": "Git Light — Ứng dụng Git desktop mã nguồn mở miễn phí",
+    "ogDescription": "Một cách nhẹ nhàng hơn để xem lịch sử Git. Đồ thị commit, thanh bên nhánh, cây làm việc và các thao tác Git cục bộ thực sự — xây dựng bằng Tauri 2, Vue 3, TypeScript và Rust.",
+    "twitterDescription": "Đồ thị commit, thanh bên nhánh, cây làm việc và các thao tác Git cục bộ thực sự. Mã nguồn mở và miễn phí.",
+    "imageAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit, thanh bên nhánh và cây làm việc",
+    "pageDescription": "Ứng dụng Git desktop miễn phí cho macOS, Windows và Linux với đồ thị commit, thanh bên nhánh, cây làm việc và các thao tác Git cục bộ thực sự.",
+    "softwareDescription": "Ứng dụng Git desktop với đồ thị commit, thanh bên nhánh, cây làm việc, rebase tương tác và các thao tác Git cục bộ thực sự qua Git CLI gốc.",
+    "featureList": [
+      "Đồ thị commit với các làn SVG ảo hóa",
+      "Clone từ URL, khởi tạo kho lưu trữ mới và tìm kho lưu trữ trong thư mục",
+      "Tab đa kho lưu trữ với bí danh, mở lại tab đã đóng và điều hướng bằng bàn phím",
+      "Thanh bên nhánh với nhóm thư mục, xóa hàng loạt và kéo thả merge/rebase",
+      "Cây làm việc với staging theo từng khối",
+      "Diff văn bản cùng ảnh xem trước có thu phóng và lightbox",
+      "Nhật ký output Git kèm các lệnh đã chạy",
+      "Phím tắt có thể tùy chỉnh",
+      "Tự động fetch theo khoảng thời gian tùy chỉnh",
+      "Lớp phủ blame với lịch sử tệp",
+      "Rebase tương tác",
+      "Fetch, pull, push và đồng bộ",
+      "Terminal tích hợp tại gốc kho lưu trữ (⌘J)",
+      "Chế độ giao diện Basic và Advanced",
+      "Giao diện tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia và tiếng Việt"
+    ],
+    "faq": [
+      {
+        "q": "Git Light có thực sự miễn phí không?",
+        "a": "Có. Giấy phép MIT, không có gói trả phí, không dùng thử, không quảng cáo, không khóa tính năng. Mọi tính năng được liệt kê trên trang này đều có trong bản miễn phí."
+      },
+      {
+        "q": "Tôi có cần tài khoản GitHub, GitLab hay Bitbucket không?",
+        "a": "Không. Không có đăng nhập, không có khóa bản quyền và không có telemetry. Git Light hoạt động với mọi kho lưu trữ trên đĩa và với mọi remote mà Git của bạn đã cấu hình, qua HTTPS hoặc SSH."
+      },
+      {
+        "q": "Ứng dụng có hoạt động ngoại tuyến không?",
+        "a": "Có. Duyệt lịch sử, đồ thị commit, staging, diff, commit, nhánh, merge, rebase và stash đều là thao tác cục bộ. Chỉ fetch, pull, push và clone cần truy cập mạng."
+      },
+      {
+        "q": "Ứng dụng có kèm bản cài Git riêng không?",
+        "a": "Không — ứng dụng chạy tệp nhị phân <code>git</code> của hệ thống, nên cấu hình, bí danh, trình trợ giúp thông tin đăng nhập, khóa SSH, hook và hành vi <code>.gitignore</code> hiện có của bạn đều được áp dụng nguyên vẹn."
+      },
+      {
+        "q": "Tôi có thể dùng các kho lưu trữ hiện có không?",
+        "a": "Có. Mở bất kỳ thư mục nào chứa thư mục <code>.git</code> (hoặc clone / khởi tạo kho lưu trữ mới). Git Light không thêm chỉ mục độc quyền nào và không ghi thêm tệp nào vào kho lưu trữ của bạn."
+      },
+      {
+        "q": "Ứng dụng có chạy trên Mac Apple Silicon và Intel không?",
+        "a": "Apple Silicon (arm64) được hỗ trợ đầy đủ. Các bản dựng hiện tại không hỗ trợ Mac Intel — quy trình phát hành chỉ tạo <code>.dmg</code> cho <code>aarch64</code>. Bản dựng Windows x64 và Linux x86_64 cũng có sẵn."
+      },
+      {
+        "q": "macOS báo ứng dụng bị hỏng hoặc chuyển nó vào Thùng rác.",
+        "a": "Đó là phản ứng của Gatekeeper với chữ ký ad-hoc, không phải bản tải bị lỗi — xem <a href=\"#install\">ghi chú cài đặt macOS</a>."
+      },
+      {
+        "q": "Những ngôn ngữ nào được hỗ trợ?",
+        "a": "Tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia và tiếng Việt. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 15 ngôn ngữ đó."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Mã nguồn mở · Ứng dụng desktop Tauri",
+    "title": "Git Light — một cách nhẹ nhàng hơn để <span>xem lịch sử Git của bạn</span>",
+    "subtitle": "Ứng dụng Git desktop miễn phí, mã nguồn mở cho macOS, Windows và Linux. Duyệt lịch sử commit trên đồ thị nhanh, quản lý nhánh, stage thay đổi và chạy các lệnh Git thực sự trên kho lưu trữ cục bộ — không cần tài khoản.",
+    "download": "Tải xuống",
+    "viewGithub": "Xem trên GitHub",
+    "getStarted": "Bắt đầu",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit, thanh bên nhánh, cây làm việc và bố cục ba khung có thể thay đổi kích thước"
+  },
+  "screenshots": {
+    "eyebrow": "Ảnh chụp màn hình",
+    "title": "Mọi góc nhìn trong nháy mắt",
+    "subtitle": "Trình xem diff, tìm kiếm, bảng lệnh và diện mạo — giống các ảnh trong README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Trình xem diff",
+      "body": "Diff hợp nhất hoặc tách đôi với tô sáng cú pháp, blame và stage/bỏ theo từng khối.",
+      "alt": "Trình xem diff với tô sáng cú pháp và staging theo từng khối"
+    },
+    "search": {
+      "title": "Tìm kiếm",
+      "body": "Tìm commit, tệp và nhánh từ một lớp phủ duy nhất.",
+      "alt": "Lớp phủ tìm kiếm liệt kê các tệp khớp"
+    },
+    "palette": {
+      "title": "Bảng lệnh",
+      "body": "Chạy fetch, pull, push, stash, merge, rebase và nhiều thao tác khác từ ⌘K.",
+      "alt": "Bảng lệnh liệt kê các lệnh Git"
+    },
+    "settings": {
+      "title": "Diện mạo và chủ đề",
+      "body": "Bảng màu sáng và tối có sẵn, cùng bảng màu tùy chỉnh với màu của riêng bạn.",
+      "alt": "Tùy chọn diện mạo với lưới các bảng màu"
+    },
+    "lightbox": {
+      "open": "Mở rộng ảnh chụp màn hình",
+      "close": "Đóng ảnh chụp màn hình",
+      "label": "Xem trước ảnh chụp màn hình"
+    }
+  },
+  "compare": {
+    "eyebrow": "Vì sao chọn Git Light?",
+    "title": "Cùng quy trình, không gánh nặng",
+    "subtitle": "Các tính năng Git cốt lõi ngang bằng — miễn phí, mã nguồn mở và nhẹ nhàng.",
+    "note": "* GitHub Desktop là mã nguồn mở nhưng thiên về GitHub. ** Không có bản dựng Linux chính thức.",
+    "rows": [
+      {
+        "label": "Miễn phí + mã nguồn mở (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ miễn phí, ❌ đóng"
+      },
+      {
+        "label": "Không cần tài khoản",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Đồ thị commit + nhánh + staging",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "một phần",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Stage theo khối + trình sửa xung đột",
+        "gitkraken": "✅",
+        "githubDesktop": "một phần",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Rebase tương tác",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Hoàn tác / làm lại + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "một phần",
+        "sourcetree": "một phần"
+      },
+      {
+        "label": "Diff ảnh + blame + lịch sử tệp",
+        "gitkraken": "✅",
+        "githubDesktop": "một phần",
+        "sourcetree": "một phần"
+      },
+      {
+        "label": "Tab đa kho lưu trữ",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Bảng lệnh + phím tắt tùy chỉnh",
+        "gitkraken": "một phần",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Nhẹ nhàng, ưu tiên ngoại tuyến",
+        "gitkraken": "❌ nặng",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ nặng"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Bên trong",
+    "title": "Xây dựng bằng công cụ hiện đại",
+    "subtitle": "Vỏ desktop Tauri 2, renderer Vue 3 và lớp lệnh Git có kiểu."
+  },
+  "install": {
+    "eyebrow": "Tải ứng dụng",
+    "title": "Tải Git Light",
+    "subtitle": "Ứng dụng desktop miễn phí cho macOS, Windows và Linux — mã nguồn mở, không cần tài khoản.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép!",
+    "copyAria": "Sao chép lệnh cài đặt",
+    "note": "Cài đặt dễ dàng bằng một lệnh — không có lời nhắc Gatekeeper.",
+    "guideTitle": "Hướng dẫn cài đặt",
+    "mac": {
+      "label": "Tải cho macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Khuyến nghị:</strong> chạy lệnh một dòng ở trên trong Terminal — cài vào Applications mà không có lời nhắc Gatekeeper. Chạy lại để cập nhật.",
+      "step2": "Hoặc tải tệp <strong>.dmg</strong> ở trên (Apple Silicon), mở tệp và kéo <strong>Git Light</strong> vào <strong>Applications</strong>.",
+      "step3": "Khởi chạy ứng dụng — sau đó dùng <strong>Git Light → Kiểm tra bản cập nhật…</strong> bất cứ lúc nào để luôn cập nhật."
+    },
+    "windows": {
+      "label": "Tải cho Windows",
+      "sub": "trình cài đặt .exe",
+      "step1": "Tải <strong>trình cài đặt .exe</strong> ở trên.",
+      "step2": "Chạy tệp và làm theo trình hướng dẫn cài đặt.",
+      "step3": "Khởi chạy từ menu Start — sau đó dùng <strong>Git Light → Kiểm tra bản cập nhật…</strong> bất cứ lúc nào để luôn cập nhật."
+    },
+    "linux": {
+      "label": "Tải cho Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Tải tệp <strong>.AppImage</strong> hoặc <strong>.deb</strong> ở trên.",
+      "step2": "AppImage: cấp quyền thực thi bằng <code>chmod +x *.AppImage</code> rồi chạy. Deb: cài bằng <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Khởi chạy ứng dụng — sau đó dùng <strong>Git Light → Kiểm tra bản cập nhật…</strong> bất cứ lúc nào để luôn cập nhật."
+    },
+    "gatekeeper": {
+      "summary": "macOS báo \"chuyển vào Thùng rác\" hoặc không chịu mở?",
+      "p1": "Trình duyệt gắn cờ cách ly vào các tệp đã tải xuống, và macOS chặn điều này với ứng dụng không có Apple Developer ID. Bản tải của bạn không có gì hỏng:",
+      "p2": "<strong>Cách sửa dễ nhất:</strong> hãy dùng lệnh cài đặt một dòng thay thế — các tệp nó tải xuống hoàn toàn không bị gắn cờ cách ly. Nếu bạn đã cài từ tệp <code>.dmg</code>, hãy chạy một lần trong Terminal:"
+    },
+    "allReleases": {
+      "title": "Tất cả bản phát hành",
+      "body": "Các phiên bản trước, mã kiểm tra và trình cài đặt theo nền tảng (.dmg, .exe, .msi, .AppImage, .deb, .rpm) nằm trên <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>trang GitHub Releases</strong></a>."
+    },
+    "source": {
+      "title": "Xây dựng từ mã nguồn",
+      "comment": "Clone và chạy"
+    }
+  },
+  "faq": {
+    "eyebrow": "Câu hỏi thường gặp",
+    "title": "Các câu hỏi thường gặp",
+    "subtitle": "Câu trả lời nhanh về Git Light."
+  },
+  "footer": {
+    "license": "Giấy phép MIT",
+    "builtBy": "Xây dựng bởi",
+    "sponsor": "Tài trợ trên Ko-fi"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "button": "Cài đặt",
+  "dialog": {
+    "title": "Tùy chọn",
+    "close": "Đóng tùy chọn"
+  },
+  "categories": {
+    "general": "Chung",
+    "appearance": "Diện mạo",
+    "interface": "Giao diện",
+    "language": "Ngôn ngữ",
+    "views": "Chế độ xem",
+    "commitGraph": "Đồ thị commit",
+    "sidebar": "Thanh bên",
+    "repository": "Kho lưu trữ",
+    "changes": "Thay đổi",
+    "commits": "Commit",
+    "sync": "Đồng bộ",
+    "application": "Ứng dụng",
+    "privacy": "Quyền riêng tư",
+    "shortcuts": "Phím tắt",
+    "credits": "Ghi công"
+  },
+  "appearance": {
+    "theme": "Chủ đề màu",
+    "themeDescription": "Chọn bảng màu cho giao diện ứng dụng.",
+    "typography": "Kiểu chữ"
+  },
+  "interfaceMode": {
+    "title": "Chế độ giao diện",
+    "description": "Basic ẩn các thao tác nâng cao như stash, rebase và terminal. Advanced hiển thị mọi thứ.",
+    "basic": "Basic",
+    "basicDescription": "Chỉ các thao tác Git thiết yếu. Ẩn stash, rebase, cherry-pick, thẻ và nhiều thứ khác.",
+    "advanced": "Advanced",
+    "advancedDescription": "Đầy đủ thanh công cụ, các mục ở thanh bên và thao tác commit."
+  },
+  "fontSize": {
+    "title": "Cỡ chữ",
+    "description": "Tăng hoặc giảm cỡ chữ và các phần tử giao diện trong toàn bộ ứng dụng."
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "description": "Ngôn ngữ của giao diện ứng dụng.",
+    "system": "Hệ thống",
+    "systemDescription": "Theo ngôn ngữ của hệ điều hành. Hiện tại là {language}."
+  },
+  "avatars": {
+    "title": "Ảnh đại diện",
+    "authorAvatars": "Ảnh đại diện tác giả",
+    "authorAvatarsDescription": "Tải ảnh GitHub và Gravatar cho tác giả commit. Tắt để chỉ hiển thị chữ viết tắt và không gửi yêu cầu ảnh nào.",
+    "clearCache": "Xóa bộ nhớ đệm ảnh đại diện",
+    "clearCacheDescription": "Quên các thông tin đăng nhập GitHub đã lưu và các lần tra cứu thất bại, rồi phân giải lại ảnh đại diện.",
+    "clear": "Xóa",
+    "cleared": "Đã xóa"
+  },
+  "privacy": {
+    "description": "Kiểm soát ảnh từ xa và dữ liệu được lưu cho tác giả commit."
+  },
+  "layout": {
+    "panels": "Bảng",
+    "showLeftSidebar": "Hiện thanh bên trái",
+    "showLeftSidebarDescription": "Hiển thị thanh bên nhánh ở bên trái.",
+    "showRightPanel": "Hiện bảng bên phải",
+    "showRightPanelDescription": "Hiển thị cây làm việc và bảng diff ở bên phải.",
+    "reset": "Đặt lại",
+    "resetDescription": "Khôi phục kích thước bảng mặc định và mở rộng cả hai bảng bên.",
+    "resetAction": "Đặt lại bố cục bảng"
+  },
+  "statusBar": {
+    "title": "Thanh trạng thái",
+    "description": "Chọn các mục xuất hiện trên thanh trạng thái dưới cùng.",
+    "version": "Phiên bản ứng dụng",
+    "versionDescription": "Hiển thị phiên bản ứng dụng ở mép trái.",
+    "zoom": "Điều khiển thu phóng",
+    "zoomDescription": "Hiển thị bộ chọn thu phóng đồ thị commit.",
+    "commits": "Số lượng commit",
+    "commitsDescription": "Hiển thị số commit đã tải trong đồ thị.",
+    "output": "Nút bật/tắt output",
+    "outputDescription": "Hiển thị nút mở bảng output Git.",
+    "stagedChanged": "Tệp đã stage và đã thay đổi",
+    "stagedChangedDescription": "Hiển thị số lượng tệp đã stage và đã thay đổi."
+  },
+  "changes": {
+    "description": "Kiểm soát cách liệt kê tệp đã thay đổi trong cây làm việc và bảng commit.",
+    "fileList": "Danh sách tệp",
+    "treeView": "Dạng cây",
+    "treeViewDescription": "Nhóm các tệp đã thay đổi theo cấu trúc thư mục có thể thu gọn."
+  },
+  "commits": {
+    "description": "Tùy chọn mặc định áp dụng cho commit mới.",
+    "options": "Tùy chọn commit",
+    "signOff": "Ký sign-off cho commit",
+    "signOffDescription": "Thêm dòng Signed-off-by vào thông điệp commit (--signoff).",
+    "sign": "Ký commit (GPG/SSH)",
+    "signDescription": "Ký bằng khóa GPG/SSH (-S). Yêu cầu user.signingkey trong git config."
+  },
+  "commitGraph": {
+    "description": "Kiểm soát commit nào xuất hiện trong đồ thị và cột nào được hiển thị.",
+    "history": "Lịch sử",
+    "showAllBranches": "Hiện tất cả nhánh",
+    "showAllBranchesDescription": "Hiển thị commit từ mọi nhánh, không chỉ nhánh đang checkout.",
+    "recentCommits": "Số commit gần đây cần tải",
+    "recentCommitsSummary": "Số commit tối đa được tải cho đồ thị.",
+    "recentCommitsDescription": "Số commit tối đa được tải cho đồ thị. Tối thiểu {min}; khuyến nghị {recommended}.",
+    "columns": "Cột",
+    "columnsDescription": "Chọn các cột tùy chọn được hiển thị trong các dòng của đồ thị.",
+    "indicators": "Chỉ báo",
+    "timeIndicators": "Mốc thời gian",
+    "timeIndicatorsDescription": "Hiển thị vạch phân cách như “một tuần trước” giữa các commit trong đồ thị.",
+    "mergeIndicators": "Chỉ báo merge",
+    "mergeIndicatorsDescription": "Đánh dấu commit merge bằng biểu tượng merge ở cột thông điệp commit.",
+    "columnWidths": "Độ rộng cột",
+    "resetWidths": "Đặt lại độ rộng",
+    "columnWidthsDescription": "Độ rộng chính xác theo pixel, hoặc kéo mép cột ở tiêu đề đồ thị."
+  },
+  "columnDescriptions": {
+    "author": "Hiển thị ảnh đại diện và tên tác giả commit ở mỗi dòng.",
+    "sha": "Hiển thị mã hash commit rút gọn ở mỗi dòng.",
+    "when": "Hiển thị commit được tạo cách đây bao lâu."
+  },
+  "sidebar": {
+    "description": "Chọn cách hiển thị từng mục của thanh bên nhánh: mở rộng, thu gọn về tiêu đề, hoặc ẩn hoàn toàn.",
+    "sections": "Các mục"
+  },
+  "sectionDescriptions": {
+    "favorites": "Các nhánh được ghim hiển thị ở đầu thanh bên.",
+    "localBranches": "Danh sách nhánh cục bộ và các nhóm nhánh.",
+    "remoteBranches": "Các nhánh theo dõi remote được nhóm theo remote.",
+    "tags": "Thẻ annotated và lightweight trong kho lưu trữ.",
+    "stashes": "Các stash đã lưu kèm thông điệp và ngữ cảnh nhánh.",
+    "worktrees": "Các worktree liên kết và đường dẫn checkout của chúng."
+  },
+  "sync": {
+    "description": "Giữ các nhánh theo dõi remote luôn mới mà không cần rời ứng dụng.",
+    "backgroundFetch": "Fetch nền",
+    "autoFetchInterval": "Khoảng thời gian tự động fetch",
+    "autoFetchIntervalDescription": "Âm thầm fetch tất cả remote theo lịch. Không banner, không thông báo — đồ thị chỉ tự cập nhật."
+  },
+  "intervals": {
+    "disabled": "Tắt",
+    "everyMinute": "Mỗi phút",
+    "every5Minutes": "Mỗi 5 phút",
+    "every10Minutes": "Mỗi 10 phút",
+    "every30Minutes": "Mỗi 30 phút",
+    "everyHour": "Mỗi giờ",
+    "every2Hours": "Mỗi 2 giờ"
+  },
+  "credits": {
+    "version": "Phiên bản {version}",
+    "description": "Ứng dụng Git desktop miễn phí, mã nguồn mở (Tauri 2, Vue 3, TypeScript, Rust) — lựa chọn thay thế GitKraken ưu tiên đồ thị, với đồ thị commit, nhánh, staging và các thao tác Git cục bộ thực sự.",
+    "builtBy": "Xây dựng bởi",
+    "license": "Giấy phép {license}",
+    "website": "Trang web",
+    "sourceCode": "Mã nguồn",
+    "sponsor": "Tài trợ trên Ko-fi",
+    "links": "Liên kết",
+    "openSource": "Mã nguồn mở",
+    "openSourceDescription": "Git Light được tạo nên nhờ các dự án và những người đóng góp sau."
+  },
+  "columns": {
+    "author": "Tác giả",
+    "sha": "SHA",
+    "when": "Thời gian"
+  },
+  "columnWidths": {
+    "refs": "Nhánh / thẻ",
+    "graph": "Đồ thị",
+    "commit": "Commit",
+    "author": "Tác giả",
+    "sha": "SHA",
+    "when": "Thời gian",
+    "ariaLabel": "Độ rộng cột {name}",
+    "hidden": "{range} · đã ẩn"
+  },
+  "sections": {
+    "favorites": "Yêu thích",
+    "localBranches": "Cục bộ",
+    "remoteBranches": "Remote",
+    "tags": "Thẻ",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Mở rộng",
+    "collapsed": "Thu gọn",
+    "hidden": "Đã ẩn"
+  },
+  "themes": {
+    "default": {
+      "label": "Mặc định",
+      "description": "Bảng màu tối với điểm nhấn xanh dương."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Chủ đề Dracula cổ điển với điểm nhấn tím và hồng."
+    },
+    "light": {
+      "label": "Sáng",
+      "description": "Bảng màu sáng gọn gàng lấy cảm hứng từ GitHub và VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Bảng màu than ấm tối lấy cảm hứng từ claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Bảng màu xanh đêm Tokyo tối với điểm nhấn xanh dương và tím sống động."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Bảng màu xám xanh bắc cực lạnh với điểm nhấn sương giá."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Bảng màu retro ấm với vàng đậm và tông đất."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Bảng màu nửa đêm dịu với điểm nhấn hồng và iris."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Bảng màu Atom One Dark quen thuộc với điểm nhấn xanh dương."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Bảng màu sáng ấm, độ tương phản thấp từ Solarized."
+    },
+    "custom": {
+      "label": "Tùy chỉnh",
+      "description": "Tự chọn màu nền và phần còn lại được suy ra tự động."
+    },
+    "system": {
+      "label": "Hệ thống",
+      "description": "Khớp với diện mạo hệ điều hành của bạn."
+    }
+  },
+  "customTheme": {
+    "title": "Màu tùy chỉnh",
+    "description": "Chọn các màu nền. Viền, trạng thái hover, chữ mờ và tô sáng cú pháp được suy ra từ đó.",
+    "reset": "Đặt lại màu",
+    "app": "Nền",
+    "panel": "Bề mặt",
+    "fg": "Chữ",
+    "accent": "Điểm nhấn",
+    "success": "Thành công",
+    "warning": "Cảnh báo",
+    "danger": "Nguy hiểm"
+  },
+  "shortcuts": {
+    "disable": "Tắt phím tắt {name}",
+    "reset": "Đặt lại phím tắt {name}",
+    "conflictsWith": "Xung đột với: {names}",
+    "description": "Nhấp vào một phím tắt để ghi phím mới. Esc để hủy. Các xung đột được tô sáng.",
+    "restoreDefaults": "Khôi phục mặc định",
+    "disableTooltip": "Tắt (xóa phím tắt)",
+    "resetTooltip": "Đặt lại về mặc định",
+    "recordHint": "Nhấp để ghi phím tắt mới",
+    "recordingHint": "Nhấn phím cho phím tắt, Esc để hủy",
+    "recording": "Nhấn phím…"
+  },
+  "search": {
+    "title": "Tìm kiếm cài đặt",
+    "open": "Tìm kiếm cài đặt",
+    "openTooltip": "Tìm kiếm cài đặt (/)",
+    "placeholder": "Tìm kiếm cài đặt…",
+    "resultOne": "{count} kết quả",
+    "resultMany": "{count} kết quả",
+    "empty": "Không có cài đặt nào khớp với “{query}”.",
+    "columnAuthor": "Cột tác giả",
+    "columnSha": "Cột SHA",
+    "columnWhen": "Cột thời gian",
+    "credits": "Ghi công và phiên bản",
+    "creditsDescription": "Phiên bản ứng dụng, liên kết tác giả và ghi công bên thứ ba.",
+    "shortcutDescription": "Phím tắt · {category}"
+  }
+}

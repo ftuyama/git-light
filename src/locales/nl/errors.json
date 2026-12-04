@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "De bewerking heeft mergeconflicten opgeleverd die moeten worden opgelost.",
+  "Authentication": "Authenticatie mislukt. Controleer je SSH-sleutels of referentiebeheer.",
+  "RepositoryNotFound": "De repository kon niet worden gevonden.",
+  "NotARepository": "Deze map is geen Git-repository.",
+  "BareRepository": "Bare repositories worden niet ondersteund.",
+  "DetachedHead": "HEAD is detached.",
+  "RemoteRejected": "De remote heeft de push geweigerd.",
+  "NothingToCommit": "Er zijn geen gestagede wijzigingen om te committen.",
+  "Network": "Er is een netwerkfout opgetreden bij het benaderen van de remote.",
+  "DirtyWorktree": "Je hebt niet-gecommitte wijzigingen die overschreven zouden worden.",
+  "Cancelled": "De bewerking is geannuleerd.",
+  "Unknown": "Er is een onverwachte Git-fout opgetreden."
+}

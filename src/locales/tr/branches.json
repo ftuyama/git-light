@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Sol kenar çubuğunu gizle",
+    "searchPlaceholder": "Dal ara",
+    "noMatches": "“{query}” ile eşleşen dal yok",
+    "allHidden": "Tüm paneller gizli — panelleri göstermek için sağ tıklayın"
+  },
+  "row": {
+    "dragHint": "Birleştirmek veya rebase yapmak için başka bir dalın üzerine sürükleyin",
+    "pin": "Dalı sabitle",
+    "unpin": "Dal sabitlemesini kaldır"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Yerel Dalı Checkout Yap",
+    "deleteRemote": "Uzak Dalı Sil",
+    "createHere": "Burada Dal Oluştur",
+    "setUpstream": "Upstream Ayarla",
+    "compareWithCurrent": "Mevcut Dalla Karşılaştır",
+    "pin": "Favorilere Sabitle",
+    "unpin": "Sabitlemeyi Kaldır",
+    "deleteInFolder": "\"{folder}\" klasöründeki {count} dalı sil",
+    "noneToDelete": "Silinecek dal yok"
+  },
+  "tags": {
+    "checkout": "Etiketi Checkout Yap",
+    "deleteTag": "Etiketi Sil",
+    "create": "Etiket oluştur"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "{branch} üzerinde · {count} dosya"
+  },
+  "worktrees": {
+    "reveal": "Finder'da Göster",
+    "remove": "Worktree'yi Kaldır",
+    "add": "Worktree ekle"
+  },
+  "favorites": {
+    "empty": "Burada görmek için dalları sabitleyin"
+  },
+  "integrate": {
+    "title": "Dalları birleştir",
+    "description": "{source} dalını {target} ile nasıl birleştireceğinizi seçin.",
+    "mergeTitle": "Hedefe birleştir",
+    "mergeDescription": "{source} dalını {target} dalına birleştir",
+    "mergeStrategy": "Birleştirme stratejisi",
+    "merge": "Seçili stratejiyle birleştir",
+    "rebaseTitle": "Hedefe rebase yap",
+    "rebaseDescription": "{source} dalını {target} üzerine rebase yap"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Varsayılan",
+      "description": "Mümkünse fast-forward, aksi halde birleştirme commit'i oluştur"
+    },
+    "ffOnly": {
+      "label": "Yalnızca fast-forward",
+      "description": "Fast-forward mümkün değilse birleştirmeyi reddet"
+    },
+    "noFf": {
+      "label": "Fast-forward yok",
+      "description": "Her zaman birleştirme commit'i oluştur"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Kaynak daldaki tüm commit'leri tek bir commit'te birleştir"
+    }
+  }
+}

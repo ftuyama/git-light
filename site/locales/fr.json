@@ -40,7 +40,7 @@
       "Fetch, pull, push et synchronisation",
       "Terminal intégré à la racine du dépôt (⌘J)",
       "Modes d'interface Basique et Avancé",
-      "Interface en anglais, portugais (Brésil), chinois simplifié, espagnol, français, allemand et japonais"
+      "Interface en anglais, portugais (Brésil), chinois simplifié, espagnol, français, allemand, japonais, italien, coréen, russe, turc, polonais, néerlandais, indonésien et vietnamien"
     ],
     "faq": [
       {
@@ -73,7 +73,7 @@
       },
       {
         "q": "Quelles langues sont prises en charge ?",
-        "a": "Anglais, portugais (Brésil), chinois simplifié, espagnol, français, allemand, japonais, italien et coréen. L'interface suit la langue du système et peut être changée dans les préférences. Ce site est disponible dans les mêmes neuf langues."
+        "a": "Anglais, portugais (Brésil), chinois simplifié, espagnol, français, allemand, japonais, italien, coréen, russe, turc, polonais, néerlandais, indonésien et vietnamien. L'interface suit la langue du système et peut être changée dans les préférences. Ce site est disponible dans les mêmes quinze langues."
       }
     ]
   },

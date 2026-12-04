@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "İptal",
+    "close": "Kapat",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "remove": "Kaldır",
+    "rename": "Yeniden adlandır",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "retry": "Yeniden dene",
+    "refresh": "Yenile",
+    "open": "Aç",
+    "apply": "Uygula",
+    "discard": "At",
+    "confirm": "Onayla",
+    "create": "Oluştur",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "select": "Seç",
+    "search": "Ara",
+    "clear": "Temizle",
+    "learnMore": "Daha fazla bilgi",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster"
+  },
+  "labels": {
+    "author": "Yazar",
+    "date": "Tarih",
+    "message": "Mesaj",
+    "path": "Yol",
+    "branch": "Dal",
+    "tag": "Etiket",
+    "commit": "Commit",
+    "repository": "Depo",
+    "remote": "Uzak",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "{path} worktree'sinde checkout yapılmış",
+    "changes": "Değişiklikler",
+    "conflict": "Çakışma",
+    "file": "Dosya",
+    "yes": "Evet",
+    "no": "Hayır"
+  },
+  "state": {
+    "loading": "Yükleniyor…",
+    "empty": "Burada gösterilecek bir şey yok",
+    "error": "Bir şeyler ters gitti",
+    "unknown": "Bilinmiyor",
+    "upToDate": "Güncel"
+  },
+  "count": {
+    "commits": "{count} commit",
+    "files": "{count} dosya",
+    "changes": "{count} değişiklik",
+    "conflicts": "{count} çakışma",
+    "branches": "{count} dal"
+  }
+}

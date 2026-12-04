@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Sembunyikan sidebar kiri",
+    "searchPlaceholder": "Cari branch",
+    "noMatches": "Tidak ada branch yang cocok dengan “{query}”",
+    "allHidden": "Semua panel disembunyikan — klik kanan untuk menampilkan panel"
+  },
+  "row": {
+    "dragHint": "Seret ke branch lain untuk merge atau rebase",
+    "pin": "Sematkan branch",
+    "unpin": "Lepas sematan branch"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout Branch Lokal",
+    "deleteRemote": "Hapus Branch Remote",
+    "createHere": "Buat Branch di Sini",
+    "setUpstream": "Atur Upstream",
+    "compareWithCurrent": "Bandingkan dengan Saat Ini",
+    "pin": "Sematkan ke Favorit",
+    "unpin": "Lepas Sematan",
+    "deleteInFolder": "Hapus {count} branch di folder \"{folder}\"",
+    "noneToDelete": "Tidak ada branch untuk dihapus"
+  },
+  "tags": {
+    "checkout": "Checkout Tag",
+    "deleteTag": "Hapus Tag",
+    "create": "Buat tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "di {branch} · {count} file"
+  },
+  "worktrees": {
+    "reveal": "Tampilkan di Finder",
+    "remove": "Hapus Worktree",
+    "add": "Tambah worktree"
+  },
+  "favorites": {
+    "empty": "Sematkan branch untuk melihatnya di sini"
+  },
+  "integrate": {
+    "title": "Integrasikan branch",
+    "description": "Pilih cara mengintegrasikan {source} dengan {target}.",
+    "mergeTitle": "Merge ke target",
+    "mergeDescription": "Merge {source} ke {target}",
+    "mergeStrategy": "Strategi merge",
+    "merge": "Merge dengan strategi terpilih",
+    "rebaseTitle": "Rebase ke target",
+    "rebaseDescription": "Rebase {source} ke {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Default",
+      "description": "Fast-forward jika memungkinkan, jika tidak buat commit merge"
+    },
+    "ffOnly": {
+      "label": "Hanya fast-forward",
+      "description": "Tolak merge kecuali fast-forward memungkinkan"
+    },
+    "noFf": {
+      "label": "Tanpa fast-forward",
+      "description": "Selalu buat commit merge"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash semua commit dari branch sumber menjadi satu commit"
+    }
+  }
+}

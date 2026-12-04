@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "save": "Сохранить",
+    "delete": "Удалить",
+    "remove": "Убрать",
+    "rename": "Переименовать",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "retry": "Повторить",
+    "refresh": "Обновить",
+    "open": "Открыть",
+    "apply": "Применить",
+    "discard": "Отбросить",
+    "confirm": "Подтвердить",
+    "create": "Создать",
+    "edit": "Изменить",
+    "add": "Добавить",
+    "select": "Выбрать",
+    "search": "Поиск",
+    "clear": "Очистить",
+    "learnMore": "Подробнее",
+    "showMore": "Показать больше",
+    "showLess": "Свернуть"
+  },
+  "labels": {
+    "author": "Автор",
+    "date": "Дата",
+    "message": "Сообщение",
+    "path": "Путь",
+    "branch": "Ветка",
+    "tag": "Тег",
+    "commit": "Коммит",
+    "repository": "Репозиторий",
+    "remote": "Удалённый",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Извлечён в worktree {path}",
+    "changes": "Изменения",
+    "conflict": "Конфликт",
+    "file": "Файл",
+    "yes": "Да",
+    "no": "Нет"
+  },
+  "state": {
+    "loading": "Загрузка…",
+    "empty": "Здесь пока нечего показать",
+    "error": "Что-то пошло не так",
+    "unknown": "Неизвестно",
+    "upToDate": "Актуально"
+  },
+  "count": {
+    "commits": "{count} коммит | {count} коммита | {count} коммитов",
+    "files": "{count} файл | {count} файла | {count} файлов",
+    "changes": "{count} изменение | {count} изменения | {count} изменений",
+    "conflicts": "{count} конфликт | {count} конфликта | {count} конфликтов",
+    "branches": "{count} ветка | {count} ветки | {count} веток"
+  }
+}

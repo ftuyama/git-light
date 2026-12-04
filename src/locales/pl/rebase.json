@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Interaktywny rebase",
+    "ariaLabel": "Interaktywny rebase",
+    "onto": "Rebase na",
+    "basePlaceholder": "HEAD~5, main lub SHA commita",
+    "load": "Wczytaj",
+    "commitsAfter": "{count} commit po {sha} | {count} commity po {sha} | {count} commitów po {sha}",
+    "warning": "To przepisze historię commitów. Zmień kolejność commitów przeciąganiem, wybierz akcję dla każdego wiersza, a następnie rozpocznij rebase.",
+    "loading": "Ładowanie commitów…",
+    "empty": "Wpisz bazową referencję i wczytaj commity, aby zbudować plan rebase.",
+    "start": "Rozpocznij rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Zmień wiadomość",
+    "edit": "Edytuj",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Odrzuć"
+  },
+  "row": {
+    "dragToReorder": "Przeciągnij, aby zmienić kolejność",
+    "messagePlaceholder": "Nowa wiadomość commita"
+  },
+  "toast": {
+    "baseRequired": "Wpisz bazową referencję (np. HEAD~5 lub gałąź)"
+  }
+}

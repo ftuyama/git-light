@@ -1,0 +1,134 @@
+{
+  "columns": {
+    "refs": "Ветка / тег",
+    "graph": "Граф",
+    "sha": "SHA",
+    "when": "Когда"
+  },
+  "showColumns": "Показать столбцы",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Когда",
+    "timeIndicators": "Временные метки",
+    "mergeIndicators": "Метки слияний"
+  },
+  "empty": {
+    "title": "Коммитов пока нет",
+    "body": "Сделайте первый коммит, чтобы здесь появилась история."
+  },
+  "loadingMore": "Загрузка следующих коммитов…",
+  "commitRow": {
+    "hiddenRefs": "+{count} ещё",
+    "mergeCommit": "Коммит слияния"
+  },
+  "branchInput": {
+    "placeholder": "Введите имя ветки"
+  },
+  "commitMenu": {
+    "checkout": "Переключиться на коммит",
+    "createBranch": "Создать ветку здесь",
+    "tag": "Поставить тег",
+    "cherryPick": "Cherry-pick",
+    "revert": "Откатить коммит",
+    "mergeIntoCurrent": "Слить с текущей",
+    "merge": "Слить",
+    "squashMerge": "Squash-слияние",
+    "rebaseFromHere": "Rebase отсюда",
+    "interactiveRebase": "Интерактивный rebase отсюда",
+    "resetToHere": "Сбросить текущую ветку до этого коммита",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Копировать SHA",
+    "openOnGithub": "Открыть на GitHub"
+  },
+  "branchMenu": {
+    "checkout": "Переключиться",
+    "checkoutLocal": "Переключиться на локальную ветку",
+    "createBranch": "Создать ветку здесь",
+    "createWorktree": "Создать worktree из ветки",
+    "mergeIntoCurrent": "Слить с текущей",
+    "rebaseCurrentOntoThis": "Перебазировать текущую на эту",
+    "interactiveRebaseOntoThis": "Интерактивный rebase на эту…",
+    "cherryPickTip": "Cherry-pick последнего коммита",
+    "copyBranchName": "Копировать имя ветки",
+    "copyTipSha": "Копировать SHA последнего коммита",
+    "copyCommitLink": "Копировать ссылку на коммит на GitHub",
+    "copyBranchLink": "Копировать ссылку на ветку на GitHub",
+    "copy": "Копировать",
+    "compareWithCurrent": "Сравнить с текущей",
+    "setUpstream": "Задать upstream…",
+    "rename": "Переименовать…",
+    "pin": "Добавить в избранное",
+    "unpin": "Убрать из избранного",
+    "createTag": "Создать тег здесь…",
+    "deleteRemote": "Удалить удалённую ветку",
+    "delete": "Удалить ветку"
+  },
+  "stashMenu": {
+    "apply": "Применить stash",
+    "pop": "Pop stash",
+    "delete": "Удалить stash",
+    "editMessage": "Изменить сообщение stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP в {branch}",
+    "wip": "WIP",
+    "unknownBase": "неизвестная база",
+    "hint": "база {sha} · вне видимой области",
+    "hintWithSubject": "база {sha} · {subject} · вне видимой области",
+    "title": "Stash создан поверх {base}. Этот коммит отсутствует в загруженном окне (загрузите больше коммитов) или был переписан через amend/rebase — в этом случае примените stash вручную на коммите-преемнике.",
+    "titleWithSubject": "Stash создан поверх {base}, «{subject}». Этот коммит отсутствует в загруженном окне (загрузите больше коммитов) или был переписан через amend/rebase — в этом случае примените stash вручную на коммите-преемнике.",
+    "boxTitleNoBase": "Stash (неизвестная база)",
+    "boxTitle": "Stash поверх {sha}",
+    "boxTitleOutsideView": "Stash поверх {sha} — вне загруженной области",
+    "boxTitleOutsideViewWithSubject": "Stash поверх {sha} «{subject}» — вне загруженной области"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Сообщение коммита",
+    "status": {
+      "modified": "Изменён",
+      "added": "Добавлен",
+      "deleted": "Удалён",
+      "renamed": "Переименован",
+      "copied": "Скопирован",
+      "conflicted": "Конфликт",
+      "ignored": "Игнорируется"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA скопирован в буфер обмена",
+    "openingOnGithub": "Открытие коммита на GitHub",
+    "noGithubRemote": "Для этого репозитория не настроен удалённый GitHub",
+    "clipboardUnavailable": "Буфер обмена недоступен",
+    "copyFailed": "Не удалось скопировать в буфер обмена",
+    "copied": "Скопировано: {target}"
+  },
+  "copyTarget": {
+    "branchName": "имя ветки",
+    "commitSha": "SHA коммита",
+    "link": "ссылка"
+  },
+  "timeMarkers": {
+    "hour1": "1 час назад",
+    "hours2": "2 часа назад",
+    "hours6": "6 часов назад",
+    "day1": "день назад",
+    "days2": "2 дня назад",
+    "week1": "неделю назад",
+    "weeks2": "2 недели назад",
+    "month1": "месяц назад",
+    "months2": "2 месяца назад",
+    "months3": "3 месяца назад",
+    "months6": "6 месяцев назад",
+    "year1": "год назад",
+    "years2": "2 года назад",
+    "years5": "5 лет назад"
+  },
+  "conflictBanner": {
+    "merge": "При попытке слияния с {target} обнаружен конфликт файлов",
+    "rebase": "При rebase обнаружен конфликт файлов",
+    "cherryPick": "При попытке cherry-pick на {target} обнаружен конфликт файлов",
+    "revert": "При попытке откатить изменения на {target} обнаружен конфликт файлов"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "İşlem, çözülmesi gereken birleştirme çakışmaları oluşturdu.",
+  "Authentication": "Kimlik doğrulama başarısız. SSH anahtarlarınızı veya kimlik bilgisi yöneticinizi kontrol edin.",
+  "RepositoryNotFound": "Depo bulunamadı.",
+  "NotARepository": "Bu klasör bir Git deposu değil.",
+  "BareRepository": "Bare depolar desteklenmiyor.",
+  "DetachedHead": "HEAD ayrık durumda.",
+  "RemoteRejected": "Uzak depo push'u reddetti.",
+  "NothingToCommit": "Commit edilecek hazırlanmış değişiklik yok.",
+  "Network": "Uzak depoyla iletişim kurulurken bir ağ hatası oluştu.",
+  "DirtyWorktree": "Üzerine yazılacak, commit edilmemiş değişiklikleriniz var.",
+  "Cancelled": "İşlem iptal edildi.",
+  "Unknown": "Beklenmeyen bir Git hatası oluştu."
+}

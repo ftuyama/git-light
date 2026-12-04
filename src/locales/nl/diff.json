@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Bestand sluiten",
+    "diffView": "Diffweergave",
+    "blameView": "Blameweergave",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Unified diff",
+    "split": "Split diff",
+    "ignoreWhitespace": "Spaties aan begin en eind negeren",
+    "wordWrap": "Terugloop",
+    "loading": "Diff laden…",
+    "tooLarge": "Bestand is te groot om als diff in de UI te tonen.",
+    "binary": "Binair bestand — geen tekstdiff beschikbaar."
+  },
+  "stage": {
+    "stage": "Stagen",
+    "unstage": "Unstagen",
+    "stageHunk": "Hunk stagen",
+    "unstageHunk": "Hunk unstagen",
+    "stageLine": "Regel stagen",
+    "unstageLine": "Regel unstagen"
+  },
+  "discard": {
+    "discardHunk": "Hunk verwerpen",
+    "discardLine": "Regel verwerpen"
+  },
+  "blame": {
+    "loading": "Blame laden…",
+    "empty": "Geen blame-informatie beschikbaar voor dit bestand.",
+    "wordWrap": "Terugloop",
+    "wordWrapAria": "Terugloop in blameweergave"
+  },
+  "history": {
+    "title": "Bestandsgeschiedenis",
+    "loading": "Geschiedenis laden…",
+    "empty": "Geen commits gevonden voor dit bestand."
+  },
+  "image": {
+    "loading": "Afbeeldingsvoorbeeld laden…",
+    "failed": "Kon afbeeldingsvoorbeeld niet laden.",
+    "tooLarge": "Afbeelding is te groot om in de UI te tonen.",
+    "unavailable": "Afbeeldingsvoorbeeld is niet beschikbaar voor deze wijziging.",
+    "added": "Toegevoegd",
+    "before": "Voor",
+    "after": "Na",
+    "deleted": "Verwijderd",
+    "beforeAlt": "Voor: {path}",
+    "afterAlt": "Na: {path}",
+    "noPrevious": "Geen vorige versie (bestand toegevoegd).",
+    "noCurrent": "Geen huidige versie (bestand verwijderd).",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "resetZoom": "Zoom herstellen",
+    "collapse": "Inklappen",
+    "backToSideBySide": "Terug naar zij aan zij",
+    "expand": "Klik om uit te vouwen",
+    "hint": "Scrollen om te zoomen · slepen om te verschuiven · dubbelklikken om te wisselen · Esc om in te klappen"
+  },
+  "toast": {
+    "commitFilesFailed": "Kon bestanden van commit niet laden: {detail}",
+    "compareFailed": "Kon commits niet vergelijken: {detail}",
+    "diffFailed": "Kon diff niet laden: {detail}",
+    "blameFailed": "Kon blame niet laden: {detail}",
+    "historyFailed": "Kon bestandsgeschiedenis niet laden: {detail}",
+    "conflictFailed": "Kon conflict niet laden: {detail}"
+  }
+}

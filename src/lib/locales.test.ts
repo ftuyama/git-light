@@ -20,7 +20,7 @@ describe('isAppLocale', () => {
   })
 
   it('rejects unknown or non-string values', () => {
-    expect(isAppLocale('ru')).toBe(false)
+    expect(isAppLocale('th')).toBe(false)
     expect(isAppLocale('en-US')).toBe(false)
     expect(isAppLocale(null)).toBe(false)
     expect(isAppLocale(undefined)).toBe(false)
@@ -86,8 +86,23 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('ko-KR')).toBe('ko')
   })
 
+  it('maps the additional language variants', () => {
+    const variants: Record<string, string[]> = {
+      ru: ['ru-RU'],
+      tr: ['tr-TR'],
+      pl: ['pl-PL'],
+      nl: ['nl-NL', 'nl-BE'],
+      id: ['id-ID'],
+      vi: ['vi-VN'],
+    }
+    for (const [language, regions] of Object.entries(variants)) {
+      expect(normalizeLocale(language)).toBe(language)
+      for (const region of regions) expect(normalizeLocale(region)).toBe(language)
+    }
+  })
+
   it('returns null for unsupported or empty input', () => {
-    expect(normalizeLocale('ru-RU')).toBeNull()
+    expect(normalizeLocale('th-TH')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()
     expect(normalizeLocale(undefined)).toBeNull()

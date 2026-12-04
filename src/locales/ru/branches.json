@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Скрыть левую боковую панель",
+    "searchPlaceholder": "Поиск веток",
+    "noMatches": "Нет веток, соответствующих «{query}»",
+    "allHidden": "Все панели скрыты — щёлкните правой кнопкой, чтобы показать панели"
+  },
+  "row": {
+    "dragHint": "Перетащите на другую ветку, чтобы слить или выполнить rebase",
+    "pin": "Закрепить ветку",
+    "unpin": "Открепить ветку"
+  },
+  "menu": {
+    "checkout": "Переключиться",
+    "checkoutLocal": "Переключиться на локальную ветку",
+    "deleteRemote": "Удалить удалённую ветку",
+    "createHere": "Создать ветку здесь",
+    "setUpstream": "Задать upstream",
+    "compareWithCurrent": "Сравнить с текущей",
+    "pin": "Добавить в избранное",
+    "unpin": "Убрать из избранного",
+    "deleteInFolder": "Удалить {count} ветку в папке \"{folder}\" | Удалить {count} ветки в папке \"{folder}\" | Удалить {count} веток в папке \"{folder}\"",
+    "noneToDelete": "Нет веток для удаления"
+  },
+  "tags": {
+    "checkout": "Переключиться на тег",
+    "deleteTag": "Удалить тег",
+    "create": "Создать тег"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Удалить",
+    "summary": "в ветке {branch} · {count} файл | в ветке {branch} · {count} файла | в ветке {branch} · {count} файлов"
+  },
+  "worktrees": {
+    "reveal": "Показать в Finder",
+    "remove": "Удалить worktree",
+    "add": "Добавить worktree"
+  },
+  "favorites": {
+    "empty": "Закрепите ветки, чтобы увидеть их здесь"
+  },
+  "integrate": {
+    "title": "Интеграция веток",
+    "description": "Выберите, как объединить {source} с {target}.",
+    "mergeTitle": "Слить с целевой веткой",
+    "mergeDescription": "Слить {source} в {target}",
+    "mergeStrategy": "Стратегия слияния",
+    "merge": "Слить с выбранной стратегией",
+    "rebaseTitle": "Перебазировать на целевую ветку",
+    "rebaseDescription": "Перебазировать {source} на {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "По умолчанию",
+      "description": "Fast-forward, если возможно, иначе создать коммит слияния"
+    },
+    "ffOnly": {
+      "label": "Только fast-forward",
+      "description": "Отказаться от слияния, если fast-forward невозможен"
+    },
+    "noFf": {
+      "label": "Без fast-forward",
+      "description": "Всегда создавать коммит слияния"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Объединить все коммиты из исходной ветки в один"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "File yang berubah",
+    "files": "File",
+    "changes": "Perubahan ({count})",
+    "staged": "Di-stage ({count})",
+    "conflicts": "Konflik ({count})"
+  },
+  "actions": {
+    "discardAll": "Buang semua perubahan",
+    "stageAll": "Stage Semua",
+    "unstageAll": "Unstage Semua",
+    "stageSelected": "Stage yang Dipilih ({count})",
+    "unstageSelected": "Unstage yang Dipilih ({count})",
+    "discardSelected": "Buang yang Dipilih ({count})",
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "discard": "Buang",
+    "clearSelection": "Hapus pilihan",
+    "selectedCount": "{count} dipilih"
+  },
+  "state": {
+    "loadingFiles": "Memuat file…",
+    "noFilesInCommit": "Tidak ada file yang berubah di commit ini",
+    "noChangesBetweenCommits": "Tidak ada perubahan file di antara commit ini",
+    "noUnstaged": "Tidak ada perubahan yang belum di-stage",
+    "nothingStaged": "Stage file untuk di-commit"
+  },
+  "changes": {
+    "summary": "{count} file berubah di {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP di {branch}",
+    "wip": "WIP",
+    "close": "Tutup file stash"
+  },
+  "commit": {
+    "summary": "Commit Perubahan ke {count} File",
+    "summaryAmend": "Amend Perubahan ke {count} File",
+    "summaryPlaceholder": "Ringkasan Commit",
+    "summaryPlaceholderAmend": "Ringkasan Commit (kosong mempertahankan pesan sebelumnya)",
+    "summaryLimit": "Maksimal {count} karakter",
+    "descriptionPlaceholder": "Deskripsi",
+    "noCommitsToAmend": "Belum ada commit untuk di-amend",
+    "amend": "Amend commit sebelumnya",
+    "commitAndPush": "Commit & Push",
+    "amendAndPush": "Amend & Push",
+    "commitAndForcePush": "Commit & Force Push (dengan lease)",
+    "amendAndForcePush": "Amend & Force Push (dengan lease)",
+    "pushOptions": "Opsi commit dan push",
+    "shaCopied": "SHA disalin ke clipboard",
+    "mergeCommit": "Commit merge",
+    "parents": "Induk:"
+  },
+  "compare": {
+    "title": "Membandingkan commit",
+    "filesChanged": "{count} file berubah",
+    "hint": "Shift+klik commit lain untuk membandingkan",
+    "exit": "Keluar dari mode banding"
+  },
+  "fileHistory": {
+    "title": "Riwayat File"
+  },
+  "fileMenu": {
+    "viewHistory": "Lihat Riwayat File",
+    "revealInFinder": "Tampilkan di Finder",
+    "copyPath": "Salin Path",
+    "pathCopied": "Path disalin ke clipboard",
+    "viewDiff": "Lihat Diff",
+    "restoreVersion": "Pulihkan File dari Versi Ini",
+    "useOurs": "Gunakan Ours",
+    "useTheirs": "Gunakan Theirs",
+    "markResolved": "Tandai Selesai",
+    "resolveConflict": "Selesaikan Konflik",
+    "stage": "Stage Perubahan",
+    "unstage": "Unstage Perubahan",
+    "discard": "Buang Perubahan",
+    "ignore": "Abaikan",
+    "ignoreFile": "Abaikan '{name}'",
+    "ignoreFolder": "Semua file di '{folder}/'",
+    "ignoreExtension": "Semua file dengan ekstensi '{extension}'",
+    "stashFile": "Stash File",
+    "fileBlame": "Blame File",
+    "openFile": "Buka File",
+    "createPatch": "Buat Patch…",
+    "deleteFile": "Hapus File",
+    "stageFile": "Stage file",
+    "unstageFile": "Unstage file"
+  },
+  "view": {
+    "aria": "Tampilan daftar file",
+    "path": "Path",
+    "tree": "Pohon"
+  },
+  "status": {
+    "modified": "Diubah",
+    "added": "Ditambahkan",
+    "deleted": "Dihapus",
+    "renamed": "Diganti nama",
+    "conflicted": "Konflik",
+    "copied": "Disalin",
+    "ignored": "Diabaikan"
+  }
+}

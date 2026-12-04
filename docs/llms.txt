@@ -2,7 +2,7 @@
 
 > Git Light is a free, MIT-licensed desktop Git client for macOS, Windows, and Linux with a graph-first interface — commit graph, branch sidebar, working tree, multi-repo tabs, and real local Git operations via the native Git CLI. No account or subscription required.
 
-Git Light is a Tauri 2 desktop application built with Vue 3, TypeScript, and Rust. It runs `git` in the Rust backend and exposes typed Tauri commands to the renderer. Current version: 1.4.2.
+Git Light is a Tauri 2 desktop application built with Vue 3, TypeScript, and Rust. It runs `git` in the Rust backend and exposes typed Tauri commands to the renderer. Current version: 1.4.3.
 
 Use this file as a curated index. For complete landing-page content in one fetch, see [llms-full.txt](https://ftuyama.github.io/git-light/llms-full.txt).
 
@@ -17,6 +17,12 @@ Use this file as a curated index. For complete landing-page content in one fetch
 - [Website — 日本語](https://ftuyama.github.io/git-light/ja/): Landing page in Japanese.
 - [Website — Italiano](https://ftuyama.github.io/git-light/it/): Landing page in Italian.
 - [Website — 한국어](https://ftuyama.github.io/git-light/ko/): Landing page in Korean.
+- [Website — Русский](https://ftuyama.github.io/git-light/ru/): Landing page in Russian.
+- [Website — Türkçe](https://ftuyama.github.io/git-light/tr/): Landing page in Turkish.
+- [Website — Polski](https://ftuyama.github.io/git-light/pl/): Landing page in Polish.
+- [Website — Nederlands](https://ftuyama.github.io/git-light/nl/): Landing page in Dutch.
+- [Website — Bahasa Indonesia](https://ftuyama.github.io/git-light/id/): Landing page in Indonesian.
+- [Website — Tiếng Việt](https://ftuyama.github.io/git-light/vi/): Landing page in Vietnamese.
 - [Download latest release](https://github.com/ftuyama/git-light/releases/latest): macOS `.dmg`, Windows `.exe`, Linux `.AppImage` and `.deb` installers.
 - [All releases](https://github.com/ftuyama/git-light/releases): Version history and release notes on GitHub.
 

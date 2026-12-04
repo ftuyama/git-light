@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "save": "Lưu",
+    "delete": "Xóa",
+    "remove": "Gỡ bỏ",
+    "rename": "Đổi tên",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "retry": "Thử lại",
+    "refresh": "Làm mới",
+    "open": "Mở",
+    "apply": "Áp dụng",
+    "discard": "Bỏ thay đổi",
+    "confirm": "Xác nhận",
+    "create": "Tạo",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "select": "Chọn",
+    "search": "Tìm kiếm",
+    "clear": "Xóa",
+    "learnMore": "Tìm hiểu thêm",
+    "showMore": "Hiện thêm",
+    "showLess": "Ẩn bớt"
+  },
+  "labels": {
+    "author": "Tác giả",
+    "date": "Ngày",
+    "message": "Thông điệp",
+    "path": "Đường dẫn",
+    "branch": "Nhánh",
+    "tag": "Thẻ",
+    "commit": "Commit",
+    "repository": "Kho lưu trữ",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Đã checkout trong worktree {path}",
+    "changes": "Thay đổi",
+    "conflict": "Xung đột",
+    "file": "Tệp",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "state": {
+    "loading": "Đang tải…",
+    "empty": "Không có gì để hiển thị",
+    "error": "Đã xảy ra lỗi",
+    "unknown": "Không rõ",
+    "upToDate": "Đã cập nhật"
+  },
+  "count": {
+    "commits": "{count} commit",
+    "files": "{count} tệp",
+    "changes": "{count} thay đổi",
+    "conflicts": "{count} xung đột",
+    "branches": "{count} nhánh"
+  }
+}

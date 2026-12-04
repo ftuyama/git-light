@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Git Light uygulama simgesi"
+  },
+  "nav": {
+    "screenshots": "Ekran görüntüleri",
+    "compare": "Karşılaştır",
+    "download": "İndir",
+    "faq": "SSS",
+    "github": "GitHub",
+    "language": "Dil"
+  },
+  "hint": {
+    "message": "Bu sayfa ayrıca {language} dilinde mevcut.",
+    "view": "{language} dilinde görüntüle",
+    "close": "Dil önerisini kapat"
+  },
+  "seo": {
+    "title": "Git Light — Commit grafiği olan ücretsiz açık kaynak masaüstü Git istemcisi",
+    "description": "Git Light; macOS, Windows ve Linux için commit grafiği, dal kenar çubuğu, çalışma ağacı, etkileşimli rebase ve gerçek yerel Git işlemleri sunan ücretsiz, açık kaynak bir masaüstü Git istemcisidir. GitKraken ve Sourcetree'ye hafif bir alternatif.",
+    "keywords": "Git istemcisi, masaüstü Git GUI, commit grafiği, Git geçmişi görüntüleyici, Tauri Git uygulaması, açık kaynak Git istemcisi, macOS Git istemcisi, GitKraken alternatifi, Sourcetree alternatifi, etkileşimli rebase, dal yöneticisi",
+    "ogTitle": "Git Light — Ücretsiz açık kaynak masaüstü Git istemcisi",
+    "ogDescription": "Git geçmişinizi görmenin daha hafif bir yolu. Commit grafiği, dal kenar çubuğu, çalışma ağacı ve gerçek yerel Git işlemleri — Tauri 2, Vue 3, TypeScript ve Rust ile geliştirildi.",
+    "twitterDescription": "Commit grafiği, dal kenar çubuğu, çalışma ağacı ve gerçek yerel Git işlemleri. Açık kaynak ve ücretsiz.",
+    "imageAlt": "Git Light, depo sekmeleri, commit grafiği, dal kenar çubuğu ve çalışma ağacıyla AwesomeShop deposunu gösteriyor",
+    "pageDescription": "Commit grafiği, dal kenar çubuğu, çalışma ağacı ve gerçek yerel Git işlemleriyle macOS, Windows ve Linux için ücretsiz masaüstü Git istemcisi.",
+    "softwareDescription": "Commit grafiği, dal kenar çubuğu, çalışma ağacı, etkileşimli rebase ve yerel Git CLI üzerinden gerçek yerel Git işlemleri sunan masaüstü Git istemcisi.",
+    "featureList": [
+      "Sanalize edilmiş SVG şeritleriyle commit grafiği",
+      "URL'den klonlama, yeni depo başlatma ve klasör keşfi",
+      "Takma adlar, kapatılanı yeniden açma ve klavye gezinmesiyle çoklu depo sekmeleri",
+      "Gruplanmış klasörler, toplu silme ve sürükle-bırak ile birleştirme/rebase sunan dal kenar çubuğu",
+      "Hunk başına hazırlama ile çalışma ağacı",
+      "Yakınlaştırma ve lightbox ile metin farkları ve görsel önizlemeleri",
+      "Çalıştırılan komutlarla Git çıktı günlüğü",
+      "Özelleştirilebilir klavye kısayolları",
+      "Yapılandırılabilir aralıkta otomatik fetch",
+      "Dosya geçmişiyle blame katmanı",
+      "Etkileşimli rebase",
+      "Fetch, pull, push ve senkronizasyon",
+      "Depo kökünde gömülü terminal (⌘J)",
+      "Temel ve Gelişmiş arayüz modları",
+      "Arayüz İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce ve Vietnamca dillerinde kullanılabilir."
+    ],
+    "faq": [
+      {
+        "q": "Git Light gerçekten ücretsiz mi?",
+        "a": "Evet. MIT lisanslı, ücretli katman yok, deneme yok, reklam yok, özellik kilidi yok. Bu sayfada listelenen tüm özellikler ücretsiz sürümde mevcuttur."
+      },
+      {
+        "q": "GitHub, GitLab veya Bitbucket hesabına ihtiyacım var mı?",
+        "a": "Hayır. Oturum açma, lisans anahtarı ve telemetri yok. Git Light diskteki herhangi bir depoyla ve kendi Git'inizin HTTPS veya SSH üzerinden zaten yapılandırılmış olduğu herhangi bir uzak depoyla çalışır."
+      },
+      {
+        "q": "Çevrimdışı çalışır mı?",
+        "a": "Evet. Geçmişe göz atma, commit grafiği, hazırlama, farklar, commit'ler, dallar, birleştirmeler, rebase'ler ve stash'ler tamamen yerel işlemlerdir. Yalnızca fetch, pull, push ve klonlama ağ erişimi gerektirir."
+      },
+      {
+        "q": "Kendi Git kurulumuyla mı geliyor?",
+        "a": "Hayır — sisteminizdeki <code>git</code> ikili dosyasını çalıştırır; böylece mevcut yapılandırmanız, takma adlarınız, kimlik bilgisi yardımcınız, SSH anahtarlarınız, kancalarınız ve <code>.gitignore</code> davranışı değişmeden geçerli olur."
+      },
+      {
+        "q": "Mevcut depolarımı kullanabilir miyim?",
+        "a": "Evet. Bir <code>.git</code> dizini içeren herhangi bir klasörü açın (veya yeni bir tane klonlayın / başlatın). Git Light tescilli bir dizin eklemez ve deponuza ek dosya yazmaz."
+      },
+      {
+        "q": "Apple Silicon ve Intel Mac'lerde çalışır mı?",
+        "a": "Apple Silicon (arm64) tamamen desteklenir. Intel Mac'ler mevcut derlemeler tarafından desteklenmez — sürüm hattı yalnızca <code>aarch64</code> <code>.dmg</code> üretir. Windows x64 ve Linux x86_64 derlemeleri de mevcuttur."
+      },
+      {
+        "q": "macOS uygulamanın hasarlı olduğunu söylüyor veya Çöp Kutusu'na taşıyor.",
+        "a": "Bu, bozuk bir indirme değil, Gatekeeper'ın geçici (ad-hoc) imzaya tepkisidir — <a href=\"#install\">macOS kurulum notuna</a> bakın."
+      },
+      {
+        "q": "Hangi diller destekleniyor?",
+        "a": "İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce ve Vietnamca. Arayüz işletim sistemi dilinizi takip eder ve Ayarlar'dan değiştirilebilir. Bu web sitesi de aynı on beş dilde kullanılabilir."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Açık kaynak · Tauri masaüstü uygulaması",
+    "title": "Git Light — <span>Git geçmişinizi görmenin</span> daha hafif yolu",
+    "subtitle": "macOS, Windows ve Linux için ücretsiz, açık kaynak masaüstü Git istemcisi. Commit geçmişine hızlı bir grafikte göz atın, dalları yönetin, değişiklikleri hazırlayın ve yerel depolara karşı gerçek Git komutları çalıştırın — hesap gerekmez.",
+    "download": "İndir",
+    "viewGithub": "GitHub'da Görüntüle",
+    "getStarted": "Başla",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light, depo sekmeleri, commit grafiği, dal kenar çubuğu, çalışma ağacı ve yeniden boyutlandırılabilir üç panelli düzeniyle AwesomeShop deposunu gösteriyor"
+  },
+  "screenshots": {
+    "eyebrow": "Ekran görüntüleri",
+    "title": "Tüm yüzeyler bir bakışta",
+    "subtitle": "Fark görüntüleyici, arama, komut paleti ve görünüm — README'deki aynı ekran görüntüleri."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Fark görüntüleyici",
+      "body": "Sözdizimi vurgulama, blame ve hunk başına hazırlama/atma ile birleşik veya bölünmüş farklar.",
+      "alt": "Sözdizimi vurgulama ve hunk başına hazırlama içeren fark görüntüleyici"
+    },
+    "search": {
+      "title": "Arama",
+      "body": "Commit'leri, dosyaları ve dalları tek bir katmanda arayın.",
+      "alt": "Eşleşen dosyaları listeleyen arama katmanı"
+    },
+    "palette": {
+      "title": "Komut paleti",
+      "body": "⌘K ile fetch, pull, push, stash, merge, rebase ve daha fazlasını çalıştırın.",
+      "alt": "Git komutlarını listeleyen komut paleti"
+    },
+    "settings": {
+      "title": "Görünüm ve temalar",
+      "body": "Yerleşik açık ve koyu paletler, ayrıca kendi renklerinizle özel bir palet.",
+      "alt": "Renk paletleri ızgarasıyla görünüm tercihleri"
+    },
+    "lightbox": {
+      "open": "Ekran görüntüsünü genişlet",
+      "close": "Ekran görüntüsünü kapat",
+      "label": "Ekran görüntüsü önizlemesi"
+    }
+  },
+  "compare": {
+    "eyebrow": "Neden Git Light?",
+    "title": "Aynı iş akışı, fazlalık olmadan",
+    "subtitle": "Temel Git özelliklerinde eşit — ücretsiz, açık kaynak ve hafif.",
+    "note": "* GitHub Desktop açık kaynaklıdır ancak GitHub odaklıdır. ** Resmi Linux derlemesi yok.",
+    "rows": [
+      {
+        "label": "Ücretsiz + açık kaynak (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ ücretsiz, ❌ kapalı"
+      },
+      {
+        "label": "Hesap gerekmez",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Commit grafiği + dallar + hazırlama",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Birleştirme / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "kısmi",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Hunk hazırlama + çakışma düzenleyici",
+        "gitkraken": "✅",
+        "githubDesktop": "kısmi",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Etkileşimli rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Geri al / yinele + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "kısmi",
+        "sourcetree": "kısmi"
+      },
+      {
+        "label": "Görsel farkları + blame + dosya geçmişi",
+        "gitkraken": "✅",
+        "githubDesktop": "kısmi",
+        "sourcetree": "kısmi"
+      },
+      {
+        "label": "Çoklu depo sekmeleri",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Komut paleti + özel kısayollar",
+        "gitkraken": "kısmi",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Hafif, çevrimdışı öncelikli",
+        "gitkraken": "❌ ağır",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ ağır"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Kaputun altında",
+    "title": "Modern araçlarla geliştirildi",
+    "subtitle": "Tauri 2 masaüstü kabuğu, Vue 3 oluşturucu ve tipli bir Git komut katmanı."
+  },
+  "install": {
+    "eyebrow": "Uygulamayı edinin",
+    "title": "Git Light'ı İndirin",
+    "subtitle": "macOS, Windows ve Linux için ücretsiz masaüstü uygulaması — açık kaynak, hesap gerekmez.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı!",
+    "copyAria": "Kurulum komutunu kopyala",
+    "note": "Tek komutla kolay kurulum — Gatekeeper istemi yok.",
+    "guideTitle": "Kurulum kılavuzu",
+    "mac": {
+      "label": "macOS için indir",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Önerilen:</strong> Terminal'de yukarıdaki tek satırlık komutu çalıştırın — Gatekeeper istemi olmadan Applications'a kurulur. Güncellemek için yeniden çalıştırın.",
+      "step2": "Veya yukarıdan <strong>.dmg</strong> dosyasını indirin (Apple Silicon), açın ve <strong>Git Light</strong>'ı <strong>Applications</strong> klasörüne sürükleyin.",
+      "step3": "Uygulamayı başlatın — ardından güncel kalmak için istediğiniz zaman <strong>Git Light → Güncellemeleri Kontrol Et…</strong> seçeneğini kullanın."
+    },
+    "windows": {
+      "label": "Windows için indir",
+      "sub": ".exe yükleyici",
+      "step1": "Yukarıdan <strong>.exe yükleyicisini</strong> indirin.",
+      "step2": "Çalıştırın ve kurulum sihirbazını izleyin.",
+      "step3": "Başlat menüsünden başlatın — ardından güncel kalmak için istediğiniz zaman <strong>Git Light → Güncellemeleri Kontrol Et…</strong> seçeneğini kullanın."
+    },
+    "linux": {
+      "label": "Linux için indir",
+      "sub": ".AppImage · .deb",
+      "step1": "Yukarıdan <strong>.AppImage</strong> veya <strong>.deb</strong> dosyasını indirin.",
+      "step2": "AppImage: <code>chmod +x *.AppImage</code> ile çalıştırılabilir yapın ve çalıştırın. Deb: <code>sudo apt install ./git-light_*.deb</code> ile kurun.",
+      "step3": "Uygulamayı başlatın — ardından güncel kalmak için istediğiniz zaman <strong>Git Light → Güncellemeleri Kontrol Et…</strong> seçeneğini kullanın."
+    },
+    "gatekeeper": {
+      "summary": "macOS “Çöp Kutusu'na taşı” diyor veya açmayı reddediyor mu?",
+      "p1": "Tarayıcılar indirilen dosyalara karantina bayrağı ekler; macOS bunu Apple Developer ID'si olmayan uygulamalar için engeller. İndirmenizde bir sorun yok:",
+      "p2": "<strong>En kolay çözüm:</strong> bunun yerine tek satırlık kurulum komutunu çalıştırın — indirmeleri karantina bayrağını tamamen atlar. <code>.dmg</code> dosyasından zaten kurduysanız, Terminal'de bir kez çalıştırın:"
+    },
+    "allReleases": {
+      "title": "Tüm sürümler",
+      "body": "Geçmiş sürümler, sağlama toplamları ve platforma özel yükleyiciler (.dmg, .exe, .msi, .AppImage, .deb, .rpm) <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases sayfasında</strong></a> bulunur."
+    },
+    "source": {
+      "title": "Kaynaktan derle",
+      "comment": "Klonla ve çalıştır"
+    }
+  },
+  "faq": {
+    "eyebrow": "SSS",
+    "title": "Sıkça sorulan sorular",
+    "subtitle": "Git Light hakkında hızlı yanıtlar."
+  },
+  "footer": {
+    "license": "MIT Lisansı",
+    "builtBy": "Geliştiren",
+    "sponsor": "Ko-fi'da Sponsor Ol"
+  }
+}

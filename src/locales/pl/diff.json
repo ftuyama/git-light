@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Zamknij plik",
+    "diffView": "Widok diff",
+    "blameView": "Widok blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Diff ujednolicony",
+    "split": "Diff dzielony",
+    "ignoreWhitespace": "Ignoruj spacje na początku i końcu",
+    "wordWrap": "Zawijanie wierszy",
+    "loading": "Ładowanie diffu…",
+    "tooLarge": "Plik jest za duży, aby pokazać diff w interfejsie.",
+    "binary": "Plik binarny — brak diffu tekstowego."
+  },
+  "stage": {
+    "stage": "Dodaj do stagingu",
+    "unstage": "Usuń ze stagingu",
+    "stageHunk": "Dodaj hunk do stagingu",
+    "unstageHunk": "Usuń hunk ze stagingu",
+    "stageLine": "Dodaj wiersz do stagingu",
+    "unstageLine": "Usuń wiersz ze stagingu"
+  },
+  "discard": {
+    "discardHunk": "Odrzuć hunk",
+    "discardLine": "Odrzuć wiersz"
+  },
+  "blame": {
+    "loading": "Ładowanie blame…",
+    "empty": "Brak informacji blame dla tego pliku.",
+    "wordWrap": "Zawijanie wierszy",
+    "wordWrapAria": "Zawijanie wierszy w widoku blame"
+  },
+  "history": {
+    "title": "Historia pliku",
+    "loading": "Ładowanie historii…",
+    "empty": "Nie znaleziono commitów dla tego pliku."
+  },
+  "image": {
+    "loading": "Ładowanie podglądu obrazu…",
+    "failed": "Nie udało się wczytać podglądu obrazu.",
+    "tooLarge": "Obraz jest za duży, aby pokazać podgląd w interfejsie.",
+    "unavailable": "Podgląd obrazu nie jest dostępny dla tej zmiany.",
+    "added": "Dodano",
+    "before": "Przed",
+    "after": "Po",
+    "deleted": "Usunięto",
+    "beforeAlt": "Przed: {path}",
+    "afterAlt": "Po: {path}",
+    "noPrevious": "Brak poprzedniej wersji (plik dodany).",
+    "noCurrent": "Brak bieżącej wersji (plik usunięty).",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
+    "resetZoom": "Przywróć powiększenie",
+    "collapse": "Zwiń",
+    "backToSideBySide": "Wróć do widoku obok siebie",
+    "expand": "Kliknij, aby rozwinąć",
+    "hint": "Przewiń, aby powiększyć · przeciągnij, aby przesunąć · kliknij dwukrotnie, aby przełączyć · Esc, aby zwinąć"
+  },
+  "toast": {
+    "commitFilesFailed": "Nie udało się wczytać plików commita: {detail}",
+    "compareFailed": "Nie udało się porównać commitów: {detail}",
+    "diffFailed": "Nie udało się wczytać diffu: {detail}",
+    "blameFailed": "Nie udało się wczytać blame: {detail}",
+    "historyFailed": "Nie udało się wczytać historii pliku: {detail}",
+    "conflictFailed": "Nie udało się wczytać konfliktu: {detail}"
+  }
+}

@@ -17,6 +17,12 @@ matters more than a "nicer" individual translation.
 | `ja` | 日本語 (Japanese) | No plural forms: count messages use a **single** form. |
 | `it` | Italiano | Also used for `it-*` (it-CH, …) at detection time. Two plural forms. |
 | `ko` | 한국어 (Korean) | No plural forms: count messages use a **single** form. |
+| `ru` | Русский (Russian) | Also used for `ru-*`. **Three** plural forms (one / few / many). |
+| `tr` | Türkçe (Turkish) | Also used for `tr-*`. No plural forms: **single** form. |
+| `pl` | Polski (Polish) | Also used for `pl-*`. **Three** plural forms (one / few / many). |
+| `nl` | Nederlands (Dutch) | Also used for `nl-*` (nl-BE, …). Two plural forms. |
+| `id` | Bahasa Indonesia (Indonesian) | Also used for `id-*`. No plural forms: **single** form. |
+| `vi` | Tiếng Việt (Vietnamese) | Also used for `vi-*`. No plural forms: **single** form. |
 
 Adding a locale: create `src/locales/<code>/` with the same 13 domain files,
 add the code to `APP_LOCALES` in `src/lib/locales.ts`, add the native label to
@@ -74,57 +80,57 @@ file, never in `common.json` as a one-off.
 
 ## Terminology
 
-| English | pt-BR | zh-CN | es | fr | de | ja | it | ko |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| repository | repositório | 仓库 | repositorio | dépôt | Repository | リポジトリ | repository | 리포지토리 |
-| branch | branch | 分支 | rama | branche | Branch | ブランチ | branch | 브랜치 |
-| remote | remoto | 远程 | remoto | distant | Remote | リモート | remoto | 리모트 |
-| remote-tracking branch | branch de rastreamento remoto | 远程跟踪分支 | rama de seguimiento remoto | branche de suivi distant | Remote-Tracking-Branch | リモート追跡ブランチ | branch di tracciamento remoto | 리모트 추적 브랜치 |
-| tag | tag | 标签 | etiqueta | étiquette | Tag | タグ | tag | 태그 |
-| commit | commit | 提交 | commit | commit | Commit | コミット | commit | 커밋 |
-| commit message | mensagem do commit | 提交信息 | mensaje del commit | message de commit | Commit-Nachricht | コミットメッセージ | messaggio del commit | 커밋 메시지 |
-| author | autor | 作者 | autor | auteur | Autor | 作成者 | autore | 작성자 |
-| committer | autor do commit | 提交者 | autor del commit | auteur du commit | Committer | コミッター | committer | 커미터 |
-| stash | stash | 贮藏 | stash | remisage | Stash | スタッシュ | stash | 스태시 |
-| worktree | worktree | 工作树 | worktree | worktree | Worktree | ワークツリー | worktree | 워크트리 |
-| working tree | árvore de trabalho | 工作区 | árbol de trabajo | arbre de travail | Arbeitsbaum | 作業ツリー | albero di lavoro | 작업 트리 |
-| staging area / index | área de staging | 暂存区 | área de preparación | zone d'index | Index | ステージングエリア | area di staging | 스테이징 영역 |
-| staged changes | alterações preparadas | 已暂存的更改 | cambios preparados | modifications indexées | gestagte Änderungen | ステージ済みの変更 | modifiche in staging | 스테이징된 변경 사항 |
-| unstaged changes | alterações não preparadas | 未暂存的更改 | cambios sin preparar | modifications non indexées | nicht gestagte Änderungen | 未ステージの変更 | modifiche non in staging | 스테이징되지 않은 변경 사항 |
-| discard changes | descartar alterações | 丢弃更改 | descartar cambios | annuler les modifications | Änderungen verwerfen | 変更を破棄 | annulla modifiche | 변경 사항 버리기 |
-| hunk | trecho | 代码块 | fragmento | bloc | Hunk | ハンク | hunk | 헌크 |
-| diff | diff | 差异 | diferencias | différences | Diff | 差分 | diff | diff |
-| blame | blame | 追溯 | blame | blame | Blame | blame | blame | blame |
-| file history | histórico do arquivo | 文件历史 | historial del archivo | historique du fichier | Dateiverlauf | ファイル履歴 | cronologia del file | 파일 기록 |
-| merge | merge | 合并 | fusión | fusion | Merge | マージ | merge | 병합 |
-| merge conflict | conflito de merge | 合并冲突 | conflicto de fusión | conflit de fusion | Merge-Konflikt | マージ競合 | conflitto di merge | 병합 충돌 |
-| resolve conflict | resolver conflito | 解决冲突 | resolver conflicto | résoudre le conflit | Konflikt lösen | 競合を解決 | risolvi conflitto | 충돌 해결 |
-| rebase | rebase | 变基 | rebase | rebasage | Rebase | リベース | rebase | 리베이스 |
-| cherry-pick | cherry-pick | 拣选 | cherry-pick | cherry-pick | Cherry-Pick | チェリーピック | cherry-pick | 체리픽 |
-| fast-forward | fast-forward | 快进 | avance rápido | avance rapide | Fast-Forward | ファストフォワード | fast-forward | 빨리 감기 |
-| pull | pull | 拉取 | pull | pull | Pull | プル | pull | 풀 |
-| push | push | 推送 | push | push | Push | プッシュ | push | 푸시 |
-| fetch | fetch | 获取 | fetch | fetch | Fetch | フェッチ | fetch | 페치 |
-| upstream | upstream | 上游 | upstream | upstream | Upstream | 上流 | upstream | 업스트림 |
-| detached HEAD | HEAD destacado | 分离的 HEAD | HEAD separado | HEAD détaché | Detached HEAD | デタッチド HEAD | HEAD separato | 분리된 HEAD |
-| checkout | checkout | 检出 | checkout | checkout | Checkout | チェックアウト | checkout | 체크아웃 |
-| revert | reverter | 还原 | revertir | annuler | Revert | 打ち消し | revert | 되돌리기 |
-| reset | reset | 重置 | reset | reset | Reset | リセット | reset | 리셋 |
-| amend | emendar | 修补 | enmendar | amender | Amend | 修正 | amend | 수정 |
-| squash | squash | 压缩 | squash | squash | Squash | スカッシュ | squash | 스쿼시 |
-| sign-off | sign-off | 署名 | sign-off | sign-off | Sign-off | サインオフ | sign-off | 사인오프 |
-| commit signing | assinatura de commit | 提交签名 | firma de commits | signature des commits | Commit-Signierung | コミット署名 | firma dei commit | 커밋 서명 |
-| submodule | submódulo | 子模块 | submódulo | sous-module | Submodul | サブモジュール | sottomodulo | 서브모듈 |
-| reflog | reflog | 引用日志 | reflog | reflog | Reflog | reflog | reflog | reflog |
-| bare repository | repositório bare | 裸仓库 | repositorio bare | dépôt nu | Bare-Repository | ベアリポジトリ | repository bare | 베어 리포지토리 |
-| ignore whitespace | ignorar espaços em branco | 忽略空白 | ignorar espacios en blanco | ignorer les espaces blancs | Leerraum ignorieren | 空白を無視 | ignora spazi bianchi | 공백 무시 |
-| word wrap | quebra de linha automática | 自动换行 | ajuste de línea | retour à la ligne automatique | Zeilenumbruch | 折り返し | a capo automatico | 자동 줄바꿈 |
-| sidebar | barra lateral | 侧边栏 | barra lateral | barre latérale | Seitenleiste | サイドバー | barra laterale | 사이드바 |
-| tab | aba | 标签页 | pestaña | onglet | Tab | タブ | scheda | 탭 |
-| toast | notificação | 通知 | notificación | notification | Benachrichtigung | 通知 | notifica | 알림 |
-| shortcut / keybinding | atalho | 快捷键 | atajo | raccourci | Tastenkürzel | ショートカット | scorciatoia | 단축키 |
-| command palette | paleta de comandos | 命令面板 | paleta de comandos | palette de commandes | Befehlspalette | コマンドパレット | palette dei comandi | 명령 팔레트 |
-| undo / redo | desfazer / refazer | 撤销 / 重做 | deshacer / rehacer | annuler / rétablir | Rückgängig / Wiederholen | 元に戻す / やり直す | annulla / ripeti | 실행 취소 / 다시 실행 |
+| English | pt-BR | zh-CN | es | fr | de | ja | it | ko | ru | tr | pl | nl | id | vi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| repository | repositório | 仓库 | repositorio | dépôt | Repository | リポジトリ | repository | 리포지토리 | репозиторий | depo | repozytorium | repository | repositori | kho lưu trữ |
+| branch | branch | 分支 | rama | branche | Branch | ブランチ | branch | 브랜치 | ветка | dal | gałąź | branch | cabang | nhánh |
+| remote | remoto | 远程 | remoto | distant | Remote | リモート | remoto | 리모트 | удалённый | uzak | zdalny | remote | remote | remote |
+| remote-tracking branch | branch de rastreamento remoto | 远程跟踪分支 | rama de seguimiento remoto | branche de suivi distant | Remote-Tracking-Branch | リモート追跡ブランチ | branch di tracciamento remoto | 리모트 추적 브랜치 | удалённая отслеживаемая ветка | uzak izleme dalı | zdalna gałąź śledząca | remote-tracking branch | cabang pelacak remote | nhánh theo dõi remote |
+| tag | tag | 标签 | etiqueta | étiquette | Tag | タグ | tag | 태그 | тег | etiket | tag | tag | tag | thẻ |
+| commit | commit | 提交 | commit | commit | Commit | コミット | commit | 커밋 | коммит | commit | commit | commit | commit | commit |
+| commit message | mensagem do commit | 提交信息 | mensaje del commit | message de commit | Commit-Nachricht | コミットメッセージ | messaggio del commit | 커밋 메시지 | сообщение коммита | commit mesajı | wiadomość commita | commitbericht | pesan commit | thông điệp commit |
+| author | autor | 作者 | autor | auteur | Autor | 作成者 | autore | 작성자 | автор | yazar | autor | auteur | penulis | tác giả |
+| committer | autor do commit | 提交者 | autor del commit | auteur du commit | Committer | コミッター | committer | 커미터 | коммиттер | commit eden | zatwierdzający | committer | committer | người commit |
+| stash | stash | 贮藏 | stash | remisage | Stash | スタッシュ | stash | 스태시 | stash | stash | stash | stash | stash | stash |
+| worktree | worktree | 工作树 | worktree | worktree | Worktree | ワークツリー | worktree | 워크트리 | worktree | worktree | worktree | worktree | worktree | worktree |
+| working tree | árvore de trabalho | 工作区 | árbol de trabajo | arbre de travail | Arbeitsbaum | 作業ツリー | albero di lavoro | 작업 트리 | рабочее дерево | çalışma ağacı | drzewo robocze | werkboom | working tree | cây làm việc |
+| staging area / index | área de staging | 暂存区 | área de preparación | zone d'index | Index | ステージングエリア | area di staging | 스테이징 영역 | область подготовки / индекс | hazırlık alanı / dizin | obszar przygotowania / indeks | staginggebied / index | area staging / indeks | vùng staging / chỉ mục |
+| staged changes | alterações preparadas | 已暂存的更改 | cambios preparados | modifications indexées | gestagte Änderungen | ステージ済みの変更 | modifiche in staging | 스테이징된 변경 사항 | подготовленные изменения | hazırlanan değişiklikler | zmiany przygotowane | gestagede wijzigingen | perubahan ter-stage | thay đổi đã stage |
+| unstaged changes | alterações não preparadas | 未暂存的更改 | cambios sin preparar | modifications non indexées | nicht gestagte Änderungen | 未ステージの変更 | modifiche non in staging | 스테이징되지 않은 변경 사항 | неподготовленные изменения | hazırlanmamış değişiklikler | zmiany nieprzygotowane | niet-gestagede wijzigingen | perubahan belum di-stage | thay đổi chưa stage |
+| discard changes | descartar alterações | 丢弃更改 | descartar cambios | annuler les modifications | Änderungen verwerfen | 変更を破棄 | annulla modifiche | 변경 사항 버리기 | отменить изменения | değişiklikleri at | odrzuć zmiany | wijzigingen verwerpen | buang perubahan | hủy thay đổi |
+| hunk | trecho | 代码块 | fragmento | bloc | Hunk | ハンク | hunk | 헌크 | фрагмент | parça | fragment | hunk | hunk | đoạn |
+| diff | diff | 差异 | diferencias | différences | Diff | 差分 | diff | diff | diff | fark | diff | diff | diff | diff |
+| blame | blame | 追溯 | blame | blame | Blame | blame | blame | blame | blame | blame | blame | blame | blame | blame |
+| file history | histórico do arquivo | 文件历史 | historial del archivo | historique du fichier | Dateiverlauf | ファイル履歴 | cronologia del file | 파일 기록 | история файла | dosya geçmişi | historia pliku | bestandsgeschiedenis | riwayat file | lịch sử tệp |
+| merge | merge | 合并 | fusión | fusion | Merge | マージ | merge | 병합 | слияние | birleştirme | scalenie | merge | merge | hợp nhất |
+| merge conflict | conflito de merge | 合并冲突 | conflicto de fusión | conflit de fusion | Merge-Konflikt | マージ競合 | conflitto di merge | 병합 충돌 | конфликт слияния | birleştirme çakışması | konflikt scalenia | mergeconflict | konflik merge | xung đột hợp nhất |
+| resolve conflict | resolver conflito | 解决冲突 | resolver conflicto | résoudre le conflit | Konflikt lösen | 競合を解決 | risolvi conflitto | 충돌 해결 | разрешить конфликт | çakışmayı çöz | rozwiąż konflikt | conflict oplossen | selesaikan konflik | giải quyết xung đột |
+| rebase | rebase | 变基 | rebase | rebasage | Rebase | リベース | rebase | 리베이스 | rebase | rebase | rebase | rebase | rebase | rebase |
+| cherry-pick | cherry-pick | 拣选 | cherry-pick | cherry-pick | Cherry-Pick | チェリーピック | cherry-pick | 체리픽 | cherry-pick | cherry-pick | cherry-pick | cherry-pick | cherry-pick | cherry-pick |
+| fast-forward | fast-forward | 快进 | avance rápido | avance rapide | Fast-Forward | ファストフォワード | fast-forward | 빨리 감기 | fast-forward | ileri sarma | fast-forward | fast-forward | fast-forward | fast-forward |
+| pull | pull | 拉取 | pull | pull | Pull | プル | pull | 풀 | pull | pull | pull | pull | pull | pull |
+| push | push | 推送 | push | push | Push | プッシュ | push | 푸시 | push | push | push | push | push | push |
+| fetch | fetch | 获取 | fetch | fetch | Fetch | フェッチ | fetch | 페치 | fetch | fetch | fetch | fetch | fetch | fetch |
+| upstream | upstream | 上游 | upstream | upstream | Upstream | 上流 | upstream | 업스트림 | upstream | upstream | upstream | upstream | upstream | upstream |
+| detached HEAD | HEAD destacado | 分离的 HEAD | HEAD separado | HEAD détaché | Detached HEAD | デタッチド HEAD | HEAD separato | 분리된 HEAD | отсоединённый HEAD | ayrık HEAD | odłączony HEAD | detached HEAD | HEAD terlepas | HEAD tách rời |
+| checkout | checkout | 检出 | checkout | checkout | Checkout | チェックアウト | checkout | 체크아웃 | checkout | checkout | checkout | checkout | checkout | checkout |
+| revert | reverter | 还原 | revertir | annuler | Revert | 打ち消し | revert | 되돌리기 | отменить | geri al | cofnij | terugdraaien | kembalikan | hoàn tác |
+| reset | reset | 重置 | reset | reset | Reset | リセット | reset | 리셋 | reset | sıfırla | reset | reset | reset | reset |
+| amend | emendar | 修补 | enmendar | amender | Amend | 修正 | amend | 수정 | исправить | değiştir | popraw | amenderen | amandemen | sửa đổi |
+| squash | squash | 压缩 | squash | squash | Squash | スカッシュ | squash | 스쿼시 | squash | squash | squash | squash | squash | squash |
+| sign-off | sign-off | 署名 | sign-off | sign-off | Sign-off | サインオフ | sign-off | 사인오프 | sign-off | sign-off | sign-off | sign-off | sign-off | sign-off |
+| commit signing | assinatura de commit | 提交签名 | firma de commits | signature des commits | Commit-Signierung | コミット署名 | firma dei commit | 커밋 서명 | подпись коммитов | commit imzalama | podpisywanie commitów | commitondertekening | penandatanganan commit | ký commit |
+| submodule | submódulo | 子模块 | submódulo | sous-module | Submodul | サブモジュール | sottomodulo | 서브모듈 | подмодуль | alt modül | podmoduł | submodule | submodul | mô-đun con |
+| reflog | reflog | 引用日志 | reflog | reflog | Reflog | reflog | reflog | reflog | reflog | reflog | reflog | reflog | reflog | reflog |
+| bare repository | repositório bare | 裸仓库 | repositorio bare | dépôt nu | Bare-Repository | ベアリポジトリ | repository bare | 베어 리포지토리 | bare-репозиторий | bare depo | repozytorium bare | bare repository | repositori bare | kho lưu trữ bare |
+| ignore whitespace | ignorar espaços em branco | 忽略空白 | ignorar espacios en blanco | ignorer les espaces blancs | Leerraum ignorieren | 空白を無視 | ignora spazi bianchi | 공백 무시 | игнорировать пробелы | boşlukları yok say | ignoruj białe znaki | witruimte negeren | abaikan spasi | bỏ qua khoảng trắng |
+| word wrap | quebra de linha automática | 自动换行 | ajuste de línea | retour à la ligne automatique | Zeilenumbruch | 折り返し | a capo automatico | 자동 줄바꿈 | перенос строк | sözcük kaydırma | zawijanie wierszy | woordafbreking | bungkus kata | ngắt dòng |
+| sidebar | barra lateral | 侧边栏 | barra lateral | barre latérale | Seitenleiste | サイドバー | barra laterale | 사이드바 | боковая панель | kenar çubuğu | pasek boczny | zijbalk | bilah sisi | thanh bên |
+| tab | aba | 标签页 | pestaña | onglet | Tab | タブ | scheda | 탭 | вкладка | sekme | karta | tabblad | tab | thẻ |
+| toast | notificação | 通知 | notificación | notification | Benachrichtigung | 通知 | notifica | 알림 | уведомление | bildirim | powiadomienie | melding | notifikasi | thông báo |
+| shortcut / keybinding | atalho | 快捷键 | atajo | raccourci | Tastenkürzel | ショートカット | scorciatoia | 단축키 | сочетание клавиш | kısayol | skrót | sneltoets | pintasan | phím tắt |
+| command palette | paleta de comandos | 命令面板 | paleta de comandos | palette de commandes | Befehlspalette | コマンドパレット | palette dei comandi | 명령 팔레트 | палитра команд | komut paleti | paleta poleceń | opdrachtenpalet | palet perintah | bảng lệnh |
+| undo / redo | desfazer / refazer | 撤销 / 重做 | deshacer / rehacer | annuler / rétablir | Rückgängig / Wiederholen | 元に戻す / やり直す | annulla / ripeti | 실행 취소 / 다시 실행 | отменить / повторить | geri al / yinele | cofnij / ponów | ongedaan maken / opnieuw | urungkan / ulangi | hoàn tác / làm lại |
 
 ## Migration guard
 

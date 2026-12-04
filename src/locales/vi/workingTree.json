@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Tệp đã thay đổi",
+    "files": "Tệp",
+    "changes": "Thay đổi ({count})",
+    "staged": "Đã stage ({count})",
+    "conflicts": "Xung đột ({count})"
+  },
+  "actions": {
+    "discardAll": "Bỏ tất cả thay đổi",
+    "stageAll": "Stage tất cả",
+    "unstageAll": "Bỏ stage tất cả",
+    "stageSelected": "Stage mục đã chọn ({count})",
+    "unstageSelected": "Bỏ stage mục đã chọn ({count})",
+    "discardSelected": "Bỏ mục đã chọn ({count})",
+    "stage": "Stage",
+    "unstage": "Bỏ stage",
+    "discard": "Bỏ thay đổi",
+    "clearSelection": "Bỏ chọn",
+    "selectedCount": "Đã chọn {count}"
+  },
+  "state": {
+    "loadingFiles": "Đang tải tệp…",
+    "noFilesInCommit": "Không có tệp nào thay đổi trong commit này",
+    "noChangesBetweenCommits": "Không có thay đổi tệp giữa các commit này",
+    "noUnstaged": "Không có thay đổi chưa stage",
+    "nothingStaged": "Stage tệp để commit"
+  },
+  "changes": {
+    "summary": "{count} tệp đã thay đổi trên {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP trên {branch}",
+    "wip": "WIP",
+    "close": "Đóng tệp của stash"
+  },
+  "commit": {
+    "summary": "Commit thay đổi cho {count} tệp",
+    "summaryAmend": "Amend thay đổi cho {count} tệp",
+    "summaryPlaceholder": "Tóm tắt commit",
+    "summaryPlaceholderAmend": "Tóm tắt commit (để trống sẽ giữ thông điệp trước)",
+    "summaryLimit": "Tối đa {count} ký tự",
+    "descriptionPlaceholder": "Mô tả",
+    "noCommitsToAmend": "Chưa có commit nào để amend",
+    "amend": "Amend commit trước",
+    "commitAndPush": "Commit & Push",
+    "amendAndPush": "Amend & Push",
+    "commitAndForcePush": "Commit & Force Push (với lease)",
+    "amendAndForcePush": "Amend & Force Push (với lease)",
+    "pushOptions": "Tùy chọn commit và push",
+    "shaCopied": "Đã sao chép SHA vào clipboard",
+    "mergeCommit": "Commit merge",
+    "parents": "Commit cha:"
+  },
+  "compare": {
+    "title": "Đang so sánh commit",
+    "filesChanged": "{count} tệp đã thay đổi",
+    "hint": "Shift+nhấp vào commit khác để so sánh",
+    "exit": "Thoát chế độ so sánh"
+  },
+  "fileHistory": {
+    "title": "Lịch sử tệp"
+  },
+  "fileMenu": {
+    "viewHistory": "Xem lịch sử tệp",
+    "revealInFinder": "Hiện trong Finder",
+    "copyPath": "Sao chép đường dẫn",
+    "pathCopied": "Đã sao chép đường dẫn vào clipboard",
+    "viewDiff": "Xem diff",
+    "restoreVersion": "Khôi phục tệp từ phiên bản này",
+    "useOurs": "Dùng Ours",
+    "useTheirs": "Dùng Theirs",
+    "markResolved": "Đánh dấu đã giải quyết",
+    "resolveConflict": "Giải quyết xung đột",
+    "stage": "Stage thay đổi",
+    "unstage": "Bỏ stage thay đổi",
+    "discard": "Bỏ thay đổi",
+    "ignore": "Bỏ qua",
+    "ignoreFile": "Bỏ qua '{name}'",
+    "ignoreFolder": "Mọi tệp trong '{folder}/'",
+    "ignoreExtension": "Mọi tệp có phần mở rộng '{extension}'",
+    "stashFile": "Stash tệp",
+    "fileBlame": "Blame tệp",
+    "openFile": "Mở tệp",
+    "createPatch": "Tạo patch…",
+    "deleteFile": "Xóa tệp",
+    "stageFile": "Stage tệp",
+    "unstageFile": "Bỏ stage tệp"
+  },
+  "view": {
+    "aria": "Chế độ xem danh sách tệp",
+    "path": "Đường dẫn",
+    "tree": "Dạng cây"
+  },
+  "status": {
+    "modified": "Đã sửa",
+    "added": "Đã thêm",
+    "deleted": "Đã xóa",
+    "renamed": "Đã đổi tên",
+    "conflicted": "Xung đột",
+    "copied": "Đã sao chép",
+    "ignored": "Bị bỏ qua"
+  }
+}

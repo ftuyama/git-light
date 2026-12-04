@@ -40,7 +40,7 @@
       "Fetch, pull, push e sincronização",
       "Terminal integrado na raiz do repositório (⌘J)",
       "Modos de interface Básico e Avançado",
-      "Interface em inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão e japonês"
+      "Interface em inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio e vietnamita"
     ],
     "faq": [
       {
@@ -73,7 +73,7 @@
       },
       {
         "q": "Quais idiomas são suportados?",
-        "a": "Inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão, japonês, italiano e coreano. A interface segue o idioma do sistema e pode ser alterada nas Configurações. Este site está disponível nos mesmos nove idiomas."
+        "a": "Inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio e vietnamita. A interface segue o idioma do sistema e pode ser alterada nas Configurações. Este site está disponível nos mesmos quinze idiomas."
       }
     ]
   },

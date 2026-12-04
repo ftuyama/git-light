@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "save": "Zapisz",
+    "delete": "Usuń",
+    "remove": "Usuń",
+    "rename": "Zmień nazwę",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "retry": "Ponów",
+    "refresh": "Odśwież",
+    "open": "Otwórz",
+    "apply": "Zastosuj",
+    "discard": "Odrzuć",
+    "confirm": "Potwierdź",
+    "create": "Utwórz",
+    "edit": "Edytuj",
+    "add": "Dodaj",
+    "select": "Wybierz",
+    "search": "Szukaj",
+    "clear": "Wyczyść",
+    "learnMore": "Dowiedz się więcej",
+    "showMore": "Pokaż więcej",
+    "showLess": "Pokaż mniej"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Data",
+    "message": "Wiadomość",
+    "path": "Ścieżka",
+    "branch": "Gałąź",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repozytorium",
+    "remote": "Zdalne repozytorium",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Wypisana w worktree {path}",
+    "changes": "Zmiany",
+    "conflict": "Konflikt",
+    "file": "Plik",
+    "yes": "Tak",
+    "no": "Nie"
+  },
+  "state": {
+    "loading": "Ładowanie…",
+    "empty": "Nie ma tu nic do pokazania",
+    "error": "Coś poszło nie tak",
+    "unknown": "Nieznane",
+    "upToDate": "Aktualne"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commity | {count} commitów",
+    "files": "{count} plik | {count} pliki | {count} plików",
+    "changes": "{count} zmiana | {count} zmiany | {count} zmian",
+    "conflicts": "{count} konflikt | {count} konflikty | {count} konfliktów",
+    "branches": "{count} gałąź | {count} gałęzie | {count} gałęzi"
+  }
+}

@@ -70,8 +70,9 @@ Notes:
 
 The UI ships in English (`en`), Brazilian Portuguese (`pt-BR`), Simplified
 Chinese (`zh-CN`), Spanish (`es`), French (`fr`), German (`de`), Japanese
-(`ja`), Italian (`it`) and Korean (`ko`) through `vue-i18n` in Composition API
-mode. The language is a normal
+(`ja`), Italian (`it`), Korean (`ko`), Russian (`ru`), Turkish (`tr`), Polish
+(`pl`), Dutch (`nl`), Indonesian (`id`) and Vietnamese (`vi`) through `vue-i18n`
+in Composition API mode. The language is a normal
 preference; when unset the app follows the OS locale (`plugin-os`), then the
 browser locale, then English.
 
@@ -96,7 +97,8 @@ to `APP_LOCALES` in `src/lib/locales.ts`, add its native label to
 add its `date-fns` locale to `DATE_FNS_LOCALES` in `src/lib/format.ts`, and add
 the language names to the `language` keywords in
 `src/features/settings/settingsSearch.ts`. Languages without plurals (ja,
-zh-CN) use a single form instead of `singular | plural`.
+ko, zh-CN, tr, id, vi) use a single form instead of `singular | plural`; Russian
+and Polish use three forms (`one | few | many`).
 
 ### Website
 

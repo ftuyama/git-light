@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Linkerzijbalk verbergen",
+    "searchPlaceholder": "Branches zoeken",
+    "noMatches": "Geen branches gevonden voor “{query}”",
+    "allHidden": "Alle panelen verborgen — klik met rechts om panelen te tonen"
+  },
+  "row": {
+    "dragHint": "Sleep naar een andere branch om samen te voegen of te rebasen",
+    "pin": "Branch vastzetten",
+    "unpin": "Branch losmaken"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Lokale branch check-outen",
+    "deleteRemote": "Remote branch verwijderen",
+    "createHere": "Branch hier aanmaken",
+    "setUpstream": "Upstream instellen",
+    "compareWithCurrent": "Vergelijken met huidige",
+    "pin": "Aan favorieten toevoegen",
+    "unpin": "Uit favorieten verwijderen",
+    "deleteInFolder": "Verwijder {count} branch in map \"{folder}\" | Verwijder {count} branches in map \"{folder}\"",
+    "noneToDelete": "Geen branches om te verwijderen"
+  },
+  "tags": {
+    "checkout": "Tag uitchecken",
+    "deleteTag": "Tag verwijderen",
+    "create": "Tag aanmaken"
+  },
+  "stashes": {
+    "pop": "Poppen",
+    "drop": "Verwijderen",
+    "summary": "op {branch} · {count} bestand | op {branch} · {count} bestanden"
+  },
+  "worktrees": {
+    "reveal": "Toon in Finder",
+    "remove": "Worktree verwijderen",
+    "add": "Worktree toevoegen"
+  },
+  "favorites": {
+    "empty": "Zet branches vast om ze hier te zien"
+  },
+  "integrate": {
+    "title": "Branches integreren",
+    "description": "Kies hoe je {source} met {target} integreert.",
+    "mergeTitle": "Samenvoegen in doel",
+    "mergeDescription": "{source} samenvoegen in {target}",
+    "mergeStrategy": "Mergestrategie",
+    "merge": "Samenvoegen met gekozen strategie",
+    "rebaseTitle": "Rebasen op doel",
+    "rebaseDescription": "{source} rebasen op {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Standaard",
+      "description": "Fast-forward indien mogelijk, anders een mergecommit aanmaken"
+    },
+    "ffOnly": {
+      "label": "Alleen fast-forward",
+      "description": "Weiger de merge tenzij een fast-forward mogelijk is"
+    },
+    "noFf": {
+      "label": "Geen fast-forward",
+      "description": "Altijd een mergecommit aanmaken"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Alle commits van de bronbranch samenvoegen tot één commit"
+    }
+  }
+}

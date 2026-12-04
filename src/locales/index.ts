@@ -134,6 +134,90 @@ import koShell from './ko/shell.json'
 import koShortcuts from './ko/shortcuts.json'
 import koWorkingTree from './ko/workingTree.json'
 
+import ruBranches from './ru/branches.json'
+import ruCommon from './ru/common.json'
+import ruConflicts from './ru/conflicts.json'
+import ruDiff from './ru/diff.json'
+import ruErrors from './ru/errors.json'
+import ruGraph from './ru/graph.json'
+import ruMenu from './ru/menu.json'
+import ruPalette from './ru/palette.json'
+import ruRebase from './ru/rebase.json'
+import ruSettings from './ru/settings.json'
+import ruShell from './ru/shell.json'
+import ruShortcuts from './ru/shortcuts.json'
+import ruWorkingTree from './ru/workingTree.json'
+
+import trBranches from './tr/branches.json'
+import trCommon from './tr/common.json'
+import trConflicts from './tr/conflicts.json'
+import trDiff from './tr/diff.json'
+import trErrors from './tr/errors.json'
+import trGraph from './tr/graph.json'
+import trMenu from './tr/menu.json'
+import trPalette from './tr/palette.json'
+import trRebase from './tr/rebase.json'
+import trSettings from './tr/settings.json'
+import trShell from './tr/shell.json'
+import trShortcuts from './tr/shortcuts.json'
+import trWorkingTree from './tr/workingTree.json'
+
+import plBranches from './pl/branches.json'
+import plCommon from './pl/common.json'
+import plConflicts from './pl/conflicts.json'
+import plDiff from './pl/diff.json'
+import plErrors from './pl/errors.json'
+import plGraph from './pl/graph.json'
+import plMenu from './pl/menu.json'
+import plPalette from './pl/palette.json'
+import plRebase from './pl/rebase.json'
+import plSettings from './pl/settings.json'
+import plShell from './pl/shell.json'
+import plShortcuts from './pl/shortcuts.json'
+import plWorkingTree from './pl/workingTree.json'
+
+import nlBranches from './nl/branches.json'
+import nlCommon from './nl/common.json'
+import nlConflicts from './nl/conflicts.json'
+import nlDiff from './nl/diff.json'
+import nlErrors from './nl/errors.json'
+import nlGraph from './nl/graph.json'
+import nlMenu from './nl/menu.json'
+import nlPalette from './nl/palette.json'
+import nlRebase from './nl/rebase.json'
+import nlSettings from './nl/settings.json'
+import nlShell from './nl/shell.json'
+import nlShortcuts from './nl/shortcuts.json'
+import nlWorkingTree from './nl/workingTree.json'
+
+import idBranches from './id/branches.json'
+import idCommon from './id/common.json'
+import idConflicts from './id/conflicts.json'
+import idDiff from './id/diff.json'
+import idErrors from './id/errors.json'
+import idGraph from './id/graph.json'
+import idMenu from './id/menu.json'
+import idPalette from './id/palette.json'
+import idRebase from './id/rebase.json'
+import idSettings from './id/settings.json'
+import idShell from './id/shell.json'
+import idShortcuts from './id/shortcuts.json'
+import idWorkingTree from './id/workingTree.json'
+
+import viBranches from './vi/branches.json'
+import viCommon from './vi/common.json'
+import viConflicts from './vi/conflicts.json'
+import viDiff from './vi/diff.json'
+import viErrors from './vi/errors.json'
+import viGraph from './vi/graph.json'
+import viMenu from './vi/menu.json'
+import viPalette from './vi/palette.json'
+import viRebase from './vi/rebase.json'
+import viSettings from './vi/settings.json'
+import viShell from './vi/shell.json'
+import viShortcuts from './vi/shortcuts.json'
+import viWorkingTree from './vi/workingTree.json'
+
 /**
  * Catalogs are split by feature domain so a change to the commit graph never
  * touches the settings file (and so parallel work stays conflict-free).
@@ -275,6 +359,96 @@ const messages = {
     menu: koMenu,
     shortcuts: koShortcuts,
     errors: koErrors,
+  },
+  ru: {
+    common: ruCommon,
+    shell: ruShell,
+    graph: ruGraph,
+    branches: ruBranches,
+    workingTree: ruWorkingTree,
+    diff: ruDiff,
+    conflicts: ruConflicts,
+    rebase: ruRebase,
+    palette: ruPalette,
+    settings: ruSettings,
+    menu: ruMenu,
+    shortcuts: ruShortcuts,
+    errors: ruErrors,
+  },
+  tr: {
+    common: trCommon,
+    shell: trShell,
+    graph: trGraph,
+    branches: trBranches,
+    workingTree: trWorkingTree,
+    diff: trDiff,
+    conflicts: trConflicts,
+    rebase: trRebase,
+    palette: trPalette,
+    settings: trSettings,
+    menu: trMenu,
+    shortcuts: trShortcuts,
+    errors: trErrors,
+  },
+  pl: {
+    common: plCommon,
+    shell: plShell,
+    graph: plGraph,
+    branches: plBranches,
+    workingTree: plWorkingTree,
+    diff: plDiff,
+    conflicts: plConflicts,
+    rebase: plRebase,
+    palette: plPalette,
+    settings: plSettings,
+    menu: plMenu,
+    shortcuts: plShortcuts,
+    errors: plErrors,
+  },
+  nl: {
+    common: nlCommon,
+    shell: nlShell,
+    graph: nlGraph,
+    branches: nlBranches,
+    workingTree: nlWorkingTree,
+    diff: nlDiff,
+    conflicts: nlConflicts,
+    rebase: nlRebase,
+    palette: nlPalette,
+    settings: nlSettings,
+    menu: nlMenu,
+    shortcuts: nlShortcuts,
+    errors: nlErrors,
+  },
+  id: {
+    common: idCommon,
+    shell: idShell,
+    graph: idGraph,
+    branches: idBranches,
+    workingTree: idWorkingTree,
+    diff: idDiff,
+    conflicts: idConflicts,
+    rebase: idRebase,
+    palette: idPalette,
+    settings: idSettings,
+    menu: idMenu,
+    shortcuts: idShortcuts,
+    errors: idErrors,
+  },
+  vi: {
+    common: viCommon,
+    shell: viShell,
+    graph: viGraph,
+    branches: viBranches,
+    workingTree: viWorkingTree,
+    diff: viDiff,
+    conflicts: viConflicts,
+    rebase: viRebase,
+    palette: viPalette,
+    settings: viSettings,
+    menu: viMenu,
+    shortcuts: viShortcuts,
+    errors: viErrors,
   },
 }
 

@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Dosyayı kapat",
+    "diffView": "Fark görünümü",
+    "blameView": "Blame görünümü",
+    "diff": "Fark",
+    "blame": "Blame",
+    "unified": "Birleşik fark",
+    "split": "Bölünmüş fark",
+    "ignoreWhitespace": "Baştaki/sondaki boşlukları yoksay",
+    "wordWrap": "Sözcük kaydırma",
+    "loading": "Fark yükleniyor…",
+    "tooLarge": "Dosya arayüzde farkını göstermek için çok büyük.",
+    "binary": "İkili dosya — metin farkı yok."
+  },
+  "stage": {
+    "stage": "Hazırla",
+    "unstage": "Hazırlamayı kaldır",
+    "stageHunk": "Hunk'ı hazırla",
+    "unstageHunk": "Hunk hazırlamasını kaldır",
+    "stageLine": "Satırı hazırla",
+    "unstageLine": "Satır hazırlamasını kaldır"
+  },
+  "discard": {
+    "discardHunk": "Hunk'ı at",
+    "discardLine": "Satırı at"
+  },
+  "blame": {
+    "loading": "Blame yükleniyor…",
+    "empty": "Bu dosya için blame bilgisi yok.",
+    "wordWrap": "Sözcük kaydırma",
+    "wordWrapAria": "Blame görünümünde sözcük kaydırma"
+  },
+  "history": {
+    "title": "Dosya Geçmişi",
+    "loading": "Geçmiş yükleniyor…",
+    "empty": "Bu dosya için commit bulunamadı."
+  },
+  "image": {
+    "loading": "Görsel önizlemesi yükleniyor…",
+    "failed": "Görsel önizlemesi yüklenemedi.",
+    "tooLarge": "Görsel arayüzde önizlemek için çok büyük.",
+    "unavailable": "Bu değişiklik için görsel önizlemesi kullanılamıyor.",
+    "added": "Eklendi",
+    "before": "Önce",
+    "after": "Sonra",
+    "deleted": "Silindi",
+    "beforeAlt": "Önce: {path}",
+    "afterAlt": "Sonra: {path}",
+    "noPrevious": "Önceki sürüm yok (dosya eklendi).",
+    "noCurrent": "Geçerli sürüm yok (dosya silindi).",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "resetZoom": "Yakınlaştırmayı sıfırla",
+    "collapse": "Daralt",
+    "backToSideBySide": "Yan yana görünüme dön",
+    "expand": "Genişletmek için tıkla",
+    "hint": "Yakınlaştırmak için kaydır · gezinmek için sürükle · değiştirmek için çift tıkla · daraltmak için Esc"
+  },
+  "toast": {
+    "commitFilesFailed": "Commit dosyaları yüklenemedi: {detail}",
+    "compareFailed": "Commit'ler karşılaştırılamadı: {detail}",
+    "diffFailed": "Fark yüklenemedi: {detail}",
+    "blameFailed": "Blame yüklenemedi: {detail}",
+    "historyFailed": "Dosya geçmişi yüklenemedi: {detail}",
+    "conflictFailed": "Çakışma yüklenemedi: {detail}"
+  }
+}
