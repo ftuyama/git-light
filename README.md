@@ -108,6 +108,19 @@ Installs to /Applications from GitHub Releases, checksum-verified. Re-running it
 | Windows | `.exe` | Run the installer |
 | Linux | `.AppImage` or `.deb` | Make executable and run / `sudo dpkg -i git-light_*.deb` |
 
+**Package managers:**
+
+```powershell
+winget install ftuyama.GitLight
+```
+
+```powershell
+scoop bucket add ftuyama https://github.com/ftuyama/scoop-bucket
+scoop install git-light
+```
+
+Both install Git as a dependency. On Arch, `PKGBUILD` lives in [`packaging/aur`](packaging/aur) until the package is published to the AUR.
+
 ### macOS Gatekeeper note
 
 Builds are ad-hoc signed, so macOS 15+ may refuse a browser-downloaded app ("move to the Trash"). Nothing is wrong with the download. Either use the `curl | sh` install above, or run once:
