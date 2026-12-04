@@ -1952,7 +1952,10 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
         var langSwitch = document.getElementById('lang-switch');
         if (langSwitch) {
           langSwitch.addEventListener('change', function () {
-            if (langSwitch.value) window.location.href = langSwitch.value;
+            var href = langSwitch.value;
+            /* Only follow the generated relative page links, never a script URL. */
+            if (href.startsWith('./')) window.location.href = href;
+            else if (href.startsWith('../')) window.location.href = href;
           });
         }
 

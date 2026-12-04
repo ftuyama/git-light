@@ -39,7 +39,16 @@ export function gravatarUrl(email: string, size = 80): string {
 }
 
 export function isGithubAvatarUrl(url: string): boolean {
-  return url.includes('github.com/') && url.includes('.png')
+  try {
+    const parsed = new URL(url)
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'github.com' &&
+      parsed.pathname.endsWith('.png')
+    )
+  } catch {
+    return false
+  }
 }
 
 export function isGravatarUrl(url: string): boolean {

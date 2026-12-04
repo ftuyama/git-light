@@ -163,7 +163,14 @@ function resolveToken(catalog, type, key) {
 }
 
 function stripTags(value) {
-  return value.replace(/<[^<>]+>/g, '').replace(/\s+/g, ' ').trim()
+  // Repeat until stable: removing one tag can expose another (<scr<b>ipt>).
+  let text = value
+  let previous
+  do {
+    previous = text
+    text = previous.replace(/<[^<>]+>/g, '')
+  } while (text !== previous)
+  return text.replace(/\s+/g, ' ').trim()
 }
 
 function renderFaqItems(catalog) {

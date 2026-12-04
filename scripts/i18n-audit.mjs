@@ -15,6 +15,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parse } from 'vue/compiler-sfc'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SRC = join(ROOT, 'src')
@@ -22,10 +23,8 @@ const BASELINE = join(ROOT, 'scripts', 'i18n-baseline.json')
 
 const TEXT_ATTRIBUTES = ['title', 'placeholder', 'aria-label', 'alt', 'label', 'confirm-text']
 
-const SCRIPT_RE = /<script[\s\S]*?<\/script>/gi
-const STYLE_RE = /<style[\s\S]*?<\/style>/gi
-const COMMENT_RE = /<!--[\s\S]*?-->/g
 const TEXT_NODE_RE = />([^<>]*)</g
+const TOAST_RE = /toast\.push\(\s*(['"`])([^'"`$\n]{4,})\1/g
 const ATTRIBUTE_RES = TEXT_ATTRIBUTES.map(
   (attribute) => new RegExp(`(?<![\\w:@-])${attribute}="([^"]*)"`, 'g'),
 )
@@ -54,11 +53,8 @@ async function walk(dir) {
   return files
 }
 
-function scanTemplate(source) {
-  const template = source
-    .replace(SCRIPT_RE, '')
-    .replace(STYLE_RE, '')
-    .replace(COMMENT_RE, '')
+function scanTemplate(descriptor) {
+  const template = descriptor.template?.content ?? ''
   const matches = []
 
   for (const match of template.matchAll(TEXT_NODE_RE)) {
@@ -78,17 +74,21 @@ function scanTemplate(source) {
  * Script blocks hold user-facing strings too (toasts, prompt copy). Only the
  * explicit UI call sites are counted, to avoid flagging keys and CSS classes.
  */
-function scanScript(source) {
-  const script = /<script[\s\S]*?<\/script>/i.exec(source)?.[0] ?? ''
+function scanScript(descriptor) {
+  const script = [descriptor.script?.content, descriptor.scriptSetup?.content]
+    .filter(Boolean)
+    .join('\n')
   const matches = []
-  for (const match of script.matchAll(/toast\.push\(\s*(['"`])([^'"`$\n]{4,})\1/g)) {
+  for (const match of script.matchAll(TOAST_RE)) {
     if (isSuspicious(match[2] ?? '')) matches.push(match[2].trim())
   }
   return matches
 }
 
 function scanFile(source) {
-  return [...scanTemplate(source), ...scanScript(source)]
+  const { descriptor, errors } = parse(source, { filename: 'component.vue' })
+  if (errors.length > 0) throw new Error(`cannot parse SFC: ${errors[0].message}`)
+  return [...scanTemplate(descriptor), ...scanScript(descriptor)]
 }
 
 const verbose = process.argv.includes('--verbose')
