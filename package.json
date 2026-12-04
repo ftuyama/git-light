@@ -14,7 +14,7 @@
     "node": ">=20"
   },
   "resolutions": {
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   },
   "scripts": {
     "dev": "tauri dev",
@@ -46,35 +46,35 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
-    "@lucide/vue": "^1.74.0",
+    "@lucide/vue": "^1.85.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/vue-virtual": "^3.13.52",
-    "@tauri-apps/cli": "^2.12.5",
-    "@types/node": "^26.6.6",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@tanstack/vue-virtual": "^3.13.57",
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "highlight.js": "^11.12.0",
-    "motion-v": "^2.12.0",
+    "motion-v": "^2.13.0",
     "pinia": "^4.1.0",
-    "reka-ui": "^2.11.0",
+    "reka-ui": "^2.12.0",
     "splitpanes": "^4.1.2",
-    "tailwind-merge": "^3.7.0",
+    "tailwind-merge": "^3.7.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0",
-    "vue": "^3.5.45",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46",
     "vue-tsc": "^3.3.14"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.12.5",
-    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-os": "^2.4.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
     "file-icons-js": "^1.1.0",
-    "vue-i18n": "^11.4.21"
+    "vue-i18n": "^11.4.24"
   }
 }
