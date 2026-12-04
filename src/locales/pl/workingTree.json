@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Zmienione pliki",
+    "files": "Pliki",
+    "changes": "Zmiany ({count})",
+    "staged": "W stagingu ({count})",
+    "conflicts": "Konflikty ({count})"
+  },
+  "actions": {
+    "discardAll": "Odrzuć wszystkie zmiany",
+    "stageAll": "Dodaj wszystko do stagingu",
+    "unstageAll": "Usuń wszystko ze stagingu",
+    "stageSelected": "Dodaj zaznaczone do stagingu ({count})",
+    "unstageSelected": "Usuń zaznaczone ze stagingu ({count})",
+    "discardSelected": "Odrzuć zaznaczone ({count})",
+    "stage": "Dodaj do stagingu",
+    "unstage": "Usuń ze stagingu",
+    "discard": "Odrzuć",
+    "clearSelection": "Wyczyść zaznaczenie",
+    "selectedCount": "Zaznaczono {count}"
+  },
+  "state": {
+    "loadingFiles": "Ładowanie plików…",
+    "noFilesInCommit": "Ten commit nie zmienił żadnych plików",
+    "noChangesBetweenCommits": "Brak zmian plików między tymi commitami",
+    "noUnstaged": "Brak zmian poza stagingiem",
+    "nothingStaged": "Dodaj pliki do stagingu, aby je zacommitować"
+  },
+  "changes": {
+    "summary": "{count} plik zmieniony na {branch} | {count} pliki zmienione na {branch} | {count} plików zmienionych na {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "close": "Zamknij pliki stasha"
+  },
+  "commit": {
+    "summary": "Zacommituj zmiany w {count} pliku | Zacommituj zmiany w {count} plikach | Zacommituj zmiany w {count} plikach",
+    "summaryAmend": "Popraw zmiany w {count} pliku | Popraw zmiany w {count} plikach | Popraw zmiany w {count} plikach",
+    "summaryPlaceholder": "Podsumowanie commita",
+    "summaryPlaceholderAmend": "Podsumowanie commita (puste zachowa poprzednią wiadomość)",
+    "summaryLimit": "Do {count} znaków",
+    "descriptionPlaceholder": "Opis",
+    "noCommitsToAmend": "Brak commitów do poprawienia",
+    "amend": "Popraw poprzedni commit",
+    "commitAndPush": "Zacommituj i push",
+    "amendAndPush": "Popraw i push",
+    "commitAndForcePush": "Zacommituj i wymuś push (z lease)",
+    "amendAndForcePush": "Popraw i wymuś push (z lease)",
+    "pushOptions": "Opcje commitowania i push",
+    "shaCopied": "Skopiowano SHA do schowka",
+    "mergeCommit": "Commit scalania",
+    "parents": "Rodzice:"
+  },
+  "compare": {
+    "title": "Porównywanie commitów",
+    "filesChanged": "{count} plik zmieniony | {count} pliki zmienione | {count} plików zmienionych",
+    "hint": "Shift+klik na innym commicie, aby porównać",
+    "exit": "Wyjdź z trybu porównywania"
+  },
+  "fileHistory": {
+    "title": "Historia pliku"
+  },
+  "fileMenu": {
+    "viewHistory": "Pokaż historię pliku",
+    "revealInFinder": "Pokaż w Finderze",
+    "copyPath": "Kopiuj ścieżkę",
+    "pathCopied": "Skopiowano ścieżkę do schowka",
+    "viewDiff": "Pokaż diff",
+    "restoreVersion": "Przywróć plik z tej wersji",
+    "useOurs": "Użyj naszej",
+    "useTheirs": "Użyj ich",
+    "markResolved": "Oznacz jako rozwiązany",
+    "resolveConflict": "Rozwiąż konflikt",
+    "stage": "Dodaj zmiany do stagingu",
+    "unstage": "Usuń zmiany ze stagingu",
+    "discard": "Odrzuć zmiany",
+    "ignore": "Ignoruj",
+    "ignoreFile": "Ignoruj '{name}'",
+    "ignoreFolder": "Wszystkie pliki w '{folder}/'",
+    "ignoreExtension": "Wszystkie pliki z rozszerzeniem '{extension}'",
+    "stashFile": "Zrób stash pliku",
+    "fileBlame": "Blame pliku",
+    "openFile": "Otwórz plik",
+    "createPatch": "Utwórz patch…",
+    "deleteFile": "Usuń plik",
+    "stageFile": "Dodaj plik do stagingu",
+    "unstageFile": "Usuń plik ze stagingu"
+  },
+  "view": {
+    "aria": "Widok listy plików",
+    "path": "Ścieżka",
+    "tree": "Drzewo"
+  },
+  "status": {
+    "modified": "Zmodyfikowany",
+    "added": "Dodany",
+    "deleted": "Usunięty",
+    "renamed": "Przemianowany",
+    "conflicted": "Konflikt",
+    "copied": "Skopiowany",
+    "ignored": "Zignorowany"
+  }
+}

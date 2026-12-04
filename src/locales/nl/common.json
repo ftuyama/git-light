@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "save": "Opslaan",
+    "delete": "Verwijderen",
+    "remove": "Verwijderen",
+    "rename": "Naam wijzigen",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "retry": "Opnieuw proberen",
+    "refresh": "Vernieuwen",
+    "open": "Openen",
+    "apply": "Toepassen",
+    "discard": "Verwerpen",
+    "confirm": "Bevestigen",
+    "create": "Aanmaken",
+    "edit": "Bewerken",
+    "add": "Toevoegen",
+    "select": "Selecteren",
+    "search": "Zoeken",
+    "clear": "Wissen",
+    "learnMore": "Meer informatie",
+    "showMore": "Meer tonen",
+    "showLess": "Minder tonen"
+  },
+  "labels": {
+    "author": "Auteur",
+    "date": "Datum",
+    "message": "Bericht",
+    "path": "Pad",
+    "branch": "Branch",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repository",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Uitgecheckt in worktree {path}",
+    "changes": "Wijzigingen",
+    "conflict": "Conflict",
+    "file": "Bestand",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "state": {
+    "loading": "Laden…",
+    "empty": "Niets om hier te tonen",
+    "error": "Er is iets misgegaan",
+    "unknown": "Onbekend",
+    "upToDate": "Bijgewerkt"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} bestand | {count} bestanden",
+    "changes": "{count} wijziging | {count} wijzigingen",
+    "conflicts": "{count} conflict | {count} conflicten",
+    "branches": "{count} branch | {count} branches"
+  }
+}

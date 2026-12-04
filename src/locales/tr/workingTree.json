@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Değişen dosyalar",
+    "files": "Dosyalar",
+    "changes": "Değişiklikler ({count})",
+    "staged": "Hazırlananlar ({count})",
+    "conflicts": "Çakışmalar ({count})"
+  },
+  "actions": {
+    "discardAll": "Tüm değişiklikleri at",
+    "stageAll": "Tümünü Hazırla",
+    "unstageAll": "Tüm Hazırlamayı Kaldır",
+    "stageSelected": "Seçilenleri Hazırla ({count})",
+    "unstageSelected": "Seçilenlerin Hazırlamasını Kaldır ({count})",
+    "discardSelected": "Seçilenleri At ({count})",
+    "stage": "Hazırla",
+    "unstage": "Hazırlamayı Kaldır",
+    "discard": "At",
+    "clearSelection": "Seçimi temizle",
+    "selectedCount": "{count} seçildi"
+  },
+  "state": {
+    "loadingFiles": "Dosyalar yükleniyor…",
+    "noFilesInCommit": "Bu commit'te değişen dosya yok",
+    "noChangesBetweenCommits": "Bu commit'ler arasında dosya değişikliği yok",
+    "noUnstaged": "Hazırlanmamış değişiklik yok",
+    "nothingStaged": "Commit etmek için dosyaları hazırlayın"
+  },
+  "changes": {
+    "summary": "{branch} üzerinde {count} dosya değişti"
+  },
+  "stash": {
+    "wipOn": "{branch} üzerinde WIP",
+    "wip": "WIP",
+    "close": "Stash dosyalarını kapat"
+  },
+  "commit": {
+    "summary": "{count} dosyadaki değişiklikleri commit et",
+    "summaryAmend": "{count} dosyadaki değişiklikleri düzelt",
+    "summaryPlaceholder": "Commit özeti",
+    "summaryPlaceholderAmend": "Commit özeti (boş bırakılırsa önceki mesaj korunur)",
+    "summaryLimit": "En fazla {count} karakter",
+    "descriptionPlaceholder": "Açıklama",
+    "noCommitsToAmend": "Henüz düzeltilecek commit yok",
+    "amend": "Önceki commit'i düzelt",
+    "commitAndPush": "Commit Et ve Push'la",
+    "amendAndPush": "Düzelt ve Push'la",
+    "commitAndForcePush": "Commit Et ve Zorla Push'la (lease ile)",
+    "amendAndForcePush": "Düzelt ve Zorla Push'la (lease ile)",
+    "pushOptions": "Commit ve push seçenekleri",
+    "shaCopied": "SHA panoya kopyalandı",
+    "mergeCommit": "Birleştirme commit'i",
+    "parents": "Ebeveynler:"
+  },
+  "compare": {
+    "title": "Commit'ler karşılaştırılıyor",
+    "filesChanged": "{count} dosya değişti",
+    "hint": "Karşılaştırmak için başka bir commit'e Shift+tıkla",
+    "exit": "Karşılaştırma modundan çık"
+  },
+  "fileHistory": {
+    "title": "Dosya Geçmişi"
+  },
+  "fileMenu": {
+    "viewHistory": "Dosya Geçmişini Görüntüle",
+    "revealInFinder": "Finder'da Göster",
+    "copyPath": "Yolu Kopyala",
+    "pathCopied": "Yol panoya kopyalandı",
+    "viewDiff": "Farkı Görüntüle",
+    "restoreVersion": "Dosyayı Bu Sürümden Geri Yükle",
+    "useOurs": "Bizimkini Kullan",
+    "useTheirs": "Onlarınkini Kullan",
+    "markResolved": "Çözüldü Olarak İşaretle",
+    "resolveConflict": "Çakışmayı Çöz",
+    "stage": "Değişiklikleri Hazırla",
+    "unstage": "Değişikliklerin Hazırlamasını Kaldır",
+    "discard": "Değişiklikleri At",
+    "ignore": "Yoksay",
+    "ignoreFile": "'{name}' dosyasını yoksay",
+    "ignoreFolder": "'{folder}/' içindeki tüm dosyalar",
+    "ignoreExtension": "'{extension}' uzantılı tüm dosyalar",
+    "stashFile": "Dosyayı Stash'le",
+    "fileBlame": "Dosya Blame",
+    "openFile": "Dosyayı Aç",
+    "createPatch": "Yama Oluştur…",
+    "deleteFile": "Dosyayı Sil",
+    "stageFile": "Dosyayı hazırla",
+    "unstageFile": "Dosyanın hazırlamasını kaldır"
+  },
+  "view": {
+    "aria": "Dosya listesi görünümü",
+    "path": "Yol",
+    "tree": "Ağaç"
+  },
+  "status": {
+    "modified": "Değiştirildi",
+    "added": "Eklendi",
+    "deleted": "Silindi",
+    "renamed": "Yeniden adlandırıldı",
+    "conflicted": "Çakışmalı",
+    "copied": "Kopyalandı",
+    "ignored": "Yok sayıldı"
+  }
+}

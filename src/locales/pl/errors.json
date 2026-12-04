@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operacja spowodowała konflikty scalania, które trzeba rozwiązać.",
+  "Authentication": "Uwierzytelnianie nie powiodło się. Sprawdź klucze SSH lub menedżer poświadczeń.",
+  "RepositoryNotFound": "Nie znaleziono repozytorium.",
+  "NotARepository": "Ten folder nie jest repozytorium Git.",
+  "BareRepository": "Repozytoria bare nie są obsługiwane.",
+  "DetachedHead": "HEAD jest odłączony.",
+  "RemoteRejected": "Zdalne repozytorium odrzuciło push.",
+  "NothingToCommit": "Brak zmian w stagingu do zacommitowania.",
+  "Network": "Wystąpił błąd sieci podczas łączenia ze zdalnym repozytorium.",
+  "DirtyWorktree": "Masz niezacommitowane zmiany, które zostałyby nadpisane.",
+  "Cancelled": "Operacja została anulowana.",
+  "Unknown": "Wystąpił nieoczekiwany błąd Git."
+}

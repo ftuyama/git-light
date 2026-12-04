@@ -20,7 +20,7 @@ describe('isAppLocale', () => {
   })
 
   it('rejects unknown or non-string values', () => {
-    expect(isAppLocale('ru')).toBe(false)
+    expect(isAppLocale('th')).toBe(false)
     expect(isAppLocale('en-US')).toBe(false)
     expect(isAppLocale(null)).toBe(false)
     expect(isAppLocale(undefined)).toBe(false)
@@ -86,8 +86,39 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('ko-KR')).toBe('ko')
   })
 
+  it('maps Russian variants', () => {
+    expect(normalizeLocale('ru')).toBe('ru')
+    expect(normalizeLocale('ru-RU')).toBe('ru')
+  })
+
+  it('maps Turkish variants', () => {
+    expect(normalizeLocale('tr')).toBe('tr')
+    expect(normalizeLocale('tr-TR')).toBe('tr')
+  })
+
+  it('maps Polish variants', () => {
+    expect(normalizeLocale('pl')).toBe('pl')
+    expect(normalizeLocale('pl-PL')).toBe('pl')
+  })
+
+  it('maps Dutch variants', () => {
+    expect(normalizeLocale('nl')).toBe('nl')
+    expect(normalizeLocale('nl-NL')).toBe('nl')
+    expect(normalizeLocale('nl-BE')).toBe('nl')
+  })
+
+  it('maps Indonesian variants', () => {
+    expect(normalizeLocale('id')).toBe('id')
+    expect(normalizeLocale('id-ID')).toBe('id')
+  })
+
+  it('maps Vietnamese variants', () => {
+    expect(normalizeLocale('vi')).toBe('vi')
+    expect(normalizeLocale('vi-VN')).toBe('vi')
+  })
+
   it('returns null for unsupported or empty input', () => {
-    expect(normalizeLocale('ru-RU')).toBeNull()
+    expect(normalizeLocale('th-TH')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()
     expect(normalizeLocale(undefined)).toBeNull()

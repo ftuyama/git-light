@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Interactieve rebase",
+    "ariaLabel": "Interactieve rebase",
+    "onto": "Rebasen op",
+    "basePlaceholder": "HEAD~5, main of commit-SHA",
+    "load": "Laden",
+    "commitsAfter": "{count} commit na {sha} | {count} commits na {sha}",
+    "warning": "Dit herschrijft de commitgeschiedenis. Herschik commits door te slepen, kies per rij een actie en start daarna de rebase.",
+    "loading": "Commits laden…",
+    "empty": "Voer een basisref in en laad commits om je rebaseplan op te stellen.",
+    "start": "Rebase starten"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Sleep om te herschikken",
+    "messagePlaceholder": "Nieuw commitbericht"
+  },
+  "toast": {
+    "baseRequired": "Voer een basisref in (bijv. HEAD~5 of een branch)"
+  }
+}

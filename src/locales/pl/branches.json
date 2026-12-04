@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Ukryj lewy panel boczny",
+    "searchPlaceholder": "Szukaj gałęzi",
+    "noMatches": "Żadna gałąź nie pasuje do „{query}”",
+    "allHidden": "Wszystkie panele ukryte — kliknij prawym przyciskiem, aby pokazać panele"
+  },
+  "row": {
+    "dragHint": "Przeciągnij na inną gałąź, aby scalić lub zrobić rebase",
+    "pin": "Przypnij gałąź",
+    "unpin": "Odepnij gałąź"
+  },
+  "menu": {
+    "checkout": "Przełącz",
+    "checkoutLocal": "Przełącz na lokalną gałąź",
+    "deleteRemote": "Usuń zdalną gałąź",
+    "createHere": "Utwórz gałąź tutaj",
+    "setUpstream": "Ustaw upstream",
+    "compareWithCurrent": "Porównaj z bieżącą",
+    "pin": "Przypnij do ulubionych",
+    "unpin": "Odepnij",
+    "deleteInFolder": "Usuń {count} gałąź w folderze \"{folder}\" | Usuń {count} gałęzie w folderze \"{folder}\" | Usuń {count} gałęzi w folderze \"{folder}\"",
+    "noneToDelete": "Brak gałęzi do usunięcia"
+  },
+  "tags": {
+    "checkout": "Przełącz na tag",
+    "deleteTag": "Usuń tag",
+    "create": "Utwórz tag"
+  },
+  "stashes": {
+    "pop": "Wyciągnij",
+    "drop": "Odrzuć",
+    "summary": "w {branch} · {count} plik | w {branch} · {count} pliki | w {branch} · {count} plików"
+  },
+  "worktrees": {
+    "reveal": "Pokaż w Finderze",
+    "remove": "Usuń worktree",
+    "add": "Dodaj worktree"
+  },
+  "favorites": {
+    "empty": "Przypnij gałęzie, aby zobaczyć je tutaj"
+  },
+  "integrate": {
+    "title": "Integruj gałęzie",
+    "description": "Wybierz, jak zintegrować {source} z {target}.",
+    "mergeTitle": "Scal do celu",
+    "mergeDescription": "Scal {source} do {target}",
+    "mergeStrategy": "Strategia scalania",
+    "merge": "Scal wybraną strategią",
+    "rebaseTitle": "Rebase na cel",
+    "rebaseDescription": "Zrób rebase {source} na {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Domyślna",
+      "description": "Fast-forward, gdy to możliwe, w przeciwnym razie utwórz commit scalania"
+    },
+    "ffOnly": {
+      "label": "Tylko fast-forward",
+      "description": "Odmów scalania, jeśli fast-forward nie jest możliwy"
+    },
+    "noFf": {
+      "label": "Bez fast-forward",
+      "description": "Zawsze twórz commit scalania"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Spłaszcz wszystkie commity z gałęzi źródłowej w jeden commit"
+    }
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "button": "Ayarlar",
+  "dialog": {
+    "title": "Tercihler",
+    "close": "Tercihleri kapat"
+  },
+  "categories": {
+    "general": "Genel",
+    "appearance": "Görünüm",
+    "interface": "Arayüz",
+    "language": "Dil",
+    "views": "Görünümler",
+    "commitGraph": "Commit Grafiği",
+    "sidebar": "Kenar Çubuğu",
+    "repository": "Depo",
+    "changes": "Değişiklikler",
+    "commits": "Commit'ler",
+    "sync": "Senkronizasyon",
+    "application": "Uygulama",
+    "privacy": "Gizlilik",
+    "shortcuts": "Kısayollar",
+    "credits": "Emeği Geçenler"
+  },
+  "appearance": {
+    "theme": "Renk teması",
+    "themeDescription": "Uygulama arayüzü için bir renk paleti seçin.",
+    "typography": "Tipografi"
+  },
+  "interfaceMode": {
+    "title": "Arayüz modu",
+    "description": "Temel, stash, rebase ve terminal gibi gelişmiş eylemleri gizler. Gelişmiş her şeyi gösterir.",
+    "basic": "Temel",
+    "basicDescription": "Yalnızca temel Git eylemleri. Stash, rebase, cherry-pick, etiketler ve daha fazlasını gizler.",
+    "advanced": "Gelişmiş",
+    "advancedDescription": "Tam araç çubuğu, kenar çubuğu bölümleri ve commit eylemleri."
+  },
+  "fontSize": {
+    "title": "Yazı tipi boyutu",
+    "description": "Tüm uygulamada metni ve arayüz öğelerini büyütün veya küçültün."
+  },
+  "language": {
+    "title": "Dil",
+    "description": "Uygulama arayüzünün dili.",
+    "system": "Sistem",
+    "systemDescription": "İşletim sistemi dilinizi takip edin. Şu anda {language}."
+  },
+  "avatars": {
+    "title": "Avatarlar",
+    "authorAvatars": "Yazar avatarları",
+    "authorAvatarsDescription": "Commit yazarları için GitHub ve Gravatar görsellerini yükleyin. Yalnızca baş harfleri göstermek ve avatar isteği göndermemek için kapatın.",
+    "clearCache": "Avatar önbelleğini temizle",
+    "clearCacheDescription": "Önbelleğe alınmış GitHub oturum açma bilgilerini ve başarısız aramaları unutun, ardından avatarları yeniden çözümleyin.",
+    "clear": "Temizle",
+    "cleared": "Temizlendi"
+  },
+  "privacy": {
+    "description": "Uzak görselleri ve commit yazarları için önbelleğe alınan verileri denetleyin."
+  },
+  "layout": {
+    "panels": "Paneller",
+    "showLeftSidebar": "Sol kenar çubuğunu göster",
+    "showLeftSidebarDescription": "Dal kenar çubuğunu solda göster.",
+    "showRightPanel": "Sağ paneli göster",
+    "showRightPanelDescription": "Çalışma ağacını ve fark panelini sağda göster.",
+    "reset": "Sıfırla",
+    "resetDescription": "Varsayılan panel boyutlarını geri yükle ve iki yan paneli genişlet.",
+    "resetAction": "Panel düzenini sıfırla"
+  },
+  "statusBar": {
+    "title": "Durum çubuğu",
+    "description": "Alt durum çubuğunda hangi öğelerin görüneceğini seçin.",
+    "version": "Uygulama sürümü",
+    "versionDescription": "Uygulama sürümünü sol kenarda göster.",
+    "zoom": "Yakınlaştırma denetimi",
+    "zoomDescription": "Commit grafiği yakınlaştırma seçicisini göster.",
+    "commits": "Commit sayısı",
+    "commitsDescription": "Grafikte kaç commit yüklendiğini göster.",
+    "output": "Çıktı açma/kapatma",
+    "outputDescription": "Git çıktı panelini açan düğmeyi göster.",
+    "stagedChanged": "Hazırlanan ve değişen dosyalar",
+    "stagedChangedDescription": "Hazırlanan ve değişen dosya sayılarını göster."
+  },
+  "changes": {
+    "description": "Değişen dosyaların çalışma ağacında ve commit panellerinde nasıl listeleneceğini denetleyin.",
+    "fileList": "Dosya listesi",
+    "treeView": "Ağaç görünümü",
+    "treeViewDescription": "Değişen dosyaları daraltılabilir bir klasör hiyerarşisinde grupla."
+  },
+  "commits": {
+    "description": "Yeni commit'lere uygulanan varsayılan seçenekler.",
+    "options": "Commit seçenekleri",
+    "signOff": "Commit'i sign-off ile imzala",
+    "signOffDescription": "Commit mesajlarına Signed-off-by satırı ekle (--signoff).",
+    "sign": "Commit'i imzala (GPG/SSH)",
+    "signDescription": "GPG/SSH anahtarıyla imzala (-S). Git yapılandırmasında user.signingkey gerektirir."
+  },
+  "commitGraph": {
+    "description": "Grafikte hangi commit'lerin görüneceğini ve hangi sütunların gösterileceğini denetleyin.",
+    "history": "Geçmiş",
+    "showAllBranches": "Tüm dalları göster",
+    "showAllBranchesDescription": "Yalnızca checkout yapılmış dal yerine her daldaki commit'leri göster.",
+    "recentCommits": "Yüklenecek son commit'ler",
+    "recentCommitsSummary": "Grafik için alınacak en fazla commit sayısı.",
+    "recentCommitsDescription": "Grafik için alınacak en fazla commit sayısı. En az {min}; {recommended} önerilir.",
+    "columns": "Sütunlar",
+    "columnsDescription": "Grafik satırlarında hangi isteğe bağlı sütunların gösterileceğini seçin.",
+    "indicators": "Göstergeler",
+    "timeIndicators": "Zaman göstergeleri",
+    "timeIndicatorsDescription": "Grafikteki commit'ler arasında “bir hafta önce” gibi ayırıcılar göster.",
+    "mergeIndicators": "Birleştirme göstergeleri",
+    "mergeIndicatorsDescription": "Birleştirme commit'lerini commit mesajı sütununda bir birleştirme simgesiyle işaretle.",
+    "columnWidths": "Sütun genişlikleri",
+    "resetWidths": "Genişlikleri sıfırla",
+    "columnWidthsDescription": "Tam piksel genişlikleri veya grafik başlığındaki sütun kenarlarını sürükleyin."
+  },
+  "columnDescriptions": {
+    "author": "Her satırda commit yazarının avatarını ve adını göster.",
+    "sha": "Her satırda kısaltılmış commit hash'ini göster.",
+    "when": "Her commit'in ne kadar önce yapıldığını göster."
+  },
+  "sidebar": {
+    "description": "Her dal kenar çubuğu bölümünün nasıl gösterileceğini seçin: genişletilmiş, başlığına daraltılmış veya tamamen gizli.",
+    "sections": "Bölümler"
+  },
+  "sectionDescriptions": {
+    "favorites": "Kenar çubuğunun üstünde gösterilen sabitlenmiş dallar.",
+    "localBranches": "Yerel dal listesi ve dal grupları.",
+    "remoteBranches": "Uzak depoya göre gruplanmış uzak izleme dalları.",
+    "tags": "Depodaki açıklamalı ve hafif etiketler.",
+    "stashes": "Mesaj ve dal bağlamıyla kaydedilmiş stash'ler.",
+    "worktrees": "Bağlı worktree'ler ve checkout yolları."
+  },
+  "sync": {
+    "description": "Uygulamadan ayrılmadan uzak izleme dallarını güncel tutun.",
+    "backgroundFetch": "Arka planda fetch",
+    "autoFetchInterval": "Otomatik fetch aralığı",
+    "autoFetchIntervalDescription": "Tüm uzak depoları bir zamanlamayla sessizce fetch'le. Banner yok, bildirim yok — yalnızca grafik güncellenir."
+  },
+  "intervals": {
+    "disabled": "Devre dışı",
+    "everyMinute": "Her dakika",
+    "every5Minutes": "Her 5 dakikada bir",
+    "every10Minutes": "Her 10 dakikada bir",
+    "every30Minutes": "Her 30 dakikada bir",
+    "everyHour": "Her saat",
+    "every2Hours": "Her 2 saatte bir"
+  },
+  "credits": {
+    "version": "Sürüm {version}",
+    "description": "Ücretsiz, açık kaynak masaüstü Git istemcisi (Tauri 2, Vue 3, TypeScript, Rust) — commit grafiği, dallar, hazırlama ve gerçek yerel Git işlemleriyle GitKraken'e grafik öncelikli alternatif.",
+    "builtBy": "Geliştiren",
+    "license": "{license} Lisansı",
+    "website": "Web sitesi",
+    "sourceCode": "Kaynak kodu",
+    "sponsor": "Ko-fi'da Sponsor Ol",
+    "links": "Bağlantılar",
+    "openSource": "Açık kaynak",
+    "openSourceDescription": "Git Light'ı şu projeler ve katkıda bulunanlar mümkün kılıyor."
+  },
+  "columns": {
+    "author": "Yazar",
+    "sha": "SHA",
+    "when": "Ne zaman"
+  },
+  "columnWidths": {
+    "refs": "Dal / etiket",
+    "graph": "Grafik",
+    "commit": "Commit",
+    "author": "Yazar",
+    "sha": "SHA",
+    "when": "Ne zaman",
+    "ariaLabel": "{name} sütun genişliği",
+    "hidden": "{range} · gizli"
+  },
+  "sections": {
+    "favorites": "Favoriler",
+    "localBranches": "Yerel",
+    "remoteBranches": "Uzak",
+    "tags": "Etiketler",
+    "stashes": "Stash'ler",
+    "worktrees": "Worktree'ler"
+  },
+  "sectionStates": {
+    "expanded": "Genişletildi",
+    "collapsed": "Daraltıldı",
+    "hidden": "Gizli"
+  },
+  "themes": {
+    "default": {
+      "label": "Varsayılan",
+      "description": "Mavi vurgulu koyu palet."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Mor ve pembe vurgulu klasik Dracula teması."
+    },
+    "light": {
+      "label": "Açık",
+      "description": "GitHub ve VS Code'dan esinlenen temiz açık palet."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "claude.ai'den esinlenen sıcak koyu kömür paleti."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Canlı mavi ve mor vurgulu koyu mavi Tokyo Night paleti."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Buz mavisi vurgulu serin arktik mavi-gri palet."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Cesur sarı ve toprak tonlarıyla sıcak retro palet."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Yumuşak gül ve iris vurgulu sakin gece yarısı paleti."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Mavi vurgulu tanıdık Atom One Dark paleti."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Solarized'dan düşük kontrastlı sıcak açık palet."
+    },
+    "custom": {
+      "label": "Özel",
+      "description": "Kendi temel renklerinizi seçin, gerisi otomatik olarak türetilir."
+    },
+    "system": {
+      "label": "Sistem",
+      "description": "İşletim sisteminizin görünümüyle eşleşir."
+    }
+  },
+  "customTheme": {
+    "title": "Özel renkler",
+    "description": "Temel renkleri seçin. Kenarlıklar, üzerine gelme durumları, soluk metin ve sözdizimi vurgulama bunlardan türetilir.",
+    "reset": "Renkleri sıfırla",
+    "app": "Arka plan",
+    "panel": "Yüzey",
+    "fg": "Metin",
+    "accent": "Vurgu",
+    "success": "Başarı",
+    "warning": "Uyarı",
+    "danger": "Tehlike"
+  },
+  "shortcuts": {
+    "disable": "{name} kısayolunu devre dışı bırak",
+    "reset": "{name} kısayolunu sıfırla",
+    "conflictsWith": "Şununla çakışıyor: {names}",
+    "description": "Yeni bir kısayol kaydetmek için bir kısayola tıklayın. Esc iptal eder. Çakışmalar vurgulanır.",
+    "restoreDefaults": "Varsayılanları geri yükle",
+    "disableTooltip": "Devre dışı bırak (kısayolu temizle)",
+    "resetTooltip": "Varsayılana sıfırla",
+    "recordHint": "Yeni kısayol kaydetmek için tıkla",
+    "recordingHint": "Kısayol için tuşlara basın, iptal için Esc",
+    "recording": "Tuşlara basın…"
+  },
+  "search": {
+    "title": "Ayarlarda ara",
+    "open": "Ayarlarda ara",
+    "openTooltip": "Ayarlarda ara (/)",
+    "placeholder": "Ayarlarda ara…",
+    "resultOne": "{count} sonuç",
+    "resultMany": "{count} sonuç",
+    "empty": "“{query}” ile eşleşen ayar yok.",
+    "columnAuthor": "Yazar sütunu",
+    "columnSha": "SHA sütunu",
+    "columnWhen": "Ne zaman sütunu",
+    "credits": "Emeği geçenler ve sürüm",
+    "creditsDescription": "Uygulama sürümü, yazar bağlantıları ve üçüncü taraf katkıları.",
+    "shortcutDescription": "Kısayol · {category}"
+  }
+}

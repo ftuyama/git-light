@@ -1,0 +1,71 @@
+{
+  "sidebar": {
+    "hide": "Ẩn thanh bên trái",
+    "searchPlaceholder": "Tìm kiếm nhánh",
+    "noMatches": "Không có nhánh nào khớp với “{query}”",
+    "allHidden": "Tất cả bảng đã ẩn — nhấp chuột phải để hiện bảng"
+  },
+  "row": {
+    "dragHint": "Kéo lên nhánh khác để merge hoặc rebase",
+    "pin": "Ghim nhánh",
+    "unpin": "Bỏ ghim nhánh"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout nhánh cục bộ",
+    "deleteRemote": "Xóa nhánh remote",
+    "createHere": "Tạo nhánh tại đây",
+    "setUpstream": "Đặt upstream",
+    "compareWithCurrent": "So sánh với nhánh hiện tại",
+    "pin": "Ghim vào yêu thích",
+    "unpin": "Bỏ ghim",
+    "deleteInFolder": "Xóa {count} nhánh trong thư mục \"{folder}\"",
+    "noneToDelete": "Không có nhánh để xóa"
+  },
+  "tags": {
+    "checkout": "Checkout thẻ",
+    "deleteTag": "Xóa thẻ",
+    "create": "Tạo thẻ"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "trên {branch} · {count} tệp"
+  },
+  "worktrees": {
+    "reveal": "Hiện trong Finder",
+    "remove": "Gỡ worktree",
+    "add": "Thêm worktree"
+  },
+  "favorites": {
+    "empty": "Ghim nhánh để xem tại đây"
+  },
+  "integrate": {
+    "title": "Tích hợp nhánh",
+    "description": "Chọn cách tích hợp {source} với {target}.",
+    "mergeTitle": "Merge vào nhánh đích",
+    "mergeDescription": "Merge {source} vào {target}",
+    "mergeStrategy": "Chiến lược merge",
+    "merge": "Merge với chiến lược đã chọn",
+    "rebaseTitle": "Rebase lên nhánh đích",
+    "rebaseDescription": "Rebase {source} lên {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Mặc định",
+      "description": "Fast-forward khi có thể, nếu không thì tạo một commit merge"
+    },
+    "ffOnly": {
+      "label": "Chỉ fast-forward",
+      "description": "Từ chối merge trừ khi có thể fast-forward"
+    },
+    "noFf": {
+      "label": "Không fast-forward",
+      "description": "Luôn tạo một commit merge"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash toàn bộ commit từ nhánh nguồn thành một commit"
+    }
+  }
+}

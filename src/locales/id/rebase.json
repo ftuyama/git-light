@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Rebase Interaktif",
+    "ariaLabel": "Rebase interaktif",
+    "onto": "Rebase ke",
+    "basePlaceholder": "HEAD~5, main, atau SHA commit",
+    "load": "Muat",
+    "commitsAfter": "{count} commit setelah {sha}",
+    "warning": "Ini menulis ulang riwayat commit. Urutkan ulang commit dengan menyeret, pilih aksi untuk setiap baris, lalu mulai rebase.",
+    "loading": "Memuat commit…",
+    "empty": "Masukkan ref base dan muat commit untuk menyusun rencana rebase Anda.",
+    "start": "Mulai Rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Seret untuk mengurutkan ulang",
+    "messagePlaceholder": "Pesan commit baru"
+  },
+  "toast": {
+    "baseRequired": "Masukkan ref base (mis. HEAD~5 atau branch)"
+  }
+}

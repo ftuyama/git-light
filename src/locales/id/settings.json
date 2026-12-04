@@ -1,0 +1,277 @@
+{
+  "button": "Pengaturan",
+  "dialog": {
+    "title": "Preferensi",
+    "close": "Tutup preferensi"
+  },
+  "categories": {
+    "general": "Umum",
+    "appearance": "Tampilan",
+    "interface": "Antarmuka",
+    "language": "Bahasa",
+    "views": "Tampilan",
+    "commitGraph": "Grafik Commit",
+    "sidebar": "Sidebar",
+    "repository": "Repositori",
+    "changes": "Perubahan",
+    "commits": "Commit",
+    "sync": "Sinkronisasi",
+    "application": "Aplikasi",
+    "privacy": "Privasi",
+    "shortcuts": "Pintasan",
+    "credits": "Kredit"
+  },
+  "appearance": {
+    "theme": "Tema warna",
+    "themeDescription": "Pilih palet warna untuk antarmuka aplikasi.",
+    "typography": "Tipografi"
+  },
+  "interfaceMode": {
+    "title": "Mode antarmuka",
+    "description": "Basic menyembunyikan aksi lanjutan seperti stash, rebase, dan terminal. Advanced menampilkan semuanya.",
+    "basic": "Basic",
+    "basicDescription": "Hanya aksi Git penting. Menyembunyikan stash, rebase, cherry-pick, tag, dan lainnya.",
+    "advanced": "Advanced",
+    "advancedDescription": "Toolbar lengkap, bagian sidebar, dan aksi commit."
+  },
+  "fontSize": {
+    "title": "Ukuran font",
+    "description": "Perbesar atau perkecil teks dan elemen antarmuka di seluruh aplikasi."
+  },
+  "language": {
+    "title": "Bahasa",
+    "description": "Bahasa antarmuka aplikasi.",
+    "system": "Sistem",
+    "systemDescription": "Ikuti bahasa sistem operasi Anda. Saat ini {language}."
+  },
+  "avatars": {
+    "title": "Avatar",
+    "authorAvatars": "Avatar penulis",
+    "authorAvatarsDescription": "Muat gambar GitHub dan Gravatar untuk penulis commit. Matikan untuk hanya menampilkan inisial dan tidak mengirim permintaan avatar.",
+    "clearCache": "Bersihkan cache avatar",
+    "clearCacheDescription": "Lupakan login GitHub yang di-cache dan pencarian yang gagal, lalu selesaikan avatar kembali.",
+    "clear": "Bersihkan",
+    "cleared": "Dibersihkan"
+  },
+  "privacy": {
+    "description": "Kendalikan gambar remote dan data yang di-cache untuk penulis commit."
+  },
+  "layout": {
+    "panels": "Panel",
+    "showLeftSidebar": "Tampilkan sidebar kiri",
+    "showLeftSidebarDescription": "Tampilkan sidebar branch di sebelah kiri.",
+    "showRightPanel": "Tampilkan panel kanan",
+    "showRightPanelDescription": "Tampilkan working tree dan panel diff di sebelah kanan.",
+    "reset": "Reset",
+    "resetDescription": "Pulihkan ukuran panel default dan perluas kedua panel samping.",
+    "resetAction": "Reset tata letak panel"
+  },
+  "statusBar": {
+    "title": "Bilah status",
+    "description": "Pilih item yang muncul di bilah status bawah.",
+    "version": "Versi aplikasi",
+    "versionDescription": "Tampilkan versi aplikasi di tepi kiri.",
+    "zoom": "Kontrol zoom",
+    "zoomDescription": "Tampilkan pemilih zoom grafik commit.",
+    "commits": "Jumlah commit",
+    "commitsDescription": "Tampilkan berapa banyak commit yang dimuat di grafik.",
+    "output": "Tombol output",
+    "outputDescription": "Tampilkan tombol yang membuka panel output Git.",
+    "stagedChanged": "File staged dan berubah",
+    "stagedChangedDescription": "Tampilkan jumlah file staged dan berubah."
+  },
+  "changes": {
+    "description": "Kendalikan cara file yang berubah ditampilkan di working tree dan panel commit.",
+    "fileList": "Daftar file",
+    "treeView": "Tampilan pohon",
+    "treeViewDescription": "Kelompokkan file yang berubah dalam hierarki folder yang dapat diciutkan."
+  },
+  "commits": {
+    "description": "Opsi default yang diterapkan pada commit baru.",
+    "options": "Opsi commit",
+    "signOff": "Sign off commit",
+    "signOffDescription": "Tambahkan trailer Signed-off-by ke pesan commit (--signoff).",
+    "sign": "Tandatangani commit (GPG/SSH)",
+    "signDescription": "Tandatangani dengan kunci GPG/SSH (-S). Memerlukan user.signingkey di konfigurasi git."
+  },
+  "commitGraph": {
+    "description": "Kendalikan commit mana yang muncul di grafik dan kolom mana yang ditampilkan.",
+    "history": "Riwayat",
+    "showAllBranches": "Tampilkan semua branch",
+    "showAllBranchesDescription": "Tampilkan commit dari setiap branch, bukan hanya branch yang di-checkout.",
+    "recentCommits": "Commit terbaru yang dimuat",
+    "recentCommitsSummary": "Jumlah maksimum commit yang diambil untuk grafik.",
+    "recentCommitsDescription": "Jumlah maksimum commit yang diambil untuk grafik. Minimum {min}; {recommended} disarankan.",
+    "columns": "Kolom",
+    "columnsDescription": "Pilih kolom opsional mana yang ditampilkan di baris grafik.",
+    "indicators": "Indikator",
+    "timeIndicators": "Indikator waktu",
+    "timeIndicatorsDescription": "Tampilkan pemisah seperti “seminggu lalu” di antara commit di grafik.",
+    "mergeIndicators": "Indikator merge",
+    "mergeIndicatorsDescription": "Tandai commit merge dengan ikon merge di kolom pesan commit.",
+    "columnWidths": "Lebar kolom",
+    "resetWidths": "Reset lebar",
+    "columnWidthsDescription": "Lebar piksel tepat, atau seret tepi kolom di header grafik."
+  },
+  "columnDescriptions": {
+    "author": "Tampilkan avatar dan nama penulis commit di setiap baris.",
+    "sha": "Tampilkan hash commit singkat di setiap baris.",
+    "when": "Tampilkan berapa lama sejak setiap commit dibuat."
+  },
+  "sidebar": {
+    "description": "Pilih cara setiap bagian sidebar branch ditampilkan: diperluas, diciutkan ke headernya, atau disembunyikan sepenuhnya.",
+    "sections": "Bagian"
+  },
+  "sectionDescriptions": {
+    "favorites": "Branch yang disematkan ditampilkan di bagian atas sidebar.",
+    "localBranches": "Daftar branch lokal dan grup branch.",
+    "remoteBranches": "Branch pelacak remote yang dikelompokkan berdasarkan remote.",
+    "tags": "Tag beranotasi dan ringan di repositori.",
+    "stashes": "Stash tersimpan dengan pesan dan konteks branch.",
+    "worktrees": "Worktree tertaut dan path checkout-nya."
+  },
+  "sync": {
+    "description": "Jaga branch pelacak remote tetap segar tanpa meninggalkan aplikasi.",
+    "backgroundFetch": "Fetch latar belakang",
+    "autoFetchInterval": "Interval auto-fetch",
+    "autoFetchIntervalDescription": "Diam-diam fetch semua remote sesuai jadwal. Tanpa banner, tanpa notifikasi — grafik langsung diperbarui."
+  },
+  "intervals": {
+    "disabled": "Nonaktif",
+    "everyMinute": "Setiap menit",
+    "every5Minutes": "Setiap 5 menit",
+    "every10Minutes": "Setiap 10 menit",
+    "every30Minutes": "Setiap 30 menit",
+    "everyHour": "Setiap jam",
+    "every2Hours": "Setiap 2 jam"
+  },
+  "credits": {
+    "version": "Versi {version}",
+    "description": "Klien Git desktop gratis dan open-source (Tauri 2, Vue 3, TypeScript, Rust) — alternatif berorientasi grafik untuk GitKraken dengan grafik commit, branch, staging, dan operasi Git lokal sungguhan.",
+    "builtBy": "Dibuat oleh",
+    "license": "Lisensi {license}",
+    "website": "Situs web",
+    "sourceCode": "Kode sumber",
+    "sponsor": "Dukung di Ko-fi",
+    "links": "Tautan",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light terwujud berkat proyek-proyek ini dan para kontributornya."
+  },
+  "columns": {
+    "author": "Penulis",
+    "sha": "SHA",
+    "when": "Waktu"
+  },
+  "columnWidths": {
+    "refs": "Branch / tag",
+    "graph": "Grafik",
+    "commit": "Commit",
+    "author": "Penulis",
+    "sha": "SHA",
+    "when": "Waktu",
+    "ariaLabel": "Lebar kolom {name}",
+    "hidden": "{range} · disembunyikan"
+  },
+  "sections": {
+    "favorites": "Favorit",
+    "localBranches": "Lokal",
+    "remoteBranches": "Remote",
+    "tags": "Tag",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Diperluas",
+    "collapsed": "Diciutkan",
+    "hidden": "Disembunyikan"
+  },
+  "themes": {
+    "default": {
+      "label": "Default",
+      "description": "Palet gelap dengan aksen biru."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Tema Dracula klasik dengan aksen ungu dan merah muda."
+    },
+    "light": {
+      "label": "Light",
+      "description": "Palet terang bersih yang terinspirasi GitHub dan VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Palet arang hangat gelap yang terinspirasi claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Palet Tokyo Night biru gelap dengan aksen biru dan ungu cerah."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Palet biru-abu arktik sejuk dengan aksen frost."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Palet retro hangat dengan kuning tebal dan nuansa bumi."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Palet tengah malam yang redup dengan aksen rose dan iris lembut."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Palet Atom One Dark yang familier dengan aksen biru."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Palet terang hangat berkontras rendah dari Solarized."
+    },
+    "custom": {
+      "label": "Kustom",
+      "description": "Pilih warna dasar Anda sendiri dan sisanya diturunkan secara otomatis."
+    },
+    "system": {
+      "label": "Sistem",
+      "description": "Menyesuaikan tampilan sistem operasi Anda."
+    }
+  },
+  "customTheme": {
+    "title": "Warna kustom",
+    "description": "Pilih warna dasar. Batas, status hover, teks redup, dan penyorotan sintaks diturunkan darinya.",
+    "reset": "Reset warna",
+    "app": "Latar belakang",
+    "panel": "Permukaan",
+    "fg": "Teks",
+    "accent": "Aksen",
+    "success": "Sukses",
+    "warning": "Peringatan",
+    "danger": "Bahaya"
+  },
+  "shortcuts": {
+    "disable": "Nonaktifkan pintasan {name}",
+    "reset": "Reset pintasan {name}",
+    "conflictsWith": "Bertentangan dengan: {names}",
+    "description": "Klik pintasan untuk merekam yang baru. Esc membatalkan. Konflik disorot.",
+    "restoreDefaults": "Pulihkan default",
+    "disableTooltip": "Nonaktifkan (hapus pintasan)",
+    "resetTooltip": "Reset ke default",
+    "recordHint": "Klik untuk merekam pintasan baru",
+    "recordingHint": "Tekan tombol untuk pintasan, Esc untuk membatalkan",
+    "recording": "Tekan tombol…"
+  },
+  "search": {
+    "title": "Cari pengaturan",
+    "open": "Cari pengaturan",
+    "openTooltip": "Cari pengaturan (/)",
+    "placeholder": "Cari pengaturan…",
+    "resultOne": "{count} hasil",
+    "resultMany": "{count} hasil",
+    "empty": "Tidak ada pengaturan yang cocok dengan “{query}”.",
+    "columnAuthor": "Kolom penulis",
+    "columnSha": "Kolom SHA",
+    "columnWhen": "Kolom waktu",
+    "credits": "Kredit dan versi",
+    "creditsDescription": "Versi aplikasi, tautan penulis, dan kredit pihak ketiga.",
+    "shortcutDescription": "Pintasan · {category}"
+  }
+}

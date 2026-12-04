@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Изменённые файлы",
+    "files": "Файлы",
+    "changes": "Изменения ({count})",
+    "staged": "Подготовлено ({count})",
+    "conflicts": "Конфликты ({count})"
+  },
+  "actions": {
+    "discardAll": "Отбросить все изменения",
+    "stageAll": "Добавить всё в индекс",
+    "unstageAll": "Убрать всё из индекса",
+    "stageSelected": "Добавить выбранное в индекс ({count})",
+    "unstageSelected": "Убрать выбранное из индекса ({count})",
+    "discardSelected": "Отбросить выбранное ({count})",
+    "stage": "Добавить в индекс",
+    "unstage": "Убрать из индекса",
+    "discard": "Отбросить",
+    "clearSelection": "Снять выделение",
+    "selectedCount": "Выбрано: {count}"
+  },
+  "state": {
+    "loadingFiles": "Загрузка файлов…",
+    "noFilesInCommit": "В этом коммите нет изменённых файлов",
+    "noChangesBetweenCommits": "Между этими коммитами нет изменений файлов",
+    "noUnstaged": "Нет неподготовленных изменений",
+    "nothingStaged": "Добавьте файлы в индекс, чтобы закоммитить их"
+  },
+  "changes": {
+    "summary": "{count} файл изменён в ветке {branch} | {count} файла изменено в ветке {branch} | {count} файлов изменено в ветке {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP в {branch}",
+    "wip": "WIP",
+    "close": "Закрыть файлы stash"
+  },
+  "commit": {
+    "summary": "Закоммитить изменения в {count} файл | Закоммитить изменения в {count} файла | Закоммитить изменения в {count} файлов",
+    "summaryAmend": "Исправить изменения в {count} файл | Исправить изменения в {count} файла | Исправить изменения в {count} файлов",
+    "summaryPlaceholder": "Сводка коммита",
+    "summaryPlaceholderAmend": "Сводка коммита (пусто — сохраняется предыдущее сообщение)",
+    "summaryLimit": "До {count} символов",
+    "descriptionPlaceholder": "Описание",
+    "noCommitsToAmend": "Пока нет коммитов для исправления",
+    "amend": "Исправить предыдущий коммит",
+    "commitAndPush": "Коммит и push",
+    "amendAndPush": "Исправить и push",
+    "commitAndForcePush": "Коммит и force-push (с lease)",
+    "amendAndForcePush": "Исправить и force-push (с lease)",
+    "pushOptions": "Параметры коммита и push",
+    "shaCopied": "SHA скопирован в буфер обмена",
+    "mergeCommit": "Коммит слияния",
+    "parents": "Родители:"
+  },
+  "compare": {
+    "title": "Сравнение коммитов",
+    "filesChanged": "{count} файл изменён | {count} файла изменено | {count} файлов изменено",
+    "hint": "Shift+щелчок по другому коммиту, чтобы сравнить",
+    "exit": "Выйти из режима сравнения"
+  },
+  "fileHistory": {
+    "title": "История файла"
+  },
+  "fileMenu": {
+    "viewHistory": "Показать историю файла",
+    "revealInFinder": "Показать в Finder",
+    "copyPath": "Копировать путь",
+    "pathCopied": "Путь скопирован в буфер обмена",
+    "viewDiff": "Показать diff",
+    "restoreVersion": "Восстановить файл из этой версии",
+    "useOurs": "Взять наши",
+    "useTheirs": "Взять их",
+    "markResolved": "Отметить как разрешённый",
+    "resolveConflict": "Разрешить конфликт",
+    "stage": "Добавить изменения в индекс",
+    "unstage": "Убрать изменения из индекса",
+    "discard": "Отбросить изменения",
+    "ignore": "Игнорировать",
+    "ignoreFile": "Игнорировать '{name}'",
+    "ignoreFolder": "Все файлы в '{folder}/'",
+    "ignoreExtension": "Все файлы с расширением '{extension}'",
+    "stashFile": "Stash файла",
+    "fileBlame": "Blame файла",
+    "openFile": "Открыть файл",
+    "createPatch": "Создать патч…",
+    "deleteFile": "Удалить файл",
+    "stageFile": "Добавить файл в индекс",
+    "unstageFile": "Убрать файл из индекса"
+  },
+  "view": {
+    "aria": "Вид списка файлов",
+    "path": "Путь",
+    "tree": "Дерево"
+  },
+  "status": {
+    "modified": "Изменён",
+    "added": "Добавлен",
+    "deleted": "Удалён",
+    "renamed": "Переименован",
+    "conflicted": "Конфликт",
+    "copied": "Скопирован",
+    "ignored": "Игнорируется"
+  }
+}

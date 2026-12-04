@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Rebase tương tác",
+    "ariaLabel": "Rebase tương tác",
+    "onto": "Rebase lên",
+    "basePlaceholder": "HEAD~5, main hoặc SHA commit",
+    "load": "Tải",
+    "commitsAfter": "{count} commit sau {sha}",
+    "warning": "Thao tác này viết lại lịch sử commit. Kéo để sắp xếp lại commit, chọn hành động cho từng dòng, rồi bắt đầu rebase.",
+    "loading": "Đang tải commit…",
+    "empty": "Nhập ref gốc và tải commit để lập kế hoạch rebase.",
+    "start": "Bắt đầu rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Kéo để sắp xếp lại",
+    "messagePlaceholder": "Thông điệp commit mới"
+  },
+  "toast": {
+    "baseRequired": "Nhập ref gốc (ví dụ HEAD~5 hoặc một nhánh)"
+  }
+}

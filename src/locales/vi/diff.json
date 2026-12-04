@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Đóng tệp",
+    "diffView": "Chế độ diff",
+    "blameView": "Chế độ blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Diff hợp nhất",
+    "split": "Diff tách đôi",
+    "ignoreWhitespace": "Bỏ qua khoảng trắng đầu/cuối dòng",
+    "wordWrap": "Ngắt dòng tự động",
+    "loading": "Đang tải diff…",
+    "tooLarge": "Tệp quá lớn để xem diff trong giao diện.",
+    "binary": "Tệp nhị phân — không có diff văn bản."
+  },
+  "stage": {
+    "stage": "Stage",
+    "unstage": "Bỏ stage",
+    "stageHunk": "Stage khối",
+    "unstageHunk": "Bỏ stage khối",
+    "stageLine": "Stage dòng",
+    "unstageLine": "Bỏ stage dòng"
+  },
+  "discard": {
+    "discardHunk": "Bỏ khối",
+    "discardLine": "Bỏ dòng"
+  },
+  "blame": {
+    "loading": "Đang tải blame…",
+    "empty": "Không có thông tin blame cho tệp này.",
+    "wordWrap": "Ngắt dòng tự động",
+    "wordWrapAria": "Ngắt dòng tự động trong chế độ blame"
+  },
+  "history": {
+    "title": "Lịch sử tệp",
+    "loading": "Đang tải lịch sử…",
+    "empty": "Không tìm thấy commit nào cho tệp này."
+  },
+  "image": {
+    "loading": "Đang tải ảnh xem trước…",
+    "failed": "Không thể tải ảnh xem trước.",
+    "tooLarge": "Ảnh quá lớn để xem trước trong giao diện.",
+    "unavailable": "Không có ảnh xem trước cho thay đổi này.",
+    "added": "Đã thêm",
+    "before": "Trước",
+    "after": "Sau",
+    "deleted": "Đã xóa",
+    "beforeAlt": "Trước: {path}",
+    "afterAlt": "Sau: {path}",
+    "noPrevious": "Không có phiên bản trước (tệp được thêm).",
+    "noCurrent": "Không có phiên bản hiện tại (tệp đã bị xóa).",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "resetZoom": "Đặt lại thu phóng",
+    "collapse": "Thu gọn",
+    "backToSideBySide": "Quay lại chế độ cạnh nhau",
+    "expand": "Nhấp để mở rộng",
+    "hint": "Cuộn để thu phóng · kéo để di chuyển · nhấp đúp để chuyển đổi · Esc để thu gọn"
+  },
+  "toast": {
+    "commitFilesFailed": "Không thể tải tệp của commit: {detail}",
+    "compareFailed": "Không thể so sánh commit: {detail}",
+    "diffFailed": "Không thể tải diff: {detail}",
+    "blameFailed": "Không thể tải blame: {detail}",
+    "historyFailed": "Không thể tải lịch sử tệp: {detail}",
+    "conflictFailed": "Không thể tải xung đột: {detail}"
+  }
+}

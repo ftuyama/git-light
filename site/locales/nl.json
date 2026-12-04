@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Pictogram van de Git Light-app"
+  },
+  "nav": {
+    "screenshots": "Schermafbeeldingen",
+    "compare": "Vergelijken",
+    "download": "Downloaden",
+    "faq": "Veelgestelde vragen",
+    "github": "GitHub",
+    "language": "Taal"
+  },
+  "hint": {
+    "message": "Deze pagina is ook beschikbaar in het {language}.",
+    "view": "Bekijken in het {language}",
+    "close": "Taalsuggestie sluiten"
+  },
+  "seo": {
+    "title": "Git Light — Gratis opensource desktop-Git-client met commitgrafiek",
+    "description": "Git Light is een gratis opensource desktop-Git-client voor macOS, Windows en Linux met een commitgrafiek, branchzijbalk, werkboom, interactieve rebase en echte lokale Git-bewerkingen. Een lichtgewicht alternatief voor GitKraken en Sourcetree.",
+    "keywords": "Git-client, desktop Git-GUI, commitgrafiek, Git-geschiedenis bekijken, Tauri Git-app, opensource Git-client, macOS Git-client, alternatief voor GitKraken, alternatief voor Sourcetree, interactieve rebase, branchbeheer",
+    "ogTitle": "Git Light — Gratis opensource desktop-Git-client",
+    "ogDescription": "Een lichtere manier om je Git-geschiedenis te bekijken. Commitgrafiek, branchzijbalk, werkboom en echte lokale Git-bewerkingen — gebouwd met Tauri 2, Vue 3, TypeScript en Rust.",
+    "twitterDescription": "Commitgrafiek, branchzijbalk, werkboom en echte lokale Git-bewerkingen. Opensource en gratis.",
+    "imageAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek, branchzijbalk en werkboom",
+    "pageDescription": "Gratis desktop-Git-client voor macOS, Windows en Linux met commitgrafiek, branchzijbalk, werkboom en echte lokale Git-bewerkingen.",
+    "softwareDescription": "Desktop-Git-client met een commitgrafiek, branchzijbalk, werkboom, interactieve rebase en echte lokale Git-bewerkingen via de native Git-CLI.",
+    "featureList": [
+      "Commitgrafiek met gevirtualiseerde SVG-banen",
+      "Klonen vanaf URL, nieuwe repo's initialiseren en repositories in mappen vinden",
+      "Tabbladen voor meerdere repositories met aliassen, heropenen van gesloten tabbladen en toetsenbordnavigatie",
+      "Branchzijbalk met gegroepeerde mappen, bulkverwijdering en slepen-en-neerzetten voor merge/rebase",
+      "Werkboom met stagen per hunk",
+      "Tekstdiffs plus afbeeldingsvoorbeelden met zoom en lightbox",
+      "Git-uitvoerlog met uitgevoerde opdrachten",
+      "Aanpasbare sneltoetsen",
+      "Automatisch fetchen met instelbaar interval",
+      "Blame-overlay met bestandsgeschiedenis",
+      "Interactieve rebase",
+      "Fetch, pull, push en synchroniseren",
+      "Ingebouwde terminal in de hoofdmap van de repo (⌘J)",
+      "Basis- en geavanceerde UI-modus",
+      "Interface in het Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch en Vietnamees"
+    ],
+    "faq": [
+      {
+        "q": "Is Git Light echt gratis?",
+        "a": "Ja. MIT-licentie, geen betaald niveau, geen proefperiode, geen advertenties en geen achtergehouden functies. Elke functie op deze pagina is beschikbaar in de gratis versie."
+      },
+      {
+        "q": "Heb ik een GitHub-, GitLab- of Bitbucket-account nodig?",
+        "a": "Nee. Er is geen inloggen, geen licentiesleutel en geen telemetrie. Git Light werkt met elke repository op schijf en met elke remote waarvoor je eigen Git al is geconfigureerd, via HTTPS of SSH."
+      },
+      {
+        "q": "Werkt het offline?",
+        "a": "Ja. Geschiedenis bekijken, de commitgrafiek, stagen, diffs, commits, branches, merges, rebases en stashes zijn allemaal lokale bewerkingen. Alleen fetch, pull, push en klonen hebben netwerktoegang nodig."
+      },
+      {
+        "q": "Wordt er een eigen Git-installatie meegeleverd?",
+        "a": "Nee — het gebruikt je systeem-<code>git</code>-binary, dus je bestaande configuratie, aliassen, referentiehelper, SSH-sleutels, hooks en <code>.gitignore</code>-gedrag blijven ongewijzigd van toepassing."
+      },
+      {
+        "q": "Kan ik mijn bestaande repositories gebruiken?",
+        "a": "Ja. Open elke map die een <code>.git</code>-map bevat (of kloon / initialiseer een nieuwe). Git Light voegt geen eigen index toe en schrijft geen extra bestanden in je repository."
+      },
+      {
+        "q": "Werkt het op Apple Silicon en Intel-Macs?",
+        "a": "Apple Silicon (arm64) wordt volledig ondersteund. Intel-Macs worden niet ondersteund door de huidige builds — de releasepipeline levert alleen een <code>aarch64</code> <code>.dmg</code>. Er zijn ook builds voor Windows x64 en Linux x86_64 beschikbaar."
+      },
+      {
+        "q": "macOS zegt dat de app beschadigd is of verplaatst hem naar de prullenmand.",
+        "a": "Dat is Gatekeeper die reageert op een ad-hocsignatuur, geen kapotte download — zie de <a href=\"#install\">installatienoot voor macOS</a>."
+      },
+      {
+        "q": "Welke talen worden ondersteund?",
+        "a": "Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch en Vietnamees. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde vijftien talen."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Open source · Tauri-desktopapp",
+    "title": "Git Light — een lichtere manier om <span>je Git-geschiedenis te bekijken</span>",
+    "subtitle": "Gratis opensource desktop-Git-client voor macOS, Windows en Linux. Bekijk de commitgeschiedenis op een snelle grafiek, beheer branches, stage wijzigingen en voer echte Git-opdrachten uit op lokale repositories — geen account nodig.",
+    "download": "Downloaden",
+    "viewGithub": "Bekijken op GitHub",
+    "getStarted": "Aan de slag",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek, branchzijbalk, werkboom en een aanpasbare indeling met drie panelen"
+  },
+  "screenshots": {
+    "eyebrow": "Schermafbeeldingen",
+    "title": "Elk onderdeel in één oogopslag",
+    "subtitle": "Diffviewer, zoeken, opdrachtenpalet en uiterlijk — dezelfde opnamen als in de README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Diffviewer",
+      "body": "Unified of split diffs met syntaxiskleuring, blame en stagen/verwerpen per hunk.",
+      "alt": "Diffviewer met syntaxiskleuring en stagen per hunk"
+    },
+    "search": {
+      "title": "Zoeken",
+      "body": "Doorzoek commits, bestanden en branches vanuit één overlay.",
+      "alt": "Zoekoverlay met een lijst van overeenkomende bestanden"
+    },
+    "palette": {
+      "title": "Opdrachtenpalet",
+      "body": "Voer fetch, pull, push, stash, merge, rebase en meer uit met ⌘K.",
+      "alt": "Opdrachtenpalet met een lijst van Git-opdrachten"
+    },
+    "settings": {
+      "title": "Uiterlijk en thema's",
+      "body": "Ingebouwde lichte en donkere paletten, plus een aangepast palet met je eigen kleuren.",
+      "alt": "Voorkeuren voor uiterlijk met een raster van kleurenpaletten"
+    },
+    "lightbox": {
+      "open": "Schermafbeelding vergroten",
+      "close": "Schermafbeelding sluiten",
+      "label": "Voorbeeld van schermafbeelding"
+    }
+  },
+  "compare": {
+    "eyebrow": "Waarom Git Light?",
+    "title": "Dezelfde workflow, zonder ballast",
+    "subtitle": "Kernfuncties van Git op hetzelfde niveau — gratis, opensource en lichtgewicht.",
+    "note": "* GitHub Desktop is opensource maar GitHub-gericht. ** Geen officiële Linux-build.",
+    "rows": [
+      {
+        "label": "Gratis + opensource (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ gratis, ❌ gesloten"
+      },
+      {
+        "label": "Geen account nodig",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Commitgrafiek + branches + stagen",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "gedeeltelijk",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Stagen per hunk + conflicteditor",
+        "gitkraken": "✅",
+        "githubDesktop": "gedeeltelijk",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interactieve rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Ongedaan maken / opnieuw + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "gedeeltelijk",
+        "sourcetree": "gedeeltelijk"
+      },
+      {
+        "label": "Afbeeldingsdiffs + blame + bestandsgeschiedenis",
+        "gitkraken": "✅",
+        "githubDesktop": "gedeeltelijk",
+        "sourcetree": "gedeeltelijk"
+      },
+      {
+        "label": "Tabbladen voor meerdere repo's",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Opdrachtenpalet + aangepaste sneltoetsen",
+        "gitkraken": "gedeeltelijk",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Lichtgewicht, offline-first",
+        "gitkraken": "❌ zwaar",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ zwaar"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Onder de motorkap",
+    "title": "Gebouwd met moderne tools",
+    "subtitle": "Tauri 2-desktopomgeving, Vue 3-renderer en een getypeerde Git-opdrachtlaag."
+  },
+  "install": {
+    "eyebrow": "De app ophalen",
+    "title": "Git Light downloaden",
+    "subtitle": "Gratis desktopapp voor macOS, Windows en Linux — opensource, geen account nodig.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "copyAria": "Installatieopdracht kopiëren",
+    "note": "Eenvoudig installeren met één opdracht — geen Gatekeeper-meldingen.",
+    "guideTitle": "Installatiehandleiding",
+    "mac": {
+      "label": "Downloaden voor macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Aanbevolen:</strong> voer de eenregelige opdracht hierboven uit in Terminal — installeert in Programma's zonder Gatekeeper-meldingen. Voer hem opnieuw uit om bij te werken.",
+      "step2": "Of download de <strong>.dmg</strong> hierboven (Apple Silicon), open deze en sleep <strong>Git Light</strong> naar <strong>Programma's</strong>.",
+      "step3": "Start de app — gebruik daarna op elk moment <strong>Git Light → Controleren op updates…</strong> om up-to-date te blijven."
+    },
+    "windows": {
+      "label": "Downloaden voor Windows",
+      "sub": ".exe-installer",
+      "step1": "Download de <strong>.exe-installer</strong> hierboven.",
+      "step2": "Voer deze uit en volg de installatiewizard.",
+      "step3": "Start de app via het startmenu — gebruik daarna op elk moment <strong>Git Light → Controleren op updates…</strong> om up-to-date te blijven."
+    },
+    "linux": {
+      "label": "Downloaden voor Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Download de <strong>.AppImage</strong> of <strong>.deb</strong> hierboven.",
+      "step2": "AppImage: maak het uitvoerbaar met <code>chmod +x *.AppImage</code> en voer het uit. Deb: installeer met <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Start de app — gebruik daarna op elk moment <strong>Git Light → Controleren op updates…</strong> om up-to-date te blijven."
+    },
+    "gatekeeper": {
+      "summary": "macOS zegt dat je het naar de prullenmand moet verplaatsen of weigert het te openen?",
+      "p1": "Browsers hangen een quarantainevlag aan gedownloade bestanden, die macOS blokkeert voor apps zonder Apple Developer ID. Er is niets mis met je download:",
+      "p2": "<strong>Eenvoudigste oplossing:</strong> gebruik in plaats daarvan de eenregelige installatieopdracht — de downloads daarvan slaan de quarantainevlag volledig over. Heb je al geïnstalleerd vanaf de <code>.dmg</code>, voer dan eenmalig dit uit in Terminal:"
+    },
+    "allReleases": {
+      "title": "Alle releases",
+      "body": "Eerdere versies, checksums en platformspecifieke installers (.dmg, .exe, .msi, .AppImage, .deb, .rpm) staan op de <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases-pagina</strong></a>."
+    },
+    "source": {
+      "title": "Vanuit de broncode bouwen",
+      "comment": "Klonen en uitvoeren"
+    }
+  },
+  "faq": {
+    "eyebrow": "Veelgestelde vragen",
+    "title": "Veelgestelde vragen",
+    "subtitle": "Korte antwoorden over Git Light."
+  },
+  "footer": {
+    "license": "MIT-licentie",
+    "builtBy": "Gebouwd door",
+    "sponsor": "Sponsor via Ko-fi"
+  }
+}

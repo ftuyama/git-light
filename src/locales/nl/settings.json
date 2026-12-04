@@ -1,0 +1,277 @@
+{
+  "button": "Instellingen",
+  "dialog": {
+    "title": "Voorkeuren",
+    "close": "Voorkeuren sluiten"
+  },
+  "categories": {
+    "general": "Algemeen",
+    "appearance": "Uiterlijk",
+    "interface": "Interface",
+    "language": "Taal",
+    "views": "Weergaven",
+    "commitGraph": "Commitgrafiek",
+    "sidebar": "Zijbalk",
+    "repository": "Repository",
+    "changes": "Wijzigingen",
+    "commits": "Commits",
+    "sync": "Synchronisatie",
+    "application": "Applicatie",
+    "privacy": "Privacy",
+    "shortcuts": "Sneltoetsen",
+    "credits": "Credits"
+  },
+  "appearance": {
+    "theme": "Kleurenthema",
+    "themeDescription": "Kies een kleurenpalet voor de interface van de app.",
+    "typography": "Typografie"
+  },
+  "interfaceMode": {
+    "title": "Interfacemodus",
+    "description": "Basis verbergt geavanceerde acties zoals stash, rebase en terminal. Geavanceerd toont alles.",
+    "basic": "Basis",
+    "basicDescription": "Alleen essentiële Git-acties. Verbergt stash, rebase, cherry-pick, tags en meer.",
+    "advanced": "Geavanceerd",
+    "advancedDescription": "Volledige werkbalk, zijbalksecties en commitacties."
+  },
+  "fontSize": {
+    "title": "Lettergrootte",
+    "description": "Vergroot of verklein tekst en interface-elementen in de hele app."
+  },
+  "language": {
+    "title": "Taal",
+    "description": "Taal van de interface van de app.",
+    "system": "Systeem",
+    "systemDescription": "Volg de taal van je besturingssysteem. Momenteel {language}."
+  },
+  "avatars": {
+    "title": "Avatars",
+    "authorAvatars": "Avatars van auteurs",
+    "authorAvatarsDescription": "Laad GitHub- en Gravatar-afbeeldingen voor commitauteurs. Zet uit om alleen initialen te tonen en geen avatarverzoeken te versturen.",
+    "clearCache": "Avatarcache wissen",
+    "clearCacheDescription": "Vergeet gecachte GitHub-gebruikersnamen en mislukte opzoekingen en los avatars opnieuw op.",
+    "clear": "Wissen",
+    "cleared": "Gewist"
+  },
+  "privacy": {
+    "description": "Beheer externe afbeeldingen en de gegevens die voor commitauteurs worden gecacht."
+  },
+  "layout": {
+    "panels": "Panelen",
+    "showLeftSidebar": "Linkerzijbalk tonen",
+    "showLeftSidebarDescription": "Toon de branchzijbalk aan de linkerkant.",
+    "showRightPanel": "Rechterpaneel tonen",
+    "showRightPanelDescription": "Toon de werkboom en het diffpaneel aan de rechterkant.",
+    "reset": "Herstellen",
+    "resetDescription": "Herstel de standaardafmetingen van panelen en klap beide zijpanelen uit.",
+    "resetAction": "Paneelindeling herstellen"
+  },
+  "statusBar": {
+    "title": "Statusbalk",
+    "description": "Kies welke items in de statusbalk onderaan verschijnen.",
+    "version": "App-versie",
+    "versionDescription": "Toon de app-versie links in de balk.",
+    "zoom": "Zoomregeling",
+    "zoomDescription": "Toon de zoomkeuze voor de commitgrafiek.",
+    "commits": "Aantal commits",
+    "commitsDescription": "Toon hoeveel commits er in de grafiek zijn geladen.",
+    "output": "Uitvoer-schakelaar",
+    "outputDescription": "Toon de knop die het Git-uitvoerpaneel opent.",
+    "stagedChanged": "Gestagede en gewijzigde bestanden",
+    "stagedChangedDescription": "Toon het aantal gestagede en gewijzigde bestanden."
+  },
+  "changes": {
+    "description": "Bepaal hoe gewijzigde bestanden in de werkboom en commitpanelen worden weergegeven.",
+    "fileList": "Bestandslijst",
+    "treeView": "Boomweergave",
+    "treeViewDescription": "Groepeer gewijzigde bestanden in een inklapbare maphiërarchie."
+  },
+  "commits": {
+    "description": "Standaardopties die op nieuwe commits worden toegepast.",
+    "options": "Commitopties",
+    "signOff": "Commit met sign-off ondertekenen",
+    "signOffDescription": "Voeg een Signed-off-by-regel toe aan commitberichten (--signoff).",
+    "sign": "Commit ondertekenen (GPG/SSH)",
+    "signDescription": "Onderteken met een GPG/SSH-sleutel (-S). Vereist user.signingkey in de git-configuratie."
+  },
+  "commitGraph": {
+    "description": "Bepaal welke commits in de grafiek verschijnen en welke kolommen worden getoond.",
+    "history": "Geschiedenis",
+    "showAllBranches": "Alle branches tonen",
+    "showAllBranchesDescription": "Toon commits van elke branch, niet alleen de uitgecheckte branch.",
+    "recentCommits": "Recente commits om te laden",
+    "recentCommitsSummary": "Maximaal aantal commits dat voor de grafiek wordt opgehaald.",
+    "recentCommitsDescription": "Maximaal aantal commits dat voor de grafiek wordt opgehaald. Minimaal {min}; {recommended} aanbevolen.",
+    "columns": "Kolommen",
+    "columnsDescription": "Kies welke optionele kolommen in de grafiekrijen worden getoond.",
+    "indicators": "Markeringen",
+    "timeIndicators": "Tijdmarkeringen",
+    "timeIndicatorsDescription": "Toon scheidingslijnen zoals “een week geleden” tussen commits in de grafiek.",
+    "mergeIndicators": "Mergemarkeringen",
+    "mergeIndicatorsDescription": "Markeer mergecommits met een mergepictogram in de kolom met commitberichten.",
+    "columnWidths": "Kolombreedtes",
+    "resetWidths": "Breedtes herstellen",
+    "columnWidthsDescription": "Exacte breedtes in pixels, of sleep de kolomranden in de grafiekkop."
+  },
+  "columnDescriptions": {
+    "author": "Toon de avatar en naam van de commitauteur in elke rij.",
+    "sha": "Toon de verkorte commit-hash in elke rij.",
+    "when": "Toon hoe lang geleden elke commit is gemaakt."
+  },
+  "sidebar": {
+    "description": "Kies hoe elke sectie van de branchzijbalk wordt getoond: uitgeklapt, ingeklapt tot de kop, of volledig verborgen.",
+    "sections": "Secties"
+  },
+  "sectionDescriptions": {
+    "favorites": "Vastgezette branches bovenaan de zijbalk.",
+    "localBranches": "Lijst met lokale branches en branchgroepen.",
+    "remoteBranches": "Remote-trackingbranches gegroepeerd per remote.",
+    "tags": "Geannoteerde en lightweight tags in de repository.",
+    "stashes": "Opgeslagen stashes met bericht en branchcontext.",
+    "worktrees": "Gekoppelde worktrees en hun checkoutpaden."
+  },
+  "sync": {
+    "description": "Houd remote-trackingbranches actueel zonder de app te verlaten.",
+    "backgroundFetch": "Achtergrondfetch",
+    "autoFetchInterval": "Interval voor automatisch fetchen",
+    "autoFetchIntervalDescription": "Fetch alle remotes stil volgens een schema. Geen banner, geen melding — de grafiek wordt gewoon bijgewerkt."
+  },
+  "intervals": {
+    "disabled": "Uitgeschakeld",
+    "everyMinute": "Elke minuut",
+    "every5Minutes": "Elke 5 minuten",
+    "every10Minutes": "Elke 10 minuten",
+    "every30Minutes": "Elke 30 minuten",
+    "everyHour": "Elk uur",
+    "every2Hours": "Elke 2 uur"
+  },
+  "credits": {
+    "version": "Versie {version}",
+    "description": "Gratis opensource desktop-Git-client (Tauri 2, Vue 3, TypeScript, Rust) — grafiekgerichte tegenhanger van GitKraken met commitgrafiek, branches, staging en echte lokale Git-bewerkingen.",
+    "builtBy": "Gebouwd door",
+    "license": "{license}-licentie",
+    "website": "Website",
+    "sourceCode": "Broncode",
+    "sponsor": "Sponsor via Ko-fi",
+    "links": "Links",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light wordt mogelijk gemaakt door deze projecten en hun bijdragers."
+  },
+  "columns": {
+    "author": "Auteur",
+    "sha": "SHA",
+    "when": "Wanneer"
+  },
+  "columnWidths": {
+    "refs": "Branch / tag",
+    "graph": "Grafiek",
+    "commit": "Commit",
+    "author": "Auteur",
+    "sha": "SHA",
+    "when": "Wanneer",
+    "ariaLabel": "Breedte van kolom {name}",
+    "hidden": "{range} · verborgen"
+  },
+  "sections": {
+    "favorites": "Favorieten",
+    "localBranches": "Lokaal",
+    "remoteBranches": "Remote",
+    "tags": "Tags",
+    "stashes": "Stashes",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Uitgeklapt",
+    "collapsed": "Ingeklapt",
+    "hidden": "Verborgen"
+  },
+  "themes": {
+    "default": {
+      "label": "Standaard",
+      "description": "Donker palet met blauwe accenten."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klassiek Dracula-thema met paarse en roze accenten."
+    },
+    "light": {
+      "label": "Licht",
+      "description": "Fris licht palet geïnspireerd op GitHub en VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Donker, warm houtskoolpalet geïnspireerd op claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Donkerblauw Tokyo Night-palet met levendige blauwe en paarse accenten."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Koel arctisch blauwgrijs palet met frost-accenten."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Warm retropalet met gedurfd geel en aardetinten."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Gedempt middernachtpalet met zachte roze en iris-accenten."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Het vertrouwde Atom One Dark-palet met een blauw accent."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Warm licht palet met laag contrast uit Solarized."
+    },
+    "custom": {
+      "label": "Aangepast",
+      "description": "Kies je eigen basiskleuren; de rest wordt automatisch afgeleid."
+    },
+    "system": {
+      "label": "Systeem",
+      "description": "Volgt het uiterlijk van je besturingssysteem."
+    }
+  },
+  "customTheme": {
+    "title": "Aangepaste kleuren",
+    "description": "Kies de basiskleuren. Randen, hoverstatussen, gedempte tekst en syntaxiskleuring worden daarvan afgeleid.",
+    "reset": "Kleuren herstellen",
+    "app": "Achtergrond",
+    "panel": "Oppervlak",
+    "fg": "Tekst",
+    "accent": "Accent",
+    "success": "Succes",
+    "warning": "Waarschuwing",
+    "danger": "Gevaar"
+  },
+  "shortcuts": {
+    "disable": "Sneltoets {name} uitschakelen",
+    "reset": "Sneltoets {name} herstellen",
+    "conflictsWith": "Conflicteert met: {names}",
+    "description": "Klik op een sneltoets om een nieuwe op te nemen. Esc annuleert. Conflicten worden gemarkeerd.",
+    "restoreDefaults": "Standaarden herstellen",
+    "disableTooltip": "Uitschakelen (sneltoets wissen)",
+    "resetTooltip": "Terugzetten naar standaard",
+    "recordHint": "Klik om een nieuwe sneltoets op te nemen",
+    "recordingHint": "Druk op toetsen voor de sneltoets, Esc om te annuleren",
+    "recording": "Druk op toetsen…"
+  },
+  "search": {
+    "title": "Instellingen doorzoeken",
+    "open": "Instellingen doorzoeken",
+    "openTooltip": "Instellingen doorzoeken (/)",
+    "placeholder": "Instellingen doorzoeken…",
+    "resultOne": "{count} resultaat",
+    "resultMany": "{count} resultaten",
+    "empty": "Geen instellingen gevonden voor “{query}”.",
+    "columnAuthor": "Kolom Auteur",
+    "columnSha": "Kolom SHA",
+    "columnWhen": "Kolom Wanneer",
+    "credits": "Credits en versie",
+    "creditsDescription": "App-versie, auteurslinks en credits van derden.",
+    "shortcutDescription": "Sneltoets · {category}"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "columns": {
+    "refs": "Nhánh / thẻ",
+    "graph": "Đồ thị",
+    "sha": "SHA",
+    "when": "Thời gian"
+  },
+  "showColumns": "Hiện cột",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Thời gian",
+    "timeIndicators": "Mốc thời gian",
+    "mergeIndicators": "Chỉ báo merge"
+  },
+  "empty": {
+    "title": "Chưa có commit nào",
+    "body": "Hãy tạo commit đầu tiên để lịch sử xuất hiện tại đây."
+  },
+  "loadingMore": "Đang tải thêm commit…",
+  "commitRow": {
+    "hiddenRefs": "+{count} nữa",
+    "mergeCommit": "Commit merge"
+  },
+  "branchInput": {
+    "placeholder": "Nhập tên nhánh"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commit",
+    "createBranch": "Tạo nhánh tại đây",
+    "tag": "Gắn thẻ commit",
+    "cherryPick": "Cherry-pick",
+    "revert": "Revert commit",
+    "mergeIntoCurrent": "Merge vào nhánh hiện tại",
+    "merge": "Merge",
+    "squashMerge": "Squash merge",
+    "rebaseFromHere": "Rebase từ đây",
+    "interactiveRebase": "Rebase tương tác từ đây",
+    "resetToHere": "Reset nhánh hiện tại về đây",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Sao chép SHA",
+    "openOnGithub": "Mở trên GitHub"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout nhánh cục bộ",
+    "createBranch": "Tạo nhánh tại đây",
+    "createWorktree": "Tạo worktree từ nhánh",
+    "mergeIntoCurrent": "Merge vào nhánh hiện tại",
+    "rebaseCurrentOntoThis": "Rebase nhánh hiện tại lên nhánh này",
+    "interactiveRebaseOntoThis": "Rebase tương tác lên nhánh này…",
+    "cherryPickTip": "Cherry-pick commit đầu nhánh",
+    "copyBranchName": "Sao chép tên nhánh",
+    "copyTipSha": "Sao chép SHA commit đầu nhánh",
+    "copyCommitLink": "Sao chép liên kết commit trên GitHub",
+    "copyBranchLink": "Sao chép liên kết nhánh trên GitHub",
+    "copy": "Sao chép",
+    "compareWithCurrent": "So sánh với nhánh hiện tại",
+    "setUpstream": "Đặt upstream…",
+    "rename": "Đổi tên…",
+    "pin": "Ghim vào yêu thích",
+    "unpin": "Bỏ ghim khỏi yêu thích",
+    "createTag": "Tạo thẻ tại đây…",
+    "deleteRemote": "Xóa nhánh remote",
+    "delete": "Xóa nhánh"
+  },
+  "stashMenu": {
+    "apply": "Áp dụng stash",
+    "pop": "Pop stash",
+    "delete": "Xóa stash",
+    "editMessage": "Sửa thông điệp stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP trên {branch}",
+    "wip": "WIP",
+    "unknownBase": "không rõ base",
+    "hint": "base {sha} · ngoài vùng hiển thị",
+    "hintWithSubject": "base {sha} · {subject} · ngoài vùng hiển thị",
+    "title": "Stash được tạo trên {base}. Commit này không nằm trong cửa sổ đã tải (hãy tải thêm commit) hoặc đã bị viết lại bởi amend/rebase — khi đó hãy áp dụng stash thủ công trên commit kế nhiệm.",
+    "titleWithSubject": "Stash được tạo trên {base}, “{subject}”. Commit này không nằm trong cửa sổ đã tải (hãy tải thêm commit) hoặc đã bị viết lại bởi amend/rebase — khi đó hãy áp dụng stash thủ công trên commit kế nhiệm.",
+    "boxTitleNoBase": "Stash (không rõ base)",
+    "boxTitle": "Stash trên {sha}",
+    "boxTitleOutsideView": "Stash trên {sha} — ngoài vùng hiển thị",
+    "boxTitleOutsideViewWithSubject": "Stash trên {sha} “{subject}” — ngoài vùng hiển thị"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Thông điệp commit",
+    "status": {
+      "modified": "Đã sửa",
+      "added": "Đã thêm",
+      "deleted": "Đã xóa",
+      "renamed": "Đã đổi tên",
+      "copied": "Đã sao chép",
+      "conflicted": "Xung đột",
+      "ignored": "Bị bỏ qua"
+    }
+  },
+  "toast": {
+    "copiedSha": "Đã sao chép SHA vào clipboard",
+    "openingOnGithub": "Đang mở commit trên GitHub",
+    "noGithubRemote": "Chưa cấu hình remote GitHub cho kho lưu trữ này",
+    "clipboardUnavailable": "Clipboard không khả dụng",
+    "copyFailed": "Không thể sao chép vào clipboard",
+    "copied": "Đã sao chép {target}"
+  },
+  "copyTarget": {
+    "branchName": "tên nhánh",
+    "commitSha": "SHA commit",
+    "link": "liên kết"
+  },
+  "timeMarkers": {
+    "hour1": "1 giờ trước",
+    "hours2": "2 giờ trước",
+    "hours6": "6 giờ trước",
+    "day1": "1 ngày trước",
+    "days2": "2 ngày trước",
+    "week1": "1 tuần trước",
+    "weeks2": "2 tuần trước",
+    "month1": "1 tháng trước",
+    "months2": "2 tháng trước",
+    "months3": "3 tháng trước",
+    "months6": "6 tháng trước",
+    "year1": "1 năm trước",
+    "years2": "2 năm trước",
+    "years5": "5 năm trước"
+  },
+  "conflictBanner": {
+    "merge": "Đã phát hiện xung đột tệp khi merge vào {target}",
+    "rebase": "Đã phát hiện xung đột tệp khi rebase",
+    "cherryPick": "Đã phát hiện xung đột tệp khi cherry-pick lên {target}",
+    "revert": "Đã phát hiện xung đột tệp khi revert thay đổi trên {target}"
+  }
+}

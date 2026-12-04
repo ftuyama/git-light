@@ -4,7 +4,7 @@
 
 Version: 1.4.3 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
 
-Website: https://ftuyama.github.io/git-light/ (also in Brazilian Portuguese: https://ftuyama.github.io/git-light/pt-BR/, Spanish: https://ftuyama.github.io/git-light/es/, French: https://ftuyama.github.io/git-light/fr/, German: https://ftuyama.github.io/git-light/de/, Simplified Chinese: https://ftuyama.github.io/git-light/zh-CN/, Japanese: https://ftuyama.github.io/git-light/ja/, Italian: https://ftuyama.github.io/git-light/it/ and Korean: https://ftuyama.github.io/git-light/ko/)
+Website: https://ftuyama.github.io/git-light/ (also in Brazilian Portuguese: https://ftuyama.github.io/git-light/pt-BR/, Spanish: https://ftuyama.github.io/git-light/es/, French: https://ftuyama.github.io/git-light/fr/, German: https://ftuyama.github.io/git-light/de/, Simplified Chinese: https://ftuyama.github.io/git-light/zh-CN/, Japanese: https://ftuyama.github.io/git-light/ja/, Italian: https://ftuyama.github.io/git-light/it/, Korean: https://ftuyama.github.io/git-light/ko/, Russian: https://ftuyama.github.io/git-light/ru/, Turkish: https://ftuyama.github.io/git-light/tr/, Polish: https://ftuyama.github.io/git-light/pl/, Dutch: https://ftuyama.github.io/git-light/nl/, Indonesian: https://ftuyama.github.io/git-light/id/ and Vietnamese: https://ftuyama.github.io/git-light/vi/)
 Repository: https://github.com/ftuyama/git-light
 Download: https://github.com/ftuyama/git-light/releases
 
@@ -142,7 +142,7 @@ Apple Silicon (arm64) is fully supported. Intel Macs are not supported by the cu
 That is Gatekeeper reacting to an ad-hoc signature, not a broken download. Use the curl install script, or re-sign the app once with `codesign` and `xattr` as shown in the macOS install note.
 
 ### Which languages are supported?
-English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian and Korean. The UI follows your OS language and can be switched in Settings.
+English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian and Vietnamese. The UI follows your OS language and can be switched in Settings.
 
 ## Links
 

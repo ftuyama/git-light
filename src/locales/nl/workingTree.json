@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Gewijzigde bestanden",
+    "files": "Bestanden",
+    "changes": "Wijzigingen ({count})",
+    "staged": "Gestaged ({count})",
+    "conflicts": "Conflicten ({count})"
+  },
+  "actions": {
+    "discardAll": "Alle wijzigingen verwerpen",
+    "stageAll": "Alles stagen",
+    "unstageAll": "Alles unstagen",
+    "stageSelected": "Selectie stagen ({count})",
+    "unstageSelected": "Selectie unstagen ({count})",
+    "discardSelected": "Selectie verwerpen ({count})",
+    "stage": "Stagen",
+    "unstage": "Unstagen",
+    "discard": "Verwerpen",
+    "clearSelection": "Selectie wissen",
+    "selectedCount": "{count} geselecteerd"
+  },
+  "state": {
+    "loadingFiles": "Bestanden laden…",
+    "noFilesInCommit": "Geen gewijzigde bestanden in deze commit",
+    "noChangesBetweenCommits": "Geen bestandswijzigingen tussen deze commits",
+    "noUnstaged": "Geen niet-gestagede wijzigingen",
+    "nothingStaged": "Stage bestanden om ze te committen"
+  },
+  "changes": {
+    "summary": "{count} bestand gewijzigd op {branch} | {count} bestanden gewijzigd op {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP op {branch}",
+    "wip": "WIP",
+    "close": "Stashbestanden sluiten"
+  },
+  "commit": {
+    "summary": "Wijzigingen committen naar {count} bestand | Wijzigingen committen naar {count} bestanden",
+    "summaryAmend": "Wijzigingen amenden naar {count} bestand | Wijzigingen amenden naar {count} bestanden",
+    "summaryPlaceholder": "Commitsamenvatting",
+    "summaryPlaceholderAmend": "Commitsamenvatting (leeg behoudt het vorige bericht)",
+    "summaryLimit": "Maximaal {count} tekens",
+    "descriptionPlaceholder": "Beschrijving",
+    "noCommitsToAmend": "Nog geen commits om te amenden",
+    "amend": "Vorige commit amenden",
+    "commitAndPush": "Committen en pushen",
+    "amendAndPush": "Amenden en pushen",
+    "commitAndForcePush": "Committen en geforceerd pushen (met lease)",
+    "amendAndForcePush": "Amenden en geforceerd pushen (met lease)",
+    "pushOptions": "Opties voor committen en pushen",
+    "shaCopied": "SHA naar klembord gekopieerd",
+    "mergeCommit": "Mergecommit",
+    "parents": "Ouders:"
+  },
+  "compare": {
+    "title": "Commits vergelijken",
+    "filesChanged": "{count} bestand gewijzigd | {count} bestanden gewijzigd",
+    "hint": "Shift+klik op een andere commit om te vergelijken",
+    "exit": "Vergelijkingsmodus verlaten"
+  },
+  "fileHistory": {
+    "title": "Bestandsgeschiedenis"
+  },
+  "fileMenu": {
+    "viewHistory": "Bestandsgeschiedenis bekijken",
+    "revealInFinder": "Toon in Finder",
+    "copyPath": "Pad kopiëren",
+    "pathCopied": "Pad naar klembord gekopieerd",
+    "viewDiff": "Diff bekijken",
+    "restoreVersion": "Bestand uit deze versie herstellen",
+    "useOurs": "Onze versie gebruiken",
+    "useTheirs": "Hun versie gebruiken",
+    "markResolved": "Als opgelost markeren",
+    "resolveConflict": "Conflict oplossen",
+    "stage": "Wijzigingen stagen",
+    "unstage": "Wijzigingen unstagen",
+    "discard": "Wijzigingen verwerpen",
+    "ignore": "Negeren",
+    "ignoreFile": "'{name}' negeren",
+    "ignoreFolder": "Alle bestanden in '{folder}/'",
+    "ignoreExtension": "Alle bestanden met de extensie '{extension}'",
+    "stashFile": "Bestand stashen",
+    "fileBlame": "Blame van bestand",
+    "openFile": "Bestand openen",
+    "createPatch": "Patch aanmaken…",
+    "deleteFile": "Bestand verwijderen",
+    "stageFile": "Bestand stagen",
+    "unstageFile": "Bestand unstagen"
+  },
+  "view": {
+    "aria": "Weergave bestandslijst",
+    "path": "Pad",
+    "tree": "Boom"
+  },
+  "status": {
+    "modified": "Gewijzigd",
+    "added": "Toegevoegd",
+    "deleted": "Verwijderd",
+    "renamed": "Naam gewijzigd",
+    "conflicted": "Conflict",
+    "copied": "Gekopieerd",
+    "ignored": "Genegeerd"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "columns": {
+    "refs": "Gałąź / tag",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Kiedy"
+  },
+  "showColumns": "Pokaż kolumny",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Kiedy",
+    "timeIndicators": "Wskaźniki czasu",
+    "mergeIndicators": "Wskaźniki scalania"
+  },
+  "empty": {
+    "title": "Brak commitów",
+    "body": "Zrób pierwszy commit, aby zobaczyć tu historię."
+  },
+  "loadingMore": "Ładowanie kolejnych commitów…",
+  "commitRow": {
+    "hiddenRefs": "+{count} więcej",
+    "mergeCommit": "Commit scalania"
+  },
+  "branchInput": {
+    "placeholder": "Wpisz nazwę gałęzi"
+  },
+  "commitMenu": {
+    "checkout": "Przełącz na commit",
+    "createBranch": "Utwórz gałąź tutaj",
+    "tag": "Otaguj commit",
+    "cherryPick": "Cherry-pick",
+    "revert": "Odwróć commit",
+    "mergeIntoCurrent": "Scal do bieżącej",
+    "merge": "Scal",
+    "squashMerge": "Scalanie squash",
+    "rebaseFromHere": "Rebase od tego miejsca",
+    "interactiveRebase": "Interaktywny rebase od tego miejsca",
+    "resetToHere": "Zresetuj bieżącą gałąź do tego miejsca",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopiuj SHA",
+    "openOnGithub": "Otwórz na GitHubie"
+  },
+  "branchMenu": {
+    "checkout": "Przełącz",
+    "checkoutLocal": "Przełącz na lokalną gałąź",
+    "createBranch": "Utwórz gałąź tutaj",
+    "createWorktree": "Utwórz worktree z gałęzi",
+    "mergeIntoCurrent": "Scal do bieżącej",
+    "rebaseCurrentOntoThis": "Rebase bieżącej na tę",
+    "interactiveRebaseOntoThis": "Interaktywny rebase na tę…",
+    "cherryPickTip": "Cherry-pick ostatniego commita",
+    "copyBranchName": "Kopiuj nazwę gałęzi",
+    "copyTipSha": "Kopiuj SHA ostatniego commita",
+    "copyCommitLink": "Kopiuj link do commita na GitHubie",
+    "copyBranchLink": "Kopiuj link do gałęzi na GitHubie",
+    "copy": "Kopiuj",
+    "compareWithCurrent": "Porównaj z bieżącą",
+    "setUpstream": "Ustaw upstream…",
+    "rename": "Zmień nazwę…",
+    "pin": "Przypnij do ulubionych",
+    "unpin": "Odepnij od ulubionych",
+    "createTag": "Utwórz tag tutaj…",
+    "deleteRemote": "Usuń zdalną gałąź",
+    "delete": "Usuń gałąź"
+  },
+  "stashMenu": {
+    "apply": "Zastosuj stash",
+    "pop": "Wyciągnij stash",
+    "delete": "Usuń stash",
+    "editMessage": "Edytuj wiadomość stasha"
+  },
+  "stashRow": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "unknownBase": "nieznana baza",
+    "hint": "baza {sha} · poza widokiem",
+    "hintWithSubject": "baza {sha} · {subject} · poza widokiem",
+    "title": "Stash utworzony na {base}. Ten commit nie jest w załadowanym oknie (wczytaj więcej commitów) lub został przepisany przez amend/rebase — w takim przypadku zastosuj stash ręcznie na commicie następczym.",
+    "titleWithSubject": "Stash utworzony na {base}, „{subject}”. Ten commit nie jest w załadowanym oknie (wczytaj więcej commitów) lub został przepisany przez amend/rebase — w takim przypadku zastosuj stash ręcznie na commicie następczym.",
+    "boxTitleNoBase": "Stash (nieznana baza)",
+    "boxTitle": "Stash na {sha}",
+    "boxTitleOutsideView": "Stash na {sha} — poza załadowanym widokiem",
+    "boxTitleOutsideViewWithSubject": "Stash na {sha} „{subject}” — poza załadowanym widokiem"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Wiadomość commita",
+    "status": {
+      "modified": "Zmodyfikowany",
+      "added": "Dodany",
+      "deleted": "Usunięty",
+      "renamed": "Przemianowany",
+      "copied": "Skopiowany",
+      "conflicted": "Konflikt",
+      "ignored": "Zignorowany"
+    }
+  },
+  "toast": {
+    "copiedSha": "Skopiowano SHA do schowka",
+    "openingOnGithub": "Otwieranie commita na GitHubie",
+    "noGithubRemote": "Brak skonfigurowanego zdalnego repozytorium GitHub",
+    "clipboardUnavailable": "Schowek jest niedostępny",
+    "copyFailed": "Nie udało się skopiować do schowka",
+    "copied": "Skopiowano {target}"
+  },
+  "copyTarget": {
+    "branchName": "nazwę gałęzi",
+    "commitSha": "SHA commita",
+    "link": "link"
+  },
+  "timeMarkers": {
+    "hour1": "godzinę temu",
+    "hours2": "2 godziny temu",
+    "hours6": "6 godzin temu",
+    "day1": "dzień temu",
+    "days2": "2 dni temu",
+    "week1": "tydzień temu",
+    "weeks2": "2 tygodnie temu",
+    "month1": "miesiąc temu",
+    "months2": "2 miesiące temu",
+    "months3": "3 miesiące temu",
+    "months6": "6 miesięcy temu",
+    "year1": "rok temu",
+    "years2": "2 lata temu",
+    "years5": "5 lat temu"
+  },
+  "conflictBanner": {
+    "merge": "Podczas próby scalania do {target} wykryto konflikt pliku",
+    "rebase": "Podczas rebase wykryto konflikt pliku",
+    "cherryPick": "Podczas próby cherry-pick na {target} wykryto konflikt pliku",
+    "revert": "Podczas próby odwrócenia zmian na {target} wykryto konflikt pliku"
+  }
+}

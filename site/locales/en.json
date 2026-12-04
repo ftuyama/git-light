@@ -40,7 +40,7 @@
       "Fetch, pull, push, and sync",
       "Embedded terminal at the repo root (⌘J)",
       "Basic and Advanced UI modes",
-      "English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German and Japanese UI"
+      "English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian and Vietnamese UI"
     ],
     "faq": [
       {
@@ -73,7 +73,7 @@
       },
       {
         "q": "Which languages are supported?",
-        "a": "English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian and Korean. The UI follows your OS language and can be switched in Settings. This website is available in the same nine languages."
+        "a": "English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian and Vietnamese. The UI follows your OS language and can be switched in Settings. This website is available in the same fifteen languages."
       }
     ]
   },

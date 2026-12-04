@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Tutup file",
+    "diffView": "Tampilan diff",
+    "blameView": "Tampilan blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Diff terpadu",
+    "split": "Diff terpisah",
+    "ignoreWhitespace": "Abaikan spasi di awal/akhir",
+    "wordWrap": "Bungkus kata",
+    "loading": "Memuat diff…",
+    "tooLarge": "File terlalu besar untuk di-diff di UI.",
+    "binary": "File biner — tidak ada diff teks."
+  },
+  "stage": {
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "stageHunk": "Stage hunk",
+    "unstageHunk": "Unstage hunk",
+    "stageLine": "Stage baris",
+    "unstageLine": "Unstage baris"
+  },
+  "discard": {
+    "discardHunk": "Buang hunk",
+    "discardLine": "Buang baris"
+  },
+  "blame": {
+    "loading": "Memuat blame…",
+    "empty": "Tidak ada informasi blame untuk file ini.",
+    "wordWrap": "Bungkus kata",
+    "wordWrapAria": "Bungkus kata di tampilan blame"
+  },
+  "history": {
+    "title": "Riwayat File",
+    "loading": "Memuat riwayat…",
+    "empty": "Tidak ada commit untuk file ini."
+  },
+  "image": {
+    "loading": "Memuat pratinjau gambar…",
+    "failed": "Tidak dapat memuat pratinjau gambar.",
+    "tooLarge": "Gambar terlalu besar untuk dipratinjau di UI.",
+    "unavailable": "Pratinjau gambar tidak tersedia untuk perubahan ini.",
+    "added": "Ditambahkan",
+    "before": "Sebelum",
+    "after": "Sesudah",
+    "deleted": "Dihapus",
+    "beforeAlt": "Sebelum: {path}",
+    "afterAlt": "Sesudah: {path}",
+    "noPrevious": "Tidak ada versi sebelumnya (file ditambahkan).",
+    "noCurrent": "Tidak ada versi saat ini (file dihapus).",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "resetZoom": "Reset zoom",
+    "collapse": "Ciutkan",
+    "backToSideBySide": "Kembali ke berdampingan",
+    "expand": "Klik untuk memperluas",
+    "hint": "Gulir untuk zoom · seret untuk menggeser · klik dua kali untuk beralih · Esc untuk menciutkan"
+  },
+  "toast": {
+    "commitFilesFailed": "Tidak dapat memuat file commit: {detail}",
+    "compareFailed": "Tidak dapat membandingkan commit: {detail}",
+    "diffFailed": "Tidak dapat memuat diff: {detail}",
+    "blameFailed": "Tidak dapat memuat blame: {detail}",
+    "historyFailed": "Tidak dapat memuat riwayat file: {detail}",
+    "conflictFailed": "Tidak dapat memuat konflik: {detail}"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "button": "Ustawienia",
+  "dialog": {
+    "title": "Preferencje",
+    "close": "Zamknij preferencje"
+  },
+  "categories": {
+    "general": "Ogólne",
+    "appearance": "Wygląd",
+    "interface": "Interfejs",
+    "language": "Język",
+    "views": "Widoki",
+    "commitGraph": "Graf commitów",
+    "sidebar": "Panel boczny",
+    "repository": "Repozytorium",
+    "changes": "Zmiany",
+    "commits": "Commity",
+    "sync": "Synchronizacja",
+    "application": "Aplikacja",
+    "privacy": "Prywatność",
+    "shortcuts": "Skróty",
+    "credits": "Podziękowania"
+  },
+  "appearance": {
+    "theme": "Motyw kolorystyczny",
+    "themeDescription": "Wybierz paletę kolorów dla interfejsu aplikacji.",
+    "typography": "Typografia"
+  },
+  "interfaceMode": {
+    "title": "Tryb interfejsu",
+    "description": "Podstawowy ukrywa zaawansowane akcje, takie jak stash, rebase i terminal. Zaawansowany pokazuje wszystko.",
+    "basic": "Podstawowy",
+    "basicDescription": "Tylko najważniejsze akcje Git. Ukrywa stash, rebase, cherry-pick, tagi i inne.",
+    "advanced": "Zaawansowany",
+    "advancedDescription": "Pełny pasek narzędzi, sekcje panelu bocznego i akcje commitów."
+  },
+  "fontSize": {
+    "title": "Rozmiar czcionki",
+    "description": "Zwiększ lub zmniejsz tekst i elementy interfejsu w całej aplikacji."
+  },
+  "language": {
+    "title": "Język",
+    "description": "Język interfejsu aplikacji.",
+    "system": "Systemowy",
+    "systemDescription": "Używaj języka systemu operacyjnego. Obecnie {language}."
+  },
+  "avatars": {
+    "title": "Awatary",
+    "authorAvatars": "Awatary autorów",
+    "authorAvatarsDescription": "Ładuj obrazy GitHub i Gravatar dla autorów commitów. Wyłącz, aby pokazywać tylko inicjały i nie wysyłać żądań o awatary.",
+    "clearCache": "Wyczyść pamięć podręczną awatarów",
+    "clearCacheDescription": "Usuń zapamiętane loginy GitHub i nieudane wyszukiwania, a następnie ponownie rozwiąż awatary.",
+    "clear": "Wyczyść",
+    "cleared": "Wyczyszczono"
+  },
+  "privacy": {
+    "description": "Kontroluj zdalne obrazy i dane buforowane dla autorów commitów."
+  },
+  "layout": {
+    "panels": "Panele",
+    "showLeftSidebar": "Pokaż lewy panel boczny",
+    "showLeftSidebarDescription": "Wyświetlaj panel gałęzi po lewej stronie.",
+    "showRightPanel": "Pokaż prawy panel",
+    "showRightPanelDescription": "Wyświetlaj drzewo robocze i panel diffu po prawej stronie.",
+    "reset": "Resetuj",
+    "resetDescription": "Przywróć domyślne rozmiary paneli i rozwiń oba panele boczne.",
+    "resetAction": "Resetuj układ paneli"
+  },
+  "statusBar": {
+    "title": "Pasek stanu",
+    "description": "Wybierz, które elementy pojawiają się na dolnym pasku stanu.",
+    "version": "Wersja aplikacji",
+    "versionDescription": "Pokaż wersję aplikacji na lewej krawędzi.",
+    "zoom": "Kontrolka powiększenia",
+    "zoomDescription": "Pokaż selektor powiększenia grafu commitów.",
+    "commits": "Liczba commitów",
+    "commitsDescription": "Pokaż, ile commitów wczytano w grafie.",
+    "output": "Przełącznik wyjścia",
+    "outputDescription": "Pokaż przycisk otwierający panel wyjścia Git.",
+    "stagedChanged": "Pliki w stagingu i zmienione",
+    "stagedChangedDescription": "Pokaż liczbę plików w stagingu i zmienionych."
+  },
+  "changes": {
+    "description": "Kontroluj, jak zmienione pliki są listowane w drzewie roboczym i panelach commitów.",
+    "fileList": "Lista plików",
+    "treeView": "Widok drzewa",
+    "treeViewDescription": "Grupuj zmienione pliki w zwijalnej hierarchii folderów."
+  },
+  "commits": {
+    "description": "Domyślne opcje stosowane do nowych commitów.",
+    "options": "Opcje commita",
+    "signOff": "Sign-off commita",
+    "signOffDescription": "Dodawaj stopkę Signed-off-by do wiadomości commitów (--signoff).",
+    "sign": "Podpisuj commit (GPG/SSH)",
+    "signDescription": "Podpisuj kluczem GPG/SSH (-S). Wymaga user.signingkey w konfiguracji git."
+  },
+  "commitGraph": {
+    "description": "Kontroluj, które commity pojawiają się w grafie i które kolumny są pokazywane.",
+    "history": "Historia",
+    "showAllBranches": "Pokaż wszystkie gałęzie",
+    "showAllBranchesDescription": "Wyświetlaj commity ze wszystkich gałęzi, nie tylko z bieżącej.",
+    "recentCommits": "Ostatnie commity do wczytania",
+    "recentCommitsSummary": "Maksymalna liczba commitów pobieranych do grafu.",
+    "recentCommitsDescription": "Maksymalna liczba commitów pobieranych do grafu. Minimum {min}; zalecane {recommended}.",
+    "columns": "Kolumny",
+    "columnsDescription": "Wybierz, które opcjonalne kolumny są pokazywane w wierszach grafu.",
+    "indicators": "Wskaźniki",
+    "timeIndicators": "Wskaźniki czasu",
+    "timeIndicatorsDescription": "Pokazuj separatory, takie jak „tydzień temu”, między commitami w grafie.",
+    "mergeIndicators": "Wskaźniki scalania",
+    "mergeIndicatorsDescription": "Oznaczaj commity scalania ikoną scalania w kolumnie wiadomości commita.",
+    "columnWidths": "Szerokości kolumn",
+    "resetWidths": "Resetuj szerokości",
+    "columnWidthsDescription": "Dokładne szerokości w pikselach lub przeciągnij krawędzie kolumn w nagłówku grafu."
+  },
+  "columnDescriptions": {
+    "author": "Pokaż awatar i nazwę autora commita w każdym wierszu.",
+    "sha": "Pokaż skrócony hash commita w każdym wierszu.",
+    "when": "Pokaż, jak dawno temu powstał każdy commit."
+  },
+  "sidebar": {
+    "description": "Wybierz, jak pokazywana jest każda sekcja panelu bocznego: rozwinięta, zwinięta do nagłówka lub całkowicie ukryta.",
+    "sections": "Sekcje"
+  },
+  "sectionDescriptions": {
+    "favorites": "Przypięte gałęzie pokazywane na górze panelu bocznego.",
+    "localBranches": "Lista lokalnych gałęzi i grupy gałęzi.",
+    "remoteBranches": "Gałęzie śledzące zdalne repozytoria, pogrupowane według repozytoriów.",
+    "tags": "Tagi opatrzone i lekkie w repozytorium.",
+    "stashes": "Zapisane stashe z wiadomością i kontekstem gałęzi.",
+    "worktrees": "Powiązane worktree i ich ścieżki wypisania."
+  },
+  "sync": {
+    "description": "Utrzymuj gałęzie śledzące zdalne repozytoria na bieżąco bez wychodzenia z aplikacji.",
+    "backgroundFetch": "Fetch w tle",
+    "autoFetchInterval": "Interwał automatycznego fetch",
+    "autoFetchIntervalDescription": "Cicho pobieraj wszystkie zdalne repozytoria według harmonogramu. Bez banera i powiadomień — graf po prostu się aktualizuje."
+  },
+  "intervals": {
+    "disabled": "Wyłączone",
+    "everyMinute": "Co minutę",
+    "every5Minutes": "Co 5 minut",
+    "every10Minutes": "Co 10 minut",
+    "every30Minutes": "Co 30 minut",
+    "everyHour": "Co godzinę",
+    "every2Hours": "Co 2 godziny"
+  },
+  "credits": {
+    "version": "Wersja {version}",
+    "description": "Darmowy, otwartoźródłowy klient Git na pulpit (Tauri 2, Vue 3, TypeScript, Rust) — alternatywa dla GitKraken stawiająca graf na pierwszym miejscu, z grafem commitów, gałęziami, stagingiem i prawdziwymi lokalnymi operacjami Git.",
+    "builtBy": "Autor",
+    "license": "Licencja {license}",
+    "website": "Strona",
+    "sourceCode": "Kod źródłowy",
+    "sponsor": "Wesprzyj na Ko-fi",
+    "links": "Linki",
+    "openSource": "Otwarte źródła",
+    "openSourceDescription": "Git Light powstaje dzięki tym projektom i ich współtwórcom."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kiedy"
+  },
+  "columnWidths": {
+    "refs": "Gałąź / tag",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kiedy",
+    "ariaLabel": "Szerokość kolumny {name}",
+    "hidden": "{range} · ukryta"
+  },
+  "sections": {
+    "favorites": "Ulubione",
+    "localBranches": "Lokalne",
+    "remoteBranches": "Zdalne",
+    "tags": "Tagi",
+    "stashes": "Stashe",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Rozwinięta",
+    "collapsed": "Zwinięta",
+    "hidden": "Ukryta"
+  },
+  "themes": {
+    "default": {
+      "label": "Domyślny",
+      "description": "Ciemna paleta z niebieskimi akcentami."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klasyczny motyw Dracula z fioletowymi i różowymi akcentami."
+    },
+    "light": {
+      "label": "Jasny",
+      "description": "Czysta jasna paleta inspirowana GitHubem i VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Ciemna, ciepła paleta węglowa inspirowana claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Ciemnoniebieska paleta Tokyo Night z żywymi niebieskimi i fioletowymi akcentami."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Chłodna arktyczna paleta niebiesko-szara z akcentami frost."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Ciepła retro paleta z wyrazistym żółtym i ziemistymi odcieniami."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Stonowana północna paleta z delikatnymi różanymi i irysowymi akcentami."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Znana paleta Atom One Dark z niebieskim akcentem."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Niskokontrastowa ciepła jasna paleta z Solarized."
+    },
+    "custom": {
+      "label": "Własny",
+      "description": "Wybierz własne kolory bazowe, a reszta zostanie wyprowadzona automatycznie."
+    },
+    "system": {
+      "label": "Systemowy",
+      "description": "Dopasowana do wyglądu systemu operacyjnego."
+    }
+  },
+  "customTheme": {
+    "title": "Własne kolory",
+    "description": "Wybierz kolory bazowe. Obramowania, stany najechania, przygaszony tekst i kolorowanie składni są z nich wyprowadzane.",
+    "reset": "Resetuj kolory",
+    "app": "Tło",
+    "panel": "Powierzchnia",
+    "fg": "Tekst",
+    "accent": "Akcent",
+    "success": "Sukces",
+    "warning": "Ostrzeżenie",
+    "danger": "Zagrożenie"
+  },
+  "shortcuts": {
+    "disable": "Wyłącz skrót {name}",
+    "reset": "Resetuj skrót {name}",
+    "conflictsWith": "Koliduje z: {names}",
+    "description": "Kliknij skrót, aby nagrać nowy. Esc anuluje. Konflikty są podświetlane.",
+    "restoreDefaults": "Przywróć domyślne",
+    "disableTooltip": "Wyłącz (usuń skrót)",
+    "resetTooltip": "Przywróć domyślny",
+    "recordHint": "Kliknij, aby nagrać nowy skrót",
+    "recordingHint": "Naciśnij klawisze skrótu, Esc anuluje",
+    "recording": "Naciśnij klawisze…"
+  },
+  "search": {
+    "title": "Szukaj w ustawieniach",
+    "open": "Szukaj w ustawieniach",
+    "openTooltip": "Szukaj w ustawieniach (/)",
+    "placeholder": "Szukaj w ustawieniach…",
+    "resultOne": "{count} wynik",
+    "resultMany": "{count} wyników",
+    "empty": "Żadne ustawienie nie pasuje do „{query}”.",
+    "columnAuthor": "Kolumna autora",
+    "columnSha": "Kolumna SHA",
+    "columnWhen": "Kolumna Kiedy",
+    "credits": "Podziękowania i wersja",
+    "creditsDescription": "Wersja aplikacji, linki autora i podziękowania dla zewnętrznych projektów.",
+    "shortcutDescription": "Skrót · {category}"
+  }
+}

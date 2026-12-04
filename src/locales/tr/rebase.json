@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Etkileşimli Rebase",
+    "ariaLabel": "Etkileşimli rebase",
+    "onto": "Şunun üzerine rebase yap",
+    "basePlaceholder": "HEAD~5, main veya commit SHA",
+    "load": "Yükle",
+    "commitsAfter": "{sha} sonrasında {count} commit",
+    "warning": "Bu işlem commit geçmişini yeniden yazar. Commit'leri sürükleyerek yeniden sıralayın, her satır için bir eylem seçin ve ardından rebase'i başlatın.",
+    "loading": "Commit'ler yükleniyor…",
+    "empty": "Rebase planınızı oluşturmak için bir temel ref girin ve commit'leri yükleyin.",
+    "start": "Rebase'i Başlat"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Düzenle",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Yeniden sıralamak için sürükleyin",
+    "messagePlaceholder": "Yeni commit mesajı"
+  },
+  "toast": {
+    "baseRequired": "Bir temel ref girin (ör. HEAD~5 veya bir dal)"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Интерактивный rebase",
+    "ariaLabel": "Интерактивный rebase",
+    "onto": "Перебазировать на",
+    "basePlaceholder": "HEAD~5, main или SHA коммита",
+    "load": "Загрузить",
+    "commitsAfter": "{count} коммит после {sha} | {count} коммита после {sha} | {count} коммитов после {sha}",
+    "warning": "Это перепишет историю коммитов. Перетаскивайте коммиты для изменения порядка, выберите действие для каждой строки, затем запустите rebase.",
+    "loading": "Загрузка коммитов…",
+    "empty": "Введите базовую ссылку и загрузите коммиты, чтобы составить план rebase.",
+    "start": "Начать rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Перетащите, чтобы изменить порядок",
+    "messagePlaceholder": "Новое сообщение коммита"
+  },
+  "toast": {
+    "baseRequired": "Введите базовую ссылку (например, HEAD~5 или ветку)"
+  }
+}

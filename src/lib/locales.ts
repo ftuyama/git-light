@@ -7,7 +7,23 @@
  * as `format.ts` needs it synchronously; `src/locales/index.ts` registers the
  * applier that actually swaps the vue-i18n messages and `<html lang>`.
  */
-export const APP_LOCALES = ['en', 'pt-BR', 'zh-CN', 'es', 'fr', 'de', 'ja', 'it', 'ko'] as const
+export const APP_LOCALES = [
+  'en',
+  'pt-BR',
+  'zh-CN',
+  'es',
+  'fr',
+  'de',
+  'ja',
+  'it',
+  'ko',
+  'ru',
+  'tr',
+  'pl',
+  'nl',
+  'id',
+  'vi',
+] as const
 
 export type AppLocale = (typeof APP_LOCALES)[number]
 
@@ -24,6 +40,12 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   ja: '日本語',
   it: 'Italiano',
   ko: '한국어',
+  ru: 'Русский',
+  tr: 'Türkçe',
+  pl: 'Polski',
+  nl: 'Nederlands',
+  id: 'Bahasa Indonesia',
+  vi: 'Tiếng Việt',
 }
 
 export function isAppLocale(value: unknown): value is AppLocale {
@@ -55,6 +77,18 @@ export function normalizeLocale(raw: string | null | undefined): AppLocale | nul
   if (tag === 'it' || tag.startsWith('it-')) return 'it'
   // Korean: ko, ko-KR, ko-KP, …
   if (tag === 'ko' || tag.startsWith('ko-')) return 'ko'
+  // Russian: ru, ru-RU, …
+  if (tag === 'ru' || tag.startsWith('ru-')) return 'ru'
+  // Turkish: tr, tr-TR, …
+  if (tag === 'tr' || tag.startsWith('tr-')) return 'tr'
+  // Polish: pl, pl-PL, …
+  if (tag === 'pl' || tag.startsWith('pl-')) return 'pl'
+  // Dutch: nl, nl-NL, nl-BE, …
+  if (tag === 'nl' || tag.startsWith('nl-')) return 'nl'
+  // Indonesian: id, id-ID, …
+  if (tag === 'id' || tag.startsWith('id-')) return 'id'
+  // Vietnamese: vi, vi-VN, …
+  if (tag === 'vi' || tag.startsWith('vi-')) return 'vi'
   return null
 }
 

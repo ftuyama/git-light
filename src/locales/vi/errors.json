@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Thao tác đã tạo ra xung đột merge cần được giải quyết.",
+  "Authentication": "Xác thực thất bại. Hãy kiểm tra khóa SSH hoặc trình quản lý thông tin đăng nhập.",
+  "RepositoryNotFound": "Không tìm thấy kho lưu trữ.",
+  "NotARepository": "Thư mục này không phải là kho lưu trữ Git.",
+  "BareRepository": "Không hỗ trợ kho lưu trữ bare.",
+  "DetachedHead": "HEAD đang ở trạng thái tách rời.",
+  "RemoteRejected": "Remote đã từ chối push.",
+  "NothingToCommit": "Không có thay đổi nào đã stage để commit.",
+  "Network": "Đã xảy ra lỗi mạng khi liên hệ với remote.",
+  "DirtyWorktree": "Bạn có thay đổi chưa commit và sẽ bị ghi đè.",
+  "Cancelled": "Thao tác đã bị hủy.",
+  "Unknown": "Đã xảy ra lỗi Git không mong muốn."
+}
