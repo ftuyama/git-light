@@ -86,35 +86,19 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('ko-KR')).toBe('ko')
   })
 
-  it('maps Russian variants', () => {
-    expect(normalizeLocale('ru')).toBe('ru')
-    expect(normalizeLocale('ru-RU')).toBe('ru')
-  })
-
-  it('maps Turkish variants', () => {
-    expect(normalizeLocale('tr')).toBe('tr')
-    expect(normalizeLocale('tr-TR')).toBe('tr')
-  })
-
-  it('maps Polish variants', () => {
-    expect(normalizeLocale('pl')).toBe('pl')
-    expect(normalizeLocale('pl-PL')).toBe('pl')
-  })
-
-  it('maps Dutch variants', () => {
-    expect(normalizeLocale('nl')).toBe('nl')
-    expect(normalizeLocale('nl-NL')).toBe('nl')
-    expect(normalizeLocale('nl-BE')).toBe('nl')
-  })
-
-  it('maps Indonesian variants', () => {
-    expect(normalizeLocale('id')).toBe('id')
-    expect(normalizeLocale('id-ID')).toBe('id')
-  })
-
-  it('maps Vietnamese variants', () => {
-    expect(normalizeLocale('vi')).toBe('vi')
-    expect(normalizeLocale('vi-VN')).toBe('vi')
+  it('maps the additional language variants', () => {
+    const variants: Record<string, string[]> = {
+      ru: ['ru-RU'],
+      tr: ['tr-TR'],
+      pl: ['pl-PL'],
+      nl: ['nl-NL', 'nl-BE'],
+      id: ['id-ID'],
+      vi: ['vi-VN'],
+    }
+    for (const [language, regions] of Object.entries(variants)) {
+      expect(normalizeLocale(language)).toBe(language)
+      for (const region of regions) expect(normalizeLocale(region)).toBe(language)
+    }
   })
 
   it('returns null for unsupported or empty input', () => {
