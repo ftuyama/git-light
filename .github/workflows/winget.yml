@@ -33,8 +33,10 @@ jobs:
       - name: Resolve the release tag
         id: release
         shell: pwsh
+        env:
+          TARGET_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
         run: |
-          $tag = "${{ inputs.tag || github.event.workflow_run.head_branch }}"
+          $tag = $env:TARGET_TAG
           if (-not $tag) { throw "No release tag to publish." }
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($tag -replace '^v', '')" >> $env:GITHUB_OUTPUT
