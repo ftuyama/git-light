@@ -1,0 +1,67 @@
+name: winget
+
+# Kept out of release.yml on purpose: a failure here must not mark a release
+# red, and the first submission of a new package still has to go through a
+# manual PR to winget-pkgs (wingetcreate only updates existing packages).
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. v1.4.3)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      # winget-pkgs is a different repository, so the workflow GITHUB_TOKEN
+      # cannot open the PR. Requires a classic PAT with the public_repo scope.
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+    steps:
+      - name: Resolve the release tag
+        id: release
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.release.tag_name || inputs.tag }}"
+          if (-not $tag) { throw "No release tag to publish." }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$($tag -replace '^v', '')" >> $env:GITHUB_OUTPUT
+
+      - name: Skip when WINGET_TOKEN is not configured
+        if: env.WINGET_TOKEN == ''
+        run: echo "::notice::WINGET_TOKEN is not set, skipping the winget update."
+
+      - name: Install wingetcreate
+        if: env.WINGET_TOKEN != ''
+        run: dotnet tool install --global Microsoft.WingetCreate
+
+      # Resolve the asset by pattern instead of building the name: the release
+      # workflow publishes "Git Light_..." as "Git.Light_..." (GitHub turns
+      # spaces into dots), and that is GitHub's behavior, not our contract.
+      - name: Submit the winget update
+        if: env.WINGET_TOKEN != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN" }
+          $release = Invoke-RestMethod -Headers $headers `
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/$env:TAG"
+          $asset = $release.assets |
+            Where-Object { $_.name -like '*_x64-setup.exe' } |
+            Select-Object -First 1
+          if (-not $asset) { throw "No x64-setup.exe asset in release $env:TAG." }
+
+          wingetcreate update ftuyama.GitLight `
+            --version $env:VERSION `
+            --urls $asset.browser_download_url `
+            --token $env:WINGET_TOKEN `
+            --submit

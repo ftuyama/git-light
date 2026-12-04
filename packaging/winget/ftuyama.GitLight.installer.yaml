@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: ftuyama.GitLight
+PackageVersion: 1.4.2
+InstallerLocale: en-US
+InstallerType: nsis
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/ftuyama/git-light/releases/download/v1.4.2/Git.Light_1.4.2_x64-setup.exe
+  InstallerSha256: 9A3CA2EC1BC40D78DDCC3292212C49F62B8838C62D30F9FD22D6033D698DC4AB
+ManifestType: installer
+ManifestVersion: 1.28.0

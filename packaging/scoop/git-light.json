@@ -1,0 +1,36 @@
+{
+    "version": "1.4.2",
+    "description": "Free, open-source, graph-first desktop Git client.",
+    "homepage": "https://github.com/ftuyama/git-light",
+    "license": "MIT",
+    "notes": "Git Light runs the system Git binary. Install Git for Windows first: scoop install git",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ftuyama/git-light/releases/download/v1.4.2/Git.Light_1.4.2_x64-setup.exe",
+            "hash": "9a3ca2ec1bc40d78ddcc3292212c49f62b8838c62d30f9fd22d6033d698dc4ab"
+        }
+    },
+    "installer": {
+        "script": [
+            "Start-Process -FilePath \"$dir\\$fname\" -ArgumentList '/S' -Wait",
+            "Remove-Item \"$dir\\$fname\""
+        ]
+    },
+    "uninstaller": {
+        "script": "if (Test-Path \"$env:LOCALAPPDATA\\Git Light\\uninstall.exe\") { Start-Process -FilePath \"$env:LOCALAPPDATA\\Git Light\\uninstall.exe\" -ArgumentList '/S' -Wait }"
+    },
+    "checkver": {
+        "github": "https://github.com/ftuyama/git-light"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ftuyama/git-light/releases/download/v$version/Git.Light_$version_x64-setup.exe",
+                "hash": {
+                    "url": "https://github.com/ftuyama/git-light/releases/download/v$version/CHECKSUMS.txt",
+                    "regex": "$sha256\\s+Git\\.Light_$version_x64-setup\\.exe"
+                }
+            }
+        }
+    }
+}
