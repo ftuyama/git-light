@@ -5,10 +5,9 @@ import type { MenuItem } from '@/components/ui/menu'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import { translate } from '@/locales'
 import { authorKey } from '@/lib/graph/authorKey'
-import { resolveAuthor } from '@/lib/resolveAuthor'
+import { graphAuthorOptions } from '@/lib/graph/authorOptions'
 import { useRepositoryStore } from '@/stores/repository'
 import { useUiStore } from '@/stores/ui'
-import type { Author } from '@/types/git'
 
 const ROW_HORIZONTAL_PADDING = 24
 /** Matches Tailwind `pl-3` on commit graph rows. */
@@ -27,19 +26,7 @@ export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
   )
 
   /** Authors in the loaded window, plus hidden ones no longer on screen. */
-  const authorOptions = computed(() => {
-    const seen = new Map<string, Author>()
-    for (const commit of repo.commits) {
-      const key = authorKey(commit.author)
-      if (!seen.has(key)) seen.set(key, commit.author)
-    }
-    for (const author of ui.hiddenAuthors) {
-      if (!seen.has(author.key)) seen.set(author.key, resolveAuthor(author.label, author.key))
-    }
-    return [...seen.entries()]
-      .map(([key, author]) => ({ key, author, label: author.name || key }))
-      .sort((a, b) => a.label.localeCompare(b.label))
-  })
+  const authorOptions = computed(() => graphAuthorOptions(repo.commits, ui.hiddenAuthors))
 
   const authorMenu = computed<MenuItem[]>(() => {
     const hidden = new Set(ui.hiddenAuthors.map((author) => author.key))

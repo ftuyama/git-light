@@ -55,9 +55,7 @@ import {
 import { useUiStore } from '@/stores/ui'
 import { useRepositoryStore } from '@/stores/repository'
 import { clearAvatarCache } from '@/lib/avatarCache'
-import { authorKey } from '@/lib/graph/authorKey'
-import { resolveAuthor } from '@/lib/resolveAuthor'
-import type { Author } from '@/types/git'
+import { graphAuthorOptions as buildGraphAuthorOptions } from '@/lib/graph/authorOptions'
 import { resetGithubAuthorSync, syncGithubAuthors } from '@/lib/githubAvatarSync'
 
 const { t } = useI18n()
@@ -363,19 +361,9 @@ function onCommitGraphLimit(value: number): void {
 }
 
 /** Authors in the loaded history, plus hidden ones no longer on screen. */
-const graphAuthorOptions = computed(() => {
-  const seen = new Map<string, Author>()
-  for (const commit of repo.commits) {
-    const key = authorKey(commit.author)
-    if (!seen.has(key)) seen.set(key, commit.author)
-  }
-  for (const author of ui.hiddenAuthors) {
-    if (!seen.has(author.key)) seen.set(author.key, resolveAuthor(author.label, author.key))
-  }
-  return [...seen.entries()]
-    .map(([key, author]) => ({ key, author, label: author.name || key }))
-    .sort((a, b) => a.label.localeCompare(b.label))
-})
+const graphAuthorOptions = computed(() =>
+  buildGraphAuthorOptions(repo.commits, ui.hiddenAuthors),
+)
 
 function isAuthorHidden(key: string): boolean {
   return ui.hiddenAuthors.some((author) => author.key === key)
