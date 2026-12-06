@@ -40,7 +40,8 @@
     "resetMixed": "Mixto",
     "resetHard": "Duro",
     "copySha": "Copiar SHA",
-    "openOnGithub": "Abrir en GitHub"
+    "openOnGithub": "Abrir en GitHub",
+    "hideAuthor": "Ocultar commits de {name}"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Se encontró un conflicto de archivos al hacer rebase",
     "cherryPick": "Se encontró un conflicto de archivos al intentar hacer cherry-pick sobre {target}",
     "revert": "Se encontró un conflicto de archivos al intentar revertir cambios en {target}"
+  },
+  "viewMenu": {
+    "title": "Opciones de vista",
+    "heading": "Vista de commits",
+    "onlyMyWork": "Solo mi trabajo",
+    "hiddenAuthors": "Ocultar commits de autores",
+    "noAuthors": "Ningún autor en la vista",
+    "clearHiddenAuthors": "Mostrar todos los autores",
+    "resetFilters": "Restablecer filtros de vista",
+    "showHiddenBranches": "Mostrar ramas ocultas ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Ningún commit coincide con los filtros",
+    "body": "Tus filtros ocultan todos los commits cargados. Restablécelos para ver el historial de nuevo.",
+    "reset": "Restablecer filtros"
   }
 }

@@ -55,7 +55,7 @@ const branchInputRef = useTemplateRef('branchInputRef')
 
 useBranchInputFocus(isCreatingBranch, branchInputRef)
 
-const headNode = computed(() => repo.layout.nodes[repo.headCommitIndex] ?? null)
+const headNode = computed(() => repo.graphView.layout.nodes[repo.graphView.headIndex] ?? null)
 const chipColor = computed(() => headNode.value?.color ?? 'var(--color-fg-muted)')
 
 const REFS_RIGHT_PADDING = 8

@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Arrastra sobre otra rama para fusionar o hacer rebase",
     "pin": "Fijar rama",
-    "unpin": "Dejar de fijar la rama"
+    "unpin": "Dejar de fijar la rama",
+    "hide": "Ocultar rama del grafo",
+    "show": "Mostrar rama en el grafo"
   },
   "menu": {
     "checkout": "Checkout",

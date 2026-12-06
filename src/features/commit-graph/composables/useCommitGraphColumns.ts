@@ -1,48 +1,148 @@
 import { computed, type Ref } from 'vue'
 import { storeToRefs } from 'pinia'
+import { Eye, EyeOff, RotateCcw } from '@lucide/vue'
 import type { MenuItem } from '@/components/ui/menu'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import { translate } from '@/locales'
+import { authorKey } from '@/lib/graph/authorKey'
+import { resolveAuthor } from '@/lib/resolveAuthor'
+import { useRepositoryStore } from '@/stores/repository'
 import { useUiStore } from '@/stores/ui'
+import type { Author } from '@/types/git'
 
 const ROW_HORIZONTAL_PADDING = 24
 /** Matches Tailwind `pl-3` on commit graph rows. */
 export const ROW_LEFT_PADDING = ROW_HORIZONTAL_PADDING / 2
 export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
   const ui = useUiStore()
+  const repo = useRepositoryStore()
   const { columns, columnWidths } = storeToRefs(ui)
 
   const refsColumnWidth = computed(() => columnWidths.value.refs)
   const graphColumnWidth = computed(() => columnWidths.value.graph)
 
-  const columnMenu = computed<MenuItem[]>(() => [
-    {
-      label: translate('common.labels.author'),
-      checked: ui.isColumnVisible('author'),
-      onSelect: () => ui.toggleColumn('author'),
-    },
-    {
-      label: translate('graph.columnMenu.sha'),
-      checked: ui.isColumnVisible('sha'),
-      onSelect: () => ui.toggleColumn('sha'),
-    },
-    {
-      label: translate('graph.columnMenu.when'),
-      checked: ui.isColumnVisible('when'),
-      onSelect: () => ui.toggleColumn('when'),
-    },
-    { separator: true },
-    {
-      label: translate('graph.columnMenu.timeIndicators'),
-      checked: ui.showTimeMarkers,
-      onSelect: () => ui.toggleTimeMarkers(),
-    },
-    {
-      label: translate('graph.columnMenu.mergeIndicators'),
-      checked: ui.showMergeIndicators,
-      onSelect: () => ui.toggleMergeIndicators(),
-    },
-  ])
+  /** Current git user, used by the "only my work" filter. */
+  const myAuthorKey = computed(() =>
+    repo.commitAuthor ? authorKey(repo.commitAuthor) : '',
+  )
+
+  /** Authors in the loaded window, plus hidden ones no longer on screen. */
+  const authorOptions = computed(() => {
+    const seen = new Map<string, Author>()
+    for (const commit of repo.commits) {
+      const key = authorKey(commit.author)
+      if (!seen.has(key)) seen.set(key, commit.author)
+    }
+    for (const author of ui.hiddenAuthors) {
+      if (!seen.has(author.key)) seen.set(author.key, resolveAuthor(author.label, author.key))
+    }
+    return [...seen.entries()]
+      .map(([key, author]) => ({ key, author, label: author.name || key }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  })
+
+  const authorMenu = computed<MenuItem[]>(() => {
+    const hidden = new Set(ui.hiddenAuthors.map((author) => author.key))
+    const items: MenuItem[] = authorOptions.value.map(({ key, author, label }) => ({
+      label,
+      avatar: author,
+      checked: hidden.has(key),
+      onSelect: () =>
+        hidden.has(key) ? ui.unhideAuthor(key) : ui.hideAuthor({ key, label }),
+    }))
+    if (items.length === 0) {
+      return [{ label: translate('graph.viewMenu.noAuthors'), disabled: true }]
+    }
+    if (hidden.size > 0) {
+      items.push(
+        { separator: true },
+        {
+          label: translate('graph.viewMenu.clearHiddenAuthors'),
+          icon: EyeOff,
+          onSelect: () => ui.clearHiddenAuthors(),
+        },
+      )
+    }
+    return items
+  })
+
+  function resetViewFilters(): void {
+    ui.setGraphOnlyMyWork(false)
+    ui.clearHiddenAuthors()
+    ui.clearHiddenBranches(repo.repository?.path)
+  }
+
+  const hiddenBranchCount = computed(
+    () => ui.hiddenBranchIdsFor(repo.repository?.path).length,
+  )
+
+  const viewMenu = computed<MenuItem[]>(() => {
+    const items: MenuItem[] = [
+      { heading: true, label: translate('graph.viewMenu.heading') },
+      {
+        label: translate('graph.viewMenu.onlyMyWork'),
+        checked: ui.graphOnlyMyWork,
+        disabled: !myAuthorKey.value,
+        onSelect: () => ui.setGraphOnlyMyWork(!ui.graphOnlyMyWork),
+      },
+      { separator: true },
+      {
+        label: translate('graph.viewMenu.hiddenAuthors'),
+        icon: EyeOff,
+        children: authorMenu.value,
+      },
+    ]
+
+    if (ui.graphOnlyMyWork || ui.hiddenAuthors.length > 0 || hiddenBranchCount.value > 0) {
+      items.push({ separator: true })
+      if (hiddenBranchCount.value > 0) {
+        items.push({
+          label: translate('graph.viewMenu.showHiddenBranches', {
+            count: hiddenBranchCount.value,
+          }),
+          icon: Eye,
+          onSelect: () => ui.clearHiddenBranches(repo.repository?.path),
+        })
+      }
+      items.push({
+        label: translate('graph.viewMenu.resetFilters'),
+        icon: RotateCcw,
+        onSelect: resetViewFilters,
+      })
+    }
+
+    items.push(
+      { separator: true },
+      {
+        label: translate('common.labels.author'),
+        checked: ui.isColumnVisible('author'),
+        onSelect: () => ui.toggleColumn('author'),
+      },
+      {
+        label: translate('graph.columnMenu.sha'),
+        checked: ui.isColumnVisible('sha'),
+        onSelect: () => ui.toggleColumn('sha'),
+      },
+      {
+        label: translate('graph.columnMenu.when'),
+        checked: ui.isColumnVisible('when'),
+        onSelect: () => ui.toggleColumn('when'),
+      },
+      { separator: true },
+      {
+        label: translate('graph.columnMenu.timeIndicators'),
+        checked: ui.showTimeMarkers,
+        onSelect: () => ui.toggleTimeMarkers(),
+      },
+      {
+        label: translate('graph.columnMenu.mergeIndicators'),
+        checked: ui.showMergeIndicators,
+        onSelect: () => ui.toggleMergeIndicators(),
+      },
+    )
+
+    return items
+  })
 
   /**
    * Rightmost visible column. It stretches to fill the remaining viewport
@@ -87,7 +187,7 @@ export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
     columnWidths,
     refsColumnWidth,
     graphColumnWidth,
-    columnMenu,
+    viewMenu,
     fillColumn,
     headerContentWidth,
     rowContentWidth,

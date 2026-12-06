@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Trascina su un altro branch per eseguire merge o rebase",
     "pin": "Fissa branch",
-    "unpin": "Rimuovi branch dai preferiti"
+    "unpin": "Rimuovi branch dai preferiti",
+    "hide": "Nascondi ramo dal grafo",
+    "show": "Mostra ramo nel grafo"
   },
   "menu": {
     "checkout": "Checkout",

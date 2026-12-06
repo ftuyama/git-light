@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Sleep naar een andere branch om samen te voegen of te rebasen",
     "pin": "Branch vastzetten",
-    "unpin": "Branch losmaken"
+    "unpin": "Branch losmaken",
+    "hide": "Branch verbergen in graaf",
+    "show": "Branch tonen in graaf"
   },
   "menu": {
     "checkout": "Checkout",

@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Faites glisser sur une autre branche pour fusionner ou rebaser",
     "pin": "Épingler la branche",
-    "unpin": "Désépingler la branche"
+    "unpin": "Désépingler la branche",
+    "hide": "Masquer la branche du graphe",
+    "show": "Afficher la branche dans le graphe"
   },
   "menu": {
     "checkout": "Checkout",

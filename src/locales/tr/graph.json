@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "SHA'yı Kopyala",
-    "openOnGithub": "GitHub'da Aç"
+    "openOnGithub": "GitHub'da Aç",
+    "hideAuthor": "{name} yazarının commit'lerini gizle"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Rebase yapılırken bir dosya çakışması bulundu",
     "cherryPick": "{target} üzerine cherry-pick yapılmaya çalışılırken bir dosya çakışması bulundu",
     "revert": "{target} üzerindeki değişiklikler geri alınırken bir dosya çakışması bulundu"
+  },
+  "viewMenu": {
+    "title": "Görünüm seçenekleri",
+    "heading": "Commit görünümü",
+    "onlyMyWork": "Yalnızca benim işim",
+    "hiddenAuthors": "Yazar commit'lerini gizle",
+    "noAuthors": "Görünümde yazar yok",
+    "clearHiddenAuthors": "Tüm yazarları göster",
+    "resetFilters": "Görünüm filtrelerini sıfırla",
+    "showHiddenBranches": "Gizli dalları göster ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Görünüm filtreleriyle eşleşen commit yok",
+    "body": "Filtreleriniz yüklenen tüm commit'leri gizliyor. Geçmişi yeniden görmek için sıfırlayın.",
+    "reset": "Filtreleri sıfırla"
   }
 }

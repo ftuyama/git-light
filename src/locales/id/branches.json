@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Seret ke branch lain untuk merge atau rebase",
     "pin": "Sematkan branch",
-    "unpin": "Lepas sematan branch"
+    "unpin": "Lepas sematan branch",
+    "hide": "Sembunyikan branch dari grafik",
+    "show": "Tampilkan branch di grafik"
   },
   "menu": {
     "checkout": "Checkout",

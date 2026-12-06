@@ -25,7 +25,7 @@ export function useCommitGraphSelection() {
   }
 
   function rowClasses(commitIndex: number): string {
-    const sha = repo.commits[commitIndex]?.sha
+    const sha = repo.graphView.commits[commitIndex]?.sha
     const isSelected = selectedSha.value === sha
     const isHovered = hoveredSha.value === sha
     const range = compareRange.value
@@ -46,8 +46,8 @@ export function useCommitGraphState() {
   const { selectedSha, selectedStash } = storeToRefs(selection)
 
   const showLoading = computed(() => repo.loading || repo.branchSwitching)
-  const hasPendingRow = computed(() => repo.hasPendingChanges && repo.headCommitIndex >= 0)
-  const headIndex = computed(() => repo.headCommitIndex)
+  const hasPendingRow = computed(() => repo.hasPendingChanges && repo.graphView.headIndex >= 0)
+  const headIndex = computed(() => repo.graphView.headIndex)
   const pendingRowSelected = computed(
     () => hasPendingRow.value && !selectedSha.value && !selectedStash.value,
   )

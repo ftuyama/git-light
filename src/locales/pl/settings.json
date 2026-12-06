@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Oznaczaj commity scalania ikoną scalania w kolumnie wiadomości commita.",
     "columnWidths": "Szerokości kolumn",
     "resetWidths": "Resetuj szerokości",
-    "columnWidthsDescription": "Dokładne szerokości w pikselach lub przeciągnij krawędzie kolumn w nagłówku grafu."
+    "columnWidthsDescription": "Dokładne szerokości w pikselach lub przeciągnij krawędzie kolumn w nagłówku grafu.",
+    "filters": "Filtry",
+    "onlyMyWork": "Tylko moja praca",
+    "onlyMyWorkDescription": "Ukrywa commity innych osób i gałęzie, w których nie uczestniczysz. Porównuje z e-mailem z git user.email.",
+    "hiddenAuthors": "Ukryci autorzy",
+    "hiddenAuthorsDescription": "Commity tych autorów są ukrywane w grafie. Ukryj więcej z menu kontekstowego commita.",
+    "noLoadedAuthors": "Nie wczytano jeszcze autorów. Otwórz repozytorium, aby ich zobaczyć.",
+    "clearHiddenAuthors": "Pokaż wszystkich autorów"
   },
   "columnDescriptions": {
     "author": "Pokaż awatar i nazwę autora commita w każdym wierszu.",

@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "Sao chép SHA",
-    "openOnGithub": "Mở trên GitHub"
+    "openOnGithub": "Mở trên GitHub",
+    "hideAuthor": "Ẩn commit của {name}"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Đã phát hiện xung đột tệp khi rebase",
     "cherryPick": "Đã phát hiện xung đột tệp khi cherry-pick lên {target}",
     "revert": "Đã phát hiện xung đột tệp khi revert thay đổi trên {target}"
+  },
+  "viewMenu": {
+    "title": "Tùy chọn hiển thị",
+    "heading": "Chế độ xem commit",
+    "onlyMyWork": "Chỉ công việc của tôi",
+    "hiddenAuthors": "Ẩn commit của tác giả",
+    "noAuthors": "Không có tác giả trong chế độ xem",
+    "clearHiddenAuthors": "Hiện tất cả tác giả",
+    "resetFilters": "Đặt lại bộ lọc hiển thị",
+    "showHiddenBranches": "Hiện các nhánh bị ẩn ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Không có commit nào khớp bộ lọc hiển thị",
+    "body": "Bộ lọc của bạn đang ẩn mọi commit đã tải. Đặt lại để xem lại lịch sử.",
+    "reset": "Đặt lại bộ lọc"
   }
 }

@@ -45,7 +45,7 @@ const baseShort = computed(() =>
 const isAnchored = computed(
   () =>
     props.stash.baseSha != null &&
-    repo.commits.some((c) => c.sha === props.stash.baseSha),
+    repo.graphView.commits.some((c) => c.sha === props.stash.baseSha),
 )
 const anchorHint = computed(() => {
   if (isAnchored.value) return null

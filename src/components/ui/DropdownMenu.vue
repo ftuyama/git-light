@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from 'reka-ui'
 import { Check, ChevronRight } from '@lucide/vue'
+import Avatar from './Avatar.vue'
 import {
   MENU_CONTENT_CLASS,
   MENU_ITEM_CLASS,
@@ -84,6 +85,7 @@ withDefaults(
                     <DropdownMenuItemIndicator class="flex w-4 items-center justify-center">
                       <Check :size="14" />
                     </DropdownMenuItemIndicator>
+                    <Avatar v-if="child.avatar" :author="child.avatar" :size="16" />
                     <span class="flex-1">{{ child.label }}</span>
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuItem

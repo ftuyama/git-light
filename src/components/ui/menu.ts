@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import type { Author } from '@/types/git'
 
 export interface MenuItem {
   /** When true, render a divider instead of an actionable row. */
@@ -7,6 +8,8 @@ export interface MenuItem {
   heading?: boolean
   label?: string
   icon?: Component
+  /** Author shown as a round avatar before the label. */
+  avatar?: Author
   shortcut?: string
   danger?: boolean
   disabled?: boolean

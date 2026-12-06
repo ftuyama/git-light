@@ -34,6 +34,8 @@ const menu = computed(() => {
   return branchChipMenuItems(repo, branch, {
     commitSha: props.commitSha,
     advanced: ui.isAdvanced,
+    hiddenFromGraph: ui.isBranchHidden(repo.repository?.path, branch.id),
+    onToggleHidden: () => ui.toggleBranchHidden(repo.repository?.path, branch.id),
   })
 })
 </script>

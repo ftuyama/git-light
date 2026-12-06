@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "SHA kopiëren",
-    "openOnGithub": "Openen op GitHub"
+    "openOnGithub": "Openen op GitHub",
+    "hideAuthor": "Commits van {name} verbergen"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Er is een bestandsconflict gevonden tijdens het rebasen",
     "cherryPick": "Er is een bestandsconflict gevonden bij het cherry-picken naar {target}",
     "revert": "Er is een bestandsconflict gevonden bij het terugdraaien van wijzigingen op {target}"
+  },
+  "viewMenu": {
+    "title": "Weergaveopties",
+    "heading": "Commitweergave",
+    "onlyMyWork": "Alleen mijn werk",
+    "hiddenAuthors": "Commits van auteurs verbergen",
+    "noAuthors": "Geen auteurs in weergave",
+    "clearHiddenAuthors": "Alle auteurs tonen",
+    "resetFilters": "Weergavefilters resetten",
+    "showHiddenBranches": "Verborgen branches tonen ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Geen commits komen overeen met de weergavefilters",
+    "body": "Je filters verbergen alle geladen commits. Reset ze om de geschiedenis weer te zien.",
+    "reset": "Filters resetten"
   }
 }

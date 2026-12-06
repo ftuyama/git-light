@@ -1,6 +1,9 @@
 import { headCommitIndex as computeHeadCommitIndex } from '@/lib/graph/pendingGraphRow'
+import { authorKey } from '@/lib/graph/authorKey'
 import { translate } from '@/locales'
 import { isHeadBranch } from '@/lib/git/headRef'
+import { useUiStore } from '@/stores/ui'
+import { buildGraphView, type GraphView } from './graphView'
 import type { Branch, Commit } from '@/types/git'
 import type { RepositoryState } from './types'
 
@@ -26,6 +29,32 @@ export const repositoryGetters = {
   },
   headCommitIndex(state: RepositoryState): number {
     return computeHeadCommitIndex(state.commits, state.repository?.headSha)
+  },
+  /**
+   * The commit rows the graph renders: raw history narrowed by the view
+   * filters, with a layout rebuilt for exactly those rows.
+   */
+  graphView(state: RepositoryState): GraphView {
+    const ui = useUiStore()
+    const hiddenBranchIds = ui.hiddenBranchIdsFor(state.repository?.path)
+    if (
+      !ui.graphOnlyMyWork &&
+      ui.hiddenAuthors.length === 0 &&
+      hiddenBranchIds.length === 0
+    ) {
+      return {
+        commits: state.commits,
+        layout: state.layout,
+        headIndex: computeHeadCommitIndex(state.commits, state.repository?.headSha),
+      }
+    }
+    const myAuthorKey = state.commitAuthor ? authorKey(state.commitAuthor) : ''
+    return buildGraphView(state.commits, state.branches, state.repository?.headSha ?? null, {
+      onlyMyWork: ui.graphOnlyMyWork,
+      myAuthorKey: myAuthorKey || null,
+      hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
+      hiddenBranchIds,
+    })
   },
   headCommit(state: RepositoryState): Commit | undefined {
     const headSha = state.repository?.headSha

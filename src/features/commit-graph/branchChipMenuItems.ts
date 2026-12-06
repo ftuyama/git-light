@@ -2,6 +2,8 @@ import {
   Check,
   Cherry,
   Copy,
+  Eye,
+  EyeOff,
   FolderGit2,
   GitBranch,
   GitCompare,
@@ -29,6 +31,9 @@ export interface BranchChipMenuOptions {
   commitSha?: string
   /** Show power-user entries (interactive rebase, cherry pick, tags). */
   advanced?: boolean
+  /** Current graph visibility of the branch, so the menu can offer hide/show. */
+  hiddenFromGraph?: boolean
+  onToggleHidden?: () => void
 }
 
 /** Full ref name used for git commands: `origin/feature` for remote branches. */
@@ -208,6 +213,14 @@ export function branchChipMenuItems(
         onSelect: () => void repo.createTagAt(sha),
       },
     )
+  }
+
+  if (!isCurrent && options.onToggleHidden) {
+    items.push({
+      label: translate(options.hiddenFromGraph ? 'branches.row.show' : 'branches.row.hide'),
+      icon: options.hiddenFromGraph ? EyeOff : Eye,
+      onSelect: options.onToggleHidden,
+    })
   }
 
   items.push(

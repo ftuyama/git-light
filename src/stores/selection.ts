@@ -88,7 +88,7 @@ export const useSelectionStore = defineStore('selection', {
         this.select(sha)
         return
       }
-      this.compareRange = normalizeCompareRange(this.selectedSha, sha, repo.commits)
+      this.compareRange = normalizeCompareRange(this.selectedSha, sha, repo.graphView.commits)
       this.selectedSha = sha
       this.selectedStash = null
       this.selectedBranchId = null
@@ -100,7 +100,7 @@ export const useSelectionStore = defineStore('selection', {
 
     moveBy(delta: number): void {
       const repo = useRepositoryStore()
-      const commits = repo.commits
+      const commits = repo.graphView.commits
       if (commits.length === 0) return
       const current = this.selectedSha
         ? commits.findIndex((c) => c.sha === this.selectedSha)
@@ -111,7 +111,7 @@ export const useSelectionStore = defineStore('selection', {
 
     selectIndex(index: number): void {
       const repo = useRepositoryStore()
-      const commits = repo.commits
+      const commits = repo.graphView.commits
       if (index < 0 || index >= commits.length) return
       this.select(commits[index].sha)
     },

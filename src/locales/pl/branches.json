@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Przeciągnij na inną gałąź, aby scalić lub zrobić rebase",
     "pin": "Przypnij gałąź",
-    "unpin": "Odepnij gałąź"
+    "unpin": "Odepnij gałąź",
+    "hide": "Ukryj gałąź w grafie",
+    "show": "Pokaż gałąź w grafie"
   },
   "menu": {
     "checkout": "Przełącz",

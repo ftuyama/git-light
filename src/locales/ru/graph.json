@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "Копировать SHA",
-    "openOnGithub": "Открыть на GitHub"
+    "openOnGithub": "Открыть на GitHub",
+    "hideAuthor": "Скрыть коммиты автора {name}"
   },
   "branchMenu": {
     "checkout": "Переключиться",
@@ -130,5 +131,20 @@
     "rebase": "При rebase обнаружен конфликт файлов",
     "cherryPick": "При попытке cherry-pick на {target} обнаружен конфликт файлов",
     "revert": "При попытке откатить изменения на {target} обнаружен конфликт файлов"
+  },
+  "viewMenu": {
+    "title": "Параметры просмотра",
+    "heading": "Просмотр коммитов",
+    "onlyMyWork": "Только моя работа",
+    "hiddenAuthors": "Скрыть коммиты авторов",
+    "noAuthors": "В просмотре нет авторов",
+    "clearHiddenAuthors": "Показать всех авторов",
+    "resetFilters": "Сбросить фильтры просмотра",
+    "showHiddenBranches": "Показать скрытые ветки ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Нет коммитов, соответствующих фильтрам",
+    "body": "Фильтры скрывают все загруженные коммиты. Сбросьте их, чтобы снова увидеть историю.",
+    "reset": "Сбросить фильтры"
   }
 }

@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Marcar los commits de fusión con un icono de fusión en la columna del mensaje.",
     "columnWidths": "Ancho de las columnas",
     "resetWidths": "Restablecer anchos",
-    "columnWidthsDescription": "Anchos exactos en píxeles, o arrastra los bordes de las columnas en la cabecera del grafo."
+    "columnWidthsDescription": "Anchos exactos en píxeles, o arrastra los bordes de las columnas en la cabecera del grafo.",
+    "filters": "Filtros",
+    "onlyMyWork": "Solo mi trabajo",
+    "onlyMyWorkDescription": "Oculta los commits de otras personas y las ramas en las que no participas. Se compara con el correo de git user.email.",
+    "hiddenAuthors": "Autores ocultos",
+    "hiddenAuthorsDescription": "Los commits de estos autores se ocultan del grafo. Oculta más desde el menú contextual de un commit.",
+    "noLoadedAuthors": "Todavía no hay autores cargados. Abre un repositorio para verlos.",
+    "clearHiddenAuthors": "Mostrar todos los autores"
   },
   "columnDescriptions": {
     "author": "Mostrar el avatar y el nombre del autor del commit en cada fila.",

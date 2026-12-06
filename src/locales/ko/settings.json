@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "커밋 메시지 열에 병합 아이콘으로 병합 커밋을 표시합니다.",
     "columnWidths": "열 너비",
     "resetWidths": "너비 초기화",
-    "columnWidthsDescription": "정확한 픽셀 너비를 지정하거나 그래프 헤더에서 열 가장자리를 드래그하세요."
+    "columnWidthsDescription": "정확한 픽셀 너비를 지정하거나 그래프 헤더에서 열 가장자리를 드래그하세요.",
+    "filters": "필터",
+    "onlyMyWork": "내 작업만",
+    "onlyMyWorkDescription": "다른 사람의 커밋과 내가 참여하지 않은 브랜치를 숨깁니다. git user.email의 이메일과 비교합니다.",
+    "hiddenAuthors": "숨긴 작성자",
+    "hiddenAuthorsDescription": "이 작성자들의 커밋은 그래프에서 숨겨집니다. 커밋 우클릭 메뉴에서 더 숨길 수 있습니다.",
+    "noLoadedAuthors": "아직 로드된 작성자가 없습니다. 저장소를 열어 확인하세요.",
+    "clearHiddenAuthors": "모든 작성자 표시"
   },
   "columnDescriptions": {
     "author": "각 행에 커밋 작성자의 아바타와 이름을 표시합니다.",

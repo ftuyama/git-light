@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Drag onto another branch to merge or rebase",
     "pin": "Pin branch",
-    "unpin": "Unpin branch"
+    "unpin": "Unpin branch",
+    "hide": "Hide branch from graph",
+    "show": "Show branch in graph"
   },
   "menu": {
     "checkout": "Checkout",

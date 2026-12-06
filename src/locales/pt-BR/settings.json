@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Marca commits de merge com um ícone de merge na coluna de mensagem do commit.",
     "columnWidths": "Larguras das colunas",
     "resetWidths": "Restaurar larguras",
-    "columnWidthsDescription": "Larguras exatas em pixels, ou arraste as bordas das colunas no cabeçalho do grafo."
+    "columnWidthsDescription": "Larguras exatas em pixels, ou arraste as bordas das colunas no cabeçalho do grafo.",
+    "filters": "Filtros",
+    "onlyMyWork": "Apenas meu trabalho",
+    "onlyMyWorkDescription": "Mostra todos os seus commits e o histórico first-parent da main/qa como contexto. As branches paralelas de outras pessoas ficam ocultas. Compara com o e-mail do git user.email.",
+    "hiddenAuthors": "Autores ocultos",
+    "hiddenAuthorsDescription": "Commits destes autores ficam ocultos no grafo. Oculte mais pelo menu de botão direito de um commit.",
+    "noLoadedAuthors": "Nenhum autor carregado ainda. Abra um repositório para vê-los.",
+    "clearHiddenAuthors": "Mostrar todos os autores"
   },
   "columnDescriptions": {
     "author": "Mostra o avatar e o nome do autor do commit em cada linha.",

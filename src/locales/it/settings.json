@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Contrassegna i commit di merge con un'icona di merge nella colonna del messaggio.",
     "columnWidths": "Larghezza colonne",
     "resetWidths": "Reimposta larghezze",
-    "columnWidthsDescription": "Larghezze esatte in pixel, oppure trascina i bordi delle colonne nell'intestazione del grafo."
+    "columnWidthsDescription": "Larghezze esatte in pixel, oppure trascina i bordi delle colonne nell'intestazione del grafo.",
+    "filters": "Filtri",
+    "onlyMyWork": "Solo il mio lavoro",
+    "onlyMyWorkDescription": "Nasconde i commit di altre persone e i rami in cui non sei coinvolto. Confronta con l'email di git user.email.",
+    "hiddenAuthors": "Autori nascosti",
+    "hiddenAuthorsDescription": "I commit di questi autori sono nascosti dal grafo. Nascondine altri dal menu contestuale di un commit.",
+    "noLoadedAuthors": "Nessun autore caricato. Apri un repository per vederli.",
+    "clearHiddenAuthors": "Mostra tutti gli autori"
   },
   "columnDescriptions": {
     "author": "Mostra l'avatar e il nome dell'autore del commit in ogni riga.",

@@ -6,6 +6,7 @@ import {
   Cherry,
   Copy,
   ExternalLink,
+  EyeOff,
   GitBranch,
   GitMerge,
   ListTree,
@@ -23,6 +24,7 @@ import { useBranchInputFocus } from './composables/useBranchInputFocus'
 import type { MenuItem } from '@/components/ui/menu'
 import { relativeTime } from '@/lib/format'
 import { openExternalUrl } from '@/lib/tauri/appBridge'
+import { authorKey } from '@/lib/graph/authorKey'
 import { isHeadSymbolicRef } from '@/lib/git/headRef'
 import { formatRefLabel } from '@shared/git/refLabel'
 import { githubCommitUrl } from '@shared/git/githubUrl'
@@ -149,7 +151,7 @@ const previewBranch = computed(() => {
   if (!isHovered.value || hasBranchRef.value) return null
   const index = commitIndex.value
   if (index < 0) return null
-  return findLaneBranchPreview(index, repo.commits, repo.layout, repo.branches)
+  return findLaneBranchPreview(index, repo.graphView.commits, repo.graphView.layout, repo.branches)
 })
 
 const isCurrentBranchRef = computed(() => primaryRef.value?.ref.isHead === true)
@@ -295,6 +297,12 @@ const nodeToBarConnectorStyle = computed((): Record<string, string> | null => {
     { separator: true },
     { label: t('graph.commitMenu.copySha'), icon: Copy, shortcut: '⌘C', onSelect: copySha },
     { label: t('graph.commitMenu.openOnGithub'), icon: ExternalLink, onSelect: openOnGithub },
+    { separator: true },
+    {
+      label: t('graph.commitMenu.hideAuthor', { name: props.commit.author.name }),
+      icon: EyeOff,
+      onSelect: hideAuthor,
+    },
   )
 
   return items
@@ -338,6 +346,11 @@ function mergeSquash(): void {
 function copySha(): void {
   void navigator.clipboard?.writeText(props.commit.sha)
   toast.push(t('graph.toast.copiedSha'), 'info')
+}
+
+function hideAuthor(): void {
+  const author = props.commit.author
+  ui.hideAuthor({ key: authorKey(author), label: author.name || author.email })
 }
 
 function openOnGithub(): void {

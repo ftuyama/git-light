@@ -40,7 +40,8 @@
     "resetMixed": "混合重置",
     "resetHard": "硬重置",
     "copySha": "复制 SHA",
-    "openOnGithub": "在 GitHub 上打开"
+    "openOnGithub": "在 GitHub 上打开",
+    "hideAuthor": "隐藏 {name} 的提交"
   },
   "branchMenu": {
     "checkout": "检出",
@@ -130,5 +131,20 @@
     "rebase": "变基时发现文件冲突",
     "cherryPick": "尝试拣选到 {target} 时发现文件冲突",
     "revert": "尝试在 {target} 上还原更改时发现文件冲突"
+  },
+  "viewMenu": {
+    "title": "视图选项",
+    "heading": "提交视图",
+    "onlyMyWork": "仅我的工作",
+    "hiddenAuthors": "隐藏作者的提交",
+    "noAuthors": "视图中没有作者",
+    "clearHiddenAuthors": "显示所有作者",
+    "resetFilters": "重置视图筛选",
+    "showHiddenBranches": "显示隐藏的分支（{count}）"
+  },
+  "emptyFiltered": {
+    "title": "没有提交符合视图筛选",
+    "body": "筛选隐藏了所有已加载的提交。重置筛选以重新查看历史。",
+    "reset": "重置筛选"
   }
 }

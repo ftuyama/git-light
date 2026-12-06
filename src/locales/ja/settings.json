@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "コミットメッセージ列でマージコミットにマージアイコンを付けます。",
     "columnWidths": "列幅",
     "resetWidths": "幅をリセット",
-    "columnWidthsDescription": "ピクセル単位の正確な幅、またはグラフのヘッダーで列の端をドラッグします。"
+    "columnWidthsDescription": "ピクセル単位の正確な幅、またはグラフのヘッダーで列の端をドラッグします。",
+    "filters": "フィルター",
+    "onlyMyWork": "自分の作業のみ",
+    "onlyMyWorkDescription": "他の人のコミットと、自分が関与していないブランチを非表示にします。git user.email のメールアドレスと照合します。",
+    "hiddenAuthors": "非表示の作成者",
+    "hiddenAuthorsDescription": "これらの作成者のコミットはグラフに表示されません。コミットの右クリックメニューから追加で非表示にできます。",
+    "noLoadedAuthors": "作成者がまだ読み込まれていません。リポジトリを開いてください。",
+    "clearHiddenAuthors": "すべての作成者を表示"
   },
   "columnDescriptions": {
     "author": "各行にコミット作成者のアバターと名前を表示します。",

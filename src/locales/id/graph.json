@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "Salin SHA",
-    "openOnGithub": "Buka di GitHub"
+    "openOnGithub": "Buka di GitHub",
+    "hideAuthor": "Sembunyikan commit dari {name}"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Konflik file ditemukan saat me-rebase",
     "cherryPick": "Konflik file ditemukan saat mencoba cherry-pick ke {target}",
     "revert": "Konflik file ditemukan saat mencoba me-revert perubahan pada {target}"
+  },
+  "viewMenu": {
+    "title": "Opsi tampilan",
+    "heading": "Tampilan commit",
+    "onlyMyWork": "Hanya pekerjaan saya",
+    "hiddenAuthors": "Sembunyikan commit penulis",
+    "noAuthors": "Tidak ada penulis dalam tampilan",
+    "clearHiddenAuthors": "Tampilkan semua penulis",
+    "resetFilters": "Reset filter tampilan",
+    "showHiddenBranches": "Tampilkan branch tersembunyi ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Tidak ada commit yang cocok dengan filter tampilan",
+    "body": "Filter Anda menyembunyikan semua commit yang dimuat. Reset untuk melihat riwayat lagi.",
+    "reset": "Reset filter"
   }
 }

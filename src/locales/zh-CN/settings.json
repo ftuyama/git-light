@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "在提交信息列中用合并图标标记合并提交。",
     "columnWidths": "列宽",
     "resetWidths": "重置列宽",
-    "columnWidthsDescription": "精确的像素宽度，也可以在提交图表头拖动列边缘。"
+    "columnWidthsDescription": "精确的像素宽度，也可以在提交图表头拖动列边缘。",
+    "filters": "筛选",
+    "onlyMyWork": "仅我的工作",
+    "onlyMyWorkDescription": "隐藏他人的提交和你不参与的分支。与 git user.email 中的邮箱匹配。",
+    "hiddenAuthors": "隐藏的作者",
+    "hiddenAuthorsDescription": "这些作者的提交会从图中隐藏。可通过提交的右键菜单隐藏更多。",
+    "noLoadedAuthors": "尚未加载作者。打开仓库即可查看。",
+    "clearHiddenAuthors": "显示所有作者"
   },
   "columnDescriptions": {
     "author": "在每行显示提交作者的头像和名称。",

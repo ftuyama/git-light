@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Birleştirme commit'lerini commit mesajı sütununda bir birleştirme simgesiyle işaretle.",
     "columnWidths": "Sütun genişlikleri",
     "resetWidths": "Genişlikleri sıfırla",
-    "columnWidthsDescription": "Tam piksel genişlikleri veya grafik başlığındaki sütun kenarlarını sürükleyin."
+    "columnWidthsDescription": "Tam piksel genişlikleri veya grafik başlığındaki sütun kenarlarını sürükleyin.",
+    "filters": "Filtreler",
+    "onlyMyWork": "Yalnızca benim işim",
+    "onlyMyWorkDescription": "Başkalarının commit'lerini ve dahil olmadığınız dalları gizler. git user.email adresindeki e-postayla karşılaştırır.",
+    "hiddenAuthors": "Gizli yazarlar",
+    "hiddenAuthorsDescription": "Bu yazarların commit'leri grafikte gizlenir. Bir commit'in sağ tık menüsünden daha fazlasını gizleyin.",
+    "noLoadedAuthors": "Henüz yazar yüklenmedi. Görmek için bir depo açın.",
+    "clearHiddenAuthors": "Tüm yazarları göster"
   },
   "columnDescriptions": {
     "author": "Her satırda commit yazarının avatarını ve adını göster.",

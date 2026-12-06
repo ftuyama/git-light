@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Kéo lên nhánh khác để merge hoặc rebase",
     "pin": "Ghim nhánh",
-    "unpin": "Bỏ ghim nhánh"
+    "unpin": "Bỏ ghim nhánh",
+    "hide": "Ẩn nhánh khỏi đồ thị",
+    "show": "Hiện nhánh trong đồ thị"
   },
   "menu": {
     "checkout": "Checkout",

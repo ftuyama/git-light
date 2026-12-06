@@ -4,6 +4,7 @@ import { Check, ChevronRight, GitCommitHorizontal, Heart, Keyboard, Languages, P
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import Button from '@/components/ui/Button.vue'
+import Avatar from '@/components/ui/Avatar.vue'
 import LocaleFlag from '@/components/ui/LocaleFlag.vue'
 import SearchInput from '@/components/ui/SearchInput.vue'
 import SettingsCreditsPanel from './SettingsCreditsPanel.vue'
@@ -54,12 +55,15 @@ import {
 import { useUiStore } from '@/stores/ui'
 import { useRepositoryStore } from '@/stores/repository'
 import { clearAvatarCache } from '@/lib/avatarCache'
+import { authorKey } from '@/lib/graph/authorKey'
+import { resolveAuthor } from '@/lib/resolveAuthor'
+import type { Author } from '@/types/git'
 import { resetGithubAuthorSync, syncGithubAuthors } from '@/lib/githubAvatarSync'
 
 const { t } = useI18n()
 const ui = useUiStore()
 const repo = useRepositoryStore()
-const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, commitGraphLimit, fileListView, theme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec } =
+const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec } =
   storeToRefs(ui)
 
 const activeCategory = ref<SettingsCategory>('appearance')
@@ -356,6 +360,30 @@ function onGraphScopeAll(value: boolean): void {
 function onCommitGraphLimit(value: number): void {
   ui.setCommitGraphLimit(value)
   refreshGraphIfOpen()
+}
+
+/** Authors in the loaded history, plus hidden ones no longer on screen. */
+const graphAuthorOptions = computed(() => {
+  const seen = new Map<string, Author>()
+  for (const commit of repo.commits) {
+    const key = authorKey(commit.author)
+    if (!seen.has(key)) seen.set(key, commit.author)
+  }
+  for (const author of ui.hiddenAuthors) {
+    if (!seen.has(author.key)) seen.set(author.key, resolveAuthor(author.label, author.key))
+  }
+  return [...seen.entries()]
+    .map(([key, author]) => ({ key, author, label: author.name || key }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+})
+
+function isAuthorHidden(key: string): boolean {
+  return ui.hiddenAuthors.some((author) => author.key === key)
+}
+
+function setAuthorHidden(key: string, label: string, hidden: boolean): void {
+  if (hidden) ui.hideAuthor({ key, label })
+  else ui.unhideAuthor(key)
 }
 
 function onSectionState(key: SectionKey, state: string): void {
@@ -811,6 +839,62 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                             onCommitGraphLimit(Number(($event.target as HTMLInputElement).value))
                           "
                         />
+                      </div>
+                    </section>
+                    <section class="mt-5 space-y-0.5">
+                      <h3
+                        class="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.commitGraph.filters') }}
+                      </h3>
+                      <SettingsRow
+                        anchor="settings-graph-only-mine"
+                        :label="$t('settings.commitGraph.onlyMyWork')"
+                        :description="$t('settings.commitGraph.onlyMyWorkDescription')"
+                        :model-value="graphOnlyMyWork"
+                        @update:model-value="ui.setGraphOnlyMyWork($event)"
+                      />
+                    </section>
+                    <section class="mt-5 space-y-0.5">
+                      <div class="flex items-center justify-between gap-3 px-3 pb-1">
+                        <h3
+                          class="text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                        >
+                          {{ $t('settings.commitGraph.hiddenAuthors') }}
+                        </h3>
+                        <Button
+                          v-if="ui.hiddenAuthors.length"
+                          variant="secondary"
+                          size="sm"
+                          @click="ui.clearHiddenAuthors()"
+                        >
+                          {{ $t('settings.commitGraph.clearHiddenAuthors') }}
+                        </Button>
+                      </div>
+                      <p
+                        id="settings-hidden-authors"
+                        class="px-3 pb-1 text-[12px] text-[var(--color-fg-muted)]"
+                      >
+                        {{ $t('settings.commitGraph.hiddenAuthorsDescription') }}
+                      </p>
+                      <p
+                        v-if="graphAuthorOptions.length === 0"
+                        class="px-3 py-2 text-[12px] text-[var(--color-fg-muted)]"
+                      >
+                        {{ $t('settings.commitGraph.noLoadedAuthors') }}
+                      </p>
+                      <div v-else class="space-y-0.5 pl-3">
+                        <SettingsRow
+                          v-for="author in graphAuthorOptions"
+                          :key="author.key"
+                          :label="author.label"
+                          :model-value="isAuthorHidden(author.key)"
+                          @update:model-value="setAuthorHidden(author.key, author.label, $event)"
+                        >
+                          <template #leading>
+                            <Avatar :author="author.author" :size="20" />
+                          </template>
+                        </SettingsRow>
                       </div>
                     </section>
                     <section class="mt-5 space-y-0.5">

@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Birleştirmek veya rebase yapmak için başka bir dalın üzerine sürükleyin",
     "pin": "Dalı sabitle",
-    "unpin": "Dal sabitlemesini kaldır"
+    "unpin": "Dal sabitlemesini kaldır",
+    "hide": "Dalı grafikte gizle",
+    "show": "Dalı grafikte göster"
   },
   "menu": {
     "checkout": "Checkout",

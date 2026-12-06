@@ -29,6 +29,8 @@ import {
   type CommitColumnWidthKey,
   type DiffViewMode,
   type FileListView,
+  type HiddenAuthor,
+  type HiddenBranchesRepo,
   type PullDefault,
   type RepoTabPref,
   type SectionKey,
@@ -74,6 +76,9 @@ function snapshot(state: {
   columns: UserPreferences['columns']
   columnWidths: UserPreferences['columnWidths']
   graphScopeAll: boolean
+  graphOnlyMyWork: boolean
+  hiddenAuthors: HiddenAuthor[]
+  hiddenBranchesByRepo: HiddenBranchesRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -108,6 +113,9 @@ function snapshot(state: {
     columns: state.columns,
     columnWidths: state.columnWidths,
     graphScopeAll: state.graphScopeAll,
+    graphOnlyMyWork: state.graphOnlyMyWork,
+    hiddenAuthors: state.hiddenAuthors,
+    hiddenBranchesByRepo: state.hiddenBranchesByRepo,
     commitGraphLimit: state.commitGraphLimit,
     showTimeMarkers: state.showTimeMarkers,
     showMergeIndicators: state.showMergeIndicators,
@@ -145,6 +153,9 @@ export const useUiStore = defineStore('ui', {
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
+    graphOnlyMyWork: false,
+    hiddenAuthors: [] as HiddenAuthor[],
+    hiddenBranchesByRepo: [] as HiddenBranchesRepo[],
     commitGraphLimit: defaultPreferences().commitGraphLimit,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -204,6 +215,12 @@ export const useUiStore = defineStore('ui', {
       this.columns = saved.columns
       this.columnWidths = saved.columnWidths
       this.graphScopeAll = saved.graphScopeAll
+      this.graphOnlyMyWork = saved.graphOnlyMyWork
+      this.hiddenAuthors = saved.hiddenAuthors.map((author) => ({ ...author }))
+      this.hiddenBranchesByRepo = saved.hiddenBranchesByRepo.map((entry) => ({
+        path: entry.path,
+        branchIds: [...entry.branchIds],
+      }))
       this.commitGraphLimit = saved.commitGraphLimit
       this.showTimeMarkers = saved.showTimeMarkers
       this.showMergeIndicators = saved.showMergeIndicators
@@ -252,6 +269,9 @@ export const useUiStore = defineStore('ui', {
           columns: this.columns,
           columnWidths: this.columnWidths,
           graphScopeAll: this.graphScopeAll,
+          graphOnlyMyWork: this.graphOnlyMyWork,
+          hiddenAuthors: this.hiddenAuthors,
+          hiddenBranchesByRepo: this.hiddenBranchesByRepo,
           commitGraphLimit: this.clampedCommitGraphLimit,
           showTimeMarkers: this.showTimeMarkers,
           showMergeIndicators: this.showMergeIndicators,
@@ -414,6 +434,52 @@ export const useUiStore = defineStore('ui', {
     },
     setGraphScopeAll(value: boolean): void {
       this.graphScopeAll = value
+    },
+    setGraphOnlyMyWork(value: boolean): void {
+      this.graphOnlyMyWork = value
+    },
+    hideAuthor(author: HiddenAuthor): void {
+      if (/^\s*$/.test(author.key)) return
+      const key = author.key.trim().toLowerCase()
+      if (this.hiddenAuthors.some((entry) => entry.key === key)) return
+      this.hiddenAuthors = [...this.hiddenAuthors, { key, label: author.label || key }]
+    },
+    unhideAuthor(key: string): void {
+      const normalized = key.trim().toLowerCase()
+      this.hiddenAuthors = this.hiddenAuthors.filter((entry) => entry.key !== normalized)
+    },
+    clearHiddenAuthors(): void {
+      this.hiddenAuthors = []
+    },
+    hiddenBranchIdsFor(path: string | null | undefined): string[] {
+      if (!path) return []
+      return this.hiddenBranchesByRepo.find((entry) => entry.path === path)?.branchIds ?? []
+    },
+    isBranchHidden(path: string | null | undefined, branchId: string): boolean {
+      return this.hiddenBranchIdsFor(path).includes(branchId)
+    },
+    setBranchHidden(
+      path: string | null | undefined,
+      branchId: string,
+      hidden: boolean,
+    ): void {
+      if (!path) return
+      const others = this.hiddenBranchesByRepo.filter((entry) => entry.path !== path)
+      const current = new Set(this.hiddenBranchIdsFor(path))
+      if (hidden) current.add(branchId)
+      else current.delete(branchId)
+      this.hiddenBranchesByRepo = current.size
+        ? [...others, { path, branchIds: [...current] }]
+        : others
+    },
+    toggleBranchHidden(path: string | null | undefined, branchId: string): void {
+      this.setBranchHidden(path, branchId, !this.isBranchHidden(path, branchId))
+    },
+    clearHiddenBranches(path: string | null | undefined): void {
+      if (!path) return
+      this.hiddenBranchesByRepo = this.hiddenBranchesByRepo.filter(
+        (entry) => entry.path !== path,
+      )
     },
     setCommitGraphLimit(value: number): void {
       this.commitGraphLimit = clampCommitGraphLimit(value)

@@ -40,7 +40,8 @@
     "resetMixed": "ミックス",
     "resetHard": "ハード",
     "copySha": "SHA をコピー",
-    "openOnGithub": "GitHub で開く"
+    "openOnGithub": "GitHub で開く",
+    "hideAuthor": "{name} のコミットを非表示"
   },
   "branchMenu": {
     "checkout": "チェックアウト",
@@ -130,5 +131,20 @@
     "rebase": "リベース中にファイル競合が見つかりました",
     "cherryPick": "{target}へのチェリーピック中にファイル競合が見つかりました",
     "revert": "{target}の変更を打ち消す際にファイル競合が見つかりました"
+  },
+  "viewMenu": {
+    "title": "表示オプション",
+    "heading": "コミット表示",
+    "onlyMyWork": "自分の作業のみ",
+    "hiddenAuthors": "作成者のコミットを非表示",
+    "noAuthors": "表示中の作成者はありません",
+    "clearHiddenAuthors": "すべての作成者を表示",
+    "resetFilters": "表示フィルターをリセット",
+    "showHiddenBranches": "非表示のブランチを表示 ({count})"
+  },
+  "emptyFiltered": {
+    "title": "表示フィルターに一致するコミットがありません",
+    "body": "フィルターにより読み込み済みのコミットがすべて非表示になっています。リセットして履歴を表示してください。",
+    "reset": "フィルターをリセット"
   }
 }

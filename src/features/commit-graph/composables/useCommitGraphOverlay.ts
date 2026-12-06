@@ -54,6 +54,10 @@ export function useCommitGraphOverlay(options: {
   const repo = useRepositoryStore()
   const selection = useSelectionStore()
   const { selectedSha, selectedStash, graphFilter } = storeToRefs(selection)
+  /** Filtered rows/layout the graph actually renders (see `repo.graphView`). */
+  const graphView = computed(() => repo.graphView)
+  const viewCommits = computed(() => graphView.value.commits)
+  const viewLayout = computed(() => graphView.value.layout)
   const {
     virtualItems,
     rows,
@@ -79,13 +83,13 @@ export function useCommitGraphOverlay(options: {
     nodeCenterX(laneX(lane, laneWidth.value), nodeSize.value, graphColumnWidth.value)
 
   const laneXAtRow = (row: number, lane: number): number =>
-    repo.layout.nodes[row]?.lane === lane ? nodeX(lane) : laneX(lane, laneWidth.value)
+    viewLayout.value.nodes[row]?.lane === lane ? nodeX(lane) : laneX(lane, laneWidth.value)
 
-  const commitIndexBySha = computed(() => buildCommitIndex(repo.commits))
+  const commitIndexBySha = computed(() => buildCommitIndex(viewCommits.value))
 
   const stashLanes = computed(() =>
     resolveStashLanes({
-      layout: repo.layout,
+      layout: viewLayout.value,
       stashes: repo.stashes,
       indexBySha: commitIndexBySha.value,
       headIndex: headIndex.value,
@@ -99,7 +103,7 @@ export function useCommitGraphOverlay(options: {
 
   const graphContentWidth = computed(() => {
     const commitLanes =
-      Math.max(1, repo.layout.maxLanes) + (repo.stashes.length > 0 ? 1 : 0)
+      Math.max(1, viewLayout.value.maxLanes) + (repo.stashes.length > 0 ? 1 : 0)
     return (
       LANE_LEFT_PAD +
       LANE_RIGHT_PAD +
@@ -127,7 +131,7 @@ export function useCommitGraphOverlay(options: {
           `${candidate.remote}/${candidate.name}` === source),
     )
     if (branch) return branch.tipSha
-    const commit = repo.commits.find(
+    const commit = viewCommits.value.find(
       (candidate) => candidate.sha === source || candidate.sha.startsWith(source),
     )
     return commit?.sha ?? null
@@ -141,7 +145,7 @@ export function useCommitGraphOverlay(options: {
 
     const isCommitDimmed = (commitIndex: number): boolean => {
       if (!filtering) return false
-      const commit = repo.commits[commitIndex]
+      const commit = viewCommits.value[commitIndex]
       return commit ? !commitMatchesFilter(commit, graphFilter.value) : false
     }
 
@@ -156,8 +160,8 @@ export function useCommitGraphOverlay(options: {
      * instead of leaving a short flat stub at the join.
      */
     const convergeEndX = (band: number, toLane: number, x1: number, x2: number): number => {
-      const node = repo.layout.nodes[band + 1]
-      const commit = repo.commits[band + 1]
+      const node = viewLayout.value.nodes[band + 1]
+      const commit = viewCommits.value[band + 1]
       if (!node || !commit || node.lane !== toLane) return x2
       const inset = nodeEdgeEndInset(nodeSize.value, commit.isMerge)
       if (inset <= 0) return x2
@@ -170,8 +174,8 @@ export function useCommitGraphOverlay(options: {
      * the transparent edge of the avatar as a sliver of the branch color.
      */
     const nodeEndInset = (row: number, lane: number): number => {
-      const node = repo.layout.nodes[row]
-      const commit = repo.commits[row]
+      const node = viewLayout.value.nodes[row]
+      const commit = viewCommits.value[row]
       if (!node || !commit || node.lane !== lane) return 0
       return nodeEdgeEndInset(nodeSize.value, commit.isMerge)
     }
@@ -184,13 +188,13 @@ export function useCommitGraphOverlay(options: {
       const minCommit = Math.min(...visibleCommitIndices)
       const maxCommit = Math.max(...visibleCommitIndices)
       for (let band = minCommit; band <= maxCommit; band++) {
-        const segments = repo.layout.bands[band]
+        const segments = viewLayout.value.bands[band]
         if (!segments) continue
         // Bands connect consecutive commit rows; stash/pending rows inserted
         // between them shift Y positions via the row map.
         const y1 = rowCenterY(virtualIndexForCommitIndex(band), rowHeight)
         const nextVirtual =
-          band + 1 < repo.commits.length
+          band + 1 < viewCommits.value.length
             ? virtualIndexForCommitIndex(band + 1)
             : virtualIndexForCommitIndex(band) + 1
         const y2 = rowCenterY(nextVirtual, rowHeight)
@@ -241,7 +245,7 @@ export function useCommitGraphOverlay(options: {
     ) {
       const headVirtual = virtualIndexForCommitIndex(headIndex.value)
       if (items[items.length - 1].index >= headVirtual && headVirtual >= 0) {
-        const headNode = repo.layout.nodes[headIndex.value]
+        const headNode = viewLayout.value.nodes[headIndex.value]
         if (headNode) {
           const x = nodeX(headNode.lane)
           const y1 = rowCenterY(pendingVirtual, rowHeight)
@@ -263,7 +267,7 @@ export function useCommitGraphOverlay(options: {
           const sourceIndex = mergeSourceSha.value
             ? commitIndexBySha.value.get(mergeSourceSha.value)
             : undefined
-          const sourceNode = sourceIndex == null ? undefined : repo.layout.nodes[sourceIndex]
+          const sourceNode = sourceIndex == null ? undefined : viewLayout.value.nodes[sourceIndex]
           if (sourceIndex != null && sourceNode) {
             const sourceVirtual = virtualIndexForCommitIndex(sourceIndex)
             const firstVisible = items[0].index
@@ -309,7 +313,7 @@ export function useCommitGraphOverlay(options: {
         if (stashVirtual < firstVisible || stashVirtual > lastVisible) return
         const baseIndex = stash.baseSha ? (indexBySha.get(stash.baseSha) ?? -1) : -1
         if (baseIndex < 0) return
-        const baseNode = repo.layout.nodes[baseIndex]
+        const baseNode = viewLayout.value.nodes[baseIndex]
         if (!baseNode) return
         const baseVirtual = virtualIndexForCommitIndex(baseIndex)
         if (baseVirtual < firstVisible || baseVirtual > lastVisible) return
@@ -340,7 +344,7 @@ export function useCommitGraphOverlay(options: {
       const visible =
         pendingVirtual >= 0 &&
         virtualItems.value.some((item) => item.index === pendingVirtual)
-      const headNode = repo.layout.nodes[headIndex.value]
+      const headNode = viewLayout.value.nodes[headIndex.value]
       if (visible && headNode) {
         nodes.push({
           key: 'pending',
@@ -373,8 +377,8 @@ export function useCommitGraphOverlay(options: {
       }
       const commitIndex = resolveCommitIndex(item.index)
       if (commitIndex === null) continue
-      const node = repo.layout.nodes[commitIndex]
-      const commit = repo.commits[commitIndex]
+      const node = viewLayout.value.nodes[commitIndex]
+      const commit = viewCommits.value[commitIndex]
       if (!node || !commit) continue
       nodes.push({
         key: node.sha,

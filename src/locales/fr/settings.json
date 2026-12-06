@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Marquer les commits de fusion avec une icône de fusion dans la colonne du message de commit.",
     "columnWidths": "Largeurs des colonnes",
     "resetWidths": "Réinitialiser les largeurs",
-    "columnWidthsDescription": "Largeurs exactes en pixels, ou faites glisser les bords des colonnes dans l’en-tête du graphe."
+    "columnWidthsDescription": "Largeurs exactes en pixels, ou faites glisser les bords des colonnes dans l’en-tête du graphe.",
+    "filters": "Filtres",
+    "onlyMyWork": "Uniquement mon travail",
+    "onlyMyWorkDescription": "Masque les commits des autres et les branches où vous n'êtes pas impliqué. Comparaison avec l'e-mail de git user.email.",
+    "hiddenAuthors": "Auteurs masqués",
+    "hiddenAuthorsDescription": "Les commits de ces auteurs sont masqués dans le graphe. Masquez-en d'autres via le menu contextuel d'un commit.",
+    "noLoadedAuthors": "Aucun auteur chargé pour l'instant. Ouvrez un dépôt pour les voir.",
+    "clearHiddenAuthors": "Afficher tous les auteurs"
   },
   "columnDescriptions": {
     "author": "Afficher l’avatar et le nom de l’auteur du commit dans chaque ligne.",

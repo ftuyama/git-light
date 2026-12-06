@@ -1,4 +1,4 @@
-import { Check, GitBranch, GitCompare, Link, Pencil, Star, Trash2 } from '@lucide/vue'
+import { Check, Eye, EyeOff, GitBranch, GitCompare, Link, Pencil, Star, Trash2 } from '@lucide/vue'
 import type { MenuItem } from '@/components/ui/menu'
 import type { Branch } from '@/types/git'
 import type { useRepositoryStore } from '@/stores/repository'
@@ -9,11 +9,26 @@ type RepositoryStore = ReturnType<typeof useRepositoryStore>
 /** Minimal translator shape, so components can pass a locale-reactive `t`. */
 export type TranslateFn = (key: string) => string
 
+/** Optional graph-visibility state, so the menu can offer hide/show. */
+export interface BranchMenuOptions {
+  hiddenFromGraph?: boolean
+  onToggleHidden?: () => void
+}
+
 export function branchMenuItems(
   repo: RepositoryStore,
   branch: Branch,
   t: TranslateFn = translate,
+  options: BranchMenuOptions = {},
 ): MenuItem[] {
+  const hideItem: MenuItem | null = !branch.isCurrent && options.onToggleHidden
+    ? {
+        label: t(options.hiddenFromGraph ? 'branches.row.show' : 'branches.row.hide'),
+        icon: options.hiddenFromGraph ? EyeOff : Eye,
+        onSelect: options.onToggleHidden,
+      }
+    : null
+
   if (branch.kind === 'remote') {
     return [
       {
@@ -21,6 +36,7 @@ export function branchMenuItems(
         icon: Check,
         onSelect: () => repo.checkoutRemoteBranch(branch),
       },
+      ...(hideItem ? [hideItem] : []),
       {
         label: t('branches.menu.deleteRemote'),
         icon: Trash2,
@@ -72,6 +88,7 @@ export function branchMenuItems(
       icon: Star,
       onSelect: () => repo.toggleFavorite(branch.id),
     },
+    ...(hideItem ? [hideItem] : []),
     { separator: true },
     {
       label: t('common.actions.delete'),

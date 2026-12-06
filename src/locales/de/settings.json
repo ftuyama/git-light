@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Merge-Commits mit einem Merge-Symbol in der Commit-Nachrichtenspalte markieren.",
     "columnWidths": "Spaltenbreiten",
     "resetWidths": "Breiten zurücksetzen",
-    "columnWidthsDescription": "Exakte Pixelbreiten oder ziehen Sie die Spaltenränder in der Graph-Kopfzeile."
+    "columnWidthsDescription": "Exakte Pixelbreiten oder ziehen Sie die Spaltenränder in der Graph-Kopfzeile.",
+    "filters": "Filter",
+    "onlyMyWork": "Nur meine Arbeit",
+    "onlyMyWorkDescription": "Blendet Commits anderer Personen und Branches aus, an denen Sie nicht beteiligt sind. Verglichen wird mit der E-Mail aus git user.email.",
+    "hiddenAuthors": "Ausgeblendete Autoren",
+    "hiddenAuthorsDescription": "Commits dieser Autoren werden im Graphen ausgeblendet. Weitere über das Kontextmenü eines Commits ausblenden.",
+    "noLoadedAuthors": "Noch keine Autoren geladen. Öffnen Sie ein Repository, um sie zu sehen.",
+    "clearHiddenAuthors": "Alle Autoren anzeigen"
   },
   "columnDescriptions": {
     "author": "Avatar und Namen des Commit-Autors in jeder Zeile anzeigen.",

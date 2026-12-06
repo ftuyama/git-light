@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "SHA kopieren",
-    "openOnGithub": "Auf GitHub öffnen"
+    "openOnGithub": "Auf GitHub öffnen",
+    "hideAuthor": "Commits von {name} ausblenden"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "Beim Rebase wurde ein Dateikonflikt gefunden",
     "cherryPick": "Beim Versuch, auf {target} zu cherry-picken, wurde ein Dateikonflikt gefunden",
     "revert": "Beim Versuch, Änderungen auf {target} rückgängig zu machen, wurde ein Dateikonflikt gefunden"
+  },
+  "viewMenu": {
+    "title": "Ansichtsoptionen",
+    "heading": "Commit-Ansicht",
+    "onlyMyWork": "Nur meine Arbeit",
+    "hiddenAuthors": "Commits von Autoren ausblenden",
+    "noAuthors": "Keine Autoren in der Ansicht",
+    "clearHiddenAuthors": "Alle Autoren anzeigen",
+    "resetFilters": "Ansichtsfilter zurücksetzen",
+    "showHiddenBranches": "Ausgeblendete Branches anzeigen ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Keine Commits entsprechen den Ansichtsfiltern",
+    "body": "Ihre Filter blenden alle geladenen Commits aus. Setzen Sie sie zurück, um den Verlauf wiederzusehen.",
+    "reset": "Ansichtsfilter zurücksetzen"
   }
 }

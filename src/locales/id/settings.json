@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Tandai commit merge dengan ikon merge di kolom pesan commit.",
     "columnWidths": "Lebar kolom",
     "resetWidths": "Reset lebar",
-    "columnWidthsDescription": "Lebar piksel tepat, atau seret tepi kolom di header grafik."
+    "columnWidthsDescription": "Lebar piksel tepat, atau seret tepi kolom di header grafik.",
+    "filters": "Filter",
+    "onlyMyWork": "Hanya pekerjaan saya",
+    "onlyMyWorkDescription": "Sembunyikan commit orang lain dan branch tempat Anda tidak terlibat. Dicocokkan dengan email di git user.email.",
+    "hiddenAuthors": "Penulis disembunyikan",
+    "hiddenAuthorsDescription": "Commit dari penulis ini disembunyikan dari grafik. Sembunyikan lebih banyak dari menu klik kanan commit.",
+    "noLoadedAuthors": "Belum ada penulis dimuat. Buka repositori untuk melihatnya.",
+    "clearHiddenAuthors": "Tampilkan semua penulis"
   },
   "columnDescriptions": {
     "author": "Tampilkan avatar dan nama penulis commit di setiap baris.",

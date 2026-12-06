@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Arraste sobre outro branch para fazer merge ou rebase",
     "pin": "Fixar branch",
-    "unpin": "Desafixar branch"
+    "unpin": "Desafixar branch",
+    "hide": "Ocultar branch do grafo",
+    "show": "Mostrar branch no grafo"
   },
   "menu": {
     "checkout": "Fazer checkout",

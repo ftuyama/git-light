@@ -23,11 +23,11 @@ export function useCommitGraphVirtualList(options: {
 
   /** Ordered rows: pending row, then commits with stashes above their base. */
   const rows = computed<GraphRow[]>(() =>
-    buildGraphRows(repo.commits, hasPendingRow.value, repo.stashes),
+    buildGraphRows(repo.graphView.commits, hasPendingRow.value, repo.stashes),
   )
 
   const commitVirtualByCommit = computed(() => commitVirtualIndexByCommit(rows.value))
-  const commitIndexBySha = computed(() => buildCommitIndex(repo.commits))
+  const commitIndexBySha = computed(() => buildCommitIndex(repo.graphView.commits))
 
   const pendingVirtualIndex = computed(() =>
     rows.value.findIndex((row) => row.kind === 'pending'),

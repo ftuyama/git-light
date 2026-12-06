@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "Copy SHA",
-    "openOnGithub": "Open on GitHub"
+    "openOnGithub": "Open on GitHub",
+    "hideAuthor": "Hide commits from {name}"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -130,5 +131,20 @@
     "rebase": "A file conflict was found while rebasing",
     "cherryPick": "A file conflict was found when attempting to cherry-pick onto {target}",
     "revert": "A file conflict was found when attempting to revert changes on {target}"
+  },
+  "viewMenu": {
+    "title": "View options",
+    "heading": "Commit view",
+    "onlyMyWork": "Only my work",
+    "hiddenAuthors": "Hide commits from authors",
+    "noAuthors": "No authors in view",
+    "clearHiddenAuthors": "Show all authors",
+    "resetFilters": "Reset view filters",
+    "showHiddenBranches": "Show hidden branches ({count})"
+  },
+  "emptyFiltered": {
+    "title": "No commits match the view filters",
+    "body": "Your filters hide every loaded commit. Reset them to see the history again.",
+    "reset": "Reset view filters"
   }
 }

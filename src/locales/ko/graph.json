@@ -40,7 +40,8 @@
     "resetMixed": "Mixed",
     "resetHard": "Hard",
     "copySha": "SHA 복사",
-    "openOnGithub": "GitHub에서 열기"
+    "openOnGithub": "GitHub에서 열기",
+    "hideAuthor": "{name}의 커밋 숨기기"
   },
   "branchMenu": {
     "checkout": "체크아웃",
@@ -130,5 +131,20 @@
     "rebase": "리베이스하는 중 파일 충돌이 발견되었습니다",
     "cherryPick": "{target}에 체리픽하는 중 파일 충돌이 발견되었습니다",
     "revert": "{target}에서 변경 사항을 되돌리는 중 파일 충돌이 발견되었습니다"
+  },
+  "viewMenu": {
+    "title": "보기 옵션",
+    "heading": "커밋 보기",
+    "onlyMyWork": "내 작업만",
+    "hiddenAuthors": "작성자 커밋 숨기기",
+    "noAuthors": "보기에 작성자가 없습니다",
+    "clearHiddenAuthors": "모든 작성자 표시",
+    "resetFilters": "보기 필터 초기화",
+    "showHiddenBranches": "숨긴 브랜치 표시 ({count})"
+  },
+  "emptyFiltered": {
+    "title": "보기 필터와 일치하는 커밋이 없습니다",
+    "body": "필터가 로드된 모든 커밋을 숨기고 있습니다. 초기화하여 기록을 다시 확인하세요.",
+    "reset": "필터 초기화"
   }
 }

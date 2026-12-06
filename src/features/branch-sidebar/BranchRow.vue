@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
-import { ArrowDown, ArrowUp, Check, Cloud, GitBranch, Star } from '@lucide/vue'
+import { ArrowDown, ArrowUp, Check, Cloud, Eye, EyeOff, GitBranch, Star } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import { remoteProviderFor } from '@/lib/git/remoteProvider'
@@ -12,6 +12,7 @@ import { cn, laneColor } from '@/lib/utils'
 import type { Branch } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
+import { useUiStore } from '@/stores/ui'
 import { useBranchDragStore } from '@/stores/branchDrag'
 import {
   readBranchDragPayload,
@@ -21,6 +22,7 @@ import {
 const props = defineProps<{ branch: Branch; depth?: number; query?: string }>()
 const repo = useRepositoryStore()
 const selection = useSelectionStore()
+const ui = useUiStore()
 const branchDrag = useBranchDragStore()
 const { selectedBranchId } = storeToRefs(selection)
 const { t } = useI18n()
@@ -96,15 +98,29 @@ const displayName = computed(() => {
 })
 const nameSegments = computed(() => highlightBranchName(displayName.value, props.query ?? ''))
 
-const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key)))
+const isHiddenFromGraph = computed(() =>
+  ui.isBranchHidden(repo.repository?.path, props.branch.id),
+)
+
+function toggleHiddenFromGraph(): void {
+  ui.toggleBranchHidden(repo.repository?.path, props.branch.id)
+}
+
+const menu = computed(() =>
+  branchMenuItems(repo, props.branch, (key) => t(key), {
+    hiddenFromGraph: isHiddenFromGraph.value,
+    onToggleHidden: toggleHiddenFromGraph,
+  }),
+)
 </script>
 
 <template>
   <ContextMenu :items="menu">
     <div
-      class="app-no-drag group/branch focus-ring flex h-7 items-center gap-2 rounded-md pr-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
+      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pr-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
       :class="[
         branch.isCurrent ? 'bg-[var(--color-accent-soft)]' : '',
+        isHiddenFromGraph ? 'opacity-60' : '',
         isSidebarSelected && !branch.isCurrent ? 'bg-[var(--color-accent-soft)]/50 ring-1 ring-[var(--color-accent)] ring-inset' : '',
         isDragging ? 'opacity-40' : '',
         isDropTarget ? 'ring-2 ring-[var(--color-accent)] ring-inset' : '',
@@ -122,6 +138,26 @@ const menu = computed(() => branchMenuItems(repo, props.branch, (key) => t(key))
       @click="onClick"
       @dblclick="isRemote ? repo.checkoutRemoteBranch(branch) : repo.checkoutBranch(branch.name)"
     >
+      <button
+        v-if="!branch.isCurrent"
+        type="button"
+        draggable="false"
+        class="focus-ring absolute top-1/2 left-1 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded transition-opacity"
+        :class="
+          isHiddenFromGraph
+            ? 'text-[var(--color-fg-muted)] opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]'
+            : 'text-[var(--color-fg-subtle)] opacity-0 group-hover/branch:opacity-100 hover:text-[var(--color-fg)]'
+        "
+        :aria-label="isHiddenFromGraph ? $t('branches.row.show') : $t('branches.row.hide')"
+        :title="isHiddenFromGraph ? $t('branches.row.show') : $t('branches.row.hide')"
+        @click.stop="toggleHiddenFromGraph"
+        @dblclick.stop
+        @dragstart.stop.prevent
+      >
+        <EyeOff v-if="isHiddenFromGraph" :size="12" />
+        <Eye v-else :size="12" />
+      </button>
+
       <RemoteProviderIcon
         v-if="isRemote && remoteProvider"
         :provider="remoteProvider"

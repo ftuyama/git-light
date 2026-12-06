@@ -197,6 +197,21 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     keywords: ['history', 'limit', 'maximum'],
   },
   {
+    id: 'graph-only-mine',
+    category: 'commit-graph',
+    labelKey: 'settings.commitGraph.onlyMyWork',
+    descriptionKey: 'settings.commitGraph.onlyMyWorkDescription',
+    keywords: ['filter', 'my work', 'my commits', 'mine', 'branches', 'author', 'user.email'],
+  },
+  {
+    id: 'hidden-authors',
+    category: 'commit-graph',
+    labelKey: 'settings.commitGraph.hiddenAuthors',
+    descriptionKey: 'settings.commitGraph.hiddenAuthorsDescription',
+    anchor: 'settings-hidden-authors',
+    keywords: ['filter', 'hide', 'author', 'ignore', 'mute'],
+  },
+  {
     id: 'column-author',
     category: 'commit-graph',
     labelKey: 'settings.search.columnAuthor',

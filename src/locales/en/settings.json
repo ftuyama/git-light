@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Mark merge commits with a merge icon in the commit message column.",
     "columnWidths": "Column widths",
     "resetWidths": "Reset widths",
-    "columnWidthsDescription": "Exact pixel widths, or drag the column edges in the graph header."
+    "columnWidthsDescription": "Exact pixel widths, or drag the column edges in the graph header.",
+    "filters": "Filters",
+    "onlyMyWork": "Only my work",
+    "onlyMyWorkDescription": "Show all your commits plus the main/qa first-parent history for context. Other people's side branches stay hidden. Matches the email in git user.email.",
+    "hiddenAuthors": "Hidden authors",
+    "hiddenAuthorsDescription": "Commits from these authors are hidden from the graph. Hide more from a commit's right-click menu.",
+    "noLoadedAuthors": "No authors loaded yet. Open a repository to see them.",
+    "clearHiddenAuthors": "Show all authors"
   },
   "columnDescriptions": {
     "author": "Show the commit author avatar and name in each row.",

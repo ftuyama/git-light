@@ -136,6 +136,48 @@ export function sanitizePullDefault(value: unknown): PullDefault {
     : DEFAULT_PULL_DEFAULT
 }
 
+export function sanitizeHiddenAuthors(value: unknown): HiddenAuthor[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<string>()
+  const authors: HiddenAuthor[] = []
+  for (const entry of value) {
+    if (entry == null || typeof entry !== 'object') continue
+    const key = typeof (entry as HiddenAuthor).key === 'string' ? (entry as HiddenAuthor).key.trim() : ''
+    if (!key) continue
+    const normalized = key.toLowerCase()
+    if (seen.has(normalized)) continue
+    seen.add(normalized)
+    const label =
+      typeof (entry as HiddenAuthor).label === 'string' && (entry as HiddenAuthor).label.trim()
+        ? (entry as HiddenAuthor).label.trim()
+        : key
+    authors.push({ key: normalized, label })
+  }
+  return authors
+}
+
+export function sanitizeHiddenBranchesByRepo(value: unknown): HiddenBranchesRepo[] {
+  if (!Array.isArray(value)) return []
+  const byPath = new Map<string, Set<string>>()
+  for (const entry of value) {
+    if (entry == null || typeof entry !== 'object') continue
+    const path = typeof (entry as HiddenBranchesRepo).path === 'string'
+      ? (entry as HiddenBranchesRepo).path
+      : ''
+    if (!path) continue
+    const ids = (entry as HiddenBranchesRepo).branchIds
+    if (!Array.isArray(ids)) continue
+    const list = byPath.get(path) ?? new Set<string>()
+    for (const id of ids) {
+      if (typeof id === 'string' && id.trim()) list.add(id.trim())
+    }
+    byPath.set(path, list)
+  }
+  return [...byPath.entries()]
+    .filter(([, ids]) => ids.size > 0)
+    .map(([path, ids]) => ({ path, branchIds: [...ids] }))
+}
+
 export const AUTO_FETCH_INTERVAL_OPTIONS = [0, 60, 300, 600, 1800, 3600, 7200] as const
 
 export const DEFAULT_AUTO_FETCH_INTERVAL_SEC = 300
@@ -215,6 +257,18 @@ export interface RepoTabPref {
   alias?: string
 }
 
+/** An author filtered out of the commit graph, matched by email (or name). */
+export interface HiddenAuthor {
+  key: string
+  label: string
+}
+
+/** Branch ids hidden from the graph for one repository. */
+export interface HiddenBranchesRepo {
+  path: string
+  branchIds: string[]
+}
+
 export interface UserPreferences {
   leftSize: number
   rightSize: number
@@ -227,6 +281,12 @@ export interface UserPreferences {
   columns: CommitColumnPrefs
   columnWidths: CommitColumnWidths
   graphScopeAll: boolean
+  /** Hide branches whose loaded history contains none of the user's commits. */
+  graphOnlyMyWork: boolean
+  /** Authors whose commits stay hidden in the graph. */
+  hiddenAuthors: HiddenAuthor[]
+  /** Branches hidden from the graph, stored per repository path. */
+  hiddenBranchesByRepo: HiddenBranchesRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -327,6 +387,9 @@ export function defaultPreferences(): UserPreferences {
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
+    graphOnlyMyWork: false,
+    hiddenAuthors: [],
+    hiddenBranchesByRepo: [],
     commitGraphLimit: DEFAULT_COMMIT_GRAPH_LIMIT,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -370,6 +433,9 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     columns: { ...DEFAULT_COLUMNS, ...(saved.columns ?? {}) },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS, ...(saved.columnWidths ?? {}) },
     graphScopeAll: saved.graphScopeAll ?? defaults.graphScopeAll,
+    graphOnlyMyWork: saved.graphOnlyMyWork ?? defaults.graphOnlyMyWork,
+    hiddenAuthors: sanitizeHiddenAuthors(saved.hiddenAuthors),
+    hiddenBranchesByRepo: sanitizeHiddenBranchesByRepo(saved.hiddenBranchesByRepo),
     commitGraphLimit: clampCommitGraphLimit(saved.commitGraphLimit ?? defaults.commitGraphLimit),
     showTimeMarkers: saved.showTimeMarkers ?? defaults.showTimeMarkers,
     showMergeIndicators: saved.showMergeIndicators ?? defaults.showMergeIndicators,

@@ -8,6 +8,7 @@ import PendingChangesRow from './PendingChangesRow.vue'
 import StashGraphRow from './StashGraphRow.vue'
 import CommitGraphHeaderCell from './CommitGraphHeaderCell.vue'
 import Avatar from '@/components/ui/Avatar.vue'
+import Button from '@/components/ui/Button.vue'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import {
@@ -45,6 +46,22 @@ const diffStore = useRepoDiffStore()
 const terminalStore = useTerminalStore()
 const ui = useUiStore()
 
+/** Filtered rows/layout the graph renders; the raw history stays available in the store. */
+const viewCommits = computed(() => repo.graphView.commits)
+const viewLayout = computed(() => repo.graphView.layout)
+const hiddenBranchCount = computed(() =>
+  ui.hiddenBranchIdsFor(repo.repository?.path).length,
+)
+const hasViewFilters = computed(
+  () => ui.graphOnlyMyWork || ui.hiddenAuthors.length > 0 || hiddenBranchCount.value > 0,
+)
+
+function resetViewFilters(): void {
+  ui.setGraphOnlyMyWork(false)
+  ui.clearHiddenAuthors()
+  ui.clearHiddenBranches(repo.repository?.path)
+}
+
 /** Share the center column between the graph and the terminal dock. */
 const graphPaneSize = computed(() => (terminalStore.open ? 100 - terminalStore.height : 100))
 
@@ -69,7 +86,7 @@ const {
   columnWidths,
   refsColumnWidth,
   graphColumnWidth,
-  columnMenu,
+  viewMenu,
   fillColumn,
   headerContentWidth,
   rowContentWidth,
@@ -177,7 +194,7 @@ const nodeRailShadowStyle = computed(() => {
 })
 
 /** SHA -> commit index, rebuilt only when the commit list changes. */
-const commitIndexBySha = computed(() => buildCommitIndex(repo.commits))
+const commitIndexBySha = computed(() => buildCommitIndex(viewCommits.value))
 
 /** Wall clock refreshed every minute so "1 hour ago" dividers appear on time. */
 const now = ref(Date.now())
@@ -204,7 +221,7 @@ const timeMarkers = computed(() => {
   if (!ui.showTimeMarkers) return []
   const virtualByCommit = commitVirtualByCommit.value
   const rowsList = rows.value
-  return buildTimeMarkers(repo.commits, now.value).flatMap((marker) => {
+  return buildTimeMarkers(viewCommits.value, now.value).flatMap((marker) => {
     const commitVirtual = virtualByCommit.get(marker.commitIndex)
     if (commitVirtual == null) return []
     let top = commitVirtual
@@ -234,7 +251,7 @@ const isFiltering = computed(() => isGraphFiltering(graphFilterText.value))
 
 function isCommitDimmed(commitIndex: number): boolean {
   if (!isFiltering.value) return false
-  const commit = repo.commits[commitIndex]
+  const commit = viewCommits.value[commitIndex]
   return commit ? !commitMatchesFilter(commit, graphFilterText.value) : false
 }
 
@@ -253,7 +270,7 @@ function isEditableDblClickTarget(event: Event): boolean {
 function checkoutCommitAt(commitIndex: number, event?: Event): void {
   if (event && isEditableDblClickTarget(event)) return
   if (selection.branchCreation) return
-  const sha = repo.commits[commitIndex]?.sha
+  const sha = viewCommits.value[commitIndex]?.sha
   if (!sha) return
   void repo.runAction({ kind: 'checkout-commit', target: sha })
 }
@@ -333,13 +350,18 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
         </div>
       </div>
       <div class="absolute top-0 right-0 z-10 flex h-full items-center pr-3">
-        <DropdownMenu :items="columnMenu" align="end">
+        <DropdownMenu :items="viewMenu" align="end">
           <button
-            class="app-no-drag focus-ring ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
-            :title="$t('graph.showColumns')"
-            :aria-label="$t('graph.showColumns')"
+            class="app-no-drag focus-ring relative ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+            :title="$t('graph.viewMenu.title')"
+            :aria-label="$t('graph.viewMenu.title')"
           >
             <Settings :size="14" />
+            <span
+              v-if="hasViewFilters"
+              class="absolute top-0.5 right-0.5 h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]"
+              aria-hidden="true"
+            />
           </button>
         </DropdownMenu>
       </div>
@@ -357,16 +379,27 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
       />
     </div>
 
-    <!-- Empty state -->
+    <!-- Empty state: no history at all, or all rows removed by view filters. -->
     <div
-      v-else-if="repo.commits.length === 0"
+      v-else-if="viewCommits.length === 0"
       class="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center"
     >
       <GitCommitHorizontal :size="32" class="text-[var(--color-fg-subtle)]" />
-      <p class="text-[14px] font-medium text-[var(--color-fg-muted)]">{{ $t('graph.empty.title') }}</p>
-      <p class="max-w-xs text-[12px] text-[var(--color-fg-subtle)]">
-        {{ $t('graph.empty.body') }}
+      <p class="text-[14px] font-medium text-[var(--color-fg-muted)]">
+        {{ hasViewFilters ? $t('graph.emptyFiltered.title') : $t('graph.empty.title') }}
       </p>
+      <p class="max-w-xs text-[12px] text-[var(--color-fg-subtle)]">
+        {{ hasViewFilters ? $t('graph.emptyFiltered.body') : $t('graph.empty.body') }}
+      </p>
+      <Button
+        v-if="hasViewFilters"
+        variant="secondary"
+        size="sm"
+        class="mt-1"
+        @click="resetViewFilters"
+      >
+        {{ $t('graph.emptyFiltered.reset') }}
+      </Button>
     </div>
 
     <!-- Graph -->
@@ -551,7 +584,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
           >
             <PendingChangesRow
               :graph-width="graphColumnWidth"
-              :node-x="laneX(repo.layout.nodes[headIndex]?.lane ?? 0)"
+              :node-x="laneX(viewLayout.nodes[headIndex]?.lane ?? 0)"
               :node-size="nodeSize"
               :row-height="rowHeight"
               :fill-column="fillColumn"
@@ -566,22 +599,22 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
               isCommitDimmed(resolveCommitIndex(item.index)!) ? 'opacity-40' : '',
             ]"
             role="row"
-            :aria-selected="selectedSha === repo.commits[resolveCommitIndex(item.index)!]?.sha"
-            @click="selectRow(repo.commits[resolveCommitIndex(item.index)!].sha, $event)"
+            :aria-selected="selectedSha === viewCommits[resolveCommitIndex(item.index)!]?.sha"
+            @click="selectRow(viewCommits[resolveCommitIndex(item.index)!].sha, $event)"
             @dblclick="checkoutCommitAt(resolveCommitIndex(item.index)!, $event)"
-            @mouseenter="selection.hover(repo.commits[resolveCommitIndex(item.index)!].sha)"
+            @mouseenter="selection.hover(viewCommits[resolveCommitIndex(item.index)!].sha)"
             @mouseleave="selection.hover(null)"
           >
             <CommitRow
-              :commit="repo.commits[resolveCommitIndex(item.index)!]"
+              :commit="viewCommits[resolveCommitIndex(item.index)!]"
               :commit-index="resolveCommitIndex(item.index)!"
-              :graph-node="repo.layout.nodes[resolveCommitIndex(item.index)!] ?? null"
+              :graph-node="viewLayout.nodes[resolveCommitIndex(item.index)!] ?? null"
               :graph-width="graphColumnWidth"
-              :node-x="laneX(repo.layout.nodes[resolveCommitIndex(item.index)!]?.lane ?? 0)"
+              :node-x="laneX(viewLayout.nodes[resolveCommitIndex(item.index)!]?.lane ?? 0)"
               :node-size="nodeSize"
               :row-height="rowHeight"
               :fill-column="fillColumn"
-              :selected="selectedSha === repo.commits[resolveCommitIndex(item.index)!]?.sha"
+              :selected="selectedSha === viewCommits[resolveCommitIndex(item.index)!]?.sha"
             />
           </div>
         </div>

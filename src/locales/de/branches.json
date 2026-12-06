@@ -8,7 +8,9 @@
   "row": {
     "dragHint": "Auf einen anderen Branch ziehen, um zu mergen oder zu rebasen",
     "pin": "Branch anheften",
-    "unpin": "Branch lösen"
+    "unpin": "Branch lösen",
+    "hide": "Branch im Graphen ausblenden",
+    "show": "Branch im Graphen anzeigen"
   },
   "menu": {
     "checkout": "Checkout",

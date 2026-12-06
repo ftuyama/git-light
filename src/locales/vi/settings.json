@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Đánh dấu commit merge bằng biểu tượng merge ở cột thông điệp commit.",
     "columnWidths": "Độ rộng cột",
     "resetWidths": "Đặt lại độ rộng",
-    "columnWidthsDescription": "Độ rộng chính xác theo pixel, hoặc kéo mép cột ở tiêu đề đồ thị."
+    "columnWidthsDescription": "Độ rộng chính xác theo pixel, hoặc kéo mép cột ở tiêu đề đồ thị.",
+    "filters": "Bộ lọc",
+    "onlyMyWork": "Chỉ công việc của tôi",
+    "onlyMyWorkDescription": "Ẩn commit của người khác và các nhánh bạn không tham gia. So khớp với email trong git user.email.",
+    "hiddenAuthors": "Tác giả bị ẩn",
+    "hiddenAuthorsDescription": "Commit của các tác giả này bị ẩn khỏi đồ thị. Ẩn thêm từ menu chuột phải của commit.",
+    "noLoadedAuthors": "Chưa tải tác giả nào. Mở một kho lưu trữ để xem.",
+    "clearHiddenAuthors": "Hiện tất cả tác giả"
   },
   "columnDescriptions": {
     "author": "Hiển thị ảnh đại diện và tên tác giả commit ở mỗi dòng.",

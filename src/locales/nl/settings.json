@@ -111,7 +111,14 @@
     "mergeIndicatorsDescription": "Markeer mergecommits met een mergepictogram in de kolom met commitberichten.",
     "columnWidths": "Kolombreedtes",
     "resetWidths": "Breedtes herstellen",
-    "columnWidthsDescription": "Exacte breedtes in pixels, of sleep de kolomranden in de grafiekkop."
+    "columnWidthsDescription": "Exacte breedtes in pixels, of sleep de kolomranden in de grafiekkop.",
+    "filters": "Filters",
+    "onlyMyWork": "Alleen mijn werk",
+    "onlyMyWorkDescription": "Verbergt commits van anderen en branches waar je niet bij betrokken bent. Vergelijkt met het e-mailadres uit git user.email.",
+    "hiddenAuthors": "Verborgen auteurs",
+    "hiddenAuthorsDescription": "Commits van deze auteurs worden verborgen in de graaf. Verberg er meer via het rechtsklikmenu van een commit.",
+    "noLoadedAuthors": "Nog geen auteurs geladen. Open een repository om ze te zien.",
+    "clearHiddenAuthors": "Alle auteurs tonen"
   },
   "columnDescriptions": {
     "author": "Toon de avatar en naam van de commitauteur in elke rij.",
