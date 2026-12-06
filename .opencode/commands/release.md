@@ -18,7 +18,7 @@ If a refresh is needed, regenerate **every** asset so the set stays consistent:
    VITE_USE_MOCK=true npx vite --port 1421 --strictPort
    ```
 
-2. Open <http://localhost:1421> at **1440×900** and expand the left sidebar (`Expand left panel`).
+2. Open <http://localhost:1421> at **1440×900** and expand the left sidebar (`Expand left panel`). The footer shows the `package.json` version, so run Phase 2 first and restart Vite before capturing — otherwise the screenshots keep the previous release number.
 3. Capture the five views and overwrite these exact paths:
 
    | File | View / actions |
@@ -30,6 +30,11 @@ If a refresh is needed, regenerate **every** asset so the set stays consistent:
    | `docs/screenshots/settings.png` | Settings → Appearance, showing the palette grid |
 
    Do not add, rename or remove gallery files — `README.md` links these paths. Do not screenshot browser-only placeholders such as the terminal panel, which says it is available only in the desktop app.
+
+   Capture notes:
+   - Clicking a file to open the diff collapses the sidebar to a rail, and that state persists across reloads — re-expand with `Expand left panel` before the search and command-palette captures.
+   - Settings opens directly on Appearance; select the `Default` theme so the palette grid matches the previous set.
+   - Use an isolated browser context (headless Brave). Do not clear or reuse the user's Brave profile; if the shared headless MCP profile is locked, launch a separate Playwright context pointing at the Brave binary.
 
 4. If the visible UI changed, sync the `README.md` hero caption and gallery captions, plus the `hero.screenshotTitle`, `hero.screenshotAlt` and `gallery.*` keys in every `site/locales/*.json`, then run `npm run site:build`.
 
@@ -47,7 +52,12 @@ Run `/update-docs` first if other documentation is not yet synced with the codeb
 ## Phase 2 — Bump version
 
 1. Read the current version from `package.json`.
-2. List existing git tags (`git tag -l 'v*'`) to avoid collisions.
+2. List existing tags locally and on the remote to avoid collisions:
+
+```bash
+git tag -l 'v*'
+git ls-remote --tags origin 'v*'
+```
 3. Compute the new semver from `$ARGUMENTS` (default patch).
 4. Update `"version"` in `package.json` only (source of truth).
 5. Sync all other version markers from `package.json` via [`scripts/sync-version.mjs`](../../scripts/sync-version.mjs):
@@ -59,9 +69,13 @@ npm run sync-version
 This updates:
 - `package-lock.json` — top-level `"version"` and `"packages".""`
 - `site/index.html` / `site/locales/*.json` — `{{version}}` tokens (hero badge and footer); `sync-version` rebuilds the generated pages
-- `docs/llms.txt` — `**Version:**` line in Key facts
+- `docs/index.html`, `docs/<locale>/index.html`, `docs/sitemap.xml` — regenerated from `site/`
+- `docs/llms.txt` — `Current version:` line in Key facts
+- `docs/llms-full.txt` — `Version:` line near the top
 - `src-tauri/Cargo.toml` — `[package] version`
 - `src-tauri/tauri.conf.json` — top-level `version`
+
+`src-tauri/Cargo.lock` is not touched by the script: `cargo clippy` / `cargo check` rewrites its `[[package]]` version entry on the next Rust run, so stage it with the release commit.
 
 The app reads `package.json` at build time via `shared/app/metadata.ts` — no other source files need manual version edits.
 
@@ -80,11 +94,11 @@ npm run typecheck
 npm run test
 npm run build
 cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
-cargo fmt --check
+cargo fmt --manifest-path src-tauri/Cargo.toml --check
 npm run sync-version -- --check
 ```
 
-`npm run build` is the production Vite build (`vite build`); the Rust side is compiled by `cargo clippy`. Fix any failures before proceeding. Do not tag a broken tree.
+`npm run build` is the production Vite build (`vite build`); the Rust side is compiled by `cargo clippy`. `cargo fmt` needs `--manifest-path src-tauri/Cargo.toml` when run from the repo root — a bare `cargo fmt --check` fails to find `Cargo.toml`. Fix any failures before proceeding. Do not tag a broken tree.
 
 ## Phase 4 — Commit and tag
 
@@ -128,9 +142,9 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 
 ## Response checklist
 
-- [ ] Screenshots at 1440×900 refreshed **only if the UI changed visually** (`docs/screenshot.png` + all four gallery assets; README captions and landing page alt/titlebar/gallery copy synced alongside); otherwise the existing assets are kept
+- [ ] Screenshots at 1440×900 refreshed **only if the UI changed visually** (`docs/screenshot.png` + all four gallery assets, captured after the version bump so the footer shows the new version; README captions and landing page alt/titlebar/gallery copy synced alongside); otherwise the existing assets are kept
 - [ ] Version bumped in `package.json`
-- [ ] `npm run sync-version` run (`package-lock.json`, `docs/llms.txt`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` match; `docs/` site regenerated)
+- [ ] `npm run sync-version` run (`package-lock.json`, `docs/llms.txt`, `docs/llms-full.txt`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` match; `docs/` site + sitemap regenerated; `src-tauri/Cargo.lock` staged)
 - [ ] `npm run typecheck`, `npm run test`, `npm run build`, `cargo clippy`, `cargo fmt --check` pass
 - [ ] All pending changes staged (`git add -A`) and included in release commit
 - [ ] Commit created with release message
