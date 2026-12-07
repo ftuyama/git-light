@@ -3,10 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; font-src 'self' data:; script-src 'self'; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'"
-    />
+    <!-- App CSP lives only in src-tauri/tauri.conf.json; never add a second copy. -->
     <title>Git Light</title>
     <link rel="icon" href="/src/assets/icon.png" type="image/png" />
     <script src="/theme-init.js"></script>
