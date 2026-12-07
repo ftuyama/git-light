@@ -45,11 +45,36 @@ jobs:
         if: env.WINGET_TOKEN == ''
         run: echo "::notice::WINGET_TOKEN is not set, skipping the winget update."
 
+      # wingetcreate only updates packages that already exist in winget-pkgs,
+      # so a release before the first manual submission would fail here. Treat
+      # a missing package as "nothing to update" instead of a red run.
+      - name: Check whether the package exists in winget-pkgs
+        id: package
+        if: env.WINGET_TOKEN != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN" }
+          try {
+            Invoke-RestMethod -Headers $headers `
+              "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/f/ftuyama/GitLight" |
+              Out-Null
+            "exists=true" >> $env:GITHUB_OUTPUT
+          } catch {
+            if ($_.Exception.Response.StatusCode -eq 404) {
+              "exists=false" >> $env:GITHUB_OUTPUT
+              Write-Host "::notice::ftuyama.GitLight is not in winget-pkgs yet, skipping the update. Submit the first manifest manually."
+            } else {
+              throw
+            }
+          }
+
       # wingetcreate is no longer published as a NuGet/dotnet tool; Microsoft
       # ships a standalone exe at this stable redirect (same approach as the
       # Windows Terminal and PowerToys release pipelines).
       - name: Download wingetcreate
-        if: env.WINGET_TOKEN != ''
+        if: env.WINGET_TOKEN != '' && steps.package.outputs.exists == 'true'
         shell: pwsh
         run: curl.exe -JLO https://aka.ms/wingetcreate/latest
 
@@ -57,7 +82,7 @@ jobs:
       # workflow publishes "Git Light_..." as "Git.Light_..." (GitHub turns
       # spaces into dots), and that is GitHub's behavior, not our contract.
       - name: Submit the winget update
-        if: env.WINGET_TOKEN != ''
+        if: env.WINGET_TOKEN != '' && steps.package.outputs.exists == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
