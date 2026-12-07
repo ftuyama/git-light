@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "फ़ाइल बंद करें",
+    "diffView": "diff दृश्य",
+    "blameView": "blame दृश्य",
+    "diff": "diff",
+    "blame": "blame",
+    "unified": "एकीकृत diff",
+    "split": "विभाजित diff",
+    "ignoreWhitespace": "शुरू और अंत के स्पेस अनदेखा करें",
+    "wordWrap": "शब्द रैप",
+    "loading": "diff लोड हो रहा है…",
+    "tooLarge": "फ़ाइल UI में diff करने के लिए बहुत बड़ी है।",
+    "binary": "बाइनरी फ़ाइल — कोई टेक्स्ट diff उपलब्ध नहीं।"
+  },
+  "stage": {
+    "stage": "स्टेज करें",
+    "unstage": "अनस्टेज करें",
+    "stageHunk": "हंक स्टेज करें",
+    "unstageHunk": "हंक अनस्टेज करें",
+    "stageLine": "पंक्ति स्टेज करें",
+    "unstageLine": "पंक्ति अनस्टेज करें"
+  },
+  "discard": {
+    "discardHunk": "हंक त्यागें",
+    "discardLine": "पंक्ति त्यागें"
+  },
+  "blame": {
+    "loading": "blame लोड हो रहा है…",
+    "empty": "इस फ़ाइल के लिए कोई blame जानकारी उपलब्ध नहीं।",
+    "wordWrap": "शब्द रैप",
+    "wordWrapAria": "blame दृश्य में शब्द रैप"
+  },
+  "history": {
+    "title": "फ़ाइल इतिहास",
+    "loading": "इतिहास लोड हो रहा है…",
+    "empty": "इस फ़ाइल के लिए कोई कमिट नहीं मिला।"
+  },
+  "image": {
+    "loading": "इमेज पूर्वावलोकन लोड हो रहा है…",
+    "failed": "इमेज पूर्वावलोकन लोड नहीं हो सका।",
+    "tooLarge": "इमेज UI में पूर्वावलोकन के लिए बहुत बड़ी है।",
+    "unavailable": "इस परिवर्तन के लिए इमेज पूर्वावलोकन उपलब्ध नहीं है।",
+    "added": "जोड़ा गया",
+    "before": "पहले",
+    "after": "बाद में",
+    "deleted": "हटाया गया",
+    "beforeAlt": "पहले: {path}",
+    "afterAlt": "बाद में: {path}",
+    "noPrevious": "कोई पिछला संस्करण नहीं (फ़ाइल जोड़ी गई)।",
+    "noCurrent": "कोई वर्तमान संस्करण नहीं (फ़ाइल हटाई गई)।",
+    "zoomIn": "ज़ूम इन करें",
+    "zoomOut": "ज़ूम आउट करें",
+    "resetZoom": "ज़ूम रीसेट करें",
+    "collapse": "संक्षिप्त करें",
+    "backToSideBySide": "साथ-साथ दृश्य पर वापस जाएँ",
+    "expand": "विस्तृत करने के लिए क्लिक करें",
+    "hint": "ज़ूम के लिए स्क्रॉल करें · पैन के लिए खींचें · टॉगल के लिए डबल-क्लिक करें · संक्षिप्त करने के लिए Esc"
+  },
+  "toast": {
+    "commitFilesFailed": "कमिट फ़ाइलें लोड नहीं हो सकीं: {detail}",
+    "compareFailed": "कमिट की तुलना नहीं हो सकी: {detail}",
+    "diffFailed": "diff लोड नहीं हो सका: {detail}",
+    "blameFailed": "blame लोड नहीं हो सका: {detail}",
+    "historyFailed": "फ़ाइल इतिहास लोड नहीं हो सका: {detail}",
+    "conflictFailed": "कॉन्फ़्लिक्ट लोड नहीं हो सका: {detail}"
+  }
+}

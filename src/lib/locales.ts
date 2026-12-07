@@ -23,6 +23,12 @@ export const APP_LOCALES = [
   'nl',
   'id',
   'vi',
+  'zh-TW',
+  'uk',
+  'cs',
+  'sv',
+  'ar',
+  'hi',
 ] as const
 
 export type AppLocale = (typeof APP_LOCALES)[number]
@@ -46,6 +52,19 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   nl: 'Nederlands',
   id: 'Bahasa Indonesia',
   vi: 'Tiếng Việt',
+  'zh-TW': '繁體中文',
+  uk: 'Українська',
+  cs: 'Čeština',
+  sv: 'Svenska',
+  ar: 'العربية',
+  hi: 'हिन्दी',
+}
+
+/** Locales written right-to-left; the app sets `<html dir>` from this. */
+const RTL_LOCALES: ReadonlySet<AppLocale> = new Set<AppLocale>(['ar'])
+
+export function isRtlLocale(locale: AppLocale): boolean {
+  return RTL_LOCALES.has(locale)
 }
 
 export function isAppLocale(value: unknown): value is AppLocale {
@@ -89,6 +108,13 @@ export function normalizeLocale(raw: string | null | undefined): AppLocale | nul
   if (tag === 'id' || tag.startsWith('id-')) return 'id'
   // Vietnamese: vi, vi-VN, …
   if (tag === 'vi' || tag.startsWith('vi-')) return 'vi'
+  // Traditional Chinese: zh-TW, zh-HK, zh-MO, zh-Hant.
+  if (tag === 'zh-tw' || tag === 'zh-hk' || tag === 'zh-mo' || tag === 'zh-hant') return 'zh-TW'
+  if (tag === 'uk' || tag.startsWith('uk-')) return 'uk'
+  if (tag === 'cs' || tag.startsWith('cs-')) return 'cs'
+  if (tag === 'sv' || tag.startsWith('sv-')) return 'sv'
+  if (tag === 'ar' || tag.startsWith('ar-')) return 'ar'
+  if (tag === 'hi' || tag.startsWith('hi-')) return 'hi'
   return null
 }
 

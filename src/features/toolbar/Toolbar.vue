@@ -193,7 +193,7 @@ const moreMenu = computed<MenuItem[]>(() => {
 <template>
   <header
     data-tauri-drag-region
-    class="app-drag flex h-14 shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-panel)] pl-2 pr-2 select-none"
+    class="app-drag flex h-14 shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-panel)] ps-2 pe-2 select-none"
   >
     <div class="app-no-drag flex shrink-0 items-center gap-2">
       <SearchablePicker
@@ -214,7 +214,7 @@ const moreMenu = computed<MenuItem[]>(() => {
               @click="close(); action.onSelect?.()"
             >
               <component v-if="action.icon" :is="action.icon" :size="15" class="shrink-0" />
-              <span class="flex-1 text-left">{{ action.label }}</span>
+              <span class="flex-1 text-start">{{ action.label }}</span>
             </button>
           </div>
         </template>

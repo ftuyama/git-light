@@ -17,6 +17,12 @@
     { "code": "pl", "label": "Polski", "htmlLang": "pl", "ogLocale": "pl_PL", "dir": "ltr" },
     { "code": "nl", "label": "Nederlands", "htmlLang": "nl", "ogLocale": "nl_NL", "dir": "ltr" },
     { "code": "id", "label": "Bahasa Indonesia", "htmlLang": "id", "ogLocale": "id_ID", "dir": "ltr" },
-    { "code": "vi", "label": "Tiếng Việt", "htmlLang": "vi", "ogLocale": "vi_VN", "dir": "ltr" }
+    { "code": "vi", "label": "Tiếng Việt", "htmlLang": "vi", "ogLocale": "vi_VN", "dir": "ltr" },
+    { "code": "zh-TW", "label": "繁體中文", "htmlLang": "zh-TW", "ogLocale": "zh_TW", "dir": "ltr" },
+    { "code": "uk", "label": "Українська", "htmlLang": "uk", "ogLocale": "uk_UA", "dir": "ltr" },
+    { "code": "cs", "label": "Čeština", "htmlLang": "cs", "ogLocale": "cs_CZ", "dir": "ltr" },
+    { "code": "sv", "label": "Svenska", "htmlLang": "sv", "ogLocale": "sv_SE", "dir": "ltr" },
+    { "code": "ar", "label": "العربية", "htmlLang": "ar", "ogLocale": "ar_AR", "dir": "rtl" },
+    { "code": "hi", "label": "हिन्दी", "htmlLang": "hi", "ogLocale": "hi_IN", "dir": "ltr" }
   ]
 }

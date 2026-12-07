@@ -6,6 +6,7 @@ import {
   applyLocale,
   getAppLocale,
   isAppLocale,
+  isRtlLocale,
   normalizeLocale,
   registerLocaleApplier,
 } from './locales'
@@ -41,14 +42,15 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('pt-PT')).toBe('pt-BR')
   })
 
-  it('maps only simplified Chinese', () => {
+  it('maps simplified and traditional Chinese', () => {
     expect(normalizeLocale('zh')).toBe('zh-CN')
     expect(normalizeLocale('zh-CN')).toBe('zh-CN')
     expect(normalizeLocale('zh-Hans')).toBe('zh-CN')
     expect(normalizeLocale('zh-SG')).toBe('zh-CN')
     expect(normalizeLocale('ZH_cn')).toBe('zh-CN')
-    expect(normalizeLocale('zh-TW')).toBeNull()
-    expect(normalizeLocale('zh-Hant')).toBeNull()
+    expect(normalizeLocale('zh-TW')).toBe('zh-TW')
+    expect(normalizeLocale('zh-HK')).toBe('zh-TW')
+    expect(normalizeLocale('zh-Hant')).toBe('zh-TW')
   })
 
   it('maps Spanish variants', () => {
@@ -94,6 +96,11 @@ describe('normalizeLocale', () => {
       nl: ['nl-NL', 'nl-BE'],
       id: ['id-ID'],
       vi: ['vi-VN'],
+      uk: ['uk-UA'],
+      cs: ['cs-CZ'],
+      sv: ['sv-SE'],
+      ar: ['ar-EG', 'ar-SA'],
+      hi: ['hi-IN'],
     }
     for (const [language, regions] of Object.entries(variants)) {
       expect(normalizeLocale(language)).toBe(language)
@@ -103,6 +110,7 @@ describe('normalizeLocale', () => {
 
   it('returns null for unsupported or empty input', () => {
     expect(normalizeLocale('th-TH')).toBeNull()
+    expect(normalizeLocale('el-GR')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()
     expect(normalizeLocale(undefined)).toBeNull()
@@ -113,6 +121,13 @@ describe('locale applier registry', () => {
   it('labels are native names, never keys', () => {
     for (const locale of APP_LOCALES) expect(LOCALE_LABELS[locale].length).toBeGreaterThan(1)
     expect(LOCALE_LABELS['pt-BR']).toContain('Português')
+  })
+
+  it('flags Arabic as right-to-left', () => {
+    expect(isRtlLocale('ar')).toBe(true)
+    for (const locale of APP_LOCALES) {
+      if (locale !== 'ar') expect(isRtlLocale(locale)).toBe(false)
+    }
   })
 
   it('tracks the active locale and notifies the registered applier', () => {

@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Zavřít soubor",
+    "diffView": "Zobrazení diffu",
+    "blameView": "Zobrazení blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Sjednocený diff",
+    "split": "Rozdělený diff",
+    "ignoreWhitespace": "Ignorovat mezery na začátku a na konci",
+    "wordWrap": "Zalamování řádků",
+    "loading": "Načítání diffu…",
+    "tooLarge": "Soubor je příliš velký na to, aby se jeho diff zobrazil v aplikaci.",
+    "binary": "Binární soubor — textový diff není k dispozici."
+  },
+  "stage": {
+    "stage": "Připravit",
+    "unstage": "Zrušit přípravu",
+    "stageHunk": "Připravit hunk",
+    "unstageHunk": "Zrušit přípravu hunku",
+    "stageLine": "Připravit řádek",
+    "unstageLine": "Zrušit přípravu řádku"
+  },
+  "discard": {
+    "discardHunk": "Zahodit hunk",
+    "discardLine": "Zahodit řádek"
+  },
+  "blame": {
+    "loading": "Načítání blame…",
+    "empty": "Pro tento soubor nejsou k dispozici žádné informace o blame.",
+    "wordWrap": "Zalamování řádků",
+    "wordWrapAria": "Zalamování řádků v zobrazení blame"
+  },
+  "history": {
+    "title": "Historie souboru",
+    "loading": "Načítání historie…",
+    "empty": "Pro tento soubor nebyly nalezeny žádné commity."
+  },
+  "image": {
+    "loading": "Načítání náhledu obrázku…",
+    "failed": "Náhled obrázku se nepodařilo načíst.",
+    "tooLarge": "Obrázek je příliš velký na náhled v aplikaci.",
+    "unavailable": "Náhled obrázku není pro tuto změnu k dispozici.",
+    "added": "Přidáno",
+    "before": "Před",
+    "after": "Po",
+    "deleted": "Smazáno",
+    "beforeAlt": "Před: {path}",
+    "afterAlt": "Po: {path}",
+    "noPrevious": "Žádná předchozí verze (soubor byl přidán).",
+    "noCurrent": "Žádná aktuální verze (soubor byl smazán).",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit",
+    "resetZoom": "Obnovit přiblížení",
+    "collapse": "Sbalit",
+    "backToSideBySide": "Zpět na zobrazení vedle sebe",
+    "expand": "Kliknutím rozbalíte",
+    "hint": "Kolečkem přiblížíte · tažením posunete · dvojklikem přepnete · Esc sbalí"
+  },
+  "toast": {
+    "commitFilesFailed": "Soubory commitu se nepodařilo načíst: {detail}",
+    "compareFailed": "Commity se nepodařilo porovnat: {detail}",
+    "diffFailed": "Diff se nepodařilo načíst: {detail}",
+    "blameFailed": "Blame se nepodařilo načíst: {detail}",
+    "historyFailed": "Historii souboru se nepodařilo načíst: {detail}",
+    "conflictFailed": "Konflikt se nepodařilo načíst: {detail}"
+  }
+}

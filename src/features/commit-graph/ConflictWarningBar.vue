@@ -53,7 +53,7 @@ function openFirstConflict(): void {
     class="flex shrink-0 items-center gap-2 border-b border-[var(--color-warning)]/30 bg-[var(--color-warning)]/10 px-3 py-1.5 text-[12px] text-[var(--color-fg)]"
   >
     <TriangleAlert :size="13" class="shrink-0 text-[var(--color-warning)]" />
-    <button class="focus-ring min-w-0 flex-1 truncate text-left hover:underline" @click="openFirstConflict">
+    <button class="focus-ring min-w-0 flex-1 truncate text-start hover:underline" @click="openFirstConflict">
       {{ message }}
     </button>
     <span class="shrink-0 font-mono text-[10px] text-[var(--color-fg-muted)]">

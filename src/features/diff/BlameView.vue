@@ -166,11 +166,11 @@ function showBlockMeta(index: number): boolean {
                 </Tooltip>
               </div>
             </div>
-            <span class="w-10 shrink-0 pr-2 text-right text-[var(--color-fg-subtle)] tabular-nums">
+            <span class="w-10 shrink-0 pe-2 text-end text-[var(--color-fg-subtle)] tabular-nums">
               {{ blame.lines[item.index].lineNumber }}
             </span>
             <div
-              class="relative w-48 shrink-0 pr-2"
+              class="relative w-48 shrink-0 pe-2"
               :style="{ height: `${rowHeight(item.index)}px` }"
             >
               <div
@@ -186,7 +186,7 @@ function showBlockMeta(index: number): boolean {
               </div>
             </div>
             <div
-              class="relative w-24 shrink-0 pr-2"
+              class="relative w-24 shrink-0 pe-2"
               :style="{ height: `${rowHeight(item.index)}px` }"
             >
               <div

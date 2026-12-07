@@ -166,7 +166,7 @@ async function scanFolder(): Promise<void> {
             class="transition-colors hover:bg-[var(--color-hover)]"
           >
             <button
-              class="focus-ring flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left w-full"
+              class="focus-ring flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start w-full"
               :disabled="repo.loading"
               @click="openRecent(item.path)"
             >
@@ -194,7 +194,7 @@ async function scanFolder(): Promise<void> {
             class="group flex items-center transition-colors hover:bg-[var(--color-hover)]"
           >
             <button
-              class="focus-ring flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left"
+              class="focus-ring flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-start"
               :disabled="repo.loading"
               @click="openRecent(item.path)"
             >
@@ -208,7 +208,7 @@ async function scanFolder(): Promise<void> {
               </span>
             </button>
             <button
-              class="app-no-drag focus-ring mr-2 shrink-0 rounded p-1 opacity-0 transition-opacity hover:bg-[var(--color-panel-raised)] group-hover:opacity-100"
+              class="app-no-drag focus-ring me-2 shrink-0 rounded p-1 opacity-0 transition-opacity hover:bg-[var(--color-panel-raised)] group-hover:opacity-100"
               :title="$t('shell.startup.removeRecent')"
               :disabled="repo.loading"
               @click="removeRecent(item.path, $event)"

@@ -43,7 +43,7 @@ function selectMode(mode: UiMode): void {
       v-for="option in options"
       :key="option.id"
       type="button"
-      class="focus-ring flex items-start gap-3 rounded-lg border text-left transition-colors"
+      class="focus-ring flex items-start gap-3 rounded-lg border text-start transition-colors"
       :class="[
         compact ? 'px-3 py-2.5' : 'px-3 py-3',
         modelValue === option.id

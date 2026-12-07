@@ -87,7 +87,7 @@ watch(aboutOpen, async (open) => {
           <button
             ref="closeButton"
             type="button"
-            class="focus-ring -mr-1 shrink-0 rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+            class="focus-ring -me-1 shrink-0 rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
             :aria-label="$t('common.actions.close')"
             @click="close"
           >
@@ -132,7 +132,7 @@ watch(aboutOpen, async (open) => {
               >
                 <button
                   type="button"
-                  class="focus-ring min-w-0 truncate rounded text-left text-[13px] text-[var(--color-fg)] hover:text-[var(--color-accent)]"
+                  class="focus-ring min-w-0 truncate rounded text-start text-[13px] text-[var(--color-fg)] hover:text-[var(--color-accent)]"
                   @click="openLink(credit.url)"
                 >
                   {{ credit.name }}

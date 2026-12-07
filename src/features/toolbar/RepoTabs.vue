@@ -265,7 +265,7 @@ function tabLabel(tab: RepoTab): string {
       aria-hidden="true"
     />
 
-    <div class="app-no-drag flex min-w-0 items-start gap-1 pr-3">
+    <div class="app-no-drag flex min-w-0 items-start gap-1 pe-3">
       <DropdownMenu :items="repoMenu" align="start">
         <IconButton :icon="Folder" :label="$t('shell.tabs.management')" />
       </DropdownMenu>
@@ -339,7 +339,7 @@ function tabLabel(tab: RepoTab): string {
 
     <div data-tauri-drag-region class="app-drag min-w-8 flex-1 self-stretch" />
 
-    <div class="app-no-drag flex shrink-0 items-start gap-1 pr-2">
+    <div class="app-no-drag flex shrink-0 items-start gap-1 pe-2">
       <ProfileSwitcher />
       <AppSettingsMenu />
     </div>

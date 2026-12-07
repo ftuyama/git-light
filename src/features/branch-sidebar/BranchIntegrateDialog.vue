@@ -95,7 +95,7 @@ const targetLabel = computed(() => (props.target ? branchIntegrateLabel(props.ta
       <button
         v-if="ui.isAdvanced"
         type="button"
-        class="app-no-drag focus-ring flex items-start gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-panel-raised)] px-3 py-2.5 text-left transition-colors hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-hover)]"
+        class="app-no-drag focus-ring flex items-start gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-panel-raised)] px-3 py-2.5 text-start transition-colors hover:border-[var(--color-accent)]/50 hover:bg-[var(--color-hover)]"
         @click="emit('rebase')"
       >
         <Spline :size="16" class="mt-0.5 shrink-0 text-[var(--color-warning)]" />

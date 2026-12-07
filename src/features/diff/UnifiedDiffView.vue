@@ -177,11 +177,11 @@ function onLineAction(hunkIndex: number, lineIndex: number): void {
         :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
       >
         <span
-          class="diff-gutter w-10 shrink-0 pr-2 text-right tabular-nums select-none"
+          class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
           :class="gutterClass(lines[item.index].type)"
         >{{ lines[item.index].oldLine ?? '' }}</span>
         <span
-          class="diff-gutter w-10 shrink-0 pr-2 text-right tabular-nums select-none"
+          class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
           :class="gutterClass(lines[item.index].type)"
         >{{ lines[item.index].newLine ?? '' }}</span>
         <span class="diff-prefix w-4 shrink-0 select-none opacity-70" :class="prefixClass(lines[item.index].type)">{{ prefix(lines[item.index].type) }}</span>

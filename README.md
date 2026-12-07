@@ -150,7 +150,7 @@ Apple Silicon (arm64) is fully supported. Intel Macs are not supported by the cu
 That is Gatekeeper reacting to an ad-hoc signature, not a broken download — see [macOS Gatekeeper note](#macos-gatekeeper-note).
 
 **Which languages are supported?**
-English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian and Vietnamese. The UI follows your OS language and can be switched in Settings.
+English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi. The UI follows your OS language and can be switched in Settings.
 
 ## For developers
 

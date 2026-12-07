@@ -192,7 +192,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
         <template v-for="row in rows.slice(start, end)" :key="row.key">
           <ContextMenu v-if="row.kind === 'tag'" :items="tagMenu(row.tag)">
             <div
-              class="flex h-7 cursor-pointer items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+              class="flex h-7 cursor-pointer items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
               @dblclick="void repo.runAction({ kind: 'checkout-tag', target: row.tag.name })"
             >
               <TagIcon :size="13" class="shrink-0 text-[var(--color-warning)]" />
@@ -204,7 +204,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
       </template>
     </SidebarVirtualList>
     <button
-      class="mx-2 mt-1 w-[calc(100%-1rem)] rounded-md px-2 py-1 text-left text-xs text-[var(--color-accent)] hover:bg-[var(--color-hover)]"
+      class="mx-2 mt-1 w-[calc(100%-1rem)] rounded-md px-2 py-1 text-start text-xs text-[var(--color-accent)] hover:bg-[var(--color-hover)]"
       @click="repo.createTag()"
     >
       <span aria-hidden="true">+</span> {{ $t('branches.tags.create') }}
@@ -214,7 +214,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
   <template v-else-if="section === 'stashes'">
     <ContextMenu v-for="stash in repo.stashes" :key="stash.id" :items="stashMenu(stash)">
       <div
-        class="flex h-8 cursor-pointer items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+        class="flex h-8 cursor-pointer items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
       >
         <Inbox :size="13" class="text-[var(--color-info)]" />
         <div class="min-w-0 flex-1">
@@ -234,7 +234,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
       :items="worktreeMenu(worktree)"
     >
       <div
-        class="flex h-8 cursor-pointer items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+        class="flex h-8 cursor-pointer items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
       >
         <TreePine :size="13" class="text-[var(--color-success)]" />
         <div class="min-w-0 flex-1">
@@ -244,7 +244,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
       </div>
     </ContextMenu>
     <button
-      class="mx-2 mt-1 w-[calc(100%-1rem)] rounded-md px-2 py-1 text-left text-xs text-[var(--color-accent)] hover:bg-[var(--color-hover)]"
+      class="mx-2 mt-1 w-[calc(100%-1rem)] rounded-md px-2 py-1 text-start text-xs text-[var(--color-accent)] hover:bg-[var(--color-hover)]"
       @click="repo.addWorktree()"
     >
       <span aria-hidden="true">+</span> {{ $t('branches.worktrees.add') }}
@@ -256,7 +256,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
       v-if="section === 'favorites' && rows.length === 0"
       class="px-6 py-1 text-xs text-[var(--color-fg-subtle)]"
     >
-      <Star :size="12" class="mr-1 inline" /> {{ $t('branches.favorites.empty') }}
+      <Star :size="12" class="me-1 inline" /> {{ $t('branches.favorites.empty') }}
     </div>
 
     <SidebarVirtualList v-else :count="rows.length" :row-height="ROW_HEIGHT">
@@ -269,18 +269,18 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
             :items="groupMenu(row)"
           >
             <button
-              class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+              class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
               @click="toggleGroup(row.group)"
             >
               <FolderOpen v-if="row.open" :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
               <Folder v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
-              <span class="flex-1 text-left">{{ row.label }}</span>
+              <span class="flex-1 text-start">{{ row.label }}</span>
             </button>
           </ContextMenu>
 
           <button
             v-else-if="row.kind === 'group'"
-            class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pr-2 pl-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+            class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
             @click="toggleGroup(row.group)"
           >
             <RemoteProviderIcon
@@ -290,7 +290,7 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
               class="shrink-0 text-[var(--color-fg-subtle)]"
             />
             <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
-            <span class="flex-1 text-left">{{ row.label }}</span>
+            <span class="flex-1 text-start">{{ row.label }}</span>
           </button>
         </template>
       </template>

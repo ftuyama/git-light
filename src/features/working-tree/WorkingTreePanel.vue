@@ -142,7 +142,7 @@ watch(
 </script>
 
 <template>
-  <aside class="flex h-full flex-col border-l border-[var(--color-border)] bg-[var(--color-panel)]">
+  <aside class="flex h-full flex-col border-s border-[var(--color-border)] bg-[var(--color-panel)]">
     <template v-if="viewingCompare && compareRange">
       <CompareDetailHeader
         :range="compareRange"
@@ -164,7 +164,7 @@ watch(
             >
             <span class="text-[var(--color-fg-subtle)]"> · </span>
             <span class="text-[var(--color-success)]">+{{ compareFileStats.additions }}</span>
-            <span class="ml-1 text-[var(--color-danger)]">−{{ compareFileStats.deletions }}</span>
+            <span class="ms-1 text-[var(--color-danger)]">−{{ compareFileStats.deletions }}</span>
           </span>
           <FileListViewToggle />
         </header>
@@ -173,7 +173,7 @@ watch(
           v-if="diffStore.compareFilesLoading"
           class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
         >
-          <Loader2 :size="16" class="mr-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
+          <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
         </div>
         <FileList
           v-else-if="compareFiles.length"
@@ -211,7 +211,7 @@ watch(
             >
             <span class="text-[var(--color-fg-subtle)]"> · </span>
             <span class="text-[var(--color-success)]">+{{ commitFileStats.additions }}</span>
-            <span class="ml-1 text-[var(--color-danger)]">−{{ commitFileStats.deletions }}</span>
+            <span class="ms-1 text-[var(--color-danger)]">−{{ commitFileStats.deletions }}</span>
           </span>
           <FileListViewToggle />
         </header>
@@ -220,7 +220,7 @@ watch(
           v-if="diffStore.commitFilesLoading"
           class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
         >
-          <Loader2 :size="16" class="mr-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
+          <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
         </div>
         <FileList
           v-else-if="commitFiles.length"
@@ -272,7 +272,7 @@ watch(
             >
             <span class="text-[var(--color-fg-subtle)]"> · </span>
             <span class="text-[var(--color-success)]">+{{ commitFileStats.additions }}</span>
-            <span class="ml-1 text-[var(--color-danger)]">−{{ commitFileStats.deletions }}</span>
+            <span class="ms-1 text-[var(--color-danger)]">−{{ commitFileStats.deletions }}</span>
           </span>
           <FileListViewToggle />
         </header>
@@ -281,7 +281,7 @@ watch(
           v-if="diffStore.commitFilesLoading"
           class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
         >
-          <Loader2 :size="16" class="mr-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
+          <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
         </div>
         <FileList
           v-else-if="commitFiles.length"
@@ -348,7 +348,7 @@ watch(
           <Trash2 :size="13" /> {{ $t('workingTree.actions.discard') }}
         </button>
         <button
-          class="focus-ring ml-auto flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          class="focus-ring ms-auto flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
           :title="$t('workingTree.actions.clearSelection')"
           :aria-label="$t('workingTree.actions.clearSelection')"
           @click="diffStore.clearFileSelection()"
@@ -394,7 +394,7 @@ watch(
                   class="transition-transform"
                   :class="ui.isSectionOpen('conflicts') ? 'rotate-90' : ''"
                 />
-                <span class="flex-1 text-left">{{
+                <span class="flex-1 text-start">{{
                   $t('workingTree.headers.conflicts', { count: conflicts.length })
                 }}</span>
               </button>

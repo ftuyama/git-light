@@ -348,7 +348,7 @@ function deleteFile(): void {
       <button
         v-if="!readonly && file.status !== 'conflicted'"
         type="button"
-        class="focus-ring ml-auto shrink-0 rounded p-1 opacity-0 transition-opacity group-hover/file:opacity-100"
+        class="focus-ring ms-auto shrink-0 rounded p-1 opacity-0 transition-opacity group-hover/file:opacity-100"
         :class="cn(
           isSelected && 'opacity-100',
           file.staged

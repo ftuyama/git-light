@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "إغلاق الملف",
+    "diffView": "عرض الفروقات",
+    "blameView": "عرض blame",
+    "diff": "الفروقات",
+    "blame": "Blame",
+    "unified": "فروقات موحّدة",
+    "split": "فروقات مقسّمة",
+    "ignoreWhitespace": "تجاهل المسافات البادئة واللاحقة",
+    "wordWrap": "التفاف الكلمات",
+    "loading": "جارٍ تحميل الفروقات…",
+    "tooLarge": "الملف كبير جدًا لعرض فروقاته في الواجهة.",
+    "binary": "ملف ثنائي — لا تتوفر فروقات نصية."
+  },
+  "stage": {
+    "stage": "تجهيز",
+    "unstage": "إلغاء التجهيز",
+    "stageHunk": "تجهيز المقطع",
+    "unstageHunk": "إلغاء تجهيز المقطع",
+    "stageLine": "تجهيز السطر",
+    "unstageLine": "إلغاء تجهيز السطر"
+  },
+  "discard": {
+    "discardHunk": "تجاهل المقطع",
+    "discardLine": "تجاهل السطر"
+  },
+  "blame": {
+    "loading": "جارٍ تحميل blame…",
+    "empty": "لا تتوفر معلومات blame لهذا الملف.",
+    "wordWrap": "التفاف الكلمات",
+    "wordWrapAria": "التفاف الكلمات في عرض blame"
+  },
+  "history": {
+    "title": "سجل الملف",
+    "loading": "جارٍ تحميل السجل…",
+    "empty": "لم يتم العثور على التزامات لهذا الملف."
+  },
+  "image": {
+    "loading": "جارٍ تحميل معاينة الصورة…",
+    "failed": "تعذّر تحميل معاينة الصورة.",
+    "tooLarge": "الصورة كبيرة جدًا لمعاينتها في الواجهة.",
+    "unavailable": "معاينة الصورة غير متاحة لهذا التغيير.",
+    "added": "مضاف",
+    "before": "قبل",
+    "after": "بعد",
+    "deleted": "محذوف",
+    "beforeAlt": "قبل: {path}",
+    "afterAlt": "بعد: {path}",
+    "noPrevious": "لا توجد نسخة سابقة (أُضيف الملف).",
+    "noCurrent": "لا توجد نسخة حالية (حُذف الملف).",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "resetZoom": "إعادة ضبط التكبير",
+    "collapse": "طيّ",
+    "backToSideBySide": "العودة إلى العرض المتجاور",
+    "expand": "انقر للتوسيع",
+    "hint": "مرّر للتكبير · اسحب للتنقل · انقر نقرًا مزدوجًا للتبديل · Esc للطيّ"
+  },
+  "toast": {
+    "commitFilesFailed": "تعذّر تحميل ملفات الالتزام: {detail}",
+    "compareFailed": "تعذّرت مقارنة الالتزامات: {detail}",
+    "diffFailed": "تعذّر تحميل الفروقات: {detail}",
+    "blameFailed": "تعذّر تحميل blame: {detail}",
+    "historyFailed": "تعذّر تحميل سجل الملف: {detail}",
+    "conflictFailed": "تعذّر تحميل التعارض: {detail}"
+  }
+}

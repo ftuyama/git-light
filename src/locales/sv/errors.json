@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Åtgärden skapade sammanslagningskonflikter som måste lösas.",
+  "Authentication": "Autentiseringen misslyckades. Kontrollera dina SSH-nycklar eller din autentiseringshanterare.",
+  "RepositoryNotFound": "Repositoriet hittades inte.",
+  "NotARepository": "Den här mappen är inte ett Git-repositorium.",
+  "BareRepository": "Bare-repositorier stöds inte.",
+  "DetachedHead": "HEAD är frånkopplad.",
+  "RemoteRejected": "Fjärrkällan avvisade pushen.",
+  "NothingToCommit": "Det finns inga stagade ändringar att committa.",
+  "Network": "Ett nätverksfel uppstod vid kontakt med fjärrkällan.",
+  "DirtyWorktree": "Du har icke committade ändringar som skulle skrivas över.",
+  "Cancelled": "Åtgärden avbröts.",
+  "Unknown": "Ett oväntat Git-fel uppstod."
+}

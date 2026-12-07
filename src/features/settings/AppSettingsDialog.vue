@@ -445,7 +445,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
       >
         <!-- Search -->
         <div
-          class="app-drag flex shrink-0 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-panel-raised)] py-2.5 pr-4"
+          class="app-drag flex shrink-0 items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-panel-raised)] py-2.5 pe-4"
           data-tauri-drag-region
           @keydown="onSearchKeydown"
         >
@@ -491,7 +491,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
         <div class="flex min-h-0 flex-1">
           <!-- Sidebar nav -->
           <nav
-            class="flex w-56 shrink-0 flex-col overflow-y-auto border-r border-[var(--color-border)] bg-[var(--color-panel-raised)] py-4"
+            class="flex w-56 shrink-0 flex-col overflow-y-auto border-e border-[var(--color-border)] bg-[var(--color-panel-raised)] py-4"
           >
             <div
               v-for="group in preferenceGroups"
@@ -506,7 +506,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
               <button
                 v-for="category in group.items"
                 :key="category.id"
-                class="focus-ring mx-2 flex w-[calc(100%-1rem)] items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] transition-colors"
+                class="focus-ring mx-2 flex w-[calc(100%-1rem)] items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-[13px] transition-colors"
                 :class="
                   activeCategory === category.id
                     ? 'bg-[var(--color-accent-soft)] font-medium text-[var(--color-accent)]'
@@ -559,7 +559,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                     <button
                       v-for="result in group.entries"
                       :key="result.entry.id"
-                      class="focus-ring flex w-full items-start justify-between gap-4 rounded-lg px-3 py-2 text-left transition-colors hover:bg-[var(--color-hover)]"
+                      class="focus-ring flex w-full items-start justify-between gap-4 rounded-lg px-3 py-2 text-start transition-colors hover:bg-[var(--color-hover)]"
                       @click="goToSetting(result.entry)"
                     >
                       <span class="min-w-0">
@@ -709,7 +709,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                           v-for="option in languageOptions"
                           :key="option.value ?? 'system'"
                           type="button"
-                          class="focus-ring flex items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors"
+                          class="focus-ring flex items-start gap-3 rounded-lg border px-3 py-3 text-start transition-colors"
                           :class="
                             ui.locale === option.value
                               ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
@@ -826,7 +826,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         </div>
                         <input
                           type="number"
-                          class="focus-ring w-20 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-right text-[13px] text-[var(--color-fg)]"
+                          class="focus-ring w-20 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-end text-[13px] text-[var(--color-fg)]"
                           :min="COMMIT_GRAPH_LIMIT_MIN"
                           :value="commitGraphLimit"
                           :aria-label="$t('settings.commitGraph.recentCommits')"
@@ -878,7 +878,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                       >
                         {{ $t('settings.commitGraph.noLoadedAuthors') }}
                       </p>
-                      <div v-else class="space-y-0.5 pl-3">
+                      <div v-else class="space-y-0.5 ps-3">
                         <SettingsRow
                           v-for="author in graphAuthorOptions"
                           :key="author.key"
@@ -964,7 +964,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         </div>
                         <input
                           type="number"
-                          class="focus-ring w-20 shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-right text-[13px] text-[var(--color-fg)]"
+                          class="focus-ring w-20 shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-end text-[13px] text-[var(--color-fg)]"
                           :min="COLUMN_WIDTH_LIMITS[key].min"
                           :max="columnWidthMax(key)"
                           :value="ui.columnWidths[key]"

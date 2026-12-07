@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "الملفات المتغيرة",
+    "files": "الملفات",
+    "changes": "التغييرات ({count})",
+    "staged": "مجهَّز ({count})",
+    "conflicts": "التعارضات ({count})"
+  },
+  "actions": {
+    "discardAll": "تجاهل كل التغييرات",
+    "stageAll": "تجهيز الكل",
+    "unstageAll": "إلغاء تجهيز الكل",
+    "stageSelected": "تجهيز المحدد ({count})",
+    "unstageSelected": "إلغاء تجهيز المحدد ({count})",
+    "discardSelected": "تجاهل المحدد ({count})",
+    "stage": "تجهيز",
+    "unstage": "إلغاء التجهيز",
+    "discard": "تجاهل",
+    "clearSelection": "مسح التحديد",
+    "selectedCount": "{count} محدد"
+  },
+  "state": {
+    "loadingFiles": "جارٍ تحميل الملفات…",
+    "noFilesInCommit": "لا توجد ملفات متغيرة في هذا الالتزام",
+    "noChangesBetweenCommits": "لا توجد تغييرات ملفات بين هذه الالتزامات",
+    "noUnstaged": "لا توجد تغييرات غير مجهّزة",
+    "nothingStaged": "جهّز الملفات للالتزام بها"
+  },
+  "changes": {
+    "summary": "تغيّر {count} ملف على {branch} | تغيّر {count} ملف واحد على {branch} | تغيّر {count} ملفان على {branch} | تغيّرت {count} ملفات على {branch} | تغيّر {count} ملفًا على {branch} | تغيّر {count} ملف على {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP على {branch}",
+    "wip": "WIP",
+    "close": "إغلاق ملفات الستاش"
+  },
+  "commit": {
+    "summary": "التزام تغييرات {count} ملف | الالتزام بتغييرات {count} ملف واحد | الالتزام بتغييرات {count} ملفان | الالتزام بتغييرات {count} ملفات | الالتزام بتغييرات {count} ملفًا | الالتزام بتغييرات {count} ملف",
+    "summaryAmend": "تعديل تغييرات {count} ملف | تعديل تغييرات {count} ملف واحد | تعديل تغييرات {count} ملفان | تعديل تغييرات {count} ملفات | تعديل تغييرات {count} ملفًا | تعديل تغييرات {count} ملف",
+    "summaryPlaceholder": "ملخص الالتزام",
+    "summaryPlaceholderAmend": "ملخص الالتزام (اتركه فارغًا للإبقاء على الرسالة السابقة)",
+    "summaryLimit": "حتى {count} حرف",
+    "descriptionPlaceholder": "الوصف",
+    "noCommitsToAmend": "لا توجد التزامات لتعديلها بعد",
+    "amend": "تعديل الالتزام السابق",
+    "commitAndPush": "الالتزام والدفع",
+    "amendAndPush": "التعديل والدفع",
+    "commitAndForcePush": "الالتزام والدفع القسري (مع lease)",
+    "amendAndForcePush": "التعديل والدفع القسري (مع lease)",
+    "pushOptions": "خيارات الالتزام والدفع",
+    "shaCopied": "تم نسخ SHA إلى الحافظة",
+    "mergeCommit": "التزام دمج",
+    "parents": "الآباء:"
+  },
+  "compare": {
+    "title": "مقارنة الالتزامات",
+    "filesChanged": "تغيّر {count} ملف | تغيّر {count} ملف واحد | تغيّر {count} ملفان | تغيّرت {count} ملفات | تغيّر {count} ملفًا | تغيّر {count} ملف",
+    "hint": "Shift+النقر على التزام آخر للمقارنة",
+    "exit": "الخروج من وضع المقارنة"
+  },
+  "fileHistory": {
+    "title": "سجل الملف"
+  },
+  "fileMenu": {
+    "viewHistory": "عرض سجل الملف",
+    "revealInFinder": "إظهار في Finder",
+    "copyPath": "نسخ المسار",
+    "pathCopied": "تم نسخ المسار إلى الحافظة",
+    "viewDiff": "عرض الفروقات",
+    "restoreVersion": "استعادة الملف من هذه النسخة",
+    "useOurs": "استخدام نسختنا",
+    "useTheirs": "استخدام نسختهم",
+    "markResolved": "وضع علامة محلول",
+    "resolveConflict": "حل التعارض",
+    "stage": "تجهيز التغييرات",
+    "unstage": "إلغاء تجهيز التغييرات",
+    "discard": "تجاهل التغييرات",
+    "ignore": "تجاهل",
+    "ignoreFile": "تجاهل '{name}'",
+    "ignoreFolder": "كل الملفات في '{folder}/'",
+    "ignoreExtension": "كل الملفات ذات الامتداد '{extension}'",
+    "stashFile": "تخزين الملف في stash",
+    "fileBlame": "Blame للملف",
+    "openFile": "فتح الملف",
+    "createPatch": "إنشاء رقعة…",
+    "deleteFile": "حذف الملف",
+    "stageFile": "تجهيز الملف",
+    "unstageFile": "إلغاء تجهيز الملف"
+  },
+  "view": {
+    "aria": "عرض قائمة الملفات",
+    "path": "المسار",
+    "tree": "شجرة"
+  },
+  "status": {
+    "modified": "معدَّل",
+    "added": "مضاف",
+    "deleted": "محذوف",
+    "renamed": "أُعيدت تسميته",
+    "conflicted": "متعارض",
+    "copied": "منسوخ",
+    "ignored": "متجاهَل"
+  }
+}

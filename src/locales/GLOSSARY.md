@@ -23,11 +23,20 @@ matters more than a "nicer" individual translation.
 | `nl` | Nederlands (Dutch) | Also used for `nl-*` (nl-BE, …). Two plural forms. |
 | `id` | Bahasa Indonesia (Indonesian) | Also used for `id-*`. No plural forms: **single** form. |
 | `vi` | Tiếng Việt (Vietnamese) | Also used for `vi-*`. No plural forms: **single** form. |
+| `zh-TW` | 繁體中文 (Traditional Chinese) | Used for `zh-TW`/`zh-HK`/`zh-Hant`. No plural forms: **single** form. |
+| `uk` | Українська (Ukrainian) | Also used for `uk-*`. **Three** plural forms (one / few / many). |
+| `cs` | Čeština (Czech) | Also used for `cs-*`. **Three** plural forms (one / few / other). |
+| `sv` | Svenska (Swedish) | Also used for `sv-*`. Two plural forms. |
+| `ar` | العربية (Arabic) | Also used for `ar-*`. **Six** plural forms (zero / one / two / few / many / other). Right-to-left. |
+| `hi` | हिन्दी (Hindi) | Also used for `hi-*`. Two plural forms. |
 
 Adding a locale: create `src/locales/<code>/` with the same 13 domain files,
 add the code to `APP_LOCALES` in `src/lib/locales.ts`, add the native label to
-`LOCALE_LABELS`, and add the `date-fns` locale to `DATE_FNS_LOCALES` in
-`src/lib/format.ts`. The parity test enforces the rest.
+`LOCALE_LABELS`, add the `date-fns` locale to `DATE_FNS_LOCALES` in
+`src/lib/format.ts`, and — for locales whose plural form count differs from
+English — add a category order to `PLURAL_CATEGORY_ORDER` in
+`src/locales/index.ts`. The parity test enforces the rest. Right-to-left
+locales also go in `RTL_LOCALES` in `src/lib/locales.ts`.
 
 ## File layout
 
@@ -66,7 +75,9 @@ file, never in `common.json` as a one-off.
 - Interpolation is named: `{count}`, `{name}`, `{path}` — never concatenate
   translated fragments.
 - Plurals use vue-i18n pipe syntax: `{count} commit | {count} commits`.
-  pt-BR and it also have two forms; zh-CN, ja and ko use a **single** form.
+  pt-BR and it also have two forms; zh-CN, zh-TW, ja, ko, id and vi use a
+  **single** form. ru and pl use three; uk and cs use three; ar uses six and
+  must follow `zero | one | two | few | many | other`.
 - Sentence case for sentences, no trailing period for labels and buttons.
 - Never put HTML in messages; build markup around the string.
 - Empty values are rejected by the parity test.

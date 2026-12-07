@@ -51,7 +51,7 @@ function updateColor(key: CustomThemeColorKey, event: Event): void {
         v-for="theme in themes"
         :key="theme.id"
         type="button"
-        class="focus-ring flex items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors"
+        class="focus-ring flex items-start gap-3 rounded-lg border px-3 py-3 text-start transition-colors"
         :class="
           props.modelValue === theme.id
             ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'

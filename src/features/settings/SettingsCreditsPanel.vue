@@ -63,7 +63,7 @@ function openLink(url: string): void {
         <li v-for="link in APP_LINKS" :key="link.url">
           <button
             type="button"
-            class="focus-ring flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[13px] text-[var(--color-accent)] transition-colors hover:bg-[var(--color-hover)]"
+            class="focus-ring flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-start text-[13px] text-[var(--color-accent)] transition-colors hover:bg-[var(--color-hover)]"
             @click="openLink(link.url)"
           >
             <component :is="linkIcons[link.id]" :size="15" class="shrink-0" />
@@ -90,7 +90,7 @@ function openLink(url: string): void {
         >
           <button
             type="button"
-            class="focus-ring min-w-0 truncate text-left text-[13px] text-[var(--color-fg)] hover:text-[var(--color-accent)]"
+            class="focus-ring min-w-0 truncate text-start text-[13px] text-[var(--color-fg)] hover:text-[var(--color-accent)]"
             @click="openLink(credit.url)"
           >
             {{ credit.name }}

@@ -23,6 +23,12 @@ Use this file as a curated index. For complete landing-page content in one fetch
 - [Website — Nederlands](https://ftuyama.github.io/git-light/nl/): Landing page in Dutch.
 - [Website — Bahasa Indonesia](https://ftuyama.github.io/git-light/id/): Landing page in Indonesian.
 - [Website — Tiếng Việt](https://ftuyama.github.io/git-light/vi/): Landing page in Vietnamese.
+- [Website — 繁體中文](https://ftuyama.github.io/git-light/zh-TW/): Landing page in Traditional Chinese.
+- [Website — Українська](https://ftuyama.github.io/git-light/uk/): Landing page in Ukrainian.
+- [Website — Čeština](https://ftuyama.github.io/git-light/cs/): Landing page in Czech.
+- [Website — Svenska](https://ftuyama.github.io/git-light/sv/): Landing page in Swedish.
+- [Website — العربية](https://ftuyama.github.io/git-light/ar/): Landing page in Arabic.
+- [Website — हिन्दी](https://ftuyama.github.io/git-light/hi/): Landing page in Hindi.
 - [Download latest release](https://github.com/ftuyama/git-light/releases/latest): macOS `.dmg`, Windows `.exe`, Linux `.AppImage` and `.deb` installers.
 - [All releases](https://github.com/ftuyama/git-light/releases): Version history and release notes on GitHub.
 

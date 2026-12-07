@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "delete": "حذف",
+    "remove": "إزالة",
+    "rename": "إعادة تسمية",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "retry": "إعادة المحاولة",
+    "refresh": "تحديث",
+    "open": "فتح",
+    "apply": "تطبيق",
+    "discard": "تجاهل",
+    "confirm": "تأكيد",
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "select": "تحديد",
+    "search": "بحث",
+    "clear": "مسح",
+    "learnMore": "معرفة المزيد",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل"
+  },
+  "labels": {
+    "author": "المؤلف",
+    "date": "التاريخ",
+    "message": "الرسالة",
+    "path": "المسار",
+    "branch": "الفرع",
+    "tag": "الوسم",
+    "commit": "الالتزام",
+    "repository": "المستودع",
+    "remote": "البعيد",
+    "stash": "الستاش",
+    "worktree": "شجرة العمل",
+    "checkedOutInWorktree": "تم الخروج في شجرة العمل {path}",
+    "changes": "التغييرات",
+    "conflict": "التعارض",
+    "file": "الملف",
+    "yes": "نعم",
+    "no": "لا"
+  },
+  "state": {
+    "loading": "جارٍ التحميل…",
+    "empty": "لا يوجد شيء لعرضه هنا",
+    "error": "حدث خطأ ما",
+    "unknown": "غير معروف",
+    "upToDate": "محدَّث"
+  },
+  "count": {
+    "commits": "{count} التزام | {count} التزام واحد | {count} التزامان | {count} التزامات | {count} التزامًا | {count} التزام",
+    "files": "{count} ملف | {count} ملف واحد | {count} ملفان | {count} ملفات | {count} ملفًا | {count} ملف",
+    "changes": "{count} تغيير | {count} تغيير واحد | {count} تغييران | {count} تغييرات | {count} تغييرًا | {count} تغيير",
+    "conflicts": "{count} تعارض | {count} تعارض واحد | {count} تعارضان | {count} تعارضات | {count} تعارضًا | {count} تعارض",
+    "branches": "{count} فرع | {count} فرع واحد | {count} فرعان | {count} فروع | {count} فرعًا | {count} فرع"
+  }
+}

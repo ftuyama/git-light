@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "Větev / štítek",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Kdy"
+  },
+  "showColumns": "Zobrazit sloupce",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Kdy",
+    "timeIndicators": "Časové ukazatele",
+    "mergeIndicators": "Ukazatele sloučení"
+  },
+  "empty": {
+    "title": "Zatím žádné commity",
+    "body": "Vytvořte první commit a historie se zde objeví."
+  },
+  "loadingMore": "Načítání dalších commitů…",
+  "commitRow": {
+    "hiddenRefs": "+{count} dalších",
+    "mergeCommit": "Merge commit"
+  },
+  "branchInput": {
+    "placeholder": "Zadejte název větve"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commitu",
+    "createBranch": "Vytvořit větev zde",
+    "mergeBranchIntoCurrent": "Sloučit {branch} do {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} na {branch}",
+    "deleteBranch": "Smazat {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Vrátit commit",
+    "mergeIntoCurrent": "Sloučit do aktuální",
+    "merge": "Sloučit",
+    "squashMerge": "Squash merge",
+    "rebaseFromHere": "Rebase odsud",
+    "interactiveRebase": "Interaktivní rebase odsud",
+    "resetToHere": "Resetovat aktuální větev sem",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopírovat SHA",
+    "openOnGithub": "Otevřít na GitHubu",
+    "hideAuthor": "Skrýt commity od {name}"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout místní větve",
+    "createBranch": "Vytvořit větev zde",
+    "createWorktree": "Vytvořit worktree z větve",
+    "mergeIntoCurrent": "Sloučit do aktuální",
+    "rebaseCurrentOntoThis": "Rebase aktuální na tuto",
+    "interactiveRebaseOntoThis": "Interaktivní rebase na tuto…",
+    "cherryPickTip": "Cherry-pick špičkového commitu",
+    "copyBranchName": "Kopírovat název větve",
+    "copyTipSha": "Kopírovat SHA špičkového commitu",
+    "copyCommitLink": "Kopírovat odkaz na commit na GitHubu",
+    "copyBranchLink": "Kopírovat odkaz na větev na GitHubu",
+    "copy": "Kopírovat",
+    "compareWithCurrent": "Porovnat s aktuální",
+    "setUpstream": "Nastavit upstream…",
+    "rename": "Přejmenovat…",
+    "pin": "Připnout k oblíbeným",
+    "unpin": "Odepnout z oblíbených",
+    "createTag": "Vytvořit štítek zde…",
+    "deleteRemote": "Smazat vzdálenou větev",
+    "delete": "Smazat větev"
+  },
+  "stashMenu": {
+    "apply": "Použít stash",
+    "pop": "Pop stash",
+    "delete": "Smazat stash",
+    "editMessage": "Upravit zprávu stashe"
+  },
+  "stashRow": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "unknownBase": "neznámý základ",
+    "hint": "základ {sha} · mimo zobrazení",
+    "hintWithSubject": "základ {sha} · {subject} · mimo zobrazení",
+    "title": "Stash vytvořený nad {base}. Tento commit není v načteném rozsahu (načtěte další commity) nebo byl přepsán pomocí amend/rebase — v takovém případě stash aplikujte ručně na nástupnický commit.",
+    "titleWithSubject": "Stash vytvořený nad {base}, „{subject}“. Tento commit není v načteném rozsahu (načtěte další commity) nebo byl přepsán pomocí amend/rebase — v takovém případě stash aplikujte ručně na nástupnický commit.",
+    "boxTitleNoBase": "Stash (neznámý základ)",
+    "boxTitle": "Stash nad {sha}",
+    "boxTitleOutsideView": "Stash nad {sha} — mimo načtené zobrazení",
+    "boxTitleOutsideViewWithSubject": "Stash nad {sha} „{subject}“ — mimo načtené zobrazení"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Zpráva commitu",
+    "status": {
+      "modified": "Změněno",
+      "added": "Přidáno",
+      "deleted": "Smazáno",
+      "renamed": "Přejmenováno",
+      "copied": "Zkopírováno",
+      "conflicted": "V konfliktu",
+      "ignored": "Ignorováno"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA zkopírováno do schránky",
+    "openingOnGithub": "Otevírání commitu na GitHubu",
+    "noGithubRemote": "Pro tento repozitář není nastaven žádný vzdálený repozitář GitHub",
+    "clipboardUnavailable": "Schránka není k dispozici",
+    "copyFailed": "Kopírování do schránky se nezdařilo",
+    "copied": "Zkopírováno: {target}"
+  },
+  "copyTarget": {
+    "branchName": "název větve",
+    "commitSha": "SHA commitu",
+    "link": "odkaz"
+  },
+  "timeMarkers": {
+    "hour1": "před hodinou",
+    "hours2": "před 2 hodinami",
+    "hours6": "před 6 hodinami",
+    "day1": "před dnem",
+    "days2": "před 2 dny",
+    "week1": "před týdnem",
+    "weeks2": "před 2 týdny",
+    "month1": "před měsícem",
+    "months2": "před 2 měsíci",
+    "months3": "před 3 měsíci",
+    "months6": "před 6 měsíci",
+    "year1": "před rokem",
+    "years2": "před 2 lety",
+    "years5": "před 5 lety"
+  },
+  "conflictBanner": {
+    "merge": "Při pokusu o sloučení do {target} byl nalezen konflikt souboru",
+    "rebase": "Při rebase byl nalezen konflikt souboru",
+    "cherryPick": "Při pokusu o cherry-pick na {target} byl nalezen konflikt souboru",
+    "revert": "Při pokusu o vrácení změn na {target} byl nalezen konflikt souboru"
+  },
+  "viewMenu": {
+    "title": "Možnosti zobrazení",
+    "heading": "Zobrazení commitů",
+    "onlyMyWork": "Pouze moje práce",
+    "hiddenAuthors": "Skrýt commity od autorů",
+    "noAuthors": "V zobrazení nejsou žádní autoři",
+    "clearHiddenAuthors": "Zobrazit všechny autory",
+    "resetFilters": "Obnovit filtry zobrazení",
+    "showHiddenBranches": "Zobrazit skryté větve ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Filtrům zobrazení neodpovídají žádné commity",
+    "body": "Vaše filtry skrývají všechny načtené commity. Obnovte je, abyste historii znovu viděli.",
+    "reset": "Obnovit filtry zobrazení"
+  }
+}

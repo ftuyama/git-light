@@ -25,7 +25,7 @@ const colors = {
         :animate="{ opacity: 1, x: 0, scale: 1 }"
         :exit="{ opacity: 0, x: 24, scale: 0.96 }"
         :transition="{ duration: 0.2, ease: 'easeOut' }"
-        class="pointer-events-auto flex items-center gap-2.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] py-2 pr-3 pl-2.5 shadow-xl shadow-black/50"
+        class="pointer-events-auto flex items-center gap-2.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] py-2 pe-3 ps-2.5 shadow-xl shadow-black/50"
       >
         <component :is="icons[toast.tone]" :size="16" :style="{ color: colors[toast.tone] }" />
         <span class="text-[13px] text-[var(--color-fg)]">{{ toast.message }}</span>

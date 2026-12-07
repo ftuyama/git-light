@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Zrušit",
+    "close": "Zavřít",
+    "save": "Uložit",
+    "delete": "Smazat",
+    "remove": "Odebrat",
+    "rename": "Přejmenovat",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "retry": "Zkusit znovu",
+    "refresh": "Obnovit",
+    "open": "Otevřít",
+    "apply": "Použít",
+    "discard": "Zahodit",
+    "confirm": "Potvrdit",
+    "create": "Vytvořit",
+    "edit": "Upravit",
+    "add": "Přidat",
+    "select": "Vybrat",
+    "search": "Hledat",
+    "clear": "Vymazat",
+    "learnMore": "Zjistit více",
+    "showMore": "Zobrazit více",
+    "showLess": "Zobrazit méně"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Datum",
+    "message": "Zpráva",
+    "path": "Cesta",
+    "branch": "Větev",
+    "tag": "Štítek",
+    "commit": "Commit",
+    "repository": "Repozitář",
+    "remote": "Vzdálený",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Checkout ve worktree {path}",
+    "changes": "Změny",
+    "conflict": "Konflikt",
+    "file": "Soubor",
+    "yes": "Ano",
+    "no": "Ne"
+  },
+  "state": {
+    "loading": "Načítání…",
+    "empty": "Zde není co zobrazit",
+    "error": "Něco se pokazilo",
+    "unknown": "Neznámý",
+    "upToDate": "Aktuální"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commity | {count} commitů",
+    "files": "{count} soubor | {count} soubory | {count} souborů",
+    "changes": "{count} změna | {count} změny | {count} změn",
+    "conflicts": "{count} konflikt | {count} konflikty | {count} konfliktů",
+    "branches": "{count} větev | {count} větve | {count} větví"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "取消",
+    "close": "關閉",
+    "save": "儲存",
+    "delete": "刪除",
+    "remove": "移除",
+    "rename": "重新命名",
+    "copy": "複製",
+    "copied": "已複製",
+    "retry": "重試",
+    "refresh": "重新整理",
+    "open": "開啟",
+    "apply": "套用",
+    "discard": "丟棄",
+    "confirm": "確認",
+    "create": "建立",
+    "edit": "編輯",
+    "add": "新增",
+    "select": "選取",
+    "search": "搜尋",
+    "clear": "清除",
+    "learnMore": "瞭解更多",
+    "showMore": "顯示更多",
+    "showLess": "顯示較少"
+  },
+  "labels": {
+    "author": "作者",
+    "date": "日期",
+    "message": "訊息",
+    "path": "路徑",
+    "branch": "分支",
+    "tag": "標籤",
+    "commit": "提交",
+    "repository": "儲存庫",
+    "remote": "遠端",
+    "stash": "貯藏",
+    "worktree": "工作樹",
+    "checkedOutInWorktree": "已於工作樹 {path} 簽出",
+    "changes": "變更",
+    "conflict": "衝突",
+    "file": "檔案",
+    "yes": "是",
+    "no": "否"
+  },
+  "state": {
+    "loading": "載入中…",
+    "empty": "這裡沒有可顯示的內容",
+    "error": "發生錯誤",
+    "unknown": "未知",
+    "upToDate": "已是最新"
+  },
+  "count": {
+    "commits": "{count} 個提交",
+    "files": "{count} 個檔案",
+    "changes": "{count} 項變更",
+    "conflicts": "{count} 個衝突",
+    "branches": "{count} 個分支"
+  }
+}

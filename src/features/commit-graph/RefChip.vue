@@ -169,7 +169,7 @@ onUnmounted(() => {
       >
         {{ label }}
       </span>
-      <span v-if="showLocalIcon || showRemoteIcon" class="ml-auto flex shrink-0 items-center gap-1">
+      <span v-if="showLocalIcon || showRemoteIcon" class="ms-auto flex shrink-0 items-center gap-1">
         <TreePine
           v-if="showLocalIcon && worktree"
           :size="12"
@@ -203,7 +203,7 @@ onUnmounted(() => {
         <Check v-if="isCurrent" :size="12" class="shrink-0" />
         <TagIcon v-if="showTagIcon" :size="12" class="shrink-0 opacity-90" />
         <span :class="isCurrent ? 'font-semibold' : 'font-medium'">{{ label }}</span>
-        <span v-if="showLocalIcon || showRemoteIcon" class="ml-auto flex shrink-0 items-center gap-1">
+        <span v-if="showLocalIcon || showRemoteIcon" class="ms-auto flex shrink-0 items-center gap-1">
           <TreePine
             v-if="showLocalIcon && worktree"
             :size="12"

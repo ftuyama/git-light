@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "बदली फ़ाइलें",
+    "files": "फ़ाइलें",
+    "changes": "परिवर्तन ({count})",
+    "staged": "स्टेज किए गए ({count})",
+    "conflicts": "कॉन्फ़्लिक्ट ({count})"
+  },
+  "actions": {
+    "discardAll": "सभी परिवर्तन त्यागें",
+    "stageAll": "सभी स्टेज करें",
+    "unstageAll": "सभी अनस्टेज करें",
+    "stageSelected": "चुने गए स्टेज करें ({count})",
+    "unstageSelected": "चुने गए अनस्टेज करें ({count})",
+    "discardSelected": "चुने गए त्यागें ({count})",
+    "stage": "स्टेज करें",
+    "unstage": "अनस्टेज करें",
+    "discard": "त्यागें",
+    "clearSelection": "चयन साफ़ करें",
+    "selectedCount": "{count} चुने गए"
+  },
+  "state": {
+    "loadingFiles": "फ़ाइलें लोड हो रही हैं…",
+    "noFilesInCommit": "इस कमिट में कोई फ़ाइल नहीं बदली",
+    "noChangesBetweenCommits": "इन कमिट के बीच कोई फ़ाइल परिवर्तन नहीं",
+    "noUnstaged": "कोई अनस्टेज परिवर्तन नहीं",
+    "nothingStaged": "कमिट करने के लिए फ़ाइलें स्टेज करें"
+  },
+  "changes": {
+    "summary": "{branch} पर {count} फ़ाइल बदली | {branch} पर {count} फ़ाइलें बदलीं"
+  },
+  "stash": {
+    "wipOn": "{branch} पर WIP",
+    "wip": "WIP",
+    "close": "स्टैश फ़ाइलें बंद करें"
+  },
+  "commit": {
+    "summary": "{count} फ़ाइल में परिवर्तन कमिट करें | {count} फ़ाइलों में परिवर्तन कमिट करें",
+    "summaryAmend": "{count} फ़ाइल में परिवर्तन संशोधित करें | {count} फ़ाइलों में परिवर्तन संशोधित करें",
+    "summaryPlaceholder": "कमिट सारांश",
+    "summaryPlaceholderAmend": "कमिट सारांश (खाली छोड़ने पर पिछला संदेश बना रहता है)",
+    "summaryLimit": "{count} अक्षर तक",
+    "descriptionPlaceholder": "विवरण",
+    "noCommitsToAmend": "अभी संशोधित करने के लिए कोई कमिट नहीं",
+    "amend": "पिछला कमिट संशोधित करें",
+    "commitAndPush": "कमिट और पुश",
+    "amendAndPush": "संशोधित करें और पुश करें",
+    "commitAndForcePush": "कमिट और फ़ोर्स पुश (लीज़ के साथ)",
+    "amendAndForcePush": "संशोधित करें और फ़ोर्स पुश करें (लीज़ के साथ)",
+    "pushOptions": "कमिट और पुश विकल्प",
+    "shaCopied": "SHA क्लिपबोर्ड पर कॉपी हो गया",
+    "mergeCommit": "मर्ज कमिट",
+    "parents": "पैरेंट:"
+  },
+  "compare": {
+    "title": "कमिट की तुलना",
+    "filesChanged": "{count} फ़ाइल बदली | {count} फ़ाइलें बदलीं",
+    "hint": "तुलना करने के लिए Shift+क्लिक से दूसरा कमिट चुनें",
+    "exit": "तुलना मोड से बाहर निकलें"
+  },
+  "fileHistory": {
+    "title": "फ़ाइल इतिहास"
+  },
+  "fileMenu": {
+    "viewHistory": "फ़ाइल इतिहास देखें",
+    "revealInFinder": "Finder में दिखाएँ",
+    "copyPath": "पथ कॉपी करें",
+    "pathCopied": "पथ क्लिपबोर्ड पर कॉपी हो गया",
+    "viewDiff": "diff देखें",
+    "restoreVersion": "इस संस्करण से फ़ाइल बहाल करें",
+    "useOurs": "हमारा इस्तेमाल करें",
+    "useTheirs": "उनका इस्तेमाल करें",
+    "markResolved": "हल किया गया चिह्नित करें",
+    "resolveConflict": "कॉन्फ़्लिक्ट हल करें",
+    "stage": "परिवर्तन स्टेज करें",
+    "unstage": "परिवर्तन अनस्टेज करें",
+    "discard": "परिवर्तन त्यागें",
+    "ignore": "अनदेखा करें",
+    "ignoreFile": "'{name}' अनदेखा करें",
+    "ignoreFolder": "'{folder}/' में सभी फ़ाइलें",
+    "ignoreExtension": "'{extension}' एक्सटेंशन वाली सभी फ़ाइलें",
+    "stashFile": "फ़ाइल स्टैश करें",
+    "fileBlame": "फ़ाइल blame",
+    "openFile": "फ़ाइल खोलें",
+    "createPatch": "पैच बनाएँ…",
+    "deleteFile": "फ़ाइल हटाएँ",
+    "stageFile": "फ़ाइल स्टेज करें",
+    "unstageFile": "फ़ाइल अनस्टेज करें"
+  },
+  "view": {
+    "aria": "फ़ाइल सूची दृश्य",
+    "path": "पथ",
+    "tree": "ट्री"
+  },
+  "status": {
+    "modified": "संशोधित",
+    "added": "जोड़ा गया",
+    "deleted": "हटाया गया",
+    "renamed": "नाम बदला गया",
+    "conflicted": "कॉन्फ़्लिक्ट में",
+    "copied": "कॉपी किया गया",
+    "ignored": "अनदेखा किया गया"
+  }
+}

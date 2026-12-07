@@ -55,7 +55,7 @@ function lineRows(text: string): string[] {
       v-if="diffStore.conflictLoading"
       class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
     >
-      <Loader2 :size="16" class="mr-2 animate-spin" /> {{ $t('conflicts.loading') }}
+      <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('conflicts.loading') }}
     </div>
 
     <div
@@ -169,7 +169,7 @@ function lineRows(text: string): string[] {
       v-else
       class="flex flex-1 items-center justify-center px-4 text-center text-xs text-[var(--color-fg-subtle)]"
     >
-      <X :size="14" class="mr-1.5 shrink-0" /> {{ $t('conflicts.loadError') }}
+      <X :size="14" class="me-1.5 shrink-0" /> {{ $t('conflicts.loadError') }}
     </div>
   </section>
 </template>

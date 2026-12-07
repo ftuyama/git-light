@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "Гілка / тег",
+    "graph": "Граф",
+    "sha": "SHA",
+    "when": "Коли"
+  },
+  "showColumns": "Показати стовпці",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Коли",
+    "timeIndicators": "Позначки часу",
+    "mergeIndicators": "Позначки злиттів"
+  },
+  "empty": {
+    "title": "Комітів ще немає",
+    "body": "Зробіть свій перший коміт, щоб побачити історію тут."
+  },
+  "loadingMore": "Завантаження додаткових комітів…",
+  "commitRow": {
+    "hiddenRefs": "+{count} ще",
+    "mergeCommit": "Merge-коміт"
+  },
+  "branchInput": {
+    "placeholder": "Введіть назву гілки"
+  },
+  "commitMenu": {
+    "checkout": "Перейти до коміту",
+    "createBranch": "Створити гілку тут",
+    "mergeBranchIntoCurrent": "Злити {branch} у {current}",
+    "rebaseCurrentOntoBranch": "Перебазувати {current} на {branch}",
+    "deleteBranch": "Видалити {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Скасувати коміт",
+    "mergeIntoCurrent": "Злити в поточну",
+    "merge": "Злити",
+    "squashMerge": "Squash-злиття",
+    "rebaseFromHere": "Перебазувати звідси",
+    "interactiveRebase": "Інтерактивний rebase звідси",
+    "resetToHere": "Скинути поточну гілку сюди",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Копіювати SHA",
+    "openOnGithub": "Відкрити на GitHub",
+    "hideAuthor": "Сховати коміти від {name}"
+  },
+  "branchMenu": {
+    "checkout": "Перейти",
+    "checkoutLocal": "Перейти до локальної гілки",
+    "createBranch": "Створити гілку тут",
+    "createWorktree": "Створити worktree з гілки",
+    "mergeIntoCurrent": "Злити в поточну",
+    "rebaseCurrentOntoThis": "Перебазувати поточну на цю",
+    "interactiveRebaseOntoThis": "Інтерактивний rebase на цю…",
+    "cherryPickTip": "Cherry-pick останнього коміту",
+    "copyBranchName": "Копіювати назву гілки",
+    "copyTipSha": "Копіювати SHA останнього коміту",
+    "copyCommitLink": "Копіювати посилання на коміт у GitHub",
+    "copyBranchLink": "Копіювати посилання на гілку в GitHub",
+    "copy": "Копіювати",
+    "compareWithCurrent": "Порівняти з поточною",
+    "setUpstream": "Задати upstream…",
+    "rename": "Перейменувати…",
+    "pin": "Закріпити в обраному",
+    "unpin": "Відкріпити від обраного",
+    "createTag": "Створити тег тут…",
+    "deleteRemote": "Видалити віддалену гілку",
+    "delete": "Видалити гілку"
+  },
+  "stashMenu": {
+    "apply": "Застосувати stash",
+    "pop": "Застосувати й видалити stash",
+    "delete": "Видалити stash",
+    "editMessage": "Редагувати повідомлення stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP на {branch}",
+    "wip": "WIP",
+    "unknownBase": "невідома база",
+    "hint": "база {sha} · поза переглядом",
+    "hintWithSubject": "база {sha} · {subject} · поза переглядом",
+    "title": "Stash створено поверх {base}. Цього коміту немає в завантаженому вікні (завантажте більше комітів) або його було переписано amend/rebase — у такому разі застосуйте stash вручну до коміту-наступника.",
+    "titleWithSubject": "Stash створено поверх {base}, “{subject}”. Цього коміту немає в завантаженому вікні (завантажте більше комітів) або його було переписано amend/rebase — у такому разі застосуйте stash вручну до коміту-наступника.",
+    "boxTitleNoBase": "Stash (невідома база)",
+    "boxTitle": "Stash поверх {sha}",
+    "boxTitleOutsideView": "Stash поверх {sha} — поза завантаженим переглядом",
+    "boxTitleOutsideViewWithSubject": "Stash поверх {sha} “{subject}” — поза завантаженим переглядом"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Повідомлення коміту",
+    "status": {
+      "modified": "Змінено",
+      "added": "Додано",
+      "deleted": "Видалено",
+      "renamed": "Перейменовано",
+      "copied": "Скопійовано",
+      "conflicted": "Конфлікт",
+      "ignored": "Ігноровано"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA скопійовано в буфер обміну",
+    "openingOnGithub": "Відкриття коміту на GitHub",
+    "noGithubRemote": "Для цього репозиторію не налаштовано віддалений GitHub",
+    "clipboardUnavailable": "Буфер обміну недоступний",
+    "copyFailed": "Не вдалося скопіювати в буфер обміну",
+    "copied": "Скопійовано {target}"
+  },
+  "copyTarget": {
+    "branchName": "назву гілки",
+    "commitSha": "SHA коміту",
+    "link": "посилання"
+  },
+  "timeMarkers": {
+    "hour1": "1 годину тому",
+    "hours2": "2 години тому",
+    "hours6": "6 годин тому",
+    "day1": "день тому",
+    "days2": "2 дні тому",
+    "week1": "тиждень тому",
+    "weeks2": "2 тижні тому",
+    "month1": "місяць тому",
+    "months2": "2 місяці тому",
+    "months3": "3 місяці тому",
+    "months6": "6 місяців тому",
+    "year1": "рік тому",
+    "years2": "2 роки тому",
+    "years5": "5 років тому"
+  },
+  "conflictBanner": {
+    "merge": "Під час спроби злиття в {target} виявлено конфлікт файлу",
+    "rebase": "Під час перебазування виявлено конфлікт файлу",
+    "cherryPick": "Під час спроби cherry-pick на {target} виявлено конфлікт файлу",
+    "revert": "Під час спроби скасування змін на {target} виявлено конфлікт файлу"
+  },
+  "viewMenu": {
+    "title": "Параметри перегляду",
+    "heading": "Перегляд комітів",
+    "onlyMyWork": "Лише моя робота",
+    "hiddenAuthors": "Сховати коміти від авторів",
+    "noAuthors": "Немає авторів у перегляді",
+    "clearHiddenAuthors": "Показати всіх авторів",
+    "resetFilters": "Скинути фільтри перегляду",
+    "showHiddenBranches": "Показати приховані гілки ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Жоден коміт не відповідає фільтрам перегляду",
+    "body": "Ваші фільтри приховують усі завантажені коміти. Скиньте їх, щоб знову побачити історію.",
+    "reset": "Скинути фільтри перегляду"
+  }
+}

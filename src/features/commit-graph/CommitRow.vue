@@ -179,7 +179,7 @@ const connectorColor = computed((): Record<string, string> | null => {
 })
 
 const REFS_RIGHT_PADDING = 8
-/** Matches the `border-l-2` on commit rows; the graph overlay ignores it. */
+/** Matches the `border-s-2` on commit rows; the graph overlay ignores it. */
 const ROW_LEFT_BORDER = 2
 
 /**
@@ -456,7 +456,7 @@ function openOnGithub(): void {
 
 <template>
   <ContextMenu :items="menu">
-    <div class="relative flex h-full items-center pr-3 pl-3 text-[13px]">
+    <div class="relative flex h-full items-center pe-3 ps-3 text-[13px]">
       <div
         class="group/refs relative z-20 flex min-w-0 items-center gap-1 px-2 hover:z-30"
         :style="{ width: `${columnWidths.refs}px` }"
@@ -617,7 +617,7 @@ function openOnGithub(): void {
         :style="{ width: `${columnWidths.author}px` }"
       >
         <Avatar :author="commit.author" :size="18" />
-        <span class="min-w-0 truncate text-right text-[var(--color-fg-muted)]">
+        <span class="min-w-0 truncate text-end text-[var(--color-fg-muted)]">
           {{ commit.author.name }}
         </span>
       </div>
@@ -631,7 +631,7 @@ function openOnGithub(): void {
       </span>
       <span
         v-if="ui.isColumnVisible('when')"
-        class="relative truncate px-2 text-right text-[11px] text-[var(--color-fg-subtle)]"
+        class="relative truncate px-2 text-end text-[11px] text-[var(--color-fg-subtle)]"
         :class="fillColumn === 'when' ? 'min-w-0 flex-auto' : 'shrink-0'"
         :style="{ width: `${columnWidths.when}px` }"
       >

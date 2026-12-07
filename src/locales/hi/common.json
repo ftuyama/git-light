@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "रद्द करें",
+    "close": "बंद करें",
+    "save": "सहेजें",
+    "delete": "हटाएँ",
+    "remove": "निकालें",
+    "rename": "नाम बदलें",
+    "copy": "कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "retry": "फिर कोशिश करें",
+    "refresh": "रीफ़्रेश करें",
+    "open": "खोलें",
+    "apply": "लागू करें",
+    "discard": "त्यागें",
+    "confirm": "पुष्टि करें",
+    "create": "बनाएँ",
+    "edit": "संपादित करें",
+    "add": "जोड़ें",
+    "select": "चुनें",
+    "search": "खोजें",
+    "clear": "साफ़ करें",
+    "learnMore": "और जानें",
+    "showMore": "और दिखाएँ",
+    "showLess": "कम दिखाएँ"
+  },
+  "labels": {
+    "author": "लेखक",
+    "date": "तारीख",
+    "message": "संदेश",
+    "path": "पथ",
+    "branch": "ब्रांच",
+    "tag": "टैग",
+    "commit": "कमिट",
+    "repository": "रिपॉज़िटरी",
+    "remote": "रिमोट",
+    "stash": "स्टैश",
+    "worktree": "वर्कट्री",
+    "checkedOutInWorktree": "वर्कट्री {path} में चेकआउट किया गया",
+    "changes": "परिवर्तन",
+    "conflict": "कॉन्फ़्लिक्ट",
+    "file": "फ़ाइल",
+    "yes": "हाँ",
+    "no": "नहीं"
+  },
+  "state": {
+    "loading": "लोड हो रहा है…",
+    "empty": "यहाँ दिखाने के लिए कुछ नहीं है",
+    "error": "कुछ गड़बड़ हो गई",
+    "unknown": "अज्ञात",
+    "upToDate": "अप टू डेट"
+  },
+  "count": {
+    "commits": "{count} कमिट | {count} कमिट",
+    "files": "{count} फ़ाइल | {count} फ़ाइल",
+    "changes": "{count} परिवर्तन | {count} परिवर्तन",
+    "conflicts": "{count} कॉन्फ़्लिक्ट | {count} कॉन्फ़्लिक्ट",
+    "branches": "{count} ब्रांच | {count} ब्रांच"
+  }
+}

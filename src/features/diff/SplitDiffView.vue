@@ -186,7 +186,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
   <div class="diff-view grid min-h-0 flex-1 grid-cols-2 overflow-hidden select-text">
     <div
       ref="leftPane"
-      class="min-h-0 overflow-auto border-r border-[var(--color-border)]"
+      class="min-h-0 overflow-auto border-e border-[var(--color-border)]"
       @scroll="onLeftScroll"
     >
       <div
@@ -229,7 +229,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
-              class="diff-gutter w-10 shrink-0 pr-2 text-right tabular-nums select-none"
+              class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
               :class="gutterTextClass(lineAt(item.index)!.left.type)"
             >
               {{ lineAt(item.index)!.left.lineNum ?? '' }}
@@ -304,7 +304,7 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
-              class="diff-gutter w-10 shrink-0 pr-2 text-right tabular-nums select-none"
+              class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
               :class="gutterTextClass(lineAt(item.index)!.right.type)"
             >
               {{ lineAt(item.index)!.right.lineNum ?? '' }}

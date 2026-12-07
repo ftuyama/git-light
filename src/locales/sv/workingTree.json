@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Ändrade filer",
+    "files": "Filer",
+    "changes": "Ändringar ({count})",
+    "staged": "Stagade ({count})",
+    "conflicts": "Konflikter ({count})"
+  },
+  "actions": {
+    "discardAll": "Förkasta alla ändringar",
+    "stageAll": "Staga alla",
+    "unstageAll": "Avstaga alla",
+    "stageSelected": "Staga valda ({count})",
+    "unstageSelected": "Avstaga valda ({count})",
+    "discardSelected": "Förkasta valda ({count})",
+    "stage": "Staga",
+    "unstage": "Avstaga",
+    "discard": "Förkasta",
+    "clearSelection": "Rensa markering",
+    "selectedCount": "{count} valda"
+  },
+  "state": {
+    "loadingFiles": "Läser in filer…",
+    "noFilesInCommit": "Inga filer ändrades i den här commiten",
+    "noChangesBetweenCommits": "Inga filändringar mellan dessa commits",
+    "noUnstaged": "Inga icke-stagade ändringar",
+    "nothingStaged": "Staga filer för att committa dem"
+  },
+  "changes": {
+    "summary": "{count} fil ändrades på {branch} | {count} filer ändrades på {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "close": "Stäng stashfiler"
+  },
+  "commit": {
+    "summary": "Commita ändringar i {count} fil | Committa ändringar i {count} filer",
+    "summaryAmend": "Amendera ändringar i {count} fil | Amendera ändringar i {count} filer",
+    "summaryPlaceholder": "Commit-sammanfattning",
+    "summaryPlaceholderAmend": "Commit-sammanfattning (tom behåller föregående meddelande)",
+    "summaryLimit": "Upp till {count} tecken",
+    "descriptionPlaceholder": "Beskrivning",
+    "noCommitsToAmend": "Inga commits att amendera ännu",
+    "amend": "Amendera föregående commit",
+    "commitAndPush": "Commita och skicka",
+    "amendAndPush": "Amendera och skicka",
+    "commitAndForcePush": "Commita och tvinga skicka (med lease)",
+    "amendAndForcePush": "Amendera och tvinga skicka (med lease)",
+    "pushOptions": "Alternativ för att committa och skicka",
+    "shaCopied": "SHA kopierades till urklipp",
+    "mergeCommit": "Sammanslagningscommit",
+    "parents": "Föräldrar:"
+  },
+  "compare": {
+    "title": "Jämför commits",
+    "filesChanged": "{count} fil ändrad | {count} filer ändrade",
+    "hint": "Skift-klicka på en annan commit för att jämföra",
+    "exit": "Avsluta jämförelseläge"
+  },
+  "fileHistory": {
+    "title": "Filhistorik"
+  },
+  "fileMenu": {
+    "viewHistory": "Visa filhistorik",
+    "revealInFinder": "Visa i Finder",
+    "copyPath": "Kopiera sökväg",
+    "pathCopied": "Sökvägen kopierades till urklipp",
+    "viewDiff": "Visa diff",
+    "restoreVersion": "Återställ filen från den här versionen",
+    "useOurs": "Använd vår version",
+    "useTheirs": "Använd deras version",
+    "markResolved": "Markera som löst",
+    "resolveConflict": "Lös konflikt",
+    "stage": "Staga ändringar",
+    "unstage": "Avstaga ändringar",
+    "discard": "Förkasta ändringar",
+    "ignore": "Ignorera",
+    "ignoreFile": "Ignorera ”{name}”",
+    "ignoreFolder": "Alla filer i ”{folder}/”",
+    "ignoreExtension": "Alla filer med filändelsen ”{extension}”",
+    "stashFile": "Stasha fil",
+    "fileBlame": "Fil-blame",
+    "openFile": "Öppna fil",
+    "createPatch": "Skapa patch…",
+    "deleteFile": "Radera fil",
+    "stageFile": "Staga fil",
+    "unstageFile": "Avstaga fil"
+  },
+  "view": {
+    "aria": "Fillistvy",
+    "path": "Sökväg",
+    "tree": "Träd"
+  },
+  "status": {
+    "modified": "Ändrad",
+    "added": "Tillagd",
+    "deleted": "Borttagen",
+    "renamed": "Omdöpt",
+    "conflicted": "Konflikt",
+    "copied": "Kopierad",
+    "ignored": "Ignorerad"
+  }
+}

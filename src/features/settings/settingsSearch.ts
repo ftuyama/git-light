@@ -138,6 +138,12 @@ const BASE_ENTRIES: SearchEntrySource[] = [
       'dutch',
       'indonesian',
       'vietnamese',
+      'traditional chinese',
+      'ukrainian',
+      'czech',
+      'swedish',
+      'arabic',
+      'hindi',
     ],
   },
   {

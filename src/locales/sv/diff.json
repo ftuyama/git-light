@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "Stäng fil",
+    "diffView": "Diffvy",
+    "blameView": "Blamevy",
+    "diff": "Diff",
+    "blame": "Blame",
+    "unified": "Enhetlig diff",
+    "split": "Delad diff",
+    "ignoreWhitespace": "Ignorera inledande/avslutande blanksteg",
+    "wordWrap": "Radbrytning",
+    "loading": "Läser in diff…",
+    "tooLarge": "Filen är för stor för att visa diff på i gränssnittet.",
+    "binary": "Binär fil — ingen textdiff tillgänglig."
+  },
+  "stage": {
+    "stage": "Staga",
+    "unstage": "Avstaga",
+    "stageHunk": "Staga hunk",
+    "unstageHunk": "Avstaga hunk",
+    "stageLine": "Staga rad",
+    "unstageLine": "Avstaga rad"
+  },
+  "discard": {
+    "discardHunk": "Förkasta hunk",
+    "discardLine": "Förkasta rad"
+  },
+  "blame": {
+    "loading": "Läser in blame…",
+    "empty": "Ingen blame-information tillgänglig för den här filen.",
+    "wordWrap": "Radbrytning",
+    "wordWrapAria": "Radbrytning i blamevyn"
+  },
+  "history": {
+    "title": "Filhistorik",
+    "loading": "Läser in historik…",
+    "empty": "Inga commits hittades för den här filen."
+  },
+  "image": {
+    "loading": "Läser in förhandsvisning av bild…",
+    "failed": "Det gick inte att läsa in förhandsvisningen av bilden.",
+    "tooLarge": "Bilden är för stor för att förhandsvisa i gränssnittet.",
+    "unavailable": "Förhandsvisning av bild är inte tillgänglig för den här ändringen.",
+    "added": "Tillagd",
+    "before": "Före",
+    "after": "Efter",
+    "deleted": "Borttagen",
+    "beforeAlt": "Före: {path}",
+    "afterAlt": "Efter: {path}",
+    "noPrevious": "Ingen tidigare version (filen lades till).",
+    "noCurrent": "Ingen aktuell version (filen togs bort).",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "resetZoom": "Återställ zoom",
+    "collapse": "Fäll ihop",
+    "backToSideBySide": "Tillbaka till sida vid sida",
+    "expand": "Klicka för att expandera",
+    "hint": "Skrolla för att zooma · dra för att panorera · dubbelklicka för att växla · Esc för att fälla ihop"
+  },
+  "toast": {
+    "commitFilesFailed": "Det gick inte att läsa in commitens filer: {detail}",
+    "compareFailed": "Det gick inte att jämföra commits: {detail}",
+    "diffFailed": "Det gick inte att läsa in diffen: {detail}",
+    "blameFailed": "Det gick inte att läsa in blame: {detail}",
+    "historyFailed": "Det gick inte att läsa in filhistoriken: {detail}",
+    "conflictFailed": "Det gick inte att läsa in konflikten: {detail}"
+  }
+}

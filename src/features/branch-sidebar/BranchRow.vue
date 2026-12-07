@@ -119,7 +119,7 @@ const menu = computed(() =>
 <template>
   <ContextMenu :items="menu">
     <div
-      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pr-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
+      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pe-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
       :class="[
         branch.isCurrent ? 'bg-[var(--color-accent-soft)]' : '',
         isHiddenFromGraph ? 'opacity-60' : '',

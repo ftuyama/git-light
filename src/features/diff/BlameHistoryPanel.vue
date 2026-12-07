@@ -15,7 +15,7 @@ function selectEntry(sha: string): void {
 </script>
 
 <template>
-  <aside class="flex h-full min-h-0 w-full flex-col border-r border-[var(--color-border)] bg-[var(--color-panel)]">
+  <aside class="flex h-full min-h-0 w-full flex-col border-e border-[var(--color-border)] bg-[var(--color-panel)]">
     <header class="shrink-0 border-b border-[var(--color-border)] px-3 py-2">
       <h3 class="text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase">
         {{ $t('diff.history.title') }}

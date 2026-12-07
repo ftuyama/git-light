@@ -1,0 +1,261 @@
+{
+  "brand": {
+    "logoAlt": "Git Light 應用程式圖示"
+  },
+  "nav": {
+    "screenshots": "螢幕擷取畫面",
+    "compare": "比較",
+    "download": "下載",
+    "faq": "常見問題",
+    "github": "GitHub",
+    "language": "語言"
+  },
+  "hint": {
+    "message": "此頁面也提供{language}版本。",
+    "view": "以{language}檢視",
+    "close": "關閉語言建議"
+  },
+  "seo": {
+    "title": "Git Light — 免費開放原始碼的桌面 Git 用戶端，內建提交圖",
+    "description": "Git Light 是適用於 macOS、Windows 與 Linux 的免費開放原始碼桌面 Git 用戶端，提供提交圖、分支側邊欄、工作區、互動式變基與真實的本機 Git 操作。是 GitKraken 與 Sourcetree 的輕量替代方案。",
+    "keywords": "Git 用戶端, 桌面 Git GUI, 提交圖, Git 歷史檢視器, Tauri Git 應用程式, 開放原始碼 Git 用戶端, macOS Git 用戶端, GitKraken 替代方案, Sourcetree 替代方案, 互動式變基, 分支管理",
+    "ogTitle": "Git Light — 免費開放原始碼的桌面 Git 用戶端",
+    "ogDescription": "更輕鬆地檢視你的 Git 歷史。提交圖、分支側邊欄、工作區與真實的本機 Git 操作 — 以 Tauri 2、Vue 3、TypeScript 與 Rust 打造。",
+    "twitterDescription": "提交圖、分支側邊欄、工作區與真實的本機 Git 操作。開放原始碼且免費。",
+    "imageAlt": "Git Light 顯示 AwesomeShop 儲存庫，包含儲存庫標籤頁、提交圖、分支側邊欄與工作區",
+    "pageDescription": "適用於 macOS、Windows 與 Linux 的免費桌面 Git 用戶端，提供提交圖、分支側邊欄、工作區與真實的本機 Git 操作。",
+    "softwareDescription": "具備提交圖、分支側邊欄、工作區與互動式變基的桌面 Git 用戶端，並透過原生 Git CLI 執行真實的本機 Git 操作。",
+    "featureList": [
+      "以虛擬化 SVG 泳道呈現的提交圖",
+      "從 URL 複製、初始化新儲存庫與資料夾探索",
+      "支援多儲存庫標籤頁、別名、重新開啟已關閉的標籤頁與鍵盤導覽",
+      "分支側邊欄，包含群組資料夾、批次刪除與合併/變基拖放",
+      "工作區，支援逐區塊暫存",
+      "文字差異以及可縮放與燈箱檢視的圖片預覽",
+      "記錄已執行命令的 Git 輸出日誌",
+      "可自訂的鍵盤快速鍵",
+      "可設定間隔的自動擷取",
+      "追溯疊層與檔案歷史",
+      "互動式變基",
+      "擷取、拉取、推送與同步",
+      "儲存庫根目錄的內建終端機（⌘J）",
+      "基礎與進階介面模式",
+      "英文、葡萄牙文（巴西）、簡體中文、西班牙文、法文、德文、日文、義大利文、韓文、俄文、土耳其文、波蘭文、荷蘭文、印尼文與越南文介面"
+    ],
+    "faq": [
+      {
+        "q": "Git Light 真的免費嗎？",
+        "a": "是的。採用 MIT 授權、沒有付費方案、沒有試用期、沒有廣告、沒有功能限制。此頁面列出的每項功能都可在免費版本中使用。"
+      },
+      {
+        "q": "我需要 GitHub、GitLab 或 Bitbucket 帳號嗎？",
+        "a": "不需要。沒有登入、沒有授權金鑰，也沒有遙測。Git Light 可搭配磁碟上的任何儲存庫，以及你自己的 Git 已設定好的任何遠端，透過 HTTPS 或 SSH 運作。"
+      },
+      {
+        "q": "可以離線使用嗎？",
+        "a": "可以。瀏覽歷史、提交圖、暫存、差異、提交、分支、合併、變基與貯藏全都是本機操作。只有擷取、拉取、推送與複製需要網路連線。"
+      },
+      {
+        "q": "它會附帶自己的 Git 安裝嗎？",
+        "a": "不會 — 它會執行你系統上的 <code>git</code> 執行檔，因此你現有的設定、別名、憑證輔助程式、SSH 金鑰、掛鉤與 <code>.gitignore</code> 行為都維持不變。"
+      },
+      {
+        "q": "我可以使用現有的儲存庫嗎？",
+        "a": "可以。開啟任何含有 <code>.git</code> 目錄的資料夾（或複製 / 初始化新的儲存庫）。Git Light 不會加入專屬索引，也不會在儲存庫中寫入額外檔案。"
+      },
+      {
+        "q": "它能在 Apple Silicon 與 Intel Mac 上運作嗎？",
+        "a": "完整支援 Apple Silicon（arm64）。目前的版本不支援 Intel Mac — 發行流程只會產生 <code>aarch64</code> 的 <code>.dmg</code>。另外也提供 Windows x64 與 Linux x86_64 版本。"
+      },
+      {
+        "q": "macOS 說應用程式已損毀，或把它移到垃圾桶。",
+        "a": "那是 Gatekeeper 對臨時簽章的反應，並非下載檔案損毀 — 請參閱 <a href=\"#install\">macOS 安裝說明</a>。"
+      },
+      {
+        "q": "支援哪些語言？",
+        "a": "英文、葡萄牙文（巴西）、簡體中文、西班牙文、法文、德文、日文、義大利文、韓文、俄文、土耳其文、波蘭文、荷蘭文、印尼文與越南文。介面會跟隨你的作業系統語言，也可在設定中切換。本網站提供相同的十五種語言。"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · 開放原始碼 · Tauri 桌面應用程式",
+    "title": "Git Light — 更輕鬆地<span>檢視你的 Git 歷史</span>",
+    "subtitle": "適用於 macOS、Windows 與 Linux 的免費開放原始碼桌面 Git 用戶端。在快速的提交圖上瀏覽提交歷史、管理分支、暫存變更，並對本機儲存庫執行真實的 Git 命令 — 無需帳號。",
+    "download": "下載",
+    "viewGithub": "在 GitHub 上檢視",
+    "getStarted": "開始使用",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light 顯示 AwesomeShop 儲存庫，包含儲存庫標籤頁、提交圖、分支側邊欄、工作區與可調整大小的三窗格配置"
+  },
+  "screenshots": {
+    "eyebrow": "螢幕擷取畫面",
+    "title": "一眼看盡每個介面",
+    "subtitle": "差異檢視器、搜尋、命令面板與外觀 — 與 README 相同的擷取畫面。"
+  },
+  "gallery": {
+    "diff": {
+      "title": "差異檢視器",
+      "body": "整合或分割差異，支援語法醒目提示、追溯與逐區塊暫存/丟棄。",
+      "alt": "具備語法醒目提示與逐區塊暫存的差異檢視器"
+    },
+    "search": {
+      "title": "搜尋",
+      "body": "在單一疊層中搜尋提交、檔案與分支。",
+      "alt": "列出符合檔案的搜尋疊層"
+    },
+    "palette": {
+      "title": "命令面板",
+      "body": "透過 ⌘K 執行擷取、拉取、推送、貯藏、合併、變基等操作。",
+      "alt": "列出 Git 命令的命令面板"
+    },
+    "settings": {
+      "title": "外觀與主題",
+      "body": "內建淺色與深色配色，另有可自選顏色的自訂配色。",
+      "alt": "包含配色格狀清單的外觀偏好設定"
+    },
+    "lightbox": {
+      "open": "展開螢幕擷取畫面",
+      "close": "關閉螢幕擷取畫面",
+      "label": "螢幕擷取畫面預覽"
+    }
+  },
+  "compare": {
+    "eyebrow": "為什麼選擇 Git Light？",
+    "title": "相同的工作流程，沒有多餘的負擔",
+    "subtitle": "核心 Git 功能旗鼓相當 — 免費、開放原始碼且輕量。",
+    "note": "* GitHub Desktop 為開放原始碼，但以 GitHub 為中心。** 沒有官方 Linux 版本。",
+    "rows": [
+      {
+        "label": "免費 + 開放原始碼（MIT）",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ 免費，❌ 閉源"
+      },
+      {
+        "label": "無需帳號",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "提交圖 + 分支 + 暫存",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "合併 / 變基 / 揀選",
+        "gitkraken": "✅",
+        "githubDesktop": "部分",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "區塊暫存 + 衝突編輯器",
+        "gitkraken": "✅",
+        "githubDesktop": "部分",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "互動式變基",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "復原 / 重做 + 貯藏",
+        "gitkraken": "✅",
+        "githubDesktop": "部分",
+        "sourcetree": "部分"
+      },
+      {
+        "label": "圖片差異 + 追溯 + 檔案歷史",
+        "gitkraken": "✅",
+        "githubDesktop": "部分",
+        "sourcetree": "部分"
+      },
+      {
+        "label": "多儲存庫標籤頁",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "命令面板 + 自訂快速鍵",
+        "gitkraken": "部分",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "輕量、離線優先",
+        "gitkraken": "❌ 笨重",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ 笨重"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "技術核心",
+    "title": "以現代工具打造",
+    "subtitle": "Tauri 2 桌面外殼、Vue 3 渲染程式，以及具型別的 Git 命令層。"
+  },
+  "install": {
+    "eyebrow": "取得應用程式",
+    "title": "下載 Git Light",
+    "subtitle": "適用於 macOS、Windows 與 Linux 的免費桌面應用程式 — 開放原始碼，無需帳號。",
+    "copy": "複製",
+    "copied": "已複製！",
+    "copyAria": "複製安裝命令",
+    "note": "用一行命令輕鬆安裝 — 不會出現 Gatekeeper 提示。",
+    "guideTitle": "安裝指南",
+    "mac": {
+      "label": "下載 macOS 版",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>建議：</strong>在終端機執行上方的一行命令 — 會安裝到「應用程式」且不會出現 Gatekeeper 提示。再次執行即可更新。",
+      "step2": "或下載上方的 <strong>.dmg</strong>（Apple Silicon），開啟後將 <strong>Git Light</strong> 拖曳到 <strong>「應用程式」</strong>。",
+      "step3": "啟動應用程式 — 之後隨時可使用 <strong>Git Light → 檢查更新…</strong> 保持最新版本。"
+    },
+    "windows": {
+      "label": "下載 Windows 版",
+      "sub": ".exe 安裝程式",
+      "step1": "下載上方的 <strong>.exe 安裝程式</strong>。",
+      "step2": "執行並依照安裝精靈的指示操作。",
+      "step3": "從「開始」功能表啟動 — 之後隨時可使用 <strong>Git Light → 檢查更新…</strong> 保持最新版本。"
+    },
+    "linux": {
+      "label": "下載 Linux 版",
+      "sub": ".AppImage · .deb",
+      "step1": "下載上方的 <strong>.AppImage</strong> 或 <strong>.deb</strong>。",
+      "step2": "AppImage：使用 <code>chmod +x *.AppImage</code> 設為可執行後執行。Deb：使用 <code>sudo apt install ./git-light_*.deb</code> 安裝。",
+      "step3": "啟動應用程式 — 之後隨時可使用 <strong>Git Light → 檢查更新…</strong> 保持最新版本。"
+    },
+    "gatekeeper": {
+      "summary": "macOS 顯示「請移到垃圾桶」或拒絕開啟？",
+      "p1": "瀏覽器會為下載的檔案加上隔離標記，macOS 會封鎖沒有 Apple Developer ID 的應用程式。你的下載檔案並沒有問題：",
+      "p2": "<strong>最簡單的解決方式：</strong>改用一行安裝命令 — 其下載內容會完全略過隔離標記。如果你已從 <code>.dmg</code> 安裝，請在終端機執行一次："
+    },
+    "allReleases": {
+      "title": "所有版本",
+      "body": "過去的版本、檢查碼與各平台專屬的安裝程式（.dmg、.exe、.msi、.AppImage、.deb、.rpm）都位於 <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases 頁面</strong></a>。"
+    },
+    "source": {
+      "title": "從原始碼建置",
+      "comment": "複製並執行"
+    }
+  },
+  "faq": {
+    "eyebrow": "常見問題",
+    "title": "常見問題集",
+    "subtitle": "關於 Git Light 的快速解答。"
+  },
+  "footer": {
+    "license": "MIT 授權條款",
+    "builtBy": "開發者",
+    "sponsor": "在 Ko-fi 上贊助"
+  }
+}

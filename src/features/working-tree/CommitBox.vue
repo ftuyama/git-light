@@ -79,7 +79,7 @@ const pushMenu = computed<MenuItem[]>(() => {
           :placeholder="summaryPlaceholder"
           :maxlength="SUMMARY_MAX_LENGTH"
           spellcheck="false"
-          class="w-full bg-transparent px-3 pt-2.5 pb-2 pr-10 text-[14px] font-medium text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
+          class="w-full bg-transparent px-3 pt-2.5 pb-2 pe-10 text-[14px] font-medium text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
         />
         <span
           class="pointer-events-none absolute top-2.5 right-3 text-[11px] tabular-nums text-[var(--color-fg-subtle)]"

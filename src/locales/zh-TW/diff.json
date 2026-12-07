@@ -1,0 +1,68 @@
+{
+  "panel": {
+    "closeFile": "關閉檔案",
+    "diffView": "差異檢視",
+    "blameView": "追溯檢視",
+    "diff": "差異",
+    "blame": "追溯",
+    "unified": "整合差異",
+    "split": "分割差異",
+    "ignoreWhitespace": "忽略開頭/結尾空白",
+    "wordWrap": "自動換行",
+    "loading": "正在載入差異…",
+    "tooLarge": "檔案過大，無法在介面中顯示差異。",
+    "binary": "二進位檔案 — 無法提供文字差異。"
+  },
+  "stage": {
+    "stage": "暫存",
+    "unstage": "取消暫存",
+    "stageHunk": "暫存區塊",
+    "unstageHunk": "取消暫存區塊",
+    "stageLine": "暫存此行",
+    "unstageLine": "取消暫存此行"
+  },
+  "discard": {
+    "discardHunk": "丟棄區塊",
+    "discardLine": "丟棄此行"
+  },
+  "blame": {
+    "loading": "正在載入追溯…",
+    "empty": "此檔案沒有可用的追溯資訊。",
+    "wordWrap": "自動換行",
+    "wordWrapAria": "在追溯檢視中自動換行"
+  },
+  "history": {
+    "title": "檔案歷史",
+    "loading": "正在載入歷史…",
+    "empty": "找不到此檔案的提交。"
+  },
+  "image": {
+    "loading": "正在載入圖片預覽…",
+    "failed": "無法載入圖片預覽。",
+    "tooLarge": "圖片過大，無法在介面中預覽。",
+    "unavailable": "此變更無法使用圖片預覽。",
+    "added": "已新增",
+    "before": "之前",
+    "after": "之後",
+    "deleted": "已刪除",
+    "beforeAlt": "之前：{path}",
+    "afterAlt": "之後：{path}",
+    "noPrevious": "沒有先前的版本（檔案為新增）。",
+    "noCurrent": "沒有目前的版本（檔案已刪除）。",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "resetZoom": "重設縮放",
+    "collapse": "收合",
+    "backToSideBySide": "返回並排檢視",
+    "expand": "按一下以展開",
+    "hint": "捲動以縮放 · 拖曳以平移 · 按兩下以切換 · 按 Esc 以收合"
+  },
+  "toast": {
+    "commitFilesFailed": "無法載入提交檔案：{detail}",
+    "compareFailed": "無法比較提交：{detail}",
+    "diffFailed": "無法載入差異：{detail}",
+    "blameFailed": "無法載入追溯：{detail}",
+    "historyFailed": "無法載入檔案歷史：{detail}",
+    "conflictFailed": "無法載入衝突：{detail}"
+  }
+}

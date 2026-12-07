@@ -60,11 +60,11 @@ function barWidth(seed: number, min: number, span: number): string {
       <!-- Branch sidebar -->
       <div
         v-if="ui.leftCollapsed"
-        class="w-12 shrink-0 border-r border-[var(--color-border)] bg-[var(--color-panel)]"
+        class="w-12 shrink-0 border-e border-[var(--color-border)] bg-[var(--color-panel)]"
       />
       <aside
         v-else
-        class="flex shrink-0 flex-col gap-1 overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-panel)] p-3"
+        class="flex shrink-0 flex-col gap-1 overflow-hidden border-e border-[var(--color-border)] bg-[var(--color-panel)] p-3"
         :style="{ width: `${ui.leftSize}%` }"
       >
         <div class="mb-1 h-6 animate-pulse rounded bg-[var(--color-hover)]" />
@@ -111,11 +111,11 @@ function barWidth(seed: number, min: number, span: number): string {
       <!-- Working tree -->
       <div
         v-if="ui.rightCollapsed"
-        class="w-12 shrink-0 border-l border-[var(--color-border)] bg-[var(--color-panel)]"
+        class="w-12 shrink-0 border-s border-[var(--color-border)] bg-[var(--color-panel)]"
       />
       <aside
         v-else
-        class="flex shrink-0 flex-col overflow-hidden border-l border-[var(--color-border)] bg-[var(--color-panel)]"
+        class="flex shrink-0 flex-col overflow-hidden border-s border-[var(--color-border)] bg-[var(--color-panel)]"
         :style="{ width: `${ui.rightSize}%` }"
       >
         <div class="flex h-9 shrink-0 items-center gap-2 px-3">
@@ -132,7 +132,7 @@ function barWidth(seed: number, min: number, span: number): string {
               class="h-2.5 animate-pulse rounded bg-[var(--color-hover)]"
               :style="{ width: barWidth(row, 34, 45) }"
             />
-            <div class="ml-auto h-2.5 w-6 shrink-0 animate-pulse rounded bg-[var(--color-hover)] opacity-60" />
+            <div class="ms-auto h-2.5 w-6 shrink-0 animate-pulse rounded bg-[var(--color-hover)] opacity-60" />
           </div>
           <div class="mt-3 h-3 w-16 animate-pulse rounded bg-[var(--color-hover)]" />
           <div

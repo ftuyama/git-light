@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "save": "Spara",
+    "delete": "Radera",
+    "remove": "Ta bort",
+    "rename": "Byt namn",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "retry": "Försök igen",
+    "refresh": "Uppdatera",
+    "open": "Öppna",
+    "apply": "Använd",
+    "discard": "Förkasta",
+    "confirm": "Bekräfta",
+    "create": "Skapa",
+    "edit": "Redigera",
+    "add": "Lägg till",
+    "select": "Välj",
+    "search": "Sök",
+    "clear": "Rensa",
+    "learnMore": "Läs mer",
+    "showMore": "Visa mer",
+    "showLess": "Visa mindre"
+  },
+  "labels": {
+    "author": "Författare",
+    "date": "Datum",
+    "message": "Meddelande",
+    "path": "Sökväg",
+    "branch": "Gren",
+    "tag": "Tagg",
+    "commit": "Commit",
+    "repository": "Repositorium",
+    "remote": "Fjärrkälla",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Utcheckad i worktree {path}",
+    "changes": "Ändringar",
+    "conflict": "Konflikt",
+    "file": "Fil",
+    "yes": "Ja",
+    "no": "Nej"
+  },
+  "state": {
+    "loading": "Läser in…",
+    "empty": "Inget att visa här",
+    "error": "Något gick fel",
+    "unknown": "Okänt",
+    "upToDate": "Uppdaterad"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} fil | {count} filer",
+    "changes": "{count} ändring | {count} ändringar",
+    "conflicts": "{count} konflikt | {count} konflikter",
+    "branches": "{count} gren | {count} grenar"
+  }
+}

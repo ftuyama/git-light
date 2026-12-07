@@ -96,7 +96,7 @@ const revisionLabel = computed(() => {
       v-if="loading"
       class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
     >
-      <Loader2 :size="16" class="mr-2 animate-spin" />
+      <Loader2 :size="16" class="me-2 animate-spin" />
       {{ $t('diff.blame.loading') }}
     </div>
 

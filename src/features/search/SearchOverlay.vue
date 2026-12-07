@@ -109,7 +109,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
         <div class="max-h-[50vh] overflow-y-auto p-2">
           <div v-if="loading" class="flex items-center justify-center py-8 text-sm text-[var(--color-fg-subtle)]">
-            <Loader2 :size="16" class="mr-2 animate-spin" /> {{ $t('palette.search.searching') }}
+            <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('palette.search.searching') }}
           </div>
 
           <template v-else-if="commits.length || files.length">
@@ -120,7 +120,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <button
                 v-for="hit in commits"
                 :key="hit.sha"
-                class="focus-ring flex w-full items-start gap-2 rounded-md px-2 py-2 text-left hover:bg-[var(--color-hover)]"
+                class="focus-ring flex w-full items-start gap-2 rounded-md px-2 py-2 text-start hover:bg-[var(--color-hover)]"
                 @click="selectCommit(hit)"
               >
                 <GitCommitHorizontal :size="14" class="mt-0.5 shrink-0 text-[var(--color-accent)]" />
@@ -140,7 +140,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <button
                 v-for="path in files"
                 :key="path"
-                class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-left hover:bg-[var(--color-hover)]"
+                class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-start hover:bg-[var(--color-hover)]"
                 @click="selectFile(path)"
               >
                 <FileText :size="14" class="shrink-0 text-[var(--color-fg-muted)]" />

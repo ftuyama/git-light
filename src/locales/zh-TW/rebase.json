@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "互動式變基",
+    "ariaLabel": "互動式變基",
+    "onto": "變基至",
+    "basePlaceholder": "HEAD~5、main 或提交 SHA",
+    "load": "載入",
+    "commitsAfter": "{sha} 之後的 {count} 個提交",
+    "warning": "此操作會改寫提交歷史。拖曳以重新排序提交、為每一列選擇動作，然後開始變基。",
+    "loading": "正在載入提交…",
+    "empty": "輸入基底參照並載入提交，以建立變基計畫。",
+    "start": "開始變基"
+  },
+  "actions": {
+    "pick": "保留",
+    "reword": "改寫訊息",
+    "edit": "編輯",
+    "squash": "壓縮",
+    "fixup": "修正",
+    "drop": "捨棄"
+  },
+  "row": {
+    "dragToReorder": "拖曳以重新排序",
+    "messagePlaceholder": "新的提交訊息"
+  },
+  "toast": {
+    "baseRequired": "請輸入基底參照（例如 HEAD~5 或分支）"
+  }
+}

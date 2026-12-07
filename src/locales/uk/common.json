@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "save": "Зберегти",
+    "delete": "Видалити",
+    "remove": "Прибрати",
+    "rename": "Перейменувати",
+    "copy": "Копіювати",
+    "copied": "Скопійовано",
+    "retry": "Повторити",
+    "refresh": "Оновити",
+    "open": "Відкрити",
+    "apply": "Застосувати",
+    "discard": "Відхилити",
+    "confirm": "Підтвердити",
+    "create": "Створити",
+    "edit": "Редагувати",
+    "add": "Додати",
+    "select": "Вибрати",
+    "search": "Пошук",
+    "clear": "Очистити",
+    "learnMore": "Докладніше",
+    "showMore": "Показати більше",
+    "showLess": "Показати менше"
+  },
+  "labels": {
+    "author": "Автор",
+    "date": "Дата",
+    "message": "Повідомлення",
+    "path": "Шлях",
+    "branch": "Гілка",
+    "tag": "Тег",
+    "commit": "Коміт",
+    "repository": "Репозиторій",
+    "remote": "Віддалений",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "checkedOutInWorktree": "Перебуває у worktree {path}",
+    "changes": "Зміни",
+    "conflict": "Конфлікт",
+    "file": "Файл",
+    "yes": "Так",
+    "no": "Ні"
+  },
+  "state": {
+    "loading": "Завантаження…",
+    "empty": "Тут нічого показувати",
+    "error": "Щось пішло не так",
+    "unknown": "Невідомо",
+    "upToDate": "Актуально"
+  },
+  "count": {
+    "commits": "{count} коміт | {count} коміти | {count} комітів",
+    "files": "{count} файл | {count} файли | {count} файлів",
+    "changes": "{count} зміна | {count} зміни | {count} змін",
+    "conflicts": "{count} конфлікт | {count} конфлікти | {count} конфліктів",
+    "branches": "{count} гілка | {count} гілки | {count} гілок"
+  }
+}

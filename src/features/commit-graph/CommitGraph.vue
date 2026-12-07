@@ -296,7 +296,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
         @scroll="syncHorizontalScroll('header')"
       >
         <div
-          class="flex h-full items-center pr-3 pl-3 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+          class="flex h-full items-center pe-3 ps-3 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
           :style="{
             minWidth: `${headerContentWidth}px`,
             paddingRight: `${ROW_LEFT_PADDING + scrollbarWidth}px`,
@@ -349,10 +349,10 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
           />
         </div>
       </div>
-      <div class="absolute top-0 right-0 z-10 flex h-full items-center pr-3">
+      <div class="absolute top-0 right-0 z-10 flex h-full items-center pe-3">
         <DropdownMenu :items="viewMenu" align="end">
           <button
-            class="app-no-drag focus-ring relative ml-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+            class="app-no-drag focus-ring relative ms-1 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
             :title="$t('graph.viewMenu.title')"
             :aria-label="$t('graph.viewMenu.title')"
           >
@@ -545,7 +545,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
         >
           <div
             v-if="resolveStashIndex(item.index) !== null"
-            class="group/row h-full cursor-pointer border-l-2 transition-colors"
+            class="group/row h-full cursor-pointer border-s-2 transition-colors"
             :class="[
               selection.selectedStash ===
               repo.stashes[resolveStashIndex(item.index)!]?.id
@@ -575,7 +575,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
           </div>
           <div
             v-else-if="isPendingIndex(item.index)"
-            class="group/row h-full cursor-pointer border-l-2 transition-colors"
+            class="group/row h-full cursor-pointer border-s-2 transition-colors"
             :class="
               pendingRowSelected
                 ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
@@ -596,7 +596,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
           </div>
           <div
             v-else
-            class="group/row h-full cursor-pointer border-l-2 transition-colors"
+            class="group/row h-full cursor-pointer border-s-2 transition-colors"
             :class="[
               rowClasses(resolveCommitIndex(item.index)!),
               isCommitDimmed(resolveCommitIndex(item.index)!) ? 'opacity-40' : '',
@@ -634,7 +634,7 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
             <div
               class="absolute inset-x-0 top-0 h-px bg-[var(--color-border-strong)] opacity-80"
             />
-            <div class="flex justify-end pr-2">
+            <div class="flex justify-end pe-2">
               <span
                 class="sticky right-2 -translate-y-1/2 rounded border border-[var(--color-border-strong)] bg-[var(--color-panel-raised)] px-1.5 py-px text-[10px] leading-4 text-[var(--color-fg-muted)]"
               >

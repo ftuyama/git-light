@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "ब्रांच / टैग",
+    "graph": "ग्राफ़",
+    "sha": "SHA",
+    "when": "कब"
+  },
+  "showColumns": "कॉलम दिखाएँ",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "कब",
+    "timeIndicators": "समय संकेतक",
+    "mergeIndicators": "मर्ज संकेतक"
+  },
+  "empty": {
+    "title": "अभी कोई कमिट नहीं",
+    "body": "इतिहास यहाँ दिखने के लिए अपना पहला कमिट करें।"
+  },
+  "loadingMore": "और कमिट लोड हो रहे हैं…",
+  "commitRow": {
+    "hiddenRefs": "+{count} और",
+    "mergeCommit": "मर्ज कमिट"
+  },
+  "branchInput": {
+    "placeholder": "ब्रांच का नाम डालें"
+  },
+  "commitMenu": {
+    "checkout": "कमिट चेकआउट करें",
+    "createBranch": "यहाँ ब्रांच बनाएँ",
+    "mergeBranchIntoCurrent": "{branch} को {current} में मर्ज करें",
+    "rebaseCurrentOntoBranch": "{current} को {branch} पर रीबेस करें",
+    "deleteBranch": "{branch} हटाएँ",
+    "cherryPick": "चेरी पिक",
+    "revert": "कमिट रिवर्ट करें",
+    "mergeIntoCurrent": "वर्तमान में मर्ज करें",
+    "merge": "मर्ज करें",
+    "squashMerge": "स्क्वैश मर्ज",
+    "rebaseFromHere": "यहाँ से रीबेस करें",
+    "interactiveRebase": "यहाँ से इंटरैक्टिव रीबेस",
+    "resetToHere": "वर्तमान ब्रांच को यहाँ तक रीसेट करें",
+    "resetSoft": "सॉफ़्ट",
+    "resetMixed": "मिक्स्ड",
+    "resetHard": "हार्ड",
+    "copySha": "SHA कॉपी करें",
+    "openOnGithub": "GitHub पर खोलें",
+    "hideAuthor": "{name} के कमिट छिपाएँ"
+  },
+  "branchMenu": {
+    "checkout": "चेकआउट",
+    "checkoutLocal": "स्थानीय ब्रांच चेकआउट करें",
+    "createBranch": "यहाँ ब्रांच बनाएँ",
+    "createWorktree": "ब्रांच से वर्कट्री बनाएँ",
+    "mergeIntoCurrent": "वर्तमान में मर्ज करें",
+    "rebaseCurrentOntoThis": "वर्तमान को इस पर रीबेस करें",
+    "interactiveRebaseOntoThis": "इस पर इंटरैक्टिव रीबेस…",
+    "cherryPickTip": "टिप कमिट चेरी पिक करें",
+    "copyBranchName": "ब्रांच का नाम कॉपी करें",
+    "copyTipSha": "टिप कमिट SHA कॉपी करें",
+    "copyCommitLink": "GitHub पर कमिट का लिंक कॉपी करें",
+    "copyBranchLink": "GitHub पर ब्रांच का लिंक कॉपी करें",
+    "copy": "कॉपी करें",
+    "compareWithCurrent": "वर्तमान से तुलना करें",
+    "setUpstream": "अपस्ट्रीम सेट करें…",
+    "rename": "नाम बदलें…",
+    "pin": "पसंदीदा में पिन करें",
+    "unpin": "पसंदीदा से अनपिन करें",
+    "createTag": "यहाँ टैग बनाएँ…",
+    "deleteRemote": "रिमोट ब्रांच हटाएँ",
+    "delete": "ब्रांच हटाएँ"
+  },
+  "stashMenu": {
+    "apply": "स्टैश लागू करें",
+    "pop": "स्टैश पॉप करें",
+    "delete": "स्टैश हटाएँ",
+    "editMessage": "स्टैश संदेश संपादित करें"
+  },
+  "stashRow": {
+    "wipOn": "{branch} पर WIP",
+    "wip": "WIP",
+    "unknownBase": "अज्ञात बेस",
+    "hint": "बेस {sha} · दृश्य के बाहर",
+    "hintWithSubject": "बेस {sha} · {subject} · दृश्य के बाहर",
+    "title": "{base} पर बनाया गया स्टैश। यह कमिट लोड किए गए विंडो में नहीं है (और कमिट लोड करें) या amend/rebase से फिर से लिखा गया था — उस स्थिति में स्टैश को उत्तराधिकारी कमिट पर मैन्युअल रूप से लागू करें।",
+    "titleWithSubject": "{base} पर बनाया गया स्टैश, “{subject}”। यह कमिट लोड किए गए विंडो में नहीं है (और कमिट लोड करें) या amend/rebase से फिर से लिखा गया था — उस स्थिति में स्टैश को उत्तराधिकारी कमिट पर मैन्युअल रूप से लागू करें।",
+    "boxTitleNoBase": "स्टैश (अज्ञात बेस)",
+    "boxTitle": "{sha} पर स्टैश",
+    "boxTitleOutsideView": "{sha} पर स्टैश — लोड किए गए दृश्य के बाहर",
+    "boxTitleOutsideViewWithSubject": "{sha} पर स्टैश “{subject}” — लोड किए गए दृश्य के बाहर"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "कमिट संदेश",
+    "status": {
+      "modified": "संशोधित",
+      "added": "जोड़ा गया",
+      "deleted": "हटाया गया",
+      "renamed": "नाम बदला गया",
+      "copied": "कॉपी किया गया",
+      "conflicted": "कॉन्फ़्लिक्ट में",
+      "ignored": "अनदेखा किया गया"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA क्लिपबोर्ड पर कॉपी हो गया",
+    "openingOnGithub": "GitHub पर कमिट खोला जा रहा है",
+    "noGithubRemote": "इस रिपॉज़िटरी के लिए कोई GitHub रिमोट कॉन्फ़िगर नहीं है",
+    "clipboardUnavailable": "क्लिपबोर्ड उपलब्ध नहीं है",
+    "copyFailed": "क्लिपबोर्ड पर कॉपी नहीं हो सका",
+    "copied": "{target} कॉपी हो गया"
+  },
+  "copyTarget": {
+    "branchName": "ब्रांच का नाम",
+    "commitSha": "कमिट SHA",
+    "link": "लिंक"
+  },
+  "timeMarkers": {
+    "hour1": "1 घंटा पहले",
+    "hours2": "2 घंटे पहले",
+    "hours6": "6 घंटे पहले",
+    "day1": "एक दिन पहले",
+    "days2": "2 दिन पहले",
+    "week1": "एक हफ़्ता पहले",
+    "weeks2": "2 हफ़्ते पहले",
+    "month1": "एक महीना पहले",
+    "months2": "2 महीने पहले",
+    "months3": "3 महीने पहले",
+    "months6": "6 महीने पहले",
+    "year1": "एक साल पहले",
+    "years2": "2 साल पहले",
+    "years5": "5 साल पहले"
+  },
+  "conflictBanner": {
+    "merge": "{target} में मर्ज करने का प्रयास करते समय एक फ़ाइल कॉन्फ़्लिक्ट मिला",
+    "rebase": "रीबेस करते समय एक फ़ाइल कॉन्फ़्लिक्ट मिला",
+    "cherryPick": "{target} पर चेरी-पिक करने का प्रयास करते समय एक फ़ाइल कॉन्फ़्लिक्ट मिला",
+    "revert": "{target} पर परिवर्तन रिवर्ट करने का प्रयास करते समय एक फ़ाइल कॉन्फ़्लिक्ट मिला"
+  },
+  "viewMenu": {
+    "title": "दृश्य विकल्प",
+    "heading": "कमिट दृश्य",
+    "onlyMyWork": "केवल मेरा काम",
+    "hiddenAuthors": "लेखकों के कमिट छिपाएँ",
+    "noAuthors": "दृश्य में कोई लेखक नहीं",
+    "clearHiddenAuthors": "सभी लेखक दिखाएँ",
+    "resetFilters": "दृश्य फ़िल्टर रीसेट करें",
+    "showHiddenBranches": "छिपी ब्रांचें दिखाएँ ({count})"
+  },
+  "emptyFiltered": {
+    "title": "कोई कमिट दृश्य फ़िल्टर से मेल नहीं खाता",
+    "body": "आपके फ़िल्टर हर लोड किए गए कमिट को छिपा रहे हैं। इतिहास फिर से देखने के लिए उन्हें रीसेट करें।",
+    "reset": "दृश्य फ़िल्टर रीसेट करें"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "button": "Nastavení",
+  "dialog": {
+    "title": "Předvolby",
+    "close": "Zavřít předvolby"
+  },
+  "categories": {
+    "general": "Obecné",
+    "appearance": "Vzhled",
+    "interface": "Rozhraní",
+    "language": "Jazyk",
+    "views": "Zobrazení",
+    "commitGraph": "Graf commitů",
+    "sidebar": "Postranní panel",
+    "repository": "Repozitář",
+    "changes": "Změny",
+    "commits": "Commity",
+    "sync": "Synchronizace",
+    "application": "Aplikace",
+    "privacy": "Soukromí",
+    "shortcuts": "Klávesové zkratky",
+    "credits": "Poděkování"
+  },
+  "appearance": {
+    "theme": "Barevné téma",
+    "themeDescription": "Zvolte barevnou paletu pro rozhraní aplikace.",
+    "typography": "Typografie"
+  },
+  "interfaceMode": {
+    "title": "Režim rozhraní",
+    "description": "Základní režim skrývá pokročilé akce, jako jsou stash, rebase a terminál. Pokročilý zobrazuje vše.",
+    "basic": "Základní",
+    "basicDescription": "Pouze základní akce Gitu. Skrývá stash, rebase, cherry-pick, štítky a další.",
+    "advanced": "Pokročilý",
+    "advancedDescription": "Plný panel nástrojů, sekce postranního panelu a akce s commity."
+  },
+  "fontSize": {
+    "title": "Velikost písma",
+    "description": "Zvětšete nebo zmenšete text a prvky rozhraní v celé aplikaci."
+  },
+  "language": {
+    "title": "Jazyk",
+    "description": "Jazyk rozhraní aplikace.",
+    "system": "Systémový",
+    "systemDescription": "Podle jazyka operačního systému. Aktuálně {language}."
+  },
+  "avatars": {
+    "title": "Avatary",
+    "authorAvatars": "Avatary autorů",
+    "authorAvatarsDescription": "Načítat obrázky z GitHubu a Gravataru pro autory commitů. Vypněte, chcete-li zobrazovat pouze iniciály a neposílat žádné požadavky na avatary.",
+    "clearCache": "Vymazat mezipaměť avatarů",
+    "clearCacheDescription": "Zapomenout uložená přihlášení GitHubu a neúspěšná hledání a poté avatary znovu vyhledat.",
+    "clear": "Vymazat",
+    "cleared": "Vymazáno"
+  },
+  "privacy": {
+    "description": "Ovládejte vzdálené obrázky a data ukládaná do mezipaměti pro autory commitů."
+  },
+  "layout": {
+    "panels": "Panely",
+    "showLeftSidebar": "Zobrazit levý postranní panel",
+    "showLeftSidebarDescription": "Zobrazit postranní panel větví vlevo.",
+    "showRightPanel": "Zobrazit pravý panel",
+    "showRightPanelDescription": "Zobrazit pracovní strom a panel diffu vpravo.",
+    "reset": "Obnovit",
+    "resetDescription": "Obnovit výchozí velikosti panelů a rozbalit oba postranní panely.",
+    "resetAction": "Obnovit rozložení panelů"
+  },
+  "statusBar": {
+    "title": "Stavový řádek",
+    "description": "Zvolte, které položky se zobrazí ve stavovém řádku dole.",
+    "version": "Verze aplikace",
+    "versionDescription": "Zobrazit verzi aplikace na levém okraji.",
+    "zoom": "Ovládání přiblížení",
+    "zoomDescription": "Zobrazit přepínač přiblížení grafu commitů.",
+    "commits": "Počet commitů",
+    "commitsDescription": "Zobrazit, kolik commitů je v grafu načteno.",
+    "output": "Přepínač výstupu",
+    "outputDescription": "Zobrazit tlačítko, které otevře panel výstupu Gitu.",
+    "stagedChanged": "Připravené a změněné soubory",
+    "stagedChangedDescription": "Zobrazit počty připravených a změněných souborů."
+  },
+  "changes": {
+    "description": "Ovládejte, jak jsou změněné soubory uvedeny v pracovním stromu a v panelu commitů.",
+    "fileList": "Seznam souborů",
+    "treeView": "Stromové zobrazení",
+    "treeViewDescription": "Seskupit změněné soubory do rozbalovací hierarchie složek."
+  },
+  "commits": {
+    "description": "Výchozí možnosti použité u nových commitů.",
+    "options": "Možnosti commitu",
+    "signOff": "Podepsat commit (sign-off)",
+    "signOffDescription": "Přidat do zpráv commitů řádek Signed-off-by (--signoff).",
+    "sign": "Podepsat commit (GPG/SSH)",
+    "signDescription": "Podepsat klíčem GPG/SSH (-S). Vyžaduje user.signingkey v konfiguraci gitu."
+  },
+  "commitGraph": {
+    "description": "Ovládejte, které commity se v grafu zobrazí a které sloupce jsou viditelné.",
+    "history": "Historie",
+    "showAllBranches": "Zobrazit všechny větve",
+    "showAllBranchesDescription": "Zobrazit commity ze všech větví, nejen z aktuálně vybrané.",
+    "recentCommits": "Počet načítaných posledních commitů",
+    "recentCommitsSummary": "Maximální počet commitů načítaných pro graf.",
+    "recentCommitsDescription": "Maximální počet commitů načítaných pro graf. Minimum {min}; doporučeno {recommended}.",
+    "columns": "Sloupce",
+    "columnsDescription": "Zvolte, které volitelné sloupce se v řádcích grafu zobrazí.",
+    "indicators": "Ukazatele",
+    "timeIndicators": "Časové ukazatele",
+    "timeIndicatorsDescription": "Zobrazovat mezi commity v grafu oddělovače jako „před týdnem“.",
+    "mergeIndicators": "Ukazatele sloučení",
+    "mergeIndicatorsDescription": "Označit merge commity ikonou sloučení ve sloupci zprávy commitu.",
+    "columnWidths": "Šířky sloupců",
+    "resetWidths": "Obnovit šířky",
+    "columnWidthsDescription": "Přesné šířky v pixelech, nebo přetáhněte okraje sloupců v záhlaví grafu.",
+    "filters": "Filtry",
+    "onlyMyWork": "Pouze moje práce",
+    "onlyMyWorkDescription": "Zobrazit všechny vaše commity plus první linii historie main/qa pro kontext. Vedlejší větve ostatních zůstanou skryté. Porovnává se s e-mailem v git user.email.",
+    "hiddenAuthors": "Skrytí autoři",
+    "hiddenAuthorsDescription": "Commity od těchto autorů jsou v grafu skryté. Další autory skryjete v místní nabídce commitu.",
+    "noLoadedAuthors": "Zatím nejsou načteni žádní autoři. Otevřete repozitář, abyste je viděli.",
+    "clearHiddenAuthors": "Zobrazit všechny autory"
+  },
+  "columnDescriptions": {
+    "author": "Zobrazit v každém řádku avatara a jméno autora commitu.",
+    "sha": "Zobrazit v každém řádku zkrácený hash commitu.",
+    "when": "Zobrazit, jak dávno byl každý commit vytvořen."
+  },
+  "sidebar": {
+    "description": "Zvolte, jak se každá sekce postranního panelu větví zobrazí: rozbalená, sbalená do záhlaví, nebo zcela skrytá.",
+    "sections": "Sekce"
+  },
+  "sectionDescriptions": {
+    "favorites": "Připnuté větve zobrazené nahoře v postranním panelu.",
+    "localBranches": "Seznam místních větví a skupiny větví.",
+    "remoteBranches": "Vzdáleně sledované větve seskupené podle vzdáleného repozitáře.",
+    "tags": "Anotované a lehké štítky v repozitáři.",
+    "stashes": "Uložené stashe se zprávou a kontextem větve.",
+    "worktrees": "Propojené worktrees a jejich cesty k checkoutu."
+  },
+  "sync": {
+    "description": "Udržujte vzdáleně sledované větve aktuální, aniž byste opouštěli aplikaci.",
+    "backgroundFetch": "Fetch na pozadí",
+    "autoFetchInterval": "Interval automatického fetch",
+    "autoFetchIntervalDescription": "Automaticky načítat všechny vzdálené repozitáře podle plánu. Bez oznámení a toastů — graf se prostě aktualizuje."
+  },
+  "intervals": {
+    "disabled": "Vypnuto",
+    "everyMinute": "Každou minutu",
+    "every5Minutes": "Každých 5 minut",
+    "every10Minutes": "Každých 10 minut",
+    "every30Minutes": "Každých 30 minut",
+    "everyHour": "Každou hodinu",
+    "every2Hours": "Každé 2 hodiny"
+  },
+  "credits": {
+    "version": "Verze {version}",
+    "description": "Bezplatný open-source desktopový Git klient (Tauri 2, Vue 3, TypeScript, Rust) — alternativa ke GitKraken zaměřená na graf, s grafem commitů, větvemi, přípravou změn a skutečnými lokálními operacemi Gitu.",
+    "builtBy": "Vytvořil",
+    "license": "Licence {license}",
+    "website": "Web",
+    "sourceCode": "Zdrojový kód",
+    "sponsor": "Podpořte na Ko-fi",
+    "links": "Odkazy",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light vzniká díky těmto projektům a jejich přispěvatelům."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kdy"
+  },
+  "columnWidths": {
+    "refs": "Větev / štítek",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kdy",
+    "ariaLabel": "Šířka sloupce {name}",
+    "hidden": "{range} · skryto"
+  },
+  "sections": {
+    "favorites": "Oblíbené",
+    "localBranches": "Místní",
+    "remoteBranches": "Vzdálené",
+    "tags": "Štítky",
+    "stashes": "Stashe",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Rozbaleno",
+    "collapsed": "Sbaleno",
+    "hidden": "Skryto"
+  },
+  "themes": {
+    "default": {
+      "label": "Výchozí",
+      "description": "Tmavá paleta s modrými akcenty."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klasické téma Dracula s fialovými a růžovými akcenty."
+    },
+    "light": {
+      "label": "Světlé",
+      "description": "Čistá světlá paleta inspirovaná GitHubem a VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Tmavá teplá uhlová paleta inspirovaná claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Tmavě modrá paleta Tokyo Night se zářivými modrými a fialovými akcenty."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Chladná arktická modrošedá paleta s mrazivými akcenty."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Teplá retro paleta s výraznou žlutou a zemitými tóny."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Tlumená půlnoční paleta s jemnými růžovými a kosatcovými akcenty."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Známá paleta Atom One Dark s modrým akcentem."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Nízkokontrastní teplá světlá paleta ze Solarized."
+    },
+    "custom": {
+      "label": "Vlastní",
+      "description": "Zvolte si vlastní základní barvy, zbytek se odvodí automaticky."
+    },
+    "system": {
+      "label": "Systémové",
+      "description": "Odpovídá vzhledu operačního systému."
+    }
+  },
+  "customTheme": {
+    "title": "Vlastní barvy",
+    "description": "Zvolte základní barvy. Okraje, stavy při najetí, tlumený text a zvýraznění syntaxe se od nich odvodí.",
+    "reset": "Obnovit barvy",
+    "app": "Pozadí",
+    "panel": "Povrch",
+    "fg": "Text",
+    "accent": "Akcent",
+    "success": "Úspěch",
+    "warning": "Upozornění",
+    "danger": "Nebezpečí"
+  },
+  "shortcuts": {
+    "disable": "Zakázat zkratku {name}",
+    "reset": "Obnovit zkratku {name}",
+    "conflictsWith": "Koliduje s: {names}",
+    "description": "Kliknutím na zkratku nahrajete novou. Esc zruší. Kolize jsou zvýrazněny.",
+    "restoreDefaults": "Obnovit výchozí",
+    "disableTooltip": "Zakázat (vymazat zkratku)",
+    "resetTooltip": "Obnovit výchozí",
+    "recordHint": "Kliknutím nahrajete novou zkratku",
+    "recordingHint": "Stiskněte klávesy pro zkratku, Esc pro zrušení",
+    "recording": "Stiskněte klávesy…"
+  },
+  "search": {
+    "title": "Hledat v nastavení",
+    "open": "Hledat v nastavení",
+    "openTooltip": "Hledat v nastavení (/)",
+    "placeholder": "Hledat v nastavení…",
+    "resultOne": "{count} výsledek",
+    "resultMany": "{count} výsledků",
+    "empty": "Žádné nastavení neodpovídá „{query}“.",
+    "columnAuthor": "Sloupec Autor",
+    "columnSha": "Sloupec SHA",
+    "columnWhen": "Sloupec Kdy",
+    "credits": "Poděkování a verze",
+    "creditsDescription": "Verze aplikace, odkazy na autora a poděkování třetím stranám.",
+    "shortcutDescription": "Zkratka · {category}"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "變更的檔案",
+    "files": "檔案",
+    "changes": "變更（{count}）",
+    "staged": "已暫存（{count}）",
+    "conflicts": "衝突（{count}）"
+  },
+  "actions": {
+    "discardAll": "丟棄所有變更",
+    "stageAll": "全部暫存",
+    "unstageAll": "全部取消暫存",
+    "stageSelected": "暫存所選（{count}）",
+    "unstageSelected": "取消暫存所選（{count}）",
+    "discardSelected": "丟棄所選（{count}）",
+    "stage": "暫存",
+    "unstage": "取消暫存",
+    "discard": "丟棄",
+    "clearSelection": "清除選取",
+    "selectedCount": "已選取 {count} 項"
+  },
+  "state": {
+    "loadingFiles": "正在載入檔案…",
+    "noFilesInCommit": "此提交沒有變更的檔案",
+    "noChangesBetweenCommits": "這些提交之間沒有檔案變更",
+    "noUnstaged": "沒有未暫存的變更",
+    "nothingStaged": "暫存檔案後即可提交"
+  },
+  "changes": {
+    "summary": "{branch} 上有 {count} 個檔案變更"
+  },
+  "stash": {
+    "wipOn": "在 {branch} 上的 WIP",
+    "wip": "WIP",
+    "close": "關閉貯藏檔案"
+  },
+  "commit": {
+    "summary": "提交 {count} 個檔案的變更",
+    "summaryAmend": "修補 {count} 個檔案的變更",
+    "summaryPlaceholder": "提交摘要",
+    "summaryPlaceholderAmend": "提交摘要（留空則保留先前的訊息）",
+    "summaryLimit": "最多 {count} 個字元",
+    "descriptionPlaceholder": "描述",
+    "noCommitsToAmend": "尚無可修補的提交",
+    "amend": "修補上一個提交",
+    "commitAndPush": "提交並推送",
+    "amendAndPush": "修補並推送",
+    "commitAndForcePush": "提交並強制推送（帶 lease）",
+    "amendAndForcePush": "修補並強制推送（帶 lease）",
+    "pushOptions": "提交與推送選項",
+    "shaCopied": "已將 SHA 複製到剪貼簿",
+    "mergeCommit": "合併提交",
+    "parents": "父提交："
+  },
+  "compare": {
+    "title": "正在比較提交",
+    "filesChanged": "{count} 個檔案變更",
+    "hint": "按住 Shift 點選另一個提交以進行比較",
+    "exit": "結束比較模式"
+  },
+  "fileHistory": {
+    "title": "檔案歷史"
+  },
+  "fileMenu": {
+    "viewHistory": "檢視檔案歷史",
+    "revealInFinder": "在 Finder 中顯示",
+    "copyPath": "複製路徑",
+    "pathCopied": "已將路徑複製到剪貼簿",
+    "viewDiff": "檢視差異",
+    "restoreVersion": "從此版本還原檔案",
+    "useOurs": "使用我方",
+    "useTheirs": "使用對方",
+    "markResolved": "標記為已解決",
+    "resolveConflict": "解決衝突",
+    "stage": "暫存變更",
+    "unstage": "取消暫存變更",
+    "discard": "丟棄變更",
+    "ignore": "忽略",
+    "ignoreFile": "忽略「{name}」",
+    "ignoreFolder": "忽略「{folder}/」中的所有檔案",
+    "ignoreExtension": "忽略所有副檔名為「{extension}」的檔案",
+    "stashFile": "貯藏檔案",
+    "fileBlame": "檔案追溯",
+    "openFile": "開啟檔案",
+    "createPatch": "建立補丁…",
+    "deleteFile": "刪除檔案",
+    "stageFile": "暫存檔案",
+    "unstageFile": "取消暫存檔案"
+  },
+  "view": {
+    "aria": "檔案清單檢視",
+    "path": "路徑",
+    "tree": "樹狀"
+  },
+  "status": {
+    "modified": "已修改",
+    "added": "已新增",
+    "deleted": "已刪除",
+    "renamed": "已重新命名",
+    "conflicted": "有衝突",
+    "copied": "已複製",
+    "ignored": "已忽略"
+  }
+}

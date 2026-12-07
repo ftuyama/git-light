@@ -1,0 +1,74 @@
+{
+  "sidebar": {
+    "hide": "隱藏左側邊欄",
+    "searchPlaceholder": "搜尋分支",
+    "noMatches": "沒有符合「{query}」的分支",
+    "allHidden": "所有面板皆已隱藏 — 按右鍵即可顯示面板"
+  },
+  "row": {
+    "dragHint": "拖曳到另一個分支上以合併或變基",
+    "actions": "分支操作",
+    "pin": "釘選分支",
+    "unpin": "取消釘選分支",
+    "hide": "從圖中隱藏分支",
+    "show": "在圖中顯示分支"
+  },
+  "menu": {
+    "checkout": "簽出",
+    "checkoutLocal": "簽出本機分支",
+    "deleteRemote": "刪除遠端分支",
+    "createHere": "在此建立分支",
+    "setUpstream": "設定上游",
+    "compareWithCurrent": "與目前分支比較",
+    "pin": "釘選至我的最愛",
+    "unpin": "取消釘選",
+    "deleteInFolder": "刪除資料夾「{folder}」中的 {count} 個分支",
+    "noneToDelete": "沒有可刪除的分支"
+  },
+  "tags": {
+    "checkout": "簽出標籤",
+    "deleteTag": "刪除標籤",
+    "create": "建立標籤"
+  },
+  "stashes": {
+    "pop": "彈出",
+    "drop": "捨棄",
+    "summary": "在 {branch} 上 · {count} 個檔案"
+  },
+  "worktrees": {
+    "reveal": "在 Finder 中顯示",
+    "remove": "移除工作樹",
+    "add": "新增工作樹"
+  },
+  "favorites": {
+    "empty": "釘選分支後即可在此查看"
+  },
+  "integrate": {
+    "title": "整合分支",
+    "description": "選擇要如何將 {source} 與 {target} 整合。",
+    "mergeTitle": "合併至目標分支",
+    "mergeDescription": "將 {source} 合併至 {target}",
+    "mergeStrategy": "合併策略",
+    "merge": "使用所選策略合併",
+    "rebaseTitle": "變基至目標分支",
+    "rebaseDescription": "將 {source} 變基至 {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "預設",
+      "description": "盡可能快進，否則建立合併提交"
+    },
+    "ffOnly": {
+      "label": "僅限快進",
+      "description": "除非可以快進，否則拒絕合併"
+    },
+    "noFf": {
+      "label": "不使用快進",
+      "description": "一律建立合併提交"
+    },
+    "squash": {
+      "label": "壓縮",
+      "description": "將來源分支的所有提交壓縮成一個提交"
+    }
+  }
+}

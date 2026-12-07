@@ -1,0 +1,74 @@
+{
+  "sidebar": {
+    "hide": "Skrýt levý postranní panel",
+    "searchPlaceholder": "Hledat větve",
+    "noMatches": "Žádná větev neodpovídá „{query}“",
+    "allHidden": "Všechny panely jsou skryté — kliknutím pravým tlačítkem je zobrazíte"
+  },
+  "row": {
+    "dragHint": "Přetažením na jinou větev provedete merge nebo rebase",
+    "actions": "Akce větve",
+    "pin": "Připnout větev",
+    "unpin": "Odepnout větev",
+    "hide": "Skrýt větev z grafu",
+    "show": "Zobrazit větev v grafu"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout místní větve",
+    "deleteRemote": "Smazat vzdálenou větev",
+    "createHere": "Vytvořit větev zde",
+    "setUpstream": "Nastavit upstream",
+    "compareWithCurrent": "Porovnat s aktuální",
+    "pin": "Připnout k oblíbeným",
+    "unpin": "Odepnout",
+    "deleteInFolder": "Smazat {count} větev ve složce \"{folder}\" | Smazat {count} větve ve složce \"{folder}\" | Smazat {count} větví ve složce \"{folder}\"",
+    "noneToDelete": "Žádné větve k smazání"
+  },
+  "tags": {
+    "checkout": "Checkout štítku",
+    "deleteTag": "Smazat štítek",
+    "create": "Vytvořit štítek"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Zahodit",
+    "summary": "na {branch} · {count} soubor | na {branch} · {count} soubory | na {branch} · {count} souborů"
+  },
+  "worktrees": {
+    "reveal": "Zobrazit ve Finderu",
+    "remove": "Odebrat worktree",
+    "add": "Přidat worktree"
+  },
+  "favorites": {
+    "empty": "Připněte větve, aby se zde zobrazily"
+  },
+  "integrate": {
+    "title": "Integrace větví",
+    "description": "Zvolte, jak integrovat {source} s {target}.",
+    "mergeTitle": "Sloučit do cílové větve",
+    "mergeDescription": "Sloučit {source} do {target}",
+    "mergeStrategy": "Strategie sloučení",
+    "merge": "Sloučit se zvolenou strategií",
+    "rebaseTitle": "Rebase na cílovou větev",
+    "rebaseDescription": "Rebase {source} na {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Výchozí",
+      "description": "Fast-forward, pokud je to možné, jinak vytvořit merge commit"
+    },
+    "ffOnly": {
+      "label": "Pouze fast-forward",
+      "description": "Odmítnout sloučení, pokud není možný fast-forward"
+    },
+    "noFf": {
+      "label": "Bez fast-forward",
+      "description": "Vždy vytvořit merge commit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Sloučit všechny commity ze zdrojové větve do jednoho commitu"
+    }
+  }
+}

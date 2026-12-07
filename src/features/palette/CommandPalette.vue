@@ -143,14 +143,14 @@ function onKeydown(event: KeyboardEvent): void {
           <button
             v-for="(command, index) in results"
             :key="command.id"
-            class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-left"
+            class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-2 text-start"
             :class="index === activeIndex ? 'bg-[var(--color-hover)]' : 'hover:bg-[var(--color-hover)]'"
             @click="runCommand(command)"
             @mousemove="activeIndex = index"
           >
             <CornerDownLeft :size="14" class="shrink-0 text-[var(--color-fg-subtle)]" />
             <span class="truncate text-sm text-[var(--color-fg)]">{{ command.title }}</span>
-            <span v-if="command.hint" class="ml-auto shrink-0 text-[11px] text-[var(--color-fg-subtle)]">
+            <span v-if="command.hint" class="ms-auto shrink-0 text-[11px] text-[var(--color-fg-subtle)]">
               {{ command.hint }}
             </span>
           </button>

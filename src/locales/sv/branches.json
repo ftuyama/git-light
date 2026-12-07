@@ -1,0 +1,74 @@
+{
+  "sidebar": {
+    "hide": "Dölj vänster sidopanel",
+    "searchPlaceholder": "Sök grenar",
+    "noMatches": "Inga grenar matchar “{query}”",
+    "allHidden": "Alla paneler är dolda — högerklicka för att visa dem"
+  },
+  "row": {
+    "dragHint": "Dra till en annan gren för att slå samman eller rebasa",
+    "actions": "Grenåtgärder",
+    "pin": "Fäst gren",
+    "unpin": "Avfäst gren",
+    "hide": "Dölj gren i grafen",
+    "show": "Visa gren i grafen"
+  },
+  "menu": {
+    "checkout": "Checka ut",
+    "checkoutLocal": "Checka ut lokal gren",
+    "deleteRemote": "Radera fjärrgren",
+    "createHere": "Skapa gren här",
+    "setUpstream": "Ange uppströms",
+    "compareWithCurrent": "Jämför med aktuell",
+    "pin": "Fäst i favoriter",
+    "unpin": "Avfäst",
+    "deleteInFolder": "Radera {count} gren i mappen ”{folder}” | Radera {count} grenar i mappen ”{folder}”",
+    "noneToDelete": "Inga grenar att radera"
+  },
+  "tags": {
+    "checkout": "Checka ut tagg",
+    "deleteTag": "Radera tagg",
+    "create": "Skapa tagg"
+  },
+  "stashes": {
+    "pop": "Poppa",
+    "drop": "Släng",
+    "summary": "på {branch} · {count} fil | på {branch} · {count} filer"
+  },
+  "worktrees": {
+    "reveal": "Visa i Finder",
+    "remove": "Ta bort worktree",
+    "add": "Lägg till worktree"
+  },
+  "favorites": {
+    "empty": "Fäst grenar för att se dem här"
+  },
+  "integrate": {
+    "title": "Integrera grenar",
+    "description": "Välj hur {source} ska integreras med {target}.",
+    "mergeTitle": "Slå samman i målet",
+    "mergeDescription": "Slå samman {source} i {target}",
+    "mergeStrategy": "Sammanslagningsstrategi",
+    "merge": "Slå samman med vald strategi",
+    "rebaseTitle": "Rebasa ovanpå målet",
+    "rebaseDescription": "Rebasa {source} ovanpå {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Standard",
+      "description": "Fast-forward när det är möjligt, annars skapa en sammanslagningscommit"
+    },
+    "ffOnly": {
+      "label": "Endast fast-forward",
+      "description": "Vägra slå samman om inte fast-forward är möjligt"
+    },
+    "noFf": {
+      "label": "Ingen fast-forward",
+      "description": "Skapa alltid en sammanslagningscommit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squasha alla commits från källgrenen till en commit"
+    }
+  }
+}

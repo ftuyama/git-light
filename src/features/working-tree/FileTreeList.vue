@@ -99,7 +99,7 @@ function onListKeydown(event: KeyboardEvent): void {
     <template v-for="(row, index) in rows" :key="`${row.kind}-${row.folder?.path ?? row.file?.id ?? index}`">
       <button
         v-if="row.kind === 'folder' && row.folder"
-        class="focus-ring flex h-7 w-full cursor-pointer items-center gap-1 rounded-md px-2 text-left transition-colors hover:bg-[var(--color-hover)]"
+        class="focus-ring flex h-7 w-full cursor-pointer items-center gap-1 rounded-md px-2 text-start transition-colors hover:bg-[var(--color-hover)]"
         :style="{ paddingLeft: `${8 + row.depth * 14}px` }"
         @click="toggleFolder(row.folder)"
       >

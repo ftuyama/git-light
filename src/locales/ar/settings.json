@@ -1,0 +1,284 @@
+{
+  "button": "الإعدادات",
+  "dialog": {
+    "title": "التفضيلات",
+    "close": "إغلاق التفضيلات"
+  },
+  "categories": {
+    "general": "عام",
+    "appearance": "المظهر",
+    "interface": "الواجهة",
+    "language": "اللغة",
+    "views": "العروض",
+    "commitGraph": "رسم الالتزامات",
+    "sidebar": "الشريط الجانبي",
+    "repository": "المستودع",
+    "changes": "التغييرات",
+    "commits": "الالتزامات",
+    "sync": "المزامنة",
+    "application": "التطبيق",
+    "privacy": "الخصوصية",
+    "shortcuts": "الاختصارات",
+    "credits": "الشكر والتقدير"
+  },
+  "appearance": {
+    "theme": "سمة الألوان",
+    "themeDescription": "اختر لوحة ألوان لواجهة التطبيق.",
+    "typography": "الخطوط"
+  },
+  "interfaceMode": {
+    "title": "وضع الواجهة",
+    "description": "يخفي الوضع الأساسي الإجراءات المتقدمة مثل stash وإعادة الأساس والطرفية. يعرض الوضع المتقدم كل شيء.",
+    "basic": "أساسي",
+    "basicDescription": "إجراءات Git الضرورية فقط. يخفي stash وإعادة الأساس وcherry-pick والوسوم وغيرها.",
+    "advanced": "متقدم",
+    "advancedDescription": "شريط أدوات كامل وأقسام الشريط الجانبي وإجراءات الالتزامات."
+  },
+  "fontSize": {
+    "title": "حجم الخط",
+    "description": "زيادة أو تقليل حجم النص وعناصر الواجهة في التطبيق كله."
+  },
+  "language": {
+    "title": "اللغة",
+    "description": "لغة واجهة التطبيق.",
+    "system": "النظام",
+    "systemDescription": "اتّباع لغة نظام التشغيل. حاليًا {language}."
+  },
+  "avatars": {
+    "title": "الصور الرمزية",
+    "authorAvatars": "الصور الرمزية للمؤلفين",
+    "authorAvatarsDescription": "تحميل صور GitHub وGravatar لمؤلفي الالتزامات. أوقفه لعرض الأحرف الأولى فقط ودون إرسال أي طلبات للصور الرمزية.",
+    "clearCache": "مسح ذاكرة الصور الرمزية المؤقتة",
+    "clearCacheDescription": "نسيان عمليات تسجيل الدخول إلى GitHub المخزّنة والبحث الفاشل، ثم إعادة استخراج الصور الرمزية.",
+    "clear": "مسح",
+    "cleared": "تم المسح"
+  },
+  "privacy": {
+    "description": "التحكم في الصور البعيدة والبيانات المخزّنة مؤقتًا لمؤلفي الالتزامات."
+  },
+  "layout": {
+    "panels": "اللوحات",
+    "showLeftSidebar": "إظهار الشريط الجانبي الأيسر",
+    "showLeftSidebarDescription": "عرض شريط الفروع على اليسار.",
+    "showRightPanel": "إظهار اللوحة اليمنى",
+    "showRightPanelDescription": "عرض شجرة العمل ولوحة الفروقات على اليمين.",
+    "reset": "إعادة ضبط",
+    "resetDescription": "استعادة أحجام اللوحات الافتراضية وتوسيع اللوحتين الجانبيتين.",
+    "resetAction": "إعادة ضبط تخطيط اللوحات"
+  },
+  "statusBar": {
+    "title": "شريط الحالة",
+    "description": "اختر العناصر التي تظهر في شريط الحالة السفلي.",
+    "version": "إصدار التطبيق",
+    "versionDescription": "عرض إصدار التطبيق عند الحافة اليسرى.",
+    "zoom": "عنصر التحكم بالتكبير",
+    "zoomDescription": "عرض محدّد تكبير رسم الالتزامات.",
+    "commits": "عدد الالتزامات",
+    "commitsDescription": "عرض عدد الالتزامات المحمّلة في الرسم.",
+    "output": "مفتاح المخرجات",
+    "outputDescription": "عرض الزر الذي يفتح لوحة مخرجات Git.",
+    "stagedChanged": "الملفات المجهّزة والمتغيرة",
+    "stagedChangedDescription": "عرض أعداد الملفات المجهّزة والمتغيرة."
+  },
+  "changes": {
+    "description": "التحكم في طريقة عرض الملفات المتغيرة في شجرة العمل ولوحات الالتزام.",
+    "fileList": "قائمة الملفات",
+    "treeView": "عرض الشجرة",
+    "treeViewDescription": "تجميع الملفات المتغيرة في تسلسل هرمي قابل للطي."
+  },
+  "commits": {
+    "description": "الخيارات الافتراضية المطبقة على الالتزامات الجديدة.",
+    "options": "خيارات الالتزام",
+    "signOff": "توقيع الالتزام",
+    "signOffDescription": "إضافة سطر Signed-off-by إلى رسائل الالتزام (--signoff).",
+    "sign": "توقيع الالتزام (GPG/SSH)",
+    "signDescription": "التوقيع بمفتاح GPG/SSH (-S). يتطلب user.signingkey في إعدادات git."
+  },
+  "commitGraph": {
+    "description": "التحكم في الالتزامات التي تظهر في الرسم والأعمدة المعروضة.",
+    "history": "السجل",
+    "showAllBranches": "إظهار كل الفروع",
+    "showAllBranchesDescription": "عرض الالتزامات من كل الفروع، لا من الفرع المخروج إليه فقط.",
+    "recentCommits": "الالتزامات الحديثة المراد تحميلها",
+    "recentCommitsSummary": "الحد الأقصى لعدد الالتزامات التي تُجلب للرسم.",
+    "recentCommitsDescription": "الحد الأقصى لعدد الالتزامات التي تُجلب للرسم. الحد الأدنى {min}؛ ويُوصى بـ {recommended}.",
+    "columns": "الأعمدة",
+    "columnsDescription": "اختر الأعمدة الاختيارية التي تظهر في صفوف الرسم.",
+    "indicators": "المؤشرات",
+    "timeIndicators": "مؤشرات الوقت",
+    "timeIndicatorsDescription": "عرض فواصل مثل “قبل أسبوع” بين الالتزامات في الرسم.",
+    "mergeIndicators": "مؤشرات الدمج",
+    "mergeIndicatorsDescription": "تمييز التزامات الدمج بأيقونة دمج في عمود رسالة الالتزام.",
+    "columnWidths": "عرض الأعمدة",
+    "resetWidths": "إعادة ضبط العروض",
+    "columnWidthsDescription": "عروض دقيقة بالبكسل، أو اسحب حواف الأعمدة في رأس الرسم.",
+    "filters": "المرشحات",
+    "onlyMyWork": "عملي فقط",
+    "onlyMyWorkDescription": "عرض كل التزاماتك إضافة إلى سجل المسار الأول لـ main/qa للسياق. تبقى الفروع الجانبية للآخرين مخفية. يطابق البريد الإلكتروني في git user.email.",
+    "hiddenAuthors": "المؤلفون المخفيون",
+    "hiddenAuthorsDescription": "تُخفى التزامات هؤلاء المؤلفين من الرسم. أخفِ المزيد من قائمة النقر بالزر الأيمن على أي التزام.",
+    "noLoadedAuthors": "لم يُحمّل أي مؤلف بعد. افتح مستودعًا لرؤيتهم.",
+    "clearHiddenAuthors": "إظهار كل المؤلفين"
+  },
+  "columnDescriptions": {
+    "author": "عرض صورة المؤلف واسمه في كل صف.",
+    "sha": "عرض تجزئة الالتزام المختصرة في كل صف.",
+    "when": "عرض مقدار الوقت المنقضي منذ كل التزام."
+  },
+  "sidebar": {
+    "description": "اختر طريقة عرض كل قسم في الشريط الجانبي للفروع: موسّع، أو مطوي إلى رأسه، أو مخفي تمامًا.",
+    "sections": "الأقسام"
+  },
+  "sectionDescriptions": {
+    "favorites": "الفروع المثبتة المعروضة أعلى الشريط الجانبي.",
+    "localBranches": "قائمة الفروع المحلية ومجموعات الفروع.",
+    "remoteBranches": "الفروع المتتبِّعة للبعيد مجمّعة حسب المستودع البعيد.",
+    "tags": "الوسوم المشروحة والخفيفة في المستودع.",
+    "stashes": "الستاشات المحفوظة مع رسالتها وسياق الفرع.",
+    "worktrees": "أشجار العمل المرتبطة ومسارات الخروج الخاصة بها."
+  },
+  "sync": {
+    "description": "إبقاء الفروع المتتبِّعة للبعيد محدّثة دون مغادرة التطبيق.",
+    "backgroundFetch": "الجلب في الخلفية",
+    "autoFetchInterval": "فترة الجلب التلقائي",
+    "autoFetchIntervalDescription": "جلب كل المستودعات البعيدة بصمت وفق جدول زمني. دون لافتة أو إشعار — يُحدَّث الرسم فقط."
+  },
+  "intervals": {
+    "disabled": "معطّل",
+    "everyMinute": "كل دقيقة",
+    "every5Minutes": "كل 5 دقائق",
+    "every10Minutes": "كل 10 دقائق",
+    "every30Minutes": "كل 30 دقيقة",
+    "everyHour": "كل ساعة",
+    "every2Hours": "كل ساعتين"
+  },
+  "credits": {
+    "version": "الإصدار {version}",
+    "description": "عميل Git مجاني مفتوح المصدر لسطح المكتب (Tauri 2، Vue 3، TypeScript، Rust) — بديل GitKraken يضع الرسم أولًا، مع رسم الالتزامات والفروع والتجهيز وعمليات Git محلية حقيقية.",
+    "builtBy": "من تطوير",
+    "license": "رخصة {license}",
+    "website": "الموقع",
+    "sourceCode": "الشيفرة المصدرية",
+    "sponsor": "الدعم على Ko-fi",
+    "links": "الروابط",
+    "openSource": "مفتوح المصدر",
+    "openSourceDescription": "Git Light ممكن بفضل هذه المشاريع ومساهميها."
+  },
+  "columns": {
+    "author": "المؤلف",
+    "sha": "SHA",
+    "when": "الوقت"
+  },
+  "columnWidths": {
+    "refs": "الفرع / الوسم",
+    "graph": "الرسم",
+    "commit": "الالتزام",
+    "author": "المؤلف",
+    "sha": "SHA",
+    "when": "الوقت",
+    "ariaLabel": "عرض عمود {name}",
+    "hidden": "{range} · مخفي"
+  },
+  "sections": {
+    "favorites": "المفضلة",
+    "localBranches": "المحلية",
+    "remoteBranches": "البعيدة",
+    "tags": "الوسوم",
+    "stashes": "الستاشات",
+    "worktrees": "أشجار العمل"
+  },
+  "sectionStates": {
+    "expanded": "موسّع",
+    "collapsed": "مطوي",
+    "hidden": "مخفي"
+  },
+  "themes": {
+    "default": {
+      "label": "الافتراضي",
+      "description": "لوحة داكنة بلمسات زرقاء."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "سمة Dracula الكلاسيكية بلمسات بنفسجية ووردية."
+    },
+    "light": {
+      "label": "فاتح",
+      "description": "لوحة فاتحة أنيقة مستوحاة من GitHub وVS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "لوحة فحمية داكنة دافئة مستوحاة من claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "لوحة Tokyo Night الزرقاء الداكنة بلمسات زرقاء وبنفسجية زاهية."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "لوحة رمادية زرقاء باردة قطبية بلمسات صقيعية."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "لوحة رجعية دافئة بأصفر جريء ودرجات ترابية."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "لوحة منتصف الليل الهادئة بلمسات وردية وأرجوانية ناعمة."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "لوحة Atom One Dark المألوفة بلمسة زرقاء."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "لوحة فاتحة دافئة منخفضة التباين من Solarized."
+    },
+    "custom": {
+      "label": "مخصص",
+      "description": "اختر ألوانك الأساسية وسيُشتق الباقي تلقائيًا."
+    },
+    "system": {
+      "label": "النظام",
+      "description": "يطابق مظهر نظام التشغيل."
+    }
+  },
+  "customTheme": {
+    "title": "ألوان مخصصة",
+    "description": "اختر الألوان الأساسية. تُشتق منها الحدود وحالات التمرير والنص الخافت وإبراز الصياغة.",
+    "reset": "إعادة ضبط الألوان",
+    "app": "الخلفية",
+    "panel": "السطح",
+    "fg": "النص",
+    "accent": "اللون المميز",
+    "success": "النجاح",
+    "warning": "التحذير",
+    "danger": "الخطر"
+  },
+  "shortcuts": {
+    "disable": "تعطيل اختصار {name}",
+    "reset": "إعادة ضبط اختصار {name}",
+    "conflictsWith": "يتعارض مع: {names}",
+    "description": "انقر على اختصار لتسجيل اختصار جديد. Esc يلغي. تُبرز الاختصارات المتعارضة.",
+    "restoreDefaults": "استعادة الافتراضيات",
+    "disableTooltip": "تعطيل (مسح الاختصار)",
+    "resetTooltip": "إعادة الضبط إلى الافتراضي",
+    "recordHint": "انقر لتسجيل اختصار جديد",
+    "recordingHint": "اضغط المفاتيح للاختصار، وEsc للإلغاء",
+    "recording": "اضغط المفاتيح…"
+  },
+  "search": {
+    "title": "البحث في الإعدادات",
+    "open": "البحث في الإعدادات",
+    "openTooltip": "البحث في الإعدادات (/)",
+    "placeholder": "ابحث في الإعدادات…",
+    "resultOne": "{count} نتيجة",
+    "resultMany": "{count} نتيجة",
+    "empty": "لا توجد إعدادات تطابق “{query}”.",
+    "columnAuthor": "عمود المؤلف",
+    "columnSha": "عمود SHA",
+    "columnWhen": "عمود الوقت",
+    "credits": "الشكر والإصدار",
+    "creditsDescription": "إصدار التطبيق وروابط المؤلف وفضل الأطراف الثالثة.",
+    "shortcutDescription": "اختصار · {category}"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "Gren / tagg",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "När"
+  },
+  "showColumns": "Visa kolumner",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "När",
+    "timeIndicators": "Tidsindikatorer",
+    "mergeIndicators": "Sammanslagningsindikatorer"
+  },
+  "empty": {
+    "title": "Inga commits ännu",
+    "body": "Gör din första commit för att se historiken här."
+  },
+  "loadingMore": "Läser in fler commits…",
+  "commitRow": {
+    "hiddenRefs": "+{count} till",
+    "mergeCommit": "Sammanslagningscommit"
+  },
+  "branchInput": {
+    "placeholder": "Ange grennamn"
+  },
+  "commitMenu": {
+    "checkout": "Checka ut commit",
+    "createBranch": "Skapa gren här",
+    "mergeBranchIntoCurrent": "Slå samman {branch} i {current}",
+    "rebaseCurrentOntoBranch": "Rebasa {current} ovanpå {branch}",
+    "deleteBranch": "Radera {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Återställ commit",
+    "mergeIntoCurrent": "Slå samman i aktuell",
+    "merge": "Slå samman",
+    "squashMerge": "Squash-sammanslagning",
+    "rebaseFromHere": "Rebasa härifrån",
+    "interactiveRebase": "Interaktiv rebase härifrån",
+    "resetToHere": "Återställ aktuell gren hit",
+    "resetSoft": "Mjuk",
+    "resetMixed": "Blandad",
+    "resetHard": "Hård",
+    "copySha": "Kopiera SHA",
+    "openOnGithub": "Öppna på GitHub",
+    "hideAuthor": "Dölj commits från {name}"
+  },
+  "branchMenu": {
+    "checkout": "Checka ut",
+    "checkoutLocal": "Checka ut lokal gren",
+    "createBranch": "Skapa gren här",
+    "createWorktree": "Skapa worktree från gren",
+    "mergeIntoCurrent": "Slå samman i aktuell",
+    "rebaseCurrentOntoThis": "Rebasa aktuell ovanpå denna",
+    "interactiveRebaseOntoThis": "Interaktiv rebase ovanpå denna…",
+    "cherryPickTip": "Cherry-picka senaste commit",
+    "copyBranchName": "Kopiera grennamn",
+    "copyTipSha": "Kopiera senaste commitens SHA",
+    "copyCommitLink": "Kopiera länk till commiten på GitHub",
+    "copyBranchLink": "Kopiera länk till grenen på GitHub",
+    "copy": "Kopiera",
+    "compareWithCurrent": "Jämför med aktuell",
+    "setUpstream": "Ange uppströms…",
+    "rename": "Byt namn…",
+    "pin": "Fäst i favoriter",
+    "unpin": "Avfäst från favoriter",
+    "createTag": "Skapa tagg här…",
+    "deleteRemote": "Radera fjärrgren",
+    "delete": "Radera gren"
+  },
+  "stashMenu": {
+    "apply": "Applicera stash",
+    "pop": "Poppa stash",
+    "delete": "Radera stash",
+    "editMessage": "Redigera stashmeddelande"
+  },
+  "stashRow": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "unknownBase": "okänd bas",
+    "hint": "bas {sha} · utanför vyn",
+    "hintWithSubject": "bas {sha} · {subject} · utanför vyn",
+    "title": "Stash skapad ovanpå {base}. Den här commiten finns inte i det inlästa fönstret (läs in fler commits) eller skrevs om av amend/rebase — applicera i så fall stashen manuellt på efterföljande commit.",
+    "titleWithSubject": "Stash skapad ovanpå {base}, “{subject}”. Den här commiten finns inte i det inlästa fönstret (läs in fler commits) eller skrevs om av amend/rebase — applicera i så fall stashen manuellt på efterföljande commit.",
+    "boxTitleNoBase": "Stash (okänd bas)",
+    "boxTitle": "Stash ovanpå {sha}",
+    "boxTitleOutsideView": "Stash ovanpå {sha} — utanför den inlästa vyn",
+    "boxTitleOutsideViewWithSubject": "Stash ovanpå {sha} “{subject}” — utanför den inlästa vyn"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Commitmeddelande",
+    "status": {
+      "modified": "Ändrad",
+      "added": "Tillagd",
+      "deleted": "Borttagen",
+      "renamed": "Omdöpt",
+      "copied": "Kopierad",
+      "conflicted": "Konflikt",
+      "ignored": "Ignorerad"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA kopierades till urklipp",
+    "openingOnGithub": "Öppnar commiten på GitHub",
+    "noGithubRemote": "Ingen GitHub-fjärrkälla är konfigurerad för det här repositoriet",
+    "clipboardUnavailable": "Urklipp är inte tillgängligt",
+    "copyFailed": "Det gick inte att kopiera till urklipp",
+    "copied": "Kopierade {target}"
+  },
+  "copyTarget": {
+    "branchName": "grennamn",
+    "commitSha": "commit-SHA",
+    "link": "länk"
+  },
+  "timeMarkers": {
+    "hour1": "för 1 timme sedan",
+    "hours2": "för 2 timmar sedan",
+    "hours6": "för 6 timmar sedan",
+    "day1": "för en dag sedan",
+    "days2": "för 2 dagar sedan",
+    "week1": "för en vecka sedan",
+    "weeks2": "för 2 veckor sedan",
+    "month1": "för en månad sedan",
+    "months2": "för 2 månader sedan",
+    "months3": "för 3 månader sedan",
+    "months6": "för 6 månader sedan",
+    "year1": "för ett år sedan",
+    "years2": "för 2 år sedan",
+    "years5": "för 5 år sedan"
+  },
+  "conflictBanner": {
+    "merge": "En filkonflikt upptäcktes vid försök att slå samman i {target}",
+    "rebase": "En filkonflikt upptäcktes vid rebase",
+    "cherryPick": "En filkonflikt upptäcktes vid försök att cherry-picka ovanpå {target}",
+    "revert": "En filkonflikt upptäcktes vid försök att återställa ändringar på {target}"
+  },
+  "viewMenu": {
+    "title": "Visningsalternativ",
+    "heading": "Commitvy",
+    "onlyMyWork": "Endast mitt arbete",
+    "hiddenAuthors": "Dölj commits från författare",
+    "noAuthors": "Inga författare i vyn",
+    "clearHiddenAuthors": "Visa alla författare",
+    "resetFilters": "Återställ vyfilter",
+    "showHiddenBranches": "Visa dolda grenar ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Inga commits matchar vyfiltren",
+    "body": "Dina filter döljer alla inlästa commits. Återställ dem för att se historiken igen.",
+    "reset": "Återställ vyfilter"
+  }
+}

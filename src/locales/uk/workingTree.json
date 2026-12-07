@@ -1,0 +1,104 @@
+{
+  "headers": {
+    "changedFiles": "Змінені файли",
+    "files": "Файли",
+    "changes": "Зміни ({count})",
+    "staged": "Підготовлено ({count})",
+    "conflicts": "Конфлікти ({count})"
+  },
+  "actions": {
+    "discardAll": "Відхилити всі зміни",
+    "stageAll": "Додати все до індексу",
+    "unstageAll": "Прибрати все з індексу",
+    "stageSelected": "Додати вибрані ({count})",
+    "unstageSelected": "Прибрати вибрані ({count})",
+    "discardSelected": "Відхилити вибрані ({count})",
+    "stage": "Додати до індексу",
+    "unstage": "Прибрати з індексу",
+    "discard": "Відхилити",
+    "clearSelection": "Очистити вибір",
+    "selectedCount": "Вибрано: {count}"
+  },
+  "state": {
+    "loadingFiles": "Завантаження файлів…",
+    "noFilesInCommit": "У цьому коміті немає змінених файлів",
+    "noChangesBetweenCommits": "Між цими комітами немає змін файлів",
+    "noUnstaged": "Немає непідготовлених змін",
+    "nothingStaged": "Додайте файли до індексу, щоб закомітити їх"
+  },
+  "changes": {
+    "summary": "{count} файл змінено на {branch} | {count} файли змінено на {branch} | {count} файлів змінено на {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP на {branch}",
+    "wip": "WIP",
+    "close": "Закрити файли stash"
+  },
+  "commit": {
+    "summary": "Закомітити зміни у {count} файлі | Закомітити зміни у {count} файлах | Закомітити зміни у {count} файлах",
+    "summaryAmend": "Виправити зміни у {count} файлі | Виправити зміни у {count} файлах | Виправити зміни у {count} файлах",
+    "summaryPlaceholder": "Заголовок коміту",
+    "summaryPlaceholderAmend": "Заголовок коміту (порожній збереже попереднє повідомлення)",
+    "summaryLimit": "До {count} символів",
+    "descriptionPlaceholder": "Опис",
+    "noCommitsToAmend": "Ще немає комітів для виправлення",
+    "amend": "Виправити попередній коміт",
+    "commitAndPush": "Закомітити й надіслати",
+    "amendAndPush": "Виправити й надіслати",
+    "commitAndForcePush": "Закомітити й надіслати примусово (with lease)",
+    "amendAndForcePush": "Виправити й надіслати примусово (with lease)",
+    "pushOptions": "Параметри коміту й надсилання",
+    "shaCopied": "SHA скопійовано в буфер обміну",
+    "mergeCommit": "Merge-коміт",
+    "parents": "Батьки:"
+  },
+  "compare": {
+    "title": "Порівняння комітів",
+    "filesChanged": "{count} файл змінено | {count} файли змінено | {count} файлів змінено",
+    "hint": "Клацніть інший коміт з Shift, щоб порівняти",
+    "exit": "Вийти з режиму порівняння"
+  },
+  "fileHistory": {
+    "title": "Історія файлу"
+  },
+  "fileMenu": {
+    "viewHistory": "Переглянути історію файлу",
+    "revealInFinder": "Показати у Finder",
+    "copyPath": "Копіювати шлях",
+    "pathCopied": "Шлях скопійовано в буфер обміну",
+    "viewDiff": "Переглянути diff",
+    "restoreVersion": "Відновити файл із цієї версії",
+    "useOurs": "Взяти наше",
+    "useTheirs": "Взяти їхнє",
+    "markResolved": "Позначити розв'язаним",
+    "resolveConflict": "Розв'язати конфлікт",
+    "stage": "Додати зміни до індексу",
+    "unstage": "Прибрати зміни з індексу",
+    "discard": "Відхилити зміни",
+    "ignore": "Ігнорувати",
+    "ignoreFile": "Ігнорувати '{name}'",
+    "ignoreFolder": "Усі файли в '{folder}/'",
+    "ignoreExtension": "Усі файли з розширенням '{extension}'",
+    "stashFile": "Зберегти файл у stash",
+    "fileBlame": "Blame файлу",
+    "openFile": "Відкрити файл",
+    "createPatch": "Створити патч…",
+    "deleteFile": "Видалити файл",
+    "stageFile": "Додати файл до індексу",
+    "unstageFile": "Прибрати файл з індексу"
+  },
+  "view": {
+    "aria": "Перегляд списку файлів",
+    "path": "Шлях",
+    "tree": "Дерево"
+  },
+  "status": {
+    "modified": "Змінено",
+    "added": "Додано",
+    "deleted": "Видалено",
+    "renamed": "Перейменовано",
+    "conflicted": "Конфлікт",
+    "copied": "Скопійовано",
+    "ignored": "Ігноровано"
+  }
+}

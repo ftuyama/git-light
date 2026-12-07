@@ -94,7 +94,7 @@ const zoomMenuItems = computed<MenuItem[]>(() => [
           <span class="truncate">{{ repo.operationPhase ?? repo.operation }}</span>
           <Tooltip v-if="repo.canCancel" :label="$t('shell.statusBar.cancelOperation')" side="top">
             <button
-              class="app-no-drag focus-ring ml-1 shrink-0 rounded p-0.5 hover:bg-[var(--color-hover)]"
+              class="app-no-drag focus-ring ms-1 shrink-0 rounded p-0.5 hover:bg-[var(--color-hover)]"
               :aria-label="$t('shell.statusBar.cancelOperation')"
               @click="repo.cancelOperation()"
             >

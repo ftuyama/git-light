@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Interaktivní rebase",
+    "ariaLabel": "Interaktivní rebase",
+    "onto": "Rebase na",
+    "basePlaceholder": "HEAD~5, main nebo SHA commitu",
+    "load": "Načíst",
+    "commitsAfter": "{count} commit po {sha} | {count} commity po {sha} | {count} commitů po {sha}",
+    "warning": "Tímto přepíšete historii commitů. Přetažením změňte pořadí commitů, u každého řádku zvolte akci a poté rebase spusťte.",
+    "loading": "Načítání commitů…",
+    "empty": "Zadejte základní ref a načtěte commity pro sestavení plánu rebase.",
+    "start": "Spustit rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Přetažením změníte pořadí",
+    "messagePlaceholder": "Nová zpráva commitu"
+  },
+  "toast": {
+    "baseRequired": "Zadejte základní ref (např. HEAD~5 nebo větev)"
+  }
+}

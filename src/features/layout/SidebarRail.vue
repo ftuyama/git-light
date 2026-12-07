@@ -50,7 +50,7 @@ function openSection(key: SectionKey): void {
 <template>
   <div
     class="flex w-12 shrink-0 flex-col items-center gap-1 border-[var(--color-border)] bg-[var(--color-panel)] py-2"
-    :class="side === 'left' ? 'border-r' : 'border-l'"
+    :class="side === 'left' ? 'border-e' : 'border-s'"
   >
     <IconButton
       :icon="side === 'left' ? PanelLeftOpen : PanelRightOpen"

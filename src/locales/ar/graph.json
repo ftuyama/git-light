@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "الفرع / الوسم",
+    "graph": "الرسم",
+    "sha": "SHA",
+    "when": "الوقت"
+  },
+  "showColumns": "إظهار الأعمدة",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "الوقت",
+    "timeIndicators": "مؤشرات الوقت",
+    "mergeIndicators": "مؤشرات الدمج"
+  },
+  "empty": {
+    "title": "لا توجد التزامات بعد",
+    "body": "أنشئ أول التزام لك ليظهر السجل هنا."
+  },
+  "loadingMore": "جارٍ تحميل المزيد من الالتزامات…",
+  "commitRow": {
+    "hiddenRefs": "+{count} أخرى",
+    "mergeCommit": "التزام دمج"
+  },
+  "branchInput": {
+    "placeholder": "أدخل اسم الفرع"
+  },
+  "commitMenu": {
+    "checkout": "الخروج إلى الالتزام",
+    "createBranch": "إنشاء فرع هنا",
+    "mergeBranchIntoCurrent": "دمج {branch} في {current}",
+    "rebaseCurrentOntoBranch": "إعادة أساس {current} على {branch}",
+    "deleteBranch": "حذف {branch}",
+    "cherryPick": "Cherry Pick",
+    "revert": "التراجع عن الالتزام",
+    "mergeIntoCurrent": "الدمج في الحالي",
+    "merge": "دمج",
+    "squashMerge": "دمج بالضغط",
+    "rebaseFromHere": "إعادة الأساس من هنا",
+    "interactiveRebase": "إعادة أساس تفاعلية من هنا",
+    "resetToHere": "إعادة تعيين الفرع الحالي إلى هنا",
+    "resetSoft": "لين",
+    "resetMixed": "مختلط",
+    "resetHard": "صلب",
+    "copySha": "نسخ SHA",
+    "openOnGithub": "فتح على GitHub",
+    "hideAuthor": "إخفاء التزامات {name}"
+  },
+  "branchMenu": {
+    "checkout": "الخروج",
+    "checkoutLocal": "الخروج إلى فرع محلي",
+    "createBranch": "إنشاء فرع هنا",
+    "createWorktree": "إنشاء شجرة عمل من الفرع",
+    "mergeIntoCurrent": "الدمج في الحالي",
+    "rebaseCurrentOntoThis": "إعادة أساس الحالي على هذا",
+    "interactiveRebaseOntoThis": "إعادة أساس تفاعلية على هذا…",
+    "cherryPickTip": "Cherry-pick لالتزام الطرف",
+    "copyBranchName": "نسخ اسم الفرع",
+    "copyTipSha": "نسخ SHA لالتزام الطرف",
+    "copyCommitLink": "نسخ رابط الالتزام على GitHub",
+    "copyBranchLink": "نسخ رابط الفرع على GitHub",
+    "copy": "نسخ",
+    "compareWithCurrent": "المقارنة مع الفرع الحالي",
+    "setUpstream": "تعيين المنبع…",
+    "rename": "إعادة تسمية…",
+    "pin": "تثبيت في المفضلة",
+    "unpin": "إلغاء التثبيت من المفضلة",
+    "createTag": "إنشاء وسم هنا…",
+    "deleteRemote": "حذف الفرع البعيد",
+    "delete": "حذف الفرع"
+  },
+  "stashMenu": {
+    "apply": "تطبيق الستاش",
+    "pop": "استخراج الستاش",
+    "delete": "حذف الستاش",
+    "editMessage": "تعديل رسالة الستاش"
+  },
+  "stashRow": {
+    "wipOn": "WIP على {branch}",
+    "wip": "WIP",
+    "unknownBase": "أساس غير معروف",
+    "hint": "الأساس {sha} · خارج العرض",
+    "hintWithSubject": "الأساس {sha} · {subject} · خارج العرض",
+    "title": "أُنشئ الستاش فوق {base}. هذا الالتزام ليس ضمن النافذة المحمّلة (حمّل المزيد من الالتزامات) أو أُعيدت كتابته بواسطة amend/rebase — في هذه الحالة طبّق الستاش يدويًا على الالتزام اللاحق.",
+    "titleWithSubject": "أُنشئ الستاش فوق {base}، “{subject}”. هذا الالتزام ليس ضمن النافذة المحمّلة (حمّل المزيد من الالتزامات) أو أُعيدت كتابته بواسطة amend/rebase — في هذه الحالة طبّق الستاش يدويًا على الالتزام اللاحق.",
+    "boxTitleNoBase": "ستاش (أساس غير معروف)",
+    "boxTitle": "ستاش فوق {sha}",
+    "boxTitleOutsideView": "ستاش فوق {sha} — خارج العرض المحمّل",
+    "boxTitleOutsideViewWithSubject": "ستاش فوق {sha} “{subject}” — خارج العرض المحمّل"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "رسالة الالتزام",
+    "status": {
+      "modified": "معدَّل",
+      "added": "مضاف",
+      "deleted": "محذوف",
+      "renamed": "أُعيدت تسميته",
+      "copied": "منسوخ",
+      "conflicted": "متعارض",
+      "ignored": "متجاهَل"
+    }
+  },
+  "toast": {
+    "copiedSha": "تم نسخ SHA إلى الحافظة",
+    "openingOnGithub": "جارٍ فتح الالتزام على GitHub",
+    "noGithubRemote": "لا يوجد مستودع بعيد على GitHub مهيّأ لهذا المستودع",
+    "clipboardUnavailable": "الحافظة غير متاحة",
+    "copyFailed": "تعذّر النسخ إلى الحافظة",
+    "copied": "تم نسخ {target}"
+  },
+  "copyTarget": {
+    "branchName": "اسم الفرع",
+    "commitSha": "SHA الالتزام",
+    "link": "الرابط"
+  },
+  "timeMarkers": {
+    "hour1": "قبل ساعة",
+    "hours2": "قبل ساعتين",
+    "hours6": "قبل 6 ساعات",
+    "day1": "قبل يوم",
+    "days2": "قبل يومين",
+    "week1": "قبل أسبوع",
+    "weeks2": "قبل أسبوعين",
+    "month1": "قبل شهر",
+    "months2": "قبل شهرين",
+    "months3": "قبل 3 أشهر",
+    "months6": "قبل 6 أشهر",
+    "year1": "قبل سنة",
+    "years2": "قبل سنتين",
+    "years5": "قبل 5 سنوات"
+  },
+  "conflictBanner": {
+    "merge": "وُجد تعارض في ملف عند محاولة الدمج في {target}",
+    "rebase": "وُجد تعارض في ملف أثناء إعادة الأساس",
+    "cherryPick": "وُجد تعارض في ملف عند محاولة cherry-pick على {target}",
+    "revert": "وُجد تعارض في ملف عند محاولة التراجع عن التغييرات على {target}"
+  },
+  "viewMenu": {
+    "title": "خيارات العرض",
+    "heading": "عرض الالتزامات",
+    "onlyMyWork": "عملي فقط",
+    "hiddenAuthors": "إخفاء التزامات مؤلفين",
+    "noAuthors": "لا يوجد مؤلفون في العرض",
+    "clearHiddenAuthors": "إظهار كل المؤلفين",
+    "resetFilters": "إعادة ضبط مرشحات العرض",
+    "showHiddenBranches": "إظهار الفروع المخفية ({count})"
+  },
+  "emptyFiltered": {
+    "title": "لا توجد التزامات تطابق مرشحات العرض",
+    "body": "مرشحاتك تخفي كل الالتزامات المحمّلة. أعد ضبطها لرؤية السجل مجددًا.",
+    "reset": "إعادة ضبط مرشحات العرض"
+  }
+}

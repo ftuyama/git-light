@@ -18,8 +18,8 @@ const emit = defineEmits<{ resize: [deltaX: number] }>()
     class="relative flex items-center truncate px-2"
     :class="[
       grow ? 'min-w-0 flex-auto' : 'shrink-0',
-      align === 'right' ? 'justify-end text-right' : '',
-      grow && align === 'right' ? 'pr-10' : '',
+      align === 'right' ? 'justify-end text-end' : '',
+      grow && align === 'right' ? 'pe-10' : '',
     ]"
     :style="width != null ? { width: `${width}px` } : undefined"
   >

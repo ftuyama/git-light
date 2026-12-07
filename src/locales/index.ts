@@ -3,6 +3,7 @@ import { isTauri } from '@/lib/backend'
 import {
   DEFAULT_LOCALE,
   detectBrowserLocale,
+  isRtlLocale,
   normalizeLocale,
   registerLocaleApplier,
   type AppLocale,
@@ -217,6 +218,90 @@ import viSettings from './vi/settings.json'
 import viShell from './vi/shell.json'
 import viShortcuts from './vi/shortcuts.json'
 import viWorkingTree from './vi/workingTree.json'
+
+import zhTWBranches from './zh-TW/branches.json'
+import zhTWCommon from './zh-TW/common.json'
+import zhTWConflicts from './zh-TW/conflicts.json'
+import zhTWDiff from './zh-TW/diff.json'
+import zhTWErrors from './zh-TW/errors.json'
+import zhTWGraph from './zh-TW/graph.json'
+import zhTWMenu from './zh-TW/menu.json'
+import zhTWPalette from './zh-TW/palette.json'
+import zhTWRebase from './zh-TW/rebase.json'
+import zhTWSettings from './zh-TW/settings.json'
+import zhTWShell from './zh-TW/shell.json'
+import zhTWShortcuts from './zh-TW/shortcuts.json'
+import zhTWWorkingTree from './zh-TW/workingTree.json'
+
+import ukBranches from './uk/branches.json'
+import ukCommon from './uk/common.json'
+import ukConflicts from './uk/conflicts.json'
+import ukDiff from './uk/diff.json'
+import ukErrors from './uk/errors.json'
+import ukGraph from './uk/graph.json'
+import ukMenu from './uk/menu.json'
+import ukPalette from './uk/palette.json'
+import ukRebase from './uk/rebase.json'
+import ukSettings from './uk/settings.json'
+import ukShell from './uk/shell.json'
+import ukShortcuts from './uk/shortcuts.json'
+import ukWorkingTree from './uk/workingTree.json'
+
+import csBranches from './cs/branches.json'
+import csCommon from './cs/common.json'
+import csConflicts from './cs/conflicts.json'
+import csDiff from './cs/diff.json'
+import csErrors from './cs/errors.json'
+import csGraph from './cs/graph.json'
+import csMenu from './cs/menu.json'
+import csPalette from './cs/palette.json'
+import csRebase from './cs/rebase.json'
+import csSettings from './cs/settings.json'
+import csShell from './cs/shell.json'
+import csShortcuts from './cs/shortcuts.json'
+import csWorkingTree from './cs/workingTree.json'
+
+import svBranches from './sv/branches.json'
+import svCommon from './sv/common.json'
+import svConflicts from './sv/conflicts.json'
+import svDiff from './sv/diff.json'
+import svErrors from './sv/errors.json'
+import svGraph from './sv/graph.json'
+import svMenu from './sv/menu.json'
+import svPalette from './sv/palette.json'
+import svRebase from './sv/rebase.json'
+import svSettings from './sv/settings.json'
+import svShell from './sv/shell.json'
+import svShortcuts from './sv/shortcuts.json'
+import svWorkingTree from './sv/workingTree.json'
+
+import arBranches from './ar/branches.json'
+import arCommon from './ar/common.json'
+import arConflicts from './ar/conflicts.json'
+import arDiff from './ar/diff.json'
+import arErrors from './ar/errors.json'
+import arGraph from './ar/graph.json'
+import arMenu from './ar/menu.json'
+import arPalette from './ar/palette.json'
+import arRebase from './ar/rebase.json'
+import arSettings from './ar/settings.json'
+import arShell from './ar/shell.json'
+import arShortcuts from './ar/shortcuts.json'
+import arWorkingTree from './ar/workingTree.json'
+
+import hiBranches from './hi/branches.json'
+import hiCommon from './hi/common.json'
+import hiConflicts from './hi/conflicts.json'
+import hiDiff from './hi/diff.json'
+import hiErrors from './hi/errors.json'
+import hiGraph from './hi/graph.json'
+import hiMenu from './hi/menu.json'
+import hiPalette from './hi/palette.json'
+import hiRebase from './hi/rebase.json'
+import hiSettings from './hi/settings.json'
+import hiShell from './hi/shell.json'
+import hiShortcuts from './hi/shortcuts.json'
+import hiWorkingTree from './hi/workingTree.json'
 
 /**
  * Catalogs are split by feature domain so a change to the commit graph never
@@ -450,7 +535,123 @@ const messages = {
     shortcuts: viShortcuts,
     errors: viErrors,
   },
+  'zh-TW': {
+    common: zhTWCommon,
+    shell: zhTWShell,
+    graph: zhTWGraph,
+    branches: zhTWBranches,
+    workingTree: zhTWWorkingTree,
+    diff: zhTWDiff,
+    conflicts: zhTWConflicts,
+    rebase: zhTWRebase,
+    palette: zhTWPalette,
+    settings: zhTWSettings,
+    menu: zhTWMenu,
+    shortcuts: zhTWShortcuts,
+    errors: zhTWErrors,
+  },
+  uk: {
+    common: ukCommon,
+    shell: ukShell,
+    graph: ukGraph,
+    branches: ukBranches,
+    workingTree: ukWorkingTree,
+    diff: ukDiff,
+    conflicts: ukConflicts,
+    rebase: ukRebase,
+    palette: ukPalette,
+    settings: ukSettings,
+    menu: ukMenu,
+    shortcuts: ukShortcuts,
+    errors: ukErrors,
+  },
+  cs: {
+    common: csCommon,
+    shell: csShell,
+    graph: csGraph,
+    branches: csBranches,
+    workingTree: csWorkingTree,
+    diff: csDiff,
+    conflicts: csConflicts,
+    rebase: csRebase,
+    palette: csPalette,
+    settings: csSettings,
+    menu: csMenu,
+    shortcuts: csShortcuts,
+    errors: csErrors,
+  },
+  sv: {
+    common: svCommon,
+    shell: svShell,
+    graph: svGraph,
+    branches: svBranches,
+    workingTree: svWorkingTree,
+    diff: svDiff,
+    conflicts: svConflicts,
+    rebase: svRebase,
+    palette: svPalette,
+    settings: svSettings,
+    menu: svMenu,
+    shortcuts: svShortcuts,
+    errors: svErrors,
+  },
+  ar: {
+    common: arCommon,
+    shell: arShell,
+    graph: arGraph,
+    branches: arBranches,
+    workingTree: arWorkingTree,
+    diff: arDiff,
+    conflicts: arConflicts,
+    rebase: arRebase,
+    palette: arPalette,
+    settings: arSettings,
+    menu: arMenu,
+    shortcuts: arShortcuts,
+    errors: arErrors,
+  },
+  hi: {
+    common: hiCommon,
+    shell: hiShell,
+    graph: hiGraph,
+    branches: hiBranches,
+    workingTree: hiWorkingTree,
+    diff: hiDiff,
+    conflicts: hiConflicts,
+    rebase: hiRebase,
+    palette: hiPalette,
+    settings: hiSettings,
+    menu: hiMenu,
+    shortcuts: hiShortcuts,
+    errors: hiErrors,
+  },
 }
+
+/**
+ * Plural category order per locale, matching the forms used in its catalogs.
+ * vue-i18n has no built-in CLDR rules, so locales whose form count differs from
+ * the default English pair declare one here.
+ */
+const PLURAL_CATEGORY_ORDER: Record<string, string[]> = {
+  ar: ['zero', 'one', 'two', 'few', 'many', 'other'],
+  uk: ['one', 'few', 'many'],
+  cs: ['one', 'few', 'other'],
+  hi: ['one', 'other'],
+}
+
+const pluralRules: Record<string, (choice: number, choicesLength: number) => number> =
+  Object.fromEntries(
+    Object.entries(PLURAL_CATEGORY_ORDER).map(([locale, order]) => {
+      const rules = new Intl.PluralRules(locale)
+      return [
+        locale,
+        (choice: number) => {
+          const index = order.indexOf(rules.select(choice))
+          return index === -1 ? order.length - 1 : index
+        },
+      ]
+    }),
+  )
 
 export const i18n = createI18n({
   legacy: false,
@@ -458,6 +659,7 @@ export const i18n = createI18n({
   locale: DEFAULT_LOCALE,
   fallbackLocale: DEFAULT_LOCALE,
   messages,
+  pluralRules,
   missingWarn: import.meta.env.DEV,
   fallbackWarn: false,
 })
@@ -478,7 +680,10 @@ export function translate(
 
 function activate(locale: AppLocale): void {
   i18n.global.locale.value = locale
-  if (typeof document !== 'undefined') document.documentElement.lang = locale
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = locale
+    document.documentElement.dir = isRtlLocale(locale) ? 'rtl' : 'ltr'
+  }
 }
 
 // `applyLocale()` from `@/lib/locales` is what the store calls; this makes it

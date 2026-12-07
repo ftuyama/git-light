@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Інтерактивний rebase",
+    "ariaLabel": "Інтерактивний rebase",
+    "onto": "Перебазувати на",
+    "basePlaceholder": "HEAD~5, main або SHA коміту",
+    "load": "Завантажити",
+    "commitsAfter": "{count} коміт після {sha} | {count} коміти після {sha} | {count} комітів після {sha}",
+    "warning": "Це переписує історію комітів. Змінюйте порядок комітів перетягуванням, виберіть дію для кожного рядка, а потім почніть rebase.",
+    "loading": "Завантаження комітів…",
+    "empty": "Введіть базовий ref і завантажте коміти, щоб скласти план rebase.",
+    "start": "Почати rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Перетягніть, щоб змінити порядок",
+    "messagePlaceholder": "Нове повідомлення коміту"
+  },
+  "toast": {
+    "baseRequired": "Введіть базовий ref (наприклад, HEAD~5 або гілку)"
+  }
+}

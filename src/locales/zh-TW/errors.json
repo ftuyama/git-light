@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "此操作產生了需要解決的合併衝突。",
+  "Authentication": "驗證失敗。請檢查你的 SSH 金鑰或憑證管理員。",
+  "RepositoryNotFound": "找不到此儲存庫。",
+  "NotARepository": "此資料夾不是 Git 儲存庫。",
+  "BareRepository": "不支援裸儲存庫。",
+  "DetachedHead": "HEAD 處於分離狀態。",
+  "RemoteRejected": "遠端拒絕了推送。",
+  "NothingToCommit": "沒有已暫存的變更可供提交。",
+  "Network": "連線至遠端時發生網路錯誤。",
+  "DirtyWorktree": "你有未提交的變更，這些變更會被覆寫。",
+  "Cancelled": "此操作已取消。",
+  "Unknown": "發生未預期的 Git 錯誤。"
+}

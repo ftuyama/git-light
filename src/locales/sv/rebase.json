@@ -1,0 +1,29 @@
+{
+  "dialog": {
+    "title": "Interaktiv rebase",
+    "ariaLabel": "Interaktiv rebase",
+    "onto": "Rebasa ovanpå",
+    "basePlaceholder": "HEAD~5, main eller commit-SHA",
+    "load": "Läs in",
+    "commitsAfter": "{count} commit efter {sha} | {count} commits efter {sha}",
+    "warning": "Det här skriver om commit-historiken. Ändra ordning genom att dra, välj en åtgärd för varje rad och starta sedan rebasen.",
+    "loading": "Läser in commits…",
+    "empty": "Ange en basref och läs in commits för att bygga din rebase-plan.",
+    "start": "Starta rebase"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Dra för att ändra ordning",
+    "messagePlaceholder": "Nytt commitmeddelande"
+  },
+  "toast": {
+    "baseRequired": "Ange en basref (t.ex. HEAD~5 eller en gren)"
+  }
+}

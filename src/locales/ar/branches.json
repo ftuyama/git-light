@@ -1,0 +1,74 @@
+{
+  "sidebar": {
+    "hide": "إخفاء الشريط الجانبي الأيسر",
+    "searchPlaceholder": "ابحث في الفروع",
+    "noMatches": "لا توجد فروع تطابق “{query}”",
+    "allHidden": "كل اللوحات مخفية — انقر بالزر الأيمن لإظهار اللوحات"
+  },
+  "row": {
+    "dragHint": "اسحب إلى فرع آخر للدمج أو إعادة الأساس",
+    "actions": "إجراءات الفرع",
+    "pin": "تثبيت الفرع",
+    "unpin": "إلغاء تثبيت الفرع",
+    "hide": "إخفاء الفرع من الرسم",
+    "show": "إظهار الفرع في الرسم"
+  },
+  "menu": {
+    "checkout": "الخروج",
+    "checkoutLocal": "الخروج إلى فرع محلي",
+    "deleteRemote": "حذف الفرع البعيد",
+    "createHere": "إنشاء فرع هنا",
+    "setUpstream": "تعيين المنبع",
+    "compareWithCurrent": "المقارنة مع الفرع الحالي",
+    "pin": "تثبيت في المفضلة",
+    "unpin": "إلغاء التثبيت",
+    "deleteInFolder": "حذف {count} فرع في المجلد \"{folder}\" | حذف {count} فرع واحد في المجلد \"{folder}\" | حذف {count} فرعان في المجلد \"{folder}\" | حذف {count} فروع في المجلد \"{folder}\" | حذف {count} فرعًا في المجلد \"{folder}\" | حذف {count} فرع في المجلد \"{folder}\"",
+    "noneToDelete": "لا توجد فروع لحذفها"
+  },
+  "tags": {
+    "checkout": "الخروج إلى الوسم",
+    "deleteTag": "حذف الوسم",
+    "create": "إنشاء وسم"
+  },
+  "stashes": {
+    "pop": "استخراج",
+    "drop": "إسقاط",
+    "summary": "على {branch} · {count} ملف | على {branch} · {count} ملف واحد | على {branch} · {count} ملفان | على {branch} · {count} ملفات | على {branch} · {count} ملفًا | على {branch} · {count} ملف"
+  },
+  "worktrees": {
+    "reveal": "إظهار في Finder",
+    "remove": "إزالة شجرة العمل",
+    "add": "إضافة شجرة عمل"
+  },
+  "favorites": {
+    "empty": "ثبّت الفروع لتظهر هنا"
+  },
+  "integrate": {
+    "title": "دمج الفروع",
+    "description": "اختر كيفية دمج {source} مع {target}.",
+    "mergeTitle": "الدمج في الهدف",
+    "mergeDescription": "دمج {source} في {target}",
+    "mergeStrategy": "استراتيجية الدمج",
+    "merge": "الدمج بالاستراتيجية المحددة",
+    "rebaseTitle": "إعادة الأساس على الهدف",
+    "rebaseDescription": "إعادة أساس {source} على {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "الافتراضي",
+      "description": "التقدّم السريع عند الإمكان، وإلا يُنشأ التزام دمج"
+    },
+    "ffOnly": {
+      "label": "التقدّم السريع فقط",
+      "description": "رفض الدمج ما لم يكن التقدّم السريع ممكنًا"
+    },
+    "noFf": {
+      "label": "بدون تقدّم سريع",
+      "description": "إنشاء التزام دمج دائمًا"
+    },
+    "squash": {
+      "label": "ضغط",
+      "description": "ضغط كل الالتزامات من الفرع المصدر في التزام واحد"
+    }
+  }
+}

@@ -97,7 +97,7 @@ const menu = computed<MenuItem[]>(() => [
 
 <template>
   <ContextMenu :items="menu">
-    <div class="relative flex h-full items-center pr-3 pl-3 text-[13px]">
+    <div class="relative flex h-full items-center pe-3 ps-3 text-[13px]">
       <!-- Refs column stays empty: no branch/tag/stash badge. -->
       <div
         class="relative z-20 flex min-w-0 items-center gap-1 px-2"
@@ -161,7 +161,7 @@ const menu = computed<MenuItem[]>(() => [
       </span>
       <span
         v-if="ui.isColumnVisible('when')"
-        class="relative truncate px-2 text-right text-[11px] text-[var(--color-fg-subtle)]"
+        class="relative truncate px-2 text-end text-[11px] text-[var(--color-fg-subtle)]"
         :class="fillColumn === 'when' ? 'min-w-0 flex-auto' : 'shrink-0'"
         :style="{ width: `${columnWidths.when}px` }"
       >

@@ -1,0 +1,152 @@
+{
+  "columns": {
+    "refs": "分支 / 標籤",
+    "graph": "提交圖",
+    "sha": "SHA",
+    "when": "時間"
+  },
+  "showColumns": "顯示欄位",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "時間",
+    "timeIndicators": "時間指標",
+    "mergeIndicators": "合併指標"
+  },
+  "empty": {
+    "title": "尚無提交",
+    "body": "建立第一個提交後，歷史記錄就會顯示在這裡。"
+  },
+  "loadingMore": "正在載入更多提交…",
+  "commitRow": {
+    "hiddenRefs": "還有 {count} 個",
+    "mergeCommit": "合併提交"
+  },
+  "branchInput": {
+    "placeholder": "輸入分支名稱"
+  },
+  "commitMenu": {
+    "checkout": "簽出提交",
+    "createBranch": "在此建立分支",
+    "mergeBranchIntoCurrent": "將 {branch} 合併至 {current}",
+    "rebaseCurrentOntoBranch": "將 {current} 變基至 {branch}",
+    "deleteBranch": "刪除 {branch}",
+    "cherryPick": "揀選",
+    "revert": "還原提交",
+    "mergeIntoCurrent": "合併至目前分支",
+    "merge": "合併",
+    "squashMerge": "壓縮合併",
+    "rebaseFromHere": "從此處變基",
+    "interactiveRebase": "從此處互動式變基",
+    "resetToHere": "將目前分支重設至此",
+    "resetSoft": "軟重設",
+    "resetMixed": "混合重設",
+    "resetHard": "強制重設",
+    "copySha": "複製 SHA",
+    "openOnGithub": "在 GitHub 上開啟",
+    "hideAuthor": "隱藏 {name} 的提交"
+  },
+  "branchMenu": {
+    "checkout": "簽出",
+    "checkoutLocal": "簽出本機分支",
+    "createBranch": "在此建立分支",
+    "createWorktree": "從分支建立工作樹",
+    "mergeIntoCurrent": "合併至目前分支",
+    "rebaseCurrentOntoThis": "將目前分支變基至此",
+    "interactiveRebaseOntoThis": "互動式變基至此…",
+    "cherryPickTip": "揀選頂端提交",
+    "copyBranchName": "複製分支名稱",
+    "copyTipSha": "複製頂端提交 SHA",
+    "copyCommitLink": "複製 GitHub 上的提交連結",
+    "copyBranchLink": "複製 GitHub 上的分支連結",
+    "copy": "複製",
+    "compareWithCurrent": "與目前分支比較",
+    "setUpstream": "設定上游…",
+    "rename": "重新命名…",
+    "pin": "釘選至我的最愛",
+    "unpin": "從我的最愛取消釘選",
+    "createTag": "在此建立標籤…",
+    "deleteRemote": "刪除遠端分支",
+    "delete": "刪除分支"
+  },
+  "stashMenu": {
+    "apply": "套用貯藏",
+    "pop": "彈出貯藏",
+    "delete": "刪除貯藏",
+    "editMessage": "編輯貯藏訊息"
+  },
+  "stashRow": {
+    "wipOn": "在 {branch} 上的 WIP",
+    "wip": "WIP",
+    "unknownBase": "未知基底",
+    "hint": "基底 {sha} · 檢視範圍之外",
+    "hintWithSubject": "基底 {sha} · {subject} · 檢視範圍之外",
+    "title": "貯藏建立於 {base}。此提交不在已載入的範圍內（請載入更多提交），或已被 amend/rebase 改寫 — 若是後者，請在後繼提交上手動套用此貯藏。",
+    "titleWithSubject": "貯藏建立於 {base}「{subject}」。此提交不在已載入的範圍內（請載入更多提交），或已被 amend/rebase 改寫 — 若是後者，請在後繼提交上手動套用此貯藏。",
+    "boxTitleNoBase": "貯藏（未知基底）",
+    "boxTitle": "貯藏建立於 {sha}",
+    "boxTitleOutsideView": "貯藏建立於 {sha} — 在已載入的檢視範圍之外",
+    "boxTitleOutsideViewWithSubject": "貯藏建立於 {sha}「{subject}」— 在已載入的檢視範圍之外"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "提交訊息",
+    "status": {
+      "modified": "已修改",
+      "added": "已新增",
+      "deleted": "已刪除",
+      "renamed": "已重新命名",
+      "copied": "已複製",
+      "conflicted": "有衝突",
+      "ignored": "已忽略"
+    }
+  },
+  "toast": {
+    "copiedSha": "已將 SHA 複製到剪貼簿",
+    "openingOnGithub": "正在 GitHub 上開啟提交",
+    "noGithubRemote": "此儲存庫未設定 GitHub 遠端",
+    "clipboardUnavailable": "剪貼簿無法使用",
+    "copyFailed": "無法複製到剪貼簿",
+    "copied": "已複製{target}"
+  },
+  "copyTarget": {
+    "branchName": "分支名稱",
+    "commitSha": "提交 SHA",
+    "link": "連結"
+  },
+  "timeMarkers": {
+    "hour1": "1 小時前",
+    "hours2": "2 小時前",
+    "hours6": "6 小時前",
+    "day1": "1 天前",
+    "days2": "2 天前",
+    "week1": "1 週前",
+    "weeks2": "2 週前",
+    "month1": "1 個月前",
+    "months2": "2 個月前",
+    "months3": "3 個月前",
+    "months6": "6 個月前",
+    "year1": "1 年前",
+    "years2": "2 年前",
+    "years5": "5 年前"
+  },
+  "conflictBanner": {
+    "merge": "嘗試合併至 {target} 時發現檔案衝突",
+    "rebase": "變基時發現檔案衝突",
+    "cherryPick": "嘗試揀選至 {target} 時發現檔案衝突",
+    "revert": "嘗試在 {target} 上還原變更時發現檔案衝突"
+  },
+  "viewMenu": {
+    "title": "檢視選項",
+    "heading": "提交檢視",
+    "onlyMyWork": "僅我的工作",
+    "hiddenAuthors": "隱藏作者的提交",
+    "noAuthors": "檢視中沒有作者",
+    "clearHiddenAuthors": "顯示所有作者",
+    "resetFilters": "重設檢視篩選條件",
+    "showHiddenBranches": "顯示隱藏的分支（{count}）"
+  },
+  "emptyFiltered": {
+    "title": "沒有提交符合檢視篩選條件",
+    "body": "你的篩選條件隱藏了所有已載入的提交。重設篩選條件即可再次看到歷史記錄。",
+    "reset": "重設檢視篩選條件"
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "button": "Inställningar",
+  "dialog": {
+    "title": "Inställningar",
+    "close": "Stäng inställningar"
+  },
+  "categories": {
+    "general": "Allmänt",
+    "appearance": "Utseende",
+    "interface": "Gränssnitt",
+    "language": "Språk",
+    "views": "Vyer",
+    "commitGraph": "Commitgraf",
+    "sidebar": "Sidopanel",
+    "repository": "Repositorium",
+    "changes": "Ändringar",
+    "commits": "Commits",
+    "sync": "Synkronisering",
+    "application": "Program",
+    "privacy": "Integritet",
+    "shortcuts": "Kortkommandon",
+    "credits": "Tack till"
+  },
+  "appearance": {
+    "theme": "Färgtema",
+    "themeDescription": "Välj en färgpalett för programmets gränssnitt.",
+    "typography": "Typografi"
+  },
+  "interfaceMode": {
+    "title": "Gränssnittsläge",
+    "description": "Enkelt läge döljer avancerade åtgärder som stash, rebase och terminal. Avancerat visar allt.",
+    "basic": "Enkelt",
+    "basicDescription": "Endast nödvändiga Git-åtgärder. Döljer stash, rebase, cherry-pick, taggar med mera.",
+    "advanced": "Avancerat",
+    "advancedDescription": "Full verktygsrad, sidopanelssektioner och commitåtgärder."
+  },
+  "fontSize": {
+    "title": "Textstorlek",
+    "description": "Öka eller minska text och gränssnittselement i hela appen."
+  },
+  "language": {
+    "title": "Språk",
+    "description": "Språk för appens gränssnitt.",
+    "system": "System",
+    "systemDescription": "Följ operativsystemets språk. För närvarande {language}."
+  },
+  "avatars": {
+    "title": "Avatarer",
+    "authorAvatars": "Författaravatarer",
+    "authorAvatarsDescription": "Läs in GitHub- och Gravatar-bilder för commitförfattare. Stäng av för att endast visa initialer och inte skicka några avatarförfrågningar.",
+    "clearCache": "Rensa avatarcachen",
+    "clearCacheDescription": "Glöm cachade GitHub-inloggningar och misslyckade uppslagningar och lös sedan avatarer igen.",
+    "clear": "Rensa",
+    "cleared": "Rensat"
+  },
+  "privacy": {
+    "description": "Styr fjärrbilder och data som cachas för commitförfattare."
+  },
+  "layout": {
+    "panels": "Paneler",
+    "showLeftSidebar": "Visa vänster sidopanel",
+    "showLeftSidebarDescription": "Visa grensidopanelen till vänster.",
+    "showRightPanel": "Visa höger panel",
+    "showRightPanelDescription": "Visa arbetskopian och diffpanelen till höger.",
+    "reset": "Återställ",
+    "resetDescription": "Återställ panelstorlekarna till standard och expandera båda sidopanelerna.",
+    "resetAction": "Återställ panelayouten"
+  },
+  "statusBar": {
+    "title": "Statusrad",
+    "description": "Välj vilka objekt som visas i statusraden längst ned.",
+    "version": "Appversion",
+    "versionDescription": "Visa appversionen längst till vänster.",
+    "zoom": "Zoomkontroll",
+    "zoomDescription": "Visa väljaren för commitgrafens zoom.",
+    "commits": "Antal commits",
+    "commitsDescription": "Visa hur många commits som är inlästa i grafen.",
+    "output": "Utdataväxlare",
+    "outputDescription": "Visa knappen som öppnar panelen för Git-utdata.",
+    "stagedChanged": "Stagade och ändrade filer",
+    "stagedChangedDescription": "Visa antalet stagade och ändrade filer."
+  },
+  "changes": {
+    "description": "Styr hur ändrade filer listas i arbetskopian och commitpanelerna.",
+    "fileList": "Fillista",
+    "treeView": "Trädvy",
+    "treeViewDescription": "Gruppera ändrade filer i en ihopfällbar mapphierarki."
+  },
+  "commits": {
+    "description": "Standardalternativ som tillämpas på nya commits.",
+    "options": "Commit-alternativ",
+    "signOff": "Signera commit (sign-off)",
+    "signOffDescription": "Lägg till en Signed-off-by-rad i commitmeddelanden (--signoff).",
+    "sign": "Signera commit (GPG/SSH)",
+    "signDescription": "Signera med GPG/SSH-nyckel (-S). Kräver user.signingkey i git-konfigurationen."
+  },
+  "commitGraph": {
+    "description": "Styr vilka commits som visas i grafen och vilka kolumner som visas.",
+    "history": "Historik",
+    "showAllBranches": "Visa alla grenar",
+    "showAllBranchesDescription": "Visa commits från alla grenar, inte bara den utcheckade grenen.",
+    "recentCommits": "Senaste commits att läsa in",
+    "recentCommitsSummary": "Maximalt antal commits som hämtas för grafen.",
+    "recentCommitsDescription": "Maximalt antal commits som hämtas för grafen. Minst {min}; {recommended} rekommenderas.",
+    "columns": "Kolumner",
+    "columnsDescription": "Välj vilka valfria kolumner som visas i grafens rader.",
+    "indicators": "Indikatorer",
+    "timeIndicators": "Tidsindikatorer",
+    "timeIndicatorsDescription": "Visa avdelare som “för en vecka sedan” mellan commits i grafen.",
+    "mergeIndicators": "Sammanslagningsindikatorer",
+    "mergeIndicatorsDescription": "Markera sammanslagningscommits med en sammanslagningsikon i kolumnen för commitmeddelande.",
+    "columnWidths": "Kolumnbredder",
+    "resetWidths": "Återställ bredder",
+    "columnWidthsDescription": "Exakta pixelbredder, eller dra i kolumnkanterna i grafens rubrik.",
+    "filters": "Filter",
+    "onlyMyWork": "Endast mitt arbete",
+    "onlyMyWorkDescription": "Visa alla dina commits plus main/qa:s förstaförälderhistorik som kontext. Andras sidogrenar förblir dolda. Matchar e-postadressen i git user.email.",
+    "hiddenAuthors": "Dolda författare",
+    "hiddenAuthorsDescription": "Commits från dessa författare döljs i grafen. Dölj fler via en commits högerklicksmeny.",
+    "noLoadedAuthors": "Inga författare inlästa ännu. Öppna ett repositorium för att se dem.",
+    "clearHiddenAuthors": "Visa alla författare"
+  },
+  "columnDescriptions": {
+    "author": "Visa commitförfattarens avatar och namn i varje rad.",
+    "sha": "Visa den förkortade commit-hashen i varje rad.",
+    "when": "Visa hur länge sedan varje commit gjordes."
+  },
+  "sidebar": {
+    "description": "Välj hur varje sektion i grensidopanelen visas: expanderad, ihopfälld till sin rubrik eller helt dold.",
+    "sections": "Sektioner"
+  },
+  "sectionDescriptions": {
+    "favorites": "Fästa grenar som visas högst upp i sidopanelen.",
+    "localBranches": "Lista över lokala grenar och gren grupper.",
+    "remoteBranches": "Fjärrspårande grenar grupperade per fjärrkälla.",
+    "tags": "Annoterade och lätta taggar i repositoriet.",
+    "stashes": "Sparade stasher med meddelande och grenkontext.",
+    "worktrees": "Länkade worktrees och deras utcheckningssökvägar."
+  },
+  "sync": {
+    "description": "Håll fjärrspårande grenar uppdaterade utan att lämna appen.",
+    "backgroundFetch": "Bakgrundshämtning",
+    "autoFetchInterval": "Intervall för automatisk hämtning",
+    "autoFetchIntervalDescription": "Hämta tyst från alla fjärrkällor enligt schema. Ingen banner, ingen avisering — grafen uppdateras bara."
+  },
+  "intervals": {
+    "disabled": "Inaktiverat",
+    "everyMinute": "Varje minut",
+    "every5Minutes": "Var 5:e minut",
+    "every10Minutes": "Var 10:e minut",
+    "every30Minutes": "Var 30:e minut",
+    "everyHour": "Varje timme",
+    "every2Hours": "Varannan timme"
+  },
+  "credits": {
+    "version": "Version {version}",
+    "description": "Gratis Git-klient för skrivbordet med öppen källkod (Tauri 2, Vue 3, TypeScript, Rust) — ett grafförst-alternativ till GitKraken med commitgraf, grenar, staging och riktiga lokala Git-åtgärder.",
+    "builtBy": "Skapad av",
+    "license": "{license}-licens",
+    "website": "Webbplats",
+    "sourceCode": "Källkod",
+    "sponsor": "Stötta på Ko-fi",
+    "links": "Länkar",
+    "openSource": "Öppen källkod",
+    "openSourceDescription": "Git Light är möjligt tack vare dessa projekt och deras bidragsgivare."
+  },
+  "columns": {
+    "author": "Författare",
+    "sha": "SHA",
+    "when": "När"
+  },
+  "columnWidths": {
+    "refs": "Gren / tagg",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Författare",
+    "sha": "SHA",
+    "when": "När",
+    "ariaLabel": "Bredd för kolumnen {name}",
+    "hidden": "{range} · dold"
+  },
+  "sections": {
+    "favorites": "Favoriter",
+    "localBranches": "Lokala",
+    "remoteBranches": "Fjärr",
+    "tags": "Taggar",
+    "stashes": "Stasher",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Expanderad",
+    "collapsed": "Ihopfälld",
+    "hidden": "Dold"
+  },
+  "themes": {
+    "default": {
+      "label": "Standard",
+      "description": "Mörk palett med blå accenter."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klassiskt Dracula-tema med lila och rosa accenter."
+    },
+    "light": {
+      "label": "Ljus",
+      "description": "Ren ljus palett inspirerad av GitHub och VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Mörk, varm träkolspalett inspirerad av claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Mörkblå Tokyo Night-palett med livfulla blå och lila accenter."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Sval arktisk blågrå palett med frostaccenter."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Varm retro-palett med djärv gul och jordnära toner."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Dämpad midnatts-palett med mjuka rosa och iris-accenter."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Den välbekanta Atom One Dark-paletten med blå accent."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Lågkontrastig varm ljus palett från Solarized."
+    },
+    "custom": {
+      "label": "Anpassad",
+      "description": "Välj dina egna basfärger så härleds resten automatiskt."
+    },
+    "system": {
+      "label": "System",
+      "description": "Matchar operativsystemets utseende."
+    }
+  },
+  "customTheme": {
+    "title": "Anpassade färger",
+    "description": "Välj basfärgerna. Kanter, hovringstillstånd, dämpad text och syntaxmarkering härleds från dem.",
+    "reset": "Återställ färger",
+    "app": "Bakgrund",
+    "panel": "Yta",
+    "fg": "Text",
+    "accent": "Accent",
+    "success": "Lyckat",
+    "warning": "Varning",
+    "danger": "Fara"
+  },
+  "shortcuts": {
+    "disable": "Inaktivera kortkommandot {name}",
+    "reset": "Återställ kortkommandot {name}",
+    "conflictsWith": "Krockar med: {names}",
+    "description": "Klicka på ett kortkommando för att spela in ett nytt. Esc avbryter. Krockar markeras.",
+    "restoreDefaults": "Återställ standard",
+    "disableTooltip": "Inaktivera (rensa kortkommando)",
+    "resetTooltip": "Återställ till standard",
+    "recordHint": "Klicka för att spela in ett nytt kortkommando",
+    "recordingHint": "Tryck på tangenter för kortkommandot, Esc för att avbryta",
+    "recording": "Tryck på tangenter…"
+  },
+  "search": {
+    "title": "Sök i inställningar",
+    "open": "Sök i inställningar",
+    "openTooltip": "Sök i inställningar (/)",
+    "placeholder": "Sök i inställningar…",
+    "resultOne": "{count} resultat",
+    "resultMany": "{count} resultat",
+    "empty": "Inga inställningar matchar “{query}”.",
+    "columnAuthor": "Kolumnen Författare",
+    "columnSha": "Kolumnen SHA",
+    "columnWhen": "Kolumnen När",
+    "credits": "Tack till och version",
+    "creditsDescription": "Appversion, författarlänkar och tredjepartskrediter.",
+    "shortcutDescription": "Kortkommando · {category}"
+  }
+}

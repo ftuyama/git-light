@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operace vytvořila konflikty sloučení, které je třeba vyřešit.",
+  "Authentication": "Ověření se nezdařilo. Zkontrolujte své SSH klíče nebo správce přihlašovacích údajů.",
+  "RepositoryNotFound": "Repozitář se nepodařilo najít.",
+  "NotARepository": "Tato složka není repozitář Gitu.",
+  "BareRepository": "Bare repozitáře nejsou podporovány.",
+  "DetachedHead": "HEAD je oddělený (detached).",
+  "RemoteRejected": "Vzdálený repozitář push odmítl.",
+  "NothingToCommit": "Nejsou žádné připravené změny k commitu.",
+  "Network": "Při komunikaci se vzdáleným repozitářem došlo k chybě sítě.",
+  "DirtyWorktree": "Máte necommitnuté změny, které by byly přepsány.",
+  "Cancelled": "Operace byla zrušena.",
+  "Unknown": "Došlo k neočekávané chybě Gitu."
+}

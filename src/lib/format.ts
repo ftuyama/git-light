@@ -1,9 +1,12 @@
 import { format, formatDistanceToNowStrict } from 'date-fns'
 import {
+  ar as arLocale,
+  cs as csLocale,
   de as deLocale,
   enUS,
   es,
   fr,
+  hi as hiLocale,
   id as idLocale,
   it as itLocale,
   ja,
@@ -12,9 +15,12 @@ import {
   pl as plLocale,
   ptBR,
   ru as ruLocale,
+  sv as svLocale,
   tr as trLocale,
+  uk as ukLocale,
   vi as viLocale,
   zhCN,
+  zhTW,
   type Locale,
 } from 'date-fns/locale'
 import { getAppLocale, type AppLocale } from './locales'
@@ -35,6 +41,12 @@ const DATE_FNS_LOCALES: Record<AppLocale, Locale> = {
   nl: nlLocale,
   id: idLocale,
   vi: viLocale,
+  'zh-TW': zhTW,
+  uk: ukLocale,
+  cs: csLocale,
+  sv: svLocale,
+  ar: arLocale,
+  hi: hiLocale,
 }
 
 /** date-fns locale for an app locale, defaulting to the active one. */

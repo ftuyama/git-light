@@ -1,0 +1,284 @@
+{
+  "button": "設定",
+  "dialog": {
+    "title": "偏好設定",
+    "close": "關閉偏好設定"
+  },
+  "categories": {
+    "general": "一般",
+    "appearance": "外觀",
+    "interface": "介面",
+    "language": "語言",
+    "views": "檢視",
+    "commitGraph": "提交圖",
+    "sidebar": "側邊欄",
+    "repository": "儲存庫",
+    "changes": "變更",
+    "commits": "提交",
+    "sync": "同步",
+    "application": "應用程式",
+    "privacy": "隱私權",
+    "shortcuts": "快速鍵",
+    "credits": "致謝"
+  },
+  "appearance": {
+    "theme": "配色主題",
+    "themeDescription": "選擇應用程式介面的配色方案。",
+    "typography": "字型排版"
+  },
+  "interfaceMode": {
+    "title": "介面模式",
+    "description": "基礎模式會隱藏貯藏、變基與終端機等進階操作；進階模式則會顯示所有功能。",
+    "basic": "基礎",
+    "basicDescription": "僅保留核心 Git 操作，隱藏貯藏、變基、揀選、標籤等。",
+    "advanced": "進階",
+    "advancedDescription": "完整的工具列、側邊欄區段與提交操作。"
+  },
+  "fontSize": {
+    "title": "字型大小",
+    "description": "調整整個應用程式的文字與介面元素大小。"
+  },
+  "language": {
+    "title": "語言",
+    "description": "應用程式介面的語言。",
+    "system": "跟隨系統",
+    "systemDescription": "跟隨作業系統的語言。目前為 {language}。"
+  },
+  "avatars": {
+    "title": "大頭貼",
+    "authorAvatars": "作者大頭貼",
+    "authorAvatarsDescription": "為提交作者載入 GitHub 與 Gravatar 圖片。關閉後僅顯示姓名首字母，且不會傳送任何大頭貼請求。",
+    "clearCache": "清除大頭貼快取",
+    "clearCacheDescription": "清除已快取的 GitHub 登入名稱與失敗的查詢，然後重新解析大頭貼。",
+    "clear": "清除",
+    "cleared": "已清除"
+  },
+  "privacy": {
+    "description": "控管遠端圖片以及為提交作者快取的資料。"
+  },
+  "layout": {
+    "panels": "面板",
+    "showLeftSidebar": "顯示左側邊欄",
+    "showLeftSidebarDescription": "在左側顯示分支側邊欄。",
+    "showRightPanel": "顯示右側面板",
+    "showRightPanelDescription": "在右側顯示工作區與差異面板。",
+    "reset": "重設",
+    "resetDescription": "還原預設面板大小並展開兩側面板。",
+    "resetAction": "重設面板配置"
+  },
+  "statusBar": {
+    "title": "狀態列",
+    "description": "選擇要顯示在底部狀態列的項目。",
+    "version": "應用程式版本",
+    "versionDescription": "在左側邊緣顯示應用程式版本。",
+    "zoom": "縮放控制項",
+    "zoomDescription": "顯示提交圖縮放選擇器。",
+    "commits": "提交數量",
+    "commitsDescription": "顯示提交圖中已載入的提交數量。",
+    "output": "輸出開關",
+    "outputDescription": "顯示開啟 Git 輸出面板的按鈕。",
+    "stagedChanged": "已暫存與已變更的檔案",
+    "stagedChangedDescription": "顯示已暫存與已變更的檔案數量。"
+  },
+  "changes": {
+    "description": "控制變更的檔案在工作區與提交面板中的列出方式。",
+    "fileList": "檔案清單",
+    "treeView": "樹狀檢視",
+    "treeViewDescription": "將變更的檔案依可收合的資料夾階層分組。"
+  },
+  "commits": {
+    "description": "套用至新提交的預設選項。",
+    "options": "提交選項",
+    "signOff": "為提交簽署",
+    "signOffDescription": "在提交訊息中加入 Signed-off-by 尾註（--signoff）。",
+    "sign": "簽署提交（GPG/SSH）",
+    "signDescription": "使用 GPG/SSH 金鑰簽署（-S）。需要在 git config 中設定 user.signingkey。"
+  },
+  "commitGraph": {
+    "description": "控制提交圖中要顯示哪些提交，以及要顯示哪些欄位。",
+    "history": "歷史記錄",
+    "showAllBranches": "顯示所有分支",
+    "showAllBranchesDescription": "顯示所有分支的提交，而不只是目前已簽出的分支。",
+    "recentCommits": "載入的近期提交數",
+    "recentCommitsSummary": "為提交圖取得的最大提交數量。",
+    "recentCommitsDescription": "為提交圖取得的最大提交數量。最小值為 {min}；建議值為 {recommended}。",
+    "columns": "欄位",
+    "columnsDescription": "選擇要在提交圖各列中顯示的選用欄位。",
+    "indicators": "指標",
+    "timeIndicators": "時間指標",
+    "timeIndicatorsDescription": "在提交圖的提交之間顯示類似「1 週前」的分隔線。",
+    "mergeIndicators": "合併指標",
+    "mergeIndicatorsDescription": "在提交訊息欄中以合併圖示標記合併提交。",
+    "columnWidths": "欄寬",
+    "resetWidths": "重設欄寬",
+    "columnWidthsDescription": "精確的像素寬度，也可以在提交圖表頭拖曳欄位邊緣。",
+    "filters": "篩選條件",
+    "onlyMyWork": "僅我的工作",
+    "onlyMyWorkDescription": "顯示你的所有提交，再加上 main/qa 第一父提交歷史作為背景。其他人的側分支則維持隱藏。比對 git user.email 中的電子郵件。",
+    "hiddenAuthors": "隱藏的作者",
+    "hiddenAuthorsDescription": "這些作者的提交會從提交圖中隱藏。可透過提交的右鍵選單隱藏更多作者。",
+    "noLoadedAuthors": "尚未載入作者。開啟儲存庫即可查看。",
+    "clearHiddenAuthors": "顯示所有作者"
+  },
+  "columnDescriptions": {
+    "author": "在每一列顯示提交作者的大頭貼與名稱。",
+    "sha": "在每一列顯示提交的縮寫雜湊值。",
+    "when": "顯示每個提交是多久之前建立的。"
+  },
+  "sidebar": {
+    "description": "選擇分支側邊欄各區段的顯示方式：展開、收合至標題，或完全隱藏。",
+    "sections": "區段"
+  },
+  "sectionDescriptions": {
+    "favorites": "釘選並顯示在側邊欄頂端的分支。",
+    "localBranches": "本機分支清單與分支群組。",
+    "remoteBranches": "依遠端分組的遠端追蹤分支。",
+    "tags": "儲存庫中的附註標籤與輕量標籤。",
+    "stashes": "已儲存的貯藏，包含訊息與分支背景資訊。",
+    "worktrees": "連結的工作樹及其簽出路徑。"
+  },
+  "sync": {
+    "description": "不必離開應用程式即可讓遠端追蹤分支保持最新。",
+    "backgroundFetch": "背景擷取",
+    "autoFetchInterval": "自動擷取間隔",
+    "autoFetchIntervalDescription": "依排程悄悄擷取所有遠端。沒有橫幅、沒有通知 — 提交圖會自動更新。"
+  },
+  "intervals": {
+    "disabled": "已停用",
+    "everyMinute": "每分鐘",
+    "every5Minutes": "每 5 分鐘",
+    "every10Minutes": "每 10 分鐘",
+    "every30Minutes": "每 30 分鐘",
+    "everyHour": "每小時",
+    "every2Hours": "每 2 小時"
+  },
+  "credits": {
+    "version": "版本 {version}",
+    "description": "免費、開放原始碼的桌面 Git 用戶端（Tauri 2、Vue 3、TypeScript、Rust）— 以提交圖為核心的 GitKraken 替代方案，提供提交圖、分支、暫存與真實的本機 Git 操作。",
+    "builtBy": "開發者",
+    "license": "{license} 授權條款",
+    "website": "網站",
+    "sourceCode": "原始碼",
+    "sponsor": "在 Ko-fi 上贊助",
+    "links": "連結",
+    "openSource": "開放原始碼",
+    "openSourceDescription": "Git Light 的實現有賴這些專案及其貢獻者。"
+  },
+  "columns": {
+    "author": "作者",
+    "sha": "SHA",
+    "when": "時間"
+  },
+  "columnWidths": {
+    "refs": "分支 / 標籤",
+    "graph": "提交圖",
+    "commit": "提交",
+    "author": "作者",
+    "sha": "SHA",
+    "when": "時間",
+    "ariaLabel": "{name}欄寬",
+    "hidden": "{range} · 已隱藏"
+  },
+  "sections": {
+    "favorites": "我的最愛",
+    "localBranches": "本機",
+    "remoteBranches": "遠端",
+    "tags": "標籤",
+    "stashes": "貯藏",
+    "worktrees": "工作樹"
+  },
+  "sectionStates": {
+    "expanded": "展開",
+    "collapsed": "收合",
+    "hidden": "隱藏"
+  },
+  "themes": {
+    "default": {
+      "label": "預設",
+      "description": "以藍色為點綴的深色配色。"
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "經典的 Dracula 主題，帶有紫色與粉紅色點綴。"
+    },
+    "light": {
+      "label": "淺色",
+      "description": "靈感來自 GitHub 與 VS Code 的清爽淺色配色。"
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "靈感來自 claude.ai 的暖色炭灰深色配色。"
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Tokyo Night 深藍配色，帶有鮮明的藍色與紫色點綴。"
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "冷冽的極地藍灰配色，帶有冰霜藍點綴。"
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "溫暖的復古配色，帶有鮮明的黃色與大地色調。"
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "柔和的午夜配色，帶有玫瑰與鳶尾紫點綴。"
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "熟悉的 Atom One Dark 配色，帶有藍色點綴。"
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Solarized 的低對比暖色淺色配色。"
+    },
+    "custom": {
+      "label": "自訂",
+      "description": "自選基礎顏色，其餘色彩會自動推導。"
+    },
+    "system": {
+      "label": "跟隨系統",
+      "description": "與作業系統的外觀保持一致。"
+    }
+  },
+  "customTheme": {
+    "title": "自訂顏色",
+    "description": "選擇基礎顏色。邊框、滑鼠停留狀態、次要文字與語法醒目提示都會據此自動推導。",
+    "reset": "重設顏色",
+    "app": "背景",
+    "panel": "表面",
+    "fg": "文字",
+    "accent": "強調色",
+    "success": "成功",
+    "warning": "警告",
+    "danger": "危險"
+  },
+  "shortcuts": {
+    "disable": "停用 {name} 快速鍵",
+    "reset": "重設 {name} 快速鍵",
+    "conflictsWith": "與下列項目衝突：{names}",
+    "description": "按一下快速鍵即可錄製新的快速鍵。按 Esc 取消。衝突的快速鍵會醒目提示。",
+    "restoreDefaults": "還原預設值",
+    "disableTooltip": "停用（清除快速鍵）",
+    "resetTooltip": "重設為預設值",
+    "recordHint": "按一下以錄製新的快速鍵",
+    "recordingHint": "按下快速鍵組合，按 Esc 取消",
+    "recording": "請按下按鍵…"
+  },
+  "search": {
+    "title": "搜尋設定",
+    "open": "搜尋設定",
+    "openTooltip": "搜尋設定（/）",
+    "placeholder": "搜尋設定…",
+    "resultOne": "{count} 個結果",
+    "resultMany": "{count} 個結果",
+    "empty": "沒有符合「{query}」的設定。",
+    "columnAuthor": "作者欄",
+    "columnSha": "SHA 欄",
+    "columnWhen": "時間欄",
+    "credits": "致謝與版本",
+    "creditsDescription": "應用程式版本、作者連結與第三方致謝。",
+    "shortcutDescription": "快速鍵 · {category}"
+  }
+}

@@ -32,7 +32,7 @@ const { sectionMenu } = useSidebarSectionMenu()
           :class="open ? 'rotate-90' : ''"
         />
         <component :is="icon" :size="13" class="shrink-0" />
-        <span class="flex-1 text-left">{{ title }}</span>
+        <span class="flex-1 text-start">{{ title }}</span>
         <span v-if="count != null" class="font-mono text-[10px] text-[var(--color-fg-subtle)]">
           {{ count }}
         </span>

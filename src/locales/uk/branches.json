@@ -1,0 +1,74 @@
+{
+  "sidebar": {
+    "hide": "Сховати ліву бічну панель",
+    "searchPlaceholder": "Пошук гілок",
+    "noMatches": "Немає гілок, що відповідають “{query}”",
+    "allHidden": "Усі панелі приховано — клацніть правою кнопкою, щоб показати панелі"
+  },
+  "row": {
+    "dragHint": "Перетягніть на іншу гілку, щоб злити або перебазувати",
+    "actions": "Дії з гілкою",
+    "pin": "Закріпити гілку",
+    "unpin": "Відкріпити гілку",
+    "hide": "Сховати гілку з графа",
+    "show": "Показати гілку в графі"
+  },
+  "menu": {
+    "checkout": "Перейти",
+    "checkoutLocal": "Перейти до локальної гілки",
+    "deleteRemote": "Видалити віддалену гілку",
+    "createHere": "Створити гілку тут",
+    "setUpstream": "Задати upstream",
+    "compareWithCurrent": "Порівняти з поточною",
+    "pin": "Закріпити в обраному",
+    "unpin": "Відкріпити",
+    "deleteInFolder": "Видалити {count} гілку в теці \"{folder}\" | Видалити {count} гілки в теці \"{folder}\" | Видалити {count} гілок у теці \"{folder}\"",
+    "noneToDelete": "Немає гілок для видалення"
+  },
+  "tags": {
+    "checkout": "Перейти до тегу",
+    "deleteTag": "Видалити тег",
+    "create": "Створити тег"
+  },
+  "stashes": {
+    "pop": "Застосувати",
+    "drop": "Відкинути",
+    "summary": "на {branch} · {count} файл | на {branch} · {count} файли | на {branch} · {count} файлів"
+  },
+  "worktrees": {
+    "reveal": "Показати у Finder",
+    "remove": "Видалити worktree",
+    "add": "Додати worktree"
+  },
+  "favorites": {
+    "empty": "Закріпіть гілки, щоб побачити їх тут"
+  },
+  "integrate": {
+    "title": "Інтегрувати гілки",
+    "description": "Виберіть, як інтегрувати {source} з {target}.",
+    "mergeTitle": "Злити в цільову",
+    "mergeDescription": "Злити {source} у {target}",
+    "mergeStrategy": "Стратегія злиття",
+    "merge": "Злити з вибраною стратегією",
+    "rebaseTitle": "Перебазувати на цільову",
+    "rebaseDescription": "Перебазувати {source} на {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Типово",
+      "description": "Fast-forward, коли можливо, інакше створити merge-коміт"
+    },
+    "ffOnly": {
+      "label": "Лише fast-forward",
+      "description": "Відмовитися від злиття, якщо fast-forward неможливий"
+    },
+    "noFf": {
+      "label": "Без fast-forward",
+      "description": "Завжди створювати merge-коміт"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Об'єднати всі коміти з вихідної гілки в один"
+    }
+  }
+}

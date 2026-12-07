@@ -1,13 +1,30 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Globe } from '@lucide/vue'
 import type { AppLocale } from '@/lib/locales'
 
 /**
  * Flags drawn as inline SVG. Emoji flags are not used because Windows does not
  * ship a flag font and would render the regional-indicator letters instead.
- * `null` is the "follow the system" option, shown as a globe.
+ * `null` is the "follow the system" option, shown as a globe. Locales without
+ * a dedicated flag (and languages without a single country) also fall back to
+ * the globe.
  */
-defineProps<{ locale: AppLocale | null }>()
+const props = defineProps<{ locale: AppLocale | null }>()
+
+const FLAG_LOCALES = new Set<AppLocale>([
+  'en',
+  'pt-BR',
+  'zh-CN',
+  'es',
+  'fr',
+  'de',
+  'ja',
+  'it',
+  'ko',
+])
+
+const hasFlag = computed(() => props.locale !== null && FLAG_LOCALES.has(props.locale))
 </script>
 
 <template>
@@ -15,7 +32,7 @@ defineProps<{ locale: AppLocale | null }>()
     class="inline-flex h-4 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[2px] ring-1 ring-inset ring-black/10"
     aria-hidden="true"
   >
-    <Globe v-if="locale === null" :size="14" class="text-[var(--color-fg-muted)]" />
+    <Globe v-if="locale === null || !hasFlag" :size="14" class="text-[var(--color-fg-muted)]" />
     <svg v-else viewBox="0 0 24 16" class="h-full w-full">
       <template v-if="locale === 'en'">
         <rect width="24" height="16" fill="#012169" />

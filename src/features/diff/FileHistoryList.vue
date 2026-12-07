@@ -38,7 +38,7 @@ const emit = defineEmits<{
       v-for="entry in entries"
       :key="entry.sha"
       type="button"
-      class="focus-ring flex w-full flex-col gap-0.5 rounded-md text-left transition-colors hover:bg-[var(--color-hover)]"
+      class="focus-ring flex w-full flex-col gap-0.5 rounded-md text-start transition-colors hover:bg-[var(--color-hover)]"
       :class="[
         compact ? 'px-2 py-1.5' : 'px-3 py-2',
         selectedSha === entry.sha && 'bg-[var(--color-accent-soft)]',

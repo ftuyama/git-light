@@ -85,7 +85,7 @@ function onBranchNameCancel(): void {
 
 <template>
   <div
-    class="relative flex h-full items-center pr-3 pl-3 text-[13px]"
+    class="relative flex h-full items-center pe-3 ps-3 text-[13px]"
     :class="selected ? 'text-[var(--color-fg)]' : 'text-[var(--color-fg)]/90'"
   >
     <div
