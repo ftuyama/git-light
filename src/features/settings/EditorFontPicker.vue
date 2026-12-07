@@ -27,6 +27,9 @@ const { t } = useI18n()
 /** Radio groups treat an empty string as "no value"; the model uses it for Default. */
 const DEFAULT_VALUE = 'default'
 
+/** Glyph sample rendered in each option's family; never translated. */
+const PREVIEW_SAMPLE = 'Aa 0123'
+
 const selectedValue = computed(() => props.modelValue || DEFAULT_VALUE)
 const selected = computed(
   () => props.options.find((font) => font.value === props.modelValue) ?? props.options[0],
@@ -81,7 +84,7 @@ function select(value: unknown): void {
               :style="{ fontFamily: fontFamily(font.value) }"
               aria-hidden="true"
             >
-              Aa 0123
+              {{ PREVIEW_SAMPLE }}
             </span>
             <DropdownMenuItemIndicator class="flex w-4 items-center justify-center">
               <Check :size="14" />
