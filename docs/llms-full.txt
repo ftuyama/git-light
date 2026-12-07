@@ -2,7 +2,7 @@
 
 > Git Light is a free, MIT-licensed desktop Git client for macOS, Windows, and Linux with a graph-first interface — commit graph, branch sidebar, working tree, multi-repo tabs, and real local Git operations via the native Git CLI. No account or subscription required.
 
-Version: 1.4.7 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
+Version: 1.4.8 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
 
 Website: https://ftuyama.github.io/git-light/ (also in Brazilian Portuguese: https://ftuyama.github.io/git-light/pt-BR/, Spanish: https://ftuyama.github.io/git-light/es/, French: https://ftuyama.github.io/git-light/fr/, German: https://ftuyama.github.io/git-light/de/, Simplified Chinese: https://ftuyama.github.io/git-light/zh-CN/, Japanese: https://ftuyama.github.io/git-light/ja/, Italian: https://ftuyama.github.io/git-light/it/, Korean: https://ftuyama.github.io/git-light/ko/, Russian: https://ftuyama.github.io/git-light/ru/, Turkish: https://ftuyama.github.io/git-light/tr/, Polish: https://ftuyama.github.io/git-light/pl/, Dutch: https://ftuyama.github.io/git-light/nl/, Indonesian: https://ftuyama.github.io/git-light/id/, Vietnamese: https://ftuyama.github.io/git-light/vi/, Traditional Chinese: https://ftuyama.github.io/git-light/zh-TW/, Ukrainian: https://ftuyama.github.io/git-light/uk/, Czech: https://ftuyama.github.io/git-light/cs/, Swedish: https://ftuyama.github.io/git-light/sv/, Arabic: https://ftuyama.github.io/git-light/ar/ and Hindi: https://ftuyama.github.io/git-light/hi/)
 Repository: https://github.com/ftuyama/git-light
