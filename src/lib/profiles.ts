@@ -97,11 +97,11 @@ export function sanitizeProfiles(value: unknown): ProfilesState | null {
 }
 
 export function createProfileId(): string {
-  const unique =
-    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID()
-      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
-  return `profile-${unique}`
+  // `randomUUID` needs a secure context, which Tauri's custom protocol may not
+  // provide; `getRandomValues` is available everywhere the app runs.
+  if (typeof crypto.randomUUID === 'function') return `profile-${crypto.randomUUID()}`
+  const bytes = crypto.getRandomValues(new Uint8Array(8))
+  return `profile-${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`
 }
 
 function storage(): Storage | null {
