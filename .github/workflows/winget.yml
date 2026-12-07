@@ -45,9 +45,13 @@ jobs:
         if: env.WINGET_TOKEN == ''
         run: echo "::notice::WINGET_TOKEN is not set, skipping the winget update."
 
-      - name: Install wingetcreate
+      # wingetcreate is no longer published as a NuGet/dotnet tool; Microsoft
+      # ships a standalone exe at this stable redirect (same approach as the
+      # Windows Terminal and PowerToys release pipelines).
+      - name: Download wingetcreate
         if: env.WINGET_TOKEN != ''
-        run: dotnet tool install --global Microsoft.WingetCreate
+        shell: pwsh
+        run: curl.exe -JLO https://aka.ms/wingetcreate/latest
 
       # Resolve the asset by pattern instead of building the name: the release
       # workflow publishes "Git Light_..." as "Git.Light_..." (GitHub turns
@@ -68,7 +72,7 @@ jobs:
             Select-Object -First 1
           if (-not $asset) { throw "No x64-setup.exe asset in release $env:TAG." }
 
-          wingetcreate update ftuyama.GitLight `
+          .\wingetcreate.exe update ftuyama.GitLight `
             --version $env:VERSION `
             --urls $asset.browser_download_url `
             --token $env:WINGET_TOKEN `
