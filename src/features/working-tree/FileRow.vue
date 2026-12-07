@@ -129,12 +129,14 @@ const menu = computed<MenuItem[]>(() => {
     if (batch.stageable.length) {
       items.push({
         label: t('workingTree.actions.stageSelected', { count: batch.stageable.length }),
+        icon: Plus,
         onSelect: () => void repo.stageSelectedFiles(),
       })
     }
     if (batch.unstageable.length) {
       items.push({
         label: t('workingTree.actions.unstageSelected', { count: batch.unstageable.length }),
+        icon: Minus,
         onSelect: () => void repo.unstageSelectedFiles(),
       })
     }
@@ -181,6 +183,7 @@ const menu = computed<MenuItem[]>(() => {
   return [
     {
       label: t(props.file.staged ? 'workingTree.fileMenu.unstage' : 'workingTree.fileMenu.stage'),
+      icon: props.file.staged ? Minus : Plus,
       onSelect: () => repo.toggleStaged(props.file.id),
     },
     {
