@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Fazer checkout do commit",
     "createBranch": "Criar branch aqui",
-    "tag": "Criar tag no commit",
+    "mergeBranchIntoCurrent": "Mesclar {branch} em {current}",
+    "rebaseCurrentOntoBranch": "Rebase de {current} sobre {branch}",
+    "deleteBranch": "Excluir {branch}",
     "cherryPick": "Cherry-pick",
     "revert": "Reverter commit",
     "mergeIntoCurrent": "Mesclar no branch atual",

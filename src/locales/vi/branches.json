@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Kéo lên nhánh khác để merge hoặc rebase",
+    "actions": "Thao tác nhánh",
     "pin": "Ghim nhánh",
     "unpin": "Bỏ ghim nhánh",
     "hide": "Ẩn nhánh khỏi đồ thị",

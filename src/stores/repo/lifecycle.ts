@@ -642,7 +642,10 @@ export const lifecycleActions = {
     }
   },
 
-  async closeRepository(this: LifecycleStore): Promise<void> {
+  async closeRepository(
+    this: LifecycleStore,
+    options?: { clearTabs?: boolean },
+  ): Promise<void> {
     this.stopAutoFetch()
     // Invalidate any open/switch still in flight: its result must not repaint
     // a repository the user has just closed.
@@ -661,7 +664,7 @@ export const lifecycleActions = {
     resetPerRepoUiState()
     this.resetCommitBox()
     this.searchOpen = false
-    useRepoTabsStore().clear()
+    if (options?.clearTabs !== false) useRepoTabsStore().clear()
     this.screen = 'startup'
     this.recentRepos = await gitService.recentRepos()
   },

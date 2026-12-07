@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Arrastra sobre otra rama para fusionar o hacer rebase",
+    "actions": "Acciones de la rama",
     "pin": "Fijar rama",
     "unpin": "Dejar de fijar la rama",
     "hide": "Ocultar rama del grafo",

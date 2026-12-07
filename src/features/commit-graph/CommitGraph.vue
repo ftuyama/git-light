@@ -415,8 +415,11 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
         class="relative"
         :style="{ minWidth: `${rowContentWidth}px`, height: `${totalSize}px` }"
       >
+        <!-- Above the rows (including the hovered row's z-10) so the node
+             avatars and rings always paint in front of the row backgrounds
+             and the colored band that reaches the commit. -->
         <div
-          class="pointer-events-none absolute top-0 z-10 overflow-hidden"
+          class="pointer-events-none absolute top-0 z-20 overflow-hidden"
           :style="{
             left: `${refsColumnWidth}px`,
             width: `${graphColumnWidth}px`,

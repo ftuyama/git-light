@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Commit uitchecken",
     "createBranch": "Branch hier aanmaken",
-    "tag": "Tag aan commit toevoegen",
+    "mergeBranchIntoCurrent": "{branch} samenvoegen in {current}",
+    "rebaseCurrentOntoBranch": "{current} rebasen op {branch}",
+    "deleteBranch": "{branch} verwijderen",
     "cherryPick": "Cherry-picken",
     "revert": "Commit terugdraaien",
     "mergeIntoCurrent": "Samenvoegen in huidige",

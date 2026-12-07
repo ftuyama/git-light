@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Przełącz na commit",
     "createBranch": "Utwórz gałąź tutaj",
-    "tag": "Otaguj commit",
+    "mergeBranchIntoCurrent": "Scal {branch} do {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} na {branch}",
+    "deleteBranch": "Usuń {branch}",
     "cherryPick": "Cherry-pick",
     "revert": "Odwróć commit",
     "mergeIntoCurrent": "Scal do bieżącej",

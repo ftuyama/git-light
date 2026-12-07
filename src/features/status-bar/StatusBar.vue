@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { GitCommitHorizontal, Loader2, Search, Square, Terminal, ZoomIn, ZoomOut } from '@lucide/vue'
+import {
+  Download,
+  GitCommitHorizontal,
+  Loader2,
+  Search,
+  Square,
+  Terminal,
+  ZoomIn,
+  ZoomOut,
+} from '@lucide/vue'
 import { appVersion } from '@/lib/appVersion'
 import { useRepositoryStore } from '@/stores/repository'
 import { useGitOutputStore } from '@/stores/gitOutput'
+import { useUpdatesStore } from '@/stores/updates'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import Tooltip from '@/components/ui/Tooltip.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
@@ -19,6 +29,7 @@ import { formatBindings } from '@/lib/keybindings'
 
 const repo = useRepositoryStore()
 const output = useGitOutputStore()
+const updates = useUpdatesStore()
 const ui = useUiStore()
 const { t } = useI18n()
 const { zoomPercent, canZoomIn, canZoomOut, zoomIn, zoomOut, resetZoom, setZoomPercent } =
@@ -62,6 +73,18 @@ const zoomMenuItems = computed<MenuItem[]>(() => [
       class="flex h-6 shrink-0 items-center gap-3 border-t border-[var(--color-border)] bg-[var(--color-panel)] px-3 text-[11px] text-[var(--color-fg-muted)]"
     >
       <span v-if="showVersion" class="shrink-0 text-[var(--color-fg-subtle)]">v{{ appVersion }}</span>
+
+      <Tooltip v-if="updates.available" :label="updates.available.hint" side="top">
+        <button
+          class="app-no-drag focus-ring flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-[var(--color-accent)] hover:bg-[var(--color-hover)] disabled:opacity-60"
+          :disabled="updates.installing"
+          @click="updates.install()"
+        >
+          <Loader2 v-if="updates.installing" :size="12" class="animate-spin" />
+          <Download v-else :size="12" />
+          {{ $t('shell.update.download') }} v{{ updates.available.version }}
+        </button>
+      </Tooltip>
 
       <div class="flex-1" />
 

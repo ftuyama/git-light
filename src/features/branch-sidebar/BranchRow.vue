@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useI18n } from 'vue-i18n'
-import { ArrowDown, ArrowUp, Check, Cloud, Eye, EyeOff, GitBranch, Star } from '@lucide/vue'
+import { ArrowDown, ArrowUp, Check, Cloud, Eye, EyeOff, GitBranch, MoreVertical } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
+import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import { remoteProviderFor } from '@/lib/git/remoteProvider'
-import { branchMenuItems } from './branchMenuItems'
+import { branchChipMenuItems } from '@/features/commit-graph/branchChipMenuItems'
 import { highlightBranchName } from './branchNameHighlight'
-import { cn, laneColor } from '@/lib/utils'
+import { laneColor } from '@/lib/utils'
 import type { Branch } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
@@ -25,7 +25,6 @@ const selection = useSelectionStore()
 const ui = useUiStore()
 const branchDrag = useBranchDragStore()
 const { selectedBranchId } = storeToRefs(selection)
-const { t } = useI18n()
 
 const dragEnabled = computed(
   () => !repo.branchSwitching && !repo.busyAction && !repo.inProgressOperation,
@@ -107,7 +106,10 @@ function toggleHiddenFromGraph(): void {
 }
 
 const menu = computed(() =>
-  branchMenuItems(repo, props.branch, (key) => t(key), {
+  branchChipMenuItems(repo, props.branch, {
+    advanced: true,
+    sync: true,
+    history: true,
     hiddenFromGraph: isHiddenFromGraph.value,
     onToggleHidden: toggleHiddenFromGraph,
   }),
@@ -157,6 +159,13 @@ const menu = computed(() =>
         <EyeOff v-if="isHiddenFromGraph" :size="12" />
         <Eye v-else :size="12" />
       </button>
+      <span
+        v-else
+        class="absolute top-1/2 left-1 flex h-5 w-5 -translate-y-1/2 items-center justify-center text-[var(--color-accent)]"
+        aria-hidden="true"
+      >
+        <Check :size="13" />
+      </span>
 
       <RemoteProviderIcon
         v-if="isRemote && remoteProvider"
@@ -176,12 +185,6 @@ const menu = computed(() =>
         </template>
       </span>
 
-      <Check
-        v-if="branch.isCurrent"
-        :size="13"
-        class="shrink-0 text-[var(--color-accent)]"
-      />
-
       <span
         v-if="branch.ahead || branch.behind"
         class="flex shrink-0 items-center gap-1 font-mono text-[10px] text-[var(--color-fg-subtle)]"
@@ -190,21 +193,20 @@ const menu = computed(() =>
         <span v-if="branch.behind" class="flex items-center"><ArrowDown :size="10" />{{ branch.behind }}</span>
       </span>
 
-      <button
-        v-if="!isRemote"
-        class="shrink-0 rounded p-0.5 transition-opacity"
-        :class="
-          cn(
-            branch.isFavorite
-              ? 'text-[var(--color-warning)] opacity-100'
-              : 'text-[var(--color-fg-subtle)] opacity-0 group-hover/branch:opacity-100 hover:text-[var(--color-warning)]',
-          )
-        "
-        :aria-label="branch.isFavorite ? $t('branches.row.unpin') : $t('branches.row.pin')"
-        @click.stop="repo.toggleFavorite(branch.id)"
-      >
-        <Star :size="12" :fill="branch.isFavorite ? 'currentColor' : 'none'" />
-      </button>
+      <DropdownMenu :items="menu" align="end" side="bottom">
+        <button
+          type="button"
+          draggable="false"
+          class="focus-ring flex h-5 w-5 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] opacity-0 transition-opacity group-hover/branch:opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)] focus-visible:opacity-100 data-[state=open]:opacity-100"
+          :aria-label="$t('branches.row.actions')"
+          :title="$t('branches.row.actions')"
+          @click.stop
+          @dblclick.stop
+          @dragstart.stop.prevent
+        >
+          <MoreVertical :size="14" />
+        </button>
+      </DropdownMenu>
     </div>
   </ContextMenu>
 </template>

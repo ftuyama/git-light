@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "İndir",
-    "later": "Daha sonra",
     "hintMac": "“İndir” yeni sürümü yerinde kurar ve uygulamayı yeniden başlatır.",
     "hintOther": "İndir, yükleyiciyi GitHub'dan başlatır.",
     "failedTitle": "Güncelleme başarısız",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Güncellemeleri kontrol etmek için GitHub'a ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     "compareFailedBody": "En son sürüm ({release}) sürümünüzle (v{version}) karşılaştırılamadı.",
     "upToDateTitle": "Güncelsiniz",
-    "upToDateBody": "Git Light v{version} en son sürümdür.",
-    "availableTitle": "{version} sürümü mevcut.",
-    "runningVersion": "v{version} çalıştırıyorsunuz.",
-    "whatsNew": "Yenilikler:"
+    "upToDateBody": "Git Light v{version} en son sürümdür."
+  },
+  "profiles": {
+    "button": "Profili değiştir",
+    "heading": "Profiller",
+    "new": "Yeni profil…",
+    "edit": "Mevcut profili düzenle…",
+    "createTitle": "Yeni profil",
+    "editTitle": "Profili düzenle",
+    "name": "Ad",
+    "namePlaceholder": "Profil adı",
+    "nameRequired": "Bu profil için bir ad girin.",
+    "icon": "Simge",
+    "startTitle": "Başlangıç",
+    "start": "Sıfırdan başla",
+    "startHint": "Varsayılan ayarlarla ve açık depo olmadan başla.",
+    "copy": "Mevcut yapılandırmayı kopyala",
+    "copyHint": "Bu profilin ayarlarını ve açık depolarını kopyala.",
+    "create": "Profil oluştur",
+    "save": "Değişiklikleri kaydet",
+    "delete": "Profili sil",
+    "confirmDelete": "Silmeyi onayla",
+    "deleteHint": "Bu profilin ayarlarını ve açık sekmelerini kaldırır.",
+    "defaultName": "Profil {n}"
   }
 }

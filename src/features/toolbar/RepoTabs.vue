@@ -9,6 +9,8 @@ import IconButton from '@/components/ui/IconButton.vue'
 import type { MenuItem } from '@/components/ui/menu'
 import AppSettingsMenu from '@/features/settings/AppSettingsMenu.vue'
 import { useRepoMenu } from '@/features/toolbar/useRepoMenu'
+import ProfileSwitcher from '@/features/profiles/ProfileSwitcher.vue'
+import { useWindowFullscreen } from '@/composables/useWindowFullscreen'
 import { reopenClosedRepositoryTab } from '@/composables/useRepoActions'
 import { formatBindings } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
@@ -23,6 +25,7 @@ const repo = useRepositoryStore()
 const tabsStore = useRepoTabsStore()
 const prompt = usePromptStore()
 const ui = useUiStore()
+const isFullscreen = useWindowFullscreen()
 const { t } = useI18n()
 const { repoMenu, newTabMenu } = useRepoMenu()
 const { tabs, activePath } = storeToRefs(tabsStore)
@@ -254,7 +257,13 @@ function tabLabel(tab: RepoTab): string {
     data-tauri-drag-region
     class="app-drag flex shrink-0 items-start border-b border-[var(--color-border)] bg-[var(--color-app)] select-none"
   >
-    <div data-tauri-drag-region class="app-drag w-20 shrink-0 self-stretch" aria-hidden="true" />
+    <!-- Fullscreen hides the traffic lights, so only a hairline inset remains. -->
+    <div
+      data-tauri-drag-region
+      class="app-drag shrink-0 self-stretch"
+      :class="isFullscreen ? 'w-2' : 'w-20'"
+      aria-hidden="true"
+    />
 
     <div class="app-no-drag flex min-w-0 items-start gap-1 pr-3">
       <DropdownMenu :items="repoMenu" align="start">
@@ -330,7 +339,8 @@ function tabLabel(tab: RepoTab): string {
 
     <div data-tauri-drag-region class="app-drag min-w-8 flex-1 self-stretch" />
 
-    <div class="app-no-drag flex shrink-0 items-start pr-2">
+    <div class="app-no-drag flex shrink-0 items-start gap-1 pr-2">
+      <ProfileSwitcher />
       <AppSettingsMenu />
     </div>
   </header>

@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Birleştirmek veya rebase yapmak için başka bir dalın üzerine sürükleyin",
+    "actions": "Dal işlemleri",
     "pin": "Dalı sabitle",
     "unpin": "Dal sabitlemesini kaldır",
     "hide": "Dalı grafikte gizle",

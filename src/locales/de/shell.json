@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Herunterladen",
-    "later": "Später",
     "hintMac": "\"Herunterladen\" installiert die neue Version an Ort und Stelle und startet die App neu.",
     "hintOther": "Herunterladen startet den Installer von GitHub.",
     "failedTitle": "Update fehlgeschlagen",
@@ -261,9 +260,29 @@
     "checkFailedBody": "GitHub konnte nicht erreicht werden, um nach Updates zu suchen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "compareFailedBody": "Das neueste Release ({release}) konnte nicht mit Ihrer Version (v{version}) verglichen werden.",
     "upToDateTitle": "Sie sind auf dem neuesten Stand",
-    "upToDateBody": "Git Light v{version} ist die neueste Version.",
-    "availableTitle": "Version {version} ist verfügbar.",
-    "runningVersion": "Sie verwenden v{version}.",
-    "whatsNew": "Neuigkeiten:"
+    "upToDateBody": "Git Light v{version} ist die neueste Version."
+  },
+  "profiles": {
+    "button": "Profil wechseln",
+    "heading": "Profile",
+    "new": "Neues Profil…",
+    "edit": "Aktuelles Profil bearbeiten…",
+    "createTitle": "Neues Profil",
+    "editTitle": "Profil bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "Profilname",
+    "nameRequired": "Geben Sie einen Namen für dieses Profil ein.",
+    "icon": "Symbol",
+    "startTitle": "Starten mit",
+    "start": "Neu beginnen",
+    "startHint": "Mit den Standardeinstellungen und ohne geöffnete Repositorys beginnen.",
+    "copy": "Aktuelle Konfiguration kopieren",
+    "copyHint": "Einstellungen und geöffnete Repositorys dieses Profils kopieren.",
+    "create": "Profil erstellen",
+    "save": "Änderungen speichern",
+    "delete": "Profil löschen",
+    "confirmDelete": "Löschen bestätigen",
+    "deleteHint": "Entfernt die Einstellungen und geöffneten Tabs dieses Profils.",
+    "defaultName": "Profil {n}"
   }
 }

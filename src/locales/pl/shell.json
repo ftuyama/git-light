@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Pobierz",
-    "later": "Później",
     "hintMac": "\"Pobierz\" instaluje nową wersję w miejscu i uruchamia aplikację ponownie.",
     "hintOther": "Pobieranie uruchamia instalator z GitHuba.",
     "failedTitle": "Aktualizacja nie powiodła się",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Nie udało się połączyć z GitHubem, aby sprawdzić aktualizacje. Sprawdź połączenie i spróbuj ponownie.",
     "compareFailedBody": "Nie udało się porównać najnowszego wydania ({release}) z Twoją wersją (v{version}).",
     "upToDateTitle": "Wszystko aktualne",
-    "upToDateBody": "Git Light v{version} to najnowsza wersja.",
-    "availableTitle": "Dostępna jest wersja {version}.",
-    "runningVersion": "Używasz v{version}.",
-    "whatsNew": "Co nowego:"
+    "upToDateBody": "Git Light v{version} to najnowsza wersja."
+  },
+  "profiles": {
+    "button": "Przełącz profil",
+    "heading": "Profile",
+    "new": "Nowy profil…",
+    "edit": "Edytuj bieżący profil…",
+    "createTitle": "Nowy profil",
+    "editTitle": "Edytuj profil",
+    "name": "Nazwa",
+    "namePlaceholder": "Nazwa profilu",
+    "nameRequired": "Wpisz nazwę tego profilu.",
+    "icon": "Ikona",
+    "startTitle": "Zacznij od",
+    "start": "Zacznij od zera",
+    "startHint": "Zacznij z domyślnymi ustawieniami i bez otwartych repozytoriów.",
+    "copy": "Skopiuj bieżącą konfigurację",
+    "copyHint": "Skopiuj ustawienia i otwarte repozytoria tego profilu.",
+    "create": "Utwórz profil",
+    "save": "Zapisz zmiany",
+    "delete": "Usuń profil",
+    "confirmDelete": "Potwierdź usunięcie",
+    "deleteHint": "Usuwa ustawienia i otwarte karty tego profilu.",
+    "defaultName": "Profil {n}"
   }
 }

@@ -23,7 +23,6 @@ import {
   DEFAULT_VISIBLE_SECTIONS,
   defaultPreferences,
   mergePreferences,
-  PREFERENCES_KEY,
   sanitizePullDefault,
   type CommitColumnKey,
   type CommitColumnWidthKey,
@@ -40,16 +39,19 @@ import {
   type UserPreferences,
 } from '@/lib/preferences'
 import { DEFAULT_CUSTOM_THEME, type CustomTheme } from '@/lib/customTheme'
+import { currentPreferencesKey, preferencesKeyFor, DEFAULT_PROFILE_ID } from '@/lib/profiles'
 import type { ThemePreference } from '@/lib/themes'
 
 const LEGACY_STORE_KEY = 'git-light:ui'
 let persistTimer: ReturnType<typeof setTimeout> | undefined
 let persistenceBound = false
 
-async function readPersisted(): Promise<Partial<UserPreferences> | null> {
+function readPersisted(): Partial<UserPreferences> | null {
   try {
+    const key = currentPreferencesKey()
     const raw =
-      localStorage.getItem(PREFERENCES_KEY) ?? localStorage.getItem(LEGACY_STORE_KEY)
+      localStorage.getItem(key) ??
+      (key === preferencesKeyFor(DEFAULT_PROFILE_ID) ? localStorage.getItem(LEGACY_STORE_KEY) : null)
     return raw ? (JSON.parse(raw) as Partial<UserPreferences>) : null
   } catch {
     return null
@@ -58,7 +60,7 @@ async function readPersisted(): Promise<Partial<UserPreferences> | null> {
 
 function writePersisted(state: UserPreferences): void {
   try {
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(state))
+    localStorage.setItem(currentPreferencesKey(), JSON.stringify(state))
   } catch {
     /* ignore */
   }
@@ -204,7 +206,22 @@ export const useUiStore = defineStore('ui', {
   },
   actions: {
     async hydrate(): Promise<void> {
-      const saved = mergePreferences(await readPersisted())
+      this.applyPreferences(mergePreferences(readPersisted()))
+      if (persistenceBound) return
+      persistenceBound = true
+      this.$subscribe(() => {
+        clearTimeout(persistTimer)
+        persistTimer = setTimeout(() => this.persistNow(), 200)
+      })
+      window.addEventListener('beforeunload', () => this.persistNow())
+    },
+    /** Re-reads preferences for the active profile (used after a profile switch). */
+    reloadPreferences(): void {
+      this.applyPreferences(mergePreferences(readPersisted()))
+      this.syncLocale()
+    },
+    /** Applies a full preference set and its visible side effects. */
+    applyPreferences(saved: UserPreferences): void {
       this.leftSize = saved.leftSize
       this.rightSize = saved.rightSize
       this.workingTreeChangesSize = saved.workingTreeChangesSize
@@ -244,15 +261,14 @@ export const useUiStore = defineStore('ui', {
       this.autoFetchIntervalSec = saved.autoFetchIntervalSec
       this.pullDefault = saved.pullDefault
       this.keybindings = saved.keybindings ? sanitizeKeymap(saved.keybindings) : defaultKeymap()
-      syncThemePreference(this.theme, this.customTheme)
-      void applyFontScale(this.fontScale)
-      if (persistenceBound) return
-      persistenceBound = true
-      this.$subscribe(() => {
-        clearTimeout(persistTimer)
-        persistTimer = setTimeout(() => this.persistNow(), 200)
-      })
-      window.addEventListener('beforeunload', () => this.persistNow())
+      if (typeof document !== 'undefined') {
+        syncThemePreference(this.theme, this.customTheme)
+        void applyFontScale(this.fontScale)
+      }
+    },
+    /** Current preferences object, e.g. to seed a copied profile. */
+    preferencesSnapshot(): UserPreferences {
+      return snapshot(this)
     },
     persistNow(): void {
       clearTimeout(persistTimer)

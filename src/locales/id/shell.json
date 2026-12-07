@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Unduh",
-    "later": "Nanti",
     "hintMac": "\"Unduh\" memasang versi baru di tempat dan memulai ulang aplikasi.",
     "hintOther": "Unduh menjalankan penginstal dari GitHub.",
     "failedTitle": "Pembaruan gagal",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Tidak dapat menjangkau GitHub untuk memeriksa pembaruan. Periksa koneksi Anda dan coba lagi.",
     "compareFailedBody": "Tidak dapat membandingkan rilis terbaru ({release}) dengan versi Anda (v{version}).",
     "upToDateTitle": "Anda sudah menggunakan versi terbaru",
-    "upToDateBody": "Git Light v{version} adalah versi terbaru.",
-    "availableTitle": "Versi {version} tersedia.",
-    "runningVersion": "Anda menjalankan v{version}.",
-    "whatsNew": "Yang baru:"
+    "upToDateBody": "Git Light v{version} adalah versi terbaru."
+  },
+  "profiles": {
+    "button": "Ganti profil",
+    "heading": "Profil",
+    "new": "Profil baru…",
+    "edit": "Edit profil saat ini…",
+    "createTitle": "Profil baru",
+    "editTitle": "Edit profil",
+    "name": "Nama",
+    "namePlaceholder": "Nama profil",
+    "nameRequired": "Masukkan nama untuk profil ini.",
+    "icon": "Ikon",
+    "startTitle": "Mulai dengan",
+    "start": "Mulai dari awal",
+    "startHint": "Mulai dengan pengaturan bawaan dan tanpa repositori yang terbuka.",
+    "copy": "Salin konfigurasi saat ini",
+    "copyHint": "Salin pengaturan dan repositori yang terbuka dari profil ini.",
+    "create": "Buat profil",
+    "save": "Simpan perubahan",
+    "delete": "Hapus profil",
+    "confirmDelete": "Konfirmasi hapus",
+    "deleteHint": "Menghapus pengaturan dan tab yang terbuka dari profil ini.",
+    "defaultName": "Profil {n}"
   }
 }

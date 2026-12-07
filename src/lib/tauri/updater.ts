@@ -9,12 +9,14 @@ export interface GitHubAsset {
 export interface GitHubRelease {
   tag_name: string
   html_url: string
-  body?: string | null
   assets?: GitHubAsset[]
 }
 
-export interface UpdateSnooze {
+export interface AvailableUpdate {
   version: string
+  release: GitHubRelease
+  /** Platform-appropriate explanation of what the download button will do. */
+  hint: string
 }
 
 export type UpdateCheckSource = 'menu' | 'startup'
@@ -134,7 +136,8 @@ export function pickLinuxInstallerUrl(
   )
 }
 
-function resolveDownloadUrl(
+/** Platform installer asset for the release, falling back to its GitHub page. */
+export function resolveDownloadUrl(
   release: GitHubRelease,
   platform: string,
   arch: string,
@@ -154,68 +157,19 @@ function resolveDownloadUrl(
   return release.html_url
 }
 
-/**
- * Boilerplate that older releases used as their whole body; it says nothing about
- * what changed and only repeats the download hint we already show.
- */
-const PLACEHOLDER_RELEASE_BODY =
-  'see the assets to download this version and install'
-
-function isPlaceholderReleaseNotes(text: string): boolean {
-  const normalized = text
-    .toLowerCase()
-    .replace(/[\s.!]+/g, ' ')
-    .trim()
-  return normalized === PLACEHOLDER_RELEASE_BODY
-}
-
-/** Strip common Markdown so release notes read cleanly in a native dialog. */
-export function formatReleaseNotes(body: string | null | undefined, maxLength = 800): string {
-  if (!body?.trim()) return ''
-  let text = body
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
-    .replace(/\[([^[\]]+)\]\([^()]+\)/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/^[-*+]\s+/gm, '• ')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()
-  if (isPlaceholderReleaseNotes(text)) return ''
-  if (text.length > maxLength) {
-    text = `${text.slice(0, maxLength - 1).trimEnd()}…`
-  }
-  return text
-}
-
 export interface UpdateCheckDeps {
   source: UpdateCheckSource
   currentVersion: string
   fetchRelease: () => Promise<GitHubRelease>
-  readSnooze: () => UpdateSnooze | null
-  writeSnooze: (snooze: UpdateSnooze) => void
-  askDownload: (message: string, detail: string) => Promise<'download' | 'later'>
-  openDownload: (url: string) => Promise<void>
+  /** Called when a newer release is found; the UI surfaces it as a status-bar button. */
+  onUpdateAvailable: (update: AvailableUpdate) => void
   /**
    * Surface a non-actionable result (already up to date, network failure) to the
    * user. Only used for manual checks; startup checks stay silent.
    */
   showMessage?: (title: string, detail: string) => Promise<void>
-  /**
-   * macOS only: download + verify + swap the app bundle in place.
-   * Returns `'installed'` when the self-update took over, `'open-download'` to
-   * fall back to the browser flow. Undefined on other platforms.
-   */
-  installSelfUpdate?: (
-    release: GitHubRelease,
-    arch: string,
-  ) => Promise<'installed' | 'open-download'>
-  /** Explains what "Download" does in the platform-appropriate way. */
-  selfUpdateHint?: string
-  arch: string
-  platform: string
+  /** Explains what the download button does in the platform-appropriate way. */
+  hint: string
 }
 
 export async function checkForUpdates(deps: UpdateCheckDeps): Promise<void> {
@@ -256,25 +210,7 @@ export async function checkForUpdates(deps: UpdateCheckDeps): Promise<void> {
     }
     return
   }
-  if (source === 'startup' && deps.readSnooze()?.version === latestVersion) return
-
-  const releaseNotes = formatReleaseNotes(release.body)
-  const detailLines = [translate('shell.update.runningVersion', { version: currentVersion })]
-  if (releaseNotes) detailLines.push('', translate('shell.update.whatsNew'), releaseNotes)
-  detailLines.push('', deps.selfUpdateHint ?? translate('shell.update.hintOther'))
-  const choice = await deps.askDownload(
-    translate('shell.update.availableTitle', { version: latestVersion }),
-    detailLines.join('\n'),
-  )
-  if (choice === 'download') {
-    if (deps.installSelfUpdate) {
-      const outcome = await deps.installSelfUpdate(release, deps.arch)
-      if (outcome === 'installed') return // install succeeded; app restarts on its own
-    }
-    await deps.openDownload(resolveDownloadUrl(release, deps.platform, deps.arch))
-    return
-  }
-  deps.writeSnooze({ version: latestVersion })
+  deps.onUpdateAvailable({ version: latestVersion, release, hint: deps.hint })
 }
 
 export async function fetchLatestRelease(): Promise<GitHubRelease> {
@@ -294,7 +230,6 @@ export async function fetchLatestRelease(): Promise<GitHubRelease> {
   return {
     tag_name: release.tag_name,
     html_url: release.html_url,
-    body: release.body,
     assets: release.assets,
   }
 }

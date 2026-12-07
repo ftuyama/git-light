@@ -50,7 +50,6 @@ type Row =
       kind: 'group'
       key: string
       label: string
-      count: number
       remote: boolean
       group: string
       open: boolean
@@ -74,7 +73,6 @@ function groupRows(input: {
       kind: 'group',
       key: `group:${input.key}`,
       label: input.label,
-      count: input.branches.length,
       remote: input.remote,
       group: input.key,
       open: isGroupOpen(input.key),
@@ -277,7 +275,6 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
               <FolderOpen v-if="row.open" :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
               <Folder v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
               <span class="flex-1 text-left">{{ row.label }}</span>
-              <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">{{ row.count }}</span>
             </button>
           </ContextMenu>
 
@@ -294,7 +291,6 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
             />
             <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
             <span class="flex-1 text-left">{{ row.label }}</span>
-            <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">{{ row.count }}</span>
           </button>
         </template>
       </template>

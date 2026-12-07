@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "다운로드",
-    "later": "나중에",
     "hintMac": "\"다운로드\"를 누르면 새 버전이 제자리에 설치되고 앱이 다시 시작됩니다.",
     "hintOther": "다운로드를 누르면 GitHub에서 설치 프로그램이 시작됩니다.",
     "failedTitle": "업데이트 실패",
@@ -261,9 +260,29 @@
     "checkFailedBody": "업데이트를 확인하려면 GitHub에 연결해야 합니다. 연결을 확인하고 다시 시도하세요.",
     "compareFailedBody": "최신 릴리스({release})를 현재 버전(v{version})과 비교하지 못했습니다.",
     "upToDateTitle": "최신 버전입니다",
-    "upToDateBody": "Git Light v{version}이 최신 버전입니다.",
-    "availableTitle": "버전 {version}을 사용할 수 있습니다.",
-    "runningVersion": "현재 v{version}을 실행 중입니다.",
-    "whatsNew": "새로운 기능:"
+    "upToDateBody": "Git Light v{version}이 최신 버전입니다."
+  },
+  "profiles": {
+    "button": "프로필 전환",
+    "heading": "프로필",
+    "new": "새 프로필…",
+    "edit": "현재 프로필 편집…",
+    "createTitle": "새 프로필",
+    "editTitle": "프로필 편집",
+    "name": "이름",
+    "namePlaceholder": "프로필 이름",
+    "nameRequired": "이 프로필의 이름을 입력하세요.",
+    "icon": "아이콘",
+    "startTitle": "시작 방식",
+    "start": "새로 시작",
+    "startHint": "기본 설정으로 시작하며 저장소를 열지 않습니다.",
+    "copy": "현재 구성 복사",
+    "copyHint": "이 프로필의 설정과 열린 저장소를 복사합니다.",
+    "create": "프로필 만들기",
+    "save": "변경 사항 저장",
+    "delete": "프로필 삭제",
+    "confirmDelete": "삭제 확인",
+    "deleteHint": "이 프로필의 설정과 열린 탭을 삭제합니다.",
+    "defaultName": "프로필 {n}"
   }
 }

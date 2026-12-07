@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Faites glisser sur une autre branche pour fusionner ou rebaser",
+    "actions": "Actions de la branche",
     "pin": "Épingler la branche",
     "unpin": "Désépingler la branche",
     "hide": "Masquer la branche du graphe",

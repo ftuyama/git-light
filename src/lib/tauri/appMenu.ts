@@ -34,6 +34,11 @@ export interface AppMenuLabels {
   cloneRepository: string
   initRepository: string
   view: string
+  edit: string
+  cut: string
+  copy: string
+  paste: string
+  selectAll: string
   relaunch: string
   fullscreen: string
   zoomIn: string
@@ -68,6 +73,11 @@ export function appMenuLabels(): AppMenuLabels {
     cloneRepository: translate('menu.cloneRepository'),
     initRepository: translate('menu.initRepository'),
     view: translate('menu.view'),
+    edit: translate('menu.edit'),
+    cut: translate('menu.cut'),
+    copy: translate('menu.copy'),
+    paste: translate('menu.paste'),
+    selectAll: translate('menu.selectAll'),
     relaunch: translate('menu.relaunch', { app: APP_NAME }),
     fullscreen: translate('menu.fullscreen'),
     zoomIn: translate('menu.zoomIn'),
@@ -378,6 +388,20 @@ export async function setupAppMenu(): Promise<void> {
     ],
   })
 
+  // Native clipboard shortcuts (cut/copy/paste/select all) only exist while
+  // the app menu carries the matching predefined items; without this menu a
+  // custom Tauri menu drops them for every text field in the webview.
+  const editSubmenu = await Submenu.new({
+    id: 'edit',
+    text: labels.edit,
+    items: [
+      await PredefinedMenuItem.new({ item: 'Cut', text: labels.cut }),
+      await PredefinedMenuItem.new({ item: 'Copy', text: labels.copy }),
+      await PredefinedMenuItem.new({ item: 'Paste', text: labels.paste }),
+      await PredefinedMenuItem.new({ item: 'SelectAll', text: labels.selectAll }),
+    ],
+  })
+
   const viewSubmenu = await Submenu.new({
     id: 'view',
     text: labels.view,
@@ -465,7 +489,7 @@ export async function setupAppMenu(): Promise<void> {
   })
 
   const menu = await Menu.new({
-    items: [appSubmenu, fileSubmenu, viewSubmenu, windowSubmenu, helpSubmenu],
+    items: [appSubmenu, fileSubmenu, editSubmenu, viewSubmenu, windowSubmenu, helpSubmenu],
   })
   await menu.setAsAppMenu()
   await menu.setAsWindowMenu()

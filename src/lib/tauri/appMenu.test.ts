@@ -22,6 +22,11 @@ describe('tauri app menu', () => {
     expect(labels.settings).toBe('Settings…')
     expect(labels.file).toBe('File')
     expect(labels.view).toBe('View')
+    expect(labels.edit).toBe('Edit')
+    expect(labels.cut).toBe('Cut')
+    expect(labels.copy).toBe('Copy')
+    expect(labels.paste).toBe('Paste')
+    expect(labels.selectAll).toBe('Select All')
     expect(labels.window).toBe('Window')
   })
 

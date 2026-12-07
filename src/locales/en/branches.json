@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Drag onto another branch to merge or rebase",
+    "actions": "Branch actions",
     "pin": "Pin branch",
     "unpin": "Unpin branch",
     "hide": "Hide branch from graph",

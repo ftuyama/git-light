@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "ダウンロード",
-    "later": "後で",
     "hintMac": "「ダウンロード」を選ぶと新しいバージョンがその場でインストールされ、アプリが再起動します。",
     "hintOther": "ダウンロードすると GitHub からインストーラーが起動します。",
     "failedTitle": "アップデートに失敗しました",
@@ -261,9 +260,29 @@
     "checkFailedBody": "GitHub に接続してアップデートを確認できませんでした。接続を確認して再試行してください。",
     "compareFailedBody": "最新リリース（{release}）とお使いのバージョン（v{version}）を比較できませんでした。",
     "upToDateTitle": "最新です",
-    "upToDateBody": "Git Light v{version} が最新バージョンです。",
-    "availableTitle": "バージョン {version} が利用可能です。",
-    "runningVersion": "v{version} を使用中です。",
-    "whatsNew": "新機能:"
+    "upToDateBody": "Git Light v{version} が最新バージョンです。"
+  },
+  "profiles": {
+    "button": "プロファイルを切り替え",
+    "heading": "プロファイル",
+    "new": "新しいプロファイル…",
+    "edit": "現在のプロファイルを編集…",
+    "createTitle": "新しいプロファイル",
+    "editTitle": "プロファイルを編集",
+    "name": "名前",
+    "namePlaceholder": "プロファイル名",
+    "nameRequired": "このプロファイルの名前を入力してください。",
+    "icon": "アイコン",
+    "startTitle": "開始方法",
+    "start": "新規に開始",
+    "startHint": "既定の設定で、リポジトリを開かずに開始します。",
+    "copy": "現在の設定をコピー",
+    "copyHint": "このプロファイルの設定と開いているリポジトリをコピーします。",
+    "create": "プロファイルを作成",
+    "save": "変更を保存",
+    "delete": "プロファイルを削除",
+    "confirmDelete": "削除を確認",
+    "deleteHint": "このプロファイルの設定と開いているタブを削除します。",
+    "defaultName": "プロファイル {n}"
   }
 }

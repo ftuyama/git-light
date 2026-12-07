@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Sleep naar een andere branch om samen te voegen of te rebasen",
+    "actions": "Branch-acties",
     "pin": "Branch vastzetten",
     "unpin": "Branch losmaken",
     "hide": "Branch verbergen in graaf",

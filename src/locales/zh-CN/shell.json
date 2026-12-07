@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "下载",
-    "later": "稍后",
     "hintMac": "“下载”会就地安装新版本并重启应用。",
     "hintOther": "下载将从 GitHub 启动安装程序。",
     "failedTitle": "更新失败",
@@ -261,9 +260,29 @@
     "checkFailedBody": "无法访问 GitHub 检查更新。请检查网络连接后重试。",
     "compareFailedBody": "无法将最新版本（{release}）与您的版本（v{version}）进行比较。",
     "upToDateTitle": "已是最新版本",
-    "upToDateBody": "Git Light v{version} 已是最新版本。",
-    "availableTitle": "版本 {version} 已发布。",
-    "runningVersion": "您正在使用 v{version}。",
-    "whatsNew": "更新内容："
+    "upToDateBody": "Git Light v{version} 已是最新版本。"
+  },
+  "profiles": {
+    "button": "切换配置文件",
+    "heading": "配置文件",
+    "new": "新建配置文件…",
+    "edit": "编辑当前配置文件…",
+    "createTitle": "新建配置文件",
+    "editTitle": "编辑配置文件",
+    "name": "名称",
+    "namePlaceholder": "配置文件名称",
+    "nameRequired": "请输入此配置文件的名称。",
+    "icon": "图标",
+    "startTitle": "开始时使用",
+    "start": "全新配置",
+    "startHint": "使用默认设置开始，不打开任何仓库。",
+    "copy": "复制当前配置",
+    "copyHint": "复制此配置文件的设置和已打开的仓库。",
+    "create": "创建配置文件",
+    "save": "保存更改",
+    "delete": "删除配置文件",
+    "confirmDelete": "确认删除",
+    "deleteHint": "将移除此配置文件的设置和已打开的标签页。",
+    "defaultName": "配置文件 {n}"
   }
 }

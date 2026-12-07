@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Commit'i Checkout Yap",
     "createBranch": "Burada Dal Oluştur",
-    "tag": "Commit'i Etiketle",
+    "mergeBranchIntoCurrent": "{branch} dalını {current} dalına birleştir",
+    "rebaseCurrentOntoBranch": "{current} dalını {branch} üzerine rebase yap",
+    "deleteBranch": "{branch} dalını sil",
     "cherryPick": "Cherry Pick",
     "revert": "Commit'i Geri Al",
     "mergeIntoCurrent": "Mevcut Dala Birleştir",

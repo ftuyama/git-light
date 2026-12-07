@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Hacer checkout del commit",
     "createBranch": "Crear rama aquí",
-    "tag": "Etiquetar commit",
+    "mergeBranchIntoCurrent": "Fusionar {branch} en {current}",
+    "rebaseCurrentOntoBranch": "Rebase de {current} sobre {branch}",
+    "deleteBranch": "Eliminar {branch}",
     "cherryPick": "Cherry-pick",
     "revert": "Revertir commit",
     "mergeIntoCurrent": "Fusionar en la actual",

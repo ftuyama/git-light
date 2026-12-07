@@ -7,6 +7,7 @@ import App from './App.vue'
 import { i18n, resolveSystemLocale } from './locales'
 import { syncThemePreference } from './lib/applyTheme'
 import { useUiStore } from './stores/ui'
+import { useProfilesStore } from './stores/profiles'
 import { useRepositoryStore } from './stores/repository'
 import { useRepoTabsStore } from './stores/repoTabs'
 import { preloadSavedTabs } from './stores/repo/tabPreload'
@@ -68,6 +69,14 @@ async function bootstrap(): Promise<void> {
     useMock = await useMockGitServiceIfRequested()
   } catch (err) {
     console.error('[git-light] mock backend setup failed:', err)
+  }
+
+  const profiles = useProfilesStore(pinia)
+  try {
+    // The active profile decides which preferences key `ui` reads.
+    profiles.hydrate()
+  } catch (err) {
+    console.error('[git-light] profiles hydrate failed:', err)
   }
 
   const ui = useUiStore(pinia)

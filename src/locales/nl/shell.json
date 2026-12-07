@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Downloaden",
-    "later": "Later",
     "hintMac": "“Downloaden” installeert de nieuwe versie ter plaatse en start de app opnieuw.",
     "hintOther": "Downloaden start de installer vanaf GitHub.",
     "failedTitle": "Update mislukt",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Kon GitHub niet bereiken om op updates te controleren. Controleer je verbinding en probeer het opnieuw.",
     "compareFailedBody": "Kon de nieuwste release ({release}) niet vergelijken met jouw versie (v{version}).",
     "upToDateTitle": "Je bent helemaal bij",
-    "upToDateBody": "Git Light v{version} is de nieuwste versie.",
-    "availableTitle": "Versie {version} is beschikbaar.",
-    "runningVersion": "Je gebruikt v{version}.",
-    "whatsNew": "Wat is er nieuw:"
+    "upToDateBody": "Git Light v{version} is de nieuwste versie."
+  },
+  "profiles": {
+    "button": "Profiel wisselen",
+    "heading": "Profielen",
+    "new": "Nieuw profiel…",
+    "edit": "Huidig profiel bewerken…",
+    "createTitle": "Nieuw profiel",
+    "editTitle": "Profiel bewerken",
+    "name": "Naam",
+    "namePlaceholder": "Profielnaam",
+    "nameRequired": "Voer een naam in voor dit profiel.",
+    "icon": "Pictogram",
+    "startTitle": "Beginnen met",
+    "start": "Fris beginnen",
+    "startHint": "Begin met de standaardinstellingen en zonder geopende repositories.",
+    "copy": "Huidige configuratie kopiëren",
+    "copyHint": "Kopieer de instellingen en geopende repositories van dit profiel.",
+    "create": "Profiel aanmaken",
+    "save": "Wijzigingen opslaan",
+    "delete": "Profiel verwijderen",
+    "confirmDelete": "Verwijderen bevestigen",
+    "deleteHint": "Verwijdert de instellingen en geopende tabbladen van dit profiel.",
+    "defaultName": "Profiel {n}"
   }
 }

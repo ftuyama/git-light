@@ -7,6 +7,7 @@
   },
   "row": {
     "dragHint": "Arraste sobre outro branch para fazer merge ou rebase",
+    "actions": "Ações do branch",
     "pin": "Fixar branch",
     "unpin": "Desafixar branch",
     "hide": "Ocultar branch do grafo",

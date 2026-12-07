@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "コミットをチェックアウト",
     "createBranch": "ここにブランチを作成",
-    "tag": "このコミットにタグを付ける",
+    "mergeBranchIntoCurrent": "{branch} を {current} にマージ",
+    "rebaseCurrentOntoBranch": "{current} を {branch} にリベース",
+    "deleteBranch": "{branch} を削除",
     "cherryPick": "チェリーピック",
     "revert": "コミットを打ち消す",
     "mergeIntoCurrent": "現在のブランチにマージ",

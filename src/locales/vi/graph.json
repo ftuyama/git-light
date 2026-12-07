@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Checkout commit",
     "createBranch": "Tạo nhánh tại đây",
-    "tag": "Gắn thẻ commit",
+    "mergeBranchIntoCurrent": "Merge {branch} vào {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} lên {branch}",
+    "deleteBranch": "Xóa {branch}",
     "cherryPick": "Cherry-pick",
     "revert": "Revert commit",
     "mergeIntoCurrent": "Merge vào nhánh hiện tại",

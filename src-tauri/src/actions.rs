@@ -1508,14 +1508,59 @@ async fn route_action(
             Ok("Fetched and pruned remotes".to_string())
         }
         "pull" => {
-            let args = pull_args(meta_str(meta, "mode"))?;
-            run_stream(args, "pull").await?;
-            Ok("Pulled latest changes".to_string())
+            match target.map(str::trim).filter(|t| !t.is_empty()) {
+                // A branch that is not checked out cannot be merged or rebased
+                // into the working tree, so update just its ref and only when
+                // the remote is a fast-forward of it.
+                Some(branch) => {
+                    reject_option_like(branch, "branch")?;
+                    let remote = meta_str(meta, "remote").unwrap_or("origin");
+                    reject_option_like(remote, "remote")?;
+                    let remote_branch = meta_str(meta, "remoteBranch").unwrap_or(branch);
+                    reject_option_like(remote_branch, "remote branch")?;
+                    run_stream(
+                        vec![
+                            s_arg("fetch"),
+                            s_arg(remote),
+                            format!("{remote_branch}:{branch}"),
+                        ],
+                        "pull",
+                    )
+                    .await?;
+                    Ok(format!(
+                        "Fast-forwarded {branch} from {remote}/{remote_branch}"
+                    ))
+                }
+                None => {
+                    let args = pull_args(meta_str(meta, "mode"))?;
+                    run_stream(args, "pull").await?;
+                    Ok("Pulled latest changes".to_string())
+                }
+            }
         }
-        "push" => {
-            run_stream(vec![s_arg("push")], "push").await?;
-            Ok("Pushed to remote".to_string())
-        }
+        "push" => match target.map(str::trim).filter(|t| !t.is_empty()) {
+            Some(branch) => {
+                reject_option_like(branch, "branch")?;
+                let remote = meta_str(meta, "remote").unwrap_or("origin");
+                reject_option_like(remote, "remote")?;
+                let remote_branch = meta_str(meta, "remoteBranch").unwrap_or(branch);
+                reject_option_like(remote_branch, "remote branch")?;
+                run_stream(
+                    vec![
+                        s_arg("push"),
+                        s_arg(remote),
+                        format!("{branch}:{remote_branch}"),
+                    ],
+                    "push",
+                )
+                .await?;
+                Ok(format!("Pushed {branch} to {remote}/{remote_branch}"))
+            }
+            None => {
+                run_stream(vec![s_arg("push")], "push").await?;
+                Ok("Pushed to remote".to_string())
+            }
+        },
         "force-push" => {
             run_stream(
                 vec![s_arg("push"), s_arg("--force-with-lease")],

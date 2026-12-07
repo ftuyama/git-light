@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Spline,
   Tag as TagIcon,
+  Trash2,
   Undo2,
 } from '@lucide/vue'
 import Avatar from '@/components/ui/Avatar.vue'
@@ -28,10 +29,11 @@ import { authorKey } from '@/lib/graph/authorKey'
 import { isHeadSymbolicRef } from '@/lib/git/headRef'
 import { formatRefLabel } from '@shared/git/refLabel'
 import { githubCommitUrl } from '@shared/git/githubUrl'
-import type { Commit, Ref } from '@/types/git'
+import type { Branch, Commit, Ref } from '@/types/git'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import type { GraphNode } from '@/lib/graph/computeGraphLayout'
 import { findLaneBranchPreview } from '@/lib/graph/commitLaneBranchPreview'
+import { branchFromRef } from '@/features/branch-sidebar/branchRefUtils'
 import { remoteNameFromRef } from '@/lib/git/remoteProvider'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { useRepositoryStore } from '@/stores/repository'
@@ -247,17 +249,57 @@ const nodeToBarConnectorStyle = computed((): Record<string, string> | null => {
   }
 })
 
-  const menu = computed<MenuItem[]>(() => {
-  const items: MenuItem[] = [
-    { label: t('graph.commitMenu.checkout'), icon: Check, onSelect: () => act('checkout-commit') },
-    { label: t('graph.commitMenu.createBranch'), icon: GitBranch, onSelect: () => beginBranchHere() },
-  ]
+function branchRefName(branch: Branch): string {
+  return branch.kind === 'remote' && branch.remote ? `${branch.remote}/${branch.name}` : branch.name
+}
 
-  if (ui.isAdvanced) {
-    items.push({ label: t('graph.commitMenu.tag'), icon: TagIcon, onSelect: () => repo.createTagAt(props.commit.sha) })
+/**
+ * Branch the commit menu acts on. The checked-out branch is skipped: merging
+ * or rebasing it against itself is a no-op, and its own chip menu covers it.
+ */
+const menuBranch = computed((): { branch: Branch; fullName: string } | null => {
+  const currentId = repo.currentBranch?.id
+  for (const ref of props.commit.refs) {
+    if (ref.type !== 'localBranch' && ref.type !== 'remoteBranch') continue
+    const branch = branchFromRef(ref, repo.branches)
+    if (!branch || branch.isCurrent || branch.id === currentId) continue
+    return { branch, fullName: branchRefName(branch) }
+  }
+  return null
+})
+
+const menu = computed<MenuItem[]>(() => {
+  const items: MenuItem[] = []
+  const branch = menuBranch.value
+  const currentName = repo.currentBranch?.name ?? 'HEAD'
+
+  if (branch) {
+    items.push(
+      {
+        label: t('graph.commitMenu.mergeBranchIntoCurrent', {
+          branch: branch.fullName,
+          current: currentName,
+        }),
+        icon: GitMerge,
+        onSelect: () => void repo.runAction({ kind: 'merge', target: branch.fullName }),
+      },
+      {
+        label: t('graph.commitMenu.rebaseCurrentOntoBranch', {
+          current: currentName,
+          branch: branch.fullName,
+        }),
+        icon: Spline,
+        onSelect: () => void repo.runAction({ kind: 'rebase', target: branch.fullName }),
+      },
+      { separator: true },
+    )
   }
 
-  items.push({ separator: true })
+  items.push(
+    { label: t('graph.commitMenu.checkout'), icon: Check, onSelect: () => act('checkout-commit') },
+    { label: t('graph.commitMenu.createBranch'), icon: GitBranch, onSelect: () => beginBranchHere() },
+    { separator: true },
+  )
 
   if (ui.isAdvanced) {
     items.push({ label: t('graph.commitMenu.cherryPick'), icon: Cherry, onSelect: () => act('cherry-pick') })
@@ -284,17 +326,36 @@ const nodeToBarConnectorStyle = computed((): Record<string, string> | null => {
     )
   }
 
+  items.push({
+    label: t('graph.commitMenu.resetToHere'),
+    icon: RotateCcw,
+    children: [
+      { label: t('graph.commitMenu.resetSoft'), shortcut: '--soft', onSelect: () => act('reset-soft') },
+      { label: t('graph.commitMenu.resetMixed'), shortcut: '--mixed', onSelect: () => act('reset-mixed') },
+      { label: t('graph.commitMenu.resetHard'), shortcut: '--hard', danger: true, onSelect: () => act('reset-hard') },
+    ],
+  })
+
+  items.push({ separator: true })
+
+  if (branch) {
+    items.push(
+      {
+        label: t('graph.commitMenu.deleteBranch', { branch: branch.fullName }),
+        icon: Trash2,
+        danger: true,
+        onSelect: () => deleteMenuBranch(branch),
+      },
+      { separator: true },
+      {
+        label: t('graph.branchMenu.copyBranchName'),
+        icon: Copy,
+        onSelect: () => copyBranchName(branch.fullName),
+      },
+    )
+  }
+
   items.push(
-    {
-      label: t('graph.commitMenu.resetToHere'),
-      icon: RotateCcw,
-      children: [
-        { label: t('graph.commitMenu.resetSoft'), shortcut: '--soft', onSelect: () => act('reset-soft') },
-        { label: t('graph.commitMenu.resetMixed'), shortcut: '--mixed', onSelect: () => act('reset-mixed') },
-        { label: t('graph.commitMenu.resetHard'), shortcut: '--hard', danger: true, onSelect: () => act('reset-hard') },
-      ],
-    },
-    { separator: true },
     { label: t('graph.commitMenu.copySha'), icon: Copy, shortcut: '⌘C', onSelect: copySha },
     { label: t('graph.commitMenu.openOnGithub'), icon: ExternalLink, onSelect: openOnGithub },
     { separator: true },
@@ -304,6 +365,17 @@ const nodeToBarConnectorStyle = computed((): Record<string, string> | null => {
       onSelect: hideAuthor,
     },
   )
+
+  if (ui.isAdvanced) {
+    items.push(
+      { separator: true },
+      {
+        label: t('graph.branchMenu.createTag'),
+        icon: TagIcon,
+        onSelect: () => repo.createTagAt(props.commit.sha),
+      },
+    )
+  }
 
   return items
 })
@@ -346,6 +418,23 @@ function mergeSquash(): void {
 function copySha(): void {
   void navigator.clipboard?.writeText(props.commit.sha)
   toast.push(t('graph.toast.copiedSha'), 'info')
+}
+
+function copyBranchName(fullName: string): void {
+  void navigator.clipboard?.writeText(fullName)
+  toast.push(t('graph.toast.copied', { target: t('graph.copyTarget.branchName') }), 'info')
+}
+
+function deleteMenuBranch(entry: { branch: Branch; fullName: string }): void {
+  if (entry.branch.kind === 'remote') {
+    void repo.runAction({
+      kind: 'delete-remote-branch',
+      target: entry.fullName,
+      meta: entry.branch.remote ? { remote: entry.branch.remote } : undefined,
+    })
+    return
+  }
+  void repo.deleteBranch(entry.branch.name)
 }
 
 function hideAuthor(): void {

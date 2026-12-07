@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Tải xuống",
-    "later": "Để sau",
     "hintMac": "\"Tải xuống\" cài đặt phiên bản mới tại chỗ và khởi động lại ứng dụng.",
     "hintOther": "Tải xuống sẽ khởi chạy trình cài đặt từ GitHub.",
     "failedTitle": "Cập nhật thất bại",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Không thể kết nối GitHub để kiểm tra cập nhật. Hãy kiểm tra kết nối và thử lại.",
     "compareFailedBody": "Không thể so sánh bản phát hành mới nhất ({release}) với phiên bản của bạn (v{version}).",
     "upToDateTitle": "Bạn đã dùng bản mới nhất",
-    "upToDateBody": "Git Light v{version} là phiên bản mới nhất.",
-    "availableTitle": "Đã có phiên bản {version}.",
-    "runningVersion": "Bạn đang chạy v{version}.",
-    "whatsNew": "Có gì mới:"
+    "upToDateBody": "Git Light v{version} là phiên bản mới nhất."
+  },
+  "profiles": {
+    "button": "Chuyển hồ sơ",
+    "heading": "Hồ sơ",
+    "new": "Hồ sơ mới…",
+    "edit": "Chỉnh sửa hồ sơ hiện tại…",
+    "createTitle": "Hồ sơ mới",
+    "editTitle": "Chỉnh sửa hồ sơ",
+    "name": "Tên",
+    "namePlaceholder": "Tên hồ sơ",
+    "nameRequired": "Nhập tên cho hồ sơ này.",
+    "icon": "Biểu tượng",
+    "startTitle": "Bắt đầu với",
+    "start": "Bắt đầu mới",
+    "startHint": "Bắt đầu với cài đặt mặc định và không mở kho lưu trữ nào.",
+    "copy": "Sao chép cấu hình hiện tại",
+    "copyHint": "Sao chép cài đặt và các kho lưu trữ đang mở của hồ sơ này.",
+    "create": "Tạo hồ sơ",
+    "save": "Lưu thay đổi",
+    "delete": "Xóa hồ sơ",
+    "confirmDelete": "Xác nhận xóa",
+    "deleteHint": "Xóa cài đặt và các tab đang mở của hồ sơ này.",
+    "defaultName": "Hồ sơ {n}"
   }
 }

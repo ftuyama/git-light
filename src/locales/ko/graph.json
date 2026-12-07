@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "커밋 체크아웃",
     "createBranch": "여기에 브랜치 만들기",
-    "tag": "커밋에 태그 지정",
+    "mergeBranchIntoCurrent": "{branch}을(를) {current}에 병합",
+    "rebaseCurrentOntoBranch": "{current}을(를) {branch}로 리베이스",
+    "deleteBranch": "{branch} 삭제",
     "cherryPick": "체리픽",
     "revert": "커밋 되돌리기",
     "mergeIntoCurrent": "현재 브랜치에 병합",

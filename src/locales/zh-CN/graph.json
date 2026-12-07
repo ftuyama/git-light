@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "检出提交",
     "createBranch": "在此创建分支",
-    "tag": "在此提交上打标签",
+    "mergeBranchIntoCurrent": "将 {branch} 合并到 {current}",
+    "rebaseCurrentOntoBranch": "将 {current} 变基到 {branch}",
+    "deleteBranch": "删除 {branch}",
     "cherryPick": "拣选",
     "revert": "还原提交",
     "mergeIntoCurrent": "合并到当前分支",

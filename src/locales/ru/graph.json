@@ -27,7 +27,9 @@
   "commitMenu": {
     "checkout": "Переключиться на коммит",
     "createBranch": "Создать ветку здесь",
-    "tag": "Поставить тег",
+    "mergeBranchIntoCurrent": "Слить {branch} с {current}",
+    "rebaseCurrentOntoBranch": "Перебазировать {current} на {branch}",
+    "deleteBranch": "Удалить {branch}",
     "cherryPick": "Cherry-pick",
     "revert": "Откатить коммит",
     "mergeIntoCurrent": "Слить с текущей",

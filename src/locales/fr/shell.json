@@ -252,7 +252,6 @@
   },
   "update": {
     "download": "Télécharger",
-    "later": "Plus tard",
     "hintMac": "« Télécharger » installe la nouvelle version sur place et redémarre l’application.",
     "hintOther": "Télécharger lance l’installateur depuis GitHub.",
     "failedTitle": "Échec de la mise à jour",
@@ -261,9 +260,29 @@
     "checkFailedBody": "Impossible de joindre GitHub pour rechercher des mises à jour. Vérifiez votre connexion et réessayez.",
     "compareFailedBody": "Impossible de comparer la dernière version ({release}) avec votre version (v{version}).",
     "upToDateTitle": "Vous êtes à jour",
-    "upToDateBody": "Git Light v{version} est la dernière version.",
-    "availableTitle": "La version {version} est disponible.",
-    "runningVersion": "Vous utilisez la version v{version}.",
-    "whatsNew": "Nouveautés :"
+    "upToDateBody": "Git Light v{version} est la dernière version."
+  },
+  "profiles": {
+    "button": "Changer de profil",
+    "heading": "Profils",
+    "new": "Nouveau profil…",
+    "edit": "Modifier le profil actuel…",
+    "createTitle": "Nouveau profil",
+    "editTitle": "Modifier le profil",
+    "name": "Nom",
+    "namePlaceholder": "Nom du profil",
+    "nameRequired": "Saisissez un nom pour ce profil.",
+    "icon": "Icône",
+    "startTitle": "Commencer avec",
+    "start": "Partir de zéro",
+    "startHint": "Commencer avec les paramètres par défaut et aucun dépôt ouvert.",
+    "copy": "Copier la configuration actuelle",
+    "copyHint": "Copier les paramètres et les dépôts ouverts de ce profil.",
+    "create": "Créer le profil",
+    "save": "Enregistrer les modifications",
+    "delete": "Supprimer le profil",
+    "confirmDelete": "Confirmer la suppression",
+    "deleteHint": "Supprime les paramètres et les onglets ouverts de ce profil.",
+    "defaultName": "Profil {n}"
   }
 }

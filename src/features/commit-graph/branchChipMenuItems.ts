@@ -2,6 +2,7 @@ import {
   Check,
   Cherry,
   Copy,
+  Download,
   Eye,
   EyeOff,
   FolderGit2,
@@ -11,10 +12,13 @@ import {
   Link as LinkIcon,
   ListTree,
   Pencil,
+  RotateCcw,
   Spline,
   Star,
   Tag as TagIcon,
   Trash2,
+  Undo2,
+  Upload,
 } from '@lucide/vue'
 import type { MenuItem } from '@/components/ui/menu'
 import type { Branch } from '@/types/git'
@@ -31,6 +35,10 @@ export interface BranchChipMenuOptions {
   commitSha?: string
   /** Show power-user entries (interactive rebase, cherry pick, tags). */
   advanced?: boolean
+  /** Offer Pull/Push when the branch is the checked-out one. */
+  sync?: boolean
+  /** Offer reset/revert of the branch tip commit. */
+  history?: boolean
   /** Current graph visibility of the branch, so the menu can offer hide/show. */
   hiddenFromGraph?: boolean
   onToggleHidden?: () => void
@@ -67,6 +75,22 @@ async function copyLink(url: string | null): Promise<void> {
   await copyText(url, 'graph.copyTarget.link')
 }
 
+/** Remote and remote branch a local branch pushes to / pulls from. */
+function syncTargetFor(
+  repo: RepositoryStore,
+  branch: Branch,
+): { remote: string; remoteBranch: string } {
+  const upstream = branch.upstream ?? ''
+  const slash = upstream.indexOf('/')
+  if (slash > 0) {
+    return { remote: upstream.slice(0, slash), remoteBranch: upstream.slice(slash + 1) }
+  }
+  return {
+    remote: repo.repository?.remotes?.[0]?.name ?? 'origin',
+    remoteBranch: branch.name,
+  }
+}
+
 export function branchChipMenuItems(
   repo: RepositoryStore,
   branch: Branch,
@@ -81,6 +105,48 @@ export function branchChipMenuItems(
   const isKnownBranch = repo.branches.some((b) => b.id === branch.id)
 
   const items: MenuItem[] = []
+  const showSync = Boolean(options.sync && !isRemote)
+  const setUpstreamAtTop = showSync
+  const syncTarget = showSync ? syncTargetFor(repo, branch) : null
+
+  if (showSync && syncTarget) {
+    items.push(
+      {
+        label: translate('shell.toolbar.pullFf'),
+        icon: Download,
+        onSelect: () =>
+          isCurrent
+            ? void repo.runPullMode('ff')
+            : void repo.runAction({
+                kind: 'pull',
+                target: branch.name,
+                meta: syncTarget,
+              }),
+      },
+      {
+        label: translate('shell.toolbar.push'),
+        icon: Upload,
+        onSelect: () =>
+          isCurrent
+            ? void repo.runAction({ kind: 'push' })
+            : void repo.runAction({
+                kind: 'push',
+                target: branch.name,
+                meta: syncTarget,
+              }),
+      },
+    )
+  }
+
+  if (setUpstreamAtTop) {
+    items.push({
+      label: translate('graph.branchMenu.setUpstream'),
+      icon: LinkIcon,
+      onSelect: () => void repo.setUpstream(branch.name),
+    })
+  }
+
+  if (showSync) items.push({ separator: true })
 
   if (!isCurrent) {
     items.push({
@@ -118,6 +184,39 @@ export function branchChipMenuItems(
         label: translate('graph.branchMenu.rebaseCurrentOntoThis'),
         icon: Spline,
         onSelect: () => void repo.runAction({ kind: 'rebase', target: fullName }),
+      },
+    )
+  }
+
+  if (options.history && sha && !isRemote) {
+    items.push(
+      { separator: true },
+      {
+        label: translate('graph.commitMenu.resetToHere'),
+        icon: RotateCcw,
+        children: [
+          {
+            label: translate('graph.commitMenu.resetSoft'),
+            shortcut: '--soft',
+            onSelect: () => void repo.runAction({ kind: 'reset-soft', target: sha }),
+          },
+          {
+            label: translate('graph.commitMenu.resetMixed'),
+            shortcut: '--mixed',
+            onSelect: () => void repo.runAction({ kind: 'reset-mixed', target: sha }),
+          },
+          {
+            label: translate('graph.commitMenu.resetHard'),
+            shortcut: '--hard',
+            danger: true,
+            onSelect: () => void repo.runAction({ kind: 'reset-hard', target: sha }),
+          },
+        ],
+      },
+      {
+        label: translate('graph.commitMenu.revert'),
+        icon: Undo2,
+        onSelect: () => void repo.runAction({ kind: 'revert', target: sha }),
       },
     )
   }
@@ -181,18 +280,18 @@ export function branchChipMenuItems(
   }
 
   if (!isRemote) {
-    items.push(
-      {
+    if (!setUpstreamAtTop) {
+      items.push({
         label: translate('graph.branchMenu.setUpstream'),
         icon: LinkIcon,
         onSelect: () => void repo.setUpstream(branch.name),
-      },
-      {
-        label: translate('graph.branchMenu.rename'),
-        icon: Pencil,
-        onSelect: () => void repo.renameBranch(branch.name),
-      },
-    )
+      })
+    }
+    items.push({
+      label: translate('graph.branchMenu.rename'),
+      icon: Pencil,
+      onSelect: () => void repo.renameBranch(branch.name),
+    })
     if (isKnownBranch) {
       items.push({
         label: branch.isFavorite
