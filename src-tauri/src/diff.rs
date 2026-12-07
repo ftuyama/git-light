@@ -706,28 +706,19 @@ pub async fn fetch_diff(cwd: &Path, req: &DiffFetch) -> Result<DiffResult, GitEr
         ],
         DiffSource::Commit => {
             let sha = req.sha.clone().unwrap_or_else(|| "HEAD".to_string());
-            let parents = commit_parents(cwd, &sha).await?;
-            if parents.len() > 1 {
-                vec![
-                    "diff".into(),
-                    "-m".into(),
-                    "--first-parent".into(),
-                    format!("{}^1", sha),
-                    sha,
-                    "--".into(),
-                    safe_path.clone(),
-                ]
-            } else if parents.len() == 1 {
-                vec![
-                    "diff".into(),
-                    format!("{}^", sha),
-                    sha,
-                    "--".into(),
-                    safe_path.clone(),
-                ]
-            } else {
-                vec!["show".into(), sha, "--".into(), safe_path.clone()]
-            }
+            // One spawn for every commit kind: `show` covers roots and normal
+            // commits, and `-m --first-parent` yields the same first-parent
+            // diff for a merge. The old `rev-list` parent probe cost an extra
+            // git process on every commit-file click.
+            vec![
+                "show".into(),
+                "-m".into(),
+                "--first-parent".into(),
+                "--format=".into(),
+                sha,
+                "--".into(),
+                safe_path.clone(),
+            ]
         }
         DiffSource::Range => vec![
             "diff".into(),
@@ -1377,6 +1368,37 @@ mod tests {
             .expect("commit files must work");
         assert!(!files.is_empty());
         assert!(files.iter().all(|f| !f.path.is_empty()));
+    }
+
+    #[tokio::test]
+    async fn fetches_commit_diff_for_head_file() {
+        let cwd = fixture_repo();
+        let (ok, stdout, _) = crate::git::git_text(&cwd, &["rev-parse", "HEAD"])
+            .await
+            .unwrap();
+        assert!(ok);
+        let sha = stdout.trim().to_string();
+        let files = fetch_commit_files(&cwd, &sha)
+            .await
+            .expect("commit files must work");
+        let file = files
+            .iter()
+            .find(|f| !matches!(f.status, crate::git::WireFileStatus::Deleted))
+            .expect("HEAD commit must touch a file");
+        let diff = fetch_diff(
+            &cwd,
+            &DiffFetch {
+                source: DiffSource::Commit,
+                path: file.path.clone(),
+                sha: Some(sha),
+                to_sha: None,
+                ignore_whitespace: false,
+            },
+        )
+        .await
+        .expect("commit diff must work");
+        assert_eq!(diff.path, file.path);
+        assert!(!diff.hunks.is_empty(), "commit diff must have hunks");
     }
 
     #[tokio::test]

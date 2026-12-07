@@ -61,9 +61,19 @@ export function buildTimeMarkers(
   const markers: TimeMarker[] = []
   const claimed = new Set<number>()
 
+  // Thresholds are ordered by age, so each first-match index is >= the
+  // previous one: scanning resumes from the last match instead of restarting
+  // from row 0 for every threshold. `firstMatch` stays equivalent to the
+  // per-threshold `findIndex` even when dates are not strictly sorted.
+  let firstMatch = 0
   for (const threshold of TIME_MARKER_THRESHOLDS) {
     const cutoff = nowMs - threshold.ms
-    const commitIndex = commits.findIndex((commit) => commit.date.getTime() <= cutoff)
+    let commitIndex = firstMatch
+    while (commitIndex < commits.length && commits[commitIndex].date.getTime() > cutoff) {
+      commitIndex++
+    }
+    if (commitIndex >= commits.length) break
+    firstMatch = commitIndex
     if (commitIndex <= 0) continue
     if (claimed.has(commitIndex)) continue
     claimed.add(commitIndex)

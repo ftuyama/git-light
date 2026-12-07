@@ -623,7 +623,20 @@ pub async fn build_snapshot_with_info(
 ) -> Result<WireSnapshot, GitError> {
     let cwd = info.path.clone();
 
-    let (commits_out, branches_out, working_tree_out) = tokio::join!(
+    // Every scope is independent (stash-base backfill is the only dependent
+    // step and runs after this), so they share one round of git spawns. Two
+    // sequential joins used to add a full round-trip to every snapshot.
+    let (
+        commits_out,
+        branches_out,
+        working_tree_out,
+        tags,
+        stashes,
+        worktrees,
+        remotes,
+        head,
+        identity,
+    ) = tokio::join!(
         async {
             if opts.with_commits {
                 crate::log::fetch_commit_log(&cwd, opts.commit_limit, opts.graph_all, None, 0)
@@ -647,12 +660,6 @@ pub async fn build_snapshot_with_info(
                 Ok(None)
             }
         },
-    );
-    let bundle = commits_out?;
-    let branches = branches_out?.unwrap_or_default();
-    let working_tree = working_tree_out?.unwrap_or_default();
-
-    let (tags, stashes, worktrees, remotes, head, identity) = tokio::join!(
         async {
             if opts.with_tags {
                 crate::refs::fetch_tags(&cwd).await
@@ -689,6 +696,10 @@ pub async fn build_snapshot_with_info(
         // One spawn for both config keys instead of two.
         git_text(&cwd, &["config", "--get-regexp", "^user\\.(name|email)$"]),
     );
+
+    let bundle = commits_out?;
+    let branches = branches_out?.unwrap_or_default();
+    let working_tree = working_tree_out?.unwrap_or_default();
 
     let (branch_res, head_res) = head;
     let (_, branch_out, _) = branch_res?;

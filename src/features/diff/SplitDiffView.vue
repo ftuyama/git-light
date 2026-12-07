@@ -54,22 +54,30 @@ const diffRef = toRef(props, 'diff')
 const { canStage, canPartialStage, canDiscard, stageHunk, unstageHunk, discardHunk, stageLines, unstageLines } =
   useDiffStaging(diffRef)
 
-const splitInlineHtml = computed(() => {
-  const map = new Map<string, { left: string | null; right: string | null }>()
+/**
+ * Pairs worth an intra-line highlight. Pairing is cheap; rendering is deferred
+ * to the visible rows (see `cellHtml`) because the list is virtualized and
+ * eagerly word-diffing a large file blocked the main thread.
+ */
+const splitInlinePairs = computed(() => {
+  const map = new Map<string, { oldText: string; newText: string }>()
   for (const row of rows.value) {
     if (row.kind !== 'line') continue
     if (row.left.type === 'del' && row.right.type === 'add') {
       if (!shouldInlineHighlight(row.left.content, row.right.content)) continue
-      const { oldHtml, newHtml } = renderInlineDiff(
-        row.left.content,
-        row.right.content,
-        props.diff.language,
-      )
-      map.set(row.key, { left: oldHtml, right: newHtml })
+      map.set(row.key, { oldText: row.left.content, newText: row.right.content })
     }
   }
   return map
 })
+
+/** Rendered pair HTML by `rowKey:side`, filled on first paint and per diff. */
+const splitInlineCache = new Map<string, string>()
+
+watch(
+  () => props.diff,
+  () => splitInlineCache.clear(),
+)
 
 function cellHtml(
   rowKey: string,
@@ -78,8 +86,20 @@ function cellHtml(
   content: string,
 ): string {
   if ((type === 'add' || type === 'del') && content) {
-    const inline = splitInlineHtml.value.get(rowKey)?.[side]
-    if (inline != null) return inline
+    const key = `${rowKey}:${side}`
+    const cached = splitInlineCache.get(key)
+    if (cached != null) return cached
+    const pair = splitInlinePairs.value.get(rowKey)
+    if (pair) {
+      const { oldHtml, newHtml } = renderInlineDiff(
+        pair.oldText,
+        pair.newText,
+        props.diff.language,
+      )
+      splitInlineCache.set(`${rowKey}:left`, oldHtml)
+      splitInlineCache.set(`${rowKey}:right`, newHtml)
+      return splitInlineCache.get(key) ?? highlightLine(content, props.diff.language)
+    }
   }
   return highlightLine(content, props.diff.language)
 }
