@@ -99,14 +99,29 @@ const SYNTAX_THEMES: Record<string, string> = {
 const LIGHT_APP_THEMES = new Set(['light', 'solarized-light'])
 
 /** `app` follows the app theme; explicit code palettes keep their own colors. */
-function currentTheme(): string {
-  codeThemeTick.value
+function resolveTheme(): string {
   if (typeof document === 'undefined') return 'github-dark'
   const root = document.documentElement
   const syntax = root.dataset.syntax ?? 'app'
   const explicit = SYNTAX_THEMES[syntax]
   if (explicit) return explicit
   return LIGHT_APP_THEMES.has(root.dataset.theme ?? '') ? 'github-light' : 'github-dark'
+}
+
+let cachedTick = -1
+let cachedTheme = ''
+
+/**
+ * Reading the tick registers the theme attributes as a dependency, so a
+ * computed that highlights rows re-runs after the palette changes.
+ */
+function currentTheme(): string {
+  const tick = codeThemeTick.value
+  if (tick !== cachedTick || !cachedTheme) {
+    cachedTick = tick
+    cachedTheme = resolveTheme()
+  }
+  return cachedTheme
 }
 
 const aliasMap: Record<string, string> = {
