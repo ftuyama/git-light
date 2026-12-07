@@ -7,6 +7,7 @@
   "categories": {
     "general": "一般",
     "appearance": "外観",
+    "editor": "エディター",
     "interface": "インターフェース",
     "language": "言語",
     "views": "表示",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "カラーテーマ",
     "themeDescription": "アプリケーションのインターフェースに使用するカラーパレットを選択します。",
-    "typography": "タイポグラフィ"
+    "typography": "タイポグラフィ",
+    "codeColors": "コードの色",
+    "codeColorsDescription": "差分とblameのコードに使う構文の色を選択します。"
+  },
+  "syntaxThemes": {
+    "app": "アプリのテーマに合わせる",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "インターフェースモード",
@@ -72,7 +83,7 @@
     "version": "アプリのバージョン",
     "versionDescription": "左端にアプリのバージョンを表示します。",
     "zoom": "ズームコントロール",
-    "zoomDescription": "コミットグラフのズームセレクターを表示します。",
+    "zoomDescription": "インターフェースのズームセレクターを表示します。",
     "commits": "コミット数",
     "commitsDescription": "グラフに読み込まれているコミット数を表示します。",
     "output": "出力の切り替え",
@@ -280,5 +291,16 @@
     "credits": "クレジットとバージョン",
     "creditsDescription": "アプリのバージョン、作成者へのリンク、サードパーティのクレジット。",
     "shortcutDescription": "ショートカット · {category}"
+  },
+  "editor": {
+    "font": "フォント",
+    "defaultFont": "デフォルト",
+    "monospaceOnly": "等幅フォントのみ表示",
+    "fontSize": "フォントサイズ",
+    "tabSize": "タブサイズ",
+    "display": "表示",
+    "syntaxHighlighting": "構文ハイライト",
+    "lineNumbers": "行番号を表示",
+    "wordWrap": "折り返し"
   }
 }

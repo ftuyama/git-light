@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { buildFullUnifiedLines } from '@/lib/diff/buildFileRows'
 import { mockDiff } from './mockDiff'
 
 function lines(diff: ReturnType<typeof mockDiff>) {
@@ -31,8 +32,19 @@ describe('mockDiff', () => {
     expect(lines(deleted).every((line) => line.type === 'del')).toBe(true)
   })
 
-  it('maps extensions to languages and templates', () => {
-    expect(mockDiff('App.vue').language).toBe('vue')
+  it('ships whole-file content that lines up with the hunks', () => {
+    const diff = mockDiff('src/features/payment/authorize.ts')
+    const rows = buildFullUnifiedLines(diff)
+    expect(rows).not.toBeNull()
+    expect(rows!.some((row) => row.type === 'add')).toBe(true)
+    expect(rows!.length).toBeGreaterThan(diff.hunks.length)
+
+    const deleted = mockDiff('src/features/payment/old.ts', 'deleted')
+    expect(deleted.content).toBe('')
+    expect(buildFullUnifiedLines(deleted)!.every((row) => row.type === 'del')).toBe(true)
+  })
+
+  it('maps extensions to languages and templates', () => {    expect(mockDiff('App.vue').language).toBe('vue')
     expect(mockDiff('styles.css').language).toBe('css')
     expect(mockDiff('README.md').language).toBe('markdown')
     expect(mockDiff('data.json').language).toBe('json')

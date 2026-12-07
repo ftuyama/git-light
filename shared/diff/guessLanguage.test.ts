@@ -11,14 +11,14 @@ describe('guessLanguage', () => {
 
   it('maps JavaScript extensions', () => {
     expect(guessLanguage('src/index.js')).toBe('javascript')
-    expect(guessLanguage('src/App.jsx')).toBe('javascript')
+    expect(guessLanguage('src/App.jsx')).toBe('jsx')
     expect(guessLanguage('dist/index.mjs')).toBe('javascript')
     expect(guessLanguage('config.cjs')).toBe('javascript')
   })
 
   it('maps TypeScript extensions', () => {
     expect(guessLanguage('src/main.ts')).toBe('typescript')
-    expect(guessLanguage('src/App.tsx')).toBe('typescript')
+    expect(guessLanguage('src/App.tsx')).toBe('tsx')
     expect(guessLanguage('src/worker.mts')).toBe('typescript')
     expect(guessLanguage('config.cts')).toBe('typescript')
   })

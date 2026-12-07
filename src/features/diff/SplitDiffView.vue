@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
 import type { DiffResult } from '@shared/git/models'
 import { useDiffStaging } from '@/composables/useDiffStaging'
 import { buildSplitRows, type SplitHunkRow, type SplitLineRow } from '@/lib/diff/buildSplitRows'
+import { changeBlockStarts } from '@/lib/diff/changeBlockStarts'
+import { buildFullSplitRows } from '@/lib/diff/buildFileRows'
+import { widestLine } from '@/lib/diff/widestLine'
 import { collectSplitLineIndices } from '@/lib/diff/pairedLineIndices'
 import { lineBgClass, lineTextClass } from '@/lib/diff/diffLineStyles'
-import { highlightLine } from '@/lib/diff/highlight'
+import { highlightLine, escapeHtmlLine } from '@/lib/diff/highlight'
 import { renderInlineDiff, shouldInlineHighlight } from '@/lib/diff/wordDiff'
 import {
-  DIFF_ROW_HEIGHT,
   estimateWrappedRowHeight,
 } from '@/lib/diff/estimateWrappedRowHeight'
+import { editorCharWidth, editorLineHeight } from '@/lib/editorAppearance'
 import { useUiStore } from '@/stores/ui'
 import { useDiffLineVirtualizer } from './composables/useDiffLineVirtualizer'
 import DiffStageButton from './DiffStageButton.vue'
@@ -18,27 +21,50 @@ import DiffDiscardButton from './DiffDiscardButton.vue'
 
 const props = defineProps<{
   diff: DiffResult
+  /** Render the whole new-side file instead of the hunks. */
+  full?: boolean
 }>()
 
 const ui = useUiStore()
-const wordWrap = computed(() => ui.diffWordWrap)
+const wordWrap = computed(() => ui.editorWordWrap)
+const rowHeightPx = computed(() => editorLineHeight(ui.editorFontSize))
+const charWidth = computed(() => editorCharWidth(ui.editorFontSize))
 const codeColumnWidth = ref(400)
 
-const rows = computed(() => buildSplitRows(props.diff.hunks))
+const rows = computed(() => {
+  if (props.full && props.diff.content != null) {
+    const full = buildFullSplitRows(props.diff)
+    if (full) return full
+  }
+  return buildSplitRows(props.diff.hunks)
+})
+/** Per-pane content width used to give every row the same background block. */
+const widest = computed(() => {
+  const left: string[] = []
+  const right: string[] = []
+  for (const row of rows.value) {
+    if (row.kind !== 'line') continue
+    if (row.left.type !== 'empty') left.push(row.left.content)
+    if (row.right.type !== 'empty') right.push(row.right.content)
+  }
+  return { left: widestLine(left), right: widestLine(right) }
+})
 const rowCount = computed(() => rows.value.length)
 
 const rowHeightForIndex = computed(() => {
-  if (!wordWrap.value) return undefined
   const width = codeColumnWidth.value
+  const height = rowHeightPx.value
+  const advance = charWidth.value
   return (index: number) => {
     const row = rows.value[index]
-    if (!row) return DIFF_ROW_HEIGHT
-    if (row.kind === 'hunk') return estimateWrappedRowHeight(row.header, width)
+    if (!row) return height
+    if (!wordWrap.value) return height
+    if (row.kind === 'hunk') return estimateWrappedRowHeight(row.header, width, height, advance)
     const left = row.left.type === 'empty' ? '' : row.left.content
     const right = row.right.type === 'empty' ? '' : row.right.content
     return Math.max(
-      estimateWrappedRowHeight(left, width),
-      estimateWrappedRowHeight(right, width),
+      estimateWrappedRowHeight(left, width, height, advance),
+      estimateWrappedRowHeight(right, width, height, advance),
     )
   }
 })
@@ -49,6 +75,38 @@ const diffVirtualizer = useDiffLineVirtualizer(rowCount, { getRowHeight: getRowH
 const { scrollEl: leftPane, virtualItems, totalSize } = diffVirtualizer
 const rightPane = ref<HTMLElement | null>(null)
 let syncing = false
+
+/** Rows of context shown above the first change after auto-scrolling to it. */
+const FIRST_CHANGE_CONTEXT_ROWS = 3
+
+function firstChangeIndex(): number {
+  return rows.value.findIndex(
+    (row) => row.kind === 'line' && (row.left.type === 'del' || row.right.type === 'add'),
+  )
+}
+
+/**
+ * Whole-file diffs open at the top of the file, but the change can be hundreds
+ * of lines down. Jump near it so selecting a file always shows what changed.
+ * The hunk view already starts on the first hunk, so it resets to the top.
+ */
+let scrollFrame: number | undefined
+
+function scrollToFirstChange(): void {
+  if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame)
+  void nextTick(() => {
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = undefined
+      const index = props.full ? firstChangeIndex() : 0
+      if (index < 0) return
+      const target = props.full ? Math.max(0, index - FIRST_CHANGE_CONTEXT_ROWS) : 0
+      diffVirtualizer.virtualizer.value.scrollToIndex(target, { align: 'start' })
+    })
+  })
+}
+
+onMounted(scrollToFirstChange)
+watch([() => props.diff, () => props.full], scrollToFirstChange)
 
 const diffRef = toRef(props, 'diff')
 const { canStage, canPartialStage, canDiscard, stageHunk, unstageHunk, discardHunk, stageLines, unstageLines } =
@@ -98,10 +156,14 @@ function cellHtml(
       )
       splitInlineCache.set(`${rowKey}:left`, oldHtml)
       splitInlineCache.set(`${rowKey}:right`, newHtml)
-      return splitInlineCache.get(key) ?? highlightLine(content, props.diff.language)
+      return splitInlineCache.get(key) ?? plainOrHighlighted(content)
     }
   }
-  return highlightLine(content, props.diff.language)
+  return plainOrHighlighted(content)
+}
+
+function plainOrHighlighted(content: string): string {
+  return ui.editorSyntaxHighlighting ? highlightLine(content, props.diff.language) : escapeHtmlLine(content)
 }
 
 function sideClass(type: 'context' | 'add' | 'del' | 'empty'): string {
@@ -181,16 +243,17 @@ onMounted(() => {
 
 onUnmounted(() => {
   resizeObserver?.disconnect()
+  if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame)
 })
 
 watch(wordWrap, () => updateCodeColumnWidth())
 
-watch([wordWrap, codeColumnWidth], () => {
+watch([wordWrap, codeColumnWidth, rowHeightPx], () => {
   diffVirtualizer.virtualizer.value.measure()
 })
 
 function rowHeight(index: number): number {
-  return rowHeightForIndex.value?.(index) ?? DIFF_ROW_HEIGHT
+  return rowHeightForIndex.value(index)
 }
 
 function showLineButtonOnLeft(row: SplitLineRow): boolean {
@@ -200,6 +263,34 @@ function showLineButtonOnLeft(row: SplitLineRow): boolean {
 function showLineButtonOnRight(row: SplitLineRow): boolean {
   return canPartialStage.value && isStageableLineRow(row) && row.right.type === 'add'
 }
+
+/** Start row of every change block, used by the panel's change navigator. */
+const changeStarts = computed(() =>
+  changeBlockStarts(
+    rows.value.map(
+      (row) => row.kind === 'line' && (row.left.type === 'del' || row.right.type === 'add'),
+    ),
+  ),
+)
+
+/**
+ * Step to the previous/next change block relative to what is on screen.
+ * Stateless so a manual scroll never desyncs the arrows from the viewport.
+ */
+function navigateChange(direction: 1 | -1): void {
+  const starts = changeStarts.value
+  if (starts.length === 0) return
+  const top = virtualItems.value.find((item) => item.end > (leftPane.value?.scrollTop ?? 0))
+  const current = top?.index ?? 0
+  const target =
+    direction > 0
+      ? starts.find((index) => index > current)
+      : [...starts].reverse().find((index) => index < current)
+  if (target === undefined) return
+  diffVirtualizer.virtualizer.value.scrollToIndex(target, { align: 'start' })
+}
+
+defineExpose({ navigateChange })
 </script>
 
 <template>
@@ -210,15 +301,30 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
       @scroll="onLeftScroll"
     >
       <div
-        class="relative"
-        :class="wordWrap ? 'w-full' : 'min-w-max'"
+        class="relative w-full"
+        :class="wordWrap ? '' : 'min-w-max'"
         :style="{ height: `${totalSize}px` }"
       >
+        <!-- Invisible sizer: same width for every row, so add/del backgrounds
+             form a block that reaches the widest line (GitKraken-style). -->
+        <div
+          v-if="!wordWrap"
+          class="diff-row invisible flex"
+          aria-hidden="true"
+        >
+          <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
+          <span class="whitespace-pre px-1">{{ widest.left }}</span>
+          <DiffStageButton
+            v-if="canPartialStage"
+            :mode="canStage ? 'stage' : 'unstage'"
+            scope="line"
+          />
+        </div>
         <template v-for="item in virtualItems" :key="`left-${rows[item.index].key}`">
           <div
             v-if="hunkAt(item.index)"
-            class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-mono text-[11px] leading-5 font-medium text-[var(--color-info)]"
-            :class="wordWrap ? 'right-0' : 'min-w-full w-max'"
+            class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-medium text-[var(--color-info)]"
+            :class="wordWrap ? 'right-0' : 'w-full'"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
@@ -244,11 +350,12 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           </div>
           <div
             v-else-if="lineAt(item.index)"
-            class="diff-row group/diff-row absolute left-0 flex font-mono text-[11px] leading-5"
-            :class="[sideClass(lineAt(item.index)!.left.type), wordWrap ? 'right-0' : 'min-w-full w-max']"
+            class="diff-row group/diff-row absolute left-0 flex"
+            :class="[sideClass(lineAt(item.index)!.left.type), wordWrap ? 'right-0' : 'w-full']"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
+              v-if="ui.editorShowLineNumbers"
               class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
               :class="gutterTextClass(lineAt(item.index)!.left.type)"
             >
@@ -285,15 +392,28 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
       @scroll="onRightScroll"
     >
       <div
-        class="relative"
-        :class="wordWrap ? 'w-full' : 'min-w-max'"
+        class="relative w-full"
+        :class="wordWrap ? '' : 'min-w-max'"
         :style="{ height: `${totalSize}px` }"
       >
+        <div
+          v-if="!wordWrap"
+          class="diff-row invisible flex"
+          aria-hidden="true"
+        >
+          <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
+          <span class="whitespace-pre px-1">{{ widest.right }}</span>
+          <DiffStageButton
+            v-if="canPartialStage"
+            :mode="canStage ? 'stage' : 'unstage'"
+            scope="line"
+          />
+        </div>
         <template v-for="item in virtualItems" :key="`right-${rows[item.index].key}`">
           <div
             v-if="hunkAt(item.index)"
-            class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-mono text-[11px] leading-5 font-medium text-[var(--color-info)]"
-            :class="wordWrap ? 'right-0' : 'min-w-full w-max'"
+            class="diff-row group/diff-row absolute left-0 flex items-center bg-[var(--color-info)]/10 px-2 font-medium text-[var(--color-info)]"
+            :class="wordWrap ? 'right-0' : 'w-full'"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
@@ -319,11 +439,12 @@ function showLineButtonOnRight(row: SplitLineRow): boolean {
           </div>
           <div
             v-else-if="lineAt(item.index)"
-            class="diff-row group/diff-row absolute left-0 flex font-mono text-[11px] leading-5"
-            :class="[sideClass(lineAt(item.index)!.right.type), wordWrap ? 'right-0' : 'min-w-full w-max']"
+            class="diff-row group/diff-row absolute left-0 flex"
+            :class="[sideClass(lineAt(item.index)!.right.type), wordWrap ? 'right-0' : 'w-full']"
             :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
           >
             <span
+              v-if="ui.editorShowLineNumbers"
               class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
               :class="gutterTextClass(lineAt(item.index)!.right.type)"
             >

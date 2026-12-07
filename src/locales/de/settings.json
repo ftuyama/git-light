@@ -7,6 +7,7 @@
   "categories": {
     "general": "Allgemein",
     "appearance": "Darstellung",
+    "editor": "Editor",
     "interface": "Oberfläche",
     "language": "Sprache",
     "views": "Ansichten",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Farbschema",
     "themeDescription": "Wählen Sie eine Farbpalette für die Benutzeroberfläche der Anwendung.",
-    "typography": "Typografie"
+    "typography": "Typografie",
+    "codeColors": "Codefarben",
+    "codeColorsDescription": "Wähle die Syntaxfarben für Code in Diffs und Blame."
+  },
+  "syntaxThemes": {
+    "app": "App-Theme übernehmen",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Oberflächenmodus",
@@ -72,7 +83,7 @@
     "version": "App-Version",
     "versionDescription": "Die App-Version am linken Rand anzeigen.",
     "zoom": "Zoom-Steuerung",
-    "zoomDescription": "Die Zoom-Auswahl des Commit-Graphen anzeigen.",
+    "zoomDescription": "Die Zoom-Auswahl der Oberfläche anzeigen.",
     "commits": "Commit-Anzahl",
     "commitsDescription": "Anzeigen, wie viele Commits im Graphen geladen sind.",
     "output": "Ausgabe-Umschalter",
@@ -280,5 +291,16 @@
     "credits": "Danksagungen und Version",
     "creditsDescription": "App-Version, Autorenlinks und Danksagungen Dritter.",
     "shortcutDescription": "Tastenkürzel · {category}"
+  },
+  "editor": {
+    "font": "Schriftart",
+    "defaultFont": "Standard",
+    "monospaceOnly": "Nur nichtproportionale Schriftarten anzeigen",
+    "fontSize": "Schriftgröße",
+    "tabSize": "Tabulatorgröße",
+    "display": "Anzeige",
+    "syntaxHighlighting": "Syntaxhervorhebung",
+    "lineNumbers": "Zeilennummern anzeigen",
+    "wordWrap": "Zeilenumbruch"
   }
 }

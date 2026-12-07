@@ -156,7 +156,7 @@
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
     "zoomReset": "%100'e sıfırla",
-    "zoomSelect": "Commit grafiği yakınlaştırmasını seç",
+    "zoomSelect": "Yakınlaştırma düzeyini seç",
     "cancelOperation": "İşlemi iptal et",
     "output": "Çıktı",
     "toggleOutput": "Git çıktısını aç/kapat (sekme başına)",

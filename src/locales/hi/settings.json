@@ -7,6 +7,7 @@
   "categories": {
     "general": "सामान्य",
     "appearance": "रूप-रंग",
+    "editor": "संपादक",
     "interface": "इंटरफ़ेस",
     "language": "भाषा",
     "views": "दृश्य",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "रंग थीम",
     "themeDescription": "एप्लिकेशन इंटरफ़ेस के लिए एक रंग पैलेट चुनें।",
-    "typography": "टाइपोग्राफ़ी"
+    "typography": "टाइपोग्राफ़ी",
+    "codeColors": "कोड रंग",
+    "codeColorsDescription": "diff और blame में कोड के लिए सिंटैक्स रंग चुनें।"
+  },
+  "syntaxThemes": {
+    "app": "ऐप थीम के अनुसार",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "इंटरफ़ेस मोड",
@@ -72,7 +83,7 @@
     "version": "ऐप संस्करण",
     "versionDescription": "बाएँ किनारे पर ऐप संस्करण दिखाएँ।",
     "zoom": "ज़ूम नियंत्रण",
-    "zoomDescription": "कमिट ग्राफ़ ज़ूम चयनकर्ता दिखाएँ।",
+    "zoomDescription": "इंटरफ़ेस ज़ूम चयनकर्ता दिखाएँ।",
     "commits": "कमिट संख्या",
     "commitsDescription": "दिखाएँ कि ग्राफ़ में कितने कमिट लोड हैं।",
     "output": "आउटपुट टॉगल",
@@ -280,5 +291,16 @@
     "credits": "श्रेय और संस्करण",
     "creditsDescription": "ऐप संस्करण, लेखक लिंक और तृतीय-पक्ष श्रेय।",
     "shortcutDescription": "शॉर्टकट · {category}"
+  },
+  "editor": {
+    "font": "फ़ॉन्ट",
+    "defaultFont": "डिफ़ॉल्ट",
+    "monospaceOnly": "केवल मोनोस्पेस फ़ॉन्ट दिखाएँ",
+    "fontSize": "फ़ॉन्ट आकार",
+    "tabSize": "टैब आकार",
+    "display": "प्रदर्शन",
+    "syntaxHighlighting": "सिंटैक्स हाइलाइटिंग",
+    "lineNumbers": "पंक्ति संख्याएँ दिखाएँ",
+    "wordWrap": "शब्द रैप"
   }
 }

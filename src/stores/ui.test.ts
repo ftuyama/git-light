@@ -147,3 +147,34 @@ describe('auto sidebar toggle for diff view', () => {
     expect(ui.suppressPaneAnimation).toBe(false)
   })
 })
+
+describe('interface zoom', () => {
+  it('steps up and down in tenths', () => {
+    const ui = useUiStore()
+    ui.setFontScale(1)
+    ui.increaseZoom()
+    expect(ui.fontScale).toBe(1.1)
+    expect(ui.zoomPercent).toBe(110)
+    ui.decreaseZoom()
+    expect(ui.fontScale).toBe(1)
+  })
+
+  it('resets to 100%', () => {
+    const ui = useUiStore()
+    ui.setFontScale(1.5)
+    ui.resetZoom()
+    expect(ui.zoomPercent).toBe(100)
+  })
+
+  it('clamps and reports when it cannot zoom further', () => {
+    const ui = useUiStore()
+    ui.setFontScale(2)
+    expect(ui.canZoomIn).toBe(false)
+    ui.increaseZoom()
+    expect(ui.fontScale).toBe(2)
+    ui.setFontScale(0.5)
+    expect(ui.canZoomOut).toBe(false)
+    ui.decreaseZoom()
+    expect(ui.fontScale).toBe(0.5)
+  })
+})

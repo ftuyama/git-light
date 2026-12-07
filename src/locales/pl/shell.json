@@ -156,7 +156,7 @@
     "zoomIn": "Przybliż",
     "zoomOut": "Oddal",
     "zoomReset": "Przywróć 100%",
-    "zoomSelect": "Wybierz powiększenie grafu commitów",
+    "zoomSelect": "Wybierz poziom powiększenia",
     "cancelOperation": "Anuluj operację",
     "output": "Wyjście",
     "toggleOutput": "Przełącz wyjście git (dla karty)",

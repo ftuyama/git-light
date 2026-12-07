@@ -156,7 +156,7 @@
     "zoomIn": "Inzoomen",
     "zoomOut": "Uitzoomen",
     "zoomReset": "Terugzetten naar 100%",
-    "zoomSelect": "Zoom voor commitgrafiek kiezen",
+    "zoomSelect": "Zoomniveau selecteren",
     "cancelOperation": "Bewerking annuleren",
     "output": "Uitvoer",
     "toggleOutput": "Git-uitvoer aan/uit (per tabblad)",

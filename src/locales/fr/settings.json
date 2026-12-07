@@ -7,6 +7,7 @@
   "categories": {
     "general": "Général",
     "appearance": "Apparence",
+    "editor": "Éditeur",
     "interface": "Interface",
     "language": "Langue",
     "views": "Vues",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Thème de couleurs",
     "themeDescription": "Choisissez une palette de couleurs pour l’interface de l’application.",
-    "typography": "Typographie"
+    "typography": "Typographie",
+    "codeColors": "Couleurs du code",
+    "codeColorsDescription": "Choisissez les couleurs de syntaxe du code dans les diffs et le blame."
+  },
+  "syntaxThemes": {
+    "app": "Comme le thème de l’app",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Mode d’interface",
@@ -72,7 +83,7 @@
     "version": "Version de l’application",
     "versionDescription": "Afficher la version de l’application sur le bord gauche.",
     "zoom": "Contrôle du zoom",
-    "zoomDescription": "Afficher le sélecteur de zoom du graphe de commits.",
+    "zoomDescription": "Afficher le sélecteur de zoom de l'interface.",
     "commits": "Nombre de commits",
     "commitsDescription": "Afficher le nombre de commits chargés dans le graphe.",
     "output": "Bascule de sortie",
@@ -280,5 +291,16 @@
     "credits": "Crédits et version",
     "creditsDescription": "Version de l’application, liens de l’auteur et crédits tiers.",
     "shortcutDescription": "Raccourci · {category}"
+  },
+  "editor": {
+    "font": "Police",
+    "defaultFont": "Par défaut",
+    "monospaceOnly": "Afficher uniquement les polices à chasse fixe",
+    "fontSize": "Taille de police",
+    "tabSize": "Taille de tabulation",
+    "display": "Affichage",
+    "syntaxHighlighting": "Coloration syntaxique",
+    "lineNumbers": "Afficher les numéros de ligne",
+    "wordWrap": "Retour à la ligne automatique"
   }
 }

@@ -7,6 +7,7 @@
   "categories": {
     "general": "一般",
     "appearance": "外觀",
+    "editor": "編輯器",
     "interface": "介面",
     "language": "語言",
     "views": "檢視",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "配色主題",
     "themeDescription": "選擇應用程式介面的配色方案。",
-    "typography": "字型排版"
+    "typography": "字型排版",
+    "codeColors": "程式碼配色",
+    "codeColorsDescription": "選擇差異與追溯中程式碼的語法配色。"
+  },
+  "syntaxThemes": {
+    "app": "跟隨應用程式主題",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "介面模式",
@@ -72,7 +83,7 @@
     "version": "應用程式版本",
     "versionDescription": "在左側邊緣顯示應用程式版本。",
     "zoom": "縮放控制項",
-    "zoomDescription": "顯示提交圖縮放選擇器。",
+    "zoomDescription": "顯示介面縮放選擇器。",
     "commits": "提交數量",
     "commitsDescription": "顯示提交圖中已載入的提交數量。",
     "output": "輸出開關",
@@ -280,5 +291,16 @@
     "credits": "致謝與版本",
     "creditsDescription": "應用程式版本、作者連結與第三方致謝。",
     "shortcutDescription": "快速鍵 · {category}"
+  },
+  "editor": {
+    "font": "字型",
+    "defaultFont": "預設",
+    "monospaceOnly": "僅顯示等寬字型",
+    "fontSize": "字型大小",
+    "tabSize": "定位點大小",
+    "display": "顯示",
+    "syntaxHighlighting": "語法醒目提示",
+    "lineNumbers": "顯示行號",
+    "wordWrap": "自動換行"
   }
 }

@@ -7,6 +7,7 @@
   "categories": {
     "general": "일반",
     "appearance": "모양",
+    "editor": "편집기",
     "interface": "인터페이스",
     "language": "언어",
     "views": "보기",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "색상 테마",
     "themeDescription": "애플리케이션 인터페이스에 사용할 색상 팔레트를 선택하세요.",
-    "typography": "타이포그래피"
+    "typography": "타이포그래피",
+    "codeColors": "코드 색상",
+    "codeColorsDescription": "diff와 blame의 코드에 사용할 구문 색상을 선택합니다."
+  },
+  "syntaxThemes": {
+    "app": "앱 테마 따르기",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "인터페이스 모드",
@@ -72,7 +83,7 @@
     "version": "앱 버전",
     "versionDescription": "왼쪽 끝에 앱 버전을 표시합니다.",
     "zoom": "확대/축소 컨트롤",
-    "zoomDescription": "커밋 그래프 확대/축소 선택기를 표시합니다.",
+    "zoomDescription": "인터페이스 확대/축소 선택기를 표시합니다.",
     "commits": "커밋 수",
     "commitsDescription": "그래프에 불러온 커밋 수를 표시합니다.",
     "output": "출력 전환",
@@ -280,5 +291,16 @@
     "credits": "크레딧 및 버전",
     "creditsDescription": "앱 버전, 작성자 링크, 타사 크레딧.",
     "shortcutDescription": "단축키 · {category}"
+  },
+  "editor": {
+    "font": "글꼴",
+    "defaultFont": "기본값",
+    "monospaceOnly": "고정폭 글꼴만 표시",
+    "fontSize": "글꼴 크기",
+    "tabSize": "탭 크기",
+    "display": "표시",
+    "syntaxHighlighting": "구문 강조",
+    "lineNumbers": "줄 번호 표시",
+    "wordWrap": "자동 줄바꿈"
   }
 }

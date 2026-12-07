@@ -68,7 +68,7 @@ function openDialog(): void {
     <button
       type="button"
       data-testid="profile-switcher"
-      class="app-no-drag focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-panel)] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+      class="app-no-drag focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
       :aria-label="t('shell.profiles.button')"
       :title="active?.name"
     >

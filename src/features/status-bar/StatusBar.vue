@@ -19,11 +19,11 @@ import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import Tooltip from '@/components/ui/Tooltip.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
-import { STATUS_BAR_ITEM_KEYS, STATUS_BAR_ITEM_LABEL_KEYS } from '@/lib/preferences'
 import {
-  useCommitGraphZoom,
+  STATUS_BAR_ITEM_KEYS,
+  STATUS_BAR_ITEM_LABEL_KEYS,
   ZOOM_PRESETS,
-} from '@/features/commit-graph/composables/useCommitGraphZoom'
+} from '@/lib/preferences'
 import { useUiStore } from '@/stores/ui'
 import { formatBindings } from '@/lib/keybindings'
 
@@ -32,8 +32,9 @@ const output = useGitOutputStore()
 const updates = useUpdatesStore()
 const ui = useUiStore()
 const { t } = useI18n()
-const { zoomPercent, canZoomIn, canZoomOut, zoomIn, zoomOut, resetZoom, setZoomPercent } =
-  useCommitGraphZoom()
+const zoomPercent = computed(() => ui.zoomPercent)
+const canZoomIn = computed(() => ui.canZoomIn)
+const canZoomOut = computed(() => ui.canZoomOut)
 
 const stagedCount = computed(() => repo.stagedFiles.length)
 const changedCount = computed(() => repo.workingTree.length)
@@ -54,16 +55,16 @@ const statusBarMenuItems = computed<MenuItem[]>(() => [
 ])
 
 const zoomMenuItems = computed<MenuItem[]>(() => [
-  { label: t('shell.statusBar.zoomIn'), icon: ZoomIn, shortcut: formatBindings(ui.keybindings.graphZoomIn), disabled: !canZoomIn.value, onSelect: () => zoomIn() },
-  { label: t('shell.statusBar.zoomOut'), icon: ZoomOut, shortcut: formatBindings(ui.keybindings.graphZoomOut), disabled: !canZoomOut.value, onSelect: () => zoomOut() },
+  { label: t('shell.statusBar.zoomIn'), icon: ZoomIn, shortcut: formatBindings(ui.keybindings.graphZoomIn), disabled: !canZoomIn.value, onSelect: () => ui.increaseZoom() },
+  { label: t('shell.statusBar.zoomOut'), icon: ZoomOut, shortcut: formatBindings(ui.keybindings.graphZoomOut), disabled: !canZoomOut.value, onSelect: () => ui.decreaseZoom() },
   { separator: true },
   ...ZOOM_PRESETS.map((preset) => ({
-    label: `${preset}%`,
-    checked: zoomPercent.value === preset,
-    onSelect: () => setZoomPercent(preset),
+    label: `${Math.round(preset * 100)}%`,
+    checked: zoomPercent.value === Math.round(preset * 100),
+    onSelect: () => ui.setFontScale(preset),
   })),
   { separator: true },
-  { label: t('shell.statusBar.zoomReset'), shortcut: formatBindings(ui.keybindings.graphZoomReset), onSelect: () => resetZoom() },
+  { label: t('shell.statusBar.zoomReset'), shortcut: formatBindings(ui.keybindings.graphZoomReset), onSelect: () => ui.resetZoom() },
 ])
 </script>
 

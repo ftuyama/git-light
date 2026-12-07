@@ -156,7 +156,7 @@
     "zoomIn": "확대",
     "zoomOut": "축소",
     "zoomReset": "100%로 초기화",
-    "zoomSelect": "커밋 그래프 확대/축소 선택",
+    "zoomSelect": "확대/축소 수준 선택",
     "cancelOperation": "작업 취소",
     "output": "출력",
     "toggleOutput": "Git 출력 전환(탭별)",

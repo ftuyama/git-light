@@ -4,8 +4,14 @@ import {
   type CustomTheme,
 } from './customTheme'
 import { isThemePreference, type ThemePreference } from './themes'
+import {
+  DEFAULT_SYNTAX_THEME,
+  isSyntaxThemeId,
+  type SyntaxThemeId,
+} from './syntaxThemes'
 import { sanitizeKeymap, type Keymap } from './keybindings'
 import { isAppLocale, type AppLocale } from './locales'
+import { isEditorFontFamily } from './editorFonts'
 
 export type CommitColumnKey = 'author' | 'sha' | 'when'
 
@@ -104,22 +110,79 @@ export function clampCommitGraphLimit(value: number): number {
   return Math.max(COMMIT_GRAPH_LIMIT_MIN, rounded)
 }
 
-export type DiffViewMode = 'unified' | 'split'
+export type DiffViewMode = 'hunk' | 'inline' | 'split'
+
+/** `unified` is the pre-whole-file name for the hunk-only view. */
+export function sanitizeDiffViewMode(value: unknown): DiffViewMode {
+  if (value === 'hunk' || value === 'inline' || value === 'split') return value
+  if (value === 'unified') return 'hunk'
+  return 'inline'
+}
 
 export type UiMode = 'basic' | 'advanced'
 function isUiMode(value: unknown): value is UiMode {
   return value === 'basic' || value === 'advanced'
 }
 
-/** Global text/interface scale offered by the Appearance > Font size setting. */
-export const FONT_SCALE_OPTIONS = [0.9, 1, 1.1, 1.25, 1.5] as const
+/** App-wide interface zoom bounds and step (`1` = 100%). */
+export const ZOOM_MIN = 0.5
+export const ZOOM_MAX = 2
+export const ZOOM_STEP = 0.1
+
+/** Presets offered by the status bar zoom menu. */
+export const ZOOM_PRESETS = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2] as const
+
+/** Presets offered by the Appearance > Font size setting. */
+export const FONT_SCALE_OPTIONS = [0.75, 0.9, 1, 1.1, 1.25, 1.5] as const
 
 export const DEFAULT_FONT_SCALE = 1
 
+/** Bounds for the code font size used by diffs and blame. */
+export const EDITOR_FONT_SIZE_MIN = 8
+export const EDITOR_FONT_SIZE_MAX = 32
+export const DEFAULT_EDITOR_FONT_SIZE = 12
+
+export function clampEditorFontSize(value: unknown): number {
+  const rounded =
+    typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : DEFAULT_EDITOR_FONT_SIZE
+  return Math.min(EDITOR_FONT_SIZE_MAX, Math.max(EDITOR_FONT_SIZE_MIN, rounded))
+}
+
+export const EDITOR_TAB_SIZE_MIN = 1
+export const EDITOR_TAB_SIZE_MAX = 8
+export const DEFAULT_EDITOR_TAB_SIZE = 4
+
+export function clampEditorTabSize(value: unknown): number {
+  const rounded =
+    typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : DEFAULT_EDITOR_TAB_SIZE
+  return Math.min(EDITOR_TAB_SIZE_MAX, Math.max(EDITOR_TAB_SIZE_MIN, rounded))
+}
+
+function sanitizeEditorFontFamily(value: unknown): string {
+  return isEditorFontFamily(value) ? value : ''
+}
+
+/**
+ * Editor word wrap replaced the separate diff/blame toggles; keep reading the
+ * old keys so an existing preference is not lost on upgrade.
+ */
+function sanitizeEditorWordWrap(saved: Partial<UserPreferences>): boolean {
+  const legacy = saved as Partial<UserPreferences> & {
+    diffWordWrap?: boolean
+    blameWordWrap?: boolean
+  }
+  return saved.editorWordWrap ?? legacy.diffWordWrap ?? legacy.blameWordWrap ?? false
+}
+
+/** Clamp any value to the supported zoom range and round off float drift. */
 export function clampFontScale(value: unknown): number {
-  return typeof value === 'number' && (FONT_SCALE_OPTIONS as readonly number[]).includes(value)
-    ? value
-    : DEFAULT_FONT_SCALE
+  if (typeof value !== 'number' || !Number.isFinite(value)) return DEFAULT_FONT_SCALE
+  return Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value)) * 100) / 100
+}
+
+/** Step the zoom one increment in (`1`) or out (`-1`). */
+export function stepFontScale(current: number, direction: 1 | -1): number {
+  return clampFontScale(current + direction * ZOOM_STEP)
 }
 
 /**
@@ -294,17 +357,27 @@ export interface UserPreferences {
   lastRepositoryPath: string | null
   openRepoTabs: RepoTabPref[]
   diffViewMode: DiffViewMode
+  /** Font family for code in diffs/blame; empty string uses the app mono stack. */
+  editorFontFamily: string
+  editorFontSize: number
+  editorTabSize: number
+  /** Restricts the font list in settings to monospace families. */
+  editorShowMonospaceFonts: boolean
+  editorSyntaxHighlighting: boolean
+  editorShowLineNumbers: boolean
+  /** Wraps long lines in diffs and blame instead of scrolling horizontally. */
+  editorWordWrap: boolean
   theme: ThemePreference
   /** Base colors used when `theme` is `custom`; other tokens are derived in CSS. */
   customTheme: CustomTheme
-  /** Global text/interface scale; `1` = 100%. See `FONT_SCALE_OPTIONS`. */
+  /** Code colors for diffs/blame, independent of `theme`; `app` follows it. */
+  syntaxTheme: SyntaxThemeId
+  /** App-wide interface zoom; `1` = 100%. See `ZOOM_MIN`/`ZOOM_MAX`. */
   fontScale: number
   uiMode: UiMode
   /** `null` = follow the OS locale detected at startup. */
   locale: AppLocale | null
   ignoreWhitespace: boolean
-  blameWordWrap: boolean
-  diffWordWrap: boolean
   signOffCommit: boolean
   signCommit: boolean
   remoteAvatars: boolean
@@ -396,17 +469,23 @@ export function defaultPreferences(): UserPreferences {
     fileListView: 'path',
     lastRepositoryPath: null,
     openRepoTabs: [],
-    diffViewMode: 'unified',
+    diffViewMode: 'inline',
+    editorFontFamily: '',
+    editorFontSize: DEFAULT_EDITOR_FONT_SIZE,
+    editorTabSize: DEFAULT_EDITOR_TAB_SIZE,
+    editorShowMonospaceFonts: true,
+    editorSyntaxHighlighting: true,
+    editorShowLineNumbers: true,
+    editorWordWrap: false,
     // Follow the OS light/dark setting; `resolveTheme` falls back to light when
     // the platform reports no preference. An explicit theme still overrides it.
     theme: 'system',
     customTheme: { ...DEFAULT_CUSTOM_THEME },
+    syntaxTheme: DEFAULT_SYNTAX_THEME,
     fontScale: DEFAULT_FONT_SCALE,
     uiMode: 'advanced',
     locale: null,
     ignoreWhitespace: false,
-    blameWordWrap: false,
-    diffWordWrap: false,
     signOffCommit: false,
     signCommit: false,
     remoteAvatars: true,
@@ -456,15 +535,21 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
             ...(typeof tab.alias === 'string' && tab.alias.trim() ? { alias: tab.alias } : {}),
           }))
       : defaults.openRepoTabs,
-    diffViewMode: saved.diffViewMode === 'split' ? 'split' : 'unified',
+    diffViewMode: sanitizeDiffViewMode(saved.diffViewMode),
+    editorFontFamily: sanitizeEditorFontFamily(saved.editorFontFamily),
+    editorFontSize: clampEditorFontSize(saved.editorFontSize),
+    editorTabSize: clampEditorTabSize(saved.editorTabSize),
+    editorShowMonospaceFonts: saved.editorShowMonospaceFonts ?? defaults.editorShowMonospaceFonts,
+    editorSyntaxHighlighting: saved.editorSyntaxHighlighting ?? defaults.editorSyntaxHighlighting,
+    editorShowLineNumbers: saved.editorShowLineNumbers ?? defaults.editorShowLineNumbers,
+    editorWordWrap: sanitizeEditorWordWrap(saved),
     theme: isThemePreference(saved.theme) ? saved.theme : defaults.theme,
     customTheme: sanitizeCustomTheme(saved.customTheme),
+    syntaxTheme: isSyntaxThemeId(saved.syntaxTheme) ? saved.syntaxTheme : defaults.syntaxTheme,
     fontScale: clampFontScale(saved.fontScale ?? defaults.fontScale),
     uiMode: isUiMode(saved.uiMode) ? saved.uiMode : defaults.uiMode,
     locale: isAppLocale(saved.locale) ? saved.locale : defaults.locale,
     ignoreWhitespace: saved.ignoreWhitespace ?? defaults.ignoreWhitespace,
-    blameWordWrap: saved.blameWordWrap ?? defaults.blameWordWrap,
-    diffWordWrap: saved.diffWordWrap ?? defaults.diffWordWrap,
     signOffCommit: saved.signOffCommit ?? defaults.signOffCommit,
     signCommit: saved.signCommit ?? defaults.signCommit,
     remoteAvatars: saved.remoteAvatars ?? defaults.remoteAvatars,

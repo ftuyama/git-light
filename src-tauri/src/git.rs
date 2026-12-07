@@ -328,6 +328,12 @@ pub struct DiffResult {
     pub file_mode: u32,
     /// Diff content uses CRLF; rebuild line endings when applying a patch.
     pub crlf: bool,
+    /// Encoding of the content shown, when it can be determined.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub encoding: Option<String>,
+    /// Full text of the new/current side, used by the whole-file diff views.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub content: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]

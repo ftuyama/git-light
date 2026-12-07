@@ -156,7 +156,7 @@
     "zoomIn": "Phóng to",
     "zoomOut": "Thu nhỏ",
     "zoomReset": "Đặt lại về 100%",
-    "zoomSelect": "Chọn thu phóng đồ thị commit",
+    "zoomSelect": "Chọn mức thu phóng",
     "cancelOperation": "Hủy thao tác",
     "output": "Output",
     "toggleOutput": "Bật/tắt output git (theo tab)",

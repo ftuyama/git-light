@@ -28,7 +28,7 @@ export const THIRD_PARTY_CREDITS: ThirdPartyCredit[] = [
   { name: 'Pinia', url: 'https://pinia.vuejs.org/', license: 'MIT' },
   { name: 'Tailwind CSS', url: 'https://tailwindcss.com/', license: 'MIT' },
   { name: 'Lucide', url: 'https://lucide.dev/', license: 'ISC' },
-  { name: 'highlight.js', url: 'https://highlightjs.org/', license: 'BSD-3-Clause' },
+  { name: 'Shiki', url: 'https://shiki.style/', license: 'MIT' },
   { name: 'date-fns', url: 'https://date-fns.org/', license: 'MIT' },
   { name: 'TanStack Virtual', url: 'https://tanstack.com/virtual', license: 'MIT' },
   { name: 'splitpanes', url: 'https://antoniandre.github.io/splitpanes/', license: 'MIT' },

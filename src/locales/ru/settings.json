@@ -7,6 +7,7 @@
   "categories": {
     "general": "Общие",
     "appearance": "Внешний вид",
+    "editor": "Редактор",
     "interface": "Интерфейс",
     "language": "Язык",
     "views": "Отображение",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Цветовая тема",
     "themeDescription": "Выберите цветовую палитру интерфейса приложения.",
-    "typography": "Типографика"
+    "typography": "Типографика",
+    "codeColors": "Цвета кода",
+    "codeColorsDescription": "Выберите цвета подсветки синтаксиса для кода в diff и blame."
+  },
+  "syntaxThemes": {
+    "app": "Как в теме приложения",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Режим интерфейса",
@@ -72,7 +83,7 @@
     "version": "Версия приложения",
     "versionDescription": "Показывать версию приложения у левого края.",
     "zoom": "Управление масштабом",
-    "zoomDescription": "Показывать переключатель масштаба графа коммитов.",
+    "zoomDescription": "Показать выбор масштаба интерфейса.",
     "commits": "Количество коммитов",
     "commitsDescription": "Показывать, сколько коммитов загружено в граф.",
     "output": "Переключатель вывода",
@@ -280,5 +291,16 @@
     "credits": "Благодарности и версия",
     "creditsDescription": "Версия приложения, ссылки автора и благодарности сторонним проектам.",
     "shortcutDescription": "Сочетание клавиш · {category}"
+  },
+  "editor": {
+    "font": "Шрифт",
+    "defaultFont": "По умолчанию",
+    "monospaceOnly": "Показывать только моноширинные шрифты",
+    "fontSize": "Размер шрифта",
+    "tabSize": "Размер табуляции",
+    "display": "Отображение",
+    "syntaxHighlighting": "Подсветка синтаксиса",
+    "lineNumbers": "Показывать номера строк",
+    "wordWrap": "Перенос строк"
   }
 }

@@ -74,6 +74,23 @@ describe('searchSettings', () => {
     expect(ids).toEqual(['custom-theme', 'font-size', 'theme'])
   })
 
+  it('groups code and editor settings under the editor category', () => {
+    const ids = entries
+      .filter((entry) => entry.category === 'editor')
+      .map((entry) => entry.id)
+      .sort()
+    expect(ids).toEqual([
+      'code-colors',
+      'editor-font',
+      'editor-font-size',
+      'editor-line-numbers',
+      'editor-monospace',
+      'editor-syntax',
+      'editor-tab-size',
+      'editor-word-wrap',
+    ])
+  })
+
   it('groups relocated settings under their own categories', () => {
     expect(searchSettings(entries, 'interface mode')[0]?.category).toBe('interface')
     expect(searchSettings(entries, 'gravatar')[0]?.category).toBe('privacy')

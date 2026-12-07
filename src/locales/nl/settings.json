@@ -7,6 +7,7 @@
   "categories": {
     "general": "Algemeen",
     "appearance": "Uiterlijk",
+    "editor": "Editor",
     "interface": "Interface",
     "language": "Taal",
     "views": "Weergaven",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Kleurenthema",
     "themeDescription": "Kies een kleurenpalet voor de interface van de app.",
-    "typography": "Typografie"
+    "typography": "Typografie",
+    "codeColors": "Codekleuren",
+    "codeColorsDescription": "Kies de syntaxiskleuren voor code in diffs en blame."
+  },
+  "syntaxThemes": {
+    "app": "Zelfde als app-thema",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Interfacemodus",
@@ -72,7 +83,7 @@
     "version": "App-versie",
     "versionDescription": "Toon de app-versie links in de balk.",
     "zoom": "Zoomregeling",
-    "zoomDescription": "Toon de zoomkeuze voor de commitgrafiek.",
+    "zoomDescription": "De zoomkiezer van de interface tonen.",
     "commits": "Aantal commits",
     "commitsDescription": "Toon hoeveel commits er in de grafiek zijn geladen.",
     "output": "Uitvoer-schakelaar",
@@ -280,5 +291,16 @@
     "credits": "Credits en versie",
     "creditsDescription": "App-versie, auteurslinks en credits van derden.",
     "shortcutDescription": "Sneltoets · {category}"
+  },
+  "editor": {
+    "font": "Lettertype",
+    "defaultFont": "Standaard",
+    "monospaceOnly": "Alleen monospaced lettertypen tonen",
+    "fontSize": "Lettergrootte",
+    "tabSize": "Tabgrootte",
+    "display": "Weergave",
+    "syntaxHighlighting": "Syntaxmarkering",
+    "lineNumbers": "Regelnummers tonen",
+    "wordWrap": "Terugloop"
   }
 }

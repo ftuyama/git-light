@@ -1557,8 +1557,36 @@ async fn route_action(
                 Ok(format!("Pushed {branch} to {remote}/{remote_branch}"))
             }
             None => {
-                run_stream(vec![s_arg("push")], "push").await?;
-                Ok("Pushed to remote".to_string())
+                // A branch that was never published has no upstream: plain
+                // `git push` fails with "no upstream branch". Publish it to
+                // the default remote instead, setting the upstream as most
+                // Git clients do.
+                let (has_upstream, _) = probe(
+                    cwd,
+                    &[
+                        "rev-parse",
+                        "--abbrev-ref",
+                        "--symbolic-full-name",
+                        "@{upstream}",
+                    ],
+                )
+                .await;
+                if has_upstream {
+                    run_stream(vec![s_arg("push")], "push").await?;
+                    Ok("Pushed to remote".to_string())
+                } else {
+                    run_stream(
+                        vec![
+                            s_arg("push"),
+                            s_arg("--set-upstream"),
+                            s_arg("origin"),
+                            s_arg("HEAD"),
+                        ],
+                        "push",
+                    )
+                    .await?;
+                    Ok("Published branch to origin".to_string())
+                }
             }
         },
         "force-push" => {
@@ -3139,6 +3167,61 @@ mod tests {
                 "{kind}: missing done phase in {phases:?}"
             );
         }
+    }
+
+    #[tokio::test]
+    async fn push_publishes_branch_without_upstream() {
+        let h = Harness::new().await;
+        let remote_dir = tempfile::tempdir().expect("remote tempdir");
+        let remote_path = remote_dir.path().join("origin.git");
+        let remote_arg = remote_path.to_string_lossy().into_owned();
+        let run = |args: Vec<String>| run_git(&h.cwd, args, RunOptions::default(), None, None);
+        run(vec!["init".into(), "--bare".into(), remote_arg.clone()])
+            .await
+            .expect("init bare remote");
+        run(vec![
+            "remote".into(),
+            "add".into(),
+            "origin".into(),
+            remote_arg.clone(),
+        ])
+        .await
+        .expect("remote add");
+
+        // No upstream yet: `git push` alone would exit 128. The action must
+        // publish the branch and set its upstream instead.
+        let env = h.exec("push", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+
+        let upstream = run_git(
+            &h.cwd,
+            vec![
+                "rev-parse".into(),
+                "--abbrev-ref".into(),
+                "--symbolic-full-name".into(),
+                "@{upstream}".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("upstream");
+        assert_eq!(upstream.stdout.trim(), "origin/main");
+
+        run_git(
+            &remote_path,
+            vec![
+                "rev-parse".into(),
+                "--verify".into(),
+                "refs/heads/main".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("remote branch exists");
     }
 
     #[tokio::test]

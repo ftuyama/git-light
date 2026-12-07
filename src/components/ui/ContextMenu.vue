@@ -67,9 +67,11 @@ defineProps<{ items: MenuItem[] }>()
                     @select.prevent="child.onSelect?.()"
                     @pointerenter="child.onHover?.()"
                   >
-                    <ContextMenuItemIndicator class="flex w-4 items-center justify-center">
-                      <Check :size="14" />
-                    </ContextMenuItemIndicator>
+                    <span class="flex w-4 items-center justify-center">
+                      <ContextMenuItemIndicator>
+                        <Check :size="14" />
+                      </ContextMenuItemIndicator>
+                    </span>
                     <span class="flex-1">{{ child.label }}</span>
                   </ContextMenuCheckboxItem>
                   <ContextMenuItem
@@ -100,9 +102,11 @@ defineProps<{ items: MenuItem[] }>()
             @select.prevent="item.onSelect?.()"
             @pointerenter="item.onHover?.()"
           >
-            <ContextMenuItemIndicator class="flex w-4 items-center justify-center">
-              <Check :size="14" />
-            </ContextMenuItemIndicator>
+            <span class="flex w-4 items-center justify-center">
+              <ContextMenuItemIndicator>
+                <Check :size="14" />
+              </ContextMenuItemIndicator>
+            </span>
             <component v-if="item.icon" :is="item.icon" :size="15" />
             <span class="flex-1">{{ item.label }}</span>
           </ContextMenuCheckboxItem>

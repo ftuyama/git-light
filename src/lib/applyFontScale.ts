@@ -13,6 +13,7 @@ import { isTauri } from './backend'
  * is used as a fallback.
  */
 export async function applyFontScale(scale: number): Promise<void> {
+  if (typeof document === 'undefined') return
   const root = document.documentElement
   root.style.removeProperty('zoom')
 

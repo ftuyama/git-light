@@ -7,6 +7,7 @@
   "categories": {
     "general": "Chung",
     "appearance": "Diện mạo",
+    "editor": "Trình soạn thảo",
     "interface": "Giao diện",
     "language": "Ngôn ngữ",
     "views": "Chế độ xem",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Chủ đề màu",
     "themeDescription": "Chọn bảng màu cho giao diện ứng dụng.",
-    "typography": "Kiểu chữ"
+    "typography": "Kiểu chữ",
+    "codeColors": "Màu mã",
+    "codeColorsDescription": "Chọn màu cú pháp cho mã trong diff và blame."
+  },
+  "syntaxThemes": {
+    "app": "Theo chủ đề ứng dụng",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Chế độ giao diện",
@@ -72,7 +83,7 @@
     "version": "Phiên bản ứng dụng",
     "versionDescription": "Hiển thị phiên bản ứng dụng ở mép trái.",
     "zoom": "Điều khiển thu phóng",
-    "zoomDescription": "Hiển thị bộ chọn thu phóng đồ thị commit.",
+    "zoomDescription": "Hiển thị bộ chọn thu phóng giao diện.",
     "commits": "Số lượng commit",
     "commitsDescription": "Hiển thị số commit đã tải trong đồ thị.",
     "output": "Nút bật/tắt output",
@@ -280,5 +291,16 @@
     "credits": "Ghi công và phiên bản",
     "creditsDescription": "Phiên bản ứng dụng, liên kết tác giả và ghi công bên thứ ba.",
     "shortcutDescription": "Phím tắt · {category}"
+  },
+  "editor": {
+    "font": "Phông chữ",
+    "defaultFont": "Mặc định",
+    "monospaceOnly": "Chỉ hiện phông chữ đơn cách",
+    "fontSize": "Cỡ chữ",
+    "tabSize": "Kích thước tab",
+    "display": "Hiển thị",
+    "syntaxHighlighting": "Tô sáng cú pháp",
+    "lineNumbers": "Hiện số dòng",
+    "wordWrap": "Ngắt dòng tự động"
   }
 }

@@ -7,6 +7,7 @@
   "categories": {
     "general": "Genel",
     "appearance": "Görünüm",
+    "editor": "Düzenleyici",
     "interface": "Arayüz",
     "language": "Dil",
     "views": "Görünümler",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Renk teması",
     "themeDescription": "Uygulama arayüzü için bir renk paleti seçin.",
-    "typography": "Tipografi"
+    "typography": "Tipografi",
+    "codeColors": "Kod renkleri",
+    "codeColorsDescription": "Diff ve blame içindeki kod için sözdizimi renklerini seçin."
+  },
+  "syntaxThemes": {
+    "app": "Uygulama temasını izle",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Arayüz modu",
@@ -72,7 +83,7 @@
     "version": "Uygulama sürümü",
     "versionDescription": "Uygulama sürümünü sol kenarda göster.",
     "zoom": "Yakınlaştırma denetimi",
-    "zoomDescription": "Commit grafiği yakınlaştırma seçicisini göster.",
+    "zoomDescription": "Arayüz yakınlaştırma seçicisini göster.",
     "commits": "Commit sayısı",
     "commitsDescription": "Grafikte kaç commit yüklendiğini göster.",
     "output": "Çıktı açma/kapatma",
@@ -280,5 +291,16 @@
     "credits": "Emeği geçenler ve sürüm",
     "creditsDescription": "Uygulama sürümü, yazar bağlantıları ve üçüncü taraf katkıları.",
     "shortcutDescription": "Kısayol · {category}"
+  },
+  "editor": {
+    "font": "Yazı tipi",
+    "defaultFont": "Varsayılan",
+    "monospaceOnly": "Yalnızca tek aralıklı yazı tiplerini göster",
+    "fontSize": "Yazı tipi boyutu",
+    "tabSize": "Sekme boyutu",
+    "display": "Görünüm",
+    "syntaxHighlighting": "Sözdizimi vurgulama",
+    "lineNumbers": "Satır numaralarını göster",
+    "wordWrap": "Sözcük kaydırma"
   }
 }

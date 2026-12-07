@@ -82,11 +82,11 @@ withDefaults(
                     @select.prevent="child.onSelect?.()"
                     @pointerenter="child.onHover?.()"
                   >
+                    <Avatar v-if="child.avatar" :author="child.avatar" :size="16" />
+                    <span class="flex-1">{{ child.label }}</span>
                     <DropdownMenuItemIndicator class="flex w-4 items-center justify-center">
                       <Check :size="14" />
                     </DropdownMenuItemIndicator>
-                    <Avatar v-if="child.avatar" :author="child.avatar" :size="16" />
-                    <span class="flex-1">{{ child.label }}</span>
                   </DropdownMenuCheckboxItem>
                   <DropdownMenuItem
                     v-else
@@ -142,11 +142,11 @@ withDefaults(
             @select.prevent="item.onSelect?.()"
             @pointerenter="item.onHover?.()"
           >
+            <component v-if="item.icon" :is="item.icon" :size="15" />
+            <span class="flex-1">{{ item.label }}</span>
             <DropdownMenuItemIndicator class="flex w-4 items-center justify-center">
               <Check :size="14" />
             </DropdownMenuItemIndicator>
-            <component v-if="item.icon" :is="item.icon" :size="15" />
-            <span class="flex-1">{{ item.label }}</span>
           </DropdownMenuCheckboxItem>
           <DropdownMenuItem
             v-else

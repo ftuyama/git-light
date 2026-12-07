@@ -620,6 +620,87 @@
   --hljs-tag: var(--color-success);
 }
 
+/*
+  Syntax palettes (Settings > Appearance > Code colors). They override the
+  theme's `--hljs-*` tokens for the diff/blame code only, so the app theme and
+  the code colors can be chosen independently. Declared after the theme blocks
+  so equal-specificity attribute selectors win by source order.
+*/
+[data-syntax='gitkraken'] {
+  --hljs-keyword: #569cd6;
+  --hljs-string: #ce9178;
+  --hljs-number: #b5cea8;
+  --hljs-comment: #6a9955;
+  --hljs-title: #dcdcaa;
+  --hljs-type: #4ec9b0;
+  --hljs-variable: #9cdcfe;
+  --hljs-meta: #c586c0;
+  --hljs-regexp: #d16969;
+  --hljs-symbol: #b5cea8;
+  --hljs-section: #dcdcaa;
+  --hljs-tag: #569cd6;
+}
+
+[data-syntax='github-dark'] {
+  --hljs-keyword: #ff7b72;
+  --hljs-string: #a5d6ff;
+  --hljs-number: #79c0ff;
+  --hljs-comment: #8b949e;
+  --hljs-title: #d2a8ff;
+  --hljs-type: #ffa657;
+  --hljs-variable: #ffa657;
+  --hljs-meta: #79c0ff;
+  --hljs-regexp: #a5d6ff;
+  --hljs-symbol: #79c0ff;
+  --hljs-section: #d2a8ff;
+  --hljs-tag: #7ee787;
+}
+
+[data-syntax='one-dark'] {
+  --hljs-keyword: #c678dd;
+  --hljs-string: #98c379;
+  --hljs-number: #d19a66;
+  --hljs-comment: #7f848e;
+  --hljs-title: #61afef;
+  --hljs-type: #e5c07b;
+  --hljs-variable: #e06c75;
+  --hljs-meta: #56b6c2;
+  --hljs-regexp: #98c379;
+  --hljs-symbol: #56b6c2;
+  --hljs-section: #e06c75;
+  --hljs-tag: #e06c75;
+}
+
+[data-syntax='dracula'] {
+  --hljs-keyword: #ff79c6;
+  --hljs-string: #f1fa8c;
+  --hljs-number: #bd93f9;
+  --hljs-comment: #7c82a8;
+  --hljs-title: #50fa7b;
+  --hljs-type: #8be9fd;
+  --hljs-variable: #f8f8f2;
+  --hljs-meta: #ff79c6;
+  --hljs-regexp: #ff5555;
+  --hljs-symbol: #f1fa8c;
+  --hljs-section: #bd93f9;
+  --hljs-tag: #ff79c6;
+}
+
+[data-syntax='monokai'] {
+  --hljs-keyword: #f92672;
+  --hljs-string: #e6db74;
+  --hljs-number: #ae81ff;
+  --hljs-comment: #8c8a7a;
+  --hljs-title: #a6e22e;
+  --hljs-type: #66d9ef;
+  --hljs-variable: #f8f8f2;
+  --hljs-meta: #f92672;
+  --hljs-regexp: #e6db74;
+  --hljs-symbol: #ae81ff;
+  --hljs-section: #a6e22e;
+  --hljs-tag: #f92672;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -801,6 +882,28 @@
   background: transparent;
   color: inherit;
   padding: 0;
+}
+
+/*
+  Editor preferences (Settings > View > Editor) drive the code typography in
+  diffs and blame. The variables are set on <html> by `applyEditorAppearance`;
+  the fallbacks keep the first paint correct before hydration.
+*/
+:root {
+  --editor-font-size: 11px;
+  --editor-line-height: 20px;
+  --editor-tab-size: 4;
+}
+
+.diff-view .diff-row {
+  font-family: var(--editor-font-family, var(--font-mono));
+  font-size: var(--editor-font-size, 11px);
+  line-height: var(--editor-line-height, 20px);
+  tab-size: var(--editor-tab-size, 4);
+}
+
+.diff-view .diff-code {
+  tab-size: var(--editor-tab-size, 4);
 }
 
 .diff-view .diff-code.hljs .hljs-keyword,

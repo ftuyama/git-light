@@ -79,7 +79,7 @@ GitHub Pages serves `docs/` as-is; `npm run site:check` keeps them fresh in CI.
 | Module | Purpose |
 |--------|---------|
 | `buildPatch.ts` | Builds unified patches for per-hunk stage/unstage |
-| `guessLanguage.ts` | File-path → highlight.js language id for syntax highlighting |
+| `guessLanguage.ts` | File-path → Shiki language id for syntax highlighting |
 
 `shared/perf.ts` provides lightweight timing helpers for dev profiling.
 

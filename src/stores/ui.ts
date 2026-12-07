@@ -9,6 +9,8 @@ import {
   clampAutoFetchIntervalSec,
   clampCommitGraphLimit,
   clampColumnWidth,
+  clampEditorFontSize,
+  clampEditorTabSize,
   clampFontScale,
   clampLeftSidebarSize,
   clampRightSidebarSize,
@@ -17,6 +19,7 @@ import {
   shouldCollapseRightSidebar,
   DEFAULT_COLUMNS,
   DEFAULT_COLUMN_WIDTHS,
+  DEFAULT_FONT_SCALE,
   DEFAULT_PULL_DEFAULT,
   DEFAULT_SECTIONS,
   DEFAULT_STATUS_BAR_ITEMS,
@@ -24,6 +27,7 @@ import {
   defaultPreferences,
   mergePreferences,
   sanitizePullDefault,
+  stepFontScale,
   type CommitColumnKey,
   type CommitColumnWidthKey,
   type DiffViewMode,
@@ -37,8 +41,12 @@ import {
   type StatusBarItemKey,
   type UiMode,
   type UserPreferences,
+  ZOOM_MAX,
+  ZOOM_MIN,
 } from '@/lib/preferences'
 import { DEFAULT_CUSTOM_THEME, type CustomTheme } from '@/lib/customTheme'
+import { applyEditorAppearance } from '@/lib/editorAppearance'
+import { applySyntaxTheme, DEFAULT_SYNTAX_THEME, type SyntaxThemeId } from '@/lib/syntaxThemes'
 import { currentPreferencesKey, preferencesKeyFor, DEFAULT_PROFILE_ID } from '@/lib/profiles'
 import type { ThemePreference } from '@/lib/themes'
 
@@ -88,14 +96,20 @@ function snapshot(state: {
   lastRepositoryPath: string | null
   openRepoTabs: RepoTabPref[]
   diffViewMode: DiffViewMode
+  editorFontFamily: string
+  editorFontSize: number
+  editorTabSize: number
+  editorShowMonospaceFonts: boolean
+  editorSyntaxHighlighting: boolean
+  editorShowLineNumbers: boolean
+  editorWordWrap: boolean
   theme: ThemePreference
   customTheme: CustomTheme
+  syntaxTheme: SyntaxThemeId
   fontScale: number
   uiMode: UiMode
   locale: AppLocale | null
   ignoreWhitespace: boolean
-  blameWordWrap: boolean
-  diffWordWrap: boolean
   signOffCommit: boolean
   signCommit: boolean
   remoteAvatars: boolean
@@ -125,14 +139,20 @@ function snapshot(state: {
     lastRepositoryPath: state.lastRepositoryPath,
     openRepoTabs: state.openRepoTabs,
     diffViewMode: state.diffViewMode,
+    editorFontFamily: state.editorFontFamily,
+    editorFontSize: state.editorFontSize,
+    editorTabSize: state.editorTabSize,
+    editorShowMonospaceFonts: state.editorShowMonospaceFonts,
+    editorSyntaxHighlighting: state.editorSyntaxHighlighting,
+    editorShowLineNumbers: state.editorShowLineNumbers,
+    editorWordWrap: state.editorWordWrap,
     theme: state.theme,
     customTheme: state.customTheme,
+    syntaxTheme: state.syntaxTheme,
     fontScale: state.fontScale,
     uiMode: state.uiMode,
     locale: state.locale,
     ignoreWhitespace: state.ignoreWhitespace,
-    blameWordWrap: state.blameWordWrap,
-    diffWordWrap: state.diffWordWrap,
     signOffCommit: state.signOffCommit,
     signCommit: state.signCommit,
     remoteAvatars: state.remoteAvatars,
@@ -164,17 +184,23 @@ export const useUiStore = defineStore('ui', {
     fileListView: 'path' as FileListView,
     lastRepositoryPath: null as string | null,
     openRepoTabs: [] as RepoTabPref[],
-    diffViewMode: 'unified' as DiffViewMode,
+    diffViewMode: 'inline' as DiffViewMode,
+    editorFontFamily: defaultPreferences().editorFontFamily,
+    editorFontSize: defaultPreferences().editorFontSize,
+    editorTabSize: defaultPreferences().editorTabSize,
+    editorShowMonospaceFonts: defaultPreferences().editorShowMonospaceFonts,
+    editorSyntaxHighlighting: defaultPreferences().editorSyntaxHighlighting,
+    editorShowLineNumbers: defaultPreferences().editorShowLineNumbers,
+    editorWordWrap: defaultPreferences().editorWordWrap,
     theme: defaultPreferences().theme,
     customTheme: defaultPreferences().customTheme,
+    syntaxTheme: DEFAULT_SYNTAX_THEME as SyntaxThemeId,
     fontScale: defaultPreferences().fontScale,
     uiMode: defaultPreferences().uiMode,
     locale: null as AppLocale | null,
     /** OS/browser locale, used when the user has no explicit preference. */
     systemLocale: DEFAULT_LOCALE as AppLocale,
     ignoreWhitespace: false,
-    blameWordWrap: false,
-    diffWordWrap: false,
     signOffCommit: false,
     signCommit: false,
     remoteAvatars: true,
@@ -183,6 +209,8 @@ export const useUiStore = defineStore('ui', {
     keybindings: defaultKeymap(),
     commandPaletteOpen: false,
     settingsOpen: false,
+    /** Settings row to scroll to when the dialog opens (e.g. from a diff header). */
+    settingsAnchor: null as string | null,
     aboutOpen: false,
     leftCollapseHint: false,
     rightCollapseHint: false,
@@ -202,6 +230,16 @@ export const useUiStore = defineStore('ui', {
     /** Locale the UI is rendered in: explicit choice, else detected system. */
     resolvedLocale(state): AppLocale {
       return state.locale ?? state.systemLocale
+    },
+    /** App-wide zoom as a whole percentage (e.g. `110` for 1.1). */
+    zoomPercent(state): number {
+      return Math.round(state.fontScale * 100)
+    },
+    canZoomIn(state): boolean {
+      return state.fontScale < ZOOM_MAX
+    },
+    canZoomOut(state): boolean {
+      return state.fontScale > ZOOM_MIN
     },
   },
   actions: {
@@ -246,14 +284,20 @@ export const useUiStore = defineStore('ui', {
       this.lastRepositoryPath = saved.lastRepositoryPath
       this.openRepoTabs = saved.openRepoTabs.map((tab) => ({ ...tab }))
       this.diffViewMode = saved.diffViewMode
+      this.editorFontFamily = saved.editorFontFamily
+      this.editorFontSize = saved.editorFontSize
+      this.editorTabSize = saved.editorTabSize
+      this.editorShowMonospaceFonts = saved.editorShowMonospaceFonts
+      this.editorSyntaxHighlighting = saved.editorSyntaxHighlighting
+      this.editorShowLineNumbers = saved.editorShowLineNumbers
+      this.editorWordWrap = saved.editorWordWrap
       this.theme = saved.theme
       this.customTheme = { ...saved.customTheme }
+      this.syntaxTheme = saved.syntaxTheme
       this.fontScale = saved.fontScale
       this.uiMode = saved.uiMode
       this.locale = saved.locale
       this.ignoreWhitespace = saved.ignoreWhitespace
-      this.blameWordWrap = saved.blameWordWrap
-      this.diffWordWrap = saved.diffWordWrap
       this.signOffCommit = saved.signOffCommit
       this.signCommit = saved.signCommit
       this.remoteAvatars = saved.remoteAvatars
@@ -263,7 +307,9 @@ export const useUiStore = defineStore('ui', {
       this.keybindings = saved.keybindings ? sanitizeKeymap(saved.keybindings) : defaultKeymap()
       if (typeof document !== 'undefined') {
         syncThemePreference(this.theme, this.customTheme)
+        applySyntaxTheme(this.syntaxTheme)
         void applyFontScale(this.fontScale)
+        this.syncEditorAppearance()
       }
     },
     /** Current preferences object, e.g. to seed a copied profile. */
@@ -296,14 +342,20 @@ export const useUiStore = defineStore('ui', {
           lastRepositoryPath: this.lastRepositoryPath,
           openRepoTabs: this.openRepoTabs,
           diffViewMode: this.diffViewMode,
+          editorFontFamily: this.editorFontFamily,
+          editorFontSize: this.editorFontSize,
+          editorTabSize: this.editorTabSize,
+          editorShowMonospaceFonts: this.editorShowMonospaceFonts,
+          editorSyntaxHighlighting: this.editorSyntaxHighlighting,
+          editorShowLineNumbers: this.editorShowLineNumbers,
+          editorWordWrap: this.editorWordWrap,
           theme: this.theme,
           customTheme: this.customTheme,
+          syntaxTheme: this.syntaxTheme,
           fontScale: this.fontScale,
           uiMode: this.uiMode,
           locale: this.locale,
           ignoreWhitespace: this.ignoreWhitespace,
-          blameWordWrap: this.blameWordWrap,
-          diffWordWrap: this.diffWordWrap,
           signOffCommit: this.signOffCommit,
           signCommit: this.signCommit,
           remoteAvatars: this.remoteAvatars,
@@ -501,11 +553,13 @@ export const useUiStore = defineStore('ui', {
     setCommitGraphLimit(value: number): void {
       this.commitGraphLimit = clampCommitGraphLimit(value)
     },
-    openSettings(): void {
+    openSettings(anchor: string | null = null): void {
+      this.settingsAnchor = anchor
       this.settingsOpen = true
     },
     closeSettings(): void {
       this.settingsOpen = false
+      this.settingsAnchor = null
     },
     openAbout(): void {
       this.aboutOpen = true
@@ -526,11 +580,36 @@ export const useUiStore = defineStore('ui', {
     setIgnoreWhitespace(value: boolean): void {
       this.ignoreWhitespace = value
     },
-    setBlameWordWrap(value: boolean): void {
-      this.blameWordWrap = value
+    setEditorFontFamily(fontFamily: string): void {
+      this.editorFontFamily = fontFamily
+      this.syncEditorAppearance()
     },
-    setDiffWordWrap(value: boolean): void {
-      this.diffWordWrap = value
+    setEditorFontSize(fontSize: number): void {
+      this.editorFontSize = clampEditorFontSize(fontSize)
+      this.syncEditorAppearance()
+    },
+    setEditorTabSize(tabSize: number): void {
+      this.editorTabSize = clampEditorTabSize(tabSize)
+      this.syncEditorAppearance()
+    },
+    setEditorShowMonospaceFonts(value: boolean): void {
+      this.editorShowMonospaceFonts = value
+    },
+    setEditorSyntaxHighlighting(value: boolean): void {
+      this.editorSyntaxHighlighting = value
+    },
+    setEditorShowLineNumbers(value: boolean): void {
+      this.editorShowLineNumbers = value
+    },
+    setEditorWordWrap(value: boolean): void {
+      this.editorWordWrap = value
+    },
+    syncEditorAppearance(): void {
+      applyEditorAppearance({
+        fontFamily: this.editorFontFamily,
+        fontSize: this.editorFontSize,
+        tabSize: this.editorTabSize,
+      })
     },
     setSignOffCommit(value: boolean): void {
       this.signOffCommit = value
@@ -555,6 +634,10 @@ export const useUiStore = defineStore('ui', {
       this.theme = theme
       syncThemePreference(theme, this.customTheme)
     },
+    setSyntaxTheme(theme: SyntaxThemeId): void {
+      this.syntaxTheme = theme
+      applySyntaxTheme(theme)
+    },
     /** Updates one custom-theme color; live-applies when the custom theme is active. */
     setCustomThemeColor(key: keyof CustomTheme, value: string): void {
       this.customTheme = { ...this.customTheme, [key]: value }
@@ -564,9 +647,19 @@ export const useUiStore = defineStore('ui', {
       this.customTheme = { ...DEFAULT_CUSTOM_THEME }
       if (this.theme === 'custom') syncThemePreference(this.theme, this.customTheme)
     },
+    /** Sets the app-wide zoom, clamped to the supported range. */
     setFontScale(scale: number): void {
       this.fontScale = clampFontScale(scale)
       void applyFontScale(this.fontScale)
+    },
+    increaseZoom(): void {
+      this.setFontScale(stepFontScale(this.fontScale, 1))
+    },
+    decreaseZoom(): void {
+      this.setFontScale(stepFontScale(this.fontScale, -1))
+    },
+    resetZoom(): void {
+      this.setFontScale(DEFAULT_FONT_SCALE)
     },
     setUiMode(mode: UiMode): void {
       this.uiMode = mode

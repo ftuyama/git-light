@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
-import { Check, ChevronRight, GitCommitHorizontal, Heart, Keyboard, Languages, Palette, PanelLeft, PenLine, RefreshCw, Rows3, Search, ShieldCheck, SlidersHorizontal, X } from '@lucide/vue'
+import { Check, ChevronRight, Code, GitCommitHorizontal, Heart, Keyboard, Languages, Palette, PanelLeft, PenLine, RefreshCw, Rows3, Search, ShieldCheck, SlidersHorizontal, X } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import Button from '@/components/ui/Button.vue'
@@ -11,6 +11,8 @@ import SettingsCreditsPanel from './SettingsCreditsPanel.vue'
 import SettingsRow from './SettingsRow.vue'
 import SettingsSegmentedRow from './SettingsSegmentedRow.vue'
 import ThemePicker from './ThemePicker.vue'
+import SyntaxThemePicker from './SyntaxThemePicker.vue'
+import EditorFontPicker from './EditorFontPicker.vue'
 import UiModePicker from './UiModePicker.vue'
 import ShortcutRecorder from './ShortcutRecorder.vue'
 import { APP_LOCALES, LOCALE_LABELS, type AppLocale } from '@/lib/locales'
@@ -40,6 +42,10 @@ import {
   COLUMN_WIDTH_LIMITS,
   COMMIT_GRAPH_LIMIT_MIN,
   COMMIT_GRAPH_LIMIT_RECOMMENDED,
+  EDITOR_FONT_SIZE_MAX,
+  EDITOR_FONT_SIZE_MIN,
+  EDITOR_TAB_SIZE_MAX,
+  EDITOR_TAB_SIZE_MIN,
   FONT_SCALE_OPTIONS,
   SECTION_KEYS,
   SECTION_LABEL_KEYS,
@@ -58,12 +64,13 @@ import { useRepositoryStore } from '@/stores/repository'
 import { clearAvatarCache } from '@/lib/avatarCache'
 import { graphAuthorOptions as buildGraphAuthorOptions } from '@/lib/graph/authorOptions'
 import { resetGithubAuthorSync, syncGithubAuthors } from '@/lib/githubAvatarSync'
+import { EDITOR_FONT_OPTIONS } from '@/lib/editorFonts'
 
 const { t } = useI18n()
 const ui = useUiStore()
 const isFullscreen = useWindowFullscreen()
 const repo = useRepositoryStore()
-const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec } =
+const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
   storeToRefs(ui)
 
 const activeCategory = ref<SettingsCategory>('appearance')
@@ -78,11 +85,29 @@ const sectionStateOptions = computed(() =>
   })),
 )
 
-/** Percent labels are locale-independent; only the row label/description translate. */
-const fontScaleOptions = FONT_SCALE_OPTIONS.map((value) => ({
-  value: String(value),
-  label: `${Math.round(value * 100)}%`,
-}))
+/**
+ * Percent labels are locale-independent; only the row label/description
+ * translate. The current value is kept selectable when the status bar set a
+ * zoom level that is not one of the presets.
+ */
+const fontScaleOptions = computed(() => {
+  const values: number[] = [...FONT_SCALE_OPTIONS]
+  if (!values.includes(fontScale.value)) values.push(fontScale.value)
+  return values
+    .sort((a, b) => a - b)
+    .map((value) => ({ value: String(value), label: `${Math.round(value * 100)}%` }))
+})
+
+/** Font families offered by Editor > Font, optionally hidden when proportional. */
+const editorFontOptions = computed(() => {
+  const options = EDITOR_FONT_OPTIONS.filter(
+    (font) => !editorShowMonospaceFonts.value || font.monospace,
+  )
+  // Keep the current pick selectable even when the filter would hide it.
+  const current = EDITOR_FONT_OPTIONS.find((font) => font.value === editorFontFamily.value)
+  if (current && !options.includes(current)) options.push(current)
+  return options
+})
 
 const sidebarSectionKeys = computed(() =>
   ui.isAdvanced
@@ -112,6 +137,7 @@ const preferenceGroups: SettingsGroup[] = [
   {
     label: 'settings.categories.views',
     items: [
+      { id: 'editor', icon: Code },
       { id: 'commit-graph', icon: GitCommitHorizontal },
       { id: 'sidebar', icon: PanelLeft },
     ],
@@ -190,7 +216,12 @@ async function goToSetting(entry: SettingsSearchEntry): Promise<void> {
   selectCategory(entry.category)
   if (!entry.anchor) return
   await nextTick()
-  const element = document.getElementById(entry.anchor)
+  revealAnchor(entry.anchor)
+}
+
+/** Scrolls a setting into view and flashes it, e.g. after navigating from search. */
+function revealAnchor(anchor: string): void {
+  const element = document.getElementById(anchor)
   if (!element) return
   element.scrollIntoView({ block: 'center' })
   element.classList.add('settings-anchor-highlight')
@@ -402,9 +433,16 @@ function onAutoFetchIntervalSec(value: number): void {
   if (repo.hasOpenRepo) repo.restartAutoFetch()
 }
 
-watch(settingsOpen, (open) => {
+watch(settingsOpen, async (open) => {
   if (open) {
     document.addEventListener('keydown', onKeydown)
+    // Opened from an in-app shortcut (e.g. the diff header gear): land on the
+    // editor category and reveal the requested setting.
+    if (ui.settingsAnchor) {
+      activeCategory.value = 'editor'
+      await nextTick()
+      revealAnchor(ui.settingsAnchor)
+    }
   } else {
     document.removeEventListener('keydown', onKeydown)
     searchQuery.value = ''
@@ -624,6 +662,113 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         :model-value="String(fontScale)"
                         :options="fontScaleOptions"
                         @update:model-value="ui.setFontScale(Number($event))"
+                      />
+                    </section>
+                  </template>
+
+                  <!-- Editor -->
+                  <template v-else-if="activeCategory === 'editor'">
+                    <section class="space-y-0.5 px-3">
+                      <h3
+                        class="pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.appearance.typography') }}
+                      </h3>
+                      <div
+                        id="settings-editor-font"
+                        class="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--color-hover)]"
+                      >
+                        <span class="text-[13px] font-medium text-[var(--color-fg)]">
+                          {{ $t('settings.editor.font') }}
+                        </span>
+                        <EditorFontPicker
+                          :model-value="editorFontFamily"
+                          :options="editorFontOptions"
+                          :aria-label="$t('settings.editor.font')"
+                          @update:model-value="ui.setEditorFontFamily($event)"
+                        />
+                      </div>
+                      <SettingsRow
+                        anchor="settings-editor-monospace"
+                        :label="$t('settings.editor.monospaceOnly')"
+                        :model-value="editorShowMonospaceFonts"
+                        @update:model-value="ui.setEditorShowMonospaceFonts($event)"
+                      />
+                      <div
+                        id="settings-editor-font-size"
+                        class="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--color-hover)]"
+                      >
+                        <label
+                          for="settings-editor-font-size-input"
+                          class="text-[13px] font-medium text-[var(--color-fg)]"
+                        >
+                          {{ $t('settings.editor.fontSize') }}
+                        </label>
+                        <input
+                          id="settings-editor-font-size-input"
+                          type="number"
+                          class="focus-ring w-20 shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-end text-[13px] text-[var(--color-fg)]"
+                          :min="EDITOR_FONT_SIZE_MIN"
+                          :max="EDITOR_FONT_SIZE_MAX"
+                          :value="editorFontSize"
+                          @change="ui.setEditorFontSize(Number(($event.target as HTMLInputElement).value))"
+                        />
+                      </div>
+                      <div
+                        id="settings-editor-tab-size"
+                        class="flex items-center justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--color-hover)]"
+                      >
+                        <label
+                          for="settings-editor-tab-size-input"
+                          class="text-[13px] font-medium text-[var(--color-fg)]"
+                        >
+                          {{ $t('settings.editor.tabSize') }}
+                        </label>
+                        <input
+                          id="settings-editor-tab-size-input"
+                          type="number"
+                          class="focus-ring w-20 shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-end text-[13px] text-[var(--color-fg)]"
+                          :min="EDITOR_TAB_SIZE_MIN"
+                          :max="EDITOR_TAB_SIZE_MAX"
+                          :value="editorTabSize"
+                          @change="ui.setEditorTabSize(Number(($event.target as HTMLInputElement).value))"
+                        />
+                      </div>
+                    </section>
+                    <section id="settings-code-colors" class="mt-6 px-3">
+                      <h3
+                        class="pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.appearance.codeColors') }}
+                      </h3>
+                      <p class="mb-3 text-[12px] text-[var(--color-fg-muted)]">
+                        {{ $t('settings.appearance.codeColorsDescription') }}
+                      </p>
+                      <SyntaxThemePicker :model-value="syntaxTheme" />
+                    </section>
+                    <section class="mt-6 space-y-0.5 px-3">
+                      <h3
+                        class="pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.editor.display') }}
+                      </h3>
+                      <SettingsRow
+                        anchor="settings-editor-syntax"
+                        :label="$t('settings.editor.syntaxHighlighting')"
+                        :model-value="editorSyntaxHighlighting"
+                        @update:model-value="ui.setEditorSyntaxHighlighting($event)"
+                      />
+                      <SettingsRow
+                        anchor="settings-editor-line-numbers"
+                        :label="$t('settings.editor.lineNumbers')"
+                        :model-value="editorShowLineNumbers"
+                        @update:model-value="ui.setEditorShowLineNumbers($event)"
+                      />
+                      <SettingsRow
+                        anchor="settings-editor-word-wrap"
+                        :label="$t('settings.editor.wordWrap')"
+                        :model-value="editorWordWrap"
+                        @update:model-value="ui.setEditorWordWrap($event)"
                       />
                     </section>
                   </template>

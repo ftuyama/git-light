@@ -156,7 +156,7 @@
     "zoomIn": "Zooma in",
     "zoomOut": "Zooma ut",
     "zoomReset": "Återställ till 100 %",
-    "zoomSelect": "Välj zoom för commitgrafen",
+    "zoomSelect": "Välj zoomnivå",
     "cancelOperation": "Avbryt åtgärd",
     "output": "Utdata",
     "toggleOutput": "Växla git-utdata (per flik)",

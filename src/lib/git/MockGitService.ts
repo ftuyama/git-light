@@ -162,7 +162,11 @@ export class MockGitService implements GitService {
     const file = data.workingTree.find((entry) => entry.path === request.path)
     const fromHistory = request.source === 'commit' || request.source === 'range'
     const diff = mockDiff(request.path, fromHistory ? 'modified' : (file?.status ?? 'modified'))
-    return { ...diff, oldPath: file?.oldPath }
+    return {
+      ...diff,
+      oldPath: file?.oldPath,
+      encoding: diff.binary ? undefined : 'UTF-8',
+    }
   }
 
   async getImagePreview(request: ImagePreviewRequest): Promise<ImagePreviewResult> {

@@ -1,5 +1,4 @@
 import { Menu, MenuItem, PredefinedMenuItem, Submenu, CheckMenuItem } from '@tauri-apps/api/menu'
-import { getCurrentWebview } from '@tauri-apps/api/webview'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import {
   APP_HOMEPAGE,
@@ -107,22 +106,6 @@ export function helpItems(): { label: string; url: string }[] {
   ]
 }
 
-/** Zoom bounds and step for the webview (1 = 100%). */
-export const APP_ZOOM_MIN = 0.5
-export const APP_ZOOM_MAX = 2
-const APP_ZOOM_STEP = 0.1
-
-/** Clamp a zoom factor into the supported range and round off float drift. */
-export function clampZoom(value: number): number {
-  const clamped = Math.min(APP_ZOOM_MAX, Math.max(APP_ZOOM_MIN, value))
-  return Math.round(clamped * 100) / 100
-}
-
-/** Step a zoom factor up (+1) or down (-1), clamped to the supported range. */
-export function nextZoom(current: number, direction: 1 | -1): number {
-  return clampZoom(current + direction * APP_ZOOM_STEP)
-}
-
 const ACCELERATOR_KEYS: Record<string, string> = {
   '=': 'Equal',
   '-': 'Minus',
@@ -177,17 +160,6 @@ function acceleratorFor(command: CommandId, fallback?: string): string | undefin
     if (accelerator) return accelerator
   }
   return fallback
-}
-
-let zoomLevel = 1
-
-async function applyZoom(next: number): Promise<void> {
-  zoomLevel = clampZoom(next)
-  try {
-    await getCurrentWebview().setZoom(zoomLevel)
-  } catch (err) {
-    console.error('[git-light] set zoom failed:', err)
-  }
 }
 
 async function minimizeWindow(): Promise<void> {
@@ -425,7 +397,7 @@ export async function setupAppMenu(): Promise<void> {
         text: labels.zoomIn,
         accelerator: 'CmdOrCtrl+Shift+Equal',
         action: () => {
-          void applyZoom(nextZoom(zoomLevel, 1))
+          ui.increaseZoom()
         },
       }),
       await MenuItem.new({
@@ -433,7 +405,7 @@ export async function setupAppMenu(): Promise<void> {
         text: labels.zoomOut,
         accelerator: 'CmdOrCtrl+Shift+Minus',
         action: () => {
-          void applyZoom(nextZoom(zoomLevel, -1))
+          ui.decreaseZoom()
         },
       }),
       await MenuItem.new({
@@ -441,7 +413,7 @@ export async function setupAppMenu(): Promise<void> {
         text: labels.zoomReset,
         accelerator: 'CmdOrCtrl+Shift+0',
         action: () => {
-          void applyZoom(1)
+          ui.resetZoom()
         },
       }),
     ],

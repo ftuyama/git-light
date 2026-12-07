@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { BlameResult } from '@shared/git/models'
 import { guessLanguage } from '@shared/diff/guessLanguage'
 import { fullTimestamp, relativeTime } from '@/lib/format'
-import { highlightBlameLines } from '@/lib/diff/highlight'
+import { highlightBlameLines, escapeHtmlLine } from '@/lib/diff/highlight'
 import {
   blockForLineIndex,
   buildBlameBlocks,
@@ -11,9 +11,9 @@ import {
   type BlameBlock,
 } from '@/lib/diff/buildBlameBlocks'
 import {
-  DIFF_ROW_HEIGHT,
   estimateWrappedRowHeight,
 } from '@/lib/diff/estimateWrappedRowHeight'
+import { editorCharWidth, editorLineHeight } from '@/lib/editorAppearance'
 import { resolveAuthor } from '@/lib/resolveAuthor'
 import { laneColor } from '@/lib/utils'
 import { useUiStore } from '@/stores/ui'
@@ -33,14 +33,18 @@ const codeColumnWidth = ref(400)
 
 const blocks = computed(() => buildBlameBlocks(props.blame.lines))
 const lineCount = computed(() => props.blame.lines.length)
-const wordWrap = computed(() => ui.blameWordWrap)
+const wordWrap = computed(() => ui.editorWordWrap)
+const rowHeightPx = computed(() => editorLineHeight(ui.editorFontSize))
+const charWidth = computed(() => editorCharWidth(ui.editorFontSize))
 
 const rowHeightForIndex = computed(() => {
-  if (!wordWrap.value) return undefined
   const width = codeColumnWidth.value
+  const height = rowHeightPx.value
+  const advance = charWidth.value
   return (index: number) => {
+    if (!wordWrap.value) return height
     const content = props.blame.lines[index]?.content ?? ''
-    return estimateWrappedRowHeight(content, width)
+    return estimateWrappedRowHeight(content, width, height, advance)
   }
 })
 
@@ -52,10 +56,12 @@ const { virtualItems, totalSize, scrollEl } = diffVirtualizer
 const language = computed(() => props.blame.language || guessLanguage(props.blame.path))
 
 const highlightedLines = computed(() =>
-  highlightBlameLines(
-    props.blame.lines.map((line) => line.content),
-    language.value,
-  ),
+  ui.editorSyntaxHighlighting
+    ? highlightBlameLines(
+        props.blame.lines.map((line) => line.content),
+        language.value,
+      )
+    : props.blame.lines.map((line) => escapeHtmlLine(line.content)),
 )
 
 const authorsByBlockKey = computed(() => {
@@ -91,7 +97,7 @@ onUnmounted(() => {
 
 watch(wordWrap, () => updateCodeColumnWidth())
 
-watch([wordWrap, codeColumnWidth], () => {
+watch([wordWrap, codeColumnWidth, rowHeightPx], () => {
   diffVirtualizer.virtualizer.value.measure()
 })
 
@@ -122,7 +128,7 @@ function blockAt(index: number): BlameBlock | undefined {
 }
 
 function rowHeight(index: number): number {
-  return rowHeightForIndex.value?.(index) ?? DIFF_ROW_HEIGHT
+  return rowHeightForIndex.value(index)
 }
 
 function showBlockMeta(index: number): boolean {
@@ -141,7 +147,7 @@ function showBlockMeta(index: number): boolean {
       <div
         v-for="item in virtualItems"
         :key="item.index"
-        class="absolute left-0 flex font-mono text-[11px] leading-5"
+        class="diff-row absolute left-0 flex"
         :class="wordWrap ? 'right-0' : 'min-w-full'"
         :style="{
           height: `${rowHeight(item.index)}px`,
@@ -166,7 +172,10 @@ function showBlockMeta(index: number): boolean {
                 </Tooltip>
               </div>
             </div>
-            <span class="w-10 shrink-0 pe-2 text-end text-[var(--color-fg-subtle)] tabular-nums">
+            <span
+              v-if="ui.editorShowLineNumbers"
+              class="w-10 shrink-0 pe-2 text-end text-[var(--color-fg-subtle)] tabular-nums"
+            >
               {{ blame.lines[item.index].lineNumber }}
             </span>
             <div

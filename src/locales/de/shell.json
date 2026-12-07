@@ -156,7 +156,7 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "zoomReset": "Auf 100 % zurücksetzen",
-    "zoomSelect": "Zoom des Commit-Graphen wählen",
+    "zoomSelect": "Zoomstufe auswählen",
     "cancelOperation": "Vorgang abbrechen",
     "output": "Ausgabe",
     "toggleOutput": "Git-Ausgabe umschalten (pro Tab)",

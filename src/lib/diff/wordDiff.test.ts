@@ -89,7 +89,7 @@ describe('renderInlineDiff', () => {
 
   it('keeps syntax highlighting inside unchanged code', () => {
     const { newHtml } = renderInlineDiff('const foo = 1', 'const foo = 2', 'javascript')
-    expect(newHtml).toContain('hljs-keyword')
+    expect(newHtml).toMatch(/style="color:/)
     expect(newHtml).toContain('diff-word-add')
   })
 })

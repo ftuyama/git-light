@@ -7,6 +7,7 @@
   "categories": {
     "general": "Obecné",
     "appearance": "Vzhled",
+    "editor": "Editor",
     "interface": "Rozhraní",
     "language": "Jazyk",
     "views": "Zobrazení",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Barevné téma",
     "themeDescription": "Zvolte barevnou paletu pro rozhraní aplikace.",
-    "typography": "Typografie"
+    "typography": "Typografie",
+    "codeColors": "Barvy kódu",
+    "codeColorsDescription": "Vyberte barvy zvýraznění syntaxe pro kód v diffech a blame."
+  },
+  "syntaxThemes": {
+    "app": "Podle motivu aplikace",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Režim rozhraní",
@@ -72,7 +83,7 @@
     "version": "Verze aplikace",
     "versionDescription": "Zobrazit verzi aplikace na levém okraji.",
     "zoom": "Ovládání přiblížení",
-    "zoomDescription": "Zobrazit přepínač přiblížení grafu commitů.",
+    "zoomDescription": "Zobrazit přepínač přiblížení rozhraní.",
     "commits": "Počet commitů",
     "commitsDescription": "Zobrazit, kolik commitů je v grafu načteno.",
     "output": "Přepínač výstupu",
@@ -280,5 +291,16 @@
     "credits": "Poděkování a verze",
     "creditsDescription": "Verze aplikace, odkazy na autora a poděkování třetím stranám.",
     "shortcutDescription": "Zkratka · {category}"
+  },
+  "editor": {
+    "font": "Písmo",
+    "defaultFont": "Výchozí",
+    "monospaceOnly": "Zobrazit pouze neproporcionální písma",
+    "fontSize": "Velikost písma",
+    "tabSize": "Velikost tabulátoru",
+    "display": "Zobrazení",
+    "syntaxHighlighting": "Zvýrazňování syntaxe",
+    "lineNumbers": "Zobrazit čísla řádků",
+    "wordWrap": "Zalamování řádků"
   }
 }

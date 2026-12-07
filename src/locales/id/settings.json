@@ -7,6 +7,7 @@
   "categories": {
     "general": "Umum",
     "appearance": "Tampilan",
+    "editor": "Editor",
     "interface": "Antarmuka",
     "language": "Bahasa",
     "views": "Tampilan",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Tema warna",
     "themeDescription": "Pilih palet warna untuk antarmuka aplikasi.",
-    "typography": "Tipografi"
+    "typography": "Tipografi",
+    "codeColors": "Warna kode",
+    "codeColorsDescription": "Pilih warna sintaks untuk kode di diff dan blame."
+  },
+  "syntaxThemes": {
+    "app": "Ikuti tema aplikasi",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Mode antarmuka",
@@ -72,7 +83,7 @@
     "version": "Versi aplikasi",
     "versionDescription": "Tampilkan versi aplikasi di tepi kiri.",
     "zoom": "Kontrol zoom",
-    "zoomDescription": "Tampilkan pemilih zoom grafik commit.",
+    "zoomDescription": "Tampilkan pemilih zoom antarmuka.",
     "commits": "Jumlah commit",
     "commitsDescription": "Tampilkan berapa banyak commit yang dimuat di grafik.",
     "output": "Tombol output",
@@ -280,5 +291,16 @@
     "credits": "Kredit dan versi",
     "creditsDescription": "Versi aplikasi, tautan penulis, dan kredit pihak ketiga.",
     "shortcutDescription": "Pintasan · {category}"
+  },
+  "editor": {
+    "font": "Font",
+    "defaultFont": "Standar",
+    "monospaceOnly": "Hanya tampilkan font monospaced",
+    "fontSize": "Ukuran font",
+    "tabSize": "Ukuran tab",
+    "display": "Tampilan",
+    "syntaxHighlighting": "Sorotan sintaks",
+    "lineNumbers": "Tampilkan nomor baris",
+    "wordWrap": "Bungkus kata"
   }
 }

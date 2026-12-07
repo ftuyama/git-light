@@ -156,7 +156,7 @@
     "zoomIn": "Ingrandisci",
     "zoomOut": "Riduci",
     "zoomReset": "Reimposta a 100%",
-    "zoomSelect": "Seleziona zoom del grafo dei commit",
+    "zoomSelect": "Seleziona livello di zoom",
     "cancelOperation": "Annulla operazione",
     "output": "Output",
     "toggleOutput": "Attiva/disattiva output git (per scheda)",

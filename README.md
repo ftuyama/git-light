@@ -48,7 +48,7 @@ Git Light is a lightweight app for browsing history, managing branches, staging 
 - Commit graph with lanes, refs, search + keyboard navigation
 - Branch sidebar: favorites, tags, stashes, worktrees, grouping, bulk folder delete, drag-and-drop merge/rebase
 - Working tree with hunk staging, conflict editor, sign-off / GPG commits
-- Diff viewer: unified/split, syntax highlighting, blame + file history, image diffs
+- Diff viewer: hunk / inline / split views with whole-file context, syntax highlighting, blame + file history, image diffs
 - Merge / rebase / interactive rebase / cherry-pick / bisect
 - Undo / redo, stash, force-push with lease
 - Fetch / pull / push / sync + auto-fetch
@@ -65,7 +65,7 @@ Git Light is a lightweight app for browsing history, managing branches, staging 
 | Diff viewer | Search |
 |:---:|:---:|
 | ![Diff viewer with syntax highlighting and per-hunk staging](docs/screenshots/diff-viewer.png) | ![Search overlay listing matching files](docs/screenshots/search.png) |
-| Unified or split diffs with syntax highlighting, blame and per-hunk stage/discard. | Search commits, files and branches from one overlay. |
+| Hunk, inline (whole file) or split (whole file) views with syntax highlighting, blame and per-hunk stage/discard. | Search commits, files and branches from one overlay. |
 
 | Command palette | Appearance and themes |
 |:---:|:---:|

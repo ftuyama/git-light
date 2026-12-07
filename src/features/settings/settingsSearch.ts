@@ -17,6 +17,7 @@ import {
 
 export type SettingsCategory =
   | 'appearance'
+  | 'editor'
   | 'interface'
   | 'language'
   | 'changes'
@@ -30,6 +31,7 @@ export type SettingsCategory =
 
 export const SETTINGS_CATEGORY_KEYS: Record<SettingsCategory, string> = {
   appearance: 'settings.categories.appearance',
+  editor: 'settings.categories.editor',
   interface: 'settings.categories.interface',
   language: 'settings.categories.language',
   changes: 'settings.categories.changes',
@@ -95,11 +97,60 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     keywords: ['custom', 'palette', 'colors', 'accent', 'background', 'hex'],
   },
   {
+    id: 'code-colors',
+    category: 'editor',
+    labelKey: 'settings.appearance.codeColors',
+    descriptionKey: 'settings.appearance.codeColorsDescription',
+    keywords: ['syntax', 'diff', 'code', 'highlight', 'gitkraken', 'monokai', 'dracula', 'contrast'],
+  },
+  {
     id: 'font-size',
     category: 'appearance',
     labelKey: 'settings.fontSize.title',
     descriptionKey: 'settings.fontSize.description',
     keywords: ['font', 'text', 'zoom', 'size', 'accessibility', 'readability'],
+  },
+  {
+    id: 'editor-font',
+    category: 'editor',
+    labelKey: 'settings.editor.font',
+    keywords: ['family', 'typeface', 'monospace', 'monaco', 'menlo', 'jetbrains'],
+  },
+  {
+    id: 'editor-font-size',
+    category: 'editor',
+    labelKey: 'settings.editor.fontSize',
+    keywords: ['code', 'diff', 'blame', 'size', 'pixels'],
+  },
+  {
+    id: 'editor-tab-size',
+    category: 'editor',
+    labelKey: 'settings.editor.tabSize',
+    keywords: ['indent', 'columns', 'tabs'],
+  },
+  {
+    id: 'editor-monospace',
+    category: 'editor',
+    labelKey: 'settings.editor.monospaceOnly',
+    keywords: ['font', 'family', 'proportional'],
+  },
+  {
+    id: 'editor-syntax',
+    category: 'editor',
+    labelKey: 'settings.editor.syntaxHighlighting',
+    keywords: ['colors', 'tokens', 'code'],
+  },
+  {
+    id: 'editor-line-numbers',
+    category: 'editor',
+    labelKey: 'settings.editor.lineNumbers',
+    keywords: ['gutter', 'diff', 'blame'],
+  },
+  {
+    id: 'editor-word-wrap',
+    category: 'editor',
+    labelKey: 'settings.editor.wordWrap',
+    keywords: ['wrap', 'long lines', 'scroll'],
   },
   {
     id: 'remote-avatars',

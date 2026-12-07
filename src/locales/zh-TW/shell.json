@@ -156,7 +156,7 @@
     "zoomIn": "放大",
     "zoomOut": "縮小",
     "zoomReset": "重設為 100%",
-    "zoomSelect": "選擇提交圖縮放比例",
+    "zoomSelect": "選擇縮放層級",
     "cancelOperation": "取消操作",
     "output": "輸出",
     "toggleOutput": "切換 Git 輸出（依標籤頁）",

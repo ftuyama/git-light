@@ -156,7 +156,7 @@
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
     "zoomReset": "Réinitialiser à 100 %",
-    "zoomSelect": "Choisir le zoom du graphe des commits",
+    "zoomSelect": "Sélectionner le niveau de zoom",
     "cancelOperation": "Annuler l’opération",
     "output": "Sortie",
     "toggleOutput": "Afficher ou masquer la sortie git (par onglet)",

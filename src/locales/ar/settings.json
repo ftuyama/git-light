@@ -7,6 +7,7 @@
   "categories": {
     "general": "عام",
     "appearance": "المظهر",
+    "editor": "المحرر",
     "interface": "الواجهة",
     "language": "اللغة",
     "views": "العروض",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "سمة الألوان",
     "themeDescription": "اختر لوحة ألوان لواجهة التطبيق.",
-    "typography": "الخطوط"
+    "typography": "الخطوط",
+    "codeColors": "ألوان الكود",
+    "codeColorsDescription": "اختر ألوان الصياغة للكود في الفروقات وblame."
+  },
+  "syntaxThemes": {
+    "app": "مطابق سمة التطبيق",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "وضع الواجهة",
@@ -72,7 +83,7 @@
     "version": "إصدار التطبيق",
     "versionDescription": "عرض إصدار التطبيق عند الحافة اليسرى.",
     "zoom": "عنصر التحكم بالتكبير",
-    "zoomDescription": "عرض محدّد تكبير رسم الالتزامات.",
+    "zoomDescription": "إظهار محدد تكبير الواجهة.",
     "commits": "عدد الالتزامات",
     "commitsDescription": "عرض عدد الالتزامات المحمّلة في الرسم.",
     "output": "مفتاح المخرجات",
@@ -280,5 +291,16 @@
     "credits": "الشكر والإصدار",
     "creditsDescription": "إصدار التطبيق وروابط المؤلف وفضل الأطراف الثالثة.",
     "shortcutDescription": "اختصار · {category}"
+  },
+  "editor": {
+    "font": "الخط",
+    "defaultFont": "الافتراضي",
+    "monospaceOnly": "إظهار الخطوط أحادية المسافة فقط",
+    "fontSize": "حجم الخط",
+    "tabSize": "حجم علامة الجدولة",
+    "display": "العرض",
+    "syntaxHighlighting": "تمييز الصيغة",
+    "lineNumbers": "إظهار أرقام الأسطر",
+    "wordWrap": "التفاف الكلمات"
   }
 }

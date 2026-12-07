@@ -7,6 +7,7 @@
   "categories": {
     "general": "通用",
     "appearance": "外观",
+    "editor": "编辑器",
     "interface": "界面",
     "language": "语言",
     "views": "视图",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "配色主题",
     "themeDescription": "选择应用界面的配色方案。",
-    "typography": "排版"
+    "typography": "排版",
+    "codeColors": "代码配色",
+    "codeColorsDescription": "选择差异和追溯中代码的语法配色。"
+  },
+  "syntaxThemes": {
+    "app": "跟随应用主题",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "界面模式",
@@ -72,7 +83,7 @@
     "version": "应用版本",
     "versionDescription": "在左边缘显示应用版本。",
     "zoom": "缩放控件",
-    "zoomDescription": "显示提交图表缩放选择器。",
+    "zoomDescription": "显示界面缩放选择器。",
     "commits": "提交数量",
     "commitsDescription": "显示图表中已加载的提交数量。",
     "output": "输出开关",
@@ -280,5 +291,16 @@
     "credits": "致谢与版本",
     "creditsDescription": "应用版本、作者链接和第三方致谢。",
     "shortcutDescription": "快捷键 · {category}"
+  },
+  "editor": {
+    "font": "字体",
+    "defaultFont": "默认",
+    "monospaceOnly": "仅显示等宽字体",
+    "fontSize": "字体大小",
+    "tabSize": "制表符大小",
+    "display": "显示",
+    "syntaxHighlighting": "语法高亮",
+    "lineNumbers": "显示行号",
+    "wordWrap": "自动换行"
   }
 }

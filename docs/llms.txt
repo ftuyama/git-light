@@ -46,7 +46,7 @@ Use this file as a curated index. For complete landing-page content in one fetch
 - Commit graph with virtualized SVG lanes, infinite scroll, and keyboard navigation
 - Branch sidebar: favorites, remotes, tags, stashes, worktrees; grouped folders with bulk delete; drag-and-drop merge/rebase
 - Working tree: flat or tree file list, per-hunk staging, merge conflict resolution, file type icons
-- Diff viewer: unified/split modes, blame overlay, file history, word wrap · image diffs with zoom, pan, fullscreen lightbox
+- Diff viewer: hunk / inline / split views (whole-file context), blame overlay, file history, word wrap · image diffs with zoom, pan, fullscreen lightbox
 - Merge (default, ff-only, no-ff, squash) / rebase / interactive rebase (reorder, squash, fixup, drop, edit) / cherry-pick
 - Remote sync: fetch, pull, push with ahead/behind counts; remote maintenance (fetch all, prune, push tags); configurable auto-fetch interval
 - Undo / redo (reflog-backed) · stash · force-push via `--force-with-lease`

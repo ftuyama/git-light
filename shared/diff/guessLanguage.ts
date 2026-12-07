@@ -1,10 +1,10 @@
 const EXTENSION_MAP: Record<string, string> = {
   ts: 'typescript',
-  tsx: 'typescript',
+  tsx: 'tsx',
   mts: 'typescript',
   cts: 'typescript',
   js: 'javascript',
-  jsx: 'javascript',
+  jsx: 'jsx',
   mjs: 'javascript',
   cjs: 'javascript',
   rb: 'ruby',
@@ -29,7 +29,7 @@ const EXTENSION_MAP: Record<string, string> = {
   sql: 'sql',
 }
 
-/** Infers a highlight.js language id from a file path extension. */
+/** Infers a syntax-highlighter language id from a file path extension. */
 export function guessLanguage(path: string): string {
   const ext = path.split('.').pop()?.toLowerCase() ?? ''
   return EXTENSION_MAP[ext] ?? 'plaintext'

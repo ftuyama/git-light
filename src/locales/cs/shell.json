@@ -156,7 +156,7 @@
     "zoomIn": "Přiblížit",
     "zoomOut": "Oddálit",
     "zoomReset": "Obnovit na 100 %",
-    "zoomSelect": "Zvolte přiblížení grafu commitů",
+    "zoomSelect": "Vybrat úroveň zoomu",
     "cancelOperation": "Zrušit operaci",
     "output": "Výstup",
     "toggleOutput": "Přepnout výstup gitu (pro každou kartu)",

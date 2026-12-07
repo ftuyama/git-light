@@ -8,11 +8,6 @@ export const LANE_RIGHT_PAD = 14
 const DEFAULT_ZOOM = 1.15
 const MIN_ZOOM = 0.75
 const MAX_ZOOM = 1.6
-const ZOOM_STEP = 0.1
-const MIN_ZOOM_PERCENT = Math.round((MIN_ZOOM / DEFAULT_ZOOM) * 100)
-const MAX_ZOOM_PERCENT = Math.round((MAX_ZOOM / DEFAULT_ZOOM) * 100)
-export const ZOOM_PRESETS = [MIN_ZOOM_PERCENT, 70, 80, 90, 100, 110, 120, 130, MAX_ZOOM_PERCENT]
-
 const zoom = ref(DEFAULT_ZOOM)
 
 function clampZoom(value: number): number {
@@ -20,9 +15,6 @@ function clampZoom(value: number): number {
 }
 
 export function useCommitGraphZoom() {
-  const zoomPercent = computed(() => Math.round((zoom.value / DEFAULT_ZOOM) * 100))
-  const canZoomIn = computed(() => zoom.value < MAX_ZOOM)
-  const canZoomOut = computed(() => zoom.value > MIN_ZOOM)
   const rowHeight = computed(() => Math.round(BASE_ROW_HEIGHT * zoom.value))
   const laneWidth = computed(() => Math.round(BASE_LANE_WIDTH * zoom.value))
   const nodeSize = computed(() => Math.round(BASE_NODE_SIZE * zoom.value))
@@ -37,23 +29,7 @@ export function useCommitGraphZoom() {
     zoom.value = clampZoom(next)
   }
 
-  function zoomIn(): void {
-    zoom.value = clampZoom(zoom.value + ZOOM_STEP)
-  }
-
-  function zoomOut(): void {
-    zoom.value = clampZoom(zoom.value - ZOOM_STEP)
-  }
-
-  function resetZoom(): void {
-    zoom.value = DEFAULT_ZOOM
-  }
-
-  function setZoomPercent(percent: number): void {
-    zoom.value = clampZoom((DEFAULT_ZOOM * percent) / 100)
-  }
-
-  return { zoom, zoomPercent, canZoomIn, canZoomOut, rowHeight, laneWidth, nodeSize, selectionRingRadius, onWheel, zoomIn, zoomOut, resetZoom, setZoomPercent }
+  return { rowHeight, laneWidth, nodeSize, selectionRingRadius, onWheel }
 }
 
 export function laneX(lane: number, laneWidth: Ref<number> | number): number {

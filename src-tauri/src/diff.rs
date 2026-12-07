@@ -12,11 +12,11 @@ pub const REBASE_LOG_FORMAT: &str = "%H%x00%h%x00%s%x00%an%x00%at%x00%x00";
 
 const EXTENSION_MAP: &[(&str, &str)] = &[
     ("ts", "typescript"),
-    ("tsx", "typescript"),
+    ("tsx", "tsx"),
     ("mts", "typescript"),
     ("cts", "typescript"),
     ("js", "javascript"),
-    ("jsx", "javascript"),
+    ("jsx", "jsx"),
     ("mjs", "javascript"),
     ("cjs", "javascript"),
     ("rb", "ruby"),
@@ -116,6 +116,8 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
         deleted_file: false,
         file_mode: 0,
         crlf: false,
+        encoding: None,
+        content: None,
     };
     if raw.trim().is_empty() {
         return empty();
@@ -295,6 +297,8 @@ pub fn parse_unified_diff(path: &str, raw: &str) -> DiffResult {
         deleted_file,
         file_mode,
         crlf,
+        encoding: None,
+        content: None,
     }
 }
 
@@ -738,7 +742,84 @@ pub async fn fetch_diff(cwd: &Path, req: &DiffFetch) -> Result<DiffResult, GitEr
     }
     let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
     let (_, stdout, _) = git_text(cwd, &arg_refs).await?;
-    Ok(parse_unified_diff(&safe_path, &stdout))
+    let mut result = parse_unified_diff(&safe_path, &stdout);
+    if !result.binary && !result.too_large {
+        if let Some(bytes) = read_display_bytes(cwd, req, &safe_path).await {
+            result.encoding = Some(detect_encoding(&bytes).to_string());
+            result.content = decode_file_content(&bytes);
+        }
+    }
+    Ok(result)
+}
+
+/// Files above this size are not probed for their encoding: the label is a
+/// convenience, not worth reading (and validating) a huge blob.
+const MAX_ENCODING_PROBE_BYTES: usize = 2 * 1024 * 1024;
+
+/// Files above this size are not shipped as whole-file text; the panel falls
+/// back to the hunk diff instead. Matches the worktree `too_large` guard.
+const MAX_FILE_CONTENT_BYTES: usize = 512 * 1024;
+
+/// Whole-file text for the inline/split views, normalized to LF so its line
+/// numbers line up with the parsed hunks. Non-UTF-8 and oversized files get
+/// `None`, leaving the caller on the hunk diff.
+pub fn decode_file_content(bytes: &[u8]) -> Option<String> {
+    if bytes.len() > MAX_FILE_CONTENT_BYTES {
+        return None;
+    }
+    let text = String::from_utf8(bytes.to_vec()).ok()?;
+    Some(text.replace("\r\n", "\n"))
+}
+
+/// Best-effort label for the bytes the diff displays. A BOM names its encoding
+/// exactly; otherwise valid UTF-8 means UTF-8, and anything else stays unknown
+/// because legacy encodings cannot be told apart without a full decoder.
+pub fn detect_encoding(bytes: &[u8]) -> &'static str {
+    if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
+        return "UTF-8";
+    }
+    if bytes.starts_with(&[0xFF, 0xFE]) {
+        return "UTF-16 LE";
+    }
+    if bytes.starts_with(&[0xFE, 0xFF]) {
+        return "UTF-16 BE";
+    }
+    if std::str::from_utf8(bytes).is_ok() {
+        return "UTF-8";
+    }
+    "Unknown"
+}
+
+async fn read_blob(cwd: &Path, spec: &str) -> Option<Vec<u8>> {
+    match crate::git::git_bytes(cwd, &["show", spec]).await {
+        Ok((true, bytes)) => Some(bytes),
+        _ => None,
+    }
+}
+
+/// Bytes of the side the diff shows: the working tree file, the index blob, or
+/// the blob at the commit/range head revision.
+async fn read_display_bytes(cwd: &Path, req: &DiffFetch, safe_path: &str) -> Option<Vec<u8>> {
+    let bytes = match req.source {
+        DiffSource::Worktree => tokio::fs::read(cwd.join(safe_path)).await.ok(),
+        DiffSource::Index => read_blob(cwd, &format!(":{safe_path}")).await,
+        DiffSource::Commit => {
+            let rev = req.sha.clone().unwrap_or_else(|| "HEAD".to_string());
+            read_blob(cwd, &format!("{rev}:{safe_path}")).await
+        }
+        DiffSource::Range => {
+            let rev = req
+                .to_sha
+                .clone()
+                .or_else(|| req.sha.clone())
+                .unwrap_or_else(|| "HEAD".to_string());
+            read_blob(cwd, &format!("{rev}:{safe_path}")).await
+        }
+    }?;
+    if bytes.len() > MAX_ENCODING_PROBE_BYTES {
+        return None;
+    }
+    Some(bytes)
 }
 
 /// Intent-to-add so untracked files appear in `git diff` (mirrors provider).
@@ -1159,8 +1240,36 @@ mod tests {
     use super::*;
 
     #[test]
+    fn detects_text_encodings() {
+        assert_eq!(detect_encoding(b"plain ascii\n"), "UTF-8");
+        assert_eq!(detect_encoding("olá\n".as_bytes()), "UTF-8");
+        assert_eq!(detect_encoding(&[0xEF, 0xBB, 0xBF, b'a']), "UTF-8");
+        assert_eq!(detect_encoding(&[0xFF, 0xFE, b'a', 0x00]), "UTF-16 LE");
+        assert_eq!(detect_encoding(&[0xFE, 0xFF, 0x00, b'a']), "UTF-16 BE");
+        assert_eq!(detect_encoding(&[0xE9, 0xE8]), "Unknown");
+    }
+
+    #[test]
+    fn decodes_whole_file_content_as_lf() {
+        assert_eq!(decode_file_content(b"a\nb"), Some("a\nb".to_string()));
+        assert_eq!(
+            decode_file_content(b"a\r\nb\r\n"),
+            Some("a\nb\n".to_string())
+        );
+        // Invalid UTF-8 is not shipped to the UI.
+        assert_eq!(decode_file_content(&[0xE9, 0xE8]), None);
+        // Oversized files stay on the hunk diff.
+        assert_eq!(
+            decode_file_content(&vec![b'a'; MAX_FILE_CONTENT_BYTES + 1]),
+            None
+        );
+    }
+
+    #[test]
     fn guesses_language_by_extension() {
         assert_eq!(guess_language("src/a.ts"), "typescript");
+        assert_eq!(guess_language("src/a.tsx"), "tsx");
+        assert_eq!(guess_language("src/a.jsx"), "jsx");
         assert_eq!(guess_language("app.vue"), "vue");
         assert_eq!(guess_language("Makefile"), "plaintext");
         assert_eq!(guess_language("a.TS"), "typescript");
@@ -1399,6 +1508,10 @@ mod tests {
         .expect("commit diff must work");
         assert_eq!(diff.path, file.path);
         assert!(!diff.hunks.is_empty(), "commit diff must have hunks");
+        assert!(
+            diff.content.as_deref().is_some_and(|text| !text.is_empty()),
+            "commit diff must carry whole-file content"
+        );
     }
 
     #[tokio::test]

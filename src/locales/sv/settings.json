@@ -7,6 +7,7 @@
   "categories": {
     "general": "Allmänt",
     "appearance": "Utseende",
+    "editor": "Redigerare",
     "interface": "Gränssnitt",
     "language": "Språk",
     "views": "Vyer",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Färgtema",
     "themeDescription": "Välj en färgpalett för programmets gränssnitt.",
-    "typography": "Typografi"
+    "typography": "Typografi",
+    "codeColors": "Kodfärger",
+    "codeColorsDescription": "Välj syntaxfärger för kod i diffs och blame."
+  },
+  "syntaxThemes": {
+    "app": "Följ apptemat",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Gränssnittsläge",
@@ -72,7 +83,7 @@
     "version": "Appversion",
     "versionDescription": "Visa appversionen längst till vänster.",
     "zoom": "Zoomkontroll",
-    "zoomDescription": "Visa väljaren för commitgrafens zoom.",
+    "zoomDescription": "Visa zoomväljaren för gränssnittet.",
     "commits": "Antal commits",
     "commitsDescription": "Visa hur många commits som är inlästa i grafen.",
     "output": "Utdataväxlare",
@@ -280,5 +291,16 @@
     "credits": "Tack till och version",
     "creditsDescription": "Appversion, författarlänkar och tredjepartskrediter.",
     "shortcutDescription": "Kortkommando · {category}"
+  },
+  "editor": {
+    "font": "Typsnitt",
+    "defaultFont": "Standard",
+    "monospaceOnly": "Visa endast monospace-teckensnitt",
+    "fontSize": "Textstorlek",
+    "tabSize": "Tabbstorlek",
+    "display": "Visning",
+    "syntaxHighlighting": "Syntaxmarkering",
+    "lineNumbers": "Visa radnummer",
+    "wordWrap": "Radbrytning"
   }
 }

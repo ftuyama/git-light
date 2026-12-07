@@ -6,6 +6,7 @@ import { useMockGitServiceIfRequested } from '@/lib/git'
 import App from './App.vue'
 import { i18n, resolveSystemLocale } from './locales'
 import { syncThemePreference } from './lib/applyTheme'
+import { applySyntaxTheme } from './lib/syntaxThemes'
 import { useUiStore } from './stores/ui'
 import { useProfilesStore } from './stores/profiles'
 import { useRepositoryStore } from './stores/repository'
@@ -93,6 +94,7 @@ async function bootstrap(): Promise<void> {
   }
   try {
     syncThemePreference(ui.theme, ui.customTheme)
+    applySyntaxTheme(ui.syntaxTheme)
   } catch (err) {
     console.error('[git-light] theme sync failed:', err)
   }

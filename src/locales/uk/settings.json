@@ -7,6 +7,7 @@
   "categories": {
     "general": "Загальні",
     "appearance": "Зовнішній вигляд",
+    "editor": "Редактор",
     "interface": "Інтерфейс",
     "language": "Мова",
     "views": "Перегляди",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Кольорова тема",
     "themeDescription": "Виберіть палітру кольорів для інтерфейсу застосунку.",
-    "typography": "Типографіка"
+    "typography": "Типографіка",
+    "codeColors": "Кольори коду",
+    "codeColorsDescription": "Виберіть кольори підсвічування синтаксису для коду в diff і blame."
+  },
+  "syntaxThemes": {
+    "app": "Як у темі застосунку",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Режим інтерфейсу",
@@ -72,7 +83,7 @@
     "version": "Версія застосунку",
     "versionDescription": "Показувати версію застосунку зліва.",
     "zoom": "Керування масштабом",
-    "zoomDescription": "Показувати селектор масштабу графа комітів.",
+    "zoomDescription": "Показати вибір масштабу інтерфейсу.",
     "commits": "Кількість комітів",
     "commitsDescription": "Показувати, скільки комітів завантажено в графі.",
     "output": "Перемикач виводу",
@@ -280,5 +291,16 @@
     "credits": "Подяки й версія",
     "creditsDescription": "Версія застосунку, посилання автора та сторонні подяки.",
     "shortcutDescription": "Скорочення · {category}"
+  },
+  "editor": {
+    "font": "Шрифт",
+    "defaultFont": "За замовчуванням",
+    "monospaceOnly": "Показувати лише моноширинні шрифти",
+    "fontSize": "Розмір шрифту",
+    "tabSize": "Розмір табуляції",
+    "display": "Відображення",
+    "syntaxHighlighting": "Підсвічування синтаксису",
+    "lineNumbers": "Показувати номери рядків",
+    "wordWrap": "Перенос слів"
   }
 }

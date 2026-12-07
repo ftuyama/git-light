@@ -46,7 +46,6 @@ import { useKeyboardShortcuts, type ShortcutHandler } from '@/composables/useKey
 import { COMMAND_META, type CommandId } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import { useDelayedFlag } from '@/composables/useDelayedFlag'
-import { useCommitGraphZoom } from '@/features/commit-graph/composables/useCommitGraphZoom'
 import { sortFilesForDisplay } from '@/features/working-tree/fileStatus'
 import { fileNavTargetIndex, selectedFileIndex } from '@/features/working-tree/fileNavigation'
 import type { WorkingTreeFile } from '@/types/git'
@@ -57,7 +56,6 @@ const selection = useSelectionStore()
 const diffStore = useRepoDiffStore()
 const tabsStore = useRepoTabsStore()
 const terminalStore = useTerminalStore()
-const graphZoom = useCommitGraphZoom()
 const { leftSize, rightSize, leftCollapsed, rightCollapsed, leftCollapseHint, rightCollapseHint, suppressPaneAnimation } =
   storeToRefs(ui)
 const { screen, pendingRepoPath, pendingRepoHeavy } = storeToRefs(repo)
@@ -217,9 +215,9 @@ const dynamicShortcuts = computed<ShortcutHandler[]>(() => {
     if (!navigateOpenDiff(-1)) selection.moveBy(-1)
   })
   push('toggleLeftSidebar', () => ui.toggleLeft())
-  push('graphZoomIn', () => graphZoom.zoomIn())
-  push('graphZoomOut', () => graphZoom.zoomOut())
-  push('graphZoomReset', () => graphZoom.resetZoom())
+  push('graphZoomIn', () => ui.increaseZoom())
+  push('graphZoomOut', () => ui.decreaseZoom())
+  push('graphZoomReset', () => ui.resetZoom())
   push('nextTab', () => void switchToTab(tabsStore.cycleTab(1)))
   push('prevTab', () => void switchToTab(tabsStore.cycleTab(-1)))
   push('switchTab1', () => void switchToTab(tabsStore.switchToIndex(0)))

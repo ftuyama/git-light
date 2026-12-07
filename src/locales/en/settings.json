@@ -7,6 +7,7 @@
   "categories": {
     "general": "General",
     "appearance": "Appearance",
+    "editor": "Editor",
     "interface": "Interface",
     "language": "Language",
     "views": "Views",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Color theme",
     "themeDescription": "Choose a color palette for the application interface.",
-    "typography": "Typography"
+    "typography": "Typography",
+    "codeColors": "Code colors",
+    "codeColorsDescription": "Choose the syntax colors used for code in diffs and blame."
+  },
+  "syntaxThemes": {
+    "app": "Match app theme",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Interface mode",
@@ -72,7 +83,7 @@
     "version": "App version",
     "versionDescription": "Show the app version at the left edge.",
     "zoom": "Zoom control",
-    "zoomDescription": "Show the commit graph zoom selector.",
+    "zoomDescription": "Show the interface zoom selector.",
     "commits": "Commit count",
     "commitsDescription": "Show how many commits are loaded in the graph.",
     "output": "Output toggle",
@@ -280,5 +291,16 @@
     "credits": "Credits and version",
     "creditsDescription": "App version, author links and third-party credits.",
     "shortcutDescription": "Shortcut · {category}"
+  },
+  "editor": {
+    "font": "Font",
+    "defaultFont": "Default",
+    "monospaceOnly": "Show only monospace fonts",
+    "fontSize": "Font size",
+    "tabSize": "Tab size",
+    "display": "Display",
+    "syntaxHighlighting": "Syntax highlighting",
+    "lineNumbers": "Show line numbers",
+    "wordWrap": "Word wrap"
   }
 }

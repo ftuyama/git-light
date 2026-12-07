@@ -74,9 +74,9 @@ const revisionLabel = computed(() => {
       >
         <Checkbox
           :id="wordWrapId"
-          :model-value="ui.blameWordWrap"
+          :model-value="ui.editorWordWrap"
           :aria-label="$t('diff.blame.wordWrapAria')"
-          @update:model-value="ui.setBlameWordWrap"
+          @update:model-value="ui.setEditorWordWrap"
         />
         {{ $t('diff.blame.wordWrap') }}
       </label>

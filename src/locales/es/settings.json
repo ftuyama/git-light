@@ -7,6 +7,7 @@
   "categories": {
     "general": "General",
     "appearance": "Apariencia",
+    "editor": "Editor",
     "interface": "Interfaz",
     "language": "Idioma",
     "views": "Vistas",
@@ -24,7 +25,17 @@
   "appearance": {
     "theme": "Tema de color",
     "themeDescription": "Elige una paleta de colores para la interfaz de la aplicación.",
-    "typography": "Tipografía"
+    "typography": "Tipografía",
+    "codeColors": "Colores del código",
+    "codeColorsDescription": "Elige los colores de sintaxis del código en los diffs y en blame."
+  },
+  "syntaxThemes": {
+    "app": "Igual al tema de la app",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
   },
   "interfaceMode": {
     "title": "Modo de interfaz",
@@ -72,7 +83,7 @@
     "version": "Versión de la app",
     "versionDescription": "Mostrar la versión de la app en el borde izquierdo.",
     "zoom": "Control de zoom",
-    "zoomDescription": "Mostrar el selector de zoom del gráfico de commits.",
+    "zoomDescription": "Mostrar el selector de zoom de la interfaz.",
     "commits": "Número de commits",
     "commitsDescription": "Mostrar cuántos commits hay cargados en el gráfico.",
     "output": "Alternar salida",
@@ -280,5 +291,16 @@
     "credits": "Créditos y versión",
     "creditsDescription": "Versión de la aplicación, enlaces del autor y créditos de terceros.",
     "shortcutDescription": "Atajo · {category}"
+  },
+  "editor": {
+    "font": "Fuente",
+    "defaultFont": "Predeterminada",
+    "monospaceOnly": "Mostrar solo fuentes monoespaciadas",
+    "fontSize": "Tamaño de fuente",
+    "tabSize": "Tamaño de tabulación",
+    "display": "Visualización",
+    "syntaxHighlighting": "Resaltado de sintaxis",
+    "lineNumbers": "Mostrar números de línea",
+    "wordWrap": "Ajuste de línea"
   }
 }

@@ -268,6 +268,13 @@ export interface DiffResult {
   fileMode?: number
   /** Diff content uses CRLF; patches must restore `\r` on body lines. */
   crlf?: boolean
+  /** Detected encoding of the shown content (e.g. `UTF-8`). */
+  encoding?: string
+  /**
+   * Full text of the new/current side (LF-normalized), used by the whole-file
+   * views. Absent for binary/oversized files or when the text is not UTF-8.
+   */
+  content?: string
 }
 
 /* ------------------------- Image preview models ------------------------ */

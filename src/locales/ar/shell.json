@@ -156,7 +156,7 @@
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
     "zoomReset": "إعادة الضبط إلى 100%",
-    "zoomSelect": "اختيار تكبير رسم الالتزامات",
+    "zoomSelect": "اختر مستوى التكبير",
     "cancelOperation": "إلغاء العملية",
     "output": "المخرجات",
     "toggleOutput": "تبديل مخرجات git (لكل تبويب)",

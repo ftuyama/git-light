@@ -116,9 +116,9 @@ function languageForPath(path: string): string {
   const ext = path.split('.').pop() ?? ''
   const languages: Record<string, string> = {
     ts: 'typescript',
-    tsx: 'typescript',
+    tsx: 'tsx',
     js: 'javascript',
-    jsx: 'javascript',
+    jsx: 'jsx',
     vue: 'vue',
     css: 'css',
     md: 'markdown',
@@ -130,9 +130,14 @@ function languageForPath(path: string): string {
   return languages[ext] ?? 'plaintext'
 }
 
-function toHunk(draft: DraftLine[], index: number, status: FileStatus): DiffHunk {
-  let oldLine = 1 + index * 20
-  let newLine = 1 + index * 20
+function toHunk(
+  draft: DraftLine[],
+  oldStart: number,
+  newStart: number,
+  status: FileStatus,
+): { hunk: DiffHunk; nextOld: number; nextNew: number } {
+  let oldLine = oldStart
+  let newLine = newStart
   const lines: DiffLine[] = draft.map((line) => {
     const type = status === 'added' ? 'add' : status === 'deleted' ? 'del' : line.type
     const result: DiffLine = {
@@ -148,18 +153,48 @@ function toHunk(draft: DraftLine[], index: number, status: FileStatus): DiffHunk
 
   const oldLines = lines.filter((line) => line.oldLine !== null).length
   const newLines = lines.filter((line) => line.newLine !== null).length
+  const hunkOldStart = oldLines === 0 ? 0 : oldStart
+  const hunkNewStart = newLines === 0 ? 0 : newStart
   return {
-    header: `@@ -${oldLines === 0 ? 0 : 1 + index * 20},${oldLines} +${newLines === 0 ? 0 : 1 + index * 20},${newLines} @@`,
-    oldStart: oldLines === 0 ? 0 : 1 + index * 20,
-    oldLines,
-    newStart: newLines === 0 ? 0 : 1 + index * 20,
-    newLines,
-    lines,
+    hunk: {
+      header: `@@ -${hunkOldStart},${oldLines} +${hunkNewStart},${newLines} @@`,
+      oldStart: hunkOldStart,
+      oldLines,
+      newStart: hunkNewStart,
+      newLines,
+      lines,
+    },
+    nextOld: oldLine,
+    nextNew: newLine,
   }
 }
 
+/** New-side text implied by the hunks, so the whole-file views have content. */
+function buildContent(hunks: DiffHunk[]): string {
+  const byLine = new Map<number, string>()
+  let max = 0
+  for (const hunk of hunks) {
+    for (const line of hunk.lines) {
+      if (line.newLine == null) continue
+      byLine.set(line.newLine, line.content)
+      max = Math.max(max, line.newLine)
+    }
+  }
+  if (max === 0) return ''
+  const lines: string[] = []
+  for (let n = 1; n <= max; n++) lines.push(byLine.get(n) ?? '')
+  return `${lines.join('\n')}\n`
+}
+
 export function mockDiff(path: string, status: FileStatus = 'modified'): DiffResult {
-  const hunks = contextForPath(path).map((draft, index) => toHunk(draft, index, status))
+  let oldStart = 1
+  let newStart = 1
+  const hunks = contextForPath(path).map((draft) => {
+    const result = toHunk(draft, oldStart, newStart, status)
+    oldStart = result.nextOld
+    newStart = result.nextNew
+    return result.hunk
+  })
   const lines = hunks.flatMap((hunk) => hunk.lines)
   return {
     path,
@@ -169,5 +204,6 @@ export function mockDiff(path: string, status: FileStatus = 'modified'): DiffRes
     hunks,
     additions: lines.filter((line) => line.type === 'add').length,
     deletions: lines.filter((line) => line.type === 'del').length,
+    content: buildContent(hunks),
   }
 }

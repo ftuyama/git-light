@@ -1,30 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { Globe } from '@lucide/vue'
 import type { AppLocale } from '@/lib/locales'
 
 /**
  * Flags drawn as inline SVG. Emoji flags are not used because Windows does not
  * ship a flag font and would render the regional-indicator letters instead.
- * `null` is the "follow the system" option, shown as a globe. Locales without
- * a dedicated flag (and languages without a single country) also fall back to
- * the globe.
+ * `null` is the "follow the system" option, shown as a globe. Every shipped
+ * locale has its own flag below; a test keeps this list in sync with
+ * `APP_LOCALES`.
  */
-const props = defineProps<{ locale: AppLocale | null }>()
-
-const FLAG_LOCALES = new Set<AppLocale>([
-  'en',
-  'pt-BR',
-  'zh-CN',
-  'es',
-  'fr',
-  'de',
-  'ja',
-  'it',
-  'ko',
-])
-
-const hasFlag = computed(() => props.locale !== null && FLAG_LOCALES.has(props.locale))
+defineProps<{ locale: AppLocale | null }>()
 </script>
 
 <template>
@@ -32,7 +17,7 @@ const hasFlag = computed(() => props.locale !== null && FLAG_LOCALES.has(props.l
     class="inline-flex h-4 w-6 shrink-0 items-center justify-center overflow-hidden rounded-[2px] ring-1 ring-inset ring-black/10"
     aria-hidden="true"
   >
-    <Globe v-if="locale === null || !hasFlag" :size="14" class="text-[var(--color-fg-muted)]" />
+    <Globe v-if="locale === null" :size="14" class="text-[var(--color-fg-muted)]" />
     <svg v-else viewBox="0 0 24 16" class="h-full w-full">
       <template v-if="locale === 'en'">
         <rect width="24" height="16" fill="#012169" />
@@ -104,6 +89,77 @@ const hasFlag = computed(() => props.locale !== null && FLAG_LOCALES.has(props.l
           <rect x="17.6" y="11" width="3.4" height="1" transform="rotate(-45 19.3 11.5)" />
           <rect x="17.6" y="13" width="3.4" height="1" transform="rotate(-45 19.3 13.5)" />
         </g>
+      </template>
+      <template v-else-if="locale === 'ru'">
+        <rect width="24" height="5.34" fill="#fff" />
+        <rect y="5.34" width="24" height="5.33" fill="#0039a6" />
+        <rect y="10.67" width="24" height="5.33" fill="#d52b1e" />
+      </template>
+      <template v-else-if="locale === 'tr'">
+        <rect width="24" height="16" fill="#e30a17" />
+        <circle cx="9" cy="8" r="4" fill="#fff" />
+        <circle cx="10.4" cy="8" r="3.2" fill="#e30a17" />
+        <polygon
+          points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"
+          fill="#fff"
+          transform="translate(15 8) scale(1.8)"
+        />
+      </template>
+      <template v-else-if="locale === 'pl'">
+        <rect width="24" height="8" fill="#fff" />
+        <rect y="8" width="24" height="8" fill="#dc143c" />
+      </template>
+      <template v-else-if="locale === 'nl'">
+        <rect width="24" height="5.34" fill="#ae1c28" />
+        <rect y="5.34" width="24" height="5.33" fill="#fff" />
+        <rect y="10.67" width="24" height="5.33" fill="#21468b" />
+      </template>
+      <template v-else-if="locale === 'id'">
+        <rect width="24" height="8" fill="#ce1126" />
+        <rect y="8" width="24" height="8" fill="#fff" />
+      </template>
+      <template v-else-if="locale === 'vi'">
+        <rect width="24" height="16" fill="#da251d" />
+        <polygon
+          points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"
+          fill="#ff0"
+          transform="translate(12 8) scale(3.4)"
+        />
+      </template>
+      <template v-else-if="locale === 'zh-TW'">
+        <rect width="24" height="16" fill="#fe0000" />
+        <rect width="12" height="8" fill="#000095" />
+        <circle cx="6" cy="4" r="2.2" fill="#fff" />
+        <g stroke="#fff" stroke-width="0.6" stroke-linecap="round">
+          <path d="M6 1.2v1M6 5.8v1M3.2 4h1M7.8 4h1" />
+          <path d="M4 2l0.7 0.7M7.3 5.3l0.7 0.7M4 6l0.7-0.7M7.3 2.7l0.7-0.7" />
+        </g>
+      </template>
+      <template v-else-if="locale === 'uk'">
+        <rect width="24" height="8" fill="#0057b7" />
+        <rect y="8" width="24" height="8" fill="#ffd700" />
+      </template>
+      <template v-else-if="locale === 'cs'">
+        <rect width="24" height="8" fill="#fff" />
+        <rect y="8" width="24" height="8" fill="#d7141a" />
+        <path d="M0 0 12 8 0 16Z" fill="#11457e" />
+      </template>
+      <template v-else-if="locale === 'sv'">
+        <rect width="24" height="16" fill="#006aa7" />
+        <rect x="7.5" width="3" height="16" fill="#fecc00" />
+        <rect y="6.5" width="24" height="3" fill="#fecc00" />
+      </template>
+      <template v-else-if="locale === 'ar'">
+        <rect width="24" height="16" fill="#006c35" />
+        <path d="M5 6h14M5 8h10M5 10h13" stroke="#fff" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M4 12.5h16" stroke="#fff" stroke-width="1" stroke-linecap="round" />
+      </template>
+      <template v-else-if="locale === 'hi'">
+        <rect width="24" height="5.34" fill="#ff9933" />
+        <rect y="5.34" width="24" height="5.33" fill="#fff" />
+        <rect y="10.67" width="24" height="5.33" fill="#138808" />
+        <circle cx="12" cy="8" r="2.2" fill="none" stroke="#000080" stroke-width="0.7" />
+        <circle cx="12" cy="8" r="0.5" fill="#000080" />
       </template>
     </svg>
   </span>

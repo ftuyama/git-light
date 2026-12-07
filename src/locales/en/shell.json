@@ -156,7 +156,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomReset": "Reset to 100%",
-    "zoomSelect": "Select commit graph zoom",
+    "zoomSelect": "Select zoom level",
     "cancelOperation": "Cancel operation",
     "output": "Output",
     "toggleOutput": "Toggle git output (per tab)",

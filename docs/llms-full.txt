@@ -31,7 +31,7 @@ Favorites, remotes, tags, stashes, and worktrees — drag branches to merge or r
 Flat or tree file list, per-hunk staging, conflict resolution, and commit composition. File type icons per path.
 
 ### Diff viewer
-Unified/split modes, syntax highlighting, per-hunk staging, blame overlay with file history, and word wrap. Binary images render side-by-side with zoom, pan, and a fullscreen lightbox.
+Unified hunk, inline (whole file) and split (whole file) modes, syntax highlighting, per-hunk staging, blame overlay with file history, and word wrap. Binary images render side-by-side with zoom, pan, and a fullscreen lightbox.
 
 ### Interactive rebase
 Reorder, squash, fixup, drop, or edit commits in a dialog before starting the rebase.
@@ -78,7 +78,7 @@ Collapsible sidebars with expand rails, resizable panes, and commit graph zoom f
 | Commit graph — lanes, refs, pagination, shift-compare, keyboard nav, search dimming | Supported |
 | Branch sidebar — favorites, tags, stashes, worktrees; drag-and-drop merge/rebase; section context menus | Supported |
 | Working tree — flat/tree view, stage/unstage (patch hunks), commit, file type icons | Supported |
-| Diff viewer — unified/split, syntax highlighting, per-hunk staging, blame overlay with file history, word wrap · image diffs (zoom, pan, lightbox) | Supported |
+| Diff viewer — hunk/inline/split views with whole-file context, syntax highlighting, per-hunk staging, blame overlay with file history, word wrap · image diffs (zoom, pan, lightbox) | Supported |
 | Fetch / pull / push / sync · remote maintenance (fetch all, prune, push tags) · auto-fetch interval | Supported |
 | Merge / rebase / interactive rebase / cherry-pick (continue/abort banner) | Supported |
 | Merge conflict resolution (ours/theirs/per-block) | Supported |

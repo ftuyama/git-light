@@ -156,7 +156,7 @@
     "zoomIn": "Perbesar",
     "zoomOut": "Perkecil",
     "zoomReset": "Reset ke 100%",
-    "zoomSelect": "Pilih zoom grafik commit",
+    "zoomSelect": "Pilih tingkat zoom",
     "cancelOperation": "Batalkan operasi",
     "output": "Output",
     "toggleOutput": "Alihkan output git (per tab)",
