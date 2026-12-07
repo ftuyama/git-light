@@ -29,6 +29,7 @@
       "Grafo de commits com lanes SVG virtualizadas",
       "Clone por URL, criação de repositórios e descoberta de pastas",
       "Abas de múltiplos repositórios com apelidos, reabrir fechadas e navegação por teclado",
+      "Perfis com configurações e abas de repositório independentes",
       "Barra lateral de branches com pastas agrupadas, exclusão em massa e merge/rebase por arrastar e soltar",
       "Árvore de trabalho com staging por trecho",
       "Diffs de texto e pré-visualizações de imagem com zoom e lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push e sincronização",
       "Terminal integrado na raiz do repositório (⌘J)",
       "Modos de interface Básico e Avançado",
-      "Interface em inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio e vietnamita"
+      "Interface em inglês, português (Brasil), chinês simplificado, chinês tradicional, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio, vietnamita, ucraniano, tcheco, sueco, árabe e hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Quais idiomas são suportados?",
-        "a": "Inglês, português (Brasil), chinês simplificado, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio e vietnamita. A interface segue o idioma do sistema e pode ser alterada nas Configurações. Este site está disponível nos mesmos quinze idiomas."
+        "a": "Inglês, português (Brasil), chinês simplificado, chinês tradicional, espanhol, francês, alemão, japonês, italiano, coreano, russo, turco, polonês, neerlandês, indonésio, vietnamita, ucraniano, tcheco, sueco, árabe e hindi. A interface segue o idioma do sistema e pode ser alterada nas Configurações. Este site está disponível nos mesmos 21 idiomas."
       }
     ]
   },

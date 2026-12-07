@@ -104,6 +104,7 @@ GitHub Pages serves `docs/` as-is; `npm run site:check` keeps them fresh in CI.
 | `MockGitService.ts` | Generated data; used when `VITE_USE_MOCK=true` (browser/dev) |
 | `wireAdapter.ts` | Revives wire snapshots into domain types (`Date`, etc.) |
 | `themes.ts` / `applyTheme.ts` | Theme catalog, system preference resolution, CSS variable application |
+| `profiles.ts` | Profile registry + per-profile preference storage keys |
 | `avatarCache.ts` | Cached author avatar images for commit rows |
 
 Backend selection: `src/lib/backend.ts` (`isTauri()`) picks `tauriGitService`
@@ -141,6 +142,8 @@ run `cargo test --manifest-path src-tauri/Cargo.toml`.
 | `prompt` / `toast` | Modal and toast UI |
 | `repoTabs` | Open repository tabs, active tab, persistence (reopen closed, cycle, jump-to-index) |
 | `repoTabCache` | Per-tab snapshot cache for fast tab switching |
+| `profiles` | Profile registry: independent preference keys + tab sets, active-profile switching and startup restore |
+| `updates` | Available-update state, install trigger, status-bar update button |
 | `gitOutput` | Per-repo executed-command log (capped) + drawer open state |
 
 The `repository` store composes actions from `src/stores/repo/`:

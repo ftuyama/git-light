@@ -29,6 +29,7 @@
       "Commit-Graph mit virtualisierten SVG-Lanes",
       "Klonen per URL, Repositories anlegen und Ordner erkennen",
       "Multi-Repository-Tabs mit Aliasen, Wiederöffnen und Tastaturnavigation",
+      "Profile mit eigenen Einstellungen und Repository-Tabs",
       "Branch-Sidebar mit gruppierten Ordnern, Massenlöschung und Merge/Rebase per Drag-and-drop",
       "Working Tree mit Staging pro Hunk",
       "Text-Diffs und Bildvorschauen mit Zoom und Lightbox",
@@ -40,7 +41,7 @@
       "Fetch, Pull, Push und Sync",
       "Eingebettetes Terminal im Repository-Stamm (⌘J)",
       "Grund- und Erweitert-Modus der Oberfläche",
-      "Oberfläche auf Englisch, Portugiesisch (Brasilien), vereinfachtem Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch und Vietnamesisch"
+      "Oberfläche auf Englisch, Portugiesisch (Brasilien), vereinfachtem Chinesisch, traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Welche Sprachen werden unterstützt?",
-        "a": "Englisch, Portugiesisch (Brasilien), vereinfachtes Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch und Vietnamesisch. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben fünfzehn Sprachen verfügbar."
+        "a": "Englisch, Portugiesisch (Brasilien), vereinfachtes Chinesisch, traditionelles Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 21 Sprachen verfügbar."
       }
     ]
   },

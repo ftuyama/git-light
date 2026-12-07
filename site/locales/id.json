@@ -29,6 +29,7 @@
       "Grafik commit dengan jalur SVG tervirtualisasi",
       "Clone dari URL, init repo baru, dan penemuan folder",
       "Tab multi-repositori dengan alias, buka kembali tab tertutup, dan navigasi keyboard",
+      "Profil dengan pengaturan dan tab repositori yang independen",
       "Sidebar branch dengan folder yang dikelompokkan, hapus massal, dan drag-and-drop merge/rebase",
       "Working tree dengan staging per-hunk",
       "Diff teks plus pratinjau gambar dengan zoom dan lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push, dan sinkronisasi",
       "Terminal bawaan di root repo (⌘J)",
       "Mode UI Basic dan Advanced",
-      "Antarmuka dalam bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, dan Vietnam"
+      "Antarmuka dalam bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Bahasa apa yang didukung?",
-        "a": "Bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, dan Vietnam. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam kelima belas bahasa yang sama."
+        "a": "Bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 21 bahasa yang sama."
       }
     ]
   },

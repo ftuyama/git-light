@@ -29,6 +29,7 @@
       "Đồ thị commit với các làn SVG ảo hóa",
       "Clone từ URL, khởi tạo kho lưu trữ mới và tìm kho lưu trữ trong thư mục",
       "Tab đa kho lưu trữ với bí danh, mở lại tab đã đóng và điều hướng bằng bàn phím",
+      "Hồ sơ với cài đặt và thẻ kho lưu trữ độc lập",
       "Thanh bên nhánh với nhóm thư mục, xóa hàng loạt và kéo thả merge/rebase",
       "Cây làm việc với staging theo từng khối",
       "Diff văn bản cùng ảnh xem trước có thu phóng và lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push và đồng bộ",
       "Terminal tích hợp tại gốc kho lưu trữ (⌘J)",
       "Chế độ giao diện Basic và Advanced",
-      "Giao diện tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia và tiếng Việt"
+      "Giao diện tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Những ngôn ngữ nào được hỗ trợ?",
-        "a": "Tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia và tiếng Việt. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 15 ngôn ngữ đó."
+        "a": "Tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 21 ngôn ngữ đó."
       }
     ]
   },

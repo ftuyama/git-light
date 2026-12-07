@@ -53,11 +53,12 @@ Git Light is a lightweight app for browsing history, managing branches, staging 
 - Undo / redo, stash, force-push with lease
 - Fetch / pull / push / sync + auto-fetch
 - Multi-repo tabs with aliases, close others/reopen, command palette (⌘K), custom shortcuts
+- Profiles with independent settings and open repositories, switchable from the toolbar
 - Git output log for every command
 - Clone / init / folder discovery, embedded terminal panel at the repo root (⌘J)
 - Themes (built-in palettes plus a custom palette with user-picked colors), adjustable font size, Basic/Advanced UI mode, resizable layout + auto-refresh
-- Interface in English, Portuguese (Brazil), Simplified Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian and Vietnamese — follows your OS language, switchable in Settings
-- LFS support, auto-update check, Open on GitHub
+- Interface in English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi — follows your OS language, switchable in Settings
+- LFS support, auto-update check, Open on GitHub, branded in-app About dialog
 
 ## Screenshots
 

@@ -29,6 +29,7 @@
       "Sanalize edilmiş SVG şeritleriyle commit grafiği",
       "URL'den klonlama, yeni depo başlatma ve klasör keşfi",
       "Takma adlar, kapatılanı yeniden açma ve klavye gezinmesiyle çoklu depo sekmeleri",
+      "Bağımsız ayarlar ve depo sekmeleri içeren profiller",
       "Gruplanmış klasörler, toplu silme ve sürükle-bırak ile birleştirme/rebase sunan dal kenar çubuğu",
       "Hunk başına hazırlama ile çalışma ağacı",
       "Yakınlaştırma ve lightbox ile metin farkları ve görsel önizlemeleri",
@@ -40,7 +41,7 @@
       "Fetch, pull, push ve senkronizasyon",
       "Depo kökünde gömülü terminal (⌘J)",
       "Temel ve Gelişmiş arayüz modları",
-      "Arayüz İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce ve Vietnamca dillerinde kullanılabilir."
+      "Arayüz İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, Geleneksel Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce, Vietnamca, Ukraynaca, Çekçe, İsveççe, Arapça ve Hintçe dillerinde kullanılabilir."
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Hangi diller destekleniyor?",
-        "a": "İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce ve Vietnamca. Arayüz işletim sistemi dilinizi takip eder ve Ayarlar'dan değiştirilebilir. Bu web sitesi de aynı on beş dilde kullanılabilir."
+        "a": "İngilizce, Portekizce (Brezilya), Basitleştirilmiş Çince, Geleneksel Çince, İspanyolca, Fransızca, Almanca, Japonca, İtalyanca, Korece, Rusça, Türkçe, Lehçe, Hollandaca, Endonezce, Vietnamca, Ukraynaca, Çekçe, İsveççe, Arapça ve Hintçe. Arayüz işletim sistemi dilinizi takip eder ve Ayarlar'dan değiştirilebilir. Bu web sitesi de aynı 21 dilde kullanılabilir."
       }
     ]
   },

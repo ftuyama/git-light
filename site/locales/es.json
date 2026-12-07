@@ -29,6 +29,7 @@
       "Grafo de commits con carriles SVG virtualizados",
       "Clonar desde URL, crear repositorios y descubrir carpetas",
       "Pestañas de varios repositorios con alias, reapertura y navegación por teclado",
+      "Perfiles con ajustes y pestañas de repositorio independientes",
       "Barra lateral de ramas con carpetas agrupadas, borrado masivo y merge/rebase arrastrando",
       "Árbol de trabajo con staging por fragmento",
       "Diffs de texto y vistas previas de imágenes con zoom y lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push y sincronización",
       "Terminal integrada en la raíz del repositorio (⌘J)",
       "Modos de interfaz Básico y Avanzado",
-      "Interfaz en inglés, portugués (Brasil), chino simplificado, español, francés, alemán, japonés, italiano, coreano, ruso, turco, polaco, neerlandés, indonesio y vietnamita"
+      "Interfaz en inglés, portugués (Brasil), chino simplificado, chino tradicional, español, francés, alemán, japonés, italiano, coreano, ruso, turco, polaco, neerlandés, indonesio, vietnamita, ucraniano, checo, sueco, árabe e hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "¿Qué idiomas son compatibles?",
-        "a": "Inglés, portugués (Brasil), chino simplificado, español, francés, alemán, japonés, italiano, coreano, ruso, turco, polaco, neerlandés, indonesio y vietnamita. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos quince idiomas."
+        "a": "Inglés, portugués (Brasil), chino simplificado, chino tradicional, español, francés, alemán, japonés, italiano, coreano, ruso, turco, polaco, neerlandés, indonesio, vietnamita, ucraniano, checo, sueco, árabe e hindi. La interfaz sigue el idioma del sistema y puede cambiarse en Ajustes. Este sitio está disponible en los mismos 21 idiomas."
       }
     ]
   },

@@ -29,6 +29,7 @@
       "Commitgraf med virtualiserade SVG-banor",
       "Klona från URL, initiera nya repositorier och hitta mappar",
       "Flikar för flera repositorier med alias, återöppna stängda flikar och tangentbordsnavigering",
+      "Profiler med oberoende inställningar och repoflikar",
       "Grensidopanel med grupperade mappar, massradering och dra-och-släpp för merge/rebase",
       "Arbetskopia med staging per hunk",
       "Textdiffar plus bildförhandsvisningar med zoom och lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push och synkronisering",
       "Inbäddad terminal i repositoriets rot (⌘J)",
       "Enkelt och avancerat gränssnittsläge",
-      "Gränssnitt på engelska, portugisiska (Brasilien), förenklad kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska och vietnamesiska"
+      "Gränssnitt på engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Vilka språk stöds?",
-        "a": "Engelska, portugisiska (Brasilien), förenklad kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska och vietnamesiska. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma femton språk."
+        "a": "Engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 21 språk."
       }
     ]
   },

@@ -29,6 +29,7 @@
       "Graf commitów z wirtualizowanymi torami SVG",
       "Klonowanie z URL, inicjowanie nowych repozytoriów i wykrywanie folderów",
       "Karty wielu repozytoriów z aliasami, ponownym otwieraniem zamkniętych kart i nawigacją klawiaturą",
+      "Profile z niezależnymi ustawieniami i kartami repozytoriów",
       "Panel gałęzi z grupowanymi folderami, zbiorczym usuwaniem i przeciąganiem do scalania/rebase",
       "Drzewo robocze ze stagingiem per hunk",
       "Diffy tekstowe oraz podglądy obrazów z powiększeniem i lightboxem",
@@ -40,7 +41,7 @@
       "Fetch, pull, push i synchronizacja",
       "Wbudowany terminal w katalogu głównym repozytorium (⌘J)",
       "Podstawowy i zaawansowany tryb interfejsu",
-      "Interfejs w języku angielskim, portugalskim (Brazylia), chińskim uproszczonym, hiszpańskim, francuskim, niemieckim, japońskim, włoskim, koreańskim, rosyjskim, tureckim, polskim, niderlandzkim, indonezyjskim i wietnamskim"
+      "Interfejs w języku angielskim, portugalskim (Brazylia), chińskim uproszczonym, chińskim tradycyjnym, hiszpańskim, francuskim, niemieckim, japońskim, włoskim, koreańskim, rosyjskim, tureckim, polskim, niderlandzkim, indonezyjskim, wietnamskim, ukraińskim, czeskim, szwedzkim, arabskim i hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Jakie języki są obsługiwane?",
-        "a": "Angielski, portugalski (Brazylia), chiński uproszczony, hiszpański, francuski, niemiecki, japoński, włoski, koreański, rosyjski, turecki, polski, niderlandzki, indonezyjski i wietnamski. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych piętnastu językach."
+        "a": "Angielski, portugalski (Brazylia), chiński uproszczony, chiński tradycyjny, hiszpański, francuski, niemiecki, japoński, włoski, koreański, rosyjski, turecki, polski, niderlandzki, indonezyjski, wietnamski, ukraiński, czeski, szwedzki, arabski i hindi. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych 21 językach."
       }
     ]
   },

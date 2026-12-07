@@ -29,6 +29,7 @@
       "Commitgrafiek met gevirtualiseerde SVG-banen",
       "Klonen vanaf URL, nieuwe repo's initialiseren en repositories in mappen vinden",
       "Tabbladen voor meerdere repositories met aliassen, heropenen van gesloten tabbladen en toetsenbordnavigatie",
+      "Profielen met onafhankelijke instellingen en repositorytabbladen",
       "Branchzijbalk met gegroepeerde mappen, bulkverwijdering en slepen-en-neerzetten voor merge/rebase",
       "Werkboom met stagen per hunk",
       "Tekstdiffs plus afbeeldingsvoorbeelden met zoom en lightbox",
@@ -40,7 +41,7 @@
       "Fetch, pull, push en synchroniseren",
       "Ingebouwde terminal in de hoofdmap van de repo (⌘J)",
       "Basis- en geavanceerde UI-modus",
-      "Interface in het Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch en Vietnamees"
+      "Interface in het Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Traditioneel Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch, Vietnamees, Oekraïens, Tsjechisch, Zweeds, Arabisch en Hindi"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Welke talen worden ondersteund?",
-        "a": "Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch en Vietnamees. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde vijftien talen."
+        "a": "Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Traditioneel Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch, Vietnamees, Oekraïens, Tsjechisch, Zweeds, Arabisch en Hindi. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde 21 talen."
       }
     ]
   },

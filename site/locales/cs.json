@@ -29,6 +29,7 @@
       "Graf commitů s virtualizovanými SVG liniemi",
       "Klonování z URL, inicializace nových repozitářů a hledání ve složkách",
       "Karty více repozitářů s aliasy, znovuotevřením zavřených karet a ovládáním klávesnicí",
+      "Profily s nezávislým nastavením a kartami repozitářů",
       "Postranní panel větví se seskupenými složkami, hromadným mazáním a drag-and-drop pro merge/rebase",
       "Pracovní strom s přípravou po jednotlivých huncích",
       "Textové diffy a náhledy obrázků s přiblížením a lightboxem",
@@ -40,7 +41,7 @@
       "Fetch, pull, push a synchronizace",
       "Vestavěný terminál v kořeni repozitáře (⌘J)",
       "Základní a pokročilý režim rozhraní",
-      "Rozhraní v angličtině, portugalštině (Brazílie), zjednodušené čínštině, španělštině, francouzštině, němčině, japonštině, italštině, korejštině, ruštině, turečtině, polštině, nizozemštině, indonéštině a vietnamštině"
+      "Rozhraní v angličtině, portugalštině (Brazílie), zjednodušené čínštině, tradiční čínštině, španělštině, francouzštině, němčině, japonštině, italštině, korejštině, ruštině, turečtině, polštině, nizozemštině, indonéštině, vietnamštině, ukrajinštině, češtině, švédštině, arabštině a hindštině"
     ],
     "faq": [
       {
@@ -73,7 +74,7 @@
       },
       {
         "q": "Které jazyky jsou podporované?",
-        "a": "Angličtina, portugalština (Brazílie), zjednodušená čínština, španělština, francouzština, němčina, japonština, italština, korejština, ruština, turečtina, polština, nizozemština, indonéština a vietnamština. Rozhraní se řídí jazykem vašeho operačního systému a lze jej přepnout v nastavení. Tento web je k dispozici ve stejných patnácti jazycích."
+        "a": "Angličtina, portugalština (Brazílie), zjednodušená čínština, tradiční čínština, španělština, francouzština, němčina, japonština, italština, korejština, ruština, turečtina, polština, nizozemština, indonéština, vietnamština, ukrajinština, čeština, švédština, arabština a hindština. Rozhraní se řídí jazykem vašeho operačního systému a lze jej přepnout v nastavení. Tento web je k dispozici ve stejných 21 jazycích."
       }
     ]
   },
