@@ -44,14 +44,22 @@ const diffRef = toRef(props, 'diff')
 const { canStage, canPartialStage, canDiscard, stageHunk, unstageHunk, discardHunk, stageLines, unstageLines } =
   useDiffStaging(diffRef)
 
+/** A del/add pair worth an intra-line highlight, keyed by both line keys. */
+interface InlinePair {
+  oldKey: string
+  newKey: string
+  oldText: string
+  newText: string
+}
+
 /**
  * GitHub-style intra-line highlight: pair each del with its add counterpart
- * (1:1 by offset within a del→add block) and pre-render HTML so only the
- * changed words get a strong tint. Unpaired lines fall back to plain highlight.
+ * (1:1 by offset within a del→add block) and render HTML only for the visible
+ * rows. The diff is virtualized, so eagerly word-diffing every hunk blocked
+ * the main thread on large files.
  */
-const inlineHtml = computed(() => {
-  const map = new Map<string, string>()
-  const language = props.diff.language
+const inlinePairs = computed(() => {
+  const map = new Map<string, InlinePair>()
   props.diff.hunks.forEach((hunk, hunkIndex) => {
     const lines = hunk.lines
     let i = 0
@@ -75,18 +83,43 @@ const inlineHtml = computed(() => {
         const oldText = dels[k].content
         const newText = adds[k].content
         if (!shouldInlineHighlight(oldText, newText)) continue
-        const { oldHtml, newHtml } = renderInlineDiff(oldText, newText, language)
-        map.set(`${hunkIndex}:${dels[k].lineIndex}`, oldHtml)
-        map.set(`${hunkIndex}:${adds[k].lineIndex}`, newHtml)
+        const oldKey = `${hunkIndex}:${dels[k].lineIndex}`
+        const newKey = `${hunkIndex}:${adds[k].lineIndex}`
+        const pair: InlinePair = { oldKey, newKey, oldText, newText }
+        map.set(oldKey, pair)
+        map.set(newKey, pair)
       }
     }
   })
   return map
 })
 
+/** Rendered pair HTML, filled on first paint of a row and dropped per diff. */
+const inlineHtmlCache = new Map<string, string>()
+
+watch(
+  () => props.diff,
+  () => inlineHtmlCache.clear(),
+)
+
+function inlineHtmlFor(key: string): string | null {
+  const cached = inlineHtmlCache.get(key)
+  if (cached != null) return cached
+  const pair = inlinePairs.value.get(key)
+  if (!pair) return null
+  const { oldHtml, newHtml } = renderInlineDiff(
+    pair.oldText,
+    pair.newText,
+    props.diff.language,
+  )
+  inlineHtmlCache.set(pair.oldKey, oldHtml)
+  inlineHtmlCache.set(pair.newKey, newHtml)
+  return inlineHtmlCache.get(key) ?? null
+}
+
 function lineHtml(hunkIndex: number, lineIndex: number | undefined, type: string, content: string): string {
   if ((type === 'add' || type === 'del') && lineIndex != null) {
-    const inline = inlineHtml.value.get(`${hunkIndex}:${lineIndex}`)
+    const inline = inlineHtmlFor(`${hunkIndex}:${lineIndex}`)
     if (inline != null) return inline
   }
   return highlightLine(content, props.diff.language)
