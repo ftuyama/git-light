@@ -25,5 +25,5 @@
   "github": "GitHub-repository",
   "issues": "Een probleem melden",
   "releases": "Releases en downloads",
-  "credits": "Gebouwd met Tauri, Vue en Rust. MIT-licentie."
+  "about": "Over {app}"
 }

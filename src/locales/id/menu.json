@@ -25,5 +25,5 @@
   "github": "Repositori GitHub",
   "issues": "Laporkan Masalah",
   "releases": "Rilis & Unduhan",
-  "credits": "Dibuat dengan Tauri, Vue, dan Rust. Lisensi MIT."
+  "about": "Tentang {app}"
 }

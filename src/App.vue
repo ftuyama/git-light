@@ -21,6 +21,7 @@ import FileHistoryDialog from '@/features/working-tree/FileHistoryDialog.vue'
 import GitOutputDrawer from '@/features/layout/GitOutputDrawer.vue'
 import InteractiveRebaseDialog from '@/features/rebase/InteractiveRebaseDialog.vue'
 import AppSettingsDialog from '@/features/settings/AppSettingsDialog.vue'
+import AboutDialog from '@/features/about/AboutDialog.vue'
 import BlameOverlay from '@/features/diff/BlameOverlay.vue'
 import {
   LEFT_SIDEBAR_COLLAPSE_SIZE,
@@ -317,5 +318,6 @@ useKeyboardShortcuts(dynamicShortcuts)
     </template>
 
     <AppSettingsDialog />
+    <AboutDialog />
   </TooltipProvider>
 </template>

@@ -2,14 +2,9 @@ import { Menu, MenuItem, PredefinedMenuItem, Submenu, CheckMenuItem } from '@tau
 import { getCurrentWebview } from '@tauri-apps/api/webview'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import {
-  APP_AUTHOR,
-  APP_DESCRIPTION,
   APP_HOMEPAGE,
-  APP_LICENSE,
-  APP_MAKER,
   APP_NAME,
   APP_REPOSITORY,
-  APP_VERSION,
 } from '@shared/app/metadata'
 import type { CommandId, KeyBinding } from '@/lib/keybindings'
 import { translate } from '@/locales'
@@ -277,19 +272,11 @@ export async function setupAppMenu(): Promise<void> {
   const repo = useRepositoryStore()
   const isMac = isMacPlatform()
 
-  const about = await PredefinedMenuItem.new({
-    item: {
-      About: {
-        name: APP_NAME,
-        version: APP_VERSION,
-        authors: [APP_AUTHOR],
-        comments: APP_DESCRIPTION,
-        copyright: `Copyright © ${new Date().getFullYear()} ${APP_MAKER}`,
-        license: APP_LICENSE,
-        website: APP_HOMEPAGE,
-        websiteLabel: labels.website,
-        credits: translate('menu.credits'),
-      },
+  const about = await MenuItem.new({
+    id: 'about',
+    text: translate('menu.about', { app: APP_NAME }),
+    action: () => {
+      ui.openAbout()
     },
   })
   const checkUpdates = await MenuItem.new({

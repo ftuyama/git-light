@@ -25,5 +25,5 @@
   "github": "Repositorio de GitHub",
   "issues": "Notificar un problema",
   "releases": "Versiones y descargas",
-  "credits": "Creado con Tauri, Vue y Rust. Licencia MIT."
+  "about": "Acerca de {app}"
 }

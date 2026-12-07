@@ -25,5 +25,5 @@
   "github": "Kho lưu trữ GitHub",
   "issues": "Báo cáo sự cố",
   "releases": "Bản phát hành & Tải xuống",
-  "credits": "Xây dựng bằng Tauri, Vue và Rust. Giấy phép MIT."
+  "about": "Giới thiệu {app}"
 }

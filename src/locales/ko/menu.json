@@ -25,5 +25,5 @@
   "github": "GitHub 리포지토리",
   "issues": "문제 보고",
   "releases": "릴리스 및 다운로드",
-  "credits": "Tauri, Vue, Rust로 제작했습니다. MIT 라이선스."
+  "about": "{app} 정보"
 }

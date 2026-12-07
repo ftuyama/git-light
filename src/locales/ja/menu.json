@@ -25,5 +25,5 @@
   "github": "GitHub リポジトリ",
   "issues": "問題を報告",
   "releases": "リリースとダウンロード",
-  "credits": "Tauri、Vue、Rust で構築。MIT ライセンス。"
+  "about": "{app} について"
 }

@@ -25,5 +25,5 @@
   "github": "GitHub 仓库",
   "issues": "报告问题",
   "releases": "版本与下载",
-  "credits": "使用 Tauri、Vue 和 Rust 构建。MIT 许可。"
+  "about": "关于 {app}"
 }

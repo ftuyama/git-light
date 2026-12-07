@@ -181,6 +181,7 @@ export const useUiStore = defineStore('ui', {
     keybindings: defaultKeymap(),
     commandPaletteOpen: false,
     settingsOpen: false,
+    aboutOpen: false,
     leftCollapseHint: false,
     rightCollapseHint: false,
     leftCollapsedBeforeDiff: null as boolean | null,
@@ -489,6 +490,12 @@ export const useUiStore = defineStore('ui', {
     },
     closeSettings(): void {
       this.settingsOpen = false
+    },
+    openAbout(): void {
+      this.aboutOpen = true
+    },
+    closeAbout(): void {
+      this.aboutOpen = false
     },
     setLastRepositoryPath(path: string | null): void {
       this.lastRepositoryPath = path

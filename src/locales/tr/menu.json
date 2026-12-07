@@ -25,5 +25,5 @@
   "github": "GitHub Deposu",
   "issues": "Sorun Bildir",
   "releases": "Sürümler ve İndirmeler",
-  "credits": "Tauri, Vue ve Rust ile geliştirildi. MIT lisanslı."
+  "about": "{app} Hakkında"
 }
