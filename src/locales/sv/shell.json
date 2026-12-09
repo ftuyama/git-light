@@ -180,8 +180,6 @@
     "cherryPickMessage": "Commit-SHA att cherry-picka",
     "resetTitle": "Återställ",
     "resetMessage": "Commit att återställa till (lämna tom för HEAD)",
-    "stashTitle": "Stasha ändringar",
-    "stashMessage": "Valfritt stashmeddelande",
     "renameStashTitle": "Redigera stashmeddelande",
     "renameStashMessage": "Stashmeddelande",
     "createTagTitle": "Skapa tagg",

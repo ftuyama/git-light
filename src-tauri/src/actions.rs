@@ -738,6 +738,36 @@ async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     result
 }
 
+/// `git stash` refuses an index holding intent-to-add entries ("Entry '…' not
+/// uptodate. Cannot merge."). Older diff views added one for every untracked
+/// file they showed, so drop any leftovers before stashing.
+async fn clear_intent_to_add(cwd: &Path) {
+    let (ok, status) = probe(
+        cwd,
+        &["status", "--porcelain=v1", "-z", "--untracked-files=no"],
+    )
+    .await;
+    if !ok {
+        return;
+    }
+    // " A" (no index change, worktree addition) is only produced by an
+    // intent-to-add entry; a real staged addition reads "A ".
+    let paths: Vec<&str> = status
+        .split('\0')
+        .filter(|entry| {
+            let bytes = entry.as_bytes();
+            bytes.len() > 3 && bytes[0] == b' ' && bytes[1] == b'A'
+        })
+        .map(|entry| &entry[3..])
+        .collect();
+    if paths.is_empty() {
+        return;
+    }
+    let mut args = vec!["update-index", "--force-remove", "--"];
+    args.extend(paths);
+    let _ = probe(cwd, &args).await;
+}
+
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
     !state.merging
         && !state.rebasing
@@ -1685,6 +1715,7 @@ async fn route_action(
 
         "stash" => {
             let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
             let mut args = vec![s_arg("stash"), s_arg("push"), s_arg("-m"), s_arg(msg)];
             if meta_bool(meta, "includeUntracked") {
                 args.push(s_arg("-u"));
@@ -1692,13 +1723,20 @@ async fn route_action(
             if meta_bool(meta, "keepIndex") {
                 args.push(s_arg("-k"));
             }
-            run(args).await?;
+            let result = run(args).await?;
+            // `git stash push` exits 0 with this message when the tree has
+            // nothing to save; reporting success would claim a stash that does
+            // not exist.
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
             Ok("Saved working tree to stash".to_string())
         }
         "stash-file" => {
             let t = target.ok_or_else(no_target)?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
             let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
             run(vec![
                 s_arg("stash"),
                 s_arg("push"),
@@ -3009,6 +3047,57 @@ mod tests {
             std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
             "one\n"
         );
+    }
+
+    #[tokio::test]
+    async fn stash_clears_leftover_intent_to_add_entries() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "modified\n").unwrap();
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "-N", "--", "new.txt"]).await;
+        assert!(ok);
+        // `git stash` rejects an index holding an intent-to-add entry.
+        let env = h
+            .exec("stash", None, &serde_json::json!({ "message": "wip" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+        // The heal must not touch the file itself or stage it.
+        assert!(h.cwd.join("new.txt").exists());
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert_eq!(status.trim(), "?? new.txt");
+    }
+
+    #[tokio::test]
+    async fn stash_with_untracked_files_creates_a_stash() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let env = h
+            .exec(
+                "stash",
+                None,
+                &serde_json::json!({ "message": "wip", "includeUntracked": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!h.cwd.join("new.txt").exists());
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.contains("wip"), "{list}");
+    }
+
+    #[tokio::test]
+    async fn stash_on_clean_tree_reports_nothing_to_stash() {
+        let h = Harness::new().await;
+        let env = h
+            .exec("stash", None, &serde_json::json!({ "message": "wip" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(env.message.contains("No local changes"), "{}", env.message);
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.trim().is_empty());
     }
 
     #[tokio::test]

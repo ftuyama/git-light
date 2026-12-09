@@ -51,7 +51,6 @@ const ui = useUiStore()
 
 /** Filtered rows/layout the graph renders; the raw history stays available in the store. */
 const viewCommits = computed(() => repo.graphView.commits)
-const viewLayout = computed(() => repo.graphView.layout)
 const hiddenBranchCount = computed(() =>
   ui.hiddenBranchIdsFor(repo.repository?.path).length,
 )
@@ -139,8 +138,15 @@ const {
   rowHeight,
   hasPendingRow,
 })
-const { graphContentWidth, visibleEdges, visibleNodes, laneX, worktreeWipLane } =
-  useCommitGraphOverlay({
+const {
+  graphContentWidth,
+  visibleEdges,
+  visibleNodes,
+  layout: viewLayout,
+  laneX,
+  stashColor,
+  worktreeWipLane,
+} = useCommitGraphOverlay({
     virtualItems,
     rows,
     hasPendingRow,
@@ -552,12 +558,12 @@ function openWorktreeWip(virtualIndex: number): void {
                 v-if="node.stash"
                 class="flex h-full w-full items-center justify-center bg-[var(--color-app)]"
                 :style="{
-                  border: '2px dotted var(--color-info)',
+                  border: `2px dotted ${node.color}`,
                   borderRadius: '5px',
                 }"
                 :title="stashBoxTitle(node.stashIndex ?? -1)"
               >
-                <Inbox :size="13" class="text-[var(--color-info)]" />
+                <Inbox :size="13" :style="{ color: node.color }" />
               </div>
               <Avatar
                 v-else-if="!node.pending && node.author"
@@ -597,6 +603,7 @@ function openWorktreeWip(virtualIndex: number): void {
           >
             <StashGraphRow
               :stash="repo.stashes[resolveStashIndex(item.index)!]"
+              :color="stashColor(resolveStashIndex(item.index)!)"
               :graph-width="graphColumnWidth"
               :row-height="rowHeight"
               :fill-column="fillColumn"
@@ -663,6 +670,7 @@ function openWorktreeWip(virtualIndex: number): void {
               :commit="viewCommits[resolveCommitIndex(item.index)!]"
               :commit-index="resolveCommitIndex(item.index)!"
               :graph-node="viewLayout.nodes[resolveCommitIndex(item.index)!] ?? null"
+              :graph-layout="viewLayout"
               :graph-width="graphColumnWidth"
               :node-x="laneX(viewLayout.nodes[resolveCommitIndex(item.index)!]?.lane ?? 0)"
               :node-size="nodeSize"

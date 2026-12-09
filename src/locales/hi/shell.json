@@ -180,8 +180,6 @@
     "cherryPickMessage": "चेरी-पिक करने के लिए कमिट SHA",
     "resetTitle": "रीसेट",
     "resetMessage": "इस पर रीसेट करने के लिए कमिट (HEAD के लिए खाली छोड़ें)",
-    "stashTitle": "परिवर्तन स्टैश करें",
-    "stashMessage": "वैकल्पिक स्टैश संदेश",
     "renameStashTitle": "स्टैश संदेश संपादित करें",
     "renameStashMessage": "स्टैश संदेश",
     "createTagTitle": "टैग बनाएँ",

@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA коммита для cherry-pick",
     "resetTitle": "Сброс",
     "resetMessage": "Коммит для сброса (оставьте пустым для HEAD)",
-    "stashTitle": "Stash изменений",
-    "stashMessage": "Необязательное сообщение stash",
     "renameStashTitle": "Изменить сообщение stash",
     "renameStashMessage": "Сообщение stash",
     "createTagTitle": "Создать тег",

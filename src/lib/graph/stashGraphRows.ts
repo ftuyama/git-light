@@ -1,11 +1,12 @@
 /**
  * Row model for the commit graph list.
  *
- * Order (top to bottom): the optional uncommitted-changes (pending) row,
- * then commits newest-first with each dirty worktree's WIP row and each stash
- * inserted immediately above the commit they belong to (GitKraken-style).
- * Stashes whose base commit is not loaded fall back to the top of the commit
- * list, right below the pending row.
+ * Order (top to bottom): commits newest-first, with each dirty worktree's WIP
+ * row and each stash inserted immediately above the commit they belong to
+ * (GitKraken-style). The uncommitted-changes (pending) row hangs directly above
+ * HEAD — not at the very top — so its connector never runs across branches that
+ * happen to be newer than the checked-out commit. Stashes whose base commit is
+ * not loaded fall back to the top of the commit list.
  */
 
 export type GraphRow =
@@ -26,6 +27,7 @@ export function buildGraphRows(
   hasPendingRow: boolean,
   stashes: { baseSha: string | null }[],
   worktrees: WorktreeWipAnchor[] = [],
+  headIndex = -1,
 ): GraphRow[] {
   const indexBySha = buildCommitIndex(commits)
   const byBase = new Map<number, number[]>()
@@ -50,10 +52,16 @@ export function buildGraphRows(
     wipsByCommit.set(worktree.commitIndex, list)
   }
 
+  // The pending row belongs to the checked-out branch, so it hangs directly
+  // above HEAD. Putting it at the very top would draw its connector across
+  // unrelated branches when HEAD is not the newest loaded commit.
+  const pendingAtHead = hasPendingRow && headIndex >= 0 && headIndex < commits.length
+
   const rows: GraphRow[] = []
-  if (hasPendingRow) rows.push({ kind: 'pending' })
+  if (hasPendingRow && !pendingAtHead) rows.push({ kind: 'pending' })
   for (const stashIndex of unanchored) rows.push({ kind: 'stash', stashIndex })
   for (let commitIndex = 0; commitIndex < commits.length; commitIndex++) {
+    if (pendingAtHead && commitIndex === headIndex) rows.push({ kind: 'pending' })
     for (const stashIndex of byBase.get(commitIndex) ?? []) {
       rows.push({ kind: 'stash', stashIndex })
     }

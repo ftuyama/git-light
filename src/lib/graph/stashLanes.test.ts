@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { resolveStashLanes } from './stashLanes'
+import { laneColor } from '@/lib/utils'
+import { placeStashes } from './stashLanes'
 import type { GraphLayout } from './computeGraphLayout'
 
 function layout(partial: Partial<GraphLayout>): GraphLayout {
@@ -10,119 +11,103 @@ function layout(partial: Partial<GraphLayout>): GraphLayout {
   }
 }
 
+/** HEAD on lane 0, a remote branch tip on lane 1. */
 const indexBySha = new Map([
   ['head', 0],
-  ['branch', 1],
-  ['base', 2],
+  ['origin', 1],
 ])
 
-describe('resolveStashLanes', () => {
-  it('uses the lane right of the base commit when it is free', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'branch', row: 1, lane: 1, color: '' },
-          { sha: 'base', row: 2, lane: 0, color: '' },
-        ],
-        bands: [[], [{ fromLane: 0, toLane: 0, kind: 'straight', color: '' }]],
-      }),
-      stashes: [{ baseSha: 'base' }],
+function twoLaneLayout(): GraphLayout {
+  return layout({
+    nodes: [
+      { sha: 'head', row: 0, lane: 0, color: '' },
+      { sha: 'origin', row: 1, lane: 1, color: '' },
+    ],
+    bands: [
+      [
+        { fromLane: 0, toLane: 0, kind: 'straight', color: '' },
+        { fromLane: 1, toLane: 1, kind: 'straight', color: '' },
+      ],
+    ],
+    maxLanes: 2,
+  })
+}
+
+describe('placeStashes', () => {
+  it('keeps a single stash on the current tip in the branch lane', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
+      hasPendingRow: false,
     })
-    expect(lanes).toEqual([1])
+    expect(result.lanes).toEqual([0])
+    // No extra lane inserted, so the remote branch keeps its column.
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 
-  it('skips a lane occupied by a branch converging into the base commit', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'branch', row: 1, lane: 1, color: '' },
-          { sha: 'base', row: 2, lane: 0, color: '' },
-        ],
-        bands: [
-          [],
-          [
-            { fromLane: 0, toLane: 0, kind: 'straight', color: '' },
-            { fromLane: 1, toLane: 0, kind: 'converge', color: '' },
-          ],
-        ],
-      }),
-      stashes: [{ baseSha: 'base' }],
+  it('inserts a new lane for a second tip stash and shifts other branches right', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
+      hasPendingRow: false,
     })
-    expect(lanes).toEqual([2])
+    expect(result.lanes).toEqual([0, 1])
+    // origin/fix/… moves out of the stash's lane.
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
+    expect(result.layout.nodes[1].color).toBe(laneColor(2))
+    expect(result.layout.maxLanes).toBe(3)
   })
 
-  it('keeps walking right while lanes are occupied', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'branch', row: 1, lane: 2, color: '' },
-          { sha: 'base', row: 2, lane: 0, color: '' },
-        ],
-        bands: [
-          [],
-          [
-            { fromLane: 0, toLane: 0, kind: 'straight', color: '' },
-            { fromLane: 1, toLane: 3, kind: 'merge', color: '' },
-            { fromLane: 2, toLane: 2, kind: 'straight', color: '' },
-          ],
-        ],
-      }),
-      stashes: [{ baseSha: 'base' }],
+  it('pushes tip stashes right when the WIP row owns the branch lane', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
+      hasPendingRow: true,
     })
-    expect(lanes).toEqual([4])
+    // WIP lane 0, stash@{0} lane 1, stash@{1} lane 2, remote branch lane 3.
+    expect(result.lanes).toEqual([1, 2])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
   })
 
-  it('places a stash with a loaded base at index 0 to the right of it', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [{ sha: 'base', row: 0, lane: 1, color: '' }],
-        bands: [[]],
-      }),
-      stashes: [{ baseSha: 'base' }],
-      indexBySha: new Map([
-        ['head', 0],
-        ['base', 0],
-      ]),
-      headIndex: 0,
-    })
-    expect(lanes).toEqual([2])
-  })
-
-  it('floats a stash without a loaded base right of the HEAD lane', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [{ sha: 'head', row: 0, lane: 0, color: '' }],
-        bands: [[]],
-      }),
-      stashes: [{ baseSha: 'missing' }, { baseSha: null }],
+  it('puts a stash based on an older commit in its own lane', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
+      hasPendingRow: false,
     })
-    expect(lanes).toEqual([1, 1])
+    expect(result.lanes).toEqual([2])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 
-  it('gives stashes sharing a base the same lane', () => {
-    const lanes = resolveStashLanes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'base', row: 2, lane: 0, color: '' },
-        ],
-        bands: [[], [{ fromLane: 0, toLane: 0, kind: 'straight', color: '' }]],
-      }),
-      stashes: [{ baseSha: 'base' }, { baseSha: 'base' }],
+  it('gives floating stashes their own inserted lanes', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: null }, { baseSha: 'missing' }],
       indexBySha,
       headIndex: 0,
+      hasPendingRow: false,
     })
-    expect(lanes).toEqual([1, 1])
+    expect(result.lanes).toEqual([1, 2])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
+  })
+
+  it('keeps stashes on different bases in different lanes', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'head' }, { baseSha: 'origin' }],
+      indexBySha,
+      headIndex: 0,
+      hasPendingRow: false,
+    })
+    expect(result.lanes).toEqual([0, 2])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 })

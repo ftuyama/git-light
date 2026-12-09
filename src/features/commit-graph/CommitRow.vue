@@ -33,7 +33,7 @@ import { formatRefLabel } from '@shared/git/refLabel'
 import { githubCommitUrl } from '@shared/git/githubUrl'
 import type { Branch, Commit, Ref } from '@/types/git'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
-import type { GraphNode } from '@/lib/graph/computeGraphLayout'
+import type { GraphLayout, GraphNode } from '@/lib/graph/computeGraphLayout'
 import { findLaneBranchPreview } from '@/lib/graph/commitLaneBranchPreview'
 import { branchFromRef } from '@/features/branch-sidebar/branchRefUtils'
 import { remoteNameFromRef } from '@/lib/git/remoteProvider'
@@ -50,6 +50,7 @@ const props = defineProps<{
   commit: Commit
   commitIndex: number
   graphNode: GraphNode | null
+  graphLayout: GraphLayout
   graphWidth: number
   nodeX: number
   nodeSize: number
@@ -159,7 +160,12 @@ const previewBranch = computed(() => {
   if (!isHovered.value || hasBranchRef.value || hasTagRef.value) return null
   const index = commitIndex.value
   if (index < 0) return null
-  return findLaneBranchPreview(index, repo.graphView.commits, repo.graphView.layout, repo.branches)
+  return findLaneBranchPreview(
+    index,
+    repo.graphView.commits,
+    props.graphLayout,
+    repo.branches,
+  )
 })
 
 const isCurrentBranchRef = computed(() => primaryRef.value?.ref.isHead === true)

@@ -180,8 +180,6 @@
     "cherryPickMessage": "Commit SHA to cherry-pick",
     "resetTitle": "Reset",
     "resetMessage": "Commit to reset to (leave empty for HEAD)",
-    "stashTitle": "Stash Changes",
-    "stashMessage": "Optional stash message",
     "renameStashTitle": "Edit stash message",
     "renameStashMessage": "Stash message",
     "createTagTitle": "Create Tag",

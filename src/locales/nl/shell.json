@@ -180,8 +180,6 @@
     "cherryPickMessage": "Commit-SHA om te cherry-picken",
     "resetTitle": "Resetten",
     "resetMessage": "Commit om naar te resetten (leeg laten voor HEAD)",
-    "stashTitle": "Wijzigingen stashen",
-    "stashMessage": "Optioneel stashbericht",
     "renameStashTitle": "Stashbericht bewerken",
     "renameStashMessage": "Stashbericht",
     "createTagTitle": "Tag aanmaken",

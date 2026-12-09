@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA commit cần cherry-pick",
     "resetTitle": "Reset",
     "resetMessage": "Commit để reset về (để trống cho HEAD)",
-    "stashTitle": "Stash thay đổi",
-    "stashMessage": "Thông điệp stash (tùy chọn)",
     "renameStashTitle": "Sửa thông điệp stash",
     "renameStashMessage": "Thông điệp stash",
     "createTagTitle": "Tạo thẻ",

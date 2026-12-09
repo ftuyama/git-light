@@ -180,8 +180,6 @@
     "cherryPickMessage": "要拣选的提交 SHA",
     "resetTitle": "重置",
     "resetMessage": "要重置到的提交（留空则为 HEAD）",
-    "stashTitle": "贮藏更改",
-    "stashMessage": "贮藏信息（可选）",
     "renameStashTitle": "编辑贮藏信息",
     "renameStashMessage": "贮藏信息",
     "createTagTitle": "创建标签",

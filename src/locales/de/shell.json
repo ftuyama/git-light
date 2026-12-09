@@ -180,8 +180,6 @@
     "cherryPickMessage": "Commit-SHA für den Cherry-Pick",
     "resetTitle": "Zurücksetzen",
     "resetMessage": "Commit, auf den zurückgesetzt wird (leer für HEAD)",
-    "stashTitle": "Änderungen stashen",
-    "stashMessage": "Optionale Stash-Nachricht",
     "renameStashTitle": "Stash-Nachricht bearbeiten",
     "renameStashMessage": "Stash-Nachricht",
     "createTagTitle": "Tag erstellen",

@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA коміту для cherry-pick",
     "resetTitle": "Скинути",
     "resetMessage": "Коміт, до якого скинути (порожнє — HEAD)",
-    "stashTitle": "Зберегти зміни в stash",
-    "stashMessage": "Необов'язкове повідомлення stash",
     "renameStashTitle": "Редагувати повідомлення stash",
     "renameStashMessage": "Повідомлення stash",
     "createTagTitle": "Створити тег",

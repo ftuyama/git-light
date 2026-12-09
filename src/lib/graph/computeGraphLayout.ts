@@ -244,6 +244,60 @@ export function computeGraphLayout(commits: Commit[], headCommitIndex = -1): Gra
 }
 
 /**
+ * Keeps HEAD's lane for the checked-out branch's own history.
+ *
+ * Commits above HEAD that are not ancestors of HEAD (another branch ahead on
+ * the same linear history, or a lane reused by an unrelated branch) are moved
+ * to a lane of their own. Their edges converge back into HEAD's lane at the
+ * first shared commit, so the current branch's pending row and stashes never
+ * sit on top of someone else's line.
+ */
+export function splitForeignHeadLane(
+  commits: Commit[],
+  layout: GraphLayout,
+  headCommitIndex: number,
+): GraphLayout {
+  if (headCommitIndex < 0 || headCommitIndex >= commits.length) return layout
+  const headLane = layout.nodes[headCommitIndex]?.lane
+  if (headLane === undefined) return layout
+
+  const rowOf = new Map<string, number>()
+  commits.forEach((commit, index) => rowOf.set(commit.sha, index))
+
+  const reachable = new Set<string>()
+  const stack = [commits[headCommitIndex].sha]
+  while (stack.length > 0) {
+    const sha = stack.pop()!
+    if (reachable.has(sha)) continue
+    reachable.add(sha)
+    const row = rowOf.get(sha)
+    if (row !== undefined) stack.push(...commits[row].parents)
+  }
+
+  const moved = new Set(
+    layout.nodes
+      .filter((node) => node.lane === headLane && !reachable.has(node.sha))
+      .map((node) => node.sha),
+  )
+  if (moved.size === 0) return layout
+
+  const lane = layout.maxLanes
+  const nodes = layout.nodes.map((node) =>
+    moved.has(node.sha) ? { ...node, lane, color: laneColor(lane) } : node,
+  )
+  const laneOf = new Map(nodes.map((node) => [node.sha, node.lane]))
+  const bands: GraphEdge[][] = Array.from({ length: commits.length }, () => [])
+  assignEdges(commits, nodes, laneOf, rowOf, bands, seedEdgeSeen(bands), 0)
+
+  return {
+    nodes,
+    bands,
+    maxLanes: Math.max(layout.maxLanes, lane + 1),
+    laneState: layout.laneState,
+  }
+}
+
+/**
  * Extends an existing layout with newly paginated commits without recomputing
  * earlier rows. Falls back to a full layout when lane state is unavailable.
  */

@@ -36,6 +36,17 @@ describe('buildGraphRows', () => {
     expect(stashVirtualIndexByStash(rows).get(0)).toBe(3)
   })
 
+  it('anchors the pending row directly above HEAD when HEAD is not the newest commit', () => {
+    const rows = buildGraphRows(commits, true, [{ baseSha: 'a' }], [], 2)
+    expect(rows).toEqual([
+      { kind: 'commit', commitIndex: 0 },
+      { kind: 'commit', commitIndex: 1 },
+      { kind: 'pending' },
+      { kind: 'stash', stashIndex: 0 },
+      { kind: 'commit', commitIndex: 2 },
+    ])
+  })
+
   it('falls back to the top when the base commit is not loaded', () => {
     expect(buildGraphRows(commits, true, [{ baseSha: 'missing' }])).toEqual([
       { kind: 'pending' },

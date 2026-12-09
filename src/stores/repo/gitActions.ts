@@ -512,13 +512,9 @@ export const gitActions = {
   },
 
   async stashChanges(this: GitActionsStore): Promise<void> {
-    const message = await usePromptStore().prompt({
-      title: translate('shell.prompts.stashTitle'),
-      message: translate('shell.prompts.stashMessage'),
-      defaultValue: 'WIP',
-    })
-    if (message === null) return
-    await this.runAction({ kind: 'stash', meta: { message: message || 'WIP' } })
+    const branch = this.repository?.currentBranch
+    const message = branch ? `WIP on ${branch}` : 'WIP'
+    await this.runAction({ kind: 'stash', meta: { message, includeUntracked: true } })
   },
 
   async renameStash(this: GitActionsStore, target: string, currentMessage: string): Promise<void> {

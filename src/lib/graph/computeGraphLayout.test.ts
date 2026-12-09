@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeGraphLayout, extendGraphLayout } from './computeGraphLayout'
+import { computeGraphLayout, extendGraphLayout, splitForeignHeadLane } from './computeGraphLayout'
 import { laneColor } from '@/lib/utils'
 import type { Commit } from '@/types/git'
 
@@ -28,6 +28,36 @@ function makeCommit(sha: string, parents: string[]): Commit {
     isMerge: parents.length > 1,
   }
 }
+
+describe('splitForeignHeadLane', () => {
+  it('moves commits ahead of HEAD out of the current branch lane', () => {
+    const commits = [
+      makeCommit('fix-tip', ['fix-1']),
+      makeCommit('fix-1', ['head']),
+      makeCommit('head', ['base']),
+      makeCommit('base', []),
+    ]
+    const layout = splitForeignHeadLane(commits, computeGraphLayout(commits), 2)
+
+    expect(layout.nodes.map((node) => `${node.sha}@${node.lane}`)).toEqual([
+      'fix-tip@1',
+      'fix-1@1',
+      'head@0',
+      'base@0',
+    ])
+    expect(layout.maxLanes).toBe(2)
+    // The other branch steps back into the current branch lane above HEAD.
+    expect(layout.bands[1]).toContainEqual(
+      expect.objectContaining({ fromLane: 1, toLane: 0, kind: 'converge' }),
+    )
+  })
+
+  it('leaves the layout alone when HEAD owns its lane', () => {
+    const commits = [makeCommit('head', ['base']), makeCommit('base', [])]
+    const base = computeGraphLayout(commits)
+    expect(splitForeignHeadLane(commits, base, 0)).toEqual(base)
+  })
+})
 
 describe('computeGraphLayout', () => {
   it('keeps a linear history in a single lane', () => {

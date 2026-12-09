@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA commitu pro cherry-pick",
     "resetTitle": "Reset",
     "resetMessage": "Commit, na který resetovat (prázdné pro HEAD)",
-    "stashTitle": "Uložit změny do stashe",
-    "stashMessage": "Volitelná zpráva stashe",
     "renameStashTitle": "Upravit zprávu stashe",
     "renameStashMessage": "Zpráva stashe",
     "createTagTitle": "Vytvořit štítek",

@@ -79,6 +79,8 @@ export const repositoryGetters = {
     return hasMessage && this.stagedFiles.length > 0
   },
   hasOpenRepo: (state: RepositoryState): boolean => state.repository != null,
+  /** A git action is running; conflicting UI is dimmed and made inert. */
+  isProcessing: (state: RepositoryState): boolean => state.busyAction != null,
   repoState: (state: RepositoryState) => state.repository?.state,
   inProgressOperation(state: RepositoryState): boolean {
     const s = state.repository?.state

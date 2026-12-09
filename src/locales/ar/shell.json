@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA الالتزام المراد تنفيذ cherry-pick له",
     "resetTitle": "إعادة ضبط",
     "resetMessage": "الالتزام المراد إعادة الضبط إليه (اتركه فارغًا لـ HEAD)",
-    "stashTitle": "تخزين التغييرات في stash",
-    "stashMessage": "رسالة ستاش اختيارية",
     "renameStashTitle": "تعديل رسالة الستاش",
     "renameStashMessage": "رسالة الستاش",
     "createTagTitle": "إنشاء وسم",

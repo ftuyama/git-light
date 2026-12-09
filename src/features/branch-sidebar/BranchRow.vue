@@ -193,7 +193,7 @@ const menu = computed(() =>
         <span v-if="branch.behind" class="flex items-center"><ArrowDown :size="10" />{{ compactCount(branch.behind) }}</span>
       </span>
 
-      <DropdownMenu :items="menu" align="end" side="bottom">
+      <DropdownMenu :items="menu" align="start" side="right">
         <button
           type="button"
           draggable="false"

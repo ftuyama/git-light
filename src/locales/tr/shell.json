@@ -180,8 +180,6 @@
     "cherryPickMessage": "Cherry-pick yapılacak commit SHA'sı",
     "resetTitle": "Sıfırla",
     "resetMessage": "Sıfırlanacak commit (HEAD için boş bırakın)",
-    "stashTitle": "Değişiklikleri Stash'le",
-    "stashMessage": "İsteğe bağlı stash mesajı",
     "renameStashTitle": "Stash mesajını düzenle",
     "renameStashMessage": "Stash mesajı",
     "createTagTitle": "Etiket Oluştur",

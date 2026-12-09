@@ -322,8 +322,10 @@ fn is_cherry_pick(body: &str) -> bool {
     false
 }
 
-/// Graph filter: stash commits render as inline stash rows, and `index on …`
-/// helper commits stay out of the main lane layout (mirrors `fetchCommitLog`).
+/// Graph filter: stash commits render as inline stash rows, and the helper
+/// commits Git creates for the index (`index on …`) and untracked files
+/// (`untracked files on …`) stay out of the main lane layout (mirrors
+/// `fetchCommitLog`).
 pub fn filter_graph_commits(commits: Vec<WireCommit>) -> Vec<WireCommit> {
     commits
         .into_iter()
@@ -332,9 +334,11 @@ pub fn filter_graph_commits(commits: Vec<WireCommit>) -> Vec<WireCommit> {
                 return false;
             }
             let lower = c.subject.to_lowercase();
-            // Stash helper commits only; `on ` used to hide legitimate
+            // Stash helper commits only; bare `on ` used to hide legitimate
             // subjects such as "on startup, migrate the config".
-            !(lower.starts_with("wip on ") || lower.starts_with("index on "))
+            !(lower.starts_with("wip on ")
+                || lower.starts_with("index on ")
+                || lower.starts_with("untracked files on "))
         })
         .collect()
 }
@@ -713,11 +717,19 @@ mod tests {
     fn graph_filter_drops_stash_and_wip_helpers() {
         let mut authors = AuthorRegistry::default();
         let mut commits = parse_commits(
-            &format!("{}{}", commit_record("refs/stash"), commit_record("")),
+            &format!(
+                "{}{}{}{}",
+                commit_record("refs/stash"),
+                commit_record(""),
+                commit_record(""),
+                commit_record("")
+            ),
             &mut authors,
         );
-        assert_eq!(commits.len(), 2);
+        assert_eq!(commits.len(), 4);
         commits[1].subject = "WIP on main: abc1234 work".to_string();
+        commits[2].subject = "index on main: abc1234 work".to_string();
+        commits[3].subject = "untracked files on main: abc1234 Merge pull request #1".to_string();
         let kept = filter_graph_commits(commits);
         assert!(kept.is_empty());
     }

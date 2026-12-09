@@ -1,7 +1,17 @@
 <script setup lang="ts">
 import { computed, inject, reactive } from 'vue'
-import { Folder, FolderOpen, Inbox, Star, Tag as TagIcon, Trash2, TreePine } from '@lucide/vue'
+import {
+  Folder,
+  FolderOpen,
+  Inbox,
+  MoreVertical,
+  Star,
+  Tag as TagIcon,
+  Trash2,
+  TreePine,
+} from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
+import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import type { MenuItem } from '@/components/ui/menu'
 import { remoteProviderFor, type RemoteProvider } from '@/lib/git/remoteProvider'
@@ -277,14 +287,30 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
             v-else-if="row.kind === 'group' && !row.remote"
             :items="groupMenu(row)"
           >
-            <button
-              class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
-              @click="toggleGroup(row.group)"
+            <div
+              class="group/folder flex h-7 w-full items-center gap-2 rounded-md pe-1.5 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
             >
-              <FolderOpen v-if="row.open" :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
-              <Folder v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
-              <span class="flex-1 text-start">{{ row.label }}</span>
-            </button>
+              <button
+                class="focus-ring flex min-w-0 flex-1 items-center gap-2 text-start"
+                @click="toggleGroup(row.group)"
+              >
+                <FolderOpen v-if="row.open" :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
+                <Folder v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
+                <span class="flex-1 truncate text-start">{{ row.label }}</span>
+              </button>
+              <DropdownMenu :items="groupMenu(row)" align="end" side="bottom">
+                <button
+                  type="button"
+                  class="focus-ring flex h-5 w-5 shrink-0 items-center justify-center rounded text-[var(--color-fg-subtle)] opacity-0 transition-opacity group-hover/folder:opacity-100 hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)] focus-visible:opacity-100 data-[state=open]:opacity-100"
+                  :aria-label="$t('shell.toolbar.more')"
+                  :title="$t('shell.toolbar.more')"
+                  @click.stop
+                  @dblclick.stop
+                >
+                  <MoreVertical :size="14" />
+                </button>
+              </DropdownMenu>
+            </div>
           </ContextMenu>
 
           <button

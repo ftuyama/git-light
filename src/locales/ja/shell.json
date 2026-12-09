@@ -180,8 +180,6 @@
     "cherryPickMessage": "チェリーピックするコミットの SHA",
     "resetTitle": "リセット",
     "resetMessage": "リセット先のコミット（空欄の場合は HEAD）",
-    "stashTitle": "変更をスタッシュ",
-    "stashMessage": "スタッシュメッセージ（任意）",
     "renameStashTitle": "スタッシュのメッセージを編集",
     "renameStashMessage": "スタッシュメッセージ",
     "createTagTitle": "タグを作成",

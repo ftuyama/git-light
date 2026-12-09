@@ -180,8 +180,6 @@
     "cherryPickMessage": "SHA du commit à cherry-picker",
     "resetTitle": "Réinitialiser",
     "resetMessage": "Commit sur lequel réinitialiser (laisser vide pour HEAD)",
-    "stashTitle": "Stasher les modifications",
-    "stashMessage": "Message de stash facultatif",
     "renameStashTitle": "Modifier le message du stash",
     "renameStashMessage": "Message du stash",
     "createTagTitle": "Créer une étiquette",

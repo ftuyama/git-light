@@ -10,6 +10,7 @@ import type { MenuItem } from '@/components/ui/menu'
 import AppSettingsMenu from '@/features/settings/AppSettingsMenu.vue'
 import { useRepoMenu } from '@/features/toolbar/useRepoMenu'
 import ProfileSwitcher from '@/features/profiles/ProfileSwitcher.vue'
+import { useProcessingLock } from '@/composables/useProcessingLock'
 import { useTrafficLights } from '@/composables/useWindowFullscreen'
 import { reopenClosedRepositoryTab } from '@/composables/useRepoActions'
 import { formatBindings } from '@/lib/keybindings'
@@ -26,6 +27,7 @@ const tabsStore = useRepoTabsStore()
 const prompt = usePromptStore()
 const ui = useUiStore()
 const trafficLights = useTrafficLights()
+const { lock } = useProcessingLock()
 const { t } = useI18n()
 const { repoMenu, newTabMenu } = useRepoMenu()
 const { tabs, activePath } = storeToRefs(tabsStore)
@@ -271,7 +273,7 @@ function isWorktreeTab(tab: RepoTab): boolean {
       aria-hidden="true"
     />
 
-    <div class="app-no-drag flex min-w-0 items-start gap-1 pe-3">
+    <div v-bind="lock" class="app-no-drag flex min-w-0 items-start gap-1 pe-3">
       <DropdownMenu :items="repoMenu" align="start">
         <IconButton :icon="Folder" :label="$t('shell.tabs.management')" />
       </DropdownMenu>
@@ -352,7 +354,7 @@ function isWorktreeTab(tab: RepoTab): boolean {
 
     <div data-tauri-drag-region class="app-drag min-w-8 flex-1 self-stretch" />
 
-    <div class="app-no-drag flex shrink-0 items-start gap-1 pe-2">
+    <div v-bind="lock" class="app-no-drag flex shrink-0 items-start gap-1 pe-2">
       <ProfileSwitcher />
       <AppSettingsMenu />
     </div>

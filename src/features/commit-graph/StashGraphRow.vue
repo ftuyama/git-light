@@ -13,6 +13,7 @@ import { useUiStore } from '@/stores/ui'
 
 const props = defineProps<{
   stash: Stash
+  color: string
   graphWidth: number
   rowHeight: number
   selected: boolean
@@ -118,7 +119,8 @@ const menu = computed<MenuItem[]>(() => [
         :style="{ width: `${columnWidths.commit}px` }"
       >
         <div
-          class="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full bg-[var(--color-info)]"
+          class="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full"
+          :style="{ backgroundColor: color }"
         />
         <span
           class="truncate"
