@@ -1518,15 +1518,82 @@ async fn route_action(
                     reject_option_like(remote, "remote")?;
                     let remote_branch = meta_str(meta, "remoteBranch").unwrap_or(branch);
                     reject_option_like(remote_branch, "remote branch")?;
+                    // Fetch the remote branch without a destination ref: git
+                    // refuses to fetch into a branch checked out in any
+                    // worktree, not just this checkout. The local ref is then
+                    // moved by hand, still fast-forward only.
                     run_stream(
-                        vec![
-                            s_arg("fetch"),
-                            s_arg(remote),
-                            format!("{remote_branch}:{branch}"),
-                        ],
+                        vec![s_arg("fetch"), s_arg(remote), s_arg(remote_branch)],
                         "pull",
                     )
                     .await?;
+                    let local_ref = format!("refs/heads/{branch}");
+                    let fetched = run_allow(vec![
+                        s_arg("rev-parse"),
+                        s_arg("--verify"),
+                        s_arg("FETCH_HEAD^{commit}"),
+                    ])
+                    .await?;
+                    let new_tip = fetched.stdout.trim();
+                    if fetched.exit_code != Some(0) || new_tip.is_empty() {
+                        return Err(GitError::unknown(format!(
+                            "Could not resolve the fetched tip of {remote}/{remote_branch}."
+                        )));
+                    }
+                    let existing = run_allow(vec![
+                        s_arg("rev-parse"),
+                        s_arg("--verify"),
+                        s_arg(&local_ref),
+                    ])
+                    .await?;
+                    let old_tip =
+                        (existing.exit_code == Some(0)).then(|| existing.stdout.trim().to_string());
+                    if old_tip.as_deref() == Some(new_tip) {
+                        return Ok(format!("{branch} is already up to date"));
+                    }
+                    if let Some(old_tip) = old_tip.as_deref() {
+                        let ff = run_allow(vec![
+                            s_arg("merge-base"),
+                            s_arg("--is-ancestor"),
+                            s_arg(old_tip),
+                            s_arg(new_tip),
+                        ])
+                        .await?;
+                        if ff.exit_code != Some(0) {
+                            return Err(GitError::unknown(format!(
+                                "Cannot fast-forward {branch}: it has commits not in {remote}/{remote_branch}."
+                            )));
+                        }
+                    }
+                    // A branch checked out in another worktree cannot be
+                    // moved without also updating that checkout, or its files
+                    // would drift from HEAD. Fast-forward it there instead.
+                    let worktrees =
+                        run_allow(vec![s_arg("worktree"), s_arg("list"), s_arg("--porcelain")])
+                            .await?;
+                    let main_path = cwd.to_string_lossy();
+                    let holder = crate::refs::parse_worktrees(&worktrees.stdout, &main_path)
+                        .into_iter()
+                        .find(|worktree| worktree.branch == branch);
+                    if let Some(worktree) = holder {
+                        run(vec![
+                            s_arg("-C"),
+                            s_arg(&worktree.path),
+                            s_arg("merge"),
+                            s_arg("--ff-only"),
+                            s_arg(new_tip),
+                        ])
+                        .await?;
+                        return Ok(format!(
+                            "Fast-forwarded {branch} from {remote}/{remote_branch}"
+                        ));
+                    }
+                    let mut update = vec![s_arg("update-ref"), s_arg(&local_ref), s_arg(new_tip)];
+                    // Compare-and-swap so a concurrent move is not lost.
+                    if let Some(old_tip) = old_tip.as_deref() {
+                        update.push(s_arg(old_tip));
+                    }
+                    run(update).await?;
                     Ok(format!(
                         "Fast-forwarded {branch} from {remote}/{remote_branch}"
                     ))
@@ -2975,6 +3042,91 @@ mod tests {
             .await;
         assert!(!env.ok);
         assert_eq!(env.error.unwrap().code, "NothingToCommit");
+    }
+
+    #[tokio::test]
+    async fn pulls_a_branch_checked_out_in_another_worktree() {
+        async fn run(cwd: &Path, args: &[&str]) -> RunResult {
+            run_git(
+                cwd,
+                args.iter().map(|s| s.to_string()).collect(),
+                RunOptions::default(),
+                None,
+                None,
+            )
+            .await
+            .unwrap_or_else(|e| panic!("git {:?} failed: {}", args, e.message))
+        }
+
+        let h = Harness::new().await;
+        let origin = tempfile::tempdir().expect("origin tempdir");
+        run(
+            &origin.path().to_path_buf(),
+            &["init", "--bare", "-b", "main"],
+        )
+        .await;
+        let origin_url = origin.path().to_string_lossy().to_string();
+        run(&h.cwd, &["remote", "add", "origin", &origin_url]).await;
+        run(&h.cwd, &["push", "-q", "origin", "main"]).await;
+        run(&h.cwd, &["branch", "feat"]).await;
+        run(&h.cwd, &["push", "-q", "origin", "feat"]).await;
+
+        // `feat` is checked out by another worktree; git refuses to fetch
+        // directly into it.
+        let worktrees = tempfile::tempdir().expect("worktree tempdir");
+        let worktree_path = worktrees.path().join("feat");
+        run(
+            &h.cwd,
+            &[
+                "worktree",
+                "add",
+                "-q",
+                &worktree_path.to_string_lossy(),
+                "feat",
+            ],
+        )
+        .await;
+
+        // Advance `feat` on the remote from a separate clone.
+        let pusher_root = tempfile::tempdir().expect("pusher tempdir");
+        let pusher = pusher_root.path().join("clone");
+        run(
+            &pusher_root.path().to_path_buf(),
+            &["clone", "-q", &origin_url, &pusher.to_string_lossy()],
+        )
+        .await;
+        run(&pusher, &["config", "user.email", "t@t"]).await;
+        run(&pusher, &["config", "user.name", "t"]).await;
+        run(&pusher, &["checkout", "-q", "feat"]).await;
+        std::fs::write(pusher.join("feat.txt"), "feat\n").unwrap();
+        run(&pusher, &["add", "-A"]).await;
+        run(&pusher, &["commit", "-q", "-m", "feat work"]).await;
+        run(&pusher, &["push", "-q", "origin", "feat"]).await;
+
+        let env = h
+            .exec(
+                "pull",
+                Some("feat"),
+                &serde_json::json!({ "remote": "origin", "remoteBranch": "feat" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        let local = run(&h.cwd, &["rev-parse", "refs/heads/feat"]).await;
+        let remote = run(&h.cwd, &["rev-parse", "refs/remotes/origin/feat"]).await;
+        assert_eq!(local.stdout.trim(), remote.stdout.trim());
+        // The worktree that owns the branch was updated too, not just the ref.
+        assert_eq!(
+            std::fs::read_to_string(worktree_path.join("feat.txt")).unwrap(),
+            "feat\n"
+        );
+        assert!(run(&worktree_path, &["status", "--porcelain"])
+            .await
+            .stdout
+            .trim()
+            .is_empty());
+        let branch = run(&h.cwd, &["rev-parse", "--abbrev-ref", "HEAD"]).await;
+        assert_eq!(branch.stdout.trim(), "main");
     }
 
     #[tokio::test]
