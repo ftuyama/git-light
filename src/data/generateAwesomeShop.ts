@@ -325,6 +325,7 @@ function makeWorktrees(): Worktree[] {
       branch: 'feature/payment',
       isMain: true,
       isLocked: false,
+      changes: 0,
     },
     {
       id: 'wt:release',
@@ -332,6 +333,7 @@ function makeWorktrees(): Worktree[] {
       branch: 'release/2.5',
       isMain: false,
       isLocked: true,
+      changes: 2,
     },
   ]
 }

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "커밋 메시지",
+    "worktreeOn": "{branch}의",
     "status": {
       "modified": "수정됨",
       "added": "추가됨",

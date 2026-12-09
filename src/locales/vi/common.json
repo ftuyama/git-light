@@ -36,6 +36,7 @@
     "remote": "Remote",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Đóng Worktree",
     "checkedOutInWorktree": "Đã checkout trong worktree {path}",
     "changes": "Thay đổi",
     "conflict": "Xung đột",

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Pesan commit",
+    "worktreeOn": "di {branch}",
     "status": {
       "modified": "Diubah",
       "added": "Ditambahkan",

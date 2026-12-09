@@ -239,6 +239,10 @@ pub struct WireWorktree {
     pub branch: String,
     pub is_main: bool,
     pub is_locked: bool,
+    /// Files with uncommitted changes in this worktree. 0 when clean, and
+    /// always 0 for the checkout that is currently open (its status is
+    /// already carried by `working_tree`).
+    pub changes: u32,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

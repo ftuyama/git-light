@@ -36,6 +36,7 @@
     "remote": "Uzak",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Kapat Worktree",
     "checkedOutInWorktree": "{path} worktree'sinde checkout yapılmış",
     "changes": "Değişiklikler",
     "conflict": "Çakışma",

@@ -26,6 +26,7 @@ import {
   Spline,
   Terminal,
   Workflow,
+  X,
 } from '@lucide/vue'
 import IconButton from '@/components/ui/IconButton.vue'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
@@ -40,6 +41,7 @@ import { useSelectionStore } from '@/stores/selection'
 import { useTerminalStore } from '@/stores/terminal'
 import { useUiStore } from '@/stores/ui'
 import type { GitActionKind } from '@/types/git'
+import { isLinkedWorktree, repositoryTabPath } from '@/lib/git/worktree'
 import { formatBindings } from '@/lib/keybindings'
 import type { PullDefault } from '@/lib/preferences'
 
@@ -101,6 +103,27 @@ const pullMenu = computed<MenuItem[]>(() => [
 ])
 
 const branchSwitching = computed(() => repo.branchSwitching)
+
+/** Whether the open checkout is a linked worktree, shown above the branch name. */
+const isWorktreeCheckout = computed(() =>
+  isLinkedWorktree(repo.repository?.path, repo.worktrees),
+)
+
+const checkoutKindLabel = computed(() =>
+  isWorktreeCheckout.value ? t('common.labels.worktree') : t('common.labels.branch'),
+)
+
+/** Repository name stays the tab's even when a worktree checkout is open. */
+const repositoryName = computed(
+  () => tabsStore.activeTab?.alias ?? tabsStore.activeTab?.name ?? repo.repository?.name,
+)
+
+/** Leaves the worktree and returns to the repository's main checkout. */
+function closeWorktree(): void {
+  const path = repo.repository?.path
+  if (!path) return
+  void repo.switchRepository(repositoryTabPath(path, repo.worktrees))
+}
 
 const repoPickerOptions = computed<PickerOption[]>(() =>
   tabsStore.tabs.map((tab) => ({
@@ -223,8 +246,13 @@ const moreMenu = computed<MenuItem[]>(() => {
           :title="repo.repository?.path"
         >
           <FolderGit2 :size="15" class="shrink-0 text-[var(--color-accent)]" />
-          <span class="truncate font-medium text-[var(--color-fg)]">
-            {{ repo.repository?.name ?? $t('common.labels.repository') }}
+          <span class="flex min-w-0 flex-col items-start leading-tight">
+            <span class="lowercase text-[10px] text-[var(--color-fg-subtle)]">
+              {{ $t('common.labels.repository') }}
+            </span>
+            <span class="max-w-[170px] truncate font-medium text-[var(--color-fg)]">
+              {{ repositoryName ?? $t('common.labels.repository') }}
+            </span>
           </span>
           <ChevronDown :size="14" class="shrink-0 text-[var(--color-fg-subtle)]" />
         </button>
@@ -245,11 +273,31 @@ const moreMenu = computed<MenuItem[]>(() => {
           :disabled="branchSwitching"
         >
           <Loader2 v-if="branchSwitching" :size="15" class="animate-spin" />
-          <GitBranch v-else :size="15" />
-          <span class="font-medium text-[var(--color-fg)]">
-            {{ repo.currentBranch?.name ?? '—' }}
+          <GitBranch v-else :size="15" class="shrink-0" />
+          <span class="flex min-w-0 flex-col items-start leading-tight">
+            <span class="lowercase text-[10px] text-[var(--color-fg-subtle)]">
+              {{ checkoutKindLabel }}
+            </span>
+            <span class="flex min-w-0 items-center gap-1">
+              <span
+                v-if="isWorktreeCheckout"
+                role="button"
+                tabindex="0"
+                class="focus-ring flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+                :aria-label="$t('common.labels.closeWorktree')"
+                :title="$t('common.labels.closeWorktree')"
+                @click.stop="closeWorktree"
+                @keydown.enter.stop="closeWorktree"
+                @keydown.space.stop="closeWorktree"
+              >
+                <X :size="11" />
+              </span>
+              <span class="max-w-[220px] truncate font-medium text-[var(--color-fg)]">
+                {{ repo.currentBranch?.name ?? '—' }}
+              </span>
+            </span>
           </span>
-          <ChevronDown :size="14" class="text-[var(--color-fg-subtle)]" />
+          <ChevronDown :size="14" class="shrink-0 text-[var(--color-fg-subtle)]" />
         </button>
       </SearchablePicker>
     </div>

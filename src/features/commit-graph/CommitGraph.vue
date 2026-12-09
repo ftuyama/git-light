@@ -5,6 +5,7 @@ import { Pane, Splitpanes, type SplitpanesResizedPayload } from 'splitpanes'
 import { GitCommitHorizontal, Inbox, Settings } from '@lucide/vue'
 import CommitRow from './CommitRow.vue'
 import PendingChangesRow from './PendingChangesRow.vue'
+import WorktreeWipRow from './WorktreeWipRow.vue'
 import StashGraphRow from './StashGraphRow.vue'
 import CommitGraphHeaderCell from './CommitGraphHeaderCell.vue'
 import Avatar from '@/components/ui/Avatar.vue'
@@ -35,6 +36,8 @@ import {
 import { useCommitGraphVirtualList } from './composables/useCommitGraphVirtualList'
 import { useCommitGraphZoom } from './composables/useCommitGraphZoom'
 import { useUiStore } from '@/stores/ui'
+import type { Worktree } from '@/types/git'
+import type { GraphNode } from '@/lib/graph/computeGraphLayout'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { buildTimeMarkers } from '@/lib/graph/timeMarkers'
@@ -128,6 +131,7 @@ const {
   commitVirtualByCommit,
   resolveCommitIndex,
   resolveStashIndex,
+  resolveWorktreeRow,
   isPendingIndex,
   virtualIndexForCommitIndex,
 } = useCommitGraphVirtualList({
@@ -147,6 +151,7 @@ const { graphContentWidth, visibleEdges, visibleNodes, laneX } = useCommitGraphO
   graphColumnWidth,
   resolveCommitIndex,
   resolveStashIndex,
+  resolveWorktreeRow,
   virtualIndexForCommitIndex,
 })
 
@@ -273,6 +278,25 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
   const sha = viewCommits.value[commitIndex]?.sha
   if (!sha) return
   void repo.runAction({ kind: 'checkout-commit', target: sha })
+}
+
+/** Dirty linked worktree row plus the worktree it opens. */
+function worktreeRowAt(virtualIndex: number): Worktree | null {
+  const row = resolveWorktreeRow(virtualIndex)
+  if (!row) return null
+  return repo.worktrees.find((entry) => entry.id === row.worktreeId) ?? null
+}
+
+/** Graph node the worktree row's dashed WIP circle sits on. */
+function worktreeRowNode(virtualIndex: number): GraphNode | null {
+  const row = resolveWorktreeRow(virtualIndex)
+  if (!row) return null
+  return viewLayout.value.nodes[row.commitIndex] ?? null
+}
+
+function openWorktreeWip(virtualIndex: number): void {
+  const worktree = worktreeRowAt(virtualIndex)
+  if (worktree) void repo.switchRepository(worktree.path)
 }
 </script>
 
@@ -592,6 +616,24 @@ function checkoutCommitAt(commitIndex: number, event?: Event): void {
               :row-height="rowHeight"
               :fill-column="fillColumn"
               :selected="pendingRowSelected"
+            />
+          </div>
+          <div
+            v-else-if="worktreeRowAt(item.index)"
+            class="group/row h-full cursor-pointer border-s-2 border-transparent transition-colors hover:bg-[var(--color-hover)]/25"
+            role="row"
+            :title="worktreeRowAt(item.index)!.path"
+            @click="openWorktreeWip(item.index)"
+          >
+            <WorktreeWipRow
+              v-if="worktreeRowAt(item.index)"
+              :worktree="worktreeRowAt(item.index)!"
+              :graph-width="graphColumnWidth"
+              :node-x="laneX(worktreeRowNode(item.index)?.lane ?? 0)"
+              :node-size="nodeSize"
+              :node-color="worktreeRowNode(item.index)?.color ?? 'var(--color-fg-muted)'"
+              :row-height="rowHeight"
+              :fill-column="fillColumn"
             />
           </div>
           <div

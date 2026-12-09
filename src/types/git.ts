@@ -83,6 +83,8 @@ export interface Worktree {
   branch: string
   isMain: boolean
   isLocked: boolean
+  /** Files with uncommitted changes; 0 for clean and for the open checkout. */
+  changes: number
 }
 
 export type FileStatus =

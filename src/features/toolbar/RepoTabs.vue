@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Folder, FolderGit2, Pencil, Plus, Undo2, X } from '@lucide/vue'
+import { Folder, FolderGit2, Pencil, Plus, TreePine, Undo2, X } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -10,7 +10,7 @@ import type { MenuItem } from '@/components/ui/menu'
 import AppSettingsMenu from '@/features/settings/AppSettingsMenu.vue'
 import { useRepoMenu } from '@/features/toolbar/useRepoMenu'
 import ProfileSwitcher from '@/features/profiles/ProfileSwitcher.vue'
-import { useWindowFullscreen } from '@/composables/useWindowFullscreen'
+import { useTrafficLights } from '@/composables/useWindowFullscreen'
 import { reopenClosedRepositoryTab } from '@/composables/useRepoActions'
 import { formatBindings } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
@@ -25,7 +25,7 @@ const repo = useRepositoryStore()
 const tabsStore = useRepoTabsStore()
 const prompt = usePromptStore()
 const ui = useUiStore()
-const isFullscreen = useWindowFullscreen()
+const trafficLights = useTrafficLights()
 const { t } = useI18n()
 const { repoMenu, newTabMenu } = useRepoMenu()
 const { tabs, activePath } = storeToRefs(tabsStore)
@@ -250,6 +250,11 @@ function tabMenu(tab: RepoTab): MenuItem[] {
 function tabLabel(tab: RepoTab): string {
   return tab.alias ?? tab.name
 }
+
+/** The tab's checkout is a linked worktree of the repository it represents. */
+function isWorktreeTab(tab: RepoTab): boolean {
+  return Boolean(tab.repoPath) && !sameRepoPath(tab.repoPath, tab.path)
+}
 </script>
 
 <template>
@@ -257,11 +262,12 @@ function tabLabel(tab: RepoTab): string {
     data-tauri-drag-region
     class="app-drag flex shrink-0 items-start border-b border-[var(--color-border)] bg-[var(--color-app)] select-none"
   >
-    <!-- Fullscreen hides the traffic lights, so only a hairline inset remains. -->
+    <!-- Only macOS overlays the traffic lights here; elsewhere (Windows/Linux
+         native title bar, or fullscreen) just a hairline inset remains. -->
     <div
       data-tauri-drag-region
       class="app-drag shrink-0 self-stretch"
-      :class="isFullscreen ? 'w-2' : 'w-20'"
+      :class="trafficLights ? 'w-20' : 'w-2'"
       aria-hidden="true"
     />
 
@@ -304,7 +310,14 @@ function tabLabel(tab: RepoTab): string {
               class="absolute inset-x-0 top-0 h-px bg-[var(--color-accent)]"
               aria-hidden="true"
             />
+            <TreePine
+              v-if="isWorktreeTab(tab)"
+              :size="13"
+              class="shrink-0"
+              :class="tab.path === activePath ? 'text-[var(--color-accent)]' : 'text-[var(--color-fg-subtle)]'"
+            />
             <FolderGit2
+              v-else
               :size="13"
               class="shrink-0"
               :class="tab.path === activePath ? 'text-[var(--color-accent)]' : 'text-[var(--color-fg-subtle)]'"

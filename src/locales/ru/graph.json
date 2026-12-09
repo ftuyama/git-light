@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Сообщение коммита",
+    "worktreeOn": "в {branch}",
     "status": {
       "modified": "Изменён",
       "added": "Добавлен",

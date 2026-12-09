@@ -317,6 +317,8 @@ export function shouldShowRightSidebarCollapseHint(
 export interface RepoTabPref {
   path: string
   name: string
+  /** Main-worktree path; all worktrees of one repository share it. */
+  repoPath?: string
   alias?: string
 }
 
@@ -532,6 +534,9 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
           .map((tab) => ({
             path: tab.path,
             name: tab.name,
+            ...(typeof tab.repoPath === 'string' && tab.repoPath.trim()
+              ? { repoPath: tab.repoPath }
+              : {}),
             ...(typeof tab.alias === 'string' && tab.alias.trim() ? { alias: tab.alias } : {}),
           }))
       : defaults.openRepoTabs,

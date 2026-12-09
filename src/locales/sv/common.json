@@ -36,6 +36,7 @@
     "remote": "Fjärrkälla",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Stäng Worktree",
     "checkedOutInWorktree": "Utcheckad i worktree {path}",
     "changes": "Ändringar",
     "conflict": "Konflikt",

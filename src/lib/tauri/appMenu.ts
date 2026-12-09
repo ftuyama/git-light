@@ -6,6 +6,7 @@ import {
   APP_REPOSITORY,
 } from '@shared/app/metadata'
 import type { CommandId, KeyBinding } from '@/lib/keybindings'
+import { isMacPlatform } from '@/lib/platform'
 import { translate } from '@/locales'
 import { useUiStore } from '@/stores/ui'
 import { useRepositoryStore } from '@/stores/repository'
@@ -141,15 +142,6 @@ export function bindingToAccelerator(binding: KeyBinding): string | null {
   if (binding.shift) parts.push('Shift')
   parts.push(key)
   return parts.join('+')
-}
-
-function isMacPlatform(): boolean {
-  if (typeof navigator === 'undefined') return true
-  const platform =
-    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
-    navigator.platform ??
-    ''
-  return /mac/i.test(platform)
 }
 
 /** Resolve the accelerator for a command from the live keymap, with a fallback. */

@@ -1,11 +1,14 @@
 import { defineStore } from 'pinia'
 import type { RecentRepository } from '@shared/git/models'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import { useUiStore } from '@/stores/ui'
 import { useRepoTabCacheStore } from '@/stores/repoTabCache'
 
 export interface RepoTab {
   path: string
   name: string
+  /** Main-worktree path; all worktrees of one repository share it. */
+  repoPath?: string
   /** Optional display name that overrides `name` in the tab bar. */
   alias?: string
 }
@@ -34,25 +37,64 @@ export const useRepoTabsStore = defineStore('repoTabs', {
       this.activePath = activePath
     },
 
-    /** Keep tabs in sync with recent repositories so the tab bar matches the repo switcher. */
-    syncFromRecent(recent: RecentRepository[]): void {
+    /**
+     * Keep tabs in sync with recent repositories so the tab bar matches the repo
+     * switcher. Worktree checkouts are not tabs of their own: they belong to the
+     * tab of the repository they were opened from.
+     */
+    syncFromRecent(recent: RecentRepository[], worktreePaths: string[] = []): void {
       let changed = false
-      const paths = new Set(this.tabs.map((tab) => tab.path))
+      const isKnown = (path: string): boolean =>
+        worktreePaths.some((worktree) => sameRepoPath(worktree, path)) ||
+        this.tabs.some(
+          (tab) => sameRepoPath(tab.path, path) || sameRepoPath(tab.repoPath ?? tab.path, path),
+        )
+
       for (const entry of recent) {
-        if (paths.has(entry.path)) continue
+        if (isKnown(entry.path)) continue
         this.tabs.push({ path: entry.path, name: entry.name })
-        paths.add(entry.path)
         changed = true
       }
       if (changed) this.persist()
     },
 
-    addTab(path: string, name: string): void {
-      const existing = this.tabs.find((tab) => tab.path === path)
-      if (existing) {
-        existing.name = name
+    /**
+     * Adds (or reuses) the tab that represents a repository. Opening one of its
+     * worktrees moves the existing tab to that checkout instead of opening a
+     * second tab for the same repository.
+     */
+    addTab(path: string, name: string, repoPath = path): void {
+      const byRepo = this.tabs.find((tab) => sameRepoPath(tab.repoPath ?? tab.path, repoPath))
+      // Older builds opened a dedicated tab for each worktree; reuse it instead
+      // of leaving two tabs (and duplicate keys) for the same checkout.
+      const target = byRepo ?? this.tabs.find((tab) => sameRepoPath(tab.path, path))
+      if (sameRepoPath(repoPath, path)) {
+        if (target) {
+          target.path = path
+          target.name = name
+          delete target.repoPath
+        } else {
+          this.tabs.push({ path, name })
+        }
       } else {
-        this.tabs.push({ path, name })
+        // A worktree tab is named after its repository, not the checkout folder.
+        const repoName = repoPath.split(/[\\/]/).filter(Boolean).pop() ?? name
+        if (target) {
+          target.path = path
+          target.name = repoName
+          target.repoPath = repoPath
+        } else {
+          this.tabs.push({ path, name: repoName, repoPath })
+        }
+      }
+      if (target) {
+        // One tab per repository: drop duplicates of this repository/checkout
+        // (older builds opened a separate tab for each worktree).
+        this.tabs = this.tabs.filter(
+          (tab) =>
+            tab === target ||
+            !(sameRepoPath(tab.repoPath ?? tab.path, repoPath) || sameRepoPath(tab.path, path)),
+        )
       }
       this.activePath = path
       this.persist()

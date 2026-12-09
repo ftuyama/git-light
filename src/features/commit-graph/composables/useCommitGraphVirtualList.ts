@@ -2,11 +2,13 @@ import { computed, watch, type ComputedRef, type Ref } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import {
   buildGraphRows,
   commitVirtualIndexByCommit,
   stashVirtualIndexByStash,
   type GraphRow,
+  type WorktreeWipAnchor,
 } from '@/lib/graph/stashGraphRows'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
@@ -21,13 +23,36 @@ export function useCommitGraphVirtualList(options: {
   const { selectedSha, selectedStash } = storeToRefs(selection)
   const { scrollEl, rowHeight, hasPendingRow } = options
 
-  /** Ordered rows: pending row, then commits with stashes above their base. */
+  const commitIndexBySha = computed(() => buildCommitIndex(repo.graphView.commits))
+
+  /**
+   * Dirty linked worktrees, anchored to their branch tip. The open checkout is
+   * excluded: its own pending row already sits above the whole graph.
+   */
+  const worktreeAnchors = computed<WorktreeWipAnchor[]>(() =>
+    repo.worktrees.flatMap((worktree) => {
+      if (worktree.changes <= 0) return []
+      if (sameRepoPath(worktree.path, repo.repository?.path)) return []
+      const branch = repo.branches.find(
+        (candidate) => candidate.kind === 'local' && candidate.name === worktree.branch,
+      )
+      if (!branch) return []
+      const commitIndex = commitIndexBySha.value.get(branch.tipSha)
+      return commitIndex == null ? [] : [{ worktreeId: worktree.id, commitIndex }]
+    }),
+  )
+
+  /** Ordered rows: pending row, then commits with stashes/WIP rows above their anchor. */
   const rows = computed<GraphRow[]>(() =>
-    buildGraphRows(repo.graphView.commits, hasPendingRow.value, repo.stashes),
+    buildGraphRows(
+      repo.graphView.commits,
+      hasPendingRow.value,
+      repo.stashes,
+      worktreeAnchors.value,
+    ),
   )
 
   const commitVirtualByCommit = computed(() => commitVirtualIndexByCommit(rows.value))
-  const commitIndexBySha = computed(() => buildCommitIndex(repo.graphView.commits))
 
   const pendingVirtualIndex = computed(() =>
     rows.value.findIndex((row) => row.kind === 'pending'),
@@ -61,6 +86,13 @@ export function useCommitGraphVirtualList(options: {
 
   function isPendingIndex(virtualIndex: number): boolean {
     return rowAt(virtualIndex)?.kind === 'pending'
+  }
+
+  function resolveWorktreeRow(
+    virtualIndex: number,
+  ): { worktreeId: string; commitIndex: number } | null {
+    const row = rowAt(virtualIndex)
+    return row?.kind === 'worktree' ? row : null
   }
 
   function virtualIndexForCommitIndex(commitIndex: number): number {
@@ -108,6 +140,7 @@ export function useCommitGraphVirtualList(options: {
     commitVirtualByCommit,
     resolveCommitIndex,
     resolveStashIndex,
+    resolveWorktreeRow,
     isPendingIndex,
     virtualIndexForCommitIndex,
   }

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "コミットメッセージ",
+    "worktreeOn": "{branch} の",
     "status": {
       "modified": "変更",
       "added": "追加",

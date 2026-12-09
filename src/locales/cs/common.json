@@ -36,6 +36,7 @@
     "remote": "Vzdálený",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Zavřít Worktree",
     "checkedOutInWorktree": "Checkout ve worktree {path}",
     "changes": "Změny",
     "conflict": "Konflikt",

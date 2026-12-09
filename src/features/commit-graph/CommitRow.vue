@@ -140,6 +140,8 @@ const hasBranchRef = computed(() =>
   props.commit.refs.some((r) => r.type === 'localBranch' || r.type === 'remoteBranch'),
 )
 
+const hasTagRef = computed(() => props.commit.refs.some((r) => r.type === 'tag'))
+
 const isHovered = computed(() => hoveredSha.value === props.commit.sha)
 
 const commitIndex = computed(() => props.commitIndex)
@@ -152,7 +154,9 @@ const isCreatingBranchHere = computed(() => {
 
 const previewBranch = computed(() => {
   if (isCreatingBranchHere.value) return null
-  if (!isHovered.value || hasBranchRef.value) return null
+  // A commit that already shows a ref chip (branch or tag) keeps that chip on
+  // hover instead of revealing the lane's branch underneath it.
+  if (!isHovered.value || hasBranchRef.value || hasTagRef.value) return null
   const index = commitIndex.value
   if (index < 0) return null
   return findLaneBranchPreview(index, repo.graphView.commits, repo.graphView.layout, repo.branches)

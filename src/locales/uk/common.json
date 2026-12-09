@@ -36,6 +36,7 @@
     "remote": "Віддалений",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Закрити Worktree",
     "checkedOutInWorktree": "Перебуває у worktree {path}",
     "changes": "Зміни",
     "conflict": "Конфлікт",

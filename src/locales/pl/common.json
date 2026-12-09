@@ -36,6 +36,7 @@
     "remote": "Zdalne repozytorium",
     "stash": "Stash",
     "worktree": "Worktree",
+    "closeWorktree": "Zamknij Worktree",
     "checkedOutInWorktree": "Wypisana w worktree {path}",
     "changes": "Zmiany",
     "conflict": "Konflikt",

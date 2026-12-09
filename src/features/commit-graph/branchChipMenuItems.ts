@@ -24,7 +24,7 @@ import {
 import type { MenuItem } from '@/components/ui/menu'
 import type { Branch } from '@/types/git'
 import type { useRepositoryStore } from '@/stores/repository'
-import { sameRepoPath } from '@/lib/git/repoPath'
+import { findWorktreeForBranch } from '@/lib/git/worktree'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
 import { useToastStore } from '@/stores/toast'
 import { translate } from '@/locales'
@@ -95,9 +95,7 @@ function syncTargetFor(
 
 /** Worktree that has this local branch checked out outside the open checkout. */
 export function worktreeForBranch(repo: RepositoryStore, branchName: string) {
-  return repo.worktrees.find(
-    (entry) => entry.branch === branchName && !sameRepoPath(entry.path, repo.repository?.path),
-  )
+  return findWorktreeForBranch(repo.worktrees, branchName, repo.repository?.path)
 }
 
 export function branchChipMenuItems(

@@ -36,6 +36,7 @@
     "remote": "遠端",
     "stash": "貯藏",
     "worktree": "工作樹",
+    "closeWorktree": "關閉工作樹",
     "checkedOutInWorktree": "已於工作樹 {path} 簽出",
     "changes": "變更",
     "conflict": "衝突",

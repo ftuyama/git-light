@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Thông điệp commit",
+    "worktreeOn": "trên {branch}",
     "status": {
       "modified": "Đã sửa",
       "added": "Đã thêm",

@@ -125,4 +125,58 @@ describe('repo tabs cycling and restore', () => {
     expect(restored).toMatchObject({ path: '/a', alias: 'Client app' })
     expect(tabs.tabs[0].alias).toBe('Client app')
   })
+
+  it('reuses the repository tab when a worktree is opened', () => {
+    const tabs = useRepoTabsStore()
+    tabs.addTab('/repo', 'repo', '/repo')
+
+    tabs.addTab('/repo-feature', 'repo-feature', '/repo')
+
+    expect(tabs.tabs).toHaveLength(1)
+    expect(tabs.tabs[0]).toMatchObject({ path: '/repo-feature', repoPath: '/repo' })
+    expect(tabs.activePath).toBe('/repo-feature')
+  })
+
+  it('moves the repository tab back to the main checkout', () => {
+    const tabs = useRepoTabsStore()
+    tabs.addTab('/repo', 'repo', '/repo')
+    tabs.addTab('/repo-feature', 'repo-feature', '/repo')
+
+    tabs.addTab('/repo', 'repo', '/repo')
+
+    expect(tabs.tabs).toHaveLength(1)
+    expect(tabs.tabs[0]).toMatchObject({ path: '/repo' })
+    expect(tabs.tabs[0].repoPath).toBeUndefined()
+  })
+
+  it('merges a worktree tab left by an older build into the repository tab', () => {
+    const tabs = useRepoTabsStore()
+    tabs.addTab('/repo', 'repo')
+    tabs.addTab('/repo-feature', 'repo-feature')
+
+    tabs.addTab('/repo-feature', 'repo-feature', '/repo')
+
+    expect(tabs.tabs).toHaveLength(1)
+    expect(tabs.tabs[0]).toMatchObject({
+      path: '/repo-feature',
+      name: 'repo',
+      repoPath: '/repo',
+    })
+  })
+
+  it('does not turn worktree checkouts into tabs from recents', () => {
+    const tabs = useRepoTabsStore()
+    tabs.addTab('/repo', 'repo', '/repo')
+
+    tabs.syncFromRecent(
+      [
+        { path: '/repo', name: 'repo', lastOpened: 2 },
+        { path: '/repo-feature', name: 'repo-feature', lastOpened: 1 },
+      ],
+      ['/repo', '/repo-feature'],
+    )
+
+    expect(tabs.tabs).toHaveLength(1)
+    expect(tabs.tabs[0].path).toBe('/repo')
+  })
 })

@@ -74,6 +74,22 @@ const connectorStyle = computed((): Record<string, string> | null => {
   }
 })
 
+/**
+ * Band from the dashed WIP node to the message column, matching the commit
+ * rows. It starts at the node's left edge so it passes fully behind the
+ * avatar; the node overlay renders above it.
+ */
+const nodeToBarConnectorStyle = computed((): Record<string, string> | null => {
+  if (!headNode.value) return null
+  const leftEdge = props.nodeX - props.nodeSize / 2
+  const width = Math.max(0, props.graphWidth - leftEdge)
+  return {
+    backgroundColor: headNode.value.color,
+    left: `${leftEdge}px`,
+    width: `${width}px`,
+  }
+})
+
 function onBranchNameSubmit(name: string): void {
   void repo.submitBranchCreation(name)
 }
@@ -112,7 +128,14 @@ function onBranchNameCancel(): void {
       class="relative z-0 flex shrink-0 items-center"
       :style="{ width: `${graphWidth}px`, height: `${rowHeight}px` }"
       aria-hidden="true"
-    />
+    >
+      <div
+        v-if="nodeToBarConnectorStyle"
+        class="pointer-events-none absolute top-1.5 bottom-1.5"
+        :class="selected ? 'opacity-30' : 'opacity-8'"
+        :style="nodeToBarConnectorStyle"
+      />
+    </div>
 
     <div
       class="relative flex items-center gap-2 px-2"

@@ -49,6 +49,9 @@ export function useCommitGraphOverlay(options: {
   graphColumnWidth: ComputedRef<number>
   resolveCommitIndex: (virtualIndex: number) => number | null
   resolveStashIndex: (virtualIndex: number) => number | null
+  resolveWorktreeRow: (
+    virtualIndex: number,
+  ) => { worktreeId: string; commitIndex: number } | null
   virtualIndexForCommitIndex: (commitIndex: number) => number
 }) {
   const repo = useRepositoryStore()
@@ -70,6 +73,7 @@ export function useCommitGraphOverlay(options: {
     graphColumnWidth,
     resolveCommitIndex,
     resolveStashIndex,
+    resolveWorktreeRow,
     virtualIndexForCommitIndex,
   } = options
 
@@ -298,6 +302,31 @@ export function useCommitGraphOverlay(options: {
       }
     }
 
+    // Dashed stub from a dirty worktree's WIP node down to its branch tip,
+    // mirroring the pending row's line but anchored in the branch's lane.
+    for (const item of items) {
+      const row = resolveWorktreeRow(item.index)
+      if (!row) continue
+      const node = viewLayout.value.nodes[row.commitIndex]
+      if (!node) continue
+      const anchorVirtual = virtualIndexForCommitIndex(row.commitIndex)
+      if (anchorVirtual < 0) continue
+      if (anchorVirtual < items[0].index || anchorVirtual > items[items.length - 1].index) {
+        continue
+      }
+      const x = nodeX(node.lane)
+      const y1 = rowCenterY(item.index, rowHeight)
+      const y2 = rowCenterY(anchorVirtual, rowHeight)
+      const inset = Math.min(nodeEndInset(row.commitIndex, node.lane), Math.abs(y2 - y1) / 2)
+      edges.push({
+        key: `worktree-${row.worktreeId}`,
+        d: graphEdgePath(x, y1, x, y2 - (y2 >= y1 ? inset : -inset)),
+        color: node.color,
+        dashed: true,
+        pinned: true,
+      })
+    }
+
     // Dotted connector anchored at the base commit circle: horizontal off
     // the base commit, then a rounded corner into the stash lane and up to
     // the stash box. Stashes without a loaded base commit stay floating
@@ -359,6 +388,22 @@ export function useCommitGraphOverlay(options: {
     }
 
     for (const item of virtualItems.value) {
+      const worktreeRow = resolveWorktreeRow(item.index)
+      if (worktreeRow) {
+        const node = viewLayout.value.nodes[worktreeRow.commitIndex]
+        if (node) {
+          nodes.push({
+            key: `worktree-${worktreeRow.worktreeId}`,
+            cx: nodeX(node.lane),
+            cy: rowCenterY(item.index, rowHeight),
+            color: node.color,
+            selected: false,
+            merge: false,
+            pending: true,
+          })
+        }
+        continue
+      }
       const stashIndex = resolveStashIndex(item.index)
       if (stashIndex !== null) {
         const stash = repo.stashes[stashIndex]

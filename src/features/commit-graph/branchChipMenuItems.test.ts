@@ -27,6 +27,7 @@ function worktree(overrides: Partial<Worktree> = {}): Worktree {
     branch: 'feature',
     isMain: false,
     isLocked: false,
+    changes: 0,
     ...overrides,
   }
 }

@@ -1,5 +1,6 @@
-import { readonly, ref } from 'vue'
+import { computed, readonly, ref, type ComputedRef } from 'vue'
 import { isTauri } from '@/lib/backend'
+import { isMacPlatform } from '@/lib/platform'
 
 const fullscreen = ref(false)
 let subscribed = false
@@ -30,4 +31,16 @@ async function subscribe(): Promise<void> {
 export function useWindowFullscreen(): Readonly<typeof fullscreen> {
   void subscribe()
   return readonly(fullscreen)
+}
+
+/**
+ * Whether macOS draws the traffic lights over the webview, so views must
+ * reserve the title-bar area for them. False everywhere else: Windows and
+ * Linux keep their window controls in the native title bar, and macOS
+ * fullscreen hides the traffic lights.
+ */
+export function useTrafficLights(): ComputedRef<boolean> {
+  const fullscreen = useWindowFullscreen()
+  const mac = isMacPlatform()
+  return computed(() => mac && !fullscreen.value)
 }

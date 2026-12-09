@@ -36,6 +36,7 @@
     "remote": "리모트",
     "stash": "스태시",
     "worktree": "워크트리",
+    "closeWorktree": "워크트리 닫기",
     "checkedOutInWorktree": "워크트리에서 체크아웃됨: {path}",
     "changes": "변경 사항",
     "conflict": "충돌",

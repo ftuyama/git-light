@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "提交訊息",
+    "worktreeOn": "在 {branch} 上",
     "status": {
       "modified": "已修改",
       "added": "已新增",
