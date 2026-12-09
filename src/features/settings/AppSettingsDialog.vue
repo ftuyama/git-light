@@ -59,7 +59,7 @@ import {
   type SidebarSectionState,
 } from '@/lib/preferences'
 import { useUiStore } from '@/stores/ui'
-import { useWindowFullscreen } from '@/composables/useWindowFullscreen'
+import { useTrafficLights } from '@/composables/useWindowFullscreen'
 import { useRepositoryStore } from '@/stores/repository'
 import { clearAvatarCache } from '@/lib/avatarCache'
 import { graphAuthorOptions as buildGraphAuthorOptions } from '@/lib/graph/authorOptions'
@@ -68,7 +68,7 @@ import { EDITOR_FONT_OPTIONS } from '@/lib/editorFonts'
 
 const { t } = useI18n()
 const ui = useUiStore()
-const isFullscreen = useWindowFullscreen()
+const trafficLights = useTrafficLights()
 const repo = useRepositoryStore()
 const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
   storeToRefs(ui)
@@ -491,7 +491,7 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
           <div
             data-tauri-drag-region
             class="shrink-0 self-stretch"
-            :class="isFullscreen ? 'w-4' : 'w-20'"
+            :class="trafficLights ? 'w-20' : 'w-4'"
             aria-hidden="true"
           />
           <h1 class="shrink-0 text-[13px] font-semibold text-[var(--color-fg)]">

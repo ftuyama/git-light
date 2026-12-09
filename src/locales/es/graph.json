@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Mensaje del commit",
+    "worktreeOn": "en {branch}",
     "status": {
       "modified": "Modificado",
       "added": "Añadido",

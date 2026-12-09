@@ -47,30 +47,29 @@ function makeAuthors(count: number): Author[] {
 interface BranchSpec {
   name: string
   group: string
-  laneColorIndex: number
 }
 
 const LOCAL_BRANCH_SPECS: BranchSpec[] = [
-  { name: 'main', group: '', laneColorIndex: 2 },
-  { name: 'develop', group: '', laneColorIndex: 1 },
-  { name: 'release/2.5', group: 'release', laneColorIndex: 5 },
-  { name: 'release/2.4', group: 'release', laneColorIndex: 5 },
-  { name: 'feature/payment', group: 'feature', laneColorIndex: 0 },
-  { name: 'feature/auth', group: 'feature', laneColorIndex: 3 },
-  { name: 'feature/mobile', group: 'feature', laneColorIndex: 6 },
-  { name: 'feature/search', group: 'feature', laneColorIndex: 4 },
-  { name: 'feature/checkout', group: 'feature', laneColorIndex: 7 },
-  { name: 'feature/notifications', group: 'feature', laneColorIndex: 0 },
-  { name: 'feature/analytics', group: 'feature', laneColorIndex: 6 },
-  { name: 'hotfix/login', group: 'hotfix', laneColorIndex: 7 },
-  { name: 'hotfix/cart-crash', group: 'hotfix', laneColorIndex: 7 },
-  { name: 'chore/deps-bump', group: 'chore', laneColorIndex: 1 },
-  { name: 'chore/ci-cache', group: 'chore', laneColorIndex: 1 },
-  { name: 'bugfix/avatar-upload', group: 'bugfix', laneColorIndex: 3 },
-  { name: 'bugfix/timezone', group: 'bugfix', laneColorIndex: 3 },
-  { name: 'experiment/edge-render', group: 'experiment', laneColorIndex: 4 },
-  { name: 'docs/api-reference', group: 'docs', laneColorIndex: 5 },
-  { name: 'refactor/state-store', group: 'refactor', laneColorIndex: 0 },
+  { name: 'main', group: '' },
+  { name: 'develop', group: '' },
+  { name: 'release/2.5', group: 'release' },
+  { name: 'release/2.4', group: 'release' },
+  { name: 'feature/payment', group: 'feature' },
+  { name: 'feature/auth', group: 'feature' },
+  { name: 'feature/mobile', group: 'feature' },
+  { name: 'feature/search', group: 'feature' },
+  { name: 'feature/checkout', group: 'feature' },
+  { name: 'feature/notifications', group: 'feature' },
+  { name: 'feature/analytics', group: 'feature' },
+  { name: 'hotfix/login', group: 'hotfix' },
+  { name: 'hotfix/cart-crash', group: 'hotfix' },
+  { name: 'chore/deps-bump', group: 'chore' },
+  { name: 'chore/ci-cache', group: 'chore' },
+  { name: 'bugfix/avatar-upload', group: 'bugfix' },
+  { name: 'bugfix/timezone', group: 'bugfix' },
+  { name: 'experiment/edge-render', group: 'experiment' },
+  { name: 'docs/api-reference', group: 'docs' },
+  { name: 'refactor/state-store', group: 'refactor' },
 ]
 
 const CHERRY_PICK_SUBJECTS = [
@@ -244,7 +243,6 @@ function makeBranches(branchTips: Map<string, string>, currentBranch: string): B
     isCurrent: spec.name === currentBranch,
     isFavorite: ['main', 'develop', 'feature/payment'].includes(spec.name),
     lastActivity: faker.date.recent({ days: 30 }),
-    laneColorIndex: spec.laneColorIndex,
   }))
 
   const remoteNames = [
@@ -278,7 +276,6 @@ function makeBranches(branchTips: Map<string, string>, currentBranch: string): B
       isCurrent: false,
       isFavorite: false,
       lastActivity: faker.date.recent({ days: 45 }),
-      laneColorIndex: spec?.laneColorIndex ?? 2,
     }
   })
 
@@ -325,6 +322,7 @@ function makeWorktrees(): Worktree[] {
       branch: 'feature/payment',
       isMain: true,
       isLocked: false,
+      changes: 0,
     },
     {
       id: 'wt:release',
@@ -332,6 +330,7 @@ function makeWorktrees(): Worktree[] {
       branch: 'release/2.5',
       isMain: false,
       isLocked: true,
+      changes: 2,
     },
   ]
 }

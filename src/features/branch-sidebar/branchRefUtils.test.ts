@@ -14,7 +14,6 @@ const branches: Branch[] = [
     isCurrent: true,
     isFavorite: false,
     lastActivity: new Date(0),
-    laneColorIndex: 0,
   },
   {
     id: 'remote:origin/feature',
@@ -28,7 +27,6 @@ const branches: Branch[] = [
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date(0),
-    laneColorIndex: 1,
   },
 ]
 

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "कमिट संदेश",
+    "worktreeOn": "{branch} पर",
     "status": {
       "modified": "संशोधित",
       "added": "जोड़ा गया",

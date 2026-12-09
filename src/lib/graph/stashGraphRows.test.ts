@@ -63,4 +63,31 @@ describe('buildGraphRows', () => {
       { kind: 'commit', commitIndex: 2 },
     ])
   })
+
+  it('anchors a dirty worktree WIP row directly above its tip commit', () => {
+    const rows = buildGraphRows(commits, true, [{ baseSha: 'b' }], [
+      { worktreeId: 'wt:feature', commitIndex: 1 },
+    ])
+    expect(rows).toEqual([
+      { kind: 'pending' },
+      { kind: 'commit', commitIndex: 0 },
+      { kind: 'stash', stashIndex: 0 },
+      { kind: 'worktree', worktreeId: 'wt:feature', commitIndex: 1 },
+      { kind: 'commit', commitIndex: 1 },
+      { kind: 'commit', commitIndex: 2 },
+    ])
+  })
+
+  it('drops worktree rows whose tip is outside the loaded commits', () => {
+    expect(
+      buildGraphRows(commits, false, [], [
+        { worktreeId: 'wt:gone', commitIndex: -1 },
+        { worktreeId: 'wt:far', commitIndex: 99 },
+      ]),
+    ).toEqual([
+      { kind: 'commit', commitIndex: 0 },
+      { kind: 'commit', commitIndex: 1 },
+      { kind: 'commit', commitIndex: 2 },
+    ])
+  })
 })

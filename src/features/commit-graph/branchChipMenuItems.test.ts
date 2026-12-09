@@ -15,7 +15,6 @@ function branch(overrides: Partial<Branch> = {}): Branch {
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date(),
-    laneColorIndex: 0,
     ...overrides,
   }
 }
@@ -27,6 +26,7 @@ function worktree(overrides: Partial<Worktree> = {}): Worktree {
     branch: 'feature',
     isMain: false,
     isLocked: false,
+    changes: 0,
     ...overrides,
   }
 }

@@ -54,7 +54,6 @@ function makeBranch(
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date(0),
-    laneColorIndex: 0,
     ...opts,
   }
 }

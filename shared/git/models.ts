@@ -52,7 +52,6 @@ export interface WireBranch {
   isCurrent: boolean
   isFavorite: boolean
   lastActivity: string
-  laneColorIndex: number
   upstream?: string
 }
 
@@ -84,6 +83,8 @@ export interface WireWorktree {
   branch: string
   isMain: boolean
   isLocked: boolean
+  /** Files with uncommitted changes; 0 for clean and for the open checkout. */
+  changes: number
 }
 
 export type WireFileStatus =

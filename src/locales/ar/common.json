@@ -36,6 +36,7 @@
     "remote": "البعيد",
     "stash": "الستاش",
     "worktree": "شجرة العمل",
+    "closeWorktree": "إغلاق شجرة العمل",
     "checkedOutInWorktree": "تم الخروج في شجرة العمل {path}",
     "changes": "التغييرات",
     "conflict": "التعارض",

@@ -12,6 +12,7 @@ import { useUiStore } from '@/stores/ui'
 import { useGitOutputStore } from '@/stores/gitOutput'
 import { mergeMetaForMode, type MergeMode } from '@/lib/mergeMode'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { findWorktreeForBranch } from '@/lib/git/worktree'
 import { translate } from '@/locales'
 import {
   describeAction,
@@ -69,6 +70,7 @@ type GitActionsStore = RepositoryState & {
     extra?: Pick<import('@shared/git/models').SnapshotOptions, 'invalidateCommits'>,
   ) => Promise<void>
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
+  switchRepository(path: string): Promise<boolean>
   runPullDefault(): Promise<boolean>
   runPullMode(mode: PullDefault): Promise<boolean>
   restartAutoFetch(): void
@@ -725,11 +727,23 @@ export const gitActions = {
   },
 
   checkoutBranch(this: GitActionsStore, name: string): void {
+    // Git refuses to check a branch out twice. When a worktree already holds
+    // it, take the user there instead of failing the checkout.
+    const worktree = findWorktreeForBranch(this.worktrees, name, this.repository?.path)
+    if (worktree) {
+      void this.switchRepository(worktree.path)
+      return
+    }
     void this.runAction({ kind: 'checkout', target: name })
   },
 
   checkoutRemoteBranch(this: GitActionsStore, branch: Branch): void {
     const localName = branch.name.includes('/') ? branch.name.split('/').slice(1).join('/') : branch.name
+    const worktree = findWorktreeForBranch(this.worktrees, localName, this.repository?.path)
+    if (worktree) {
+      void this.switchRepository(worktree.path)
+      return
+    }
     void this.runAction({ kind: 'checkout', target: localName, meta: { remote: branch.remote } })
   },
 }

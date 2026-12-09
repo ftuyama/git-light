@@ -36,6 +36,7 @@
     "remote": "रिमोट",
     "stash": "स्टैश",
     "worktree": "वर्कट्री",
+    "closeWorktree": "बंद करें वर्कट्री",
     "checkedOutInWorktree": "वर्कट्री {path} में चेकआउट किया गया",
     "changes": "परिवर्तन",
     "conflict": "कॉन्फ़्लिक्ट",

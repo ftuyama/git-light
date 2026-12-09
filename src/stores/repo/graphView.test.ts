@@ -47,7 +47,6 @@ function branch(
     isCurrent,
     isFavorite: false,
     lastActivity: new Date(0),
-    laneColorIndex: 0,
   }
 }
 

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Commitmeddelande",
+    "worktreeOn": "på {branch}",
     "status": {
       "modified": "Ändrad",
       "added": "Tillagd",

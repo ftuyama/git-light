@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Commitbericht",
+    "worktreeOn": "op {branch}",
     "status": {
       "modified": "Gewijzigd",
       "added": "Toegevoegd",

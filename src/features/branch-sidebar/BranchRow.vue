@@ -8,7 +8,7 @@ import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import { remoteProviderFor } from '@/lib/git/remoteProvider'
 import { branchChipMenuItems } from '@/features/commit-graph/branchChipMenuItems'
 import { highlightBranchName } from './branchNameHighlight'
-import { laneColor } from '@/lib/utils'
+import { branchColor, compactCount } from '@/lib/utils'
 import type { Branch } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
@@ -82,7 +82,7 @@ function onDrop(event: DragEvent): void {
   branchDrag.pendingIntegrate = { source, target: props.branch }
 }
 
-const dotColor = computed(() => laneColor(props.branch.laneColorIndex))
+const dotColor = computed(() => branchColor(props.branch.name))
 const indent = computed(() => `${(props.depth ?? 0) * 14 + 24}px`)
 const isRemote = computed(() => props.branch.kind === 'remote')
 const remoteProvider = computed(() =>
@@ -189,8 +189,8 @@ const menu = computed(() =>
         v-if="branch.ahead || branch.behind"
         class="flex shrink-0 items-center gap-1 font-mono text-[10px] text-[var(--color-fg-subtle)]"
       >
-        <span v-if="branch.ahead" class="flex items-center"><ArrowUp :size="10" />{{ branch.ahead }}</span>
-        <span v-if="branch.behind" class="flex items-center"><ArrowDown :size="10" />{{ branch.behind }}</span>
+        <span v-if="branch.ahead" class="flex items-center"><ArrowUp :size="10" />{{ compactCount(branch.ahead) }}</span>
+        <span v-if="branch.behind" class="flex items-center"><ArrowDown :size="10" />{{ compactCount(branch.behind) }}</span>
       </span>
 
       <DropdownMenu :items="menu" align="end" side="bottom">

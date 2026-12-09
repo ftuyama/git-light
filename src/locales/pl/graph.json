@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Wiadomość commita",
+    "worktreeOn": "na {branch}",
     "status": {
       "modified": "Zmodyfikowany",
       "added": "Dodany",

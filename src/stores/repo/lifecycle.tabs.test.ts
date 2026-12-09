@@ -105,7 +105,6 @@ function heavyRepoData(path: string, name: string, branchCount: number): Reposit
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date('2026-01-01T00:00:00Z'),
-    laneColorIndex: 0,
   }))
   return data
 }
@@ -342,6 +341,46 @@ describe('tab switching (switchRepository)', () => {
     // A tab click awaits this (via selectTab): a rejection here is an
     // unhandled promise rejection and the UI silently does nothing.
     await expect(repo.switchRepository('/broken')).resolves.toBe(false)
+  })
+
+  it('opens a linked worktree in the repository tab', async () => {
+    const tabs = useRepoTabsStore()
+    const mainPath = '/repo'
+    const worktreePath = '/repo-feature'
+    const worktrees = (openAt: string) => [
+      {
+        id: 'wt:0',
+        path: mainPath,
+        branch: 'main',
+        isMain: openAt === mainPath,
+        isLocked: false,
+        changes: 0,
+      },
+      {
+        id: 'wt:1',
+        path: worktreePath,
+        branch: 'feature',
+        // The backend flags the checkout that is open, not the repository root.
+        isMain: openAt === worktreePath,
+        isLocked: false,
+        changes: 0,
+      },
+    ]
+    fakeBackend.openRepositoryImpl = async (path: string) => ({
+      ok: true,
+      data: {
+        ...repoData(path, path.split('/').pop() ?? path),
+        worktrees: worktrees(path),
+      },
+      message: `Opened ${path}`,
+    })
+
+    await openRepo(mainPath)
+    await openRepo(worktreePath)
+
+    expect(tabs.tabs).toHaveLength(1)
+    expect(tabs.tabs[0]).toMatchObject({ path: worktreePath, repoPath: mainPath })
+    expect(tabs.activePath).toBe(worktreePath)
   })
 
   it('round-trips snapshot state with Dates through the tab cache', async () => {

@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "رسالة الالتزام",
+    "worktreeOn": "على {branch}",
     "status": {
       "modified": "معدَّل",
       "added": "مضاف",

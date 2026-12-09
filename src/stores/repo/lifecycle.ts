@@ -6,7 +6,6 @@ import type { RepositoryData } from '@/types/git'
 import { gitService } from '@/lib/git'
 import { useToastStore } from '@/stores/toast'
 import { useUiStore } from '@/stores/ui'
-import { syncBranchLaneColors } from '@/lib/graph/syncBranchLaneColors'
 import { headCommitIndex } from '@/lib/graph/pendingGraphRow'
 import { buildGraphLayout, appendGraphLayout, EMPTY_LAYOUT, EMPTY_PAGE } from './graphLayout'
 import { graphSnapshotOptions, scheduleSnapshotRefresh } from './refreshScheduler'
@@ -20,6 +19,7 @@ import { onWindowFocus } from '@/lib/tauri/windowFocus'
 import { syncGithubAuthors } from '@/lib/githubAvatarSync'
 import type { RepositoryState } from './types'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { repositoryTabPath } from '@/lib/git/worktree'
 import { translate } from '@/locales'
 
 type LifecycleStore = RepositoryState & {
@@ -236,11 +236,10 @@ export const lifecycleActions = {
     // snapshot can land in a single $patch notification.
     const headIndex = headCommitIndex(data.commits, data.repository.headSha)
     const layout = buildGraphLayout(data.commits, headIndex)
-    const branches = syncBranchLaneColors(data.branches, data.commits, layout)
     this.$patch({
       repository: data.repository,
       commits: data.commits,
-      branches,
+      branches: data.branches,
       tags: data.tags,
       stashes: data.stashes,
       worktrees: data.worktrees,
@@ -376,7 +375,11 @@ export const lifecycleActions = {
         () => applyCachedTabState(this, cached),
       )
       this.screen = 'main'
-      useRepoTabsStore().setActive(activePath)
+      useRepoTabsStore().addTab(
+        activePath,
+        cached.repository.name,
+        repositoryTabPath(activePath, cached.worktrees),
+      )
       useUiStore().setLastRepositoryPath(activePath)
       this.restartAutoFetch()
 
@@ -513,7 +516,7 @@ export const lifecycleActions = {
     // identity, cache keys, favorites) keys off this spelling.
     const activePath = result.data.repository?.path ?? path
     const name = result.data.repository?.name ?? path
-    useRepoTabsStore().addTab(activePath, name)
+    useRepoTabsStore().addTab(activePath, name, repositoryTabPath(activePath, data.worktrees))
     try {
       useRepoTabCacheStore().save(this)
     } catch (err) {
@@ -521,7 +524,10 @@ export const lifecycleActions = {
     }
     this.recentRepos = await gitService.recentRepos()
     if (switchToken !== token) return true
-    useRepoTabsStore().syncFromRecent(this.recentRepos)
+    useRepoTabsStore().syncFromRecent(
+      this.recentRepos,
+      this.worktrees.map((entry) => entry.path),
+    )
     useUiStore().setLastRepositoryPath(activePath)
     if (!options?.silent) toast.push(result.message, 'success')
     this.restartAutoFetch()
@@ -555,13 +561,20 @@ export const lifecycleActions = {
     this.applySnapshot(result.data)
     this.screen = 'main'
     if (repoPath) {
-      useRepoTabsStore().addTab(repoPath, result.data.repository?.name ?? repoPath)
+      useRepoTabsStore().addTab(
+        repoPath,
+        result.data.repository?.name ?? repoPath,
+        repositoryTabPath(repoPath, result.data.worktrees),
+      )
       useRepoTabCacheStore().save(this)
       useUiStore().setLastRepositoryPath(repoPath)
     }
     this.recentRepos = await gitService.recentRepos()
     if (switchToken !== token) return true
-    useRepoTabsStore().syncFromRecent(this.recentRepos)
+    useRepoTabsStore().syncFromRecent(
+      this.recentRepos,
+      this.worktrees.map((entry) => entry.path),
+    )
     toast.push(result.message, 'success')
     this.restartAutoFetch()
     return true
@@ -588,7 +601,11 @@ export const lifecycleActions = {
     this.applySnapshot(result.data)
     this.screen = 'main'
     if (repoPath) {
-      useRepoTabsStore().addTab(repoPath, result.data.repository?.name ?? repoPath)
+      useRepoTabsStore().addTab(
+        repoPath,
+        result.data.repository?.name ?? repoPath,
+        repositoryTabPath(repoPath, result.data.worktrees),
+      )
       try {
         useRepoTabCacheStore().save(this)
       } catch (err) {
@@ -597,7 +614,10 @@ export const lifecycleActions = {
       useUiStore().setLastRepositoryPath(repoPath)
     }
     this.recentRepos = await gitService.recentRepos()
-    useRepoTabsStore().syncFromRecent(this.recentRepos)
+    useRepoTabsStore().syncFromRecent(
+      this.recentRepos,
+      this.worktrees.map((entry) => entry.path),
+    )
     toast.push(result.message, 'success')
     this.restartAutoFetch()
     return true
@@ -715,9 +735,6 @@ export const lifecycleActions = {
         if (scopes.includes('branches')) {
           this.branches = data.branches
         }
-        if (scopes.includes('commits') || scopes.includes('branches')) {
-          this.branches = syncBranchLaneColors(this.branches, this.commits, this.layout)
-        }
         if (scopes.includes('tags')) this.tags = data.tags
         if (scopes.includes('stashes')) this.stashes = data.stashes
         if (scopes.includes('worktrees')) this.worktrees = data.worktrees
@@ -778,7 +795,6 @@ export const lifecycleActions = {
       this.commits = [...prevCommits, ...newCommits]
       this.commitPage = result.page
       this.layout = appendGraphLayout(prevCommits, newCommits, this.layout, this.headCommitIndex)
-      this.branches = syncBranchLaneColors(this.branches, this.commits, this.layout)
     } finally {
       this.loadingMoreCommits = false
     }
@@ -793,7 +809,11 @@ export const lifecycleActions = {
     this.loading = true
     const data = await gitService.load()
     this.applySnapshot(data)
-    useRepoTabsStore().addTab(data.repository.path, data.repository.name)
+    useRepoTabsStore().addTab(
+      data.repository.path,
+      data.repository.name,
+      repositoryTabPath(data.repository.path, data.worktrees),
+    )
     this.screen = 'main'
     this.loading = false
   },

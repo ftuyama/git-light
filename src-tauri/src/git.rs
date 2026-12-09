@@ -198,7 +198,6 @@ pub struct WireBranch {
     pub is_current: bool,
     pub is_favorite: bool,
     pub last_activity: String,
-    pub lane_color_index: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub upstream: Option<String>,
 }
@@ -239,6 +238,10 @@ pub struct WireWorktree {
     pub branch: String,
     pub is_main: bool,
     pub is_locked: bool,
+    /// Files with uncommitted changes in this worktree. 0 when clean, and
+    /// always 0 for the checkout that is currently open (its status is
+    /// already carried by `working_tree`).
+    pub changes: u32,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

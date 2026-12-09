@@ -89,6 +89,7 @@
   },
   "pendingRow": {
     "messagePlaceholder": "Zpráva commitu",
+    "worktreeOn": "na {branch}",
     "status": {
       "modified": "Změněno",
       "added": "Přidáno",

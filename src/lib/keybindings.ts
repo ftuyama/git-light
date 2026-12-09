@@ -1,5 +1,7 @@
 /** Central keybinding registry: every shortcut is remappable and persisted. */
 
+import { isMacPlatform } from '@/lib/platform'
+
 export interface KeyBinding {
   /** Normalized lowercase key, e.g. 'f', 'tab', 'arrowdown', '1', '='. */
   key: string
@@ -245,9 +247,7 @@ export function eventToBinding(event: KeyboardEvent): KeyBinding {
 }
 
 function isMac(): boolean {
-  if (typeof navigator === 'undefined') return true
-  const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ?? navigator.platform ?? ''
-  return /mac/i.test(platform)
+  return isMacPlatform()
 }
 
 /** Single binding label, e.g. ⌘⇧T / Ctrl+Shift+T. */

@@ -5,7 +5,6 @@ use crate::git::{
     GitError, NumstatEntry, RepoState, WireAuthor, WireBranch, WireBranchKind, WireCommit,
     WireFileStatus, WireRemote, WireStash, WireTag, WireWorkingTreeFile, WireWorktree,
 };
-use crate::log::hash_string as hash_string_pub;
 
 pub const BRANCH_FORMAT: &str = "%(refname)\x1f%(objectname)\x1f%(HEAD)\x1f%(upstream:short)\x1f%(upstream:track)\x1f%(committerdate:iso-strict)";
 pub const BRANCH_REFSPECS: [&str; 2] = ["refs/heads", "refs/remotes"];
@@ -42,10 +41,6 @@ pub fn parse_git_date(raw: &str) -> String {
                 .to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
         })
         .unwrap_or_else(|_| epoch_iso())
-}
-
-pub fn lane_color_index_for(name: &str) -> u32 {
-    (hash_string_pub(name) as usize % 8) as u32
 }
 
 pub fn group_for(name: &str) -> String {
@@ -102,7 +97,6 @@ pub fn parse_branches(stdout: &str, favorites: &HashSet<String>) -> Vec<WireBran
                 } else {
                     parse_git_date(date)
                 },
-                lane_color_index: lane_color_index_for(&name),
                 upstream: if gone { None } else { none_if_empty(upstream) },
                 name,
                 kind: WireBranchKind::Local,
@@ -127,7 +121,6 @@ pub fn parse_branches(stdout: &str, favorites: &HashSet<String>) -> Vec<WireBran
                 } else {
                     parse_git_date(date)
                 },
-                lane_color_index: lane_color_index_for(&name),
                 name,
                 kind: WireBranchKind::Remote,
                 remote: Some(remote),
@@ -364,6 +357,7 @@ pub fn parse_worktrees(stdout: &str, main_path: &str) -> Vec<WireWorktree> {
                 branch
             },
             is_locked: locked,
+            changes: 0,
         });
         id += 1;
     }
@@ -865,10 +859,37 @@ pub async fn fetch_missing_stash_bases(
 
 pub async fn fetch_worktrees(cwd: &Path, main_path: &Path) -> Vec<WireWorktree> {
     use crate::git::git_text;
-    match git_text(cwd, &["worktree", "list", "--porcelain"]).await {
-        Ok((_, stdout, _)) => parse_worktrees(&stdout, &main_path.to_string_lossy()),
-        Err(_) => Vec::new(),
+    let Ok((_, stdout, _)) = git_text(cwd, &["worktree", "list", "--porcelain"]).await else {
+        return Vec::new();
+    };
+    let mut worktrees = parse_worktrees(&stdout, &main_path.to_string_lossy());
+    for worktree in &mut worktrees {
+        // The open checkout's status already travels with the snapshot; asking
+        // git again here would only duplicate that work.
+        if worktree.is_main {
+            continue;
+        }
+        worktree.changes = match git_text(
+            Path::new(&worktree.path),
+            &["status", "--porcelain=v2", "-z", "-uall"],
+        )
+        .await
+        {
+            Ok((true, status, _)) => count_status_entries(&status),
+            _ => 0,
+        };
     }
+    worktrees
+}
+
+/// Number of changed files in `git status --porcelain=v2 -z` output.
+/// Rename/copy entries append a second NUL token for the original path, which
+/// carries no status header, so counting headers keeps the file count accurate.
+pub fn count_status_entries(stdout: &str) -> u32 {
+    stdout
+        .split('\0')
+        .filter(|entry| matches!(entry.as_bytes().first(), Some(b'1' | b'2' | b'u' | b'?')))
+        .count() as u32
 }
 
 pub async fn fetch_working_tree(cwd: &Path) -> Result<Vec<WireWorkingTreeFile>, GitError> {
@@ -1135,6 +1156,16 @@ mod tests {
         assert!(!worktrees[0].is_locked);
         assert_eq!(worktrees[1].branch, "feat");
         assert!(worktrees[1].is_locked);
+        assert_eq!(worktrees[0].changes, 0);
+    }
+
+    #[test]
+    fn counts_status_entries_without_rename_paths() {
+        let stdout = "1 .M N... 100644 100644 100644 aaa bbb src/a.ts\0\
+? new.ts\0\
+2 R. N... 100644 100644 100644 aaa bbb R100 src/new.ts\0src/old.ts\0\
+u UU N... 100644 100644 100644 100644 aaa bbb ccc ddd conflict.ts\0";
+        assert_eq!(count_status_entries(stdout), 4);
     }
 
     #[test]
