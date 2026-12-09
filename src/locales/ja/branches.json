@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Finder に表示",
     "remove": "ワークツリーを削除",
+    "removeAndDeleteBranch": "ワークツリーを削除してブランチを削除",
     "add": "ワークツリーを追加"
   },
   "favorites": {

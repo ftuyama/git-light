@@ -17,12 +17,14 @@ import {
   Star,
   Tag as TagIcon,
   Trash2,
+  TreePine,
   Undo2,
   Upload,
 } from '@lucide/vue'
 import type { MenuItem } from '@/components/ui/menu'
 import type { Branch } from '@/types/git'
 import type { useRepositoryStore } from '@/stores/repository'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
 import { useToastStore } from '@/stores/toast'
 import { translate } from '@/locales'
@@ -91,6 +93,13 @@ function syncTargetFor(
   }
 }
 
+/** Worktree that has this local branch checked out outside the open checkout. */
+export function worktreeForBranch(repo: RepositoryStore, branchName: string) {
+  return repo.worktrees.find(
+    (entry) => entry.branch === branchName && !sameRepoPath(entry.path, repo.repository?.path),
+  )
+}
+
 export function branchChipMenuItems(
   repo: RepositoryStore,
   branch: Branch,
@@ -103,6 +112,7 @@ export function branchChipMenuItems(
   const isRemote = branch.kind === 'remote'
   const isCurrent = branch.isCurrent
   const isKnownBranch = repo.branches.some((b) => b.id === branch.id)
+  const worktree = isRemote ? undefined : worktreeForBranch(repo, branch.name)
 
   const items: MenuItem[] = []
   const showSync = Boolean(options.sync && !isRemote)
@@ -324,24 +334,42 @@ export function branchChipMenuItems(
 
   items.push(
     { separator: true },
-    isRemote
-      ? {
-          label: translate('graph.branchMenu.deleteRemote'),
-          icon: Trash2,
-          danger: true,
-          onSelect: () =>
-            void repo.runAction({
-              kind: 'delete-remote-branch',
-              target: fullName,
-              meta: branch.remote ? { remote: branch.remote } : undefined,
-            }),
-        }
-      : {
-          label: translate('graph.branchMenu.delete'),
-          icon: Trash2,
-          danger: true,
-          onSelect: () => void repo.deleteBranch(branch.name),
-        },
+    ...(isRemote
+      ? [
+          {
+            label: translate('graph.branchMenu.deleteRemote'),
+            icon: Trash2,
+            danger: true,
+            onSelect: () =>
+              void repo.runAction({
+                kind: 'delete-remote-branch',
+                target: fullName,
+                meta: branch.remote ? { remote: branch.remote } : undefined,
+              }),
+          },
+        ]
+      : worktree
+        ? [
+            {
+              label: translate('branches.worktrees.remove'),
+              icon: TreePine,
+              onSelect: () => void repo.removeWorktree(worktree.path),
+            },
+            {
+              label: translate('branches.worktrees.removeAndDeleteBranch'),
+              icon: Trash2,
+              danger: true,
+              onSelect: () => void repo.removeWorktreeAndDeleteBranch(worktree.path, branch.name),
+            },
+          ]
+        : [
+            {
+              label: translate('graph.branchMenu.delete'),
+              icon: Trash2,
+              danger: true,
+              onSelect: () => void repo.deleteBranch(branch.name),
+            },
+          ]),
   )
 
   return items

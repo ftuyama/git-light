@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "إظهار في Finder",
     "remove": "إزالة شجرة العمل",
+    "removeAndDeleteBranch": "إزالة شجرة العمل وحذف الفرع",
     "add": "إضافة شجرة عمل"
   },
   "favorites": {

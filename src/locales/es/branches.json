@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Mostrar en el Finder",
     "remove": "Eliminar worktree",
+    "removeAndDeleteBranch": "Eliminar worktree y borrar rama",
     "add": "Añadir worktree"
   },
   "favorites": {

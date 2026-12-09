@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Hiện trong Finder",
     "remove": "Gỡ worktree",
+    "removeAndDeleteBranch": "Gỡ worktree và xóa nhánh",
     "add": "Thêm worktree"
   },
   "favorites": {

@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Finder'da Göster",
     "remove": "Worktree'yi Kaldır",
+    "removeAndDeleteBranch": "Worktree'yi kaldır ve dalı sil",
     "add": "Worktree ekle"
   },
   "favorites": {

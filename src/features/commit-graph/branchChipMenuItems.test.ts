@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import { translate } from '@/locales'
+import type { Branch, Worktree } from '@/types/git'
+import { branchChipMenuItems } from './branchChipMenuItems'
+
+function branch(overrides: Partial<Branch> = {}): Branch {
+  return {
+    id: 'branch-1',
+    name: 'feature',
+    kind: 'local',
+    group: '',
+    tipSha: 'abc1234',
+    ahead: 0,
+    behind: 0,
+    isCurrent: false,
+    isFavorite: false,
+    lastActivity: new Date(),
+    laneColorIndex: 0,
+    ...overrides,
+  }
+}
+
+function worktree(overrides: Partial<Worktree> = {}): Worktree {
+  return {
+    id: 'worktree-1',
+    path: '/repo/worktrees/feature',
+    branch: 'feature',
+    isMain: false,
+    isLocked: false,
+    ...overrides,
+  }
+}
+
+function menuLabels(target: Branch, worktrees: Worktree[] = []): string[] {
+  const repo = {
+    branches: [target],
+    worktrees,
+    currentBranch: undefined,
+    repository: { path: '/repo', remoteUrl: '' },
+  } as unknown as Parameters<typeof branchChipMenuItems>[0]
+  return branchChipMenuItems(repo, target)
+    .map((item) => item.label)
+    .filter((label): label is string => Boolean(label))
+}
+
+describe('branchChipMenuItems worktree deletion options', () => {
+  it('offers worktree removal instead of deleting a branch checked out in a worktree', () => {
+    const labels = menuLabels(branch(), [worktree()])
+
+    expect(labels).toContain(translate('branches.worktrees.remove'))
+    expect(labels).toContain(translate('branches.worktrees.removeAndDeleteBranch'))
+    expect(labels).not.toContain(translate('graph.branchMenu.delete'))
+  })
+
+  it('keeps plain branch deletion when no worktree holds the branch', () => {
+    const labels = menuLabels(branch())
+
+    expect(labels).toContain(translate('graph.branchMenu.delete'))
+    expect(labels).not.toContain(translate('branches.worktrees.removeAndDeleteBranch'))
+  })
+
+  it('ignores the main worktree and remote branches', () => {
+    expect(
+      menuLabels(branch(), [worktree({ path: '/repo', isMain: true })]),
+    ).toContain(translate('graph.branchMenu.delete'))
+
+    const remote = branch({ id: 'remote-1', name: 'main', kind: 'remote', remote: 'origin' })
+    expect(
+      menuLabels(remote, [worktree({ path: '/repo/worktrees/main', branch: 'main' })]),
+    ).toContain(translate('graph.branchMenu.deleteRemote'))
+  })
+})

@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Visa i Finder",
     "remove": "Ta bort worktree",
+    "removeAndDeleteBranch": "Ta bort worktree och radera gren",
     "add": "Lägg till worktree"
   },
   "favorites": {
