@@ -104,7 +104,6 @@ export function useCommitGraphOverlay(options: {
       stashes: repo.stashes,
       indexBySha: commitIndexBySha.value,
       headIndex: headIndex.value,
-      hasPendingRow: hasPendingRow.value,
     }),
   )
   /** Layout with one inserted lane per stash box, so no stash shares a branch lane. */

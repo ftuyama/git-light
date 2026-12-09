@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeGraphLayout, extendGraphLayout, splitForeignHeadLane } from './computeGraphLayout'
+import {
+  computeGraphLayout,
+  extendGraphLayout,
+  splitForeignHeadLane,
+  type GraphLayout,
+} from './computeGraphLayout'
 import { laneColor } from '@/lib/utils'
 import type { Commit } from '@/types/git'
 
@@ -50,6 +55,33 @@ describe('splitForeignHeadLane', () => {
     expect(layout.bands[1]).toContainEqual(
       expect.objectContaining({ fromLane: 1, toLane: 0, kind: 'converge' }),
     )
+  })
+
+  it('parks the split segment beside the branch that merged it', () => {
+    const commits = [
+      makeCommit('merge', ['other', 'foreign']),
+      makeCommit('other', []),
+      makeCommit('foreign', ['head']),
+      makeCommit('head', []),
+    ]
+    // Hand-built layout: `foreign` wrongly sits on HEAD's lane while the merge
+    // that brought it in lives on lane 2.
+    const base: GraphLayout = {
+      nodes: [
+        { sha: 'merge', row: 0, lane: 2, color: '' },
+        { sha: 'other', row: 1, lane: 2, color: '' },
+        { sha: 'foreign', row: 2, lane: 0, color: '' },
+        { sha: 'head', row: 3, lane: 0, color: '' },
+      ],
+      bands: [[], [], [], []],
+      maxLanes: 8,
+    }
+
+    const layout = splitForeignHeadLane(commits, base, 3)
+
+    expect(layout.nodes.find((node) => node.sha === 'foreign')!.lane).toBe(3)
+    // The inflated lane count of the filtered view collapses with it.
+    expect(layout.maxLanes).toBe(4)
   })
 
   it('leaves the layout alone when HEAD owns its lane', () => {

@@ -281,7 +281,36 @@ export function splitForeignHeadLane(
   )
   if (moved.size === 0) return layout
 
-  const lane = layout.maxLanes
+  // Park the segment next to the branch that merged it (the nearest commit
+  // above that points at one of these commits), not at the far right edge of
+  // the graph — a filtered view can leave many empty lanes there.
+  let anchorLane = headLane
+  let anchorRow = -1
+  for (let row = 0; row < commits.length; row++) {
+    if (moved.has(commits[row].sha)) continue
+    if (!commits[row].parents.some((parent) => moved.has(parent))) continue
+    if (row > anchorRow) {
+      anchorRow = row
+      anchorLane = layout.nodes[row]?.lane ?? anchorLane
+    }
+  }
+
+  const movedRows = layout.nodes.flatMap((node, row) => (moved.has(node.sha) ? [row] : []))
+  const firstRow = Math.min(...movedRows)
+  const lastRow = Math.max(...movedRows)
+  const occupied = new Set<number>()
+  layout.nodes.forEach((node, row) => {
+    if (row >= firstRow && row <= lastRow && !moved.has(node.sha)) occupied.add(node.lane)
+  })
+  for (let row = firstRow; row <= lastRow; row++) {
+    for (const edge of layout.bands[row] ?? []) {
+      occupied.add(edge.fromLane)
+      occupied.add(edge.toLane)
+    }
+  }
+  let lane = Math.max(anchorLane + 1, headLane + 1)
+  while (occupied.has(lane)) lane += 1
+
   const nodes = layout.nodes.map((node) =>
     moved.has(node.sha) ? { ...node, lane, color: laneColor(lane) } : node,
   )
@@ -289,10 +318,18 @@ export function splitForeignHeadLane(
   const bands: GraphEdge[][] = Array.from({ length: commits.length }, () => [])
   assignEdges(commits, nodes, laneOf, rowOf, bands, seedEdgeSeen(bands), 0)
 
+  let maxLanes = 1
+  for (const node of nodes) maxLanes = Math.max(maxLanes, node.lane + 1)
+  for (const band of bands) {
+    for (const edge of band) {
+      maxLanes = Math.max(maxLanes, edge.fromLane + 1, edge.toLane + 1)
+    }
+  }
+
   return {
     nodes,
     bands,
-    maxLanes: Math.max(layout.maxLanes, lane + 1),
+    maxLanes,
     laneState: layout.laneState,
   }
 }

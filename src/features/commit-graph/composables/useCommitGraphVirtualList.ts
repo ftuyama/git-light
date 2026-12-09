@@ -42,14 +42,13 @@ export function useCommitGraphVirtualList(options: {
     }),
   )
 
-  /** Ordered rows: commits with their stash/WIP rows and the pending row above HEAD. */
+  /** Ordered rows: pending row, then commits with stashes/WIP rows above their anchor. */
   const rows = computed<GraphRow[]>(() =>
     buildGraphRows(
       repo.graphView.commits,
       hasPendingRow.value,
       repo.stashes,
       worktreeAnchors.value,
-      repo.graphView.headIndex,
     ),
   )
 

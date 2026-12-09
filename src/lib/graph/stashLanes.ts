@@ -6,8 +6,6 @@ export interface StashLaneOptions {
   stashes: { baseSha: string | null }[]
   indexBySha: Map<string, number>
   headIndex: number
-  /** The current branch already shows a pending/WIP row in its own lane. */
-  hasPendingRow: boolean
 }
 
 export interface StashLaneResult {
@@ -21,39 +19,31 @@ export interface StashLaneResult {
  * Places each stash box in its own swimlane, immediately right of the lane of
  * the commit it was stashed from.
  *
- * A stash created on the current tip may take the tip's own lane (it reads as
- * the branch's hanging row) — unless the pending/WIP row already occupies that
- * lane. Every other stash gets a fresh lane. Those lanes are *inserted*, so
- * other branches move right instead of sharing a column with a stash.
+ * The stash never shares a branch lane: those lanes are inserted, so branches
+ * move right instead of a stash box sitting in the middle of their line. Every
+ * stash gets a distinct lane (and therefore a distinct color).
  */
 export function placeStashes(options: StashLaneOptions): StashLaneResult {
-  const { layout, stashes, indexBySha, headIndex, hasPendingRow } = options
+  const { layout, stashes, indexBySha, headIndex } = options
   const headLane = layout.nodes[headIndex]?.lane ?? 0
-  const maxLane = Math.max(
-    1,
-    layout.maxLanes,
-    headLane + 1,
-    ...layout.nodes.map((node) => node.lane + 1),
-    ...layout.bands.flat().flatMap((edge) => [edge.fromLane + 1, edge.toLane + 1]),
-  )
+  let maxLane = Math.max(1, layout.maxLanes, headLane + 1)
+  for (const node of layout.nodes) maxLane = Math.max(maxLane, node.lane + 1)
+  for (const band of layout.bands) {
+    for (const edge of band) {
+      maxLane = Math.max(maxLane, edge.fromLane + 1, edge.toLane + 1)
+    }
+  }
 
   const baseLanes: number[] = []
   const offsets: number[] = []
   const nextOffset = new Map<number, number>()
-  let headSlotUsed = false
 
   for (const stash of stashes) {
     const baseIndex = stash.baseSha ? (indexBySha.get(stash.baseSha) ?? -1) : -1
     const baseLane = baseIndex >= 0 ? (layout.nodes[baseIndex]?.lane ?? headLane) : headLane
     baseLanes.push(baseLane)
-
-    const anchoredOnTip = baseIndex >= 0 && baseIndex === headIndex
-    if (anchoredOnTip && !hasPendingRow && !headSlotUsed) {
-      headSlotUsed = true
-      offsets.push(0)
-      continue
-    }
-    // Relative slots start at 1: the base lane itself stays a branch lane.
+    // Every stash gets an inserted slot right of its base lane (starting at 1):
+    // the base lane itself always stays a branch lane.
     const next = nextOffset.get(baseLane) ?? 1
     offsets.push(next)
     nextOffset.set(baseLane, next + 1)
@@ -62,7 +52,6 @@ export function placeStashes(options: StashLaneOptions): StashLaneResult {
   // Lanes inserted right after each base lane, to fit every slot.
   const insertions = new Map<number, number>()
   offsets.forEach((offset, i) => {
-    if (offset === 0) return
     const baseLane = baseLanes[i]
     insertions.set(baseLane, Math.max(insertions.get(baseLane) ?? 0, offset))
   })
@@ -81,11 +70,9 @@ export function placeStashes(options: StashLaneOptions): StashLaneResult {
   }
 
   const mapLane = (lane: number): number => laneIndex.get(lane) ?? lane
-  const stashLanes = baseLanes.map((baseLane, i) => {
-    const offset = offsets[i]
-    if (offset === 0) return mapLane(baseLane)
-    return slotIndex.get(`${baseLane}:${offset}`) ?? mapLane(baseLane) + offset
-  })
+  const stashLanes = baseLanes.map((baseLane, i) =>
+    slotIndex.get(`${baseLane}:${offsets[i]}`) ?? mapLane(baseLane) + offsets[i],
+  )
 
   return {
     layout: {

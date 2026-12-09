@@ -34,45 +34,29 @@ function twoLaneLayout(): GraphLayout {
 }
 
 describe('placeStashes', () => {
-  it('keeps a single stash on the current tip in the branch lane', () => {
+  it('never puts a stash on a branch lane', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
-      hasPendingRow: false,
     })
-    expect(result.lanes).toEqual([0])
-    // No extra lane inserted, so the remote branch keeps its column.
-    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
-  })
-
-  it('inserts a new lane for a second tip stash and shifts other branches right', () => {
-    const result = placeStashes({
-      layout: twoLaneLayout(),
-      stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
-      indexBySha,
-      headIndex: 0,
-      hasPendingRow: false,
-    })
-    expect(result.lanes).toEqual([0, 1])
-    // origin/fix/… moves out of the stash's lane.
+    expect(result.lanes).toEqual([1])
+    // The remote branch moves right instead of sharing the stash's lane.
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
-    expect(result.layout.nodes[1].color).toBe(laneColor(2))
-    expect(result.layout.maxLanes).toBe(3)
   })
 
-  it('pushes tip stashes right when the WIP row owns the branch lane', () => {
+  it('gives each tip stash its own inserted lane', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
-      hasPendingRow: true,
     })
-    // WIP lane 0, stash@{0} lane 1, stash@{1} lane 2, remote branch lane 3.
     expect(result.lanes).toEqual([1, 2])
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
+    expect(result.layout.nodes[1].color).toBe(laneColor(3))
+    expect(result.layout.maxLanes).toBe(4)
   })
 
   it('puts a stash based on an older commit in its own lane', () => {
@@ -81,7 +65,6 @@ describe('placeStashes', () => {
       stashes: [{ baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
-      hasPendingRow: false,
     })
     expect(result.lanes).toEqual([2])
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
@@ -93,7 +76,6 @@ describe('placeStashes', () => {
       stashes: [{ baseSha: null }, { baseSha: 'missing' }],
       indexBySha,
       headIndex: 0,
-      hasPendingRow: false,
     })
     expect(result.lanes).toEqual([1, 2])
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
@@ -105,9 +87,8 @@ describe('placeStashes', () => {
       stashes: [{ baseSha: 'head' }, { baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
-      hasPendingRow: false,
     })
-    expect(result.lanes).toEqual([0, 2])
-    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
+    expect(result.lanes).toEqual([1, 3])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
   })
 })
