@@ -15,7 +15,6 @@ function branch(overrides: Partial<Branch> = {}): Branch {
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date(),
-    laneColorIndex: 0,
     ...overrides,
   }
 }

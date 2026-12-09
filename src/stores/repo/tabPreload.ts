@@ -2,7 +2,6 @@ import { gitService } from '@/lib/git'
 import type { CommitPageInfo } from '@shared/git/models'
 import { graphSnapshotOptions } from './refreshScheduler'
 import { buildGraphLayout } from './graphLayout'
-import { syncBranchLaneColors } from '@/lib/graph/syncBranchLaneColors'
 import { MAX_CACHED_TABS, useRepoTabCacheStore, type CachedTabState } from '@/stores/repoTabCache'
 import type { RepoTab } from '@/stores/repoTabs'
 import type { RepositoryState } from './types'
@@ -38,7 +37,7 @@ function toCachedEntry(data: RepositoryData, page: CommitPageInfo): CachedTabSta
     repository: { ...data.repository },
     commits: [...data.commits],
     commitPage: { ...page },
-    branches: syncBranchLaneColors([...data.branches], data.commits, layout),
+    branches: [...data.branches],
     tags: [...data.tags],
     stashes: [...data.stashes],
     worktrees: [...data.worktrees],

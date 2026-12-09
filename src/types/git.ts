@@ -51,7 +51,6 @@ export interface Branch {
   isCurrent: boolean
   isFavorite: boolean
   lastActivity: Date
-  laneColorIndex: number
   upstream?: string
 }
 

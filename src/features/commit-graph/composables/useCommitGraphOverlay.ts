@@ -4,6 +4,7 @@ import { graphEdgePath } from '@/lib/graph/graphEdgePath'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
 import { resolveStashLanes } from '@/lib/graph/stashLanes'
+import { resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { nodeCenterX } from '@/lib/graph/graphViewport'
@@ -105,13 +106,35 @@ export function useCommitGraphOverlay(options: {
     stashLanes.value.reduce((count, lane) => Math.max(count, lane + 1), 0),
   )
 
+  /**
+   * WIP nodes of other worktrees branch off their branch tip into a lane of
+   * their own instead of sitting on the tip's lane like the checked-out
+   * branch's pending row.
+   */
+  const worktreeWipLanes = computed(() =>
+    resolveWorktreeWipLanes({
+      layout: viewLayout.value,
+      anchors: rows.value.flatMap((row) =>
+        row.kind === 'worktree'
+          ? [{ worktreeId: row.worktreeId, commitIndex: row.commitIndex }]
+          : [],
+      ),
+      reservedLanes: stashLanes.value,
+    }),
+  )
+  const worktreeWipLane = (worktreeId: string, tipLane: number): number =>
+    worktreeWipLanes.value.get(worktreeId) ?? tipLane
+  const worktreeLaneCount = computed(() =>
+    [...worktreeWipLanes.value.values()].reduce((count, lane) => Math.max(count, lane + 1), 0),
+  )
+
   const graphContentWidth = computed(() => {
     const commitLanes =
       Math.max(1, viewLayout.value.maxLanes) + (repo.stashes.length > 0 ? 1 : 0)
     return (
       LANE_LEFT_PAD +
       LANE_RIGHT_PAD +
-      Math.max(commitLanes, stashLaneCount.value) * laneWidth.value
+      Math.max(commitLanes, stashLaneCount.value, worktreeLaneCount.value) * laneWidth.value
     )
   })
 
@@ -302,8 +325,9 @@ export function useCommitGraphOverlay(options: {
       }
     }
 
-    // Dashed stub from a dirty worktree's WIP node down to its branch tip,
-    // mirroring the pending row's line but anchored in the branch's lane.
+    // Dashed segment from a dirty worktree's WIP node down to its branch tip.
+    // The node sits in its own lane, so the segment runs down that lane and
+    // curves into the tip, stopping at the tip avatar's ring.
     for (const item of items) {
       const row = resolveWorktreeRow(item.index)
       if (!row) continue
@@ -314,13 +338,19 @@ export function useCommitGraphOverlay(options: {
       if (anchorVirtual < items[0].index || anchorVirtual > items[items.length - 1].index) {
         continue
       }
-      const x = nodeX(node.lane)
+      const x = nodeX(worktreeWipLane(row.worktreeId, node.lane))
+      const tipX = nodeX(node.lane)
       const y1 = rowCenterY(item.index, rowHeight)
       const y2 = rowCenterY(anchorVirtual, rowHeight)
-      const inset = Math.min(nodeEndInset(row.commitIndex, node.lane), Math.abs(y2 - y1) / 2)
+      const inset = Math.min(
+        nodeEndInset(row.commitIndex, node.lane),
+        Math.abs(x - tipX),
+      )
+      const endX = tipX + Math.sign(x - tipX) * inset
+      const cornerRadius = Math.min(Math.abs(x - endX), laneWidth.value * 0.5)
       edges.push({
         key: `worktree-${row.worktreeId}`,
-        d: graphEdgePath(x, y1, x, y2 - (y2 >= y1 ? inset : -inset)),
+        d: graphEdgePath(x, y1, endX, y2, cornerRadius, 'converge'),
         color: node.color,
         dashed: true,
         pinned: true,
@@ -394,7 +424,7 @@ export function useCommitGraphOverlay(options: {
         if (node) {
           nodes.push({
             key: `worktree-${worktreeRow.worktreeId}`,
-            cx: nodeX(node.lane),
+            cx: nodeX(worktreeWipLane(worktreeRow.worktreeId, node.lane)),
             cy: rowCenterY(item.index, rowHeight),
             color: node.color,
             selected: false,
@@ -440,5 +470,5 @@ export function useCommitGraphOverlay(options: {
     return nodes
   })
 
-  return { graphContentWidth, visibleEdges, visibleNodes, laneX: nodeX }
+  return { graphContentWidth, visibleEdges, visibleNodes, laneX: nodeX, worktreeWipLane }
 }

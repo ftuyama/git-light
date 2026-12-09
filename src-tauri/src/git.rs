@@ -198,7 +198,6 @@ pub struct WireBranch {
     pub is_current: bool,
     pub is_favorite: bool,
     pub last_activity: String,
-    pub lane_color_index: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub upstream: Option<String>,
 }

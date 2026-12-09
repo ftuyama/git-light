@@ -52,7 +52,6 @@ export interface WireBranch {
   isCurrent: boolean
   isFavorite: boolean
   lastActivity: string
-  laneColorIndex: number
   upstream?: string
 }
 

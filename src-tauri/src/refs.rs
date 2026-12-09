@@ -5,7 +5,6 @@ use crate::git::{
     GitError, NumstatEntry, RepoState, WireAuthor, WireBranch, WireBranchKind, WireCommit,
     WireFileStatus, WireRemote, WireStash, WireTag, WireWorkingTreeFile, WireWorktree,
 };
-use crate::log::hash_string as hash_string_pub;
 
 pub const BRANCH_FORMAT: &str = "%(refname)\x1f%(objectname)\x1f%(HEAD)\x1f%(upstream:short)\x1f%(upstream:track)\x1f%(committerdate:iso-strict)";
 pub const BRANCH_REFSPECS: [&str; 2] = ["refs/heads", "refs/remotes"];
@@ -42,10 +41,6 @@ pub fn parse_git_date(raw: &str) -> String {
                 .to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
         })
         .unwrap_or_else(|_| epoch_iso())
-}
-
-pub fn lane_color_index_for(name: &str) -> u32 {
-    (hash_string_pub(name) as usize % 8) as u32
 }
 
 pub fn group_for(name: &str) -> String {
@@ -102,7 +97,6 @@ pub fn parse_branches(stdout: &str, favorites: &HashSet<String>) -> Vec<WireBran
                 } else {
                     parse_git_date(date)
                 },
-                lane_color_index: lane_color_index_for(&name),
                 upstream: if gone { None } else { none_if_empty(upstream) },
                 name,
                 kind: WireBranchKind::Local,
@@ -127,7 +121,6 @@ pub fn parse_branches(stdout: &str, favorites: &HashSet<String>) -> Vec<WireBran
                 } else {
                     parse_git_date(date)
                 },
-                lane_color_index: lane_color_index_for(&name),
                 name,
                 kind: WireBranchKind::Remote,
                 remote: Some(remote),

@@ -105,7 +105,6 @@ function heavyRepoData(path: string, name: string, branchCount: number): Reposit
     isCurrent: false,
     isFavorite: false,
     lastActivity: new Date('2026-01-01T00:00:00Z'),
-    laneColorIndex: 0,
   }))
   return data
 }

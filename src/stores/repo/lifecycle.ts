@@ -6,7 +6,6 @@ import type { RepositoryData } from '@/types/git'
 import { gitService } from '@/lib/git'
 import { useToastStore } from '@/stores/toast'
 import { useUiStore } from '@/stores/ui'
-import { syncBranchLaneColors } from '@/lib/graph/syncBranchLaneColors'
 import { headCommitIndex } from '@/lib/graph/pendingGraphRow'
 import { buildGraphLayout, appendGraphLayout, EMPTY_LAYOUT, EMPTY_PAGE } from './graphLayout'
 import { graphSnapshotOptions, scheduleSnapshotRefresh } from './refreshScheduler'
@@ -237,11 +236,10 @@ export const lifecycleActions = {
     // snapshot can land in a single $patch notification.
     const headIndex = headCommitIndex(data.commits, data.repository.headSha)
     const layout = buildGraphLayout(data.commits, headIndex)
-    const branches = syncBranchLaneColors(data.branches, data.commits, layout)
     this.$patch({
       repository: data.repository,
       commits: data.commits,
-      branches,
+      branches: data.branches,
       tags: data.tags,
       stashes: data.stashes,
       worktrees: data.worktrees,
@@ -737,9 +735,6 @@ export const lifecycleActions = {
         if (scopes.includes('branches')) {
           this.branches = data.branches
         }
-        if (scopes.includes('commits') || scopes.includes('branches')) {
-          this.branches = syncBranchLaneColors(this.branches, this.commits, this.layout)
-        }
         if (scopes.includes('tags')) this.tags = data.tags
         if (scopes.includes('stashes')) this.stashes = data.stashes
         if (scopes.includes('worktrees')) this.worktrees = data.worktrees
@@ -800,7 +795,6 @@ export const lifecycleActions = {
       this.commits = [...prevCommits, ...newCommits]
       this.commitPage = result.page
       this.layout = appendGraphLayout(prevCommits, newCommits, this.layout, this.headCommitIndex)
-      this.branches = syncBranchLaneColors(this.branches, this.commits, this.layout)
     } finally {
       this.loadingMoreCommits = false
     }

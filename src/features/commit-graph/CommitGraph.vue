@@ -139,21 +139,22 @@ const {
   rowHeight,
   hasPendingRow,
 })
-const { graphContentWidth, visibleEdges, visibleNodes, laneX } = useCommitGraphOverlay({
-  virtualItems,
-  rows,
-  hasPendingRow,
-  headIndex,
-  pendingRowSelected,
-  rowHeight,
-  laneWidth,
-  nodeSize,
-  graphColumnWidth,
-  resolveCommitIndex,
-  resolveStashIndex,
-  resolveWorktreeRow,
-  virtualIndexForCommitIndex,
-})
+const { graphContentWidth, visibleEdges, visibleNodes, laneX, worktreeWipLane } =
+  useCommitGraphOverlay({
+    virtualItems,
+    rows,
+    hasPendingRow,
+    headIndex,
+    pendingRowSelected,
+    rowHeight,
+    laneWidth,
+    nodeSize,
+    graphColumnWidth,
+    resolveCommitIndex,
+    resolveStashIndex,
+    resolveWorktreeRow,
+    virtualIndexForCommitIndex,
+  })
 
 const stashBoxSize = computed(() => Math.max(20, nodeSize.value))
 
@@ -287,11 +288,19 @@ function worktreeRowAt(virtualIndex: number): Worktree | null {
   return repo.worktrees.find((entry) => entry.id === row.worktreeId) ?? null
 }
 
-/** Graph node the worktree row's dashed WIP circle sits on. */
+/** Graph node the worktree row's dashed WIP circle branches off. */
 function worktreeRowNode(virtualIndex: number): GraphNode | null {
   const row = resolveWorktreeRow(virtualIndex)
   if (!row) return null
   return viewLayout.value.nodes[row.commitIndex] ?? null
+}
+
+/** X of the WIP node itself: its own ramified lane, not the branch tip's. */
+function worktreeRowNodeX(virtualIndex: number): number {
+  const row = resolveWorktreeRow(virtualIndex)
+  const node = row ? viewLayout.value.nodes[row.commitIndex] : undefined
+  if (!row || !node) return 0
+  return laneX(worktreeWipLane(row.worktreeId, node.lane))
 }
 
 function openWorktreeWip(virtualIndex: number): void {
@@ -629,7 +638,7 @@ function openWorktreeWip(virtualIndex: number): void {
               v-if="worktreeRowAt(item.index)"
               :worktree="worktreeRowAt(item.index)!"
               :graph-width="graphColumnWidth"
-              :node-x="laneX(worktreeRowNode(item.index)?.lane ?? 0)"
+              :node-x="worktreeRowNodeX(item.index)"
               :node-size="nodeSize"
               :node-color="worktreeRowNode(item.index)?.color ?? 'var(--color-fg-muted)'"
               :row-height="rowHeight"

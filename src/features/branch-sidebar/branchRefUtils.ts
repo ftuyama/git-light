@@ -39,7 +39,6 @@ export function branchFromRef(ref: Ref, branches: Branch[]): Branch | undefined 
       isCurrent: ref.isHead === true,
       isFavorite: false,
       lastActivity: new Date(0),
-      laneColorIndex: 0,
     }
   }
 
@@ -61,7 +60,6 @@ export function branchFromRef(ref: Ref, branches: Branch[]): Branch | undefined 
       isCurrent: false,
       isFavorite: false,
       lastActivity: new Date(0),
-      laneColorIndex: 0,
     }
   }
 

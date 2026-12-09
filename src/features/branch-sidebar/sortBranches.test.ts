@@ -14,7 +14,6 @@ function branch(name: string, isCurrent = false): Branch {
     isCurrent,
     isFavorite: false,
     lastActivity: new Date(0),
-    laneColorIndex: 0,
   }
 }
 
