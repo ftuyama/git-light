@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Zobrazit ve Finderu",
     "remove": "Odebrat worktree",
+    "removeAndDeleteBranch": "Odebrat worktree a smazat větev",
     "add": "Přidat worktree"
   },
   "favorites": {

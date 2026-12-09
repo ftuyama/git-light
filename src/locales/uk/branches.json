@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Показати у Finder",
     "remove": "Видалити worktree",
+    "removeAndDeleteBranch": "Видалити worktree та гілку",
     "add": "Додати worktree"
   },
   "favorites": {

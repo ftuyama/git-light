@@ -75,6 +75,7 @@ type GitActionsStore = RepositoryState & {
   stopAutoFetch(): void
   runAutoFetch(): Promise<void>
   checkoutBranchForIntegrate(branch: Branch): Promise<boolean>
+  removeWorktreeAndDeleteBranch(worktreePath: string, branchName: string): Promise<void>
   beginCreateBranch(options?: { startPoint?: string; sha?: string }): void
   submitBranchCreation(name: string): Promise<void>
 }
@@ -585,6 +586,36 @@ export const gitActions = {
 
   async removeWorktree(this: GitActionsStore, worktreePath: string): Promise<void> {
     await this.runAction({ kind: 'worktree-remove', target: worktreePath })
+  },
+
+  async removeWorktreeAndDeleteBranch(
+    this: GitActionsStore,
+    worktreePath: string,
+    branchName: string,
+  ): Promise<void> {
+    // Defer until after context menus restore focus to their trigger.
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve())
+      })
+    })
+    const ok = await usePromptStore().confirm({
+      title: translate('branches.worktrees.removeAndDeleteBranch'),
+      message: translate('shell.prompts.deleteBranchesMessage', { count: 1 }),
+      confirmLabel: translate('common.actions.delete'),
+      danger: true,
+    })
+    if (!ok) return
+
+    const removed = await this.runAction(
+      { kind: 'worktree-remove', target: worktreePath },
+      { skipConfirm: true },
+    )
+    if (!removed) return
+    await this.runAction(
+      { kind: 'delete-branch', target: branchName, meta: { force: true } },
+      { skipConfirm: true },
+    )
   },
 
   async continueOperation(this: GitActionsStore): Promise<void> {

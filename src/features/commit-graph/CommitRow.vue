@@ -14,6 +14,7 @@ import {
   Spline,
   Tag as TagIcon,
   Trash2,
+  TreePine,
   Undo2,
 } from '@lucide/vue'
 import Avatar from '@/components/ui/Avatar.vue'
@@ -21,6 +22,7 @@ import ContextMenu from '@/components/ui/ContextMenu.vue'
 import RefChip from './RefChip.vue'
 import BranchRefChip from './BranchRefChip.vue'
 import BranchNameChipInput from './BranchNameChipInput.vue'
+import { worktreeForBranch } from './branchChipMenuItems'
 import { useBranchInputFocus } from './composables/useBranchInputFocus'
 import type { MenuItem } from '@/components/ui/menu'
 import { relativeTime } from '@/lib/format'
@@ -339,13 +341,32 @@ const menu = computed<MenuItem[]>(() => {
   items.push({ separator: true })
 
   if (branch) {
+    const worktree =
+      branch.branch.kind === 'local' ? worktreeForBranch(repo, branch.branch.name) : undefined
     items.push(
-      {
-        label: t('graph.commitMenu.deleteBranch', { branch: branch.fullName }),
-        icon: Trash2,
-        danger: true,
-        onSelect: () => deleteMenuBranch(branch),
-      },
+      ...(worktree
+        ? [
+            {
+              label: t('branches.worktrees.remove'),
+              icon: TreePine,
+              onSelect: () => void repo.removeWorktree(worktree.path),
+            },
+            {
+              label: t('branches.worktrees.removeAndDeleteBranch'),
+              icon: Trash2,
+              danger: true,
+              onSelect: () =>
+                void repo.removeWorktreeAndDeleteBranch(worktree.path, branch.branch.name),
+            },
+          ]
+        : [
+            {
+              label: t('graph.commitMenu.deleteBranch', { branch: branch.fullName }),
+              icon: Trash2,
+              danger: true,
+              onSelect: () => deleteMenuBranch(branch),
+            },
+          ]),
       { separator: true },
       {
         label: t('graph.branchMenu.copyBranchName'),

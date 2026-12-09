@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Toon in Finder",
     "remove": "Worktree verwijderen",
+    "removeAndDeleteBranch": "Worktree verwijderen en branch verwijderen",
     "add": "Worktree toevoegen"
   },
   "favorites": {

@@ -37,7 +37,8 @@
   },
   "worktrees": {
     "reveal": "Reveal in Finder",
-    "remove": "Remove Worktree",
+    "remove": "Remove this worktree",
+    "removeAndDeleteBranch": "Remove worktree and delete branch",
     "add": "Add worktree"
   },
   "favorites": {

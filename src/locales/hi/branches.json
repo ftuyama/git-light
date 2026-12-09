@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Finder में दिखाएँ",
     "remove": "वर्कट्री हटाएँ",
+    "removeAndDeleteBranch": "वर्कट्री हटाएँ और शाखा हटाएँ",
     "add": "वर्कट्री जोड़ें"
   },
   "favorites": {

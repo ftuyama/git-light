@@ -11,7 +11,7 @@ import { sortCurrentBranchFirst } from './sortBranches'
 import type { BranchSidebarData } from './useBranchSidebarData'
 import type { SectionKey } from '@/lib/preferences'
 import { translate } from '@/locales'
-import type { Branch, Stash, Tag } from '@/types/git'
+import type { Branch, Stash, Tag, Worktree } from '@/types/git'
 
 const props = defineProps<{ section: SectionKey }>()
 
@@ -165,7 +165,7 @@ function groupMenu(row: Extract<Row, { kind: 'group' }>): MenuItem[] {
   ]
 }
 
-function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
+function worktreeMenu(worktree: Worktree): MenuItem[] {
   const items: MenuItem[] = [
     {
       label: translate('branches.worktrees.reveal'),
@@ -180,6 +180,15 @@ function worktreeMenu(worktree: { path: string; isMain: boolean }): MenuItem[] {
       danger: true,
       onSelect: () => void repo.removeWorktree(worktree.path),
     })
+    if (worktree.branch && worktree.branch !== 'detached HEAD' && worktree.branch !== 'bare') {
+      items.push({
+        label: translate('branches.worktrees.removeAndDeleteBranch'),
+        icon: Trash2,
+        danger: true,
+        onSelect: () =>
+          void repo.removeWorktreeAndDeleteBranch(worktree.path, worktree.branch),
+      })
+    }
   }
   return items
 }

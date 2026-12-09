@@ -38,6 +38,7 @@
   "worktrees": {
     "reveal": "Finder에서 보기",
     "remove": "워크트리 제거",
+    "removeAndDeleteBranch": "워크트리 제거 및 브랜치 삭제",
     "add": "워크트리 추가"
   },
   "favorites": {
