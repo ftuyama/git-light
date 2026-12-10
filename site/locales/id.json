@@ -86,7 +86,7 @@
     "viewGithub": "Lihat di GitHub",
     "getStarted": "Mulai",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light menampilkan repositori AwesomeShop dengan tab repo, grafik commit, sidebar branch, working tree, dan tata letak tiga panel yang dapat diubah ukurannya"
+    "screenshotAlt": "Git Light menampilkan repositori AwesomeShop dengan tab repo, grafik commit dengan jalur branch, stash, dan worktree yang berubah, sidebar branch, working tree, dan tata letak tiga panel yang dapat diubah ukurannya"
   },
   "screenshots": {
     "eyebrow": "Tangkapan Layar",

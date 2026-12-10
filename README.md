@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img width="100%" alt="Git Light — AwesomeShop repository with repo tabs, commit graph, branch sidebar, and working tree" src="docs/screenshot.png" />
+  <img width="100%" alt="Git Light — AwesomeShop repository with repo tabs, commit graph with branch, stash and dirty-worktree lanes, branch sidebar, and working tree" src="docs/screenshot.png" />
   <br>
   <sub>Branches, history and changes — together in one view.</sub>
 </p>
@@ -45,14 +45,14 @@ Git Light is a lightweight app for browsing history, managing branches, staging 
 
 ## Features
 
-- Commit graph with lanes, refs, search + keyboard navigation
-- Branch sidebar: favorites, tags, stashes, worktrees, grouping, bulk folder delete, drag-and-drop merge/rebase
+- Commit graph with lanes for branches, stashes and dirty worktrees, refs, search + keyboard navigation
+- Branch sidebar: favorites, tags, stashes, worktrees, grouping, folder context menus, bulk folder delete, drag-and-drop merge/rebase
 - Working tree with hunk staging, conflict editor, sign-off / GPG commits
 - Diff viewer: hunk / inline / split views with whole-file context, syntax highlighting, blame + file history, image diffs
 - Merge / rebase / interactive rebase / cherry-pick / bisect
 - Undo / redo, stash, force-push with lease
 - Fetch / pull / push / sync + auto-fetch
-- Multi-repo tabs with aliases, close others/reopen, command palette (⌘K), custom shortcuts
+- Multi-repo tabs with aliases, linked-worktree tabs, close others/reopen, command palette (⌘K), custom shortcuts
 - Profiles with independent settings and open repositories, switchable from the toolbar
 - Git output log for every command
 - Clone / init / folder discovery, embedded terminal panel at the repo root (⌘J)

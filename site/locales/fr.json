@@ -86,7 +86,7 @@
     "viewGithub": "Voir sur GitHub",
     "getStarted": "Commencer",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light affichant le dépôt AwesomeShop avec les onglets de dépôts, le graphe de commits, la barre latérale de branches, l'arbre de travail et une disposition à trois volets redimensionnables"
+    "screenshotAlt": "Git Light affichant le dépôt AwesomeShop avec les onglets de dépôts, le graphe de commits avec des pistes pour branches, stashes et worktrees modifiés, la barre latérale de branches, l'arbre de travail et une disposition à trois volets redimensionnables"
   },
   "screenshots": {
     "eyebrow": "Captures d'écran",

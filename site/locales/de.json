@@ -86,7 +86,7 @@
     "viewGithub": "Auf GitHub ansehen",
     "getStarted": "Loslegen",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light mit dem AwesomeShop-Repository, Repo-Tabs, Commit-Graph, Branch-Sidebar, Working Tree und einem anpassbaren Drei-Bereiche-Layout"
+    "screenshotAlt": "Git Light mit dem AwesomeShop-Repository, Repo-Tabs, Commit-Graph mit Spuren für Branches, Stashes und geänderte Worktrees, Branch-Sidebar, Working Tree und einem anpassbaren Drei-Bereiche-Layout"
   },
   "screenshots": {
     "eyebrow": "Screenshots",

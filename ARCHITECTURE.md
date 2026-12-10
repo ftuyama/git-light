@@ -100,6 +100,7 @@ GitHub Pages serves `docs/` as-is; `npm run site:check` keeps them fresh in CI.
 | `avatarCache.ts` (`src/lib/`) | Per-author avatar lookup cache (GitHub login, per-source misses), localStorage-backed |
 | `githubAvatarSync.ts` (`src/lib/`) | Reads public GitHub commits once per repository per day to fill the email → login map |
 | `imageFiles.ts` / `imageZoom.ts` (`src/lib/`) | Image-path detection + zoom/pan transform helpers for `ImageDiffView` |
+| `worktree.ts` (`src/lib/git/`) | Linked-worktree helpers: checkout detection, repository path for a worktree, branch → worktree lookup |
 | `graphFilter.ts` (`src/lib/graph/`) | Local commit/stash matcher that dims non-matching graph rows during search |
 | `MockGitService.ts` | Generated data; used when `VITE_USE_MOCK=true` (browser/dev) |
 | `wireAdapter.ts` | Revives wire snapshots into domain types (`Date`, etc.) |
@@ -166,15 +167,16 @@ The `repository` store composes actions from `src/stores/repo/`:
 App.vue
 ├── StartupView          (no repo open: open/recent + CloneDialog + InitDialog + folder discovery)
 └── main view
-    ├── RepoTabs         multi-repo tab bar + repo switcher (reopen closed, cycle, jump-to-index)
+    ├── RepoTabs         multi-repo tab bar + repo switcher (linked worktrees as tabs, reopen closed, cycle, jump-to-index)
     ├── RepoLoadingSkeleton  cold tab switch: three-pane skeleton (delayed 120ms) until the snapshot lands
-    ├── Toolbar          remote/history actions, open external terminal
+    ├── Toolbar          remote/history actions, branch/worktree checkout switcher, open external terminal
     ├── SidebarRail      expand affordance when left/right pane collapsed
     ├── Splitpanes
-    │   ├── BranchSidebar       (drag-drop integrate dialog, section context menus, windowed rows)
-    │   ├── CommitGraph         (virtualized graph + conflict warning + diff/conflict overlay; ImageDiffView with zoom/pan/lightbox)
+    │   ├── BranchSidebar       (drag-drop integrate dialog, section + folder context menus, windowed rows)
+    │   ├── CommitGraph         (virtualized graph with stash and dirty-worktree WIP lanes + conflict warning + diff/conflict overlay; ImageDiffView with zoom/pan/lightbox)
     │   └── WorkingTreePanel    (FileTypeIcon per path; operation panel with conflicted files during merge/rebase/cherry-pick/revert)
     ├── GitOutputDrawer  per-tab executed git commands (stdout/stderr, ok/error)
+    ├── AlertBar         persistent error alert for failed git actions
     ├── StatusBar        ahead/behind, progress, cancel, auto-fetch state
     ├── PromptHost       confirm / prompt dialogs
     ├── SearchOverlay    commit + file search

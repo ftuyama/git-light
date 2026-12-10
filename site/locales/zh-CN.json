@@ -86,7 +86,7 @@
     "viewGithub": "在 GitHub 上查看",
     "getStarted": "开始使用",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light 展示 AwesomeShop 仓库，包含仓库标签页、提交图、分支侧边栏、工作树和可调整大小的三栏布局"
+    "screenshotAlt": "Git Light 展示 AwesomeShop 仓库，包含仓库标签页、带分支/暂存/有改动工作树泳道的提交图、分支侧边栏、工作树和可调整大小的三栏布局"
   },
   "screenshots": {
     "eyebrow": "界面截图",

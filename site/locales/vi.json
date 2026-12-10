@@ -86,7 +86,7 @@
     "viewGithub": "Xem trên GitHub",
     "getStarted": "Bắt đầu",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit, thanh bên nhánh, cây làm việc và bố cục ba khung có thể thay đổi kích thước"
+    "screenshotAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit với làn nhánh, stash và worktree có thay đổi, thanh bên nhánh, cây làm việc và bố cục ba khung có thể thay đổi kích thước"
   },
   "screenshots": {
     "eyebrow": "Ảnh chụp màn hình",

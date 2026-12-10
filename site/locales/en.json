@@ -86,7 +86,7 @@
     "viewGithub": "View on GitHub",
     "getStarted": "Get started",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light showing the AwesomeShop repository with repo tabs, commit graph, branch sidebar, working tree, and resizable three-pane layout"
+    "screenshotAlt": "Git Light showing the AwesomeShop repository with repo tabs, a commit graph with branch, stash and dirty-worktree lanes, branch sidebar, working tree, and resizable three-pane layout"
   },
   "screenshots": {
     "eyebrow": "Screenshots",

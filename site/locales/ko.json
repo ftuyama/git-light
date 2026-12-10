@@ -86,7 +86,7 @@
     "viewGithub": "GitHub에서 보기",
     "getStarted": "시작하기",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 커밋 그래프, 브랜치 사이드바, 작업 트리, 크기 조절 가능한 3분할 레이아웃 포함"
+    "screenshotAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 브랜치·스태시·변경된 워크트리 레인이 있는 커밋 그래프, 브랜치 사이드바, 작업 트리, 크기 조절 가능한 3분할 레이아웃 포함"
   },
   "screenshots": {
     "eyebrow": "스크린샷",

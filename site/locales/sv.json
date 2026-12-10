@@ -86,7 +86,7 @@
     "viewGithub": "Visa på GitHub",
     "getStarted": "Kom igång",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light som visar repositoriet AwesomeShop med repositorieflikar, commitgraf, grensidopanel, arbetskopia och en storleksändringsbar layout med tre paneler"
+    "screenshotAlt": "Git Light som visar repositoriet AwesomeShop med repositorieflikar, commitgraf med banor för grenar, stashes och ändrade worktrees, grensidopanel, arbetskopia och en storleksändringsbar layout med tre paneler"
   },
   "screenshots": {
     "eyebrow": "Skärmbilder",

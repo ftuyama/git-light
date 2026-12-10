@@ -2,7 +2,7 @@
 
 > Git Light is a free, MIT-licensed desktop Git client for macOS, Windows, and Linux with a graph-first interface — commit graph, branch sidebar, working tree, multi-repo tabs, and real local Git operations via the native Git CLI. No account or subscription required.
 
-Version: 1.4.8 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
+Version: 1.4.9 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
 
 Website: https://ftuyama.github.io/git-light/ (also in Brazilian Portuguese: https://ftuyama.github.io/git-light/pt-BR/, Spanish: https://ftuyama.github.io/git-light/es/, French: https://ftuyama.github.io/git-light/fr/, German: https://ftuyama.github.io/git-light/de/, Simplified Chinese: https://ftuyama.github.io/git-light/zh-CN/, Japanese: https://ftuyama.github.io/git-light/ja/, Italian: https://ftuyama.github.io/git-light/it/, Korean: https://ftuyama.github.io/git-light/ko/, Russian: https://ftuyama.github.io/git-light/ru/, Turkish: https://ftuyama.github.io/git-light/tr/, Polish: https://ftuyama.github.io/git-light/pl/, Dutch: https://ftuyama.github.io/git-light/nl/, Indonesian: https://ftuyama.github.io/git-light/id/, Vietnamese: https://ftuyama.github.io/git-light/vi/, Traditional Chinese: https://ftuyama.github.io/git-light/zh-TW/, Ukrainian: https://ftuyama.github.io/git-light/uk/, Czech: https://ftuyama.github.io/git-light/cs/, Swedish: https://ftuyama.github.io/git-light/sv/, Arabic: https://ftuyama.github.io/git-light/ar/ and Hindi: https://ftuyama.github.io/git-light/hi/)
 Repository: https://github.com/ftuyama/git-light
@@ -22,10 +22,10 @@ Git Light is a Tauri 2 app. The renderer never shells out to Git directly — th
 Clone from a URL with progress and cancel, start a repo with init, or scan a folder to find nested repositories. Opening a subfolder resolves to the repo root. No account required.
 
 ### Commit graph
-Virtualized SVG lanes with a pending-changes row, infinite scroll, and arrow-key selection across history.
+Virtualized SVG lanes with a pending-changes row, infinite scroll, and arrow-key selection across history. Stashes and dirty linked worktrees hang on their own lanes from the branch they belong to.
 
 ### Branch sidebar
-Favorites, remotes, tags, stashes, and worktrees — drag branches to merge or rebase.
+Favorites, remotes, tags, stashes, and worktrees — drag branches to merge or rebase; folder context menus, and worktree remove/delete-branch actions.
 
 ### Working tree
 Flat or tree file list, per-hunk staging, conflict resolution, and commit composition. File type icons per path.
@@ -37,7 +37,7 @@ Unified hunk, inline (whole file) and split (whole file) modes, syntax highlight
 Reorder, squash, fixup, drop, or edit commits in a dialog before starting the rebase.
 
 ### Multi-repo tabs
-Open several repositories at once — switch between tabs and pick up where you left off. Reopen the last closed tab, cycle with keyboard, or jump to a tab by index.
+Open several repositories at once — switch between tabs and pick up where you left off. Linked worktrees open as their own tabs. Reopen the last closed tab, cycle with keyboard, or jump to a tab by index.
 
 ### Blame & file history
 Inline blame overlay with author blocks, per-revision file history, and optional word wrap for long lines.

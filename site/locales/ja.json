@@ -86,7 +86,7 @@
     "viewGithub": "GitHub で見る",
     "getStarted": "はじめる",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light が AwesomeShop リポジトリを表示。リポジトリタブ、コミットグラフ、ブランチサイドバー、ワークツリー、サイズ変更可能な 3 ペイン構成"
+    "screenshotAlt": "Git Light が AwesomeShop リポジトリを表示。リポジトリタブ、ブランチ・スタッシュ・変更のあるワークツリーのレーン付きコミットグラフ、ブランチサイドバー、ワークツリー、サイズ変更可能な 3 ペイン構成"
   },
   "screenshots": {
     "eyebrow": "スクリーンショット",

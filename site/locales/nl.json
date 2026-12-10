@@ -86,7 +86,7 @@
     "viewGithub": "Bekijken op GitHub",
     "getStarted": "Aan de slag",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek, branchzijbalk, werkboom en een aanpasbare indeling met drie panelen"
+    "screenshotAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek met banen voor branches, stashes en gewijzigde worktrees, branchzijbalk, werkboom en een aanpasbare indeling met drie panelen"
   },
   "screenshots": {
     "eyebrow": "Schermafbeeldingen",

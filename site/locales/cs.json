@@ -86,7 +86,7 @@
     "viewGithub": "Zobrazit na GitHubu",
     "getStarted": "Začít",
     "screenshotTitle": "Git Light — AwesomeShop",
-    "screenshotAlt": "Git Light zobrazující repozitář AwesomeShop s kartami repozitářů, grafem commitů, postranním panelem větví, pracovním stromem a měnitelným rozložením o třech panelech"
+    "screenshotAlt": "Git Light zobrazující repozitář AwesomeShop s kartami repozitářů, grafem commitů s pruhy větví, stashů a změněných pracovních stromů, postranním panelem větví, pracovním stromem a měnitelným rozložením o třech panelech"
   },
   "screenshots": {
     "eyebrow": "Snímky obrazovky",
