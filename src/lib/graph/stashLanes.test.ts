@@ -80,6 +80,29 @@ describe('placeStashes', () => {
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 
+  it('does not share when the stash base is not the branch tip', () => {
+    const result = placeStashes({
+      layout: layout({
+        nodes: [
+          { sha: 'head', row: 0, lane: 0, color: '' },
+          { sha: 'base', row: 1, lane: 0, color: '' },
+          { sha: 'origin', row: 2, lane: 1, color: '' },
+        ],
+        bands: [[], [], []],
+        maxLanes: 2,
+      }),
+      stashes: [{ baseSha: 'base' }],
+      indexBySha: new Map([
+        ['head', 0],
+        ['base', 1],
+        ['origin', 2],
+      ]),
+      headIndex: 0,
+    })
+    // A newer commit above `base` on its lane would leave the box mid-line.
+    expect(result.lanes).toEqual([1])
+  })
+
   it('gives floating stashes their own inserted lanes', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),

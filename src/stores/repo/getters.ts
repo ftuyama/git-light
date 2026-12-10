@@ -88,27 +88,12 @@ export const repositoryGetters = {
 
     const baseLayout = splitForeignHeadLane(view.commits, view.layout, view.headIndex)
 
-    // How many distinct branch names draw on each lane. A lane with more than
-    // one (a merged branch on the same line) must not host a stash box, or the
-    // box lands in the middle of that branch's line.
-    const laneBranchLabels = new Map<number, Set<string>>()
-    view.commits.forEach((commit, index) => {
-      const lane = baseLayout.nodes[index]?.lane
-      if (lane == null) return
-      const labels = laneBranchLabels.get(lane) ?? new Set<string>()
-      for (const ref of commit.refs) {
-        if (ref.type === 'localBranch' || ref.type === 'remoteBranch') labels.add(ref.label)
-      }
-      laneBranchLabels.set(lane, labels)
-    })
-
     return placeStashes({
       layout: baseLayout,
       stashes: state.stashes,
       indexBySha,
       headIndex: view.headIndex,
       wipCommits,
-      laneBranchLabels,
     })
   },
   /**

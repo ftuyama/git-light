@@ -79,17 +79,6 @@ function simulate(input: SimInput) {
     if (index != null) wipCommits.add(index)
   }
 
-  const laneBranchLabels = new Map<number, Set<string>>()
-  commits.forEach((commit, index) => {
-    const lane = layout.nodes[index]?.lane
-    if (lane == null) return
-    const labels = laneBranchLabels.get(lane) ?? new Set<string>()
-    for (const ref of commit.refs) {
-      if (ref.type === 'localBranch' || ref.type === 'remoteBranch') labels.add(ref.label)
-    }
-    laneBranchLabels.set(lane, labels)
-  })
-
   const stashes = input.stashes ?? []
   const plan = placeStashes({
     layout,
@@ -97,7 +86,6 @@ function simulate(input: SimInput) {
     indexBySha,
     headIndex,
     wipCommits,
-    laneBranchLabels,
   })
 
   return {
@@ -175,17 +163,17 @@ function sharedBranchLine(): SimInput {
 
 describe('swimlane simulation', () => {
   it('shares the branch lane with one stash when the branch has no WIP', () => {
-    const sim = simulate({ ...linearHead(), stashes: [{ base: 'base' }] })
+    const sim = simulate({ ...linearHead(), stashes: [{ base: 'head' }] })
 
     expect(sim.stashLanes).toEqual([0])
-    expect(sim.commitLane('base')).toBe(0)
+    expect(sim.commitLane('head')).toBe(0)
     expect(sim.render()).toContain('S  stash@{0}')
   })
 
   it('pushes a second stash on the same base into its own lane', () => {
     const sim = simulate({
       ...linearHead(),
-      stashes: [{ base: 'base' }, { base: 'base' }],
+      stashes: [{ base: 'head' }, { base: 'head' }],
     })
 
     expect(sim.stashLanes).toEqual([0, 1])
@@ -238,10 +226,9 @@ describe('swimlane simulation', () => {
     expect(sim.render().split('\n')[0]).toBe('lane: 0')
   })
 
-  it('keeps a stash off a lane shared by another branch ref', () => {
-    // Regression: stash on ENG-67840 must not sit on the shared line that also
-    // carries fix/notifier. It gets its own lane instead of ending up in the
-    // middle of that branch line.
+  it('keeps a stash off a lane when a newer commit sits above its base', () => {
+    // Regression: stash on ENG-67840 must not sit in the middle of the shared
+    // line that also carries fix/notifier, which is newer on that lane.
     const sim = simulate({ ...sharedBranchLine(), stashes: [{ base: 'eng-tip' }] })
 
     expect(sim.commitLane('eng-tip')).toBe(sim.commitLane('fix-tip'))
@@ -249,7 +236,7 @@ describe('swimlane simulation', () => {
     expect(sim.render()).toContain('S  stash@{0}')
   })
 
-  it('shares a lane that unambiguously belongs to one branch', () => {
+  it('shares the tip lane of another branch when nothing is newer on it', () => {
     const sim = simulate({
       commits: [
         { sha: 'current', parents: ['root'], refs: [localBranch('main', true)] },
