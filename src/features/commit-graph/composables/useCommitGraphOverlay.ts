@@ -3,10 +3,8 @@ import { storeToRefs } from 'pinia'
 import { graphEdgePath } from '@/lib/graph/graphEdgePath'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
-import { placeStashes } from '@/lib/graph/stashLanes'
 import { resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
-import { splitForeignHeadLane } from '@/lib/graph/computeGraphLayout'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { nodeCenterX } from '@/lib/graph/graphViewport'
 import { laneColor } from '@/lib/utils'
@@ -63,7 +61,6 @@ export function useCommitGraphOverlay(options: {
   /** Filtered rows/layout the graph actually renders (see `repo.graphView`). */
   const graphView = computed(() => repo.graphView)
   const viewCommits = computed(() => graphView.value.commits)
-  const viewLayout = computed(() => graphView.value.layout)
   const {
     virtualItems,
     rows,
@@ -94,21 +91,9 @@ export function useCommitGraphOverlay(options: {
 
   const commitIndexBySha = computed(() => buildCommitIndex(viewCommits.value))
 
-  /** HEAD's lane keeps only the checked-out branch's own history. */
-  const branchLayout = computed(() =>
-    splitForeignHeadLane(viewCommits.value, viewLayout.value, headIndex.value),
-  )
-  const stashPlan = computed(() =>
-    placeStashes({
-      layout: branchLayout.value,
-      stashes: repo.stashes,
-      indexBySha: commitIndexBySha.value,
-      headIndex: headIndex.value,
-    }),
-  )
   /** Layout with one inserted lane per stash box, so no stash shares a branch lane. */
-  const displayLayout = computed(() => stashPlan.value.layout)
-  const stashLanes = computed(() => stashPlan.value.lanes)
+  const displayLayout = computed(() => repo.graphDisplayLayout.layout)
+  const stashLanes = computed(() => repo.graphDisplayLayout.lanes)
   const stashBoxX = (stashIndex: number): number =>
     nodeX(stashLanes.value[stashIndex] ?? 0)
   /** Stash boxes take their lane's color so each stash reads as its own line. */

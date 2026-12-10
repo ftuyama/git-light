@@ -84,6 +84,27 @@ describe('splitForeignHeadLane', () => {
     expect(layout.maxLanes).toBe(4)
   })
 
+  it('keeps a remote-tracking ref of the current branch on the shared lane', () => {
+    const ancestor = makeCommit('ancestor', ['base'])
+    const commits = [
+      makeCommit('head', ['ancestor']),
+      {
+        ...ancestor,
+        refs: [
+          {
+            type: 'remoteBranch' as const,
+            name: 'refs/remotes/origin/main',
+            label: 'main',
+            isHead: false,
+          },
+        ],
+      },
+      makeCommit('base', []),
+    ]
+    const base = computeGraphLayout(commits)
+    expect(splitForeignHeadLane(commits, base, 0)).toEqual(base)
+  })
+
   it('leaves the layout alone when HEAD owns its lane', () => {
     const commits = [makeCommit('head', ['base']), makeCommit('base', [])]
     const base = computeGraphLayout(commits)

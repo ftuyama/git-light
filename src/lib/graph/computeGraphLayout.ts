@@ -251,6 +251,10 @@ export function computeGraphLayout(commits: Commit[], headCommitIndex = -1): Gra
  * to a lane of their own. Their edges converge back into HEAD's lane at the
  * first shared commit, so the current branch's pending row and stashes never
  * sit on top of someone else's line.
+ *
+ * Commits that are shared history stay where they are: a branch ref pointing
+ * into the ancestry (e.g. `origin/main` behind a checked-out `main`) must not
+ * be pulled into its own lane, which would read as a fake fork.
  */
 export function splitForeignHeadLane(
   commits: Commit[],
@@ -276,7 +280,10 @@ export function splitForeignHeadLane(
 
   const moved = new Set(
     layout.nodes
-      .filter((node) => node.lane === headLane && !reachable.has(node.sha))
+      .filter((node, index) => {
+        if (node.lane !== headLane || index === headCommitIndex) return false
+        return !reachable.has(node.sha)
+      })
       .map((node) => node.sha),
   )
   if (moved.size === 0) return layout

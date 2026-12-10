@@ -82,7 +82,9 @@ function onDrop(event: DragEvent): void {
   branchDrag.pendingIntegrate = { source, target: props.branch }
 }
 
-const dotColor = computed(() => branchColor(props.branch.name))
+const dotColor = computed(
+  () => repo.branchColors.get(props.branch.id) ?? branchColor(props.branch.name),
+)
 const indent = computed(() => `${(props.depth ?? 0) * 14 + 24}px`)
 const isRemote = computed(() => props.branch.kind === 'remote')
 const remoteProvider = computed(() =>

@@ -1,7 +1,12 @@
 import { headCommitIndex as computeHeadCommitIndex } from '@/lib/graph/pendingGraphRow'
 import { authorKey } from '@/lib/graph/authorKey'
+import { buildCommitIndex } from '@/lib/graph/commitIndex'
+import { placeStashes, type StashLaneResult } from '@/lib/graph/stashLanes'
+import { splitForeignHeadLane } from '@/lib/graph/computeGraphLayout'
+import { branchColor } from '@/lib/utils'
 import { translate } from '@/locales'
 import { isHeadBranch } from '@/lib/git/headRef'
+import { sameRepoPath } from '@/lib/git/repoPath'
 import { useUiStore } from '@/stores/ui'
 import { buildGraphView, type GraphView } from './graphView'
 import type { Branch, Commit } from '@/types/git'
@@ -55,6 +60,80 @@ export const repositoryGetters = {
       hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
       hiddenBranchIds,
     })
+  },
+  /**
+   * The layout the commit graph actually draws: the filtered view plus the
+   * extra lanes inserted for stash boxes (`useCommitGraphOverlay`).
+   */
+  graphDisplayLayout(state: RepositoryState): StashLaneResult {
+    // Pinia resolves sibling getters on `this` at runtime, but option getters
+    // are typed as functions; the cast reaches the resolved value.
+    const view = (this as unknown as { graphView: GraphView }).graphView
+    const hasPending = (this as unknown as { hasPendingChanges: boolean }).hasPendingChanges
+    const indexBySha = buildCommitIndex(view.commits)
+
+    // Commits that already show a WIP row: the pending row and dirty linked
+    // worktree tips. A stash anchored there must not share their lane.
+    const wipCommits = new Set<number>()
+    if (hasPending && view.headIndex >= 0) wipCommits.add(view.headIndex)
+    for (const worktree of state.worktrees) {
+      if (worktree.changes <= 0) continue
+      if (sameRepoPath(worktree.path, state.repository?.path)) continue
+      const branch = state.branches.find(
+        (candidate) => candidate.kind === 'local' && candidate.name === worktree.branch,
+      )
+      const tipIndex = branch ? indexBySha.get(branch.tipSha) : undefined
+      if (tipIndex != null) wipCommits.add(tipIndex)
+    }
+
+    const baseLayout = splitForeignHeadLane(view.commits, view.layout, view.headIndex)
+
+    // How many distinct branch names draw on each lane. A lane with more than
+    // one (a merged branch on the same line) must not host a stash box, or the
+    // box lands in the middle of that branch's line.
+    const laneBranchLabels = new Map<number, Set<string>>()
+    view.commits.forEach((commit, index) => {
+      const lane = baseLayout.nodes[index]?.lane
+      if (lane == null) return
+      const labels = laneBranchLabels.get(lane) ?? new Set<string>()
+      for (const ref of commit.refs) {
+        if (ref.type === 'localBranch' || ref.type === 'remoteBranch') labels.add(ref.label)
+      }
+      laneBranchLabels.set(lane, labels)
+    })
+
+    return placeStashes({
+      layout: baseLayout,
+      stashes: state.stashes,
+      indexBySha,
+      headIndex: view.headIndex,
+      wipCommits,
+      laneBranchLabels,
+    })
+  },
+  /**
+   * Lane color of each branch, keyed by branch id, so the sidebar dot matches
+   * the line the graph draws for that branch. Branches outside the filtered
+   * view fall back to their unfiltered lane, then to the name-based color.
+   */
+  branchColors(state: RepositoryState): Map<string, string> {
+    const view = (this as unknown as { graphView: GraphView }).graphView
+    const displayLayout = (
+      this as unknown as { graphDisplayLayout: StashLaneResult }
+    ).graphDisplayLayout.layout
+    const viewIndexBySha = buildCommitIndex(view.commits)
+    const fullIndexBySha = buildCommitIndex(state.commits)
+    const colors = new Map<string, string>()
+    for (const branch of state.branches) {
+      let tipIndex = viewIndexBySha.get(branch.tipSha)
+      let color = tipIndex == null ? undefined : displayLayout.nodes[tipIndex]?.color
+      if (color == null) {
+        tipIndex = fullIndexBySha.get(branch.tipSha)
+        color = tipIndex == null ? undefined : state.layout.nodes[tipIndex]?.color
+      }
+      colors.set(branch.id, color ?? branchColor(branch.name))
+    }
+    return colors
   },
   headCommit(state: RepositoryState): Commit | undefined {
     const headSha = state.repository?.headSha

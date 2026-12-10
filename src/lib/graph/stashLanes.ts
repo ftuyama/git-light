@@ -6,6 +6,10 @@ export interface StashLaneOptions {
   stashes: { baseSha: string | null }[]
   indexBySha: Map<string, number>
   headIndex: number
+  /** Commits whose branch already shows a WIP row (pending row or another worktree). */
+  wipCommits?: Set<number>
+  /** Distinct branch labels drawing on each lane; >1 means the lane is shared. */
+  laneBranchLabels?: Map<number, Set<string>>
 }
 
 export interface StashLaneResult {
@@ -16,15 +20,19 @@ export interface StashLaneResult {
 }
 
 /**
- * Places each stash box in its own swimlane, immediately right of the lane of
- * the commit it was stashed from.
+ * Picks the lane for each stash box.
  *
- * The stash never shares a branch lane: those lanes are inserted, so branches
- * move right instead of a stash box sitting in the middle of their line. Every
- * stash gets a distinct lane (and therefore a distinct color).
+ * A stash whose base commit belongs to a branch with no WIP row shares that
+ * branch's lane, so it reads as the branch's hanging row. A branch that already
+ * shows a WIP row keeps its lane for the WIP: its stashes get inserted lanes of
+ * their own, right of the base lane, so no two hanging rows overlap. Extra
+ * stashes on a shared base also get their own lanes, and lanes are inserted
+ * (branches shift right) instead of sharing a column with a stash box.
  */
 export function placeStashes(options: StashLaneOptions): StashLaneResult {
   const { layout, stashes, indexBySha, headIndex } = options
+  const wipCommits = options.wipCommits ?? new Set<number>()
+  const laneBranchLabels = options.laneBranchLabels
   const headLane = layout.nodes[headIndex]?.lane ?? 0
   let maxLane = Math.max(1, layout.maxLanes, headLane + 1)
   for (const node of layout.nodes) maxLane = Math.max(maxLane, node.lane + 1)
@@ -37,13 +45,32 @@ export function placeStashes(options: StashLaneOptions): StashLaneResult {
   const baseLanes: number[] = []
   const offsets: number[] = []
   const nextOffset = new Map<number, number>()
+  const sharedLane = new Set<number>()
+  const wipLanes = new Set<number>()
+  for (const index of wipCommits) {
+    const lane = layout.nodes[index]?.lane
+    if (lane != null) wipLanes.add(lane)
+  }
 
   for (const stash of stashes) {
     const baseIndex = stash.baseSha ? (indexBySha.get(stash.baseSha) ?? -1) : -1
     const baseLane = baseIndex >= 0 ? (layout.nodes[baseIndex]?.lane ?? headLane) : headLane
     baseLanes.push(baseLane)
-    // Every stash gets an inserted slot right of its base lane (starting at 1):
-    // the base lane itself always stays a branch lane.
+    const canShare =
+      baseIndex >= 0 &&
+      // Any WIP on the lane (the pending row or a dirty worktree) owns it.
+      !wipLanes.has(baseLane) &&
+      !sharedLane.has(baseLane) &&
+      // Only join a lane that unambiguously belongs to one branch. A lane
+      // shared by another branch (e.g. a merged branch tip) would put the
+      // stash box in the middle of that branch's line.
+      (laneBranchLabels?.get(baseLane)?.size ?? 0) <= 1
+    if (canShare) {
+      sharedLane.add(baseLane)
+      offsets.push(0)
+      continue
+    }
+    // Relative slots start at 1: the base lane stays the branch/WIP lane.
     const next = nextOffset.get(baseLane) ?? 1
     offsets.push(next)
     nextOffset.set(baseLane, next + 1)
@@ -52,6 +79,7 @@ export function placeStashes(options: StashLaneOptions): StashLaneResult {
   // Lanes inserted right after each base lane, to fit every slot.
   const insertions = new Map<number, number>()
   offsets.forEach((offset, i) => {
+    if (offset === 0) return
     const baseLane = baseLanes[i]
     insertions.set(baseLane, Math.max(insertions.get(baseLane) ?? 0, offset))
   })

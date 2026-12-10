@@ -34,39 +34,49 @@ function twoLaneLayout(): GraphLayout {
 }
 
 describe('placeStashes', () => {
-  it('never puts a stash on a branch lane', () => {
+  it('shares the lane of a base branch that has no WIP row', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
     })
+    expect(result.lanes).toEqual([0])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
+  })
+
+  it('moves a stash out of a lane that already shows a WIP row', () => {
+    const result = placeStashes({
+      layout: twoLaneLayout(),
+      stashes: [{ baseSha: 'head' }],
+      indexBySha,
+      headIndex: 0,
+      wipCommits: new Set([0]),
+    })
     expect(result.lanes).toEqual([1])
-    // The remote branch moves right instead of sharing the stash's lane.
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
   })
 
-  it('gives each tip stash its own inserted lane', () => {
+  it('gives extra stashes on the same base their own inserted lane', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
     })
-    expect(result.lanes).toEqual([1, 2])
-    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
-    expect(result.layout.nodes[1].color).toBe(laneColor(3))
-    expect(result.layout.maxLanes).toBe(4)
+    expect(result.lanes).toEqual([0, 1])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
+    expect(result.layout.nodes[1].color).toBe(laneColor(2))
   })
 
-  it('puts a stash based on an older commit in its own lane', () => {
+  it('shares the lane of an older branch without a WIP row', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
     })
-    expect(result.lanes).toEqual([2])
+    expect(result.lanes).toEqual([1])
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 
@@ -81,14 +91,14 @@ describe('placeStashes', () => {
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 3])
   })
 
-  it('keeps stashes on different bases in different lanes', () => {
+  it('keeps stashes on different branches in their own branch lanes', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
       stashes: [{ baseSha: 'head' }, { baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
     })
-    expect(result.lanes).toEqual([1, 3])
-    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
+    expect(result.lanes).toEqual([0, 1])
+    expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 1])
   })
 })
