@@ -57,6 +57,31 @@ describe('placeStashes', () => {
     expect(result.layout.nodes.map((node) => node.lane)).toEqual([0, 2])
   })
 
+  it('ignores a WIP that only reuses the same column on another commit', () => {
+    // `older` shares lane 0 with the tip but is not the stash base; its WIP
+    // must not move the stash out of the tip's lane.
+    const result = placeStashes({
+      layout: layout({
+        nodes: [
+          { sha: 'head', row: 0, lane: 0, color: '' },
+          { sha: 'older', row: 1, lane: 0, color: '' },
+          { sha: 'origin', row: 2, lane: 1, color: '' },
+        ],
+        bands: [[], [], []],
+        maxLanes: 2,
+      }),
+      stashes: [{ baseSha: 'head' }],
+      indexBySha: new Map([
+        ['head', 0],
+        ['older', 1],
+        ['origin', 2],
+      ]),
+      headIndex: 0,
+      wipCommits: new Set([1]),
+    })
+    expect(result.lanes).toEqual([0])
+  })
+
   it('gives extra stashes on the same base their own inserted lane', () => {
     const result = placeStashes({
       layout: twoLaneLayout(),
@@ -98,9 +123,32 @@ describe('placeStashes', () => {
         ['origin', 2],
       ]),
       headIndex: 0,
+      midLineBases: new Set(['base']),
     })
-    // A newer commit above `base` on its lane would leave the box mid-line.
+    // `head` is a child of `base` on the same lane, so the stash sits mid-line.
     expect(result.lanes).toEqual([1])
+  })
+
+  it('shares a tip lane even when another branch reuses the column above', () => {
+    const result = placeStashes({
+      layout: layout({
+        nodes: [
+          { sha: 'other', row: 0, lane: 0, color: '' },
+          { sha: 'tip', row: 1, lane: 0, color: '' },
+        ],
+        bands: [[], []],
+        maxLanes: 1,
+      }),
+      stashes: [{ baseSha: 'tip' }],
+      indexBySha: new Map([
+        ['other', 0],
+        ['tip', 1],
+      ]),
+      headIndex: 0,
+      midLineBases: new Set(),
+    })
+    // Lane reuse by an unrelated branch does not stop a tip stash sharing.
+    expect(result.lanes).toEqual([0])
   })
 
   it('gives floating stashes their own inserted lanes', () => {

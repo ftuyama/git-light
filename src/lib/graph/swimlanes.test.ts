@@ -80,12 +80,23 @@ function simulate(input: SimInput) {
   }
 
   const stashes = input.stashes ?? []
+  const midLineBases = new Set<string>()
+  commits.forEach((commit, index) => {
+    const childLane = layout.nodes[index]?.lane
+    if (childLane == null) return
+    for (const parent of commit.parents) {
+      const parentIndex = indexBySha.get(parent)
+      if (parentIndex == null) continue
+      if (layout.nodes[parentIndex]?.lane === childLane) midLineBases.add(parent)
+    }
+  })
   const plan = placeStashes({
     layout,
     stashes: stashes.map((stash) => ({ baseSha: stash.base })),
     indexBySha,
     headIndex,
     wipCommits,
+    midLineBases,
   })
 
   return {
@@ -226,9 +237,9 @@ describe('swimlane simulation', () => {
     expect(sim.render().split('\n')[0]).toBe('lane: 0')
   })
 
-  it('keeps a stash off a lane when a newer commit sits above its base', () => {
-    // Regression: stash on ENG-67840 must not sit in the middle of the shared
-    // line that also carries fix/notifier, which is newer on that lane.
+  it('keeps a stash off a lane when its base is not the branch tip', () => {
+    // Regression: a stash on ENG-67840, which has `fix/notifier` built on top
+    // of it, must not sit in the middle of that shared line.
     const sim = simulate({ ...sharedBranchLine(), stashes: [{ base: 'eng-tip' }] })
 
     expect(sim.commitLane('eng-tip')).toBe(sim.commitLane('fix-tip'))
