@@ -5,32 +5,16 @@ import {
   splitForeignHeadLane,
   type GraphLayout,
 } from './computeGraphLayout'
+import { remapHeadLaneToLeft } from './remapHeadLaneLeft'
+import { resolveWorktreeWipLanes } from './worktreeWipLanes'
 import { laneColor } from '@/lib/utils'
-import type { Commit } from '@/types/git'
+import { branchRef, makeCommit } from './testFixtures'
 
-function makeCommit(sha: string, parents: string[]): Commit {
+function layout(partial: Partial<GraphLayout>): GraphLayout {
   return {
-    sha,
-    shortSha: sha.slice(0, 7),
-    parents,
-    subject: sha,
-    author: {
-      name: 'Test',
-      email: 't@e.st',
-      avatarUrl: '',
-      initials: 'TT',
-      color: '#fff',
-    },
-    committer: {
-      name: 'Test',
-      email: 't@e.st',
-      avatarUrl: '',
-      initials: 'TT',
-      color: '#fff',
-    },
-    date: new Date(0),
-    refs: [],
-    isMerge: parents.length > 1,
+    nodes: partial.nodes ?? [],
+    bands: partial.bands ?? [],
+    maxLanes: partial.maxLanes ?? 1,
   }
 }
 
@@ -84,9 +68,10 @@ describe('splitForeignHeadLane', () => {
     expect(layout.maxLanes).toBe(4)
   })
 
-  it('keeps a remote-tracking ref of the current branch on the shared lane', () => {
+  it('leaves shared history and HEAD’s own lane unchanged', () => {
+    // A remote-tracking ref behind the current branch is shared history.
     const ancestor = makeCommit('ancestor', ['base'])
-    const commits = [
+    const shared = [
       makeCommit('head', ['ancestor']),
       {
         ...ancestor,
@@ -101,14 +86,12 @@ describe('splitForeignHeadLane', () => {
       },
       makeCommit('base', []),
     ]
-    const base = computeGraphLayout(commits)
-    expect(splitForeignHeadLane(commits, base, 0)).toEqual(base)
-  })
+    const sharedLayout = computeGraphLayout(shared)
+    expect(splitForeignHeadLane(shared, sharedLayout, 0)).toEqual(sharedLayout)
 
-  it('leaves the layout alone when HEAD owns its lane', () => {
-    const commits = [makeCommit('head', ['base']), makeCommit('base', [])]
-    const base = computeGraphLayout(commits)
-    expect(splitForeignHeadLane(commits, base, 0)).toEqual(base)
+    const simple = [makeCommit('head', ['base']), makeCommit('base', [])]
+    const simpleLayout = computeGraphLayout(simple)
+    expect(splitForeignHeadLane(simple, simpleLayout, 0)).toEqual(simpleLayout)
   })
 })
 
@@ -306,5 +289,124 @@ describe('computeGraphLayout', () => {
     expect(extended.nodes.map((n) => n.lane)).toEqual(full.nodes.map((n) => n.lane))
     expect(extended.maxLanes).toBe(full.maxLanes)
     expect(extended.bands.length).toBe(full.bands.length)
+  })
+})
+
+describe('remapHeadLaneToLeft', () => {
+  it('moves HEAD lane to column 0', () => {
+    const commits = [
+      makeCommit('other-tip', ['z']),
+      makeCommit('head', ['a'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('a', []),
+      makeCommit('z', []),
+    ]
+    const layout = remapHeadLaneToLeft(computeGraphLayout(commits), 1)
+    expect(layout.nodes.find((node) => node.sha === 'head')!.lane).toBe(0)
+  })
+
+  it('keeps the HEAD branch straight and bends the other branch into it', () => {
+    const commits = [
+      makeCommit('other-tip', ['other-1']),
+      makeCommit('head-tip', ['base'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('other-1', ['base']),
+      makeCommit('base', ['root']),
+      makeCommit('root', []),
+    ]
+    const layout = remapHeadLaneToLeft(computeGraphLayout(commits, 1), 1)
+
+    expect(layout.nodes.map((node) => `${node.sha}@${node.lane}`)).toEqual([
+      'other-tip@1',
+      'head-tip@0',
+      'other-1@1',
+      'base@0',
+      'root@0',
+    ])
+
+    // HEAD's line runs straight down its own lane through the fork.
+    expect(
+      layout.bands[1].some(
+        (edge) => edge.fromLane === 0 && edge.toLane === 0 && edge.kind === 'straight',
+      ),
+    ).toBe(true)
+    expect(
+      layout.bands[2].some(
+        (edge) => edge.fromLane === 0 && edge.toLane === 0 && edge.kind === 'straight',
+      ),
+    ).toBe(true)
+
+    // The other branch curves into HEAD's lane where both share a parent.
+    const converge = layout.bands[2].find((edge) => edge.kind === 'converge')
+    expect(converge).toMatchObject({ fromLane: 1, toLane: 0 })
+  })
+
+  it('leaves layout unchanged when HEAD is already in lane 0', () => {
+    const commits = [
+      makeCommit('head', ['a'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('a', []),
+    ]
+    const base = computeGraphLayout(commits)
+    expect(remapHeadLaneToLeft(base, 0)).toEqual(base)
+  })
+})
+
+describe('resolveWorktreeWipLanes', () => {
+  it('uses the lane right of the branch tip when it is free', () => {
+    const lanes = resolveWorktreeWipLanes({
+      layout: layout({
+        nodes: [
+          { sha: 'tip', row: 0, lane: 0, color: '' },
+          { sha: 'base', row: 1, lane: 0, color: '' },
+        ],
+        bands: [[{ fromLane: 0, toLane: 0, kind: 'straight', color: '' }]],
+      }),
+      anchors: [{ worktreeId: 'wt-1', commitIndex: 0 }],
+    })
+    expect(lanes.get('wt-1')).toBe(1)
+  })
+
+  it('skips a lane occupied by the band above the tip commit', () => {
+    const lanes = resolveWorktreeWipLanes({
+      layout: layout({
+        nodes: [
+          { sha: 'other', row: 0, lane: 1, color: '' },
+          { sha: 'tip', row: 1, lane: 0, color: '' },
+        ],
+        bands: [
+          [
+            { fromLane: 0, toLane: 0, kind: 'straight', color: '' },
+            { fromLane: 1, toLane: 0, kind: 'converge', color: '' },
+          ],
+        ],
+      }),
+      anchors: [{ worktreeId: 'wt-1', commitIndex: 1 }],
+    })
+    expect(lanes.get('wt-1')).toBe(2)
+  })
+
+  it('gives each worktree its own lane, even on the same tip', () => {
+    const lanes = resolveWorktreeWipLanes({
+      layout: layout({
+        nodes: [{ sha: 'tip', row: 0, lane: 0, color: '' }],
+        bands: [[]],
+      }),
+      anchors: [
+        { worktreeId: 'wt-1', commitIndex: 0 },
+        { worktreeId: 'wt-2', commitIndex: 0 },
+      ],
+    })
+    expect(lanes.get('wt-1')).toBe(1)
+    expect(lanes.get('wt-2')).toBe(2)
+  })
+
+  it('skips lanes reserved by another graph extra', () => {
+    const lanes = resolveWorktreeWipLanes({
+      layout: layout({
+        nodes: [{ sha: 'tip', row: 0, lane: 0, color: '' }],
+        bands: [[]],
+      }),
+      anchors: [{ worktreeId: 'wt-1', commitIndex: 0 }],
+      reservedLanes: [1],
+    })
+    expect(lanes.get('wt-1')).toBe(2)
   })
 })
