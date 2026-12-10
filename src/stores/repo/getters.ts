@@ -62,8 +62,8 @@ export const repositoryGetters = {
     })
   },
   /**
-   * The layout the commit graph actually draws: the filtered view plus the
-   * extra lanes inserted for stash boxes (`useCommitGraphOverlay`).
+   * The layout the commit graph actually draws: the filtered view with HEAD's
+   * foreign segment split out and the stash lanes inserted.
    */
   graphDisplayLayout(state: RepositoryState): StashLaneResult {
     // Pinia resolves sibling getters on `this` at runtime, but option getters
@@ -73,7 +73,7 @@ export const repositoryGetters = {
     const indexBySha = buildCommitIndex(view.commits)
 
     // Commits that already show a WIP row: the pending row and dirty linked
-    // worktree tips. A stash anchored there must not share their lane.
+    // worktree tips. A stash anchored at one of them must not share its lane.
     const wipCommits = new Set<number>()
     if (hasPending && view.headIndex >= 0) wipCommits.add(view.headIndex)
     for (const worktree of state.worktrees) {
@@ -88,27 +88,13 @@ export const repositoryGetters = {
 
     const baseLayout = splitForeignHeadLane(view.commits, view.layout, view.headIndex)
 
-    // A stash shares a branch lane only when it sits on that branch's tip. A
-    // child on the same lane means the commit is mid-line; a child moved to
-    // another lane (another branch built on this tip) does not count.
-    const midLineBases = new Set<string>()
-    view.commits.forEach((commit, index) => {
-      const childLane = baseLayout.nodes[index]?.lane
-      if (childLane == null) return
-      for (const parent of commit.parents) {
-        const parentIndex = indexBySha.get(parent)
-        if (parentIndex == null) continue
-        if (baseLayout.nodes[parentIndex]?.lane === childLane) midLineBases.add(parent)
-      }
-    })
-
     return placeStashes({
       layout: baseLayout,
+      commits: view.commits,
       stashes: state.stashes,
       indexBySha,
       headIndex: view.headIndex,
       wipCommits,
-      midLineBases,
     })
   },
   /**

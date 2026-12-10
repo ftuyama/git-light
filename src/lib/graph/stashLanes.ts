@@ -1,18 +1,15 @@
-import { edgeColor, type GraphLayout } from './computeGraphLayout'
-import { laneColor } from '@/lib/utils'
+import type { GraphLayout } from './computeGraphLayout'
+import { remapLayoutLanes } from './remapLayoutLanes'
 
 export interface StashLaneOptions {
   layout: GraphLayout
+  /** Rows the layout was built from, used to detect commits mid-line. */
+  commits: { sha: string; parents: string[] }[]
   stashes: { baseSha: string | null }[]
   indexBySha: Map<string, number>
   headIndex: number
   /** Commits whose branch already shows a WIP row (pending row or another worktree). */
   wipCommits?: Set<number>
-  /**
-   * SHAs that have a child drawn on the same lane. Such a commit is in the
-   * middle of its line, so a stash box there would land between commits.
-   */
-  midLineBases?: Set<string>
 }
 
 export interface StashLaneResult {
@@ -33,97 +30,65 @@ export interface StashLaneResult {
  * branches right instead of a stash box borrowing their column.
  */
 export function placeStashes(options: StashLaneOptions): StashLaneResult {
-  const { layout, stashes, indexBySha, headIndex } = options
+  const { layout, commits, stashes, indexBySha, headIndex } = options
   const wipCommits = options.wipCommits ?? new Set<number>()
-  const midLineBases = options.midLineBases ?? new Set<string>()
   const headLane = layout.nodes[headIndex]?.lane ?? 0
-  let maxLane = Math.max(1, layout.maxLanes, headLane + 1)
-  for (const node of layout.nodes) maxLane = Math.max(maxLane, node.lane + 1)
-  for (const band of layout.bands) {
-    for (const edge of band) {
-      maxLane = Math.max(maxLane, edge.fromLane + 1, edge.toLane + 1)
+
+  // A commit with a child on its own lane sits in the middle of that line, so
+  // a stash box there would land between commits.
+  const midLine = new Set<string>()
+  commits.forEach((commit, index) => {
+    const childLane = layout.nodes[index]?.lane
+    if (childLane == null) return
+    for (const parent of commit.parents) {
+      const parentIndex = indexBySha.get(parent)
+      if (parentIndex != null && layout.nodes[parentIndex]?.lane === childLane) {
+        midLine.add(parent)
+      }
     }
-  }
+  })
 
-  const baseLanes: number[] = []
-  const offsets: number[] = []
-  const nextOffset = new Map<number, number>()
-  const sharedLane = new Set<number>()
-
-  for (const stash of stashes) {
+  const sharedLanes = new Set<number>()
+  /** Next relative slot per base lane; slot 0 (share) is only used once. */
+  const nextSlot = new Map<number, number>()
+  const placements = stashes.map((stash) => {
     const baseSha = stash.baseSha
     const baseIndex = baseSha ? (indexBySha.get(baseSha) ?? -1) : -1
     const baseLane = baseIndex >= 0 ? (layout.nodes[baseIndex]?.lane ?? headLane) : headLane
-    baseLanes.push(baseLane)
     const canShare =
       baseSha != null &&
       baseIndex >= 0 &&
-      // Only the tip of a branch can host the stash: a same-lane child means
-      // the box would sit between commits.
-      !midLineBases.has(baseSha) &&
+      // Only the tip of a branch can host the stash.
+      !midLine.has(baseSha) &&
       // The stash's own base must not already carry a WIP row. A WIP on
       // another branch that merely reuses the column must not block it.
       !wipCommits.has(baseIndex) &&
-      !sharedLane.has(baseLane)
-    if (canShare) {
-      sharedLane.add(baseLane)
-      offsets.push(0)
-      continue
-    }
-    // Relative slots start at 1: the base lane stays the branch/WIP lane.
-    const next = nextOffset.get(baseLane) ?? 1
-    offsets.push(next)
-    nextOffset.set(baseLane, next + 1)
-  }
+      !sharedLanes.has(baseLane)
 
-  // Lanes inserted right after each base lane, to fit every slot.
-  const insertions = new Map<number, number>()
-  offsets.forEach((offset, i) => {
-    if (offset === 0) return
-    const baseLane = baseLanes[i]
-    insertions.set(baseLane, Math.max(insertions.get(baseLane) ?? 0, offset))
+    if (canShare) {
+      sharedLanes.add(baseLane)
+      return { baseLane, slot: 0 }
+    }
+    const slot = nextSlot.get(baseLane) ?? 1
+    nextSlot.set(baseLane, slot + 1)
+    return { baseLane, slot }
   })
 
-  const laneIndex = new Map<number, number>()
-  const slotIndex = new Map<string, number>()
-  let total = 0
+  // Inserted lanes shift the following lanes right: each base lane's slots get
+  // the indexes right after its own, and everything after moves by the count.
+  const maxLane = Math.max(1, layout.maxLanes)
+  const shift = new Map<number, number>()
+  let total = maxLane
+  let inserted = 0
   for (let lane = 0; lane < maxLane; lane++) {
-    laneIndex.set(lane, total)
-    total += 1
-    const extra = insertions.get(lane) ?? 0
-    for (let slot = 1; slot <= extra; slot++) {
-      slotIndex.set(`${lane}:${slot}`, total)
-      total += 1
-    }
+    shift.set(lane, inserted)
+    inserted += (nextSlot.get(lane) ?? 1) - 1
   }
-
-  const mapLane = (lane: number): number => laneIndex.get(lane) ?? lane
-  const stashLanes = baseLanes.map((baseLane, i) =>
-    slotIndex.get(`${baseLane}:${offsets[i]}`) ?? mapLane(baseLane) + offsets[i],
-  )
+  total += inserted
+  const mapLane = (lane: number): number => lane + (shift.get(lane) ?? inserted)
 
   return {
-    layout: {
-      maxLanes: Math.max(1, total),
-      laneState: layout.laneState,
-      nodes: layout.nodes.map((node) => ({
-        ...node,
-        lane: mapLane(node.lane),
-        color: laneColor(mapLane(node.lane)),
-      })),
-      bands: layout.bands.map((band) =>
-        band.map((edge) => {
-          const fromLane = mapLane(edge.fromLane)
-          const toLane = mapLane(edge.toLane)
-          return {
-            ...edge,
-            fromLane,
-            toLane,
-            color: edgeColor(fromLane, toLane, edge.kind),
-          }
-        }),
-      ),
-    },
-    lanes: stashLanes,
+    layout: { ...remapLayoutLanes(layout, mapLane), maxLanes: total },
+    lanes: placements.map(({ baseLane, slot }) => mapLane(baseLane) + slot),
   }
 }

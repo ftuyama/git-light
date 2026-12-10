@@ -11,6 +11,14 @@ function layout(partial: Partial<GraphLayout>): GraphLayout {
   }
 }
 
+/** Commit rows matching a layout, with parent links for mid-line detection. */
+function commitsFrom(
+  graph: GraphLayout,
+  parents: Record<string, string[]> = {},
+): { sha: string; parents: string[] }[] {
+  return graph.nodes.map((node) => ({ sha: node.sha, parents: parents[node.sha] ?? [] }))
+}
+
 /** HEAD on lane 0, a remote branch tip on lane 1. */
 const indexBySha = new Map([
   ['head', 0],
@@ -35,8 +43,10 @@ function twoLaneLayout(): GraphLayout {
 
 describe('placeStashes', () => {
   it('shares the lane of a base branch that has no WIP row', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
@@ -46,8 +56,10 @@ describe('placeStashes', () => {
   })
 
   it('moves a stash out of a lane that already shows a WIP row', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
@@ -58,18 +70,18 @@ describe('placeStashes', () => {
   })
 
   it('ignores a WIP that only reuses the same column on another commit', () => {
-    // `older` shares lane 0 with the tip but is not the stash base; its WIP
-    // must not move the stash out of the tip's lane.
+    const graph = layout({
+      nodes: [
+        { sha: 'head', row: 0, lane: 0, color: '' },
+        { sha: 'older', row: 1, lane: 0, color: '' },
+        { sha: 'origin', row: 2, lane: 1, color: '' },
+      ],
+      bands: [[], [], []],
+      maxLanes: 2,
+    })
     const result = placeStashes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'older', row: 1, lane: 0, color: '' },
-          { sha: 'origin', row: 2, lane: 1, color: '' },
-        ],
-        bands: [[], [], []],
-        maxLanes: 2,
-      }),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'head' }],
       indexBySha: new Map([
         ['head', 0],
@@ -83,8 +95,10 @@ describe('placeStashes', () => {
   })
 
   it('gives extra stashes on the same base their own inserted lane', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'head' }, { baseSha: 'head' }],
       indexBySha,
       headIndex: 0,
@@ -95,8 +109,10 @@ describe('placeStashes', () => {
   })
 
   it('shares the lane of an older branch without a WIP row', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,
@@ -106,16 +122,18 @@ describe('placeStashes', () => {
   })
 
   it('does not share when the stash base is not the branch tip', () => {
+    const graph = layout({
+      nodes: [
+        { sha: 'head', row: 0, lane: 0, color: '' },
+        { sha: 'base', row: 1, lane: 0, color: '' },
+        { sha: 'origin', row: 2, lane: 1, color: '' },
+      ],
+      bands: [[], [], []],
+      maxLanes: 2,
+    })
     const result = placeStashes({
-      layout: layout({
-        nodes: [
-          { sha: 'head', row: 0, lane: 0, color: '' },
-          { sha: 'base', row: 1, lane: 0, color: '' },
-          { sha: 'origin', row: 2, lane: 1, color: '' },
-        ],
-        bands: [[], [], []],
-        maxLanes: 2,
-      }),
+      layout: graph,
+      commits: commitsFrom(graph, { head: ['base'] }),
       stashes: [{ baseSha: 'base' }],
       indexBySha: new Map([
         ['head', 0],
@@ -123,37 +141,38 @@ describe('placeStashes', () => {
         ['origin', 2],
       ]),
       headIndex: 0,
-      midLineBases: new Set(['base']),
     })
     // `head` is a child of `base` on the same lane, so the stash sits mid-line.
     expect(result.lanes).toEqual([1])
   })
 
   it('shares a tip lane even when another branch reuses the column above', () => {
+    const graph = layout({
+      nodes: [
+        { sha: 'other', row: 0, lane: 0, color: '' },
+        { sha: 'tip', row: 1, lane: 0, color: '' },
+      ],
+      bands: [[], []],
+      maxLanes: 1,
+    })
     const result = placeStashes({
-      layout: layout({
-        nodes: [
-          { sha: 'other', row: 0, lane: 0, color: '' },
-          { sha: 'tip', row: 1, lane: 0, color: '' },
-        ],
-        bands: [[], []],
-        maxLanes: 1,
-      }),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'tip' }],
       indexBySha: new Map([
         ['other', 0],
         ['tip', 1],
       ]),
       headIndex: 0,
-      midLineBases: new Set(),
     })
-    // Lane reuse by an unrelated branch does not stop a tip stash sharing.
     expect(result.lanes).toEqual([0])
   })
 
   it('gives floating stashes their own inserted lanes', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: null }, { baseSha: 'missing' }],
       indexBySha,
       headIndex: 0,
@@ -163,8 +182,10 @@ describe('placeStashes', () => {
   })
 
   it('keeps stashes on different branches in their own branch lanes', () => {
+    const graph = twoLaneLayout()
     const result = placeStashes({
-      layout: twoLaneLayout(),
+      layout: graph,
+      commits: commitsFrom(graph),
       stashes: [{ baseSha: 'head' }, { baseSha: 'origin' }],
       indexBySha,
       headIndex: 0,

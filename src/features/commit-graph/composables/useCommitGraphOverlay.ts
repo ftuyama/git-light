@@ -91,7 +91,7 @@ export function useCommitGraphOverlay(options: {
 
   const commitIndexBySha = computed(() => buildCommitIndex(viewCommits.value))
 
-  /** Layout with one inserted lane per stash box, so no stash shares a branch lane. */
+  /** Layout with HEAD's foreign segment split out and the stash lanes inserted. */
   const displayLayout = computed(() => repo.graphDisplayLayout.layout)
   const stashLanes = computed(() => repo.graphDisplayLayout.lanes)
   const stashBoxX = (stashIndex: number): number =>
@@ -99,9 +99,6 @@ export function useCommitGraphOverlay(options: {
   /** Stash boxes take their lane's color so each stash reads as its own line. */
   const stashColor = (stashIndex: number): string =>
     laneColor(stashLanes.value[stashIndex] ?? 0)
-  const stashLaneCount = computed(() =>
-    stashLanes.value.reduce((count, lane) => Math.max(count, lane + 1), 0),
-  )
 
   /**
    * WIP nodes of other worktrees branch off their branch tip into a lane of
@@ -126,12 +123,9 @@ export function useCommitGraphOverlay(options: {
   )
 
   const graphContentWidth = computed(() => {
-    const commitLanes = Math.max(1, displayLayout.value.maxLanes)
-    return (
-      LANE_LEFT_PAD +
-      LANE_RIGHT_PAD +
-      Math.max(commitLanes, stashLaneCount.value, worktreeLaneCount.value) * laneWidth.value
-    )
+    // `maxLanes` already counts the inserted stash lanes.
+    const lanes = Math.max(1, displayLayout.value.maxLanes, worktreeLaneCount.value)
+    return LANE_LEFT_PAD + LANE_RIGHT_PAD + lanes * laneWidth.value
   })
 
   const stashVirtualByStashMap = computed(() => stashVirtualIndexByStash(rows.value))

@@ -427,19 +427,23 @@ function act(kind: Parameters<typeof repo.runAction>[0]['kind']): void {
   void repo.runAction({ kind, target: props.commit.sha })
 }
 
-function checkoutPrimaryBranch(): void {
+/** Double-click target: check out the ref under the pointer, not just the primary chip. */
+function checkoutRef(ref: Ref): void {
   if (selection.branchCreation) return
-  const entry = primaryRef.value
-  if (!entry) return
-  if (entry.ref.type !== 'localBranch' && entry.ref.type !== 'remoteBranch') return
-  const label = refDisplayLabel(entry.ref)
-  const branch = repo.branches.find((b) => b.name === label)
-  if (branch) {
-    if (branch.kind === 'remote') repo.checkoutRemoteBranch(branch)
-    else repo.checkoutBranch(branch.name)
+  if (ref.type === 'tag') {
+    void repo.runAction({ kind: 'checkout-tag', target: refDisplayLabel(ref) })
     return
   }
-  if (entry.ref.type === 'localBranch') repo.checkoutBranch(label)
+  const branch = branchFromRef(ref, repo.branches)
+  if (!branch) return
+  if (branch.kind === 'remote') repo.checkoutRemoteBranch(branch)
+  else repo.checkoutBranch(branch.name)
+}
+
+function checkoutPrimaryBranch(): void {
+  const entry = primaryRef.value
+  if (!entry) return
+  checkoutRef(entry.ref)
 }
 
 function mergeSquash(): void {
@@ -558,20 +562,31 @@ function openOnGithub(): void {
               >
                 +{{ hiddenCount }}
               </span>
+              <!-- The wrapper starts right under the chip so the pointer never
+                   crosses an un-hovered gap on its way to the list. -->
               <div
                 v-if="hiddenCount"
-                class="animate-pop absolute top-full left-0 z-50 mt-1 hidden min-w-max flex-col items-start gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] p-1 shadow-xl shadow-black/50 group-hover/extra:flex"
+                class="animate-pop absolute top-full left-0 z-50 hidden w-max group-hover/extra:block"
               >
-                <BranchRefChip
-                  v-for="(entry, i) in hiddenRefs"
-                  :key="i"
-                  :ref-data="entry.ref"
-                  :color="chipColor"
-                  :commit-sha="commit.sha"
-                  :has-local="entry.hasLocal"
-                  :has-remote="entry.hasRemote"
-                  :remote-name="entry.remoteName"
-                />
+                <div
+                  class="mt-1 flex min-w-max flex-col items-start gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] p-1 shadow-xl shadow-black/50"
+                >
+                  <div
+                    v-for="(entry, i) in hiddenRefs"
+                    :key="i"
+                    class="w-fit min-w-0 max-w-full"
+                    @dblclick.stop="checkoutRef(entry.ref)"
+                  >
+                    <BranchRefChip
+                      :ref-data="entry.ref"
+                      :color="chipColor"
+                      :commit-sha="commit.sha"
+                      :has-local="entry.hasLocal"
+                      :has-remote="entry.hasRemote"
+                      :remote-name="entry.remoteName"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
             <div class="relative h-[2px] min-w-0 flex-1">
