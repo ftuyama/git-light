@@ -37,6 +37,22 @@ describe('scopesForAction', () => {
     expect(scopesForAction('revert-abort')).toEqual(['commits', 'branches', 'status'])
   })
 
+  it('refreshes worktrees for checkouts so holders stay current', () => {
+    expect(scopesForAction('checkout')).toEqual(['commits', 'branches', 'status', 'worktrees'])
+    expect(scopesForAction('checkout-commit')).toEqual([
+      'commits',
+      'branches',
+      'status',
+      'worktrees',
+    ])
+    expect(scopesForAction('checkout-tag')).toEqual([
+      'commits',
+      'branches',
+      'status',
+      'worktrees',
+    ])
+  })
+
   it('refreshes remote-related scopes for fetch and push', () => {
     expect(scopesForAction('fetch')).toEqual(['branches', 'commits', 'status'])
     expect(scopesForAction('push')).toEqual(['branches', 'commits', 'status'])

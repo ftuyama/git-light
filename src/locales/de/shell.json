@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "{count} Branch löschen | {count} Branches löschen",
     "deleteBranchesMessage": "{count} Branch löschen? Dies kann nicht rückgängig gemacht werden. | {count} Branches löschen? Dies kann nicht rückgängig gemacht werden.",
     "deleteBranchesFolderMessage": "{count} Branch im Ordner \"{folder}\" löschen? Dies kann nicht rückgängig gemacht werden. | {count} Branches im Ordner \"{folder}\" löschen? Dies kann nicht rückgängig gemacht werden.",
+    "checkoutFailedTitle": "Checkout fehlgeschlagen",
+    "checkoutFailedMessage": "{count} Konflikt verhindert den Checkout.\nCommitten, stashen oder verwerfen Sie Ihre Änderungen zuerst. | {count} Konflikte verhindern den Checkout.\nCommitten, stashen oder verwerfen Sie Ihre Änderungen zuerst.",
     "setUpstreamTitle": "Upstream festlegen",
     "setUpstreamMessage": "Upstream für {name}",
     "mergeTitle": "Branch mergen",

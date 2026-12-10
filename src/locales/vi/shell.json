@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Xóa {count} nhánh",
     "deleteBranchesMessage": "Xóa {count} nhánh? Không thể hoàn tác.",
     "deleteBranchesFolderMessage": "Xóa {count} nhánh trong thư mục \"{folder}\"? Không thể hoàn tác.",
+    "checkoutFailedTitle": "Checkout thất bại",
+    "checkoutFailedMessage": "{count} xung đột khiến không thể checkout.\nHãy commit, stash hoặc hủy các thay đổi trước.",
     "setUpstreamTitle": "Đặt upstream",
     "setUpstreamMessage": "Upstream cho {name}",
     "mergeTitle": "Merge nhánh",

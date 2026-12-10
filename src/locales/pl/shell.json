@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Usuń {count} gałąź | Usuń {count} gałęzie | Usuń {count} gałęzi",
     "deleteBranchesMessage": "Usunąć {count} gałąź? Tej operacji nie można cofnąć. | Usunąć {count} gałęzie? Tej operacji nie można cofnąć. | Usunąć {count} gałęzi? Tej operacji nie można cofnąć.",
     "deleteBranchesFolderMessage": "Usunąć {count} gałąź w folderze \"{folder}\"? Tej operacji nie można cofnąć. | Usunąć {count} gałęzie w folderze \"{folder}\"? Tej operacji nie można cofnąć. | Usunąć {count} gałęzi w folderze \"{folder}\"? Tej operacji nie można cofnąć.",
+    "checkoutFailedTitle": "Przełączenie nie powiodło się",
+    "checkoutFailedMessage": "{count} konflikt uniemożliwia przełączenie.\nNajpierw zatwierdź, schowaj do stash lub odrzuć zmiany. | {count} konflikty uniemożliwiają przełączenie.\nNajpierw zatwierdź, schowaj do stash lub odrzuć zmiany. | {count} konfliktów uniemożliwia przełączenie.\nNajpierw zatwierdź, schowaj do stash lub odrzuć zmiany.",
     "setUpstreamTitle": "Ustaw upstream",
     "setUpstreamMessage": "Upstream dla {name}",
     "mergeTitle": "Scal gałąź",

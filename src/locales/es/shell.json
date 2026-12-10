@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Eliminar {count} rama | Eliminar {count} ramas",
     "deleteBranchesMessage": "¿Eliminar {count} rama? Esta acción no se puede deshacer. | ¿Eliminar {count} ramas? Esta acción no se puede deshacer.",
     "deleteBranchesFolderMessage": "¿Eliminar {count} rama de la carpeta \"{folder}\"? Esta acción no se puede deshacer. | ¿Eliminar {count} ramas de la carpeta \"{folder}\"? Esta acción no se puede deshacer.",
+    "checkoutFailedTitle": "Error al cambiar de rama",
+    "checkoutFailedMessage": "{count} conflicto impide el cambio de rama.\nConfirma, guarda en stash o descarta tus cambios primero. | {count} conflictos impiden el cambio de rama.\nConfirma, guarda en stash o descarta tus cambios primero.",
     "setUpstreamTitle": "Establecer upstream",
     "setUpstreamMessage": "Upstream de {name}",
     "mergeTitle": "Fusionar rama",

@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Hapus {count} branch",
     "deleteBranchesMessage": "Hapus {count} branch? Tindakan ini tidak dapat dibatalkan.",
     "deleteBranchesFolderMessage": "Hapus {count} branch di folder \"{folder}\"? Tindakan ini tidak dapat dibatalkan.",
+    "checkoutFailedTitle": "Checkout gagal",
+    "checkoutFailedMessage": "{count} konflik menghalangi checkout.\nCommit, stash, atau buang perubahan Anda terlebih dahulu.",
     "setUpstreamTitle": "Atur Upstream",
     "setUpstreamMessage": "Upstream untuk {name}",
     "mergeTitle": "Merge Branch",

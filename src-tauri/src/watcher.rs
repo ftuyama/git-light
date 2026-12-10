@@ -99,6 +99,11 @@ pub fn scopes_for_path(repo_path: &str, file_path: &str) -> Vec<String> {
         if git_parts.contains(&"stash") {
             values.push("stashes");
         }
+        // `.git/worktrees/<name>/HEAD` also changes which branch that worktree
+        // has checked out, so the worktree list is stale without this scope.
+        if git_parts.contains(&"worktrees") {
+            values.push("worktrees");
+        }
         return scopes(&values);
     }
 
@@ -400,7 +405,8 @@ mod tests {
             vec![
                 "commits".to_string(),
                 "branches".to_string(),
-                "status".to_string()
+                "status".to_string(),
+                "worktrees".to_string()
             ]
         );
         assert_eq!(

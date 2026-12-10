@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "{count}件のブランチを削除",
     "deleteBranchesMessage": "{count}件のブランチを削除しますか？この操作は元に戻せません。",
     "deleteBranchesFolderMessage": "フォルダ「{folder}」内の{count}件のブランチを削除しますか？この操作は元に戻せません。",
+    "checkoutFailedTitle": "チェックアウトに失敗しました",
+    "checkoutFailedMessage": "{count}件の競合によりチェックアウトできません。\n先に変更をコミット、スタッシュ、または破棄してください。",
     "setUpstreamTitle": "上流を設定",
     "setUpstreamMessage": "{name}の上流",
     "mergeTitle": "ブランチをマージ",

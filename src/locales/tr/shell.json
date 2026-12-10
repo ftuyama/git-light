@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "{count} dalı sil",
     "deleteBranchesMessage": "{count} dal silinsin mi? Bu işlem geri alınamaz.",
     "deleteBranchesFolderMessage": "\"{folder}\" klasöründeki {count} dal silinsin mi? Bu işlem geri alınamaz.",
+    "checkoutFailedTitle": "Checkout başarısız",
+    "checkoutFailedMessage": "{count} çakışma checkout'u engelliyor.\nÖnce değişikliklerinizi commit'leyin, stash'leyin veya atın.",
     "setUpstreamTitle": "Upstream Ayarla",
     "setUpstreamMessage": "{name} için upstream",
     "mergeTitle": "Dal Birleştir",

@@ -45,6 +45,11 @@ export function isAutoFetchInFlight(): boolean {
   return autoFetchInFlight
 }
 
+/** True for the git checkout actions, which can be blocked by local changes. */
+function isCheckoutAction(kind: GitAction['kind']): boolean {
+  return kind === 'checkout' || kind === 'checkout-commit' || kind === 'checkout-tag'
+}
+
 /** Resolve a repo-relative path for filesystem/shell APIs, rejecting traversal. */
 function resolveRepoPath(root: string, target: string): string | null {
   const full = target.startsWith('/') ? target : `${root}/${target}`
@@ -77,6 +82,7 @@ type GitActionsStore = RepositoryState & {
   stopAutoFetch(): void
   runAutoFetch(): Promise<void>
   checkoutBranchForIntegrate(branch: Branch): Promise<boolean>
+  checkoutAtHost(name: string, remote?: string): Promise<boolean>
   removeWorktreeAndDeleteBranch(worktreePath: string, branchName: string): Promise<void>
   beginCreateBranch(options?: { startPoint?: string; sha?: string }): void
   submitBranchCreation(name: string): Promise<void>
@@ -163,6 +169,8 @@ export const gitActions = {
     }
 
     const toast = useToastStore()
+    // A new action supersedes a previous failure notice.
+    toast.dismissAlert()
     const switchingBranch = isBranchSwitchAction(action.kind)
     // Git emits HEAD/index events while the action runs; pause watcher-driven
     // refreshes for the whole action and let the post-action refresh below
@@ -195,9 +203,23 @@ export const gitActions = {
       }
     })()
 
-    const hint = !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
-    const toastMessage = hint ? `${result.message} — ${hint}` : result.message
-    toast.push(toastMessage, result.ok ? 'success' : 'error')
+    const blockingFiles =
+      !result.ok && result.errorCode === 'DirtyWorktree' && isCheckoutAction(action.kind)
+        ? (result.files ?? [])
+        : []
+    if (!result.ok && blockingFiles.length > 0) {
+      toast.showAlert({
+        title: translate('shell.prompts.checkoutFailedTitle'),
+        message: translate('shell.prompts.checkoutFailedMessage', {
+          count: blockingFiles.length,
+        }),
+      })
+    } else {
+      const hint =
+        !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
+      const toastMessage = hint ? `${result.message} — ${hint}` : result.message
+      toast.push(toastMessage, result.ok ? 'success' : 'error')
+    }
     useGitOutputStore().log(startPath, action, result)
     // A switch while the action ran means the result belongs to the outgoing
     // repository: leave the tab on screen untouched.
@@ -475,17 +497,27 @@ export const gitActions = {
   },
 
   async checkoutBranchForIntegrate(this: GitActionsStore, branch: Branch): Promise<boolean> {
-    if (branch.kind === 'remote') {
-      const localName = branch.name.includes('/')
-        ? branch.name.split('/').slice(1).join('/')
-        : branch.name
-      return this.runAction({
-        kind: 'checkout',
-        target: localName,
-        meta: { remote: branch.remote },
-      })
-    }
-    return this.runAction({ kind: 'checkout', target: branch.name })
+    return this.checkoutAtHost(branch.name, branch.kind === 'remote' ? branch.remote : undefined)
+  },
+
+  /**
+   * Checks `name` out in the checkout the user is looking at. Git refuses to
+   * check a branch out twice, so when another worktree already holds it, take
+   * the user there instead of failing the checkout.
+   */
+  async checkoutAtHost(
+    this: GitActionsStore,
+    name: string,
+    remote?: string,
+  ): Promise<boolean> {
+    if (name === this.repository?.currentBranch) return true
+    const holder = findWorktreeForBranch(this.worktrees, name, this.repository?.path)
+    if (holder) return this.switchRepository(holder.path)
+    return this.runAction({
+      kind: 'checkout',
+      target: name,
+      ...(remote ? { meta: { remote } } : {}),
+    })
   },
 
   async cherryPickCommit(this: GitActionsStore, sha?: string): Promise<void> {
@@ -723,23 +755,10 @@ export const gitActions = {
   },
 
   checkoutBranch(this: GitActionsStore, name: string): void {
-    // Git refuses to check a branch out twice. When a worktree already holds
-    // it, take the user there instead of failing the checkout.
-    const worktree = findWorktreeForBranch(this.worktrees, name, this.repository?.path)
-    if (worktree) {
-      void this.switchRepository(worktree.path)
-      return
-    }
-    void this.runAction({ kind: 'checkout', target: name })
+    void this.checkoutAtHost(name)
   },
 
   checkoutRemoteBranch(this: GitActionsStore, branch: Branch): void {
-    const localName = branch.name.includes('/') ? branch.name.split('/').slice(1).join('/') : branch.name
-    const worktree = findWorktreeForBranch(this.worktrees, localName, this.repository?.path)
-    if (worktree) {
-      void this.switchRepository(worktree.path)
-      return
-    }
-    void this.runAction({ kind: 'checkout', target: localName, meta: { remote: branch.remote } })
+    void this.checkoutAtHost(branch.name, branch.remote)
   },
 }

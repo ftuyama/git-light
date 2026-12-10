@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "{count} ब्रांच हटाएँ | {count} ब्रांच हटाएँ",
     "deleteBranchesMessage": "{count} ब्रांच हटाएँ? इसे पूर्ववत नहीं किया जा सकता। | {count} ब्रांच हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
     "deleteBranchesFolderMessage": "फ़ोल्डर \"{folder}\" में {count} ब्रांच हटाएँ? इसे पूर्ववत नहीं किया जा सकता। | फ़ोल्डर \"{folder}\" में {count} ब्रांच हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+    "checkoutFailedTitle": "चेकआउट विफल",
+    "checkoutFailedMessage": "{count} विरोध चेकआउट को रोकता है।\nपहले अपने बदलाव कमिट, स्टैश या त्यागें। | {count} विरोध चेकआउट को रोकते हैं।\nपहले अपने बदलाव कमिट, स्टैश या त्यागें।",
     "setUpstreamTitle": "अपस्ट्रीम सेट करें",
     "setUpstreamMessage": "{name} के लिए अपस्ट्रीम",
     "mergeTitle": "ब्रांच मर्ज करें",

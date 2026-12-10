@@ -15,6 +15,8 @@ const props = defineProps<{
   stash: Stash
   color: string
   graphWidth: number
+  nodeX: number
+  nodeSize: number
   rowHeight: number
   selected: boolean
   fillColumn: CommitColumnWidthKey
@@ -71,6 +73,21 @@ const anchorTitle = computed(() => {
   return t('graph.stashRow.title', { base })
 })
 
+/**
+ * Band from the dotted stash box to the message bar, matching the commit rows.
+ * It starts at the box's left edge so it passes fully behind the box, which the
+ * graph overlay renders above the row.
+ */
+const nodeToBarConnectorStyle = computed((): Record<string, string> => {
+  const leftEdge = props.nodeX - props.nodeSize / 2
+  const width = Math.max(0, props.graphWidth - leftEdge)
+  return {
+    backgroundColor: props.color,
+    left: `${leftEdge}px`,
+    width: `${width}px`,
+  }
+})
+
 const menu = computed<MenuItem[]>(() => [
   {
     label: t('graph.stashMenu.apply'),
@@ -111,7 +128,13 @@ const menu = computed<MenuItem[]>(() => [
         class="relative z-0 flex shrink-0 items-center"
         :style="{ width: `${graphWidth}px`, height: `${rowHeight}px` }"
         aria-hidden="true"
-      />
+      >
+        <div
+          class="pointer-events-none absolute top-1.5 bottom-1.5"
+          :class="selected ? 'opacity-30' : 'opacity-8'"
+          :style="nodeToBarConnectorStyle"
+        />
+      </div>
 
       <div
         class="relative flex h-full items-center gap-2 px-2"

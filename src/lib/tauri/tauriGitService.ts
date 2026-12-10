@@ -39,7 +39,13 @@ function envelopeToResult(envelope: ActionEnvelope): ActionResult {
   if (envelope.error) {
     const err = envelope.error
     const detail = err.detail ? `: ${err.detail}` : ''
-    return { ok: false, message: `${err.message}${detail}`, errorCode: err.code, commands: envelope.commands }
+    return {
+      ok: false,
+      message: `${err.message}${detail}`,
+      errorCode: err.code,
+      files: err.files,
+      commands: envelope.commands,
+    }
   }
   return { ok: envelope.ok, message: envelope.message, commands: envelope.commands }
 }

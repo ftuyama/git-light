@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Excluir {count} branch | Excluir {count} branches",
     "deleteBranchesMessage": "Excluir {count} branch? Isso não pode ser desfeito. | Excluir {count} branches? Isso não pode ser desfeito.",
     "deleteBranchesFolderMessage": "Excluir {count} branch na pasta \"{folder}\"? Isso não pode ser desfeito. | Excluir {count} branches na pasta \"{folder}\"? Isso não pode ser desfeito.",
+    "checkoutFailedTitle": "Falha no checkout",
+    "checkoutFailedMessage": "{count} conflito impede o checkout.\nFaça commit, stash ou descarte suas alterações primeiro. | {count} conflitos impedem o checkout.\nFaça commit, stash ou descarte suas alterações primeiro.",
     "setUpstreamTitle": "Definir upstream",
     "setUpstreamMessage": "Upstream de {name}",
     "mergeTitle": "Fazer merge",

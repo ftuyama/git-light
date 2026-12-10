@@ -473,6 +473,7 @@ export function useCommitGraphOverlay(options: {
     layout: displayLayout,
     laneX: nodeX,
     stashColor,
+    stashBoxX,
     worktreeWipLane,
   }
 }

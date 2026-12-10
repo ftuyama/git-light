@@ -113,5 +113,7 @@ export interface ActionResult {
   ok: boolean
   message: string
   errorCode?: import('./errors').GitErrorCode
+  /** Paths git named in the failure, e.g. files blocking a checkout. */
+  files?: string[]
   commands?: import('./models').ExecutedGitCommand[]
 }

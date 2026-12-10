@@ -68,7 +68,12 @@ pub fn classify_git_error(stderr: &str, exit_code: Option<i32>) -> GitError {
         || lower.contains("your local changes")
         || lower.contains("please commit your changes or stash")
     {
-        return make("DirtyWorktree");
+        let mut err = make("DirtyWorktree");
+        let files = extract_overwrite_files(text);
+        if !files.is_empty() {
+            err.files = Some(files);
+        }
+        return err;
     }
     if lower.contains("not a git repository") {
         return make("NotARepository");
@@ -92,6 +97,29 @@ fn extract_conflict_files(text: &str) -> Vec<String> {
             }
         } else if let Some(rest) = line.strip_prefix("Auto-merging ") {
             files.push(rest.trim().to_string());
+        }
+    }
+    files
+}
+
+/// Paths git lists after "... would be overwritten by checkout:" or
+/// "... would be overwritten by merge:". They are indented one level; the
+/// block ends at the first line that is not.
+fn extract_overwrite_files(text: &str) -> Vec<String> {
+    let mut files = Vec::new();
+    let mut collecting = false;
+    for line in text.lines() {
+        if !collecting {
+            collecting = line.contains("would be overwritten by");
+            continue;
+        }
+        if line.starts_with('\t') || line.starts_with("  ") {
+            let path = line.trim();
+            if !path.is_empty() {
+                files.push(path.to_string());
+            }
+        } else {
+            collecting = false;
         }
     }
     files
@@ -2808,6 +2836,26 @@ mod tests {
         assert_eq!(
             classify_git_error("nothing to commit, working tree clean", Some(1)).code,
             "NothingToCommit"
+        );
+    }
+
+    #[test]
+    fn dirty_checkout_lists_the_conflicting_paths() {
+        let err = classify_git_error(
+            "error: Your local changes to the following files would be overwritten by checkout:\n\
+             \t.claude/commands/a.md\n\
+             \t.claude/commands/b.md\n\
+             Please commit your changes or stash them before you switch branches.\n\
+             Aborting",
+            Some(1),
+        );
+        assert_eq!(err.code, "DirtyWorktree");
+        assert_eq!(
+            err.files.unwrap(),
+            vec![
+                ".claude/commands/a.md".to_string(),
+                ".claude/commands/b.md".to_string()
+            ]
         );
     }
 

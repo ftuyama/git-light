@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "删除 {count} 个分支",
     "deleteBranchesMessage": "删除 {count} 个分支？此操作无法撤销。",
     "deleteBranchesFolderMessage": "删除文件夹「{folder}」中的 {count} 个分支？此操作无法撤销。",
+    "checkoutFailedTitle": "检出失败",
+    "checkoutFailedMessage": "{count} 个冲突导致无法检出。\n请先提交、暂存或丢弃你的更改。",
     "setUpstreamTitle": "设置上游",
     "setUpstreamMessage": "{name} 的上游",
     "mergeTitle": "合并分支",

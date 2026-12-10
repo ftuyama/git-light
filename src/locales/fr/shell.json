@@ -170,6 +170,8 @@
     "deleteBranchesTitle": "Supprimer {count} branche | Supprimer {count} branches",
     "deleteBranchesMessage": "Supprimer {count} branche ? Cette action est irréversible. | Supprimer {count} branches ? Cette action est irréversible.",
     "deleteBranchesFolderMessage": "Supprimer {count} branche dans le dossier « {folder} » ? Cette action est irréversible. | Supprimer {count} branches dans le dossier « {folder} » ? Cette action est irréversible.",
+    "checkoutFailedTitle": "Échec du checkout",
+    "checkoutFailedMessage": "{count} conflit empêche le changement de branche.\nCommitez, stashez ou abandonnez vos modifications d'abord. | {count} conflits empêchent le changement de branche.\nCommitez, stashez ou abandonnez vos modifications d'abord.",
     "setUpstreamTitle": "Définir l’upstream",
     "setUpstreamMessage": "Upstream de {name}",
     "mergeTitle": "Fusionner une branche",

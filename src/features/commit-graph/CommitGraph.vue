@@ -145,6 +145,7 @@ const {
   layout: viewLayout,
   laneX,
   stashColor,
+  stashBoxX,
   worktreeWipLane,
 } = useCommitGraphOverlay({
     virtualItems,
@@ -605,6 +606,8 @@ function openWorktreeWip(virtualIndex: number): void {
               :stash="repo.stashes[resolveStashIndex(item.index)!]"
               :color="stashColor(resolveStashIndex(item.index)!)"
               :graph-width="graphColumnWidth"
+              :node-x="stashBoxX(resolveStashIndex(item.index)!)"
+              :node-size="stashBoxSize"
               :row-height="rowHeight"
               :fill-column="fillColumn"
               :selected="
