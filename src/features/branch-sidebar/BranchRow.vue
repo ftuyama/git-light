@@ -82,7 +82,9 @@ function onDrop(event: DragEvent): void {
   branchDrag.pendingIntegrate = { source, target: props.branch }
 }
 
-const dotColor = computed(() => branchColor(props.branch.name))
+const dotColor = computed(
+  () => repo.branchColors.get(props.branch.id) ?? branchColor(props.branch.name),
+)
 const indent = computed(() => `${(props.depth ?? 0) * 14 + 24}px`)
 const isRemote = computed(() => props.branch.kind === 'remote')
 const remoteProvider = computed(() =>
@@ -193,7 +195,7 @@ const menu = computed(() =>
         <span v-if="branch.behind" class="flex items-center"><ArrowDown :size="10" />{{ compactCount(branch.behind) }}</span>
       </span>
 
-      <DropdownMenu :items="menu" align="end" side="bottom">
+      <DropdownMenu :items="menu" align="start" side="right">
         <button
           type="button"
           draggable="false"

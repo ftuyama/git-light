@@ -11,6 +11,7 @@ import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
 import StatusBar from '@/features/status-bar/StatusBar.vue'
 import SidebarRail from '@/features/layout/SidebarRail.vue'
 import ToastViewport from '@/features/layout/ToastViewport.vue'
+import AlertBar from '@/features/layout/AlertBar.vue'
 import StartupView from '@/features/startup/StartupView.vue'
 import RestoreSplash from '@/features/startup/RestoreSplash.vue'
 import RepoLoadingSkeleton from '@/features/layout/RepoLoadingSkeleton.vue'
@@ -307,6 +308,7 @@ useKeyboardShortcuts(dynamicShortcuts)
       <GitOutputDrawer />
       <StatusBar />
     </div>
+    <AlertBar />
     <ToastViewport />
     <PromptHost />
     <CommandPalette />

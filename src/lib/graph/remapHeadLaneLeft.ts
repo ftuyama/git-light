@@ -1,5 +1,5 @@
-import { edgeColor, type GraphLayout } from './computeGraphLayout'
-import { laneColor } from '@/lib/utils'
+import type { GraphLayout } from './computeGraphLayout'
+import { remapLayoutLanes } from './remapLayoutLanes'
 
 /** Moves the HEAD commit's lane to column 0, preserving other lanes' relative order. */
 export function remapHeadLaneToLeft(
@@ -13,8 +13,6 @@ export function remapHeadLaneToLeft(
   const laneOrder = [...new Set(layout.nodes.map((node) => node.lane))].sort((a, b) => a - b)
   const reordered = [headLane, ...laneOrder.filter((lane) => lane !== headLane)]
   const remapLane = new Map(reordered.map((lane, index) => [lane, index]))
-  const mapLane = (lane: number): number => remapLane.get(lane) ?? lane
-
   const laneState = layout.laneState
     ? {
         lanes: reordered.flatMap((lane) => {
@@ -25,24 +23,7 @@ export function remapHeadLaneToLeft(
     : layout.laneState
 
   return {
-    maxLanes: layout.maxLanes,
+    ...remapLayoutLanes(layout, (lane) => remapLane.get(lane) ?? lane),
     laneState,
-    nodes: layout.nodes.map((node) => ({
-      ...node,
-      lane: mapLane(node.lane),
-      color: laneColor(mapLane(node.lane)),
-    })),
-    bands: layout.bands.map((band) =>
-      band.map((edge) => {
-        const fromLane = mapLane(edge.fromLane)
-        const toLane = mapLane(edge.toLane)
-        return {
-          ...edge,
-          fromLane,
-          toLane,
-          color: edgeColor(fromLane, toLane, edge.kind),
-        }
-      }),
-    ),
   }
 }

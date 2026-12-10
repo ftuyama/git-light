@@ -52,6 +52,7 @@ defineExpose({
 const visibleSectionKeys = computed(() =>
   SECTION_KEYS.filter((key) => {
     if (!ui.isSectionVisible(key)) return false
+    if (totalSectionCount(key) === 0) return false
     if (key === 'favorites' && normalizedQuery.value) return false
     if (!ui.isAdvanced && ADVANCED_SECTION_KEYS.includes(key as (typeof ADVANCED_SECTION_KEYS)[number])) {
       return false

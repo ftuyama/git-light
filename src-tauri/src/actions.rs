@@ -68,7 +68,12 @@ pub fn classify_git_error(stderr: &str, exit_code: Option<i32>) -> GitError {
         || lower.contains("your local changes")
         || lower.contains("please commit your changes or stash")
     {
-        return make("DirtyWorktree");
+        let mut err = make("DirtyWorktree");
+        let files = extract_overwrite_files(text);
+        if !files.is_empty() {
+            err.files = Some(files);
+        }
+        return err;
     }
     if lower.contains("not a git repository") {
         return make("NotARepository");
@@ -92,6 +97,29 @@ fn extract_conflict_files(text: &str) -> Vec<String> {
             }
         } else if let Some(rest) = line.strip_prefix("Auto-merging ") {
             files.push(rest.trim().to_string());
+        }
+    }
+    files
+}
+
+/// Paths git lists after "... would be overwritten by checkout:" or
+/// "... would be overwritten by merge:". They are indented one level; the
+/// block ends at the first line that is not.
+fn extract_overwrite_files(text: &str) -> Vec<String> {
+    let mut files = Vec::new();
+    let mut collecting = false;
+    for line in text.lines() {
+        if !collecting {
+            collecting = line.contains("would be overwritten by");
+            continue;
+        }
+        if line.starts_with('\t') || line.starts_with("  ") {
+            let path = line.trim();
+            if !path.is_empty() {
+                files.push(path.to_string());
+            }
+        } else {
+            collecting = false;
         }
     }
     files
@@ -381,6 +409,8 @@ pub struct Checkpoint {
     pub reset_mode: Option<String>,
     /// Tree of the working tree captured for `Stash` entries.
     pub worktree_tree_sha: Option<String>,
+    /// Tree of the untracked files a stash stored in its third parent.
+    pub untracked_tree_sha: Option<String>,
     pub capture: JournalCapture,
 }
 
@@ -473,6 +503,7 @@ impl Journal {
             index_tree_sha,
             reset_mode: None,
             worktree_tree_sha,
+            untracked_tree_sha: None,
             capture: capture.clone(),
         })
     }
@@ -587,6 +618,59 @@ async fn capture_worktree_tree(cwd: &Path) -> Option<String> {
     tree
 }
 
+/// Number of entries in the stash reflog. `git stash push` appends one, so
+/// comparing before and after tells whether the action created a stash.
+async fn stash_reflog_count(cwd: &Path) -> usize {
+    let (ok, out) = probe(
+        cwd,
+        &["rev-list", "--walk-reflogs", "--count", "refs/stash"],
+    )
+    .await;
+    if !ok {
+        return 0;
+    }
+    out.trim().parse().unwrap_or(0)
+}
+
+async fn tree_of_rev(cwd: &Path, rev: &str) -> Option<String> {
+    let (ok, out) = probe(cwd, &["rev-parse", &format!("{rev}^{{tree}}")]).await;
+    let tree = out.trim();
+    (ok && !tree.is_empty()).then(|| tree.to_string())
+}
+
+/// Builds the undo checkpoint from the stash commit `git stash push` just
+/// created. That commit already stores the pre-stash index and working tree
+/// (plus untracked files in its third parent), so the action does not need to
+/// scan the whole working tree beforehand.
+async fn checkpoint_from_stash(cwd: &Path) -> Result<Checkpoint, GitError> {
+    let (ok, sha_out) = probe(cwd, &["rev-parse", "--verify", "stash@{0}"]).await;
+    let sha = sha_out.trim().to_string();
+    if !ok || sha.is_empty() {
+        return Err(GitError::unknown(
+            "Could not read the new stash.".to_string(),
+        ));
+    }
+    let head_sha = current_head(cwd).await?;
+    let (_, branch_out) = probe(cwd, &["rev-parse", "--abbrev-ref", "HEAD"]).await;
+    let branch = {
+        let b = branch_out.trim().to_string();
+        if b.is_empty() {
+            "HEAD".to_string()
+        } else {
+            b
+        }
+    };
+    Ok(Checkpoint {
+        head_sha,
+        branch,
+        index_tree_sha: tree_of_rev(cwd, &format!("{sha}^2")).await,
+        reset_mode: None,
+        worktree_tree_sha: tree_of_rev(cwd, &sha).await,
+        untracked_tree_sha: tree_of_rev(cwd, &format!("{sha}^3")).await,
+        capture: JournalCapture::Stash,
+    })
+}
+
 async fn current_head(cwd: &Path) -> Result<String, GitError> {
     let (ok, stdout) = probe(cwd, &["rev-parse", "HEAD"]).await;
     if !ok {
@@ -695,9 +779,19 @@ async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
         )
         .await?;
     }
-    let Some(tree) = &entry.worktree_tree_sha else {
-        return Ok(());
-    };
+    // Untracked files live in a separate tree, so they need their own pass.
+    if let Some(tree) = &entry.worktree_tree_sha {
+        checkout_tree_into_worktree(cwd, tree).await?;
+    }
+    if let Some(tree) = &entry.untracked_tree_sha {
+        checkout_tree_into_worktree(cwd, tree).await?;
+    }
+    Ok(())
+}
+
+/// Materializes `tree` into the working tree through a throwaway index, so the
+/// real index is untouched.
+async fn checkout_tree_into_worktree(cwd: &Path, tree: &str) -> Result<(), GitError> {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos())
@@ -709,7 +803,7 @@ async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     )];
     let read = run_git(
         cwd,
-        vec!["read-tree".into(), tree.clone()],
+        vec!["read-tree".into(), tree.to_string()],
         RunOptions {
             extra_env: env.clone(),
             ..RunOptions::default()
@@ -736,6 +830,36 @@ async fn restore_stash(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     let _ = tokio::fs::remove_file(&tmp).await;
     let _ = tokio::fs::remove_file(format!("{}.lock", tmp.to_string_lossy())).await;
     result
+}
+
+/// `git stash` refuses an index holding intent-to-add entries ("Entry '…' not
+/// uptodate. Cannot merge."). Older diff views added one for every untracked
+/// file they showed, so drop any leftovers before stashing.
+async fn clear_intent_to_add(cwd: &Path) {
+    let (ok, status) = probe(
+        cwd,
+        &["status", "--porcelain=v1", "-z", "--untracked-files=no"],
+    )
+    .await;
+    if !ok {
+        return;
+    }
+    // " A" (no index change, worktree addition) is only produced by an
+    // intent-to-add entry; a real staged addition reads "A ".
+    let paths: Vec<&str> = status
+        .split('\0')
+        .filter(|entry| {
+            let bytes = entry.as_bytes();
+            bytes.len() > 3 && bytes[0] == b' ' && bytes[1] == b'A'
+        })
+        .map(|entry| &entry[3..])
+        .collect();
+    if paths.is_empty() {
+        return;
+    }
+    let mut args = vec!["update-index", "--force-remove", "--"];
+    args.extend(paths);
+    let _ = probe(cwd, &args).await;
 }
 
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
@@ -1297,10 +1421,19 @@ pub async fn execute_action(
             .get("squash")
             .and_then(|v| v.as_bool())
             .unwrap_or(false);
-    let capture_kind = if squash_merge {
+    // `git stash push` records the pre-stash index and working tree in the
+    // stash commit itself, so capturing them up front would scan the working
+    // tree twice. Rebuild the checkpoint from that commit after it succeeds.
+    let derives_from_stash = kind == "stash";
+    let capture_kind = if squash_merge || derives_from_stash {
         None
     } else {
         journal_capture_for(kind)
+    };
+    let stash_count_before = if derives_from_stash {
+        Some(stash_reflog_count(cwd).await)
+    } else {
+        None
     };
     let mut checkpoint = None;
     if let Some(cap) = capture_kind {
@@ -1349,6 +1482,16 @@ pub async fn execute_action(
 
     match result {
         Ok(message) => {
+            let checkpoint = match stash_count_before {
+                Some(before) => {
+                    if stash_reflog_count(cwd).await > before {
+                        checkpoint_from_stash(cwd).await.ok()
+                    } else {
+                        None
+                    }
+                }
+                None => checkpoint,
+            };
             if let Some(cp) = checkpoint {
                 // A concurrent tab switch can land here after the backend
                 // moved on; never journal into another repository's stack.
@@ -1685,6 +1828,7 @@ async fn route_action(
 
         "stash" => {
             let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
             let mut args = vec![s_arg("stash"), s_arg("push"), s_arg("-m"), s_arg(msg)];
             if meta_bool(meta, "includeUntracked") {
                 args.push(s_arg("-u"));
@@ -1692,13 +1836,20 @@ async fn route_action(
             if meta_bool(meta, "keepIndex") {
                 args.push(s_arg("-k"));
             }
-            run(args).await?;
+            let result = run(args).await?;
+            // `git stash push` exits 0 with this message when the tree has
+            // nothing to save; reporting success would claim a stash that does
+            // not exist.
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
             Ok("Saved working tree to stash".to_string())
         }
         "stash-file" => {
             let t = target.ok_or_else(no_target)?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
             let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
             run(vec![
                 s_arg("stash"),
                 s_arg("push"),
@@ -2689,6 +2840,26 @@ mod tests {
     }
 
     #[test]
+    fn dirty_checkout_lists_the_conflicting_paths() {
+        let err = classify_git_error(
+            "error: Your local changes to the following files would be overwritten by checkout:\n\
+             \t.claude/commands/a.md\n\
+             \t.claude/commands/b.md\n\
+             Please commit your changes or stash them before you switch branches.\n\
+             Aborting",
+            Some(1),
+        );
+        assert_eq!(err.code, "DirtyWorktree");
+        assert_eq!(
+            err.files.unwrap(),
+            vec![
+                ".claude/commands/a.md".to_string(),
+                ".claude/commands/b.md".to_string()
+            ]
+        );
+    }
+
+    #[test]
     fn unknown_errors_carry_exit_code() {
         let err = classify_git_error("", Some(1));
         assert_eq!(err.code, "Unknown");
@@ -3012,6 +3183,57 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn stash_clears_leftover_intent_to_add_entries() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "modified\n").unwrap();
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "-N", "--", "new.txt"]).await;
+        assert!(ok);
+        // `git stash` rejects an index holding an intent-to-add entry.
+        let env = h
+            .exec("stash", None, &serde_json::json!({ "message": "wip" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+        // The heal must not touch the file itself or stage it.
+        assert!(h.cwd.join("new.txt").exists());
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert_eq!(status.trim(), "?? new.txt");
+    }
+
+    #[tokio::test]
+    async fn stash_with_untracked_files_creates_a_stash() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let env = h
+            .exec(
+                "stash",
+                None,
+                &serde_json::json!({ "message": "wip", "includeUntracked": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!h.cwd.join("new.txt").exists());
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.contains("wip"), "{list}");
+    }
+
+    #[tokio::test]
+    async fn stash_on_clean_tree_reports_nothing_to_stash() {
+        let h = Harness::new().await;
+        let env = h
+            .exec("stash", None, &serde_json::json!({ "message": "wip" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(env.message.contains("No local changes"), "{}", env.message);
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.trim().is_empty());
+    }
+
+    #[tokio::test]
     async fn merges_fast_forward_and_rejects_unknown() {
         let h = Harness::new().await;
         h.exec(
@@ -3162,6 +3384,53 @@ mod tests {
             std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
             "changed\n"
         );
+    }
+
+    #[tokio::test]
+    async fn undo_of_stash_restores_the_index_and_untracked_files() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "staged\n").unwrap();
+        assert!(h.exec("stage", Some("a.txt"), &null_meta()).await.ok);
+        std::fs::write(h.cwd.join("a.txt"), "staged + unstaged\n").unwrap();
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let (_, before) = probe(&h.cwd, &["status", "--porcelain"]).await;
+
+        let env = h
+            .exec(
+                "stash",
+                None,
+                &serde_json::json!({ "message": "wip", "includeUntracked": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!h.cwd.join("new.txt").exists());
+
+        // The checkpoint is rebuilt from the stash commit, so undo must bring
+        // back the staged index, the unstaged edit and the untracked file.
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (_, after) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert_eq!(after, before);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "staged + unstaged\n"
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("new.txt")).unwrap(),
+            "fresh\n"
+        );
+    }
+
+    #[tokio::test]
+    async fn stash_on_clean_tree_adds_no_undo_entry() {
+        let h = Harness::new().await;
+        let env = h
+            .exec("stash", None, &serde_json::json!({ "message": "wip" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(!env.ok);
+        assert!(env.message.contains("Nothing to undo"), "{}", env.message);
     }
 
     #[tokio::test]

@@ -32,7 +32,7 @@ export interface MenuItem {
 }
 
 export const MENU_CONTENT_CLASS =
-  'animate-pop z-50 min-w-[200px] overflow-hidden rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] p-1 shadow-xl shadow-black/50'
+  'animate-pop z-50 min-w-[200px] max-h-[var(--reka-popper-available-height,85vh)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-elevated)] p-1 shadow-xl shadow-black/50'
 
 export const MENU_SUB_CONTENT_CLASS = `${MENU_CONTENT_CLASS} z-[60]`
 

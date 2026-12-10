@@ -13,6 +13,13 @@ Take the current branch's work all the way to `main`: commit pending changes, op
 - **`$ARGUMENTS`** (optional): PR title. If empty, derive one from the branch name and commits.
 - Optional hints: `--base <ref>` (default `main`), `--draft` (open as draft, stop before merging).
 
+## Standing defaults (already answered — do not ask again)
+
+- **Work sitting on `main`**: create a feature branch at `HEAD` (`feat/<topic>` derived from the commits), then move local `main` back to `origin/main` (`git branch -f main origin/main`). Carry **all** of the branch's unpushed commits; never push `main`.
+- **PR scope**: one PR for every commit on the branch. Do not split into a series unless the user asks.
+
+Only ask when the remaining preflight checks fail, or when the tree holds changes that no coherent commit message could describe.
+
 ## Phase 1 — Preflight
 
 ```bash

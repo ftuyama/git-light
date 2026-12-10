@@ -14,7 +14,13 @@ export function scopesForAction(kind: GitActionKind): SnapshotScope[] | undefine
   ) {
     return ['commits', 'branches', 'status']
   }
-  if (kind.includes('branch') || kind === 'checkout' || kind === 'checkout-commit' || kind === 'checkout-tag') {
+  // A checkout moves the open checkout's HEAD, which the worktree list also
+  // reports; refreshing it keeps "go to the worktree that holds this branch"
+  // from pointing at an outdated branch name.
+  if (kind === 'checkout' || kind === 'checkout-commit' || kind === 'checkout-tag') {
+    return ['commits', 'branches', 'status', 'worktrees']
+  }
+  if (kind.includes('branch')) {
     return ['commits', 'branches', 'status']
   }
   if (kind === 'commit' || kind === 'amend' || kind === 'commit-and-push' || kind === 'commit-and-force-push') {

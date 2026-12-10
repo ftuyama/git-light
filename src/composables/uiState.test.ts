@@ -1,20 +1,46 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
 import { effectScope, nextTick, ref, type EffectScope } from 'vue'
+import { useRepositoryStore } from '@/stores/repository'
+import { useProcessingLock } from './useProcessingLock'
 import { useDelayedFlag } from './useDelayedFlag'
 
-let scope: EffectScope
+describe('useProcessingLock', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
 
-beforeEach(() => {
-  vi.useFakeTimers()
-  scope = effectScope()
-})
+  it('is unlocked when no action is running', () => {
+    const { processing, lock } = useProcessingLock()
 
-afterEach(() => {
-  scope.stop()
-  vi.useRealTimers()
+    expect(processing.value).toBe(false)
+    expect(lock.value).toEqual({ inert: undefined, 'aria-busy': undefined, class: undefined })
+  })
+
+  it('dims and disables the bound subtree while an action runs', () => {
+    const repo = useRepositoryStore()
+    const { processing, lock } = useProcessingLock()
+
+    repo.busyAction = 'stash'
+
+    expect(processing.value).toBe(true)
+    expect(lock.value).toEqual({ inert: true, 'aria-busy': true, class: 'processing-lock' })
+  })
 })
 
 describe('useDelayedFlag', () => {
+  let scope: EffectScope
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    scope = effectScope()
+  })
+
+  afterEach(() => {
+    scope.stop()
+    vi.useRealTimers()
+  })
+
   it('stays false until the source has been on for the delay', async () => {
     const source = ref(false)
     const flag = scope.run(() => useDelayedFlag(source, 120))!

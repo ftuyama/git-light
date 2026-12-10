@@ -1,8 +1,8 @@
 /**
  * Row model for the commit graph list.
  *
- * Order (top to bottom): the optional uncommitted-changes (pending) row,
- * then commits newest-first with each dirty worktree's WIP row and each stash
+ * Order (top to bottom): the optional uncommitted-changes (pending) row, then
+ * commits newest-first with each dirty worktree's WIP row and each stash
  * inserted immediately above the commit they belong to (GitKraken-style).
  * Stashes whose base commit is not loaded fall back to the top of the commit
  * list, right below the pending row.

@@ -26,7 +26,7 @@ withDefaults(
   defineProps<{
     items: MenuItem[]
     align?: 'start' | 'center' | 'end'
-    side?: 'top' | 'bottom'
+    side?: 'top' | 'right' | 'bottom' | 'left'
     /** Offset the content along the alignment axis, e.g. to align it with a wider trigger group. */
     alignOffset?: number
   }>(),

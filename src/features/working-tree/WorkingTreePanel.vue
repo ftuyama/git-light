@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { Splitpanes, Pane, type SplitpanesResizedPayload } from 'splitpanes'
 import { CheckCheck, ChevronRight, Loader2, Minus, Plus, Trash2, X } from '@lucide/vue'
 import IconButton from '@/components/ui/IconButton.vue'
+import { useProcessingLock } from '@/composables/useProcessingLock'
 import FileList from './FileList.vue'
 import CommitDetailHeader from './CommitDetailHeader.vue'
 import CompareDetailHeader from './CompareDetailHeader.vue'
@@ -17,6 +18,7 @@ import CommitBox from './CommitBox.vue'
 import OperationPanel from '@/features/conflicts/OperationPanel.vue'
 
 const repo = useRepositoryStore()
+const { processing, lock } = useProcessingLock()
 const diffStore = useRepoDiffStore()
 const selection = useSelectionStore()
 const ui = useUiStore()
@@ -309,7 +311,7 @@ watch(
           :label="$t('workingTree.actions.discardAll')"
           danger
           tooltip-side="left"
-          :disabled="!canDiscardAll"
+          :disabled="!canDiscardAll || processing"
           :busy="repo.busyAction === 'discard-all'"
           @click="discardAllChanges"
         />
@@ -321,6 +323,7 @@ watch(
 
       <div
         v-if="selectedFileCount > 1"
+        v-bind="lock"
         class="flex shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
       >
         <span class="shrink-0 text-[11px] font-medium text-[var(--color-fg)]">
@@ -370,6 +373,7 @@ watch(
               <span class="flex-1">{{ $t('workingTree.headers.changes', { count: unstaged.length }) }}</span>
               <button
                 v-if="unstaged.length"
+                v-bind="lock"
                 class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-success)] normal-case hover:bg-[var(--color-success)]/10"
                 @click="repo.stageAll()"
               >
@@ -416,6 +420,7 @@ watch(
               <span class="flex-1">{{ $t('workingTree.headers.staged', { count: staged.length }) }}</span>
               <button
                 v-if="staged.length"
+                v-bind="lock"
                 class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-fg-muted)] normal-case hover:bg-[var(--color-hover)]"
                 @click="repo.unstageAll()"
               >

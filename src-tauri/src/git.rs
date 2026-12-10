@@ -466,11 +466,23 @@ pub fn child_env(cmd: &mut tokio::process::Command) {
 /// Always applies the stable-output base args + non-interactive env,
 /// mirroring `GitCliProvider`.
 pub async fn git_text(cwd: &Path, args: &[&str]) -> Result<(bool, String, String), GitError> {
+    git_text_with_env(cwd, args, &[]).await
+}
+
+/// `git_text` with extra environment (e.g. a throwaway `GIT_INDEX_FILE`).
+pub async fn git_text_with_env(
+    cwd: &Path,
+    args: &[&str],
+    env: &[(&str, &str)],
+) -> Result<(bool, String, String), GitError> {
     let mut full: Vec<&str> = vec!["-c", "core.quotepath=false", "-c", "color.ui=false"];
     full.extend(args);
     let mut cmd = tokio::process::Command::new("git");
     cmd.args(&full).current_dir(cwd).stdin(Stdio::null());
     child_env(&mut cmd);
+    for (key, value) in env {
+        cmd.env(key, value);
+    }
     let output = cmd
         .output()
         .await

@@ -58,3 +58,4 @@ describe('repositoryTabPath', () => {
     expect(isLinkedWorktree('/repo', [])).toBe(false)
   })
 })
+

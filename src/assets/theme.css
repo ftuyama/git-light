@@ -777,6 +777,13 @@
   .focus-ring:focus-visible {
     box-shadow: 0 0 0 2px var(--color-app), 0 0 0 4px var(--color-accent);
   }
+  /* Dims a subtree while a git action runs (see useProcessingLock); `inert`
+     blocks keyboard/pointer input alongside this pointer-events guard. */
+  .processing-lock {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
 
   @keyframes pop-in {
     from {

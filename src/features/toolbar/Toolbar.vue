@@ -42,10 +42,12 @@ import { useTerminalStore } from '@/stores/terminal'
 import { useUiStore } from '@/stores/ui'
 import type { GitActionKind } from '@/types/git'
 import { isLinkedWorktree, repositoryTabPath } from '@/lib/git/worktree'
+import { useProcessingLock } from '@/composables/useProcessingLock'
 import { formatBindings } from '@/lib/keybindings'
 import type { PullDefault } from '@/lib/preferences'
 
 const repo = useRepositoryStore()
+const { lock } = useProcessingLock()
 const tabsStore = useRepoTabsStore()
 const { newTabMenu } = useRepoMenu()
 const selection = useSelectionStore()
@@ -304,7 +306,7 @@ const moreMenu = computed<MenuItem[]>(() => {
 
     <div data-tauri-drag-region class="app-drag min-w-2 flex-1 self-stretch" />
 
-    <div class="app-no-drag flex shrink-0 items-center gap-0.5">
+    <div v-bind="lock" class="app-no-drag flex shrink-0 items-center gap-0.5">
       <IconButton
         :caption="$t('shell.toolbar.undo')"
         :icon="Undo2"
@@ -369,7 +371,7 @@ const moreMenu = computed<MenuItem[]>(() => {
 
     <div data-tauri-drag-region class="app-drag min-w-2 flex-1 self-stretch" />
 
-    <div class="app-no-drag flex shrink-0 items-center gap-0.5">
+    <div v-bind="lock" class="app-no-drag flex shrink-0 items-center gap-0.5">
       <IconButton :caption="$t('shell.toolbar.captionCommand')" :icon="Command" :label="$t('shell.toolbar.commandPalette')" :shortcut="paletteShortcut" @click="ui.toggleCommandPalette()" />
       <IconButton :caption="$t('shell.toolbar.search')" :icon="Search" :label="$t('shell.toolbar.search')" :shortcut="searchShortcut" @click="repo.openSearch()" />
       <IconButton

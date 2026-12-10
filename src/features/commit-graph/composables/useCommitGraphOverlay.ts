@@ -3,11 +3,11 @@ import { storeToRefs } from 'pinia'
 import { graphEdgePath } from '@/lib/graph/graphEdgePath'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
-import { resolveStashLanes } from '@/lib/graph/stashLanes'
 import { resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { nodeCenterX } from '@/lib/graph/graphViewport'
+import { laneColor } from '@/lib/utils'
 import type { GraphRow } from '@/lib/graph/stashGraphRows'
 import { useRepositoryStore } from '@/stores/repository'
 import { useSelectionStore } from '@/stores/selection'
@@ -61,7 +61,6 @@ export function useCommitGraphOverlay(options: {
   /** Filtered rows/layout the graph actually renders (see `repo.graphView`). */
   const graphView = computed(() => repo.graphView)
   const viewCommits = computed(() => graphView.value.commits)
-  const viewLayout = computed(() => graphView.value.layout)
   const {
     virtualItems,
     rows,
@@ -88,23 +87,18 @@ export function useCommitGraphOverlay(options: {
     nodeCenterX(laneX(lane, laneWidth.value), nodeSize.value, graphColumnWidth.value)
 
   const laneXAtRow = (row: number, lane: number): number =>
-    viewLayout.value.nodes[row]?.lane === lane ? nodeX(lane) : laneX(lane, laneWidth.value)
+    displayLayout.value.nodes[row]?.lane === lane ? nodeX(lane) : laneX(lane, laneWidth.value)
 
   const commitIndexBySha = computed(() => buildCommitIndex(viewCommits.value))
 
-  const stashLanes = computed(() =>
-    resolveStashLanes({
-      layout: viewLayout.value,
-      stashes: repo.stashes,
-      indexBySha: commitIndexBySha.value,
-      headIndex: headIndex.value,
-    }),
-  )
+  /** Layout with HEAD's foreign segment split out and the stash lanes inserted. */
+  const displayLayout = computed(() => repo.graphDisplayLayout.layout)
+  const stashLanes = computed(() => repo.graphDisplayLayout.lanes)
   const stashBoxX = (stashIndex: number): number =>
     nodeX(stashLanes.value[stashIndex] ?? 0)
-  const stashLaneCount = computed(() =>
-    stashLanes.value.reduce((count, lane) => Math.max(count, lane + 1), 0),
-  )
+  /** Stash boxes take their lane's color so each stash reads as its own line. */
+  const stashColor = (stashIndex: number): string =>
+    laneColor(stashLanes.value[stashIndex] ?? 0)
 
   /**
    * WIP nodes of other worktrees branch off their branch tip into a lane of
@@ -113,7 +107,7 @@ export function useCommitGraphOverlay(options: {
    */
   const worktreeWipLanes = computed(() =>
     resolveWorktreeWipLanes({
-      layout: viewLayout.value,
+      layout: displayLayout.value,
       anchors: rows.value.flatMap((row) =>
         row.kind === 'worktree'
           ? [{ worktreeId: row.worktreeId, commitIndex: row.commitIndex }]
@@ -129,13 +123,9 @@ export function useCommitGraphOverlay(options: {
   )
 
   const graphContentWidth = computed(() => {
-    const commitLanes =
-      Math.max(1, viewLayout.value.maxLanes) + (repo.stashes.length > 0 ? 1 : 0)
-    return (
-      LANE_LEFT_PAD +
-      LANE_RIGHT_PAD +
-      Math.max(commitLanes, stashLaneCount.value, worktreeLaneCount.value) * laneWidth.value
-    )
+    // `maxLanes` already counts the inserted stash lanes.
+    const lanes = Math.max(1, displayLayout.value.maxLanes, worktreeLaneCount.value)
+    return LANE_LEFT_PAD + LANE_RIGHT_PAD + lanes * laneWidth.value
   })
 
   const stashVirtualByStashMap = computed(() => stashVirtualIndexByStash(rows.value))
@@ -187,7 +177,7 @@ export function useCommitGraphOverlay(options: {
      * instead of leaving a short flat stub at the join.
      */
     const convergeEndX = (band: number, toLane: number, x1: number, x2: number): number => {
-      const node = viewLayout.value.nodes[band + 1]
+      const node = displayLayout.value.nodes[band + 1]
       const commit = viewCommits.value[band + 1]
       if (!node || !commit || node.lane !== toLane) return x2
       const inset = nodeEdgeEndInset(nodeSize.value, commit.isMerge)
@@ -201,7 +191,7 @@ export function useCommitGraphOverlay(options: {
      * the transparent edge of the avatar as a sliver of the branch color.
      */
     const nodeEndInset = (row: number, lane: number): number => {
-      const node = viewLayout.value.nodes[row]
+      const node = displayLayout.value.nodes[row]
       const commit = viewCommits.value[row]
       if (!node || !commit || node.lane !== lane) return 0
       return nodeEdgeEndInset(nodeSize.value, commit.isMerge)
@@ -215,7 +205,7 @@ export function useCommitGraphOverlay(options: {
       const minCommit = Math.min(...visibleCommitIndices)
       const maxCommit = Math.max(...visibleCommitIndices)
       for (let band = minCommit; band <= maxCommit; band++) {
-        const segments = viewLayout.value.bands[band]
+        const segments = displayLayout.value.bands[band]
         if (!segments) continue
         // Bands connect consecutive commit rows; stash/pending rows inserted
         // between them shift Y positions via the row map.
@@ -272,7 +262,7 @@ export function useCommitGraphOverlay(options: {
     ) {
       const headVirtual = virtualIndexForCommitIndex(headIndex.value)
       if (items[items.length - 1].index >= headVirtual && headVirtual >= 0) {
-        const headNode = viewLayout.value.nodes[headIndex.value]
+        const headNode = displayLayout.value.nodes[headIndex.value]
         if (headNode) {
           const x = nodeX(headNode.lane)
           const y1 = rowCenterY(pendingVirtual, rowHeight)
@@ -294,7 +284,7 @@ export function useCommitGraphOverlay(options: {
           const sourceIndex = mergeSourceSha.value
             ? commitIndexBySha.value.get(mergeSourceSha.value)
             : undefined
-          const sourceNode = sourceIndex == null ? undefined : viewLayout.value.nodes[sourceIndex]
+          const sourceNode = sourceIndex == null ? undefined : displayLayout.value.nodes[sourceIndex]
           if (sourceIndex != null && sourceNode) {
             const sourceVirtual = virtualIndexForCommitIndex(sourceIndex)
             const firstVisible = items[0].index
@@ -331,7 +321,7 @@ export function useCommitGraphOverlay(options: {
     for (const item of items) {
       const row = resolveWorktreeRow(item.index)
       if (!row) continue
-      const node = viewLayout.value.nodes[row.commitIndex]
+      const node = displayLayout.value.nodes[row.commitIndex]
       if (!node) continue
       const anchorVirtual = virtualIndexForCommitIndex(row.commitIndex)
       if (anchorVirtual < 0) continue
@@ -372,7 +362,7 @@ export function useCommitGraphOverlay(options: {
         if (stashVirtual < firstVisible || stashVirtual > lastVisible) return
         const baseIndex = stash.baseSha ? (indexBySha.get(stash.baseSha) ?? -1) : -1
         if (baseIndex < 0) return
-        const baseNode = viewLayout.value.nodes[baseIndex]
+        const baseNode = displayLayout.value.nodes[baseIndex]
         if (!baseNode) return
         const baseVirtual = virtualIndexForCommitIndex(baseIndex)
         if (baseVirtual < firstVisible || baseVirtual > lastVisible) return
@@ -383,7 +373,7 @@ export function useCommitGraphOverlay(options: {
         edges.push({
           key: `stash-${stashIndex}`,
           d: graphEdgePath(baseX, baseY, boxX, stashY, 9, 'merge'),
-          color: 'var(--color-info)',
+          color: stashColor(stashIndex),
           dashed: true,
           pinned: true,
           dimmed: filtering && !stashMatchesFilter(stash, graphFilter.value),
@@ -403,7 +393,7 @@ export function useCommitGraphOverlay(options: {
       const visible =
         pendingVirtual >= 0 &&
         virtualItems.value.some((item) => item.index === pendingVirtual)
-      const headNode = viewLayout.value.nodes[headIndex.value]
+      const headNode = displayLayout.value.nodes[headIndex.value]
       if (visible && headNode) {
         nodes.push({
           key: 'pending',
@@ -420,7 +410,7 @@ export function useCommitGraphOverlay(options: {
     for (const item of virtualItems.value) {
       const worktreeRow = resolveWorktreeRow(item.index)
       if (worktreeRow) {
-        const node = viewLayout.value.nodes[worktreeRow.commitIndex]
+        const node = displayLayout.value.nodes[worktreeRow.commitIndex]
         if (node) {
           nodes.push({
             key: `worktree-${worktreeRow.worktreeId}`,
@@ -441,7 +431,7 @@ export function useCommitGraphOverlay(options: {
           key: `stash-${stashIndex}`,
           cx: stashBoxX(stashIndex),
           cy: rowCenterY(item.index, rowHeight),
-          color: 'var(--color-info)',
+          color: stashColor(stashIndex),
           selected: repo.stashes[stashIndex]?.id === selectedStash.value,
           merge: false,
           stash: true,
@@ -452,7 +442,7 @@ export function useCommitGraphOverlay(options: {
       }
       const commitIndex = resolveCommitIndex(item.index)
       if (commitIndex === null) continue
-      const node = viewLayout.value.nodes[commitIndex]
+      const node = displayLayout.value.nodes[commitIndex]
       const commit = viewCommits.value[commitIndex]
       if (!node || !commit) continue
       nodes.push({
@@ -470,5 +460,14 @@ export function useCommitGraphOverlay(options: {
     return nodes
   })
 
-  return { graphContentWidth, visibleEdges, visibleNodes, laneX: nodeX, worktreeWipLane }
+  return {
+    graphContentWidth,
+    visibleEdges,
+    visibleNodes,
+    layout: displayLayout,
+    laneX: nodeX,
+    stashColor,
+    stashBoxX,
+    worktreeWipLane,
+  }
 }

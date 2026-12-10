@@ -731,17 +731,25 @@ pub async fn fetch_diff(cwd: &Path, req: &DiffFetch) -> Result<DiffResult, GitEr
             "--".into(),
             safe_path.clone(),
         ],
-        DiffSource::Worktree => {
-            ensure_intent_to_add(cwd, &safe_path).await;
-            vec!["diff".into(), "--".into(), safe_path.clone()]
-        }
+        DiffSource::Worktree => vec!["diff".into(), "--".into(), safe_path.clone()],
     };
-    let mut args: Vec<String> = args;
-    if req.ignore_whitespace {
-        args.insert(1, "-w".to_string());
-    }
-    let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
-    let (_, stdout, _) = git_text(cwd, &arg_refs).await?;
+    let stdout = if req.source == DiffSource::Worktree && !is_tracked(cwd, &safe_path).await {
+        diff_untracked(cwd, &safe_path, req.ignore_whitespace).await?
+    } else {
+        let mut args: Vec<String> = args;
+        if req.ignore_whitespace {
+            args.insert(1, "-w".to_string());
+        }
+        let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
+        let (_, mut stdout, _) = git_text(cwd, &arg_refs).await?;
+        // A stash's untracked files live in a separate parent, so `show` is
+        // empty for them. Only pay for the stash probe when nothing matched.
+        if req.source == DiffSource::Commit && stdout.trim().is_empty() {
+            let rev = req.sha.clone().unwrap_or_else(|| "HEAD".to_string());
+            stdout.push_str(&stash_untracked_diff(cwd, &rev, &safe_path).await);
+        }
+        stdout
+    };
     let mut result = parse_unified_diff(&safe_path, &stdout);
     if !result.binary && !result.too_large {
         if let Some(bytes) = read_display_bytes(cwd, req, &safe_path).await {
@@ -805,7 +813,18 @@ async fn read_display_bytes(cwd: &Path, req: &DiffFetch, safe_path: &str) -> Opt
         DiffSource::Index => read_blob(cwd, &format!(":{safe_path}")).await,
         DiffSource::Commit => {
             let rev = req.sha.clone().unwrap_or_else(|| "HEAD".to_string());
-            read_blob(cwd, &format!("{rev}:{safe_path}")).await
+            match read_blob(cwd, &format!("{rev}:{safe_path}")).await {
+                Some(bytes) => Some(bytes),
+                // Untracked files live in the stash's third parent, not its
+                // main tree.
+                None => {
+                    read_blob(
+                        cwd,
+                        &format!("{}:{safe_path}", stash_untracked_parent(cwd, &rev).await?),
+                    )
+                    .await
+                }
+            }
         }
         DiffSource::Range => {
             let rev = req
@@ -822,14 +841,47 @@ async fn read_display_bytes(cwd: &Path, req: &DiffFetch, safe_path: &str) -> Opt
     Some(bytes)
 }
 
-/// Intent-to-add so untracked files appear in `git diff` (mirrors provider).
-async fn ensure_intent_to_add(cwd: &Path, path: &str) {
+/// Whether the path already has an index entry (`git ls-files` counts an
+/// intent-to-add entry as tracked, which is intentional here).
+async fn is_tracked(cwd: &Path, path: &str) -> bool {
     use crate::git::git_text;
-    let tracked = git_text(cwd, &["ls-files", "--error-unmatch", "--", path]).await;
-    if matches!(tracked, Ok((true, _, _))) {
-        return;
-    }
-    let _ = git_text(cwd, &["add", "-N", "--", path]).await;
+    matches!(
+        git_text(cwd, &["ls-files", "--error-unmatch", "--", path]).await,
+        Ok((true, _, _))
+    )
+}
+
+/// `git diff` only reports paths present in the index, so an untracked file
+/// needs an intent-to-add entry. Build it in a throwaway index: a persisted
+/// intent-to-add entry both shows the file as staged and makes `git stash`
+/// fail with "Entry '…' not uptodate. Cannot merge."
+async fn diff_untracked(
+    cwd: &Path,
+    path: &str,
+    ignore_whitespace: bool,
+) -> Result<String, GitError> {
+    use crate::git::git_text_with_env;
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = std::env::temp_dir().join(format!("git-light-diff-{}-{nanos}", std::process::id()));
+    let tmp = tmp.to_string_lossy().to_string();
+    let env = [("GIT_INDEX_FILE", tmp.as_str())];
+    let add = git_text_with_env(cwd, &["add", "-N", "--", path], &env).await;
+    let diff = if matches!(add, Ok((true, _, _))) {
+        let mut args = vec!["diff"];
+        if ignore_whitespace {
+            args.push("-w");
+        }
+        args.extend(["--", path]);
+        git_text_with_env(cwd, &args, &env).await
+    } else {
+        Ok((false, String::new(), String::new()))
+    };
+    let _ = tokio::fs::remove_file(&tmp).await;
+    let _ = tokio::fs::remove_file(format!("{tmp}.lock")).await;
+    diff.map(|(_, stdout, _)| stdout)
 }
 
 pub async fn fetch_blame(
@@ -964,6 +1016,55 @@ pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, Gi
     })
 }
 
+/// The extra parent `git stash push --include-untracked` uses to store
+/// untracked files, when `rev` is a stash commit.
+async fn stash_untracked_parent(cwd: &Path, rev: &str) -> Option<String> {
+    use crate::git::git_text;
+    let Ok((true, resolved, _)) = git_text(cwd, &["rev-parse", "--verify", "--quiet", rev]).await
+    else {
+        return None;
+    };
+    let sha = resolved.trim();
+    if sha.is_empty() || !is_stash_commit(cwd, sha).await {
+        return None;
+    }
+    commit_parents(cwd, sha).await.ok()?.get(2).cloned()
+}
+
+async fn is_stash_commit(cwd: &Path, sha: &str) -> bool {
+    use crate::git::git_text;
+    match git_text(cwd, &["stash", "list", "--format=%H"]).await {
+        Ok((true, list, _)) => list.lines().any(|line| line.trim() == sha),
+        _ => false,
+    }
+}
+
+/// Patch for a file that only exists in a stash's untracked parent.
+async fn stash_untracked_diff(cwd: &Path, rev: &str, path: &str) -> String {
+    use crate::git::git_text;
+    let Some(parent) = stash_untracked_parent(cwd, rev).await else {
+        return String::new();
+    };
+    match git_text(
+        cwd,
+        &[
+            "diff-tree",
+            "--root",
+            "--no-commit-id",
+            "-p",
+            "-r",
+            &parent,
+            "--",
+            path,
+        ],
+    )
+    .await
+    {
+        Ok((true, out, _)) => out,
+        _ => String::new(),
+    }
+}
+
 pub async fn fetch_commit_files(
     cwd: &Path,
     sha: &str,
@@ -1041,10 +1142,38 @@ pub async fn fetch_commit_files(
     let numstat_refs: Vec<&str> = numstat_args.iter().map(String::as_str).collect();
     let (name_status, numstat) =
         tokio::join!(git_text(cwd, &tree_refs), git_text(cwd, &numstat_refs));
-    Ok(parse_commit_files(
-        &name_status.unwrap_or_default().1,
-        &numstat.unwrap_or_default().1,
-    ))
+    let mut name_status = name_status.unwrap_or_default().1;
+    let mut numstat = numstat.unwrap_or_default().1;
+    // A stash created with `--include-untracked` keeps new files in a third
+    // parent whose tree is separate from the stash tree, so diffing the stash
+    // alone lists nothing. Fold that parent's root diff into the list.
+    if parents.len() >= 3 {
+        if let Some(untracked) = stash_untracked_parent(cwd, sha).await {
+            let status_args = vec![
+                "diff-tree",
+                "--root",
+                "--no-commit-id",
+                "--name-status",
+                "-z",
+                "-r",
+                untracked.as_str(),
+            ];
+            let numstat_args = vec![
+                "diff-tree",
+                "--root",
+                "--no-commit-id",
+                "--numstat",
+                "-z",
+                "-r",
+                untracked.as_str(),
+            ];
+            let (extra_status, extra_numstat) =
+                tokio::join!(git_text(cwd, &status_args), git_text(cwd, &numstat_args));
+            name_status.push_str(&extra_status.unwrap_or_default().1);
+            numstat.push_str(&extra_numstat.unwrap_or_default().1);
+        }
+    }
+    Ok(parse_commit_files(&name_status, &numstat))
 }
 
 pub async fn fetch_compare_files(
@@ -1238,6 +1367,23 @@ async fn search_files(cwd: &Path, text: &str, regex: bool, limit: usize) -> Vec<
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn run_git_in(dir: &Path, args: &[&str]) {
+        let out = std::process::Command::new("git")
+            .args(args)
+            .current_dir(dir)
+            .env("GIT_AUTHOR_NAME", "t")
+            .env("GIT_AUTHOR_EMAIL", "t@example.com")
+            .env("GIT_COMMITTER_NAME", "t")
+            .env("GIT_COMMITTER_EMAIL", "t@example.com")
+            .output()
+            .expect("spawn git");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
 
     #[test]
     fn detects_text_encodings() {
@@ -1543,6 +1689,85 @@ mod tests {
             .await
             .expect_err("must fail");
         assert_eq!(err.code, "Unknown");
+    }
+
+    #[tokio::test]
+    async fn diff_of_untracked_file_leaves_the_index_alone() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path();
+        run_git_in(cwd, &["init", "-q"]);
+        std::fs::write(cwd.join("tracked.txt"), "one\n").unwrap();
+        run_git_in(cwd, &["add", "-A"]);
+        run_git_in(cwd, &["commit", "-q", "-m", "init"]);
+        std::fs::write(cwd.join("new.txt"), "fresh\n").unwrap();
+
+        let diff = fetch_diff(
+            cwd,
+            &DiffFetch {
+                source: DiffSource::Worktree,
+                path: "new.txt".to_string(),
+                sha: None,
+                to_sha: None,
+                ignore_whitespace: false,
+            },
+        )
+        .await
+        .expect("untracked diff must work");
+        assert_eq!(diff.additions, 1);
+        assert!(diff.new_file);
+
+        // The intent-to-add entry lives in a throwaway index, not the real one
+        // (a persisted one makes `git stash` refuse to run).
+        let (ok, out, _) = crate::git::git_text(cwd, &["ls-files", "--", "new.txt"])
+            .await
+            .unwrap();
+        assert!(ok);
+        assert_eq!(out.trim(), "");
+    }
+
+    /// Repo with a stash whose only new file is untracked (stored in `^3`).
+    fn repo_with_untracked_stash() -> tempfile::TempDir {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path();
+        run_git_in(cwd, &["init", "-q"]);
+        std::fs::write(cwd.join("tracked.txt"), "one\n").unwrap();
+        run_git_in(cwd, &["add", "-A"]);
+        run_git_in(cwd, &["commit", "-q", "-m", "init"]);
+        std::fs::write(cwd.join("tracked.txt"), "one\ntwo\n").unwrap();
+        std::fs::write(cwd.join("new.txt"), "fresh\n").unwrap();
+        run_git_in(cwd, &["stash", "push", "-u", "-m", "wip"]);
+        dir
+    }
+
+    #[tokio::test]
+    async fn lists_untracked_files_inside_a_stash() {
+        let dir = repo_with_untracked_stash();
+        let files = fetch_commit_files(dir.path(), "stash@{0}")
+            .await
+            .expect("stash files must load");
+        let mut paths: Vec<&str> = files.iter().map(|f| f.path.as_str()).collect();
+        paths.sort_unstable();
+        assert_eq!(paths, ["new.txt", "tracked.txt"]);
+    }
+
+    #[tokio::test]
+    async fn diffs_untracked_file_inside_a_stash() {
+        let dir = repo_with_untracked_stash();
+        let diff = fetch_diff(
+            dir.path(),
+            &DiffFetch {
+                source: DiffSource::Commit,
+                path: "new.txt".to_string(),
+                sha: Some("stash@{0}".to_string()),
+                to_sha: None,
+                ignore_whitespace: false,
+            },
+        )
+        .await
+        .expect("stash diff must work");
+        assert_eq!(diff.additions, 1);
+        assert!(diff.new_file);
+        assert_eq!(diff.content.as_deref(), Some("fresh\n"));
     }
 
     #[tokio::test]
