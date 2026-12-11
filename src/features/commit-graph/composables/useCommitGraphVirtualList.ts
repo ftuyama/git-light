@@ -1,4 +1,4 @@
-import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue'
+import { computed, nextTick, onScopeDispose, ref, watch, type ComputedRef, type Ref } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
@@ -153,6 +153,72 @@ export function useCommitGraphVirtualList(options: {
    */
   const pendingReveal = ref<{ sha: string; token: number } | null>(null)
 
+  /** In-flight reveal glide: its frame handle and the offset it is heading to. */
+  let revealAnimation: { frame: number; target: number; element: HTMLElement } | null = null
+  let revealCleanup: (() => void) | null = null
+
+  function stopRevealAnimation(): void {
+    if (revealAnimation !== null) {
+      cancelAnimationFrame(revealAnimation.frame)
+      revealAnimation = null
+    }
+    revealCleanup?.()
+    revealCleanup = null
+  }
+
+  onScopeDispose(stopRevealAnimation)
+
+  /**
+   * Glide the viewport to `target`. Native `behavior: 'smooth'` is ignored by
+   * some webviews, so the tween is ours: 260ms ease-out, cancelled as soon as
+   * the user starts scrolling.
+   */
+  function glideTo(target: number): void {
+    const element = scrollEl.value
+    if (!element) return
+    if (
+      revealAnimation &&
+      revealAnimation.element === element &&
+      Math.abs(revealAnimation.target - target) < 1
+    ) {
+      return
+    }
+    stopRevealAnimation()
+    virtualizer.value.cancelScroll()
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start = element.scrollTop
+    const distance = target - start
+    if (reduceMotion || Math.abs(distance) < 1) {
+      element.scrollTop = target
+      return
+    }
+
+    const cancel = (): void => stopRevealAnimation()
+    element.addEventListener('wheel', cancel, { passive: true })
+    element.addEventListener('pointerdown', cancel, { passive: true })
+    revealCleanup = () => {
+      element.removeEventListener('wheel', cancel)
+      element.removeEventListener('pointerdown', cancel)
+    }
+
+    const startedAt = performance.now()
+    const duration = 260
+    const easeOutCubic = (progress: number): number => 1 - (1 - progress) ** 3
+    const state = { frame: 0, target, element }
+    revealAnimation = state
+    const step = (now: number): void => {
+      const progress = Math.min(1, (now - startedAt) / duration)
+      element.scrollTop = start + distance * easeOutCubic(progress)
+      if (progress < 1) {
+        state.frame = requestAnimationFrame(step)
+        return
+      }
+      stopRevealAnimation()
+    }
+    state.frame = requestAnimationFrame(step)
+  }
+
   function applyReveal(): void {
     const request = pendingReveal.value
     if (!request) return
@@ -162,7 +228,9 @@ export function useCommitGraphVirtualList(options: {
     const virtualIndex = virtualIndexForCommitIndex(commitIndex)
     if (virtualIndex < 0) return
     // Center so the commit's ancestors and descendants both stay in view.
-    virtualizer.value.scrollToIndex(virtualIndex, { align: 'center' })
+    const target = virtualizer.value.getOffsetForIndex(virtualIndex, 'center')?.[0]
+    if (target == null) return
+    glideTo(target)
   }
 
   /**
