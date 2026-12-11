@@ -15,7 +15,10 @@
   <a href="https://github.com/ftuyama/git-light/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/ftuyama/git-light/total?style=flat-square&color=357ec7"></a>
   <a href="https://github.com/ftuyama/git-light/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ftuyama/git-light?style=flat-square&color=357ec7"></a>
   <a href="https://github.com/ftuyama/git-light/releases"><img alt="macOS · Windows · Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-desktop-357ec7?style=flat-square"></a>
+  <br>
+  <a href="https://ftuyama.github.io/git-light/"><img alt="Website" src="https://img.shields.io/badge/website-ftuyama.github.io%2Fgit--light-20a5b5?style=flat-square"></a>
   <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
+  <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="SonarCloud quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=ftuyama_git-light&metric=alert_status"></a>
 </p>
 
 <p align="center">
