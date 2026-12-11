@@ -17,6 +17,14 @@ export interface BranchCreation {
 
 export type RevealMode = 'center' | 'center-if-outside'
 
+function nextRevealRequest(
+  current: { token: number } | null,
+  sha: string,
+  mode: RevealMode,
+): { sha: string; token: number; mode: RevealMode } {
+  return { sha, token: (current?.token ?? 0) + 1, mode }
+}
+
 export const useSelectionStore = defineStore('selection', {
   state: () => ({
     selectedSha: null as string | null,
@@ -80,11 +88,7 @@ export const useSelectionStore = defineStore('selection', {
     revealCommit(sha: string | null): void {
       this.select(sha)
       if (!sha) return
-      this.revealRequest = {
-        sha,
-        token: (this.revealRequest?.token ?? 0) + 1,
-        mode: 'center',
-      }
+      this.revealRequest = nextRevealRequest(this.revealRequest, sha, 'center')
     },
 
     /**
@@ -94,19 +98,16 @@ export const useSelectionStore = defineStore('selection', {
     revealCommitIfOutside(sha: string | null): void {
       this.select(sha)
       if (!sha) return
-      this.revealRequest = {
-        sha,
-        token: (this.revealRequest?.token ?? 0) + 1,
-        mode: 'center-if-outside',
-      }
+      this.revealRequest = nextRevealRequest(this.revealRequest, sha, 'center-if-outside')
     },
 
-    /** Sidebar branch click: highlight the branch and jump to its tip commit. */
+    /** Sidebar branch click: highlight the branch and center its tip commit. */
     selectBranch(branchId: string, tipSha: string): void {
       this.selectedBranchId = branchId
       this.selectedSha = tipSha
       this.selectedStash = null
       this.compareRange = null
+      this.revealRequest = nextRevealRequest(this.revealRequest, tipSha, 'center')
     },
 
     hover(sha: string | null): void {

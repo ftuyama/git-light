@@ -45,4 +45,18 @@ describe('selection reveal requests', () => {
       mode: 'center-if-outside',
     })
   })
+
+  it('selectBranch centers the tip and keeps the branch highlighted', () => {
+    const selection = useSelectionStore()
+
+    selection.selectBranch('local:feature', 'abc1234')
+
+    expect(selection.selectedBranchId).toBe('local:feature')
+    expect(selection.selectedSha).toBe('abc1234')
+    expect(selection.revealRequest).toEqual({
+      sha: 'abc1234',
+      token: 1,
+      mode: 'center',
+    })
+  })
 })
