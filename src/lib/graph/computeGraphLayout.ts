@@ -1,5 +1,6 @@
 import type { Commit } from '@/types/git'
 import { laneColor } from '@/lib/utils'
+import { formatRefLabel } from '@shared/git/refLabel'
 import type { GraphEdgeKind } from './graphEdgePath'
 
 export interface GraphEdge {
@@ -260,6 +261,7 @@ export function splitForeignHeadLane(
   commits: Commit[],
   layout: GraphLayout,
   headCommitIndex: number,
+  headHasWip = false,
 ): GraphLayout {
   if (headCommitIndex < 0 || headCommitIndex >= commits.length) return layout
   const headLane = layout.nodes[headCommitIndex]?.lane
@@ -278,11 +280,45 @@ export function splitForeignHeadLane(
     if (row !== undefined) stack.push(...commits[row].parents)
   }
 
+  // A remote-tracking branch of the checked-out branch that is ahead of it
+  // (e.g. `origin/main` after a fetch, before a pull) is the same line of
+  // history: it must stay in HEAD's lane instead of reading as a fake fork.
+  // Only the remote's first-parent chain up to HEAD counts, so a diverged
+  // remote still gets its own lane. A WIP row means the local branch has work
+  // the remote does not, so splitting it off is correct.
+  const sameLine = new Set<string>()
+  const headRef = headHasWip
+    ? undefined
+    : commits[headCommitIndex].refs.find((ref) => ref.type === 'localBranch' && ref.isHead)
+  const headName = headRef ? formatRefLabel(headRef.name, 'localBranch') : null
+  if (headName) {
+    const headSha = commits[headCommitIndex].sha
+    for (const commit of commits) {
+      const tracksHead = commit.refs.some(
+        (ref) =>
+          ref.type === 'remoteBranch' &&
+          formatRefLabel(ref.name, 'remoteBranch') === headName,
+      )
+      if (!tracksHead) continue
+      const chain: string[] = []
+      const seen = new Set<string>()
+      let sha: string | undefined = commit.sha
+      while (sha && sha !== headSha && !seen.has(sha)) {
+        seen.add(sha)
+        const row = rowOf.get(sha)
+        if (row === undefined) break
+        chain.push(sha)
+        sha = commits[row].parents[0]
+      }
+      if (sha === headSha) for (const sameLineSha of chain) sameLine.add(sameLineSha)
+    }
+  }
+
   const moved = new Set(
     layout.nodes
       .filter((node, index) => {
         if (node.lane !== headLane || index === headCommitIndex) return false
-        return !reachable.has(node.sha)
+        return !reachable.has(node.sha) && !sameLine.has(node.sha)
       })
       .map((node) => node.sha),
   )

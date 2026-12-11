@@ -69,7 +69,7 @@ function simulate(input: SimInput) {
   const commits = input.commits.map(makeCommit)
   const headIndex = commits.findIndex((commit) => commit.sha === input.head)
   const raw = remapHeadLaneToLeft(computeGraphLayout(commits, headIndex), headIndex)
-  const layout = splitForeignHeadLane(commits, raw, headIndex)
+  const layout = splitForeignHeadLane(commits, raw, headIndex, input.pending ?? false)
   const indexBySha = buildCommitIndex(commits)
 
   const wipCommits = new Set<number>()
@@ -205,6 +205,41 @@ describe('swimlane simulation', () => {
     expect(sim.commitLane('fix-tip')).not.toBe(0)
     // HEAD has no WIP, so the stash may join its branch lane.
     expect(sim.stashLanes).toEqual([0])
+  })
+
+  it('keeps a same-named remote branch ahead of HEAD in the current lane', () => {
+    // Regression for the `main` + `origin/main` graph: after a fetch, the
+    // remote tip sits above the checked-out branch on the same line.
+    const sim = simulate({
+      commits: [
+        { sha: 'origin-tip', parents: ['main-1'], refs: [remoteBranch('main')] },
+        { sha: 'main-1', parents: ['main-0'] },
+        { sha: 'main-0', parents: [], refs: [localBranch('main', true)] },
+      ],
+      head: 'main-0',
+    })
+
+    expect(sim.commitLane('origin-tip')).toBe(0)
+    expect(sim.commitLane('main-0')).toBe(0)
+    expect(sim.layout.maxLanes).toBe(1)
+  })
+
+  it('splits a same-named remote off when the local branch has a WIP row', () => {
+    // Uncommitted work on `main` is not on `origin/main`, so the two lines
+    // genuinely diverge and must keep separate lanes.
+    const sim = simulate({
+      commits: [
+        { sha: 'origin-tip', parents: ['main-1'], refs: [remoteBranch('main')] },
+        { sha: 'main-1', parents: ['main-0'] },
+        { sha: 'main-0', parents: [], refs: [localBranch('main', true)] },
+      ],
+      head: 'main-0',
+      pending: true,
+    })
+
+    expect(sim.commitLane('origin-tip')).not.toBe(0)
+    expect(sim.commitLane('main-0')).toBe(0)
+    expect(sim.layout.maxLanes).toBe(2)
   })
 
   it('does not fork a remote-tracking branch that is just behind the current branch', () => {

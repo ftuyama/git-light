@@ -24,6 +24,8 @@ export const useSelectionStore = defineStore('selection', {
     compareRange: null as CompareRange | null,
     branchCreation: null as BranchCreation | null,
     graphFilter: '' as string,
+    /** Last "bring this commit to the top" request; the graph watches it. */
+    revealRequest: null as { sha: string; token: number } | null,
   }),
 
   getters: {
@@ -67,6 +69,16 @@ export const useSelectionStore = defineStore('selection', {
 
     setGraphFilter(query: string): void {
       this.graphFilter = query
+    },
+
+    /**
+     * Select a commit and ask the graph to bring it to the top of the view.
+     * The token makes repeating the same request scroll again.
+     */
+    revealCommit(sha: string | null): void {
+      this.select(sha)
+      if (!sha) return
+      this.revealRequest = { sha, token: (this.revealRequest?.token ?? 0) + 1 }
     },
 
     /** Sidebar branch click: highlight the branch and jump to its tip commit. */

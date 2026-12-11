@@ -86,7 +86,13 @@ export const repositoryGetters = {
       if (tipIndex != null) wipCommits.add(tipIndex)
     }
 
-    const baseLayout = splitForeignHeadLane(view.commits, view.layout, view.headIndex)
+    const headHasWip = hasPending && view.headIndex >= 0
+    const baseLayout = splitForeignHeadLane(
+      view.commits,
+      view.layout,
+      view.headIndex,
+      headHasWip,
+    )
 
     return placeStashes({
       layout: baseLayout,

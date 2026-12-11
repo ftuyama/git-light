@@ -91,6 +91,46 @@ describe('splitForeignHeadLane', () => {
     )
   })
 
+  it('keeps a same-named remote-tracking branch ahead of HEAD on its lane', () => {
+    // `origin/main` two commits ahead of the checked-out `main` (before a
+    // pull) is the same line, not a fork.
+    const commits = [
+      makeCommit('main-3', ['main-2'], [branchRef('main', 'remoteBranch')]),
+      makeCommit('main-2', ['main-1']),
+      makeCommit('main-1', ['main-0'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('main-0', []),
+    ]
+    const layout = splitForeignHeadLane(commits, computeGraphLayout(commits, 2), 2)
+
+    expect(layout.nodes.map((node) => node.lane)).toEqual([0, 0, 0, 0])
+    expect(layout.maxLanes).toBe(1)
+  })
+
+  it('splits that remote off when the local branch has a WIP row', () => {
+    const commits = [
+      makeCommit('main-3', ['main-2'], [branchRef('main', 'remoteBranch')]),
+      makeCommit('main-2', ['main-1']),
+      makeCommit('main-1', ['main-0'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('main-0', []),
+    ]
+    const layout = splitForeignHeadLane(commits, computeGraphLayout(commits, 2), 2, true)
+
+    expect(layout.nodes.map((node) => node.lane)).toEqual([1, 1, 0, 0])
+    expect(layout.maxLanes).toBe(2)
+  })
+
+  it('still splits a diverged remote-tracking branch off the head lane', () => {
+    const commits = [
+      makeCommit('origin-ahead', ['base'], [branchRef('main', 'remoteBranch')]),
+      makeCommit('local-ahead', ['base'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('base', []),
+    ]
+    const base = remapHeadLaneToLeft(computeGraphLayout(commits, 1), 1)
+    const layout = splitForeignHeadLane(commits, base, 1)
+
+    expect(layout.nodes.map((node) => node.lane)).toEqual([1, 0, 0])
+  })
+
   it('leaves shared history and HEAD’s own lane unchanged', () => {
     // A remote-tracking ref behind the current branch is shared history.
     const ancestor = makeCommit('ancestor', ['base'])

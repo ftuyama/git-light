@@ -138,10 +138,14 @@ function onBranchNameCancel(): void {
     </div>
 
     <div
-      class="relative flex items-center gap-2 px-2"
+      class="relative flex h-full items-center gap-2 px-2"
       :class="fillColumn === 'commit' ? 'min-w-0 flex-auto' : 'shrink-0'"
       :style="{ width: `${columnWidths.commit}px` }"
     >
+      <div
+        class="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full"
+        :style="{ backgroundColor: chipColor }"
+      />
       <input
         v-model="commitMessage"
         type="text"

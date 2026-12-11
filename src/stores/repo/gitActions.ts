@@ -235,7 +235,11 @@ export const gitActions = {
         this.refreshing = false
       }
       if (switchingBranch) {
-        useSelectionStore().select(this.commits[0]?.sha ?? null)
+        // Bring the new HEAD to the top so the branch's own history below it
+        // is visible, instead of the newest commit from any branch.
+        const headIndex = computeHeadCommitIndex(this.commits, this.repository?.headSha)
+        const headSha = headIndex >= 0 ? this.commits[headIndex].sha : this.commits[0]?.sha
+        useSelectionStore().revealCommit(headSha ?? null)
         useRepoDiffStore().resetOnRepoClose()
       }
     } else if (this.inProgressOperation) {

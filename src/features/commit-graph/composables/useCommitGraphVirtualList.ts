@@ -132,6 +132,21 @@ export function useCommitGraphVirtualList(options: {
     }
   })
 
+  // Checkout and similar jumps anchor the commit at the top of the viewport:
+  // its ancestors sit on the rows below, so "align: auto" would leave the
+  // branch's own history off screen.
+  watch(
+    () => selection.revealRequest,
+    (request) => {
+      if (!request) return
+      const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
+      if (commitIndex < 0) return
+      const virtualIndex = virtualIndexForCommitIndex(commitIndex)
+      if (virtualIndex < 0) return
+      virtualizer.value.scrollToIndex(virtualIndex, { align: 'start' })
+    },
+  )
+
   return {
     virtualizer,
     virtualItems,
