@@ -2,7 +2,6 @@ import { headCommitIndex as computeHeadCommitIndex } from '@/lib/graph/pendingGr
 import { authorKey } from '@/lib/graph/authorKey'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { placeStashes, type StashLaneResult } from '@/lib/graph/stashLanes'
-import { splitForeignHeadLane } from '@/lib/graph/computeGraphLayout'
 import { branchColor } from '@/lib/utils'
 import { translate } from '@/locales'
 import { isHeadBranch } from '@/lib/git/headRef'
@@ -62,8 +61,8 @@ export const repositoryGetters = {
     })
   },
   /**
-   * The layout the commit graph actually draws: the filtered view with HEAD's
-   * foreign segment split out and the stash lanes inserted.
+   * The layout the commit graph actually draws: the filtered view with the
+   * stash lanes inserted.
    */
   graphDisplayLayout(state: RepositoryState): StashLaneResult {
     // Pinia resolves sibling getters on `this` at runtime, but option getters
@@ -86,16 +85,8 @@ export const repositoryGetters = {
       if (tipIndex != null) wipCommits.add(tipIndex)
     }
 
-    const headHasWip = hasPending && view.headIndex >= 0
-    const baseLayout = splitForeignHeadLane(
-      view.commits,
-      view.layout,
-      view.headIndex,
-      headHasWip,
-    )
-
     return placeStashes({
-      layout: baseLayout,
+      layout: view.layout,
       commits: view.commits,
       stashes: state.stashes,
       indexBySha,

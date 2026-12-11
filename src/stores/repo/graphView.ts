@@ -245,7 +245,7 @@ export function buildGraphView(
   const index = headCommitIndex(visible, headSha ?? undefined)
   return {
     commits: visible,
-    layout: buildGraphLayout(visible, index),
+    layout: buildGraphLayout(visible),
     headIndex: index,
   }
 }

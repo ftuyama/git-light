@@ -6,7 +6,6 @@ import type { RepositoryData } from '@/types/git'
 import { gitService } from '@/lib/git'
 import { useToastStore } from '@/stores/toast'
 import { useUiStore } from '@/stores/ui'
-import { headCommitIndex } from '@/lib/graph/pendingGraphRow'
 import { buildGraphLayout, appendGraphLayout, EMPTY_LAYOUT, EMPTY_PAGE } from './graphLayout'
 import { graphSnapshotOptions, scheduleSnapshotRefresh } from './refreshScheduler'
 import { scheduleDiffReload } from './diffReloadScheduler'
@@ -234,8 +233,7 @@ export const lifecycleActions = {
   applySnapshot(this: LifecycleStore, data: RepositoryData, page?: CommitPageInfo): void {
     // Compute layout from the incoming data (not from `this`) so the whole
     // snapshot can land in a single $patch notification.
-    const headIndex = headCommitIndex(data.commits, data.repository.headSha)
-    const layout = buildGraphLayout(data.commits, headIndex)
+    const layout = buildGraphLayout(data.commits)
     this.$patch({
       repository: data.repository,
       commits: data.commits,
@@ -730,7 +728,7 @@ export const lifecycleActions = {
         if (scopes.includes('commits')) {
           this.commits = data.commits
           this.commitPage = gitService.commitPage ?? { ...EMPTY_PAGE }
-          this.layout = buildGraphLayout(this.commits, this.headCommitIndex)
+          this.layout = buildGraphLayout(this.commits)
         }
         if (scopes.includes('branches')) {
           this.branches = data.branches
@@ -794,7 +792,7 @@ export const lifecycleActions = {
       const prevCommits = this.commits
       this.commits = [...prevCommits, ...newCommits]
       this.commitPage = result.page
-      this.layout = appendGraphLayout(prevCommits, newCommits, this.layout, this.headCommitIndex)
+      this.layout = appendGraphLayout(prevCommits, newCommits, this.layout)
     } finally {
       this.loadingMoreCommits = false
     }

@@ -26,12 +26,9 @@ const PRELOAD_CONCURRENCY = 2
 /** Paths currently being warmed, so hover + startup cannot fetch twice. */
 const inFlight = new Set<string>()
 
-import { headCommitIndex } from '@/lib/graph/pendingGraphRow'
-
 function toCachedEntry(data: RepositoryData, page: CommitPageInfo): CachedTabState | null {
   if (!data.repository) return null
-  const headIndex = headCommitIndex(data.commits, data.repository.headSha)
-  const layout = buildGraphLayout(data.commits, headIndex)
+  const layout = buildGraphLayout(data.commits)
   return {
     path: data.repository.path,
     repository: { ...data.repository },

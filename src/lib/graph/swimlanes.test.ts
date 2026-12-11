@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildCommitIndex } from './commitIndex'
-import { computeGraphLayout, splitForeignHeadLane, type GraphLayout } from './computeGraphLayout'
-import { remapHeadLaneToLeft } from './remapHeadLaneLeft'
+import { computeGraphLayout, type GraphLayout } from './computeGraphLayout'
 import { buildGraphRows } from './stashGraphRows'
 import { placeStashes } from './stashLanes'
 import type { Commit, Ref } from '@/types/git'
@@ -9,9 +8,8 @@ import type { Commit, Ref } from '@/types/git'
 /**
  * End-to-end swimlane simulation.
  *
- * Mirrors the renderer pipeline: `computeGraphLayout` -> `remapHeadLaneToLeft`
- * -> `splitForeignHeadLane` -> `placeStashes`, plus the WIP/lane-shared inputs
- * the store getter feeds it. Returns the lane of every commit/stash and an
+ * Mirrors the renderer pipeline: `computeGraphLayout` -> `placeStashes`, plus
+ * the WIP/lane-shared inputs the store getter feeds it. Returns the lane of every commit/stash and an
  * ASCII diagram, so graph rules can be asserted (and regressions debugged)
  * without a browser.
  */
@@ -68,8 +66,7 @@ function remoteBranch(label: string): Ref {
 function simulate(input: SimInput) {
   const commits = input.commits.map(makeCommit)
   const headIndex = commits.findIndex((commit) => commit.sha === input.head)
-  const raw = remapHeadLaneToLeft(computeGraphLayout(commits, headIndex), headIndex)
-  const layout = splitForeignHeadLane(commits, raw, headIndex, input.pending ?? false)
+  const layout = computeGraphLayout(commits)
   const indexBySha = buildCommitIndex(commits)
 
   const wipCommits = new Set<number>()
@@ -190,7 +187,7 @@ describe('swimlane simulation', () => {
     expect(sim.render()).toContain('W . .  WIP')
   })
 
-  it('moves commits ahead of HEAD out of the current branch lane', () => {
+  it('keeps a branch ahead of HEAD on the same line', () => {
     const sim = simulate({
       commits: [
         { sha: 'fix-tip', parents: ['head'], refs: [localBranch('fix/notifier')] },
@@ -202,9 +199,12 @@ describe('swimlane simulation', () => {
     })
 
     expect(sim.commitLane('head')).toBe(0)
-    expect(sim.commitLane('fix-tip')).not.toBe(0)
-    // HEAD has no WIP, so the stash may join its branch lane.
-    expect(sim.stashLanes).toEqual([0])
+    // `fix-tip` continues the same line instead of forking off it.
+    expect(sim.commitLane('fix-tip')).toBe(0)
+    expect(sim.layout.maxLanes).toBe(1)
+    // HEAD has no WIP, but `fix-tip` continues its lane, so the stash gets
+    // its own lane instead of sitting in the middle of the line.
+    expect(sim.stashLanes).toEqual([1])
   })
 
   it('keeps a same-named remote branch ahead of HEAD in the current lane', () => {
@@ -224,9 +224,9 @@ describe('swimlane simulation', () => {
     expect(sim.layout.maxLanes).toBe(1)
   })
 
-  it('splits a same-named remote off when the local branch has a WIP row', () => {
-    // Uncommitted work on `main` is not on `origin/main`, so the two lines
-    // genuinely diverge and must keep separate lanes.
+  it('keeps a same-named remote ahead of HEAD on one lane with a WIP row', () => {
+    // Lanes never depend on HEAD: the uncommitted row lands in the line, it
+    // does not split the remote branch off.
     const sim = simulate({
       commits: [
         { sha: 'origin-tip', parents: ['main-1'], refs: [remoteBranch('main')] },
@@ -237,9 +237,9 @@ describe('swimlane simulation', () => {
       pending: true,
     })
 
-    expect(sim.commitLane('origin-tip')).not.toBe(0)
+    expect(sim.commitLane('origin-tip')).toBe(0)
     expect(sim.commitLane('main-0')).toBe(0)
-    expect(sim.layout.maxLanes).toBe(2)
+    expect(sim.layout.maxLanes).toBe(1)
   })
 
   it('does not fork a remote-tracking branch that is just behind the current branch', () => {
@@ -301,6 +301,31 @@ describe('swimlane simulation', () => {
         'C . .  base',
       ].join('\n'),
     )
+  })
+
+  it('draws the same lanes and colors whichever branch is checked out', () => {
+    // Checking out a branch only moves HEAD: the graph must not renumber (and
+    // so recolor) lanes, the way GitKraken keeps them stable.
+    const commits = [
+      { sha: 'feat-tip', parents: ['base'], refs: [localBranch('feature')] },
+      { sha: 'main-tip', parents: ['base'], refs: [localBranch('main')] },
+      { sha: 'qa-tip', parents: ['base'], refs: [remoteBranch('qa')] },
+      { sha: 'base', parents: ['root'] },
+      { sha: 'root', parents: [] },
+    ]
+
+    const onFeature = simulate({ commits, head: 'feat-tip' })
+    const onMain = simulate({ commits, head: 'main-tip' })
+    const onQa = simulate({ commits, head: 'qa-tip' })
+
+    const snapshot = (sim: ReturnType<typeof simulate>): string[] =>
+      sim.layout.nodes.map((node) => `${node.sha}@${node.lane}:${node.color}`)
+
+    expect(onMain.layout.nodes.map((node) => node.color)).toEqual(
+      onFeature.layout.nodes.map((node) => node.color),
+    )
+    expect(snapshot(onMain)).toEqual(snapshot(onFeature))
+    expect(snapshot(onQa)).toEqual(snapshot(onFeature))
   })
 })
 
