@@ -129,7 +129,7 @@ function finishPointerDrag(event: PointerEvent, cancelled: boolean): void {
   const source = repo.branches.find((entry) => entry.id === sourceId)
   const target = repo.branches.find((entry) => entry.id === targetId)
   if (!source || !target) return
-  branchDrag.pendingIntegrate = { source, target }
+  branchDrag.pendingIntegrate = { source, target, x: event.clientX, y: event.clientY }
 }
 
 function onPointerUp(event: PointerEvent): void {
@@ -162,7 +162,7 @@ function onDrop(event: DragEvent): void {
   if (!sourceId || !target || sourceId === target.id) return
   const source = repo.branches.find((entry) => entry.id === sourceId)
   if (!source) return
-  branchDrag.pendingIntegrate = { source, target }
+  branchDrag.pendingIntegrate = { source, target, x: event.clientX, y: event.clientY }
 }
 
 onUnmounted(() => {

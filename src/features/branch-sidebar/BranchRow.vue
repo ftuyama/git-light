@@ -79,7 +79,7 @@ function onDrop(event: DragEvent): void {
   const source = findBranch(sourceId)
   if (!source) return
 
-  branchDrag.pendingIntegrate = { source, target: props.branch }
+  branchDrag.pendingIntegrate = { source, target: props.branch, x: event.clientX, y: event.clientY }
 }
 
 const dotColor = computed(

@@ -7,7 +7,12 @@ export const useBranchDragStore = defineStore('branchDrag', {
   state: () => ({
     draggingId: null as string | null,
     dropTargetId: null as string | null,
-    pendingIntegrate: null as { source: Branch; target: Branch } | null,
+    pendingIntegrate: null as {
+      source: Branch
+      target: Branch
+      x?: number
+      y?: number
+    } | null,
   }),
   actions: {
     startDrag(branchId: string): void {
@@ -33,5 +38,5 @@ export function readBranchDragPayload(dataTransfer: DataTransfer): string | null
 }
 
 export function branchIntegrateLabel(branch: Branch): string {
-  return branch.name
+  return branch.kind === 'remote' && branch.remote ? `${branch.remote}/${branch.name}` : branch.name
 }

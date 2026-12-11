@@ -6,7 +6,7 @@ import { storeToRefs } from 'pinia'
 import Toolbar from '@/features/toolbar/Toolbar.vue'
 import RepoTabs from '@/features/toolbar/RepoTabs.vue'
 import BranchSidebar from '@/features/branch-sidebar/BranchSidebar.vue'
-import BranchIntegrateDialogHost from '@/features/branch-sidebar/BranchIntegrateDialogHost.vue'
+import BranchIntegrateMenu from '@/features/branch-sidebar/BranchIntegrateMenu.vue'
 import CommitGraph from '@/features/commit-graph/CommitGraph.vue'
 import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
 import StatusBar from '@/features/status-bar/StatusBar.vue'
@@ -324,7 +324,7 @@ useKeyboardShortcuts(dynamicShortcuts)
     <SearchOverlay />
     <FileHistoryDialog />
     <InteractiveRebaseDialog />
-    <BranchIntegrateDialogHost />
+    <BranchIntegrateMenu />
     </template>
 
     <AppSettingsDialog />
