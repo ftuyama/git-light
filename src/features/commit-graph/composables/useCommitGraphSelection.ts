@@ -45,7 +45,11 @@ export function useCommitGraphState() {
   const selection = useSelectionStore()
   const { selectedSha, selectedStash } = storeToRefs(selection)
 
-  const showLoading = computed(() => repo.loading || repo.branchSwitching)
+  // Only a repository open/switch blanks the graph. A branch checkout keeps
+  // the current rows on screen: the snapshot replaces them atomically, so
+  // flashing the skeleton would just discard the scroll position for nothing.
+  // The toolbar already spins its branch picker while `branchSwitching` is set.
+  const showLoading = computed(() => repo.loading)
   const hasPendingRow = computed(() => repo.hasPendingChanges && repo.graphView.headIndex >= 0)
   const headIndex = computed(() => repo.graphView.headIndex)
   const pendingRowSelected = computed(
