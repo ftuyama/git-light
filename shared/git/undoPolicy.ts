@@ -12,6 +12,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'merge-continue': 'head',
   rebase: 'head',
   'rebase-from-here': 'head',
+  'rebase-range': 'head',
   'interactive-rebase': 'head',
   'rebase-continue': 'head',
   'cherry-pick': 'head',
@@ -72,6 +73,8 @@ export function journalLabel(action: GitAction): string {
       return target ? `Rebase onto ${target}` : 'Rebase'
     case 'rebase-from-here':
       return 'Rebase from commit'
+    case 'rebase-range':
+      return target ? `Rebase ${target}` : 'Rebase'
     case 'interactive-rebase':
       return 'Interactive rebase'
     case 'cherry-pick':

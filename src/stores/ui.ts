@@ -34,7 +34,10 @@ import {
   type FileListView,
   type HiddenAuthor,
   type HiddenBranchesRepo,
+  type HiddenRemotesRepo,
   type HiddenStashesRepo,
+  type HiddenTagsRepo,
+  type SoloRefsRepo,
   type PullDefault,
   type RepoTabPref,
   type SectionKey,
@@ -91,6 +94,9 @@ function snapshot(state: {
   hiddenAuthors: HiddenAuthor[]
   hiddenBranchesByRepo: HiddenBranchesRepo[]
   hiddenStashesByRepo: HiddenStashesRepo[]
+  hiddenTagsByRepo: HiddenTagsRepo[]
+  hiddenRemotesByRepo: HiddenRemotesRepo[]
+  soloRefsByRepo: SoloRefsRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -135,6 +141,9 @@ function snapshot(state: {
     hiddenAuthors: state.hiddenAuthors,
     hiddenBranchesByRepo: state.hiddenBranchesByRepo,
     hiddenStashesByRepo: state.hiddenStashesByRepo,
+    hiddenTagsByRepo: state.hiddenTagsByRepo,
+    hiddenRemotesByRepo: state.hiddenRemotesByRepo,
+    soloRefsByRepo: state.soloRefsByRepo,
     commitGraphLimit: state.commitGraphLimit,
     showTimeMarkers: state.showTimeMarkers,
     showMergeIndicators: state.showMergeIndicators,
@@ -184,6 +193,9 @@ export const useUiStore = defineStore('ui', {
     hiddenAuthors: [] as HiddenAuthor[],
     hiddenBranchesByRepo: [] as HiddenBranchesRepo[],
     hiddenStashesByRepo: [] as HiddenStashesRepo[],
+    hiddenTagsByRepo: [] as HiddenTagsRepo[],
+    hiddenRemotesByRepo: [] as HiddenRemotesRepo[],
+    soloRefsByRepo: [] as SoloRefsRepo[],
     commitGraphLimit: defaultPreferences().commitGraphLimit,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -288,6 +300,18 @@ export const useUiStore = defineStore('ui', {
         path: entry.path,
         shas: [...entry.shas],
       }))
+      this.hiddenTagsByRepo = saved.hiddenTagsByRepo.map((entry) => ({
+        path: entry.path,
+        names: [...entry.names],
+      }))
+      this.hiddenRemotesByRepo = saved.hiddenRemotesByRepo.map((entry) => ({
+        path: entry.path,
+        names: [...entry.names],
+      }))
+      this.soloRefsByRepo = saved.soloRefsByRepo.map((entry) => ({
+        path: entry.path,
+        refs: [...entry.refs],
+      }))
       this.commitGraphLimit = saved.commitGraphLimit
       this.showTimeMarkers = saved.showTimeMarkers
       this.showMergeIndicators = saved.showMergeIndicators
@@ -347,6 +371,9 @@ export const useUiStore = defineStore('ui', {
           hiddenAuthors: this.hiddenAuthors,
           hiddenBranchesByRepo: this.hiddenBranchesByRepo,
           hiddenStashesByRepo: this.hiddenStashesByRepo,
+          hiddenTagsByRepo: this.hiddenTagsByRepo,
+          hiddenRemotesByRepo: this.hiddenRemotesByRepo,
+          soloRefsByRepo: this.soloRefsByRepo,
           commitGraphLimit: this.clampedCommitGraphLimit,
           showTimeMarkers: this.showTimeMarkers,
           showMergeIndicators: this.showMergeIndicators,
@@ -612,6 +639,69 @@ export const useUiStore = defineStore('ui', {
       this.hiddenStashesByRepo = this.hiddenStashesByRepo.filter(
         (entry) => entry.path !== path,
       )
+    },
+    hiddenTagNamesFor(path: string | null | undefined): string[] {
+      if (!path) return []
+      return this.hiddenTagsByRepo.find((entry) => entry.path === path)?.names ?? []
+    },
+    isTagHidden(path: string | null | undefined, name: string): boolean {
+      return this.hiddenTagNamesFor(path).includes(name)
+    },
+    toggleTagHidden(path: string | null | undefined, name: string): void {
+      if (!path || !name) return
+      const others = this.hiddenTagsByRepo.filter((entry) => entry.path !== path)
+      const current = new Set(this.hiddenTagNamesFor(path))
+      if (current.has(name)) current.delete(name)
+      else current.add(name)
+      this.hiddenTagsByRepo = current.size
+        ? [...others, { path, names: [...current] }]
+        : others
+    },
+    clearHiddenTags(path: string | null | undefined): void {
+      if (!path) return
+      this.hiddenTagsByRepo = this.hiddenTagsByRepo.filter((entry) => entry.path !== path)
+    },
+    hiddenRemoteNamesFor(path: string | null | undefined): string[] {
+      if (!path) return []
+      return this.hiddenRemotesByRepo.find((entry) => entry.path === path)?.names ?? []
+    },
+    isRemoteHidden(path: string | null | undefined, name: string): boolean {
+      return this.hiddenRemoteNamesFor(path).includes(name)
+    },
+    toggleRemoteHidden(path: string | null | undefined, name: string): void {
+      if (!path || !name) return
+      const others = this.hiddenRemotesByRepo.filter((entry) => entry.path !== path)
+      const current = new Set(this.hiddenRemoteNamesFor(path))
+      if (current.has(name)) current.delete(name)
+      else current.add(name)
+      this.hiddenRemotesByRepo = current.size
+        ? [...others, { path, names: [...current] }]
+        : others
+    },
+    clearHiddenRemotes(path: string | null | undefined): void {
+      if (!path) return
+      this.hiddenRemotesByRepo = this.hiddenRemotesByRepo.filter((entry) => entry.path !== path)
+    },
+    soloRefsFor(path: string | null | undefined): string[] {
+      if (!path) return []
+      return this.soloRefsByRepo.find((entry) => entry.path === path)?.refs ?? []
+    },
+    isRefSoloed(path: string | null | undefined, key: string): boolean {
+      return this.soloRefsFor(path).includes(key)
+    },
+    toggleSoloRef(path: string | null | undefined, key: string): void {
+      if (!path || !key) return
+      const others = this.soloRefsByRepo.filter((entry) => entry.path !== path)
+      const current = new Set(this.soloRefsFor(path))
+      if (current.has(key)) current.delete(key)
+      else current.add(key)
+      this.soloRefsByRepo = current.size
+        ? [...others, { path, refs: [...current] }]
+        : others
+    },
+    clearSoloRefs(path: string | null | undefined): void {
+      if (!path) return
+      this.soloRefsByRepo = this.soloRefsByRepo.filter((entry) => entry.path !== path)
     },
     setCommitGraphLimit(value: number): void {
       this.commitGraphLimit = clampCommitGraphLimit(value)

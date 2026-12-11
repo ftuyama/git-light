@@ -32,6 +32,7 @@ export type GitActionKind =
   | 'rebase'
   | 'interactive-rebase'
   | 'rebase-from-here'
+  | 'rebase-range'
   | 'rebase-continue'
   | 'rebase-abort'
   | 'rebase-skip'
@@ -115,6 +116,8 @@ export interface GitAction {
 export interface ActionResult {
   ok: boolean
   message: string
+  /** Successful action that changed nothing; render as neutral information. */
+  noop?: boolean
   errorCode?: import('./errors').GitErrorCode
   /** Paths git named in the failure, e.g. files blocking a checkout. */
   files?: string[]

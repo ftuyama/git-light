@@ -143,9 +143,23 @@ const rows = computed<Row[]>(() => {
 })
 
 function tagMenu(tag: Tag): MenuItem[] {
+  const path = repo.repository?.path
+  const hidden = ui.isTagHidden(path, tag.name)
+  const soloed = ui.isRefSoloed(path, `tag:${tag.name}`)
   return [
     { label: translate('branches.tags.checkout'), onSelect: () => void repo.runAction({ kind: 'checkout-tag', target: tag.name }) },
     { label: translate('branches.tags.deleteTag'), danger: true, onSelect: () => void repo.runAction({ kind: 'delete-tag', target: tag.name }) },
+    { separator: true },
+    {
+      label: translate(hidden ? 'branches.row.show' : 'branches.row.hide'),
+      icon: hidden ? Eye : EyeOff,
+      onSelect: () => ui.toggleTagHidden(path, tag.name),
+    },
+    {
+      label: translate(soloed ? 'graph.branchMenu.stopSolo' : 'graph.branchMenu.solo'),
+      icon: Eye,
+      onSelect: () => ui.toggleSoloRef(path, `tag:${tag.name}`),
+    },
   ]
 }
 
@@ -169,7 +183,23 @@ function stashMenu(stash: Stash): MenuItem[] {
 }
 
 function groupMenu(row: Extract<Row, { kind: 'group' }>): MenuItem[] {
-  if (row.remote) return []
+  if (row.remote) {
+    const path = repo.repository?.path
+    const hidden = ui.isRemoteHidden(path, row.label)
+    const soloed = ui.isRefSoloed(path, `remote:${row.label}`)
+    return [
+      {
+        label: translate(hidden ? 'branches.row.show' : 'branches.row.hide'),
+        icon: hidden ? Eye : EyeOff,
+        onSelect: () => ui.toggleRemoteHidden(path, row.label),
+      },
+      {
+        label: translate(soloed ? 'graph.branchMenu.stopSolo' : 'graph.branchMenu.solo'),
+        icon: Eye,
+        onSelect: () => ui.toggleSoloRef(path, `remote:${row.label}`),
+      },
+    ]
+  }
   const deletable = row.branches.filter((branch) => !branch.isCurrent)
   if (deletable.length === 0) {
     return [{ label: translate('branches.menu.noneToDelete'), disabled: true }]
@@ -335,20 +365,24 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
             </div>
           </ContextMenu>
 
-          <button
+          <ContextMenu
             v-else-if="row.kind === 'group'"
-            class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
-            @click="toggleGroup(row.group)"
+            :items="groupMenu(row)"
           >
-            <RemoteProviderIcon
-              v-if="remoteProviders.get(row.label)"
-              :provider="remoteProviders.get(row.label)!"
-              :size="13"
-              class="shrink-0 text-[var(--color-fg-subtle)]"
-            />
-            <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
-            <span class="flex-1 text-start">{{ row.label }}</span>
-          </button>
+            <button
+              class="focus-ring flex h-7 w-full items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+              @click="toggleGroup(row.group)"
+            >
+              <RemoteProviderIcon
+                v-if="remoteProviders.get(row.label)"
+                :provider="remoteProviders.get(row.label)!"
+                :size="13"
+                class="shrink-0 text-[var(--color-fg-subtle)]"
+              />
+              <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
+              <span class="flex-1 text-start">{{ row.label }}</span>
+            </button>
+          </ContextMenu>
         </template>
       </template>
     </SidebarVirtualList>

@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Шаблон файлов, которые больше не отслеживать",
     "pushRejectedTitle": "Push отклонён",
     "pushRejectedMessage": "В удалённом репозитории есть коммиты, которых нет в {branch}.\nВыполните Pull, чтобы объединить их, или force-push, чтобы перезаписать.",
-    "forcePush": "Force-push"
+    "forcePush": "Force-push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Не удалось открыть {path}.",

@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "نمط الملفات المراد إيقاف تتبعها",
     "pushRejectedTitle": "تم رفض الدفع",
     "pushRejectedMessage": "يحتوي المستودع البعيد على commits غير موجودة في {branch}.\nنفّذ سحب لدمجها أو دفع قسري لاستبدالها.",
-    "forcePush": "دفع قسري"
+    "forcePush": "دفع قسري",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "تعذّر فتح {path}.",

@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "File pattern to stop tracking",
     "pushRejectedTitle": "Push Rejected",
     "pushRejectedMessage": "The remote has commits that {branch} does not have.\nPull to integrate them, or force push to overwrite them.",
-    "forcePush": "Force Push"
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Could not open {path}.",

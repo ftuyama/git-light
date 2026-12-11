@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "İzlemesi durdurulacak dosya kalıbı",
     "pushRejectedTitle": "Push reddedildi",
     "pushRejectedMessage": "Uzakta {branch} dalında olmayan commit'ler var.\nBirleştirmek için Pull, üzerine yazmak için Zorla Push yapın.",
-    "forcePush": "Zorla Push"
+    "forcePush": "Zorla Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} açılamadı.",

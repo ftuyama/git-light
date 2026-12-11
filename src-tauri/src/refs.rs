@@ -692,6 +692,14 @@ pub fn read_repo_state(git_dir: &Path) -> RepoState {
         bisecting,
         operation_label,
         operation_source,
+        merge_message: merging
+            .then(|| {
+                std::fs::read_to_string(git_dir.join("MERGE_MSG"))
+                    .ok()
+                    .map(|message| message.trim_end().to_string())
+                    .filter(|message| !message.is_empty())
+            })
+            .flatten(),
     }
 }
 
@@ -1308,6 +1316,10 @@ u UU N... 100644 100644 100644 100644 aaa bbb ccc ddd conflict.ts\0";
         assert!(merging.merging);
         assert_eq!(merging.operation_label.as_deref(), Some("MERGING"));
         assert_eq!(merging.operation_source.as_deref(), Some("feature/x"));
+        assert_eq!(
+            merging.merge_message.as_deref(),
+            Some("Merge branch 'feature/x'")
+        );
         std::fs::remove_file(dir.join("MERGE_HEAD")).unwrap();
         std::fs::remove_file(dir.join("MERGE_MSG")).unwrap();
         std::fs::write(

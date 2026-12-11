@@ -59,4 +59,32 @@ describe('selection reveal requests', () => {
       mode: 'center',
     })
   })
+
+  it('toggles commits into the batch selection and clears it back to one', () => {
+    const selection = useSelectionStore()
+
+    selection.select('a')
+    selection.toggleSha('b')
+    selection.toggleSha('c')
+
+    expect(selection.selectedShas).toEqual(['a', 'b', 'c'])
+    expect(selection.hasMultiSelection).toBe(true)
+
+    selection.toggleSha('b')
+    expect(selection.selectedShas).toEqual(['a', 'c'])
+
+    selection.clearMultiSelection()
+    expect(selection.selectedShas).toEqual(['c'])
+    expect(selection.hasMultiSelection).toBe(false)
+  })
+
+  it('selecting a single row collapses a batch selection', () => {
+    const selection = useSelectionStore()
+
+    selection.select('a')
+    selection.toggleSha('b')
+    selection.select('c')
+
+    expect(selection.selectedShas).toEqual(['c'])
+  })
 })

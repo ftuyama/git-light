@@ -56,13 +56,22 @@ const hiddenBranchCount = computed(() =>
   ui.hiddenBranchIdsFor(repo.repository?.path).length,
 )
 const hasViewFilters = computed(
-  () => ui.graphOnlyMyWork || ui.hiddenAuthors.length > 0 || hiddenBranchCount.value > 0,
+  () =>
+    ui.graphOnlyMyWork ||
+    ui.hiddenAuthors.length > 0 ||
+    hiddenBranchCount.value > 0 ||
+    ui.hiddenTagNamesFor(repo.repository?.path).length > 0 ||
+    ui.hiddenRemoteNamesFor(repo.repository?.path).length > 0 ||
+    ui.soloRefsFor(repo.repository?.path).length > 0,
 )
 
 function resetViewFilters(): void {
   ui.setGraphOnlyMyWork(false)
   ui.clearHiddenAuthors()
   ui.clearHiddenBranches(repo.repository?.path)
+  ui.clearHiddenTags(repo.repository?.path)
+  ui.clearHiddenRemotes(repo.repository?.path)
+  ui.clearSoloRefs(repo.repository?.path)
 }
 
 /** Share the center column between the graph and the terminal dock. */

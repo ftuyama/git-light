@@ -124,6 +124,8 @@ export interface RepoState {
   operationLabel: string | null
   /** Branch/commit being merged, cherry-picked, reverted or rebased. */
   operationSource: string | null
+  /** Prepared commit message for an in-progress merge (MERGE_MSG). */
+  mergeMessage?: string | null
 }
 
 export interface WireRepository {
@@ -457,6 +459,8 @@ export interface ExecutedGitCommand {
 export interface ActionEnvelope {
   ok: boolean
   message: string
+  /** Successful action that changed nothing (e.g. no local changes to stash). */
+  noop?: boolean
   error?: import('./errors').SerializedGitError
   /** Conflicted files when an operation stops mid-way. */
   conflicts?: string[]

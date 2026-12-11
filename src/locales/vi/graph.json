@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Sao chép SHA",
     "openOnGithub": "Mở trên GitHub",
-    "hideAuthor": "Ẩn commit của {name}"
+    "hideAuthor": "Ẩn commit của {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Bỏ ghim khỏi yêu thích",
     "createTag": "Tạo thẻ tại đây…",
     "deleteRemote": "Xóa nhánh remote",
-    "delete": "Xóa nhánh"
+    "delete": "Xóa nhánh",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Áp dụng stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Chưa cấu hình remote GitHub cho kho lưu trữ này",
     "clipboardUnavailable": "Clipboard không khả dụng",
     "copyFailed": "Không thể sao chép vào clipboard",
-    "copied": "Đã sao chép {target}"
+    "copied": "Đã sao chép {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "tên nhánh",
@@ -144,7 +156,9 @@
     "noAuthors": "Không có tác giả trong chế độ xem",
     "clearHiddenAuthors": "Hiện tất cả tác giả",
     "resetFilters": "Đặt lại bộ lọc hiển thị",
-    "showHiddenBranches": "Hiện các nhánh bị ẩn ({count})"
+    "showHiddenBranches": "Hiện các nhánh bị ẩn ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Không có commit nào khớp bộ lọc hiển thị",
@@ -155,5 +169,9 @@
     "title": "HEAD tách rời",
     "message": "Các commit tạo ở đây không thuộc nhánh nào.",
     "createBranch": "Tạo nhánh tại đây"
-  }
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

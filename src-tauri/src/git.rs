@@ -77,6 +77,8 @@ pub struct RepoState {
     pub operation_label: Option<String>,
     /// Branch/commit being merged, cherry-picked, reverted or rebased.
     pub operation_source: Option<String>,
+    /// Prepared commit message for an in-progress merge (MERGE_MSG).
+    pub merge_message: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]

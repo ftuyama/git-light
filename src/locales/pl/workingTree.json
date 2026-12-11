@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP na {branch}",
     "wip": "WIP",
-    "close": "Zamknij pliki stasha"
+    "close": "Zamknij pliki stasha",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Zacommituj zmiany w {count} pliku | Zacommituj zmiany w {count} plikach | Zacommituj zmiany w {count} plikach",
@@ -87,7 +88,8 @@
     "deleteFile": "Usuń plik",
     "stageFile": "Dodaj plik do stagingu",
     "unstageFile": "Usuń plik ze stagingu",
-    "applyStashedFile": "Zastosuj plik ze schowka"
+    "applyStashedFile": "Zastosuj plik ze schowka",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Widok listy plików",

@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP trên {branch}",
     "wip": "WIP",
-    "close": "Đóng tệp của stash"
+    "close": "Đóng tệp của stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commit thay đổi cho {count} tệp",
@@ -87,7 +88,8 @@
     "deleteFile": "Xóa tệp",
     "stageFile": "Stage tệp",
     "unstageFile": "Bỏ stage tệp",
-    "applyStashedFile": "Áp dụng tệp từ stash"
+    "applyStashedFile": "Áp dụng tệp từ stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Chế độ xem danh sách tệp",

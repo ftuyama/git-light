@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP على {branch}",
     "wip": "WIP",
-    "close": "إغلاق ملفات الستاش"
+    "close": "إغلاق ملفات الستاش",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "التزام تغييرات {count} ملف | الالتزام بتغييرات {count} ملف واحد | الالتزام بتغييرات {count} ملفان | الالتزام بتغييرات {count} ملفات | الالتزام بتغييرات {count} ملفًا | الالتزام بتغييرات {count} ملف",
@@ -87,7 +88,8 @@
     "deleteFile": "حذف الملف",
     "stageFile": "تجهيز الملف",
     "unstageFile": "إلغاء تجهيز الملف",
-    "applyStashedFile": "تطبيق ملف من الستاش"
+    "applyStashedFile": "تطبيق ملف من الستاش",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "عرض قائمة الملفات",

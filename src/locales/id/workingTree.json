@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP di {branch}",
     "wip": "WIP",
-    "close": "Tutup file stash"
+    "close": "Tutup file stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commit Perubahan ke {count} File",
@@ -87,7 +88,8 @@
     "deleteFile": "Hapus File",
     "stageFile": "Stage file",
     "unstageFile": "Unstage file",
-    "applyStashedFile": "Terapkan file dari stash"
+    "applyStashedFile": "Terapkan file dari stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Tampilan daftar file",

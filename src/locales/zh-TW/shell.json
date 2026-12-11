@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "要停止追蹤的檔案模式",
     "pushRejectedTitle": "推送被拒絕",
     "pushRejectedMessage": "遠端包含 {branch} 沒有的提交。\n請執行拉取合併，或強制推送覆寫。",
-    "forcePush": "強制推送"
+    "forcePush": "強制推送",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "無法開啟 {path}。",

@@ -24,7 +24,7 @@ const repo = useRepositoryStore()
 const selection = useSelectionStore()
 const ui = useUiStore()
 const branchDrag = useBranchDragStore()
-const { selectedBranchId } = storeToRefs(selection)
+const { selectedBranchId, selectedShas } = storeToRefs(selection)
 
 const dragEnabled = computed(
   () => !repo.branchSwitching && !repo.busyAction && !repo.inProgressOperation,
@@ -102,9 +102,16 @@ const nameSegments = computed(() => highlightBranchName(displayName.value, props
 const isHiddenFromGraph = computed(() =>
   ui.isBranchHidden(repo.repository?.path, props.branch.id),
 )
+const isSoloed = computed(() =>
+  ui.isRefSoloed(repo.repository?.path, `branch:${props.branch.id}`),
+)
 
 function toggleHiddenFromGraph(): void {
   ui.toggleBranchHidden(repo.repository?.path, props.branch.id)
+}
+
+function toggleSolo(): void {
+  ui.toggleSoloRef(repo.repository?.path, `branch:${props.branch.id}`)
 }
 
 const menu = computed(() =>
@@ -114,6 +121,9 @@ const menu = computed(() =>
     history: true,
     hiddenFromGraph: isHiddenFromGraph.value,
     onToggleHidden: toggleHiddenFromGraph,
+    soloed: isSoloed.value,
+    onToggleSolo: toggleSolo,
+    selectedCommitCount: selectedShas.value.length,
   }),
 )
 </script>

@@ -236,7 +236,11 @@ export const gitActions = {
       const hint =
         !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
       const toastMessage = hint ? `${result.message} — ${hint}` : result.message
-      toast.push(toastMessage, result.ok ? 'success' : 'error')
+      if (result.noop) {
+        toast.push(translate('workingTree.stash.nothingToStash'), 'info')
+      } else {
+        toast.push(toastMessage, result.ok ? 'success' : 'error')
+      }
     }
     useGitOutputStore().log(startPath, action, result)
     // A switch while the action ran means the result belongs to the outgoing
@@ -260,7 +264,10 @@ export const gitActions = {
         useSelectionStore().revealCommit(headSha ?? null)
         useRepoDiffStore().resetOnRepoClose()
       }
-    } else if (this.inProgressOperation) {
+    } else if (result.errorCode === 'MergeConflict' || this.inProgressOperation) {
+      // A conflicting merge/rebase/cherry-pick leaves worktree state the UI
+      // must show immediately; watcher events fired during the action were
+      // suppressed, so refresh status here instead of waiting for the next one.
       await this.refreshSnapshot(['status', 'branches'])
     }
 
@@ -588,6 +595,42 @@ export const gitActions = {
     })
   },
 
+  /** Rebase the contiguous selection's commits on top of `target`. */
+  async rebaseSelectionOnto(this: GitActionsStore, target: string): Promise<boolean> {
+    const selected = new Set(useSelectionStore().selectedShas)
+    if (selected.size < 2) return false
+    const commits = this.commits
+    const indexes = commits
+      .map((commit, index) => (selected.has(commit.sha) ? index : -1))
+      .filter((index) => index >= 0)
+      .sort((a, b) => a - b)
+    if (indexes.length !== selected.size) {
+      useToastStore().push(translate('graph.toast.selectionNotLoaded'), 'error')
+      return false
+    }
+    for (let i = 0; i < indexes.length - 1; i++) {
+      if (commits[indexes[i]].parents[0] !== commits[indexes[i + 1]].sha) {
+        useToastStore().push(translate('graph.toast.linearRangeRequired'), 'error')
+        return false
+      }
+    }
+    const newest = commits[indexes[0]]
+    if (newest.sha !== this.repository?.headSha) {
+      useToastStore().push(translate('graph.toast.rebaseFromHead'), 'error')
+      return false
+    }
+    const upstream = commits[indexes[indexes.length - 1]].parents[0]
+    if (!upstream) {
+      useToastStore().push(translate('graph.toast.rootCommitRange'), 'error')
+      return false
+    }
+    return this.runAction({
+      kind: 'rebase-range',
+      target,
+      meta: { upstream },
+    })
+  },
+
   async resetTo(this: GitActionsStore, mode: 'reset-soft' | 'reset-mixed' | 'reset-hard', sha?: string): Promise<void> {
     const target =
       sha ??
@@ -711,10 +754,28 @@ export const gitActions = {
 
   async abortOperation(this: GitActionsStore): Promise<void> {
     const s = this.repository?.state
-    if (s?.merging) await this.runAction({ kind: 'merge-abort' }, { skipConfirm: true })
-    else if (s?.rebasing) await this.runAction({ kind: 'rebase-abort' }, { skipConfirm: true })
-    else if (s?.cherryPicking) await this.runAction({ kind: 'cherry-pick-abort' }, { skipConfirm: true })
-    else if (s?.reverting) await this.runAction({ kind: 'revert-abort' }, { skipConfirm: true })
+    if (!s) return
+    const operation = s.merging
+      ? 'merge'
+      : s.rebasing
+        ? 'rebase'
+        : s.cherryPicking
+          ? 'cherry-pick'
+          : s.reverting
+            ? 'revert'
+            : null
+    if (!operation) return
+    const ok = await usePromptStore().confirm({
+      title: translate('shell.prompts.abortOperationTitle'),
+      message: translate('shell.prompts.abortOperationMessage', { operation }),
+      confirmLabel: translate('shell.prompts.abortOperationConfirm'),
+      danger: true,
+    })
+    if (!ok) return
+    if (s.merging) await this.runAction({ kind: 'merge-abort' }, { skipConfirm: true })
+    else if (s.rebasing) await this.runAction({ kind: 'rebase-abort' }, { skipConfirm: true })
+    else if (s.cherryPicking) await this.runAction({ kind: 'cherry-pick-abort' }, { skipConfirm: true })
+    else if (s.reverting) await this.runAction({ kind: 'revert-abort' }, { skipConfirm: true })
   },
 
   async skipRebaseOperation(this: GitActionsStore): Promise<void> {

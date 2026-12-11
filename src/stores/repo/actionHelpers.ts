@@ -61,6 +61,7 @@ export function labelForOperation(action: GitAction): string | null {
     case 'rebase':
     case 'interactive-rebase':
     case 'rebase-from-here':
+    case 'rebase-range':
       return translate('shell.operations.progress.rebasing')
     case 'merge':
       return translate('shell.operations.progress.merging')

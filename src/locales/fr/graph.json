@@ -43,7 +43,12 @@
     "resetHard": "Dur",
     "copySha": "Copier le SHA",
     "openOnGithub": "Ouvrir sur GitHub",
-    "hideAuthor": "Masquer les commits de {name}"
+    "hideAuthor": "Masquer les commits de {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Désépingler des favoris",
     "createTag": "Créer une étiquette ici…",
     "deleteRemote": "Supprimer la branche distante",
-    "delete": "Supprimer la branche"
+    "delete": "Supprimer la branche",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Appliquer le stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Aucun distant GitHub configuré pour ce dépôt",
     "clipboardUnavailable": "Le presse-papiers n’est pas disponible",
     "copyFailed": "Impossible de copier dans le presse-papiers",
-    "copied": "{target} copié"
+    "copied": "{target} copié",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "nom de branche",
@@ -144,7 +156,9 @@
     "noAuthors": "Aucun auteur dans la vue",
     "clearHiddenAuthors": "Afficher tous les auteurs",
     "resetFilters": "Réinitialiser les filtres d'affichage",
-    "showHiddenBranches": "Afficher les branches masquées ({count})"
+    "showHiddenBranches": "Afficher les branches masquées ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Aucun commit ne correspond aux filtres",
@@ -155,5 +169,9 @@
     "title": "HEAD détaché",
     "message": "Les commits créés ici n'appartiennent à aucune branche.",
     "createBranch": "Créer une branche ici"
-  }
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

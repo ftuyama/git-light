@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "{branch} üzerinde WIP",
     "wip": "WIP",
-    "close": "Stash dosyalarını kapat"
+    "close": "Stash dosyalarını kapat",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "{count} dosyadaki değişiklikleri commit et",
@@ -87,7 +88,8 @@
     "deleteFile": "Dosyayı Sil",
     "stageFile": "Dosyayı hazırla",
     "unstageFile": "Dosyanın hazırlamasını kaldır",
-    "applyStashedFile": "Stash'ten dosya uygula"
+    "applyStashedFile": "Stash'ten dosya uygula",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Dosya listesi görünümü",

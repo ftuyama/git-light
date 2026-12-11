@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP på {branch}",
     "wip": "WIP",
-    "close": "Stäng stashfiler"
+    "close": "Stäng stashfiler",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commita ändringar i {count} fil | Committa ändringar i {count} filer",
@@ -87,7 +88,8 @@
     "deleteFile": "Radera fil",
     "stageFile": "Staga fil",
     "unstageFile": "Avstaga fil",
-    "applyStashedFile": "Tillämpa fil från stash"
+    "applyStashedFile": "Tillämpa fil från stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Fillistvy",

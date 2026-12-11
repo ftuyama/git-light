@@ -44,6 +44,11 @@ export interface BranchChipMenuOptions {
   /** Current graph visibility of the branch, so the menu can offer hide/show. */
   hiddenFromGraph?: boolean
   onToggleHidden?: () => void
+  /** Whether this ref is kept by Solo mode. */
+  soloed?: boolean
+  onToggleSolo?: () => void
+  /** Number of commits selected in the graph for batch actions. */
+  selectedCommitCount?: number
 }
 
 /** Full ref name used for git commands: `origin/feature` for remote branches. */
@@ -197,6 +202,17 @@ export function branchChipMenuItems(
         icon: Spline,
         onSelect: () => void repo.runAction({ kind: 'rebase', target: fullName }),
       },
+      ...((options.selectedCommitCount ?? 0) > 1
+        ? [
+            {
+              label: translate('graph.branchMenu.rebaseSelectionOnto', {
+                count: options.selectedCommitCount,
+              }),
+              icon: Spline,
+              onSelect: () => void repo.rebaseSelectionOnto(fullName),
+            },
+          ]
+        : []),
     )
   }
 
@@ -331,6 +347,14 @@ export function branchChipMenuItems(
       label: translate(options.hiddenFromGraph ? 'branches.row.show' : 'branches.row.hide'),
       icon: options.hiddenFromGraph ? EyeOff : Eye,
       onSelect: options.onToggleHidden,
+    })
+  }
+
+  if (options.onToggleSolo) {
+    items.push({
+      label: translate(options.soloed ? 'graph.branchMenu.stopSolo' : 'graph.branchMenu.solo'),
+      icon: Eye,
+      onSelect: options.onToggleSolo,
     })
   }
 

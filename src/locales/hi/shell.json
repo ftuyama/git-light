@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "ट्रैक करना बंद करने के लिए फ़ाइल पैटर्न",
     "pushRejectedTitle": "पुश अस्वीकृत",
     "pushRejectedMessage": "रिमोट में ऐसे कमिट हैं जो {branch} में नहीं हैं।\nउन्हें मिलाने के लिए पुल करें या अधिलेखित करने के लिए फ़ोर्स पुश करें।",
-    "forcePush": "फ़ोर्स पुश"
+    "forcePush": "फ़ोर्स पुश",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} खोल नहीं सके।",

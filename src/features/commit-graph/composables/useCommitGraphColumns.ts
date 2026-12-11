@@ -57,11 +57,21 @@ export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
     ui.setGraphOnlyMyWork(false)
     ui.clearHiddenAuthors()
     ui.clearHiddenBranches(repo.repository?.path)
+    ui.clearHiddenTags(repo.repository?.path)
+    ui.clearHiddenRemotes(repo.repository?.path)
+    ui.clearSoloRefs(repo.repository?.path)
   }
 
   const hiddenBranchCount = computed(
     () => ui.hiddenBranchIdsFor(repo.repository?.path).length,
   )
+  const hiddenTagCount = computed(
+    () => ui.hiddenTagNamesFor(repo.repository?.path).length,
+  )
+  const hiddenRemoteCount = computed(
+    () => ui.hiddenRemoteNamesFor(repo.repository?.path).length,
+  )
+  const soloCount = computed(() => ui.soloRefsFor(repo.repository?.path).length)
 
   const viewMenu = computed<MenuItem[]>(() => {
     const items: MenuItem[] = [
@@ -80,8 +90,22 @@ export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
       },
     ]
 
-    if (ui.graphOnlyMyWork || ui.hiddenAuthors.length > 0 || hiddenBranchCount.value > 0) {
+    if (
+      ui.graphOnlyMyWork ||
+      ui.hiddenAuthors.length > 0 ||
+      hiddenBranchCount.value > 0 ||
+      hiddenTagCount.value > 0 ||
+      hiddenRemoteCount.value > 0 ||
+      soloCount.value > 0
+    ) {
       items.push({ separator: true })
+      if (soloCount.value > 0) {
+        items.push({
+          label: translate('graph.viewMenu.stopSoloing', { count: soloCount.value }),
+          icon: Eye,
+          onSelect: () => ui.clearSoloRefs(repo.repository?.path),
+        })
+      }
       if (hiddenBranchCount.value > 0) {
         items.push({
           label: translate('graph.viewMenu.showHiddenBranches', {
@@ -89,6 +113,18 @@ export function useCommitGraphColumns(scrollbarWidth: Ref<number>) {
           }),
           icon: Eye,
           onSelect: () => ui.clearHiddenBranches(repo.repository?.path),
+        })
+      }
+      if (hiddenTagCount.value + hiddenRemoteCount.value > 0) {
+        items.push({
+          label: translate('graph.viewMenu.showHiddenRefs', {
+            count: hiddenTagCount.value + hiddenRemoteCount.value,
+          }),
+          icon: Eye,
+          onSelect: () => {
+            ui.clearHiddenTags(repo.repository?.path)
+            ui.clearHiddenRemotes(repo.repository?.path)
+          },
         })
       }
       items.push({

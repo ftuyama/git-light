@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Copiar SHA",
     "openOnGithub": "Abrir no GitHub",
-    "hideAuthor": "Ocultar commits de {name}"
+    "hideAuthor": "Ocultar commits de {name}",
+    "cherryPickCount": "Cherry-pick de {count} commits…",
+    "squashCount": "Squash de {count} commits…",
+    "rebaseSelection": "Rebase dos commits selecionados…",
+    "clearSelection": "Limpar seleção",
+    "compareSelection": "Comparar commits selecionados"
   },
   "branchMenu": {
     "checkout": "Fazer checkout",
@@ -66,7 +71,10 @@
     "unpin": "Desafixar dos favoritos",
     "createTag": "Criar tag aqui…",
     "deleteRemote": "Excluir branch remoto",
-    "delete": "Excluir branch"
+    "delete": "Excluir branch",
+    "rebaseSelectionOnto": "Rebase de {count} commits sobre esta branch",
+    "solo": "Solo",
+    "stopSolo": "Parar solo"
   },
   "stashMenu": {
     "apply": "Aplicar stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Nenhum remoto do GitHub configurado neste repositório",
     "clipboardUnavailable": "A área de transferência não está disponível",
     "copyFailed": "Não foi possível copiar para a área de transferência",
-    "copied": "{target} copiado"
+    "copied": "{target} copiado",
+    "selectionNotLoaded": "Alguns commits selecionados não estão carregados.",
+    "linearRangeRequired": "Selecione um intervalo contíguo e linear na branch atual.",
+    "rebaseFromHead": "O intervalo selecionado precisa incluir a ponta da branch atual.",
+    "rootCommitRange": "Um intervalo que começa no commit raiz não pode ser rebaseado."
   },
   "copyTarget": {
     "branchName": "nome do branch",
@@ -144,7 +156,9 @@
     "noAuthors": "Nenhum autor na visualização",
     "clearHiddenAuthors": "Mostrar todos os autores",
     "resetFilters": "Redefinir filtros de visualização",
-    "showHiddenBranches": "Mostrar branches ocultas ({count})"
+    "showHiddenBranches": "Mostrar branches ocultas ({count})",
+    "stopSoloing": "Parar solo ({count})",
+    "showHiddenRefs": "Mostrar {count} tags/remotes ocultos"
   },
   "emptyFiltered": {
     "title": "Nenhum commit corresponde aos filtros",
@@ -155,5 +169,9 @@
     "title": "HEAD destacado",
     "message": "Commits feitos aqui não pertencem a nenhuma branch.",
     "createBranch": "Criar branch aqui"
-  }
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Sobre qual branch fazer rebase dos commits selecionados?"
+  },
+  "rebaseFromHere": "Rebase da branch atual sobre este commit"
 }

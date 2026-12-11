@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Vzor souborů, které přestat sledovat",
     "pushRejectedTitle": "Push odmítnut",
     "pushRejectedMessage": "Vzdálené úložiště má commity, které {branch} nemá.\nProveďte Pull pro jejich sloučení nebo force push pro přepsání.",
-    "forcePush": "Force push"
+    "forcePush": "Force push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Soubor {path} se nepodařilo otevřít.",

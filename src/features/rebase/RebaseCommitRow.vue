@@ -8,13 +8,14 @@ import { relativeTime } from '@/lib/format'
 import type { RebasePlanEntry } from '@/stores/interactiveRebase'
 import {
   REBASE_ACTION_LABEL_KEYS,
-  REBASE_ACTIONS,
   useInteractiveRebaseStore,
 } from '@/stores/interactiveRebase'
+import type { RebaseTodoAction } from '@shared/git/rebase'
 
 const props = defineProps<{
   entry: RebasePlanEntry
   index: number
+  actions: RebaseTodoAction[]
 }>()
 
 const rebase = useInteractiveRebaseStore()
@@ -22,7 +23,7 @@ const messageId = useId()
 const { t } = useI18n()
 
 const actionMenu = computed<MenuItem[]>(() =>
-  REBASE_ACTIONS.map((action) => ({
+  props.actions.map((action) => ({
     label: t(REBASE_ACTION_LABEL_KEYS[action]),
     onSelect: () => rebase.setAction(props.index, action),
   })),

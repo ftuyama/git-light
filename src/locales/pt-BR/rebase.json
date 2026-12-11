@@ -9,7 +9,11 @@
     "warning": "Isso reescreve o histórico de commits. Reordene os commits arrastando, escolha uma ação para cada linha e inicie o rebase.",
     "loading": "Carregando commits…",
     "empty": "Informe uma ref base e carregue os commits para montar seu plano de rebase.",
-    "start": "Iniciar rebase"
+    "start": "Iniciar rebase",
+    "cherryPickTitle": "Cherry-pick de commits",
+    "cherryPickCount": "{count} commits selecionados",
+    "cherryPickWarning": "Isso reescreve a branch atual aplicando os commits selecionados em ordem. Podem ocorrer conflitos.",
+    "startCherryPick": "Cherry-pick"
   },
   "actions": {
     "pick": "Manter",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "Nova mensagem do commit"
   },
   "toast": {
-    "baseRequired": "Informe uma ref base (ex.: HEAD~5 ou um branch)"
+    "baseRequired": "Informe uma ref base (ex.: HEAD~5 ou um branch)",
+    "rootCommit": "Não é possível fazer squash de um intervalo que começa no commit raiz."
   }
 }

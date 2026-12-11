@@ -47,7 +47,12 @@ function envelopeToResult(envelope: ActionEnvelope): ActionResult {
       commands: envelope.commands,
     }
   }
-  return { ok: envelope.ok, message: envelope.message, commands: envelope.commands }
+  return {
+    ok: envelope.ok,
+    message: envelope.message,
+    noop: envelope.noop,
+    commands: envelope.commands,
+  }
 }
 
 function toSnapshotOptions(

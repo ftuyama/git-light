@@ -1,14 +1,20 @@
 <script setup lang="ts">
-import { onUnmounted, watch } from 'vue'
+import { computed, onUnmounted, watch } from 'vue'
 import { AlertTriangle, ListTree, Loader2, X } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import Button from '@/components/ui/Button.vue'
 import SearchInput from '@/components/ui/SearchInput.vue'
 import RebaseCommitRow from './RebaseCommitRow.vue'
-import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
+import {
+  CHERRY_PICK_ACTIONS,
+  REBASE_ACTIONS,
+  useInteractiveRebaseStore,
+} from '@/stores/interactiveRebase'
 
 const rebase = useInteractiveRebaseStore()
-const { isOpen, base, baseShortSha, entries, loading, starting } = storeToRefs(rebase)
+const { isOpen, base, baseShortSha, entries, loading, starting, mode } = storeToRefs(rebase)
+const isCherryPick = computed(() => mode.value === 'cherry-pick')
+const actions = computed(() => (isCherryPick.value ? CHERRY_PICK_ACTIONS : REBASE_ACTIONS))
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape' && !starting.value) rebase.close()
@@ -38,7 +44,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         <header class="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3">
           <div class="flex items-center gap-2">
             <ListTree :size="18" class="text-[var(--color-accent)]" />
-            <h2 class="text-sm font-semibold text-[var(--color-fg)]">{{ $t('rebase.dialog.title') }}</h2>
+            <h2 class="text-sm font-semibold text-[var(--color-fg)]">
+              {{ isCherryPick ? $t('rebase.dialog.cherryPickTitle') : $t('rebase.dialog.title') }}
+            </h2>
           </div>
           <button
             type="button"
@@ -52,7 +60,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         </header>
 
         <div class="space-y-4 overflow-y-auto px-4 py-4">
-          <div class="space-y-2">
+          <div v-if="!isCherryPick" class="space-y-2">
             <span class="text-xs font-medium text-[var(--color-fg-muted)]">{{ $t('rebase.dialog.onto') }}</span>
             <div class="flex gap-2" @keydown.enter.prevent="rebase.loadCommits()">
               <SearchInput
@@ -67,13 +75,16 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               {{ $t('rebase.dialog.commitsAfter', { count: entries.length, sha: baseShortSha }) }}
             </p>
           </div>
+          <p v-else class="text-xs text-[var(--color-fg-muted)]">
+            {{ $t('rebase.dialog.cherryPickCount', { count: entries.length }) }}
+          </p>
 
           <div
             class="flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-100/90"
           >
             <AlertTriangle :size="14" class="mt-0.5 shrink-0 text-amber-400" />
             <p>
-              {{ $t('rebase.dialog.warning') }}
+              {{ isCherryPick ? $t('rebase.dialog.cherryPickWarning') : $t('rebase.dialog.warning') }}
             </p>
           </div>
 
@@ -88,6 +99,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
               :key="entry.sha"
               :entry="entry"
               :index="index"
+              :actions="actions"
             />
           </div>
 
@@ -104,7 +116,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
             :busy="starting"
             @click="rebase.start()"
           >
-            {{ $t('rebase.dialog.start') }}
+            {{ isCherryPick ? $t('rebase.dialog.startCherryPick') : $t('rebase.dialog.start') }}
           </Button>
         </footer>
       </div>

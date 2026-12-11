@@ -9,7 +9,11 @@
     "warning": "سيؤدي هذا إلى إعادة كتابة تاريخ الالتزامات. أعد ترتيب الالتزامات بالسحب، واختر إجراءً لكل صف، ثم ابدأ إعادة الأساس.",
     "loading": "جارٍ تحميل الالتزامات…",
     "empty": "أدخل مرجع أساس وحمّل الالتزامات لبناء خطة إعادة الأساس.",
-    "start": "بدء إعادة الأساس"
+    "start": "بدء إعادة الأساس",
+    "cherryPickTitle": "Cherry Pick Commits",
+    "cherryPickCount": "{count} commits selected",
+    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
+    "startCherryPick": "Cherry Pick"
   },
   "actions": {
     "pick": "اختيار",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "رسالة الالتزام الجديدة"
   },
   "toast": {
-    "baseRequired": "أدخل مرجع أساس (مثل HEAD~5 أو اسم فرع)"
+    "baseRequired": "أدخل مرجع أساس (مثل HEAD~5 أو اسم فرع)",
+    "rootCommit": "Cannot squash a range that starts at the root commit."
   }
 }

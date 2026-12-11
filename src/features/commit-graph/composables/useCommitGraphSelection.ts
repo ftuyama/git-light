@@ -9,11 +9,15 @@ export function useCommitGraphSelection() {
   const { selectedSha, hoveredSha, compareRange } = storeToRefs(selection)
 
   function selectRow(sha: string, event?: MouseEvent): void {
-    if (event?.shiftKey && selectedSha.value && selectedSha.value !== sha) {
-      selection.selectWithShift(sha)
+    if (event?.metaKey || event?.ctrlKey) {
+      selection.toggleSha(sha)
       return
     }
-    if (selectedSha.value === sha) {
+    if (event?.shiftKey) {
+      selection.selectShaRange(sha)
+      return
+    }
+    if (selectedSha.value === sha && selection.selectedShas.length <= 1) {
       selection.select(null)
       return
     }
@@ -33,11 +37,13 @@ export function useCommitGraphSelection() {
   function rowClasses(commitIndex: number): string {
     const sha = repo.graphView.commits[commitIndex]?.sha
     const isSelected = selectedSha.value === sha
+    const isMultiSelected = sha != null && selection.selectedShas.includes(sha)
     const isHovered = hoveredSha.value === sha
     const range = compareRange.value
     const inCompare = range && (sha === range.fromSha || sha === range.toSha)
 
     if (isSelected) return 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
+    if (isMultiSelected) return 'border-[var(--color-accent)]/60 bg-[var(--color-accent-soft)]/60'
     if (inCompare) return 'border-[var(--color-info)] bg-[var(--color-info)]/10'
     if (isHovered) return 'border-transparent bg-[var(--color-hover)]/35'
     return 'border-transparent hover:bg-[var(--color-hover)]/25'

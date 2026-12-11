@@ -6,6 +6,7 @@ import { branchChipMenuItems } from './branchChipMenuItems'
 import { branchFromRef } from '@/features/branch-sidebar/branchRefUtils'
 import type { Ref } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
+import { useSelectionStore } from '@/stores/selection'
 import { useBranchDragStore, readBranchDragPayload } from '@/stores/branchDrag'
 import { useUiStore } from '@/stores/ui'
 
@@ -22,6 +23,7 @@ const props = defineProps<{
 }>()
 
 const repo = useRepositoryStore()
+const selection = useSelectionStore()
 const ui = useUiStore()
 const branchDrag = useBranchDragStore()
 
@@ -49,6 +51,9 @@ const menu = computed(() => {
     advanced: ui.isAdvanced,
     hiddenFromGraph: ui.isBranchHidden(repo.repository?.path, target.id),
     onToggleHidden: () => ui.toggleBranchHidden(repo.repository?.path, target.id),
+    soloed: ui.isRefSoloed(repo.repository?.path, `branch:${target.id}`),
+    onToggleSolo: () => ui.toggleSoloRef(repo.repository?.path, `branch:${target.id}`),
+    selectedCommitCount: selection.selectedShas.length,
   })
 })
 

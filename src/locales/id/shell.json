@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Pola file untuk berhenti dilacak",
     "pushRejectedTitle": "Push ditolak",
     "pushRejectedMessage": "Remote memiliki commit yang tidak dimiliki {branch}.\nLakukan Pull untuk menggabungkannya atau Force Push untuk menimpanya.",
-    "forcePush": "Force Push"
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Tidak dapat membuka {path}.",

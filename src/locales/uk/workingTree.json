@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP на {branch}",
     "wip": "WIP",
-    "close": "Закрити файли stash"
+    "close": "Закрити файли stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Закомітити зміни у {count} файлі | Закомітити зміни у {count} файлах | Закомітити зміни у {count} файлах",
@@ -87,7 +88,8 @@
     "deleteFile": "Видалити файл",
     "stageFile": "Додати файл до індексу",
     "unstageFile": "Прибрати файл з індексу",
-    "applyStashedFile": "Застосувати файл зі stash"
+    "applyStashedFile": "Застосувати файл зі stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Перегляд списку файлів",

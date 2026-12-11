@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Padrão de arquivo para parar de rastrear",
     "pushRejectedTitle": "Push rejeitado",
     "pushRejectedMessage": "O remoto tem commits que {branch} não tem.\nFaça Pull para integrá-los ou Force Push para sobrescrevê-los.",
-    "forcePush": "Force Push"
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abortar operação?",
+    "abortOperationMessage": "Abortar o {operation} atual? As alterações feitas até agora pela operação serão desfeitas.",
+    "abortOperationConfirm": "Abortar"
   },
   "toasts": {
     "couldNotOpen": "Não foi possível abrir {path}.",

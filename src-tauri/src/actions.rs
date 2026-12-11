@@ -945,6 +945,7 @@ pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCa
         | "merge-continue"
         | "rebase"
         | "rebase-from-here"
+        | "rebase-range"
         | "interactive-rebase"
         | "rebase-continue"
         | "cherry-pick"
@@ -997,6 +998,10 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             _ => "Rebase".to_string(),
         },
         "rebase-from-here" => "Rebase from commit".to_string(),
+        "rebase-range" => match target {
+            Some(t) if !t.is_empty() => format!("Rebase {t}"),
+            _ => "Rebase range".to_string(),
+        },
         "interactive-rebase" => "Interactive rebase".to_string(),
         "cherry-pick" | "cherry-pick-continue" => match target {
             Some(t) if !t.is_empty() => format!("Cherry-pick {}", &t[..t.len().min(7)]),
@@ -1318,6 +1323,9 @@ fn record_result(
 pub struct ActionEnvelope {
     pub ok: bool,
     pub message: String,
+    /// A successful action that changed nothing (e.g. stash with no changes).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub noop: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<GitError>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1331,9 +1339,17 @@ impl ActionEnvelope {
         Self {
             ok: true,
             message,
+            noop: false,
             error: None,
             conflicts: None,
             commands: None,
+        }
+    }
+
+    fn noop(message: String) -> Self {
+        Self {
+            noop: true,
+            ..Self::ok(message)
         }
     }
 
@@ -1342,6 +1358,7 @@ impl ActionEnvelope {
         Self {
             ok: false,
             message: error.message.clone(),
+            noop: false,
             error: Some(error),
             conflicts,
             commands: None,
@@ -1413,9 +1430,13 @@ fn stage_message(verb: &str, paths: &[String]) -> String {
 /// Unknown values are rejected instead of silently falling back.
 fn pull_args(mode: Option<&str>) -> Result<Vec<String>, GitError> {
     match mode {
-        None | Some("ff-only") => Ok(vec![s_arg("pull"), s_arg("--ff-only")]),
-        Some("ff") => Ok(vec![s_arg("pull"), s_arg("--ff")]),
-        Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--rebase")]),
+        None | Some("ff-only") => Ok(vec![
+            s_arg("pull"),
+            s_arg("--autostash"),
+            s_arg("--ff-only"),
+        ]),
+        Some("ff") => Ok(vec![s_arg("pull"), s_arg("--autostash"), s_arg("--ff")]),
+        Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--autostash"), s_arg("--rebase")]),
         Some(other) => Err(GitError::unknown(format!("Unknown pull mode: {other}."))),
     }
 }
@@ -1624,7 +1645,13 @@ pub async fn execute_action(
                 }
             }
             emit("Done", Some(100), true);
-            ActionEnvelope::ok(message).with_commands(commands)
+            if matches!(kind, "stash" | "stash-file" | "stash-files")
+                && message == "No local changes to stash"
+            {
+                ActionEnvelope::noop(message).with_commands(commands)
+            } else {
+                ActionEnvelope::ok(message).with_commands(commands)
+            }
         }
         Err(error) => {
             // `commit-and-push` commits first and pushes second: a failed push
@@ -1734,6 +1761,8 @@ async fn route_action(
             "checkout",
             "merge",
             "rebase",
+            "rebase-from-here",
+            "rebase-range",
             "cherry-pick",
             "reset-soft",
             "reset-mixed",
@@ -1978,7 +2007,7 @@ async fn route_action(
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
             let msg = meta_str(meta, "message").unwrap_or("WIP");
             clear_intent_to_add(cwd).await;
-            run(vec![
+            let result = run(vec![
                 s_arg("stash"),
                 s_arg("push"),
                 s_arg("--include-untracked"),
@@ -1988,6 +2017,9 @@ async fn route_action(
                 s_arg(&safe),
             ])
             .await?;
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
             Ok(format!("Stashed {t}"))
         }
         "stash-files" => {
@@ -2060,6 +2092,19 @@ async fn route_action(
             tokio::fs::write(&gitignore, content)
                 .await
                 .map_err(|e| GitError::unknown(format!("Could not update .gitignore: {e}")))?;
+            if meta_bool(meta, "stopTracking") {
+                let (tracked, _) = probe(cwd, &["ls-files", "--error-unmatch", "--", &safe]).await;
+                if tracked {
+                    run(vec![
+                        s_arg("rm"),
+                        s_arg("--cached"),
+                        s_arg("--"),
+                        s_arg(&safe),
+                    ])
+                    .await?;
+                    return Ok(format!("Ignored and stopped tracking {safe}"));
+                }
+            }
             Ok(format!("Ignored {pattern}"))
         }
         "create-patch" => {
@@ -2765,7 +2810,7 @@ async fn route_action(
 
         "merge" => {
             let t = checked_target(target, "branch")?;
-            let mut args = vec![s_arg("merge")];
+            let mut args = vec![s_arg("merge"), s_arg("--autostash")];
             if meta_bool(meta, "ffOnly") {
                 args.push(s_arg("--ff-only"));
             } else if meta_bool(meta, "noFf") {
@@ -2792,20 +2837,53 @@ async fn route_action(
 
         "rebase" => {
             let t = checked_target(target, "upstream")?;
-            run(vec![s_arg("rebase"), s_arg(t)]).await?;
+            run(vec![s_arg("rebase"), s_arg("--autostash"), s_arg(t)]).await?;
             Ok(format!("Rebased onto {t}"))
+        }
+        "rebase-range" => {
+            let onto = checked_target(target, "branch")?;
+            let upstream = checked_rev(
+                meta_str(meta, "upstream").ok_or_else(|| {
+                    GitError::unknown("No upstream commit specified.".to_string())
+                })?,
+                "upstream commit",
+            )?;
+            run(vec![
+                s_arg("rebase"),
+                s_arg("--autostash"),
+                s_arg("--onto"),
+                s_arg(onto),
+                s_arg(&upstream),
+            ])
+            .await?;
+            Ok(format!("Rebased commits onto {onto}"))
         }
         "rebase-from-here" => {
             let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
             let rev = checked_rev(t, "commit")?;
+            // Rebase the current branch onto `rev`, replaying only commits that
+            // are not already reachable from it. Using the merge base as the
+            // upstream keeps every commit after the fork point; `HEAD~1` here
+            // would replay just the tip and drop everything in between.
+            let merge_base = run(vec![s_arg("merge-base"), s_arg(&rev), s_arg("HEAD")]).await?;
+            let upstream = merge_base.stdout.trim();
+            if upstream.is_empty() {
+                return Err(GitError::unknown(
+                    "The selected commit shares no history with the current branch.".to_string(),
+                ));
+            }
             run(vec![
                 s_arg("rebase"),
+                s_arg("--autostash"),
                 s_arg("--onto"),
                 s_arg(&rev),
-                s_arg("HEAD~1"),
+                s_arg(upstream),
             ])
             .await?;
-            Ok("Rebased from commit".to_string())
+            Ok(format!(
+                "Rebased current branch onto {}",
+                &rev[..rev.len().min(7)]
+            ))
         }
         "interactive-rebase" => {
             let t = target.ok_or_else(|| GitError::unknown("No base specified.".to_string()))?;
@@ -2847,7 +2925,12 @@ async fn route_action(
             }
             let bundle = create_rebase_editor_bundle(&todo_entries)?;
             let env: Vec<(String, String)> = bundle.env.clone();
-            let argv_copy = vec![s_arg("rebase"), s_arg("-i"), s_arg(&base)];
+            let argv_copy = vec![
+                s_arg("rebase"),
+                s_arg("--autostash"),
+                s_arg("-i"),
+                s_arg(&base),
+            ];
             let result = run_git(
                 cwd,
                 argv_copy.clone(),
@@ -2879,30 +2962,128 @@ async fn route_action(
         }
 
         "cherry-pick" => {
-            let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
-            let rev = checked_rev(t, "commit")?;
+            let plan_entries = meta
+                .get("entries")
+                .and_then(|v| v.as_array())
+                .cloned()
+                .unwrap_or_default();
             let commit = meta.get("commit").and_then(|v| v.as_bool()).unwrap_or(true);
-            // Git refuses to cherry-pick when uncommitted tracked changes would
-            // be overwritten. Park them first and put them back afterwards,
-            // like a Git GUI does, instead of failing outright.
+            // Git refuses to cherry-pick when uncommitted tracked or untracked
+            // changes would be overwritten. Park them first and put them back
+            // afterwards, like a Git GUI does, instead of failing outright.
             let mut parked = false;
             if !worktree_is_clean(cwd).await {
                 clear_intent_to_add(cwd).await;
                 let before = stash_reflog_count(cwd).await;
-                let short = &rev[..rev.len().min(7)];
-                let message = format!("git-light: before cherry-pick {short}");
                 run(vec![
                     s_arg("stash"),
                     s_arg("push"),
+                    s_arg("-u"),
                     s_arg("-m"),
-                    s_arg(&message),
+                    s_arg("git-light: before cherry-pick"),
                 ])
                 .await?;
-                // Only pop what this action pushed: an intent-to-add-only tree
-                // leaves `git stash` with nothing to save and an older stash at
-                // the top of the stack.
                 parked = stash_reflog_count(cwd).await > before;
             }
+
+            if !plan_entries.is_empty() {
+                if plan_entries.len() > 500 {
+                    return Err(GitError::unknown(
+                        "Cherry-pick plan is too large.".to_string(),
+                    ));
+                }
+                struct Group {
+                    shas: Vec<String>,
+                    message: Option<String>,
+                }
+                let mut groups: Vec<Group> = Vec::new();
+                for entry in &plan_entries {
+                    let action = entry
+                        .get("action")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("pick");
+                    if !matches!(action, "pick" | "reword" | "squash" | "drop") {
+                        return Err(GitError::unknown("Invalid cherry-pick action.".to_string()));
+                    }
+                    if action == "drop" {
+                        continue;
+                    }
+                    let sha = checked_rev(
+                        entry.get("sha").and_then(|v| v.as_str()).unwrap_or(""),
+                        "commit",
+                    )?;
+                    let message = entry
+                        .get("message")
+                        .and_then(|v| v.as_str())
+                        .map(str::trim)
+                        .filter(|m| !m.is_empty())
+                        .map(str::to_string);
+                    if action == "squash" {
+                        let Some(group) = groups.last_mut() else {
+                            return Err(GitError::unknown(
+                                "A squash entry needs a commit to squash into.".to_string(),
+                            ));
+                        };
+                        group.shas.push(sha);
+                        if message.is_some() {
+                            group.message = message;
+                        }
+                    } else {
+                        groups.push(Group {
+                            shas: vec![sha],
+                            message: if action == "reword" { message } else { None },
+                        });
+                    }
+                }
+                if groups.is_empty() {
+                    if parked {
+                        let _ = run(vec![s_arg("stash"), s_arg("pop")]).await;
+                    }
+                    return Err(GitError::unknown("No commits to cherry-pick.".to_string()));
+                }
+                let mut picked = 0usize;
+                for group in &groups {
+                    if group.shas.len() == 1 {
+                        run(vec![s_arg("cherry-pick"), s_arg(&group.shas[0])]).await?;
+                        if let Some(message) = &group.message {
+                            run(vec![
+                                s_arg("commit"),
+                                s_arg("--amend"),
+                                s_arg("-m"),
+                                s_arg(message),
+                            ])
+                            .await?;
+                        }
+                    } else {
+                        for sha in &group.shas {
+                            run(vec![s_arg("cherry-pick"), s_arg("--no-commit"), s_arg(sha)])
+                                .await?;
+                        }
+                        let last = group.shas.last().expect("group is not empty");
+                        run(vec![s_arg("commit"), s_arg("-C"), s_arg(last)]).await?;
+                        if let Some(message) = &group.message {
+                            run(vec![
+                                s_arg("commit"),
+                                s_arg("--amend"),
+                                s_arg("-m"),
+                                s_arg(message),
+                            ])
+                            .await?;
+                        }
+                    }
+                    picked += group.shas.len();
+                }
+                let mut message = format!("Cherry-picked {picked} commit(s)");
+                if parked && run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
+                    message.push_str(
+                        "; restoring your local changes failed, they are kept in the stash",
+                    );
+                }
+                return Ok(message);
+            }
+
+            let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
+            let rev = checked_rev(t, "commit")?;
             let mut args = vec![s_arg("cherry-pick")];
             if !commit {
                 args.push(s_arg("--no-commit"));
@@ -3219,6 +3400,7 @@ mod tests {
             bisecting: false,
             operation_label: None,
             operation_source: None,
+            merge_message: None,
         };
         assert!(!is_undo_redo_safe(&state));
         state.merging = false;
@@ -3495,6 +3677,154 @@ mod tests {
         assert!(env.ok, "{}", env.message);
         let (exists, _) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
         assert!(!exists);
+    }
+
+    #[tokio::test]
+    async fn rebase_from_here_replays_every_commit_since_the_fork() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        let first = first.trim().to_string();
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "side", "startPoint": first }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("d.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "side" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, side_tip) = probe(&h.cwd, &["rev-parse", "side"]).await;
+        let env = h.exec("checkout", Some("main"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+
+        let env = h
+            .exec("rebase-from-here", Some(side_tip.trim()), &null_meta())
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["third", "second", "side", "first"]
+        );
+
+        // Selecting an ancestor is a no-op, not history loss.
+        let before = h.head().await;
+        let env = h.exec("rebase-from-here", Some(&first), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(h.head().await, before);
+    }
+
+    #[tokio::test]
+    async fn rebase_range_replays_only_the_selected_range() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "feature", "startPoint": first.trim() }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("d.txt"), "feature\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "feature" }))
+            .await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        let env = h
+            .exec(
+                "rebase-range",
+                Some("feature"),
+                &serde_json::json!({ "upstream": first.trim() }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["third", "second", "feature", "first"]
+        );
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_supports_squash_and_reword() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        let (_, second) = probe(&h.cwd, &["rev-parse", "HEAD~1"]).await;
+        let (_, third) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "target", "startPoint": first.trim() }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        let entries = serde_json::json!([
+            { "sha": second.trim(), "action": "pick", "message": "second" },
+            { "sha": third.trim(), "action": "squash", "message": "combined" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(log.lines().collect::<Vec<_>>(), vec!["combined", "first"]);
+    }
+
+    #[tokio::test]
+    async fn ignore_can_stop_tracking_a_tracked_file() {
+        let h = Harness::new().await;
+        let env = h
+            .exec(
+                "ignore-file",
+                Some("a.txt"),
+                &serde_json::json!({ "scope": "file", "stopTracking": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (tracked, _) = probe(&h.cwd, &["ls-files", "--error-unmatch", "--", "a.txt"]).await;
+        assert!(!tracked, "file must leave the index");
+        let gitignore = std::fs::read_to_string(h.cwd.join(".gitignore")).unwrap();
+        assert!(gitignore.lines().any(|line| line == "a.txt"));
     }
 
     #[tokio::test]
@@ -4118,13 +4448,22 @@ mod tests {
 
     #[test]
     fn pull_modes_map_to_git_flags() {
-        assert_eq!(pull_args(None).unwrap(), vec!["pull", "--ff-only"]);
+        assert_eq!(
+            pull_args(None).unwrap(),
+            vec!["pull", "--autostash", "--ff-only"]
+        );
         assert_eq!(
             pull_args(Some("ff-only")).unwrap(),
-            vec!["pull", "--ff-only"]
+            vec!["pull", "--autostash", "--ff-only"]
         );
-        assert_eq!(pull_args(Some("ff")).unwrap(), vec!["pull", "--ff"]);
-        assert_eq!(pull_args(Some("rebase")).unwrap(), vec!["pull", "--rebase"]);
+        assert_eq!(
+            pull_args(Some("ff")).unwrap(),
+            vec!["pull", "--autostash", "--ff"]
+        );
+        assert_eq!(
+            pull_args(Some("rebase")).unwrap(),
+            vec!["pull", "--autostash", "--rebase"]
+        );
         assert!(pull_args(Some("merge")).is_err());
     }
 

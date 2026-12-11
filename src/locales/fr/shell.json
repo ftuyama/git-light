@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Motif de fichiers à ne plus suivre",
     "pushRejectedTitle": "Push refusé",
     "pushRejectedMessage": "Le dépôt distant a des commits que {branch} n'a pas.\nFaites un Pull pour les intégrer ou un Force push pour les écraser.",
-    "forcePush": "Force push"
+    "forcePush": "Force push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Impossible d’ouvrir {path}.",

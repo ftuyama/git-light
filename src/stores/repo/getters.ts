@@ -48,10 +48,16 @@ export const repositoryGetters = {
   graphView(state: RepositoryState): GraphView {
     const ui = useUiStore()
     const hiddenBranchIds = ui.hiddenBranchIdsFor(state.repository?.path)
+    const hiddenTagNames = ui.hiddenTagNamesFor(state.repository?.path)
+    const hiddenRemoteNames = ui.hiddenRemoteNamesFor(state.repository?.path)
+    const soloRefs = ui.soloRefsFor(state.repository?.path)
     if (
       !ui.graphOnlyMyWork &&
       ui.hiddenAuthors.length === 0 &&
-      hiddenBranchIds.length === 0
+      hiddenBranchIds.length === 0 &&
+      hiddenTagNames.length === 0 &&
+      hiddenRemoteNames.length === 0 &&
+      soloRefs.length === 0
     ) {
       return {
         commits: state.commits,
@@ -60,12 +66,21 @@ export const repositoryGetters = {
       }
     }
     const myAuthorKey = state.commitAuthor ? authorKey(state.commitAuthor) : ''
-    return buildGraphView(state.commits, state.branches, state.repository?.headSha ?? null, {
-      onlyMyWork: ui.graphOnlyMyWork,
-      myAuthorKey: myAuthorKey || null,
-      hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
-      hiddenBranchIds,
-    })
+    return buildGraphView(
+      state.commits,
+      state.branches,
+      state.tags,
+      state.repository?.headSha ?? null,
+      {
+        onlyMyWork: ui.graphOnlyMyWork,
+        myAuthorKey: myAuthorKey || null,
+        hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
+        hiddenBranchIds,
+        hiddenTagNames,
+        hiddenRemoteNames,
+        soloRefs,
+      },
+    )
   },
   /**
    * The layout the commit graph actually draws: the filtered view with the

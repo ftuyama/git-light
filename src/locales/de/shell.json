@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Dateimuster, das nicht mehr getrackt werden soll",
     "pushRejectedTitle": "Push abgelehnt",
     "pushRejectedMessage": "Der Remote hat Commits, die {branch} nicht hat.\nPull zum Integrieren oder Force-Push zum Überschreiben.",
-    "forcePush": "Force-Push"
+    "forcePush": "Force-Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} konnte nicht geöffnet werden.",

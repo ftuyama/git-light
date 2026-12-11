@@ -183,6 +183,12 @@ const menu = computed<MenuItem[]>(() => {
       onSelect: () => ignorePath('file'),
     },
   ]
+  if (props.file.status !== 'untracked') {
+    ignoreItems.push({
+      label: t('workingTree.fileMenu.ignoreAndStopTracking'),
+      onSelect: () => ignorePath('file', true),
+    })
+  }
   if (props.file.directory) {
     ignoreItems.push({
       label: t('workingTree.fileMenu.ignoreFolder', { folder: props.file.directory }),
@@ -288,8 +294,12 @@ function openFile(): void {
   void repo.runAction({ kind: 'open-file', target: props.file.path })
 }
 
-function ignorePath(scope: 'file' | 'folder' | 'extension'): void {
-  void repo.runAction({ kind: 'ignore-file', target: props.file.path, meta: { scope } })
+function ignorePath(scope: 'file' | 'folder' | 'extension', stopTracking = false): void {
+  void repo.runAction({
+    kind: 'ignore-file',
+    target: props.file.path,
+    meta: { scope, ...(stopTracking ? { stopTracking: true } : {}) },
+  })
 }
 
 function stashFile(): void {

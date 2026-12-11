@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, useId, watch } from 'vue'
 import { ChevronDown, GitCommitHorizontal } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
@@ -42,6 +42,22 @@ const summaryPlaceholder = computed(() =>
 const SUMMARY_MAX_LENGTH = 72
 const summaryRemaining = computed(() =>
   Math.max(0, SUMMARY_MAX_LENGTH - commitMessage.value.length),
+)
+
+/** Merge commits arrive with a prepared message; surface it instead of an empty box. */
+watch(
+  () => repo.repository?.state?.mergeMessage,
+  (message) => {
+    if (!message) return
+    if (commitMessage.value.trim() || commitDescription.value.trim()) return
+    const [title, ...body] = message.split('\n')
+    commitMessage.value = title?.slice(0, SUMMARY_MAX_LENGTH) ?? ''
+    commitDescription.value = body
+      .filter((line) => !line.trimStart().startsWith('#'))
+      .join('\n')
+      .trim()
+  },
+  { immediate: true },
 )
 
 const pushMenu = computed<MenuItem[]>(() => {

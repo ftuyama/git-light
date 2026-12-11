@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "{branch} पर WIP",
     "wip": "WIP",
-    "close": "स्टैश फ़ाइलें बंद करें"
+    "close": "स्टैश फ़ाइलें बंद करें",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "{count} फ़ाइल में परिवर्तन कमिट करें | {count} फ़ाइलों में परिवर्तन कमिट करें",
@@ -87,7 +88,8 @@
     "deleteFile": "फ़ाइल हटाएँ",
     "stageFile": "फ़ाइल स्टेज करें",
     "unstageFile": "फ़ाइल अनस्टेज करें",
-    "applyStashedFile": "स्टैश से फ़ाइल लागू करें"
+    "applyStashedFile": "स्टैश से फ़ाइल लागू करें",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "फ़ाइल सूची दृश्य",

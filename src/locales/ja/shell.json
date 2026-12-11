@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "追跡を停止するファイルパターン",
     "pushRejectedTitle": "プッシュが拒否されました",
     "pushRejectedMessage": "リモートには {branch} にないコミットがあります。\nPull で取り込むか、強制プッシュで上書きしてください。",
-    "forcePush": "強制プッシュ"
+    "forcePush": "強制プッシュ",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path}を開けませんでした。",

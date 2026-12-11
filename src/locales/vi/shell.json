@@ -203,7 +203,10 @@
     "lfsUntrackMessage": "Mẫu tệp cần ngừng theo dõi",
     "pushRejectedTitle": "Push bị từ chối",
     "pushRejectedMessage": "Remote có các commit mà {branch} không có.\nHãy Pull để tích hợp hoặc Force Push để ghi đè.",
-    "forcePush": "Force Push"
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Không thể mở {path}.",

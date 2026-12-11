@@ -33,7 +33,8 @@
   "stash": {
     "wipOn": "WIP su {branch}",
     "wip": "WIP",
-    "close": "Chiudi file dello stash"
+    "close": "Chiudi file dello stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Committa modifiche a {count} file | Committa modifiche a {count} file",
@@ -87,7 +88,8 @@
     "deleteFile": "Elimina file",
     "stageFile": "Metti file in staging",
     "unstageFile": "Rimuovi file dallo staging",
-    "applyStashedFile": "Applica file dallo stash"
+    "applyStashedFile": "Applica file dallo stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Vista elenco file",

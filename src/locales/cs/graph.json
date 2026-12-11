@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Kopírovat SHA",
     "openOnGithub": "Otevřít na GitHubu",
-    "hideAuthor": "Skrýt commity od {name}"
+    "hideAuthor": "Skrýt commity od {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Odepnout z oblíbených",
     "createTag": "Vytvořit štítek zde…",
     "deleteRemote": "Smazat vzdálenou větev",
-    "delete": "Smazat větev"
+    "delete": "Smazat větev",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Použít stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Pro tento repozitář není nastaven žádný vzdálený repozitář GitHub",
     "clipboardUnavailable": "Schránka není k dispozici",
     "copyFailed": "Kopírování do schránky se nezdařilo",
-    "copied": "Zkopírováno: {target}"
+    "copied": "Zkopírováno: {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "název větve",
@@ -144,7 +156,9 @@
     "noAuthors": "V zobrazení nejsou žádní autoři",
     "clearHiddenAuthors": "Zobrazit všechny autory",
     "resetFilters": "Obnovit filtry zobrazení",
-    "showHiddenBranches": "Zobrazit skryté větve ({count})"
+    "showHiddenBranches": "Zobrazit skryté větve ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Filtrům zobrazení neodpovídají žádné commity",
@@ -155,5 +169,9 @@
     "title": "Odpojený HEAD",
     "message": "Commity vytvořené zde nejsou připojeny k žádné větvi.",
     "createBranch": "Vytvořit větev zde"
-  }
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }
