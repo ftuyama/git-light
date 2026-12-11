@@ -13,7 +13,13 @@ export function useCommitGraphSelection() {
       selection.selectWithShift(sha)
       return
     }
-    selection.select(selectedSha.value === sha ? null : sha)
+    if (selectedSha.value === sha) {
+      selection.select(null)
+      return
+    }
+    // First click selects it to view the commit; when its row sits outside the
+    // graph viewport, glide it to the middle so the change is visible.
+    selection.revealCommitIfOutside(sha)
   }
 
   function selectPendingRow(): void {

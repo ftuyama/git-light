@@ -2,6 +2,7 @@ import { computed, nextTick, onScopeDispose, ref, watch, type ComputedRef, type 
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
+import { rowIsFullyVisible } from '@/lib/graph/revealScroll'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import {
   buildGraphRows,
@@ -11,7 +12,7 @@ import {
   type WorktreeWipAnchor,
 } from '@/lib/graph/stashGraphRows'
 import { useRepositoryStore } from '@/stores/repository'
-import { useSelectionStore } from '@/stores/selection'
+import { useSelectionStore, type RevealMode } from '@/stores/selection'
 
 export function useCommitGraphVirtualList(options: {
   scrollEl: Ref<HTMLElement | null>
@@ -151,7 +152,7 @@ export function useCommitGraphVirtualList(options: {
    * the top; the pending request is re-applied once the new element and its
    * rows are in place.
    */
-  const pendingReveal = ref<{ sha: string; token: number } | null>(null)
+  const pendingReveal = ref<{ sha: string; token: number; mode: RevealMode } | null>(null)
 
   /** In-flight reveal glide: its frame handle and the offset it is heading to. */
   let revealAnimation: { frame: number; target: number; element: HTMLElement } | null = null
@@ -222,11 +223,24 @@ export function useCommitGraphVirtualList(options: {
   function applyReveal(): void {
     const request = pendingReveal.value
     if (!request) return
-    if (!scrollEl.value) return
+    const element = scrollEl.value
+    if (!element) return
     const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
     if (commitIndex < 0) return
     const virtualIndex = virtualIndexForCommitIndex(commitIndex)
     if (virtualIndex < 0) return
+    const size = rowHeight.value
+    if (
+      request.mode === 'center-if-outside' &&
+      rowIsFullyVisible({
+        rowTop: virtualIndex * size,
+        rowHeight: size,
+        scrollTop: element.scrollTop,
+        viewportHeight: element.clientHeight,
+      })
+    ) {
+      return
+    }
     // Center so the commit's ancestors and descendants both stay in view.
     const target = virtualizer.value.getOffsetForIndex(virtualIndex, 'center')?.[0]
     if (target == null) return

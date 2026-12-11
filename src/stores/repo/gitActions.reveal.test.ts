@@ -87,6 +87,10 @@ describe('gitActions checkout reveal', () => {
     await repo.runAction({ kind: 'checkout', target: 'feature' })
 
     expect(selection.selectedSha).toBe('feature-tip')
-    expect(selection.revealRequest).toEqual({ sha: 'feature-tip', token: 1 })
+    expect(selection.revealRequest).toEqual({
+      sha: 'feature-tip',
+      token: 1,
+      mode: 'center',
+    })
   })
 })

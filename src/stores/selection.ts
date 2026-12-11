@@ -15,6 +15,8 @@ export interface BranchCreation {
   startPoint?: string
 }
 
+export type RevealMode = 'center' | 'center-if-outside'
+
 export const useSelectionStore = defineStore('selection', {
   state: () => ({
     selectedSha: null as string | null,
@@ -24,8 +26,8 @@ export const useSelectionStore = defineStore('selection', {
     compareRange: null as CompareRange | null,
     branchCreation: null as BranchCreation | null,
     graphFilter: '' as string,
-    /** Last "center this commit" request; the graph watches it. */
-    revealRequest: null as { sha: string; token: number } | null,
+    /** Last "bring this commit into view" request; the graph watches it. */
+    revealRequest: null as { sha: string; token: number; mode: RevealMode } | null,
   }),
 
   getters: {
@@ -78,7 +80,25 @@ export const useSelectionStore = defineStore('selection', {
     revealCommit(sha: string | null): void {
       this.select(sha)
       if (!sha) return
-      this.revealRequest = { sha, token: (this.revealRequest?.token ?? 0) + 1 }
+      this.revealRequest = {
+        sha,
+        token: (this.revealRequest?.token ?? 0) + 1,
+        mode: 'center',
+      }
+    },
+
+    /**
+     * Select a commit and ask the graph to show it: the viewport only moves
+     * when the row is outside it, and then centers the row.
+     */
+    revealCommitIfOutside(sha: string | null): void {
+      this.select(sha)
+      if (!sha) return
+      this.revealRequest = {
+        sha,
+        token: (this.revealRequest?.token ?? 0) + 1,
+        mode: 'center-if-outside',
+      }
     },
 
     /** Sidebar branch click: highlight the branch and jump to its tip commit. */
