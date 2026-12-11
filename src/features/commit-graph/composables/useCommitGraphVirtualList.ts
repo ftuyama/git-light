@@ -2,6 +2,7 @@ import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
+import { revealScrollAlign } from '@/lib/graph/revealScroll'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import {
   buildGraphRows,
@@ -107,8 +108,20 @@ export function useCommitGraphVirtualList(options: {
 
   watch(rowHeight, () => virtualizer.value.measure())
 
+  /**
+   * Reveal token the graph has already claimed. A checkout sets both the
+   * selection and the reveal request; the selection watcher must not scroll
+   * with `auto` first, or the row would look visible and lose its centering.
+   */
+  let handledRevealToken = 0
+
   watch(selectedSha, (sha) => {
     if (sha) {
+      const reveal = selection.revealRequest
+      if (reveal && reveal.sha === sha && reveal.token !== handledRevealToken) {
+        handledRevealToken = reveal.token
+        return
+      }
       const index = commitIndexBySha.value.get(sha) ?? -1
       if (index >= 0) {
         virtualizer.value.scrollToIndex(virtualIndexForCommitIndex(index), {
@@ -144,11 +157,21 @@ export function useCommitGraphVirtualList(options: {
   function applyReveal(): void {
     const request = pendingReveal.value
     if (!request) return
+    const element = scrollEl.value
+    if (!element) return
     const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
     if (commitIndex < 0) return
     const virtualIndex = virtualIndexForCommitIndex(commitIndex)
     if (virtualIndex < 0) return
-    virtualizer.value.scrollToIndex(virtualIndex, { align: 'start' })
+    const size = rowHeight.value
+    const align = revealScrollAlign({
+      rowTop: virtualIndex * size,
+      rowHeight: size,
+      scrollTop: element.scrollTop,
+      viewportHeight: element.clientHeight,
+    })
+    if (!align) return
+    virtualizer.value.scrollToIndex(virtualIndex, { align })
   }
 
   /**
@@ -163,13 +186,13 @@ export function useCommitGraphVirtualList(options: {
     })
   }
 
-  // Checkout and similar jumps anchor the commit at the top of the viewport:
-  // its ancestors sit on the rows below, so "align: auto" would leave the
-  // branch's own history off screen.
+  // Checkout and similar jumps mirror GitKraken: a commit already in view
+  // keeps the scroll where it is, otherwise it is centered.
   watch(
     () => selection.revealRequest,
     (request) => {
       if (!request) return
+      handledRevealToken = request.token
       pendingReveal.value = request
       scheduleReveal()
       // Bounded: after this window the request must not override a later scroll.
