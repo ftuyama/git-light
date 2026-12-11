@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Lacak dengan Git LFS",
     "lfsTrackMessage": "Pola file untuk dilacak (mis. *.zip)",
     "lfsUntrackTitle": "Berhenti Melacak dari Git LFS",
-    "lfsUntrackMessage": "Pola file untuk berhenti dilacak"
+    "lfsUntrackMessage": "Pola file untuk berhenti dilacak",
+    "pushRejectedTitle": "Push ditolak",
+    "pushRejectedMessage": "Remote memiliki commit yang tidak dimiliki {branch}.\nLakukan Pull untuk menggabungkannya atau Force Push untuk menimpanya.",
+    "forcePush": "Force Push"
   },
   "toasts": {
     "couldNotOpen": "Tidak dapat membuka {path}.",

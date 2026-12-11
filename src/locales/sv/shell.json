@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Spåra med Git LFS",
     "lfsTrackMessage": "Filmönster att spåra (t.ex. *.zip)",
     "lfsUntrackTitle": "Sluta spåra med Git LFS",
-    "lfsUntrackMessage": "Filmönster att sluta spåra"
+    "lfsUntrackMessage": "Filmönster att sluta spåra",
+    "pushRejectedTitle": "Skicka avvisades",
+    "pushRejectedMessage": "Fjärrlagret har commits som {branch} inte har.\nDra för att integrera dem eller tvinga skicka för att skriva över dem.",
+    "forcePush": "Tvinga skicka"
   },
   "toasts": {
     "couldNotOpen": "Det gick inte att öppna {path}.",

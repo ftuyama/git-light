@@ -18,6 +18,8 @@ export interface ChoiceOptions {
   yesLabel: string
   noLabel: string
   cancelLabel: string
+  /** Style the alternate ("no") button as destructive. */
+  alternateDanger?: boolean
 }
 
 export interface PromptOptions {
@@ -40,6 +42,7 @@ interface PromptState {
   alternateLabel: string
   cancelLabel: string
   danger: boolean
+  alternateDanger: boolean
   resolver: ((result: boolean | string | null | ConfirmChoice) => void) | null
 }
 
@@ -55,6 +58,7 @@ export const usePromptStore = defineStore('prompt', {
     alternateLabel: '',
     cancelLabel: '',
     danger: false,
+    alternateDanger: false,
     resolver: null,
   }),
   actions: {
@@ -84,6 +88,7 @@ export const usePromptStore = defineStore('prompt', {
         this.alternateLabel = options.noLabel
         this.cancelLabel = options.cancelLabel
         this.danger = false
+        this.alternateDanger = options.alternateDanger ?? false
         this.resolver = (result) =>
           resolve(result === 'yes' ? 'yes' : result === 'no' ? 'no' : 'cancel')
       })

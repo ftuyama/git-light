@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Git LFS से ट्रैक करें",
     "lfsTrackMessage": "ट्रैक करने के लिए फ़ाइल पैटर्न (जैसे *.zip)",
     "lfsUntrackTitle": "Git LFS से अनट्रैक करें",
-    "lfsUntrackMessage": "ट्रैक करना बंद करने के लिए फ़ाइल पैटर्न"
+    "lfsUntrackMessage": "ट्रैक करना बंद करने के लिए फ़ाइल पैटर्न",
+    "pushRejectedTitle": "पुश अस्वीकृत",
+    "pushRejectedMessage": "रिमोट में ऐसे कमिट हैं जो {branch} में नहीं हैं।\nउन्हें मिलाने के लिए पुल करें या अधिलेखित करने के लिए फ़ोर्स पुश करें।",
+    "forcePush": "फ़ोर्स पुश"
   },
   "toasts": {
     "couldNotOpen": "{path} खोल नहीं सके।",

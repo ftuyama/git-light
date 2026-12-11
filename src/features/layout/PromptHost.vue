@@ -7,8 +7,19 @@ import { usePromptStore } from '@/stores/prompt'
 const prompt = usePromptStore()
 const inputId = useId()
 const barRef = ref<HTMLFormElement>()
-const { open, mode, title, message, placeholder, value, confirmLabel, alternateLabel, cancelLabel, danger } =
-  storeToRefs(prompt)
+const {
+  open,
+  mode,
+  title,
+  message,
+  placeholder,
+  value,
+  confirmLabel,
+  alternateLabel,
+  cancelLabel,
+  danger,
+  alternateDanger,
+} = storeToRefs(prompt)
 
 const label = computed(() => message.value || title.value)
 
@@ -68,7 +79,8 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         @submit.prevent="prompt.submit()"
       >
         <p
-          class="min-w-0 max-w-[45%] shrink truncate text-[13px] text-[var(--color-fg)]"
+          class="min-w-0 whitespace-pre-line text-[13px] text-[var(--color-fg)]"
+          :class="mode === 'prompt' ? 'max-w-[45%] shrink truncate' : 'max-w-[55%] shrink line-clamp-2'"
           :title="label"
         >
           {{ label }}
@@ -88,7 +100,11 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
           <Button variant="primary" size="sm" data-prompt-confirm @click="prompt.choose('yes')">
             {{ confirmLabel }}
           </Button>
-          <Button variant="secondary" size="sm" @click="prompt.choose('no')">
+          <Button
+            :variant="alternateDanger ? 'danger' : 'secondary'"
+            size="sm"
+            @click="prompt.choose('no')"
+          >
             {{ alternateLabel }}
           </Button>
         </template>

@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Volgen met Git LFS",
     "lfsTrackMessage": "Bestandspatroon om te volgen (bijv. *.zip)",
     "lfsUntrackTitle": "Niet meer volgen met Git LFS",
-    "lfsUntrackMessage": "Bestandspatroon om niet meer te volgen"
+    "lfsUntrackMessage": "Bestandspatroon om niet meer te volgen",
+    "pushRejectedTitle": "Push geweigerd",
+    "pushRejectedMessage": "De remote heeft commits die {branch} niet heeft.\nPull om ze te integreren of geforceerd pushen om ze te overschrijven.",
+    "forcePush": "Geforceerd pushen"
   },
   "toasts": {
     "couldNotOpen": "Kon {path} niet openen.",

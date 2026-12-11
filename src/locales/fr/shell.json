@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Suivre avec Git LFS",
     "lfsTrackMessage": "Motif de fichiers à suivre (par ex. *.zip)",
     "lfsUntrackTitle": "Ne plus suivre avec Git LFS",
-    "lfsUntrackMessage": "Motif de fichiers à ne plus suivre"
+    "lfsUntrackMessage": "Motif de fichiers à ne plus suivre",
+    "pushRejectedTitle": "Push refusé",
+    "pushRejectedMessage": "Le dépôt distant a des commits que {branch} n'a pas.\nFaites un Pull pour les intégrer ou un Force push pour les écraser.",
+    "forcePush": "Force push"
   },
   "toasts": {
     "couldNotOpen": "Impossible d’ouvrir {path}.",

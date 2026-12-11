@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Sledovat pomocí Git LFS",
     "lfsTrackMessage": "Vzor souborů ke sledování (např. *.zip)",
     "lfsUntrackTitle": "Přestat sledovat v Git LFS",
-    "lfsUntrackMessage": "Vzor souborů, které přestat sledovat"
+    "lfsUntrackMessage": "Vzor souborů, které přestat sledovat",
+    "pushRejectedTitle": "Push odmítnut",
+    "pushRejectedMessage": "Vzdálené úložiště má commity, které {branch} nemá.\nProveďte Pull pro jejich sloučení nebo force push pro přepsání.",
+    "forcePush": "Force push"
   },
   "toasts": {
     "couldNotOpen": "Soubor {path} se nepodařilo otevřít.",

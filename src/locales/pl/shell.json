@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Śledź w Git LFS",
     "lfsTrackMessage": "Wzorzec plików do śledzenia (np. *.zip)",
     "lfsUntrackTitle": "Przestań śledzić w Git LFS",
-    "lfsUntrackMessage": "Wzorzec plików do zaprzestania śledzenia"
+    "lfsUntrackMessage": "Wzorzec plików do zaprzestania śledzenia",
+    "pushRejectedTitle": "Push odrzucony",
+    "pushRejectedMessage": "Zdalne repozytorium ma commity, których {branch} nie ma.\nWykonaj Pull, aby je zintegrować, lub wymuś push, aby je nadpisać.",
+    "forcePush": "Wymuś push"
   },
   "toasts": {
     "couldNotOpen": "Nie udało się otworzyć {path}.",

@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Theo dõi bằng Git LFS",
     "lfsTrackMessage": "Mẫu tệp cần theo dõi (ví dụ *.zip)",
     "lfsUntrackTitle": "Bỏ theo dõi Git LFS",
-    "lfsUntrackMessage": "Mẫu tệp cần ngừng theo dõi"
+    "lfsUntrackMessage": "Mẫu tệp cần ngừng theo dõi",
+    "pushRejectedTitle": "Push bị từ chối",
+    "pushRejectedMessage": "Remote có các commit mà {branch} không có.\nHãy Pull để tích hợp hoặc Force Push để ghi đè.",
+    "forcePush": "Force Push"
   },
   "toasts": {
     "couldNotOpen": "Không thể mở {path}.",

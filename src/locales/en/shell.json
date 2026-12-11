@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Track with Git LFS",
     "lfsTrackMessage": "File pattern to track (e.g. *.zip)",
     "lfsUntrackTitle": "Untrack from Git LFS",
-    "lfsUntrackMessage": "File pattern to stop tracking"
+    "lfsUntrackMessage": "File pattern to stop tracking",
+    "pushRejectedTitle": "Push Rejected",
+    "pushRejectedMessage": "The remote has commits that {branch} does not have.\nPull to integrate them, or force push to overwrite them.",
+    "forcePush": "Force Push"
   },
   "toasts": {
     "couldNotOpen": "Could not open {path}.",

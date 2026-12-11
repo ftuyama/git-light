@@ -50,6 +50,12 @@ function isCheckoutAction(kind: GitAction['kind']): boolean {
   return kind === 'checkout' || kind === 'checkout-commit' || kind === 'checkout-tag'
 }
 
+/** Actions that end in a plain `git push`, so a non-fast-forward rejection can
+ * be recovered by pulling the remote commits or force-pushing over them. */
+function isPushAction(kind: GitAction['kind']): boolean {
+  return kind === 'push' || kind === 'commit-and-push'
+}
+
 /** Resolve a repo-relative path for filesystem/shell APIs, rejecting traversal. */
 function resolveRepoPath(root: string, target: string): string | null {
   const full = target.startsWith('/') ? target : `${root}/${target}`
@@ -203,6 +209,18 @@ export const gitActions = {
       }
     })()
 
+    // A rejected push of the current branch gets its own recovery bar below;
+    // toasting the raw git stderr ("To github.com:…") would only repeat the
+    // same failure. `force-push` always pushes the current branch, so a push
+    // of another branch (from the branch menu) cannot be recovered that way.
+    const currentBranch = this.repository?.currentBranch
+    const pushRejected =
+      !result.ok &&
+      result.errorCode === 'RemoteRejected' &&
+      isPushAction(action.kind) &&
+      Boolean(currentBranch) &&
+      (action.target ?? currentBranch) === currentBranch
+
     const blockingFiles =
       !result.ok && result.errorCode === 'DirtyWorktree' && isCheckoutAction(action.kind)
         ? (result.files ?? [])
@@ -214,7 +232,7 @@ export const gitActions = {
           count: blockingFiles.length,
         }),
       })
-    } else {
+    } else if (!pushRejected) {
       const hint =
         !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
       const toastMessage = hint ? `${result.message} — ${hint}` : result.message
@@ -244,6 +262,25 @@ export const gitActions = {
       }
     } else if (this.inProgressOperation) {
       await this.refreshSnapshot(['status', 'branches'])
+    }
+
+    // A non-fast-forward rejection is the one push failure with a safe next
+    // step, so offer it here instead of leaving the user with a toast.
+    if (pushRejected) {
+      const choice = await usePromptStore().confirmChoice({
+        title: translate('shell.prompts.pushRejectedTitle'),
+        message: translate('shell.prompts.pushRejectedMessage', { branch: currentBranch }),
+        yesLabel: translate('shell.toolbar.pullFf'),
+        noLabel: translate('shell.prompts.forcePush'),
+        cancelLabel: translate('common.actions.cancel'),
+        alternateDanger: true,
+      })
+      // The dialog is not modal to the tab bar: the user may have switched
+      // repositories while it was open.
+      if (!sameRepoPath(startPath, this.repository?.path)) return false
+      if (choice === 'yes') return this.runPullMode('ff')
+      if (choice === 'no') return this.runAction({ kind: 'force-push' }, { skipConfirm: true })
+      return false
     }
 
     return result.ok

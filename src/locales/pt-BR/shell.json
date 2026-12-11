@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Rastrear com Git LFS",
     "lfsTrackMessage": "Padrão de arquivo a rastrear (ex.: *.zip)",
     "lfsUntrackTitle": "Parar de rastrear no Git LFS",
-    "lfsUntrackMessage": "Padrão de arquivo para parar de rastrear"
+    "lfsUntrackMessage": "Padrão de arquivo para parar de rastrear",
+    "pushRejectedTitle": "Push rejeitado",
+    "pushRejectedMessage": "O remoto tem commits que {branch} não tem.\nFaça Pull para integrá-los ou Force Push para sobrescrevê-los.",
+    "forcePush": "Force Push"
   },
   "toasts": {
     "couldNotOpen": "Não foi possível abrir {path}.",

@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Відстежувати через Git LFS",
     "lfsTrackMessage": "Шаблон файлів для відстеження (наприклад, *.zip)",
     "lfsUntrackTitle": "Припинити відстеження Git LFS",
-    "lfsUntrackMessage": "Шаблон файлів, які припинити відстежувати"
+    "lfsUntrackMessage": "Шаблон файлів, які припинити відстежувати",
+    "pushRejectedTitle": "Push відхилено",
+    "pushRejectedMessage": "У віддаленому репозиторії є коміти, яких немає в {branch}.\nВиконайте Pull, щоб об'єднати їх, або примусовий push, щоб перезаписати.",
+    "forcePush": "Примусовий push"
   },
   "toasts": {
     "couldNotOpen": "Не вдалося відкрити {path}.",

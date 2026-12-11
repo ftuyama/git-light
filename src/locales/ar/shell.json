@@ -200,7 +200,10 @@
     "lfsTrackTitle": "التتبع باستخدام Git LFS",
     "lfsTrackMessage": "نمط الملفات المراد تتبعها (مثل *.zip)",
     "lfsUntrackTitle": "إلغاء التتبع من Git LFS",
-    "lfsUntrackMessage": "نمط الملفات المراد إيقاف تتبعها"
+    "lfsUntrackMessage": "نمط الملفات المراد إيقاف تتبعها",
+    "pushRejectedTitle": "تم رفض الدفع",
+    "pushRejectedMessage": "يحتوي المستودع البعيد على commits غير موجودة في {branch}.\nنفّذ سحب لدمجها أو دفع قسري لاستبدالها.",
+    "forcePush": "دفع قسري"
   },
   "toasts": {
     "couldNotOpen": "تعذّر فتح {path}.",

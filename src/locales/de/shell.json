@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Mit Git LFS tracken",
     "lfsTrackMessage": "Zu trackendes Dateimuster (z. B. *.zip)",
     "lfsUntrackTitle": "Git-LFS-Tracking beenden",
-    "lfsUntrackMessage": "Dateimuster, das nicht mehr getrackt werden soll"
+    "lfsUntrackMessage": "Dateimuster, das nicht mehr getrackt werden soll",
+    "pushRejectedTitle": "Push abgelehnt",
+    "pushRejectedMessage": "Der Remote hat Commits, die {branch} nicht hat.\nPull zum Integrieren oder Force-Push zum Überschreiben.",
+    "forcePush": "Force-Push"
   },
   "toasts": {
     "couldNotOpen": "{path} konnte nicht geöffnet werden.",

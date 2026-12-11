@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Git LFS로 추적",
     "lfsTrackMessage": "추적할 파일 패턴(예: *.zip)",
     "lfsUntrackTitle": "Git LFS 추적 해제",
-    "lfsUntrackMessage": "추적을 중지할 파일 패턴"
+    "lfsUntrackMessage": "추적을 중지할 파일 패턴",
+    "pushRejectedTitle": "푸시 거부됨",
+    "pushRejectedMessage": "원격에 {branch}에 없는 커밋이 있습니다.\n풀로 통합하거나 강제 푸시로 덮어쓰세요.",
+    "forcePush": "강제 푸시"
   },
   "toasts": {
     "couldNotOpen": "{path} 경로를 열지 못했습니다.",

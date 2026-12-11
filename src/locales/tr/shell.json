@@ -200,7 +200,10 @@
     "lfsTrackTitle": "Git LFS ile İzle",
     "lfsTrackMessage": "İzlenecek dosya kalıbı (ör. *.zip)",
     "lfsUntrackTitle": "Git LFS İzlemesini Kaldır",
-    "lfsUntrackMessage": "İzlemesi durdurulacak dosya kalıbı"
+    "lfsUntrackMessage": "İzlemesi durdurulacak dosya kalıbı",
+    "pushRejectedTitle": "Push reddedildi",
+    "pushRejectedMessage": "Uzakta {branch} dalında olmayan commit'ler var.\nBirleştirmek için Pull, üzerine yazmak için Zorla Push yapın.",
+    "forcePush": "Zorla Push"
   },
   "toasts": {
     "couldNotOpen": "{path} açılamadı.",
