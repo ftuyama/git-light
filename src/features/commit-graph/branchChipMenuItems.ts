@@ -239,7 +239,7 @@ export function branchChipMenuItems(
       items.push({
         label: translate('graph.branchMenu.cherryPickTip'),
         icon: Cherry,
-        onSelect: () => void repo.runAction({ kind: 'cherry-pick', target: sha }),
+        onSelect: () => void repo.cherryPickCommit(sha),
       })
     }
   }

@@ -180,6 +180,7 @@
     "rebaseMessage": "현재 브랜치를 리베이스할 대상",
     "cherryPickTitle": "체리픽",
     "cherryPickMessage": "체리픽할 커밋 SHA",
+    "cherryPickCommitPrompt": "체리 픽한 변경 사항을 즉시 커밋하시겠습니까?",
     "resetTitle": "리셋",
     "resetMessage": "리셋할 커밋(비워 두면 HEAD)",
     "renameStashTitle": "스태시 메시지 편집",

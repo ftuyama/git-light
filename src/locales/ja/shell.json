@@ -180,6 +180,7 @@
     "rebaseMessage": "現在のブランチのリベース先",
     "cherryPickTitle": "チェリーピック",
     "cherryPickMessage": "チェリーピックするコミットの SHA",
+    "cherryPickCommitPrompt": "チェリーピックした変更をすぐにコミットしますか？",
     "resetTitle": "リセット",
     "resetMessage": "リセット先のコミット（空欄の場合は HEAD）",
     "renameStashTitle": "スタッシュのメッセージを編集",

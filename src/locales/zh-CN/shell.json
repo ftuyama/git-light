@@ -180,6 +180,7 @@
     "rebaseMessage": "将当前分支变基到",
     "cherryPickTitle": "拣选提交",
     "cherryPickMessage": "要拣选的提交 SHA",
+    "cherryPickCommitPrompt": "是否立即提交拣选（cherry-pick）的更改？",
     "resetTitle": "重置",
     "resetMessage": "要重置到的提交（留空则为 HEAD）",
     "renameStashTitle": "编辑贮藏信息",

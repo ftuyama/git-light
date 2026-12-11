@@ -180,6 +180,7 @@
     "rebaseMessage": "Перебазировать текущую ветку на",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA коммита для cherry-pick",
+    "cherryPickCommitPrompt": "Закоммитить изменения cherry-pick сразу?",
     "resetTitle": "Сброс",
     "resetMessage": "Коммит для сброса (оставьте пустым для HEAD)",
     "renameStashTitle": "Изменить сообщение stash",

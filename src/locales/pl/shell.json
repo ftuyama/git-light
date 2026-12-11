@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebase bieżącej gałęzi na",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA commita do cherry-pick",
+    "cherryPickCommitPrompt": "Czy od razu zatwierdzić zmiany z cherry-pick?",
     "resetTitle": "Reset",
     "resetMessage": "Commit, do którego zresetować (puste dla HEAD)",
     "renameStashTitle": "Edytuj wiadomość stasha",

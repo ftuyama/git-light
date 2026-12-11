@@ -180,6 +180,7 @@
     "rebaseMessage": "Aktuellen Branch rebasen auf",
     "cherryPickTitle": "Cherry-Pick",
     "cherryPickMessage": "Commit-SHA für den Cherry-Pick",
+    "cherryPickCommitPrompt": "Möchten Sie die Änderungen des Cherry-Picks sofort committen?",
     "resetTitle": "Zurücksetzen",
     "resetMessage": "Commit, auf den zurückgesetzt wird (leer für HEAD)",
     "renameStashTitle": "Stash-Nachricht bearbeiten",

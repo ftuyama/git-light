@@ -7,7 +7,7 @@ import { usePromptStore } from '@/stores/prompt'
 
 const prompt = usePromptStore()
 const inputId = useId()
-const { open, mode, title, message, placeholder, value, confirmLabel, cancelLabel, danger } =
+const { open, mode, title, message, placeholder, value, confirmLabel, alternateLabel, cancelLabel, danger } =
   storeToRefs(prompt)
 </script>
 
@@ -33,7 +33,11 @@ const { open, mode, title, message, placeholder, value, confirmLabel, cancelLabe
 
     <template #footer>
       <Button variant="ghost" @click="prompt.cancel()">{{ cancelLabel }}</Button>
-      <Button :variant="danger ? 'danger' : 'primary'" @click="prompt.submit()">
+      <template v-if="mode === 'choice'">
+        <Button variant="secondary" @click="prompt.choose('no')">{{ alternateLabel }}</Button>
+        <Button variant="primary" @click="prompt.choose('yes')">{{ confirmLabel }}</Button>
+      </template>
+      <Button v-else :variant="danger ? 'danger' : 'primary'" @click="prompt.submit()">
         {{ confirmLabel }}
       </Button>
     </template>

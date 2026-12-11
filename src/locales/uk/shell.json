@@ -180,6 +180,7 @@
     "rebaseMessage": "Перебазувати поточну гілку на",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA коміту для cherry-pick",
+    "cherryPickCommitPrompt": "Закомітити зміни cherry-pick одразу?",
     "resetTitle": "Скинути",
     "resetMessage": "Коміт, до якого скинути (порожнє — HEAD)",
     "renameStashTitle": "Редагувати повідомлення stash",

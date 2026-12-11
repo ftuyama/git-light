@@ -529,7 +529,25 @@ export const gitActions = {
         placeholder: 'abc1234',
       }))
     if (!target) return
-    await this.runAction({ kind: 'cherry-pick', target })
+    // Defer until after context menus restore focus to their trigger.
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve())
+      })
+    })
+    const choice = await usePromptStore().confirmChoice({
+      title: translate('shell.prompts.cherryPickTitle'),
+      message: translate('shell.prompts.cherryPickCommitPrompt'),
+      yesLabel: translate('common.labels.yes'),
+      noLabel: translate('common.labels.no'),
+      cancelLabel: translate('common.actions.cancel'),
+    })
+    if (choice === 'cancel') return
+    await this.runAction({
+      kind: 'cherry-pick',
+      target,
+      meta: { commit: choice === 'yes' },
+    })
   },
 
   async resetTo(this: GitActionsStore, mode: 'reset-soft' | 'reset-mixed' | 'reset-hard', sha?: string): Promise<void> {

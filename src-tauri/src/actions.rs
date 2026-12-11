@@ -862,6 +862,22 @@ async fn clear_intent_to_add(cwd: &Path) {
     let _ = probe(cwd, &args).await;
 }
 
+/// True when no tracked file has staged or unstaged changes. Untracked files
+/// do not block a cherry-pick, so they are ignored.
+async fn worktree_is_clean(cwd: &Path) -> bool {
+    let (ok, status) = probe(cwd, &["status", "--porcelain", "--untracked-files=no"]).await;
+    ok && status.trim().is_empty()
+}
+
+async fn cherry_pick_in_progress(cwd: &Path) -> bool {
+    probe(
+        cwd,
+        &["rev-parse", "--verify", "--quiet", "CHERRY_PICK_HEAD"],
+    )
+    .await
+    .0
+}
+
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
     !state.merging
         && !state.rebasing
@@ -2626,8 +2642,57 @@ async fn route_action(
         "cherry-pick" => {
             let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
             let rev = checked_rev(t, "commit")?;
-            run(vec![s_arg("cherry-pick"), s_arg(&rev)]).await?;
-            Ok(format!("Cherry-picked {}", &rev[..rev.len().min(7)]))
+            let commit = meta.get("commit").and_then(|v| v.as_bool()).unwrap_or(true);
+            // Git refuses to cherry-pick when uncommitted tracked changes would
+            // be overwritten. Park them first and put them back afterwards,
+            // like a Git GUI does, instead of failing outright.
+            let mut parked = false;
+            if !worktree_is_clean(cwd).await {
+                clear_intent_to_add(cwd).await;
+                let before = stash_reflog_count(cwd).await;
+                let short = &rev[..rev.len().min(7)];
+                let message = format!("git-light: before cherry-pick {short}");
+                run(vec![
+                    s_arg("stash"),
+                    s_arg("push"),
+                    s_arg("-m"),
+                    s_arg(&message),
+                ])
+                .await?;
+                // Only pop what this action pushed: an intent-to-add-only tree
+                // leaves `git stash` with nothing to save and an older stash at
+                // the top of the stack.
+                parked = stash_reflog_count(cwd).await > before;
+            }
+            let mut args = vec![s_arg("cherry-pick")];
+            if !commit {
+                args.push(s_arg("--no-commit"));
+            }
+            args.push(s_arg(&rev));
+            let picked = run(args).await;
+            if let Err(error) = picked {
+                // Put the work back only when the pick left nothing behind; a
+                // conflicted or in-progress pick cannot take the stash.
+                if parked && !cherry_pick_in_progress(cwd).await && worktree_is_clean(cwd).await {
+                    let _ = run(vec![s_arg("stash"), s_arg("pop")]).await;
+                }
+                return Err(error);
+            }
+            let short = &rev[..rev.len().min(7)];
+            let mut message = if commit {
+                format!("Cherry-picked {short}")
+            } else {
+                format!("Applied {short} to the working tree")
+            };
+            if parked {
+                // A failed pop keeps the stash entry, so nothing is lost.
+                if run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
+                    message.push_str(
+                        "; restoring your local changes failed, they are kept in the stash",
+                    );
+                }
+            }
+            Ok(message)
         }
         "cherry-pick-continue" => {
             run(vec![s_arg("cherry-pick"), s_arg("--continue")]).await?;
@@ -3231,6 +3296,159 @@ mod tests {
         assert!(env.message.contains("No local changes"), "{}", env.message);
         let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
         assert!(list.trim().is_empty());
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_parks_and_restores_local_changes() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        std::fs::write(h.cwd.join("a.txt"), "wip\n").unwrap();
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        // The picked file landed and the parked change came back untouched.
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("b.txt")).unwrap(),
+            "side\n"
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "wip\n"
+        );
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.trim().is_empty(), "stash should be popped: {list}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_keeps_conflicting_stash() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("a.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        std::fs::write(h.cwd.join("a.txt"), "local\n").unwrap();
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert!(env.message.contains("stash"), "{}", env.message);
+        // The pick committed, then restoring the parked work conflicted.
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("UU a.txt"), "{status}");
+        let (_, log) = probe(&h.cwd, &["log", "-1", "--format=%s"]).await;
+        assert_eq!(log.trim(), "side work");
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(!list.trim().is_empty(), "conflicted stash must be kept");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_without_commit_leaves_staged_changes() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        let env = h
+            .exec(
+                "cherry-pick",
+                Some(&side),
+                &serde_json::json!({ "commit": false }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "-1", "--format=%s"]).await;
+        assert_eq!(log.trim(), "first");
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("A  b.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_does_not_pop_an_unrelated_stash() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        // An older stash must survive an intent-to-add-only worktree, which
+        // `git stash push` cannot park.
+        std::fs::write(h.cwd.join("a.txt"), "older\n").unwrap();
+        h.exec(
+            "stash",
+            None,
+            &serde_json::json!({ "message": "older work" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "-N", "--", "new.txt"]).await;
+        assert!(ok);
+
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert!(h.cwd.join("b.txt").exists());
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+        assert!(h.cwd.join("new.txt").exists());
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert_eq!(list.lines().count(), 1, "{list}");
+        assert!(list.contains("older work"), "{list}");
     }
 
     #[tokio::test]

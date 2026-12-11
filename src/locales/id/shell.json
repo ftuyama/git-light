@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebase branch saat ini ke",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "SHA commit untuk di-cherry-pick",
+    "cherryPickCommitPrompt": "Commit perubahan hasil cherry-pick sekarang?",
     "resetTitle": "Reset",
     "resetMessage": "Commit untuk di-reset (kosongkan untuk HEAD)",
     "renameStashTitle": "Edit pesan stash",

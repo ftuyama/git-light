@@ -180,6 +180,7 @@
     "rebaseMessage": "Mevcut dalı şunun üzerine rebase yap",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "Cherry-pick yapılacak commit SHA'sı",
+    "cherryPickCommitPrompt": "Cherry-pick ile alınan değişiklikler hemen commit edilsin mi?",
     "resetTitle": "Sıfırla",
     "resetMessage": "Sıfırlanacak commit (HEAD için boş bırakın)",
     "renameStashTitle": "Stash mesajını düzenle",

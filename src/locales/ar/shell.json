@@ -180,6 +180,7 @@
     "rebaseMessage": "إعادة أساس الفرع الحالي على",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "SHA الالتزام المراد تنفيذ cherry-pick له",
+    "cherryPickCommitPrompt": "هل تريد إثبات تغييرات cherry-pick فورًا؟",
     "resetTitle": "إعادة ضبط",
     "resetMessage": "الالتزام المراد إعادة الضبط إليه (اتركه فارغًا لـ HEAD)",
     "renameStashTitle": "تعديل رسالة الستاش",

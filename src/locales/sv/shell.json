@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebasa den aktuella grenen ovanpå",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "Commit-SHA att cherry-picka",
+    "cherryPickCommitPrompt": "Vill du committa ändringarna från cherry-picken direkt?",
     "resetTitle": "Återställ",
     "resetMessage": "Commit att återställa till (lämna tom för HEAD)",
     "renameStashTitle": "Redigera stashmeddelande",

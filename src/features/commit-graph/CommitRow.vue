@@ -314,7 +314,7 @@ const menu = computed<MenuItem[]>(() => {
   )
 
   if (ui.isAdvanced) {
-    items.push({ label: t('graph.commitMenu.cherryPick'), icon: Cherry, onSelect: () => act('cherry-pick') })
+    items.push({ label: t('graph.commitMenu.cherryPick'), icon: Cherry, onSelect: () => void repo.cherryPickCommit(props.commit.sha) })
     items.push({ label: t('graph.commitMenu.revert'), icon: Undo2, onSelect: () => act('revert') })
   }
 

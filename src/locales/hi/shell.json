@@ -180,6 +180,7 @@
     "rebaseMessage": "वर्तमान ब्रांच को इस पर रीबेस करें",
     "cherryPickTitle": "चेरी पिक",
     "cherryPickMessage": "चेरी-पिक करने के लिए कमिट SHA",
+    "cherryPickCommitPrompt": "क्या आप cherry-pick किए गए परिवर्तनों को तुरंत commit करना चाहते हैं?",
     "resetTitle": "रीसेट",
     "resetMessage": "इस पर रीसेट करने के लिए कमिट (HEAD के लिए खाली छोड़ें)",
     "renameStashTitle": "स्टैश संदेश संपादित करें",

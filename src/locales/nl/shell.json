@@ -180,6 +180,7 @@
     "rebaseMessage": "Huidige branch rebasen op",
     "cherryPickTitle": "Cherry-picken",
     "cherryPickMessage": "Commit-SHA om te cherry-picken",
+    "cherryPickCommitPrompt": "Wil je de cherry-pick-wijzigingen meteen committen?",
     "resetTitle": "Resetten",
     "resetMessage": "Commit om naar te resetten (leeg laten voor HEAD)",
     "renameStashTitle": "Stashbericht bewerken",

@@ -180,6 +180,7 @@
     "rebaseMessage": "Hacer rebase de la rama actual sobre",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA del commit para hacer cherry-pick",
+    "cherryPickCommitPrompt": "¿Quieres confirmar de inmediato los cambios del cherry-pick?",
     "resetTitle": "Reset",
     "resetMessage": "Commit al que restablecer (vacío para HEAD)",
     "renameStashTitle": "Editar el mensaje del stash",
