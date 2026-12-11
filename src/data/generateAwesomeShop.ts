@@ -305,6 +305,7 @@ function makeStashes(commits: Commit[]): Stash[] {
   ]
   return messages.map((message, index) => ({
     id: `stash@{${index}}`,
+    sha: `stash-sha-${index}`,
     index,
     message,
     branch: ['feature/payment', 'develop', 'main'][index],

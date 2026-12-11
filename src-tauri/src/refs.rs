@@ -10,7 +10,7 @@ pub const BRANCH_FORMAT: &str = "%(refname)\x1f%(objectname)\x1f%(HEAD)\x1f%(ups
 pub const BRANCH_REFSPECS: [&str; 2] = ["refs/heads", "refs/remotes"];
 pub const TAG_FORMAT: &str =
     "%(refname:short)\x1f%(objectname)\x1f%(*objectname)\x1f%(objecttype)\x1f%(creatordate:iso-strict)\x1f%(contents:subject)";
-pub const STASH_FORMAT: &str = "%gd\x1f%ct\x1f%gs";
+pub const STASH_FORMAT: &str = "%gd\x1f%H\x1f%ct\x1f%gs";
 
 pub const FIELD: char = '\x1f';
 
@@ -221,7 +221,7 @@ pub fn parse_stashes(stdout: &str) -> Vec<WireStash> {
         }
         let fields: Vec<&str> = line.split(FIELD).collect();
         let get = |i: usize| fields.get(i).copied().unwrap_or("");
-        let (selector, ts, subject) = (get(0), get(1), get(2));
+        let (selector, sha, ts, subject) = (get(0), get(1), get(2), get(3));
         // `%gs` looks like "WIP on main: 1a2b3c message" or "On main: message".
         let branch = extract_stash_branch(subject);
         let date = ts
@@ -237,6 +237,7 @@ pub fn parse_stashes(stdout: &str) -> Vec<WireStash> {
             } else {
                 selector.to_string()
             },
+            sha: sha.to_string(),
             index,
             message: subject.to_string(),
             branch,
@@ -691,6 +692,14 @@ pub fn read_repo_state(git_dir: &Path) -> RepoState {
         bisecting,
         operation_label,
         operation_source,
+        merge_message: merging
+            .then(|| {
+                std::fs::read_to_string(git_dir.join("MERGE_MSG"))
+                    .ok()
+                    .map(|message| message.trim_end().to_string())
+                    .filter(|message| !message.is_empty())
+            })
+            .flatten(),
     }
 }
 
@@ -1004,10 +1013,11 @@ mod tests {
 
     #[test]
     fn parses_stash_list_with_branch() {
-        let stdout = "stash@{0}\x1f1700000000\x1fWIP on main: abc1234 my work";
+        let stdout = "stash@{0}\x1fabc123\x1f1700000000\x1fWIP on main: abc1234 my work";
         let stashes = parse_stashes(stdout);
         assert_eq!(stashes.len(), 1);
         assert_eq!(stashes[0].id, "stash@{0}");
+        assert_eq!(stashes[0].sha, "abc123");
         assert_eq!(stashes[0].index, 0);
         assert_eq!(stashes[0].branch, "main");
         assert_eq!(stashes[0].date, "2023-11-14T22:13:20.000Z");
@@ -1125,6 +1135,7 @@ mod tests {
         };
         let stash = |base: Option<&str>| WireStash {
             id: "stash@{0}".to_string(),
+            sha: "stashsha".to_string(),
             index: 0,
             message: "WIP on main: subject".to_string(),
             branch: "main".to_string(),
@@ -1305,6 +1316,10 @@ u UU N... 100644 100644 100644 100644 aaa bbb ccc ddd conflict.ts\0";
         assert!(merging.merging);
         assert_eq!(merging.operation_label.as_deref(), Some("MERGING"));
         assert_eq!(merging.operation_source.as_deref(), Some("feature/x"));
+        assert_eq!(
+            merging.merge_message.as_deref(),
+            Some("Merge branch 'feature/x'")
+        );
         std::fs::remove_file(dir.join("MERGE_HEAD")).unwrap();
         std::fs::remove_file(dir.join("MERGE_MSG")).unwrap();
         std::fs::write(

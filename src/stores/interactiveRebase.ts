@@ -14,6 +14,8 @@ export interface RebasePlanEntry extends RebaseCommitEntry {
 
 interface InteractiveRebaseState {
   isOpen: boolean
+  /** Rebase plan or cherry-pick plan; both share the same planner UI. */
+  mode: 'rebase' | 'cherry-pick'
   base: string
   baseShortSha: string | null
   entries: RebasePlanEntry[]
@@ -23,6 +25,7 @@ interface InteractiveRebaseState {
 }
 
 export const REBASE_ACTIONS: RebaseTodoAction[] = ['pick', 'reword', 'edit', 'squash', 'fixup', 'drop']
+export const CHERRY_PICK_ACTIONS: RebaseTodoAction[] = ['pick', 'reword', 'squash', 'drop']
 
 /** Catalog keys for the todo actions; `REBASE_ACTIONS` keeps the git order. */
 export const REBASE_ACTION_LABEL_KEYS: Record<RebaseTodoAction, string> = {
@@ -34,9 +37,29 @@ export const REBASE_ACTION_LABEL_KEYS: Record<RebaseTodoAction, string> = {
   drop: 'rebase.actions.drop',
 }
 
+/** Selected commits as plan rows, oldest first so the plan reads in apply order. */
+function planEntriesFor(
+  repo: ReturnType<typeof useRepositoryStore>,
+  shas: string[],
+): RebaseCommitEntry[] {
+  const bySha = new Map(repo.commits.map((commit, index) => [commit.sha, { commit, index }]))
+  return [...new Set(shas)]
+    .map((sha) => bySha.get(sha))
+    .filter((entry): entry is NonNullable<typeof entry> => entry != null)
+    .sort((a, b) => b.index - a.index)
+    .map(({ commit }) => ({
+      sha: commit.sha,
+      shortSha: commit.shortSha,
+      subject: commit.subject,
+      authorName: commit.author.name,
+      date: commit.date.toISOString(),
+    }))
+}
+
 export const useInteractiveRebaseStore = defineStore('interactiveRebase', {
   state: (): InteractiveRebaseState => ({
     isOpen: false,
+    mode: 'rebase',
     base: 'HEAD~5',
     baseShortSha: null,
     entries: [],
@@ -53,6 +76,7 @@ export const useInteractiveRebaseStore = defineStore('interactiveRebase', {
       const repo = useRepositoryStore()
       if (!repo.hasOpenRepo) return
 
+      this.mode = 'rebase'
       if (fromCommitSha) {
         const commit = repo.commits.find((c) => c.sha === fromCommitSha || c.shortSha === fromCommitSha)
         if (commit?.parents[0]) {
@@ -83,11 +107,71 @@ export const useInteractiveRebaseStore = defineStore('interactiveRebase', {
       const repo = useRepositoryStore()
       if (!repo.hasOpenRepo) return
 
+      this.mode = 'rebase'
       this.base = base
       this.baseShortSha = null
       this.entries = []
       this.isOpen = true
       void this.loadCommits()
+    },
+
+    /** Build a cherry-pick plan from the selected commits (oldest first). */
+    openCherryPick(shas: string[]): void {
+      const repo = useRepositoryStore()
+      if (!repo.hasOpenRepo) return
+      const entries = planEntriesFor(repo, shas)
+      if (entries.length === 0) return
+
+      this.mode = 'cherry-pick'
+      this.base = ''
+      this.baseShortSha = null
+      this.entries = entries.map((entry) => ({
+        ...entry,
+        action: 'pick',
+        message: entry.subject,
+      }))
+      this.isOpen = true
+      this.loading = false
+    },
+
+    /** Squash the selected commits by pre-filling an interactive rebase plan. */
+    openSquash(shas: string[]): void {
+      const repo = useRepositoryStore()
+      if (!repo.hasOpenRepo) return
+      const entries = planEntriesFor(repo, shas)
+      if (entries.length < 2) return
+      const indexes = [...new Set(shas)]
+        .map((sha) => repo.commits.findIndex((commit) => commit.sha === sha))
+        .filter((index) => index >= 0)
+        .sort((a, b) => a - b)
+      const newest = repo.commits[indexes[0] ?? -1]
+      if (!newest || newest.sha !== repo.repository?.headSha) {
+        useToastStore().push(translate('graph.toast.rebaseFromHead'), 'error')
+        return
+      }
+      for (let i = 0; i < indexes.length - 1; i++) {
+        if (repo.commits[indexes[i]].parents[0] !== repo.commits[indexes[i + 1]].sha) {
+          useToastStore().push(translate('graph.toast.linearRangeRequired'), 'error')
+          return
+        }
+      }
+      const oldest = repo.commits[indexes[indexes.length - 1]]
+      const base = oldest?.parents[0]
+      if (!base) {
+        useToastStore().push(translate('rebase.toast.rootCommit'), 'error')
+        return
+      }
+
+      this.mode = 'rebase'
+      this.base = base
+      this.baseShortSha = base.slice(0, 7)
+      this.entries = entries.map((entry, index) => ({
+        ...entry,
+        action: index === 0 ? 'pick' : 'squash',
+        message: entry.subject,
+      }))
+      this.isOpen = true
+      this.loading = false
     },
 
     close(): void {
@@ -166,11 +250,18 @@ export const useInteractiveRebaseStore = defineStore('interactiveRebase', {
 
       this.starting = true
       try {
-        const ok = await repo.runAction({
-          kind: 'interactive-rebase',
-          target: this.base,
-          meta: { entries: lines },
-        })
+        const ok =
+          this.mode === 'cherry-pick'
+            ? await repo.runAction({
+                kind: 'cherry-pick',
+                target: this.entries[0]?.sha,
+                meta: { entries: lines },
+              })
+            : await repo.runAction({
+                kind: 'interactive-rebase',
+                target: this.base,
+                meta: { entries: lines },
+              })
         if (ok) {
           this.isOpen = false
           this.entries = []

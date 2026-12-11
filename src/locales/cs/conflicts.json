@@ -1,13 +1,13 @@
 {
   "loading": "Načítání konfliktu…",
-  "binary": "Binární soubor — vyřešte jej externím nástrojem pro sloučení nebo zvolte naši/jejich verzi.",
-  "useOurs": "Použít naši verzi",
-  "useTheirs": "Použít jejich verzi",
+  "binary": "Binární soubor — vyřešte jej externím nástrojem pro sloučení nebo zvolte aktuální/příchozí.",
+  "useOurs": "Převzít aktuální",
+  "useTheirs": "Převzít příchozí",
   "markResolved": "Označit jako vyřešené",
   "noMarkers": "Nezůstaly žádné značky konfliktu. Označte tento soubor jako vyřešený, aby se připravil k commitu.",
   "blockTitle": "Konflikt {index}",
-  "oursHeader": "Naše — {label}",
-  "theirsHeader": "Jejich — {label}",
+  "oursHeader": "Aktuální — {label}",
+  "theirsHeader": "Příchozí — {label}",
   "base": "Základ (společný předek)",
   "loadError": "Podrobnosti konfliktu se nepodařilo načíst.",
   "panel": {

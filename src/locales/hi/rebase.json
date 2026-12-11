@@ -9,7 +9,11 @@
     "warning": "यह कमिट इतिहास को फिर से लिखता है। खींचकर कमिट का क्रम बदलें, हर पंक्ति के लिए एक क्रिया चुनें, फिर रीबेस शुरू करें।",
     "loading": "कमिट लोड हो रहे हैं…",
     "empty": "अपनी रीबेस योजना बनाने के लिए कोई बेस रेफ़ डालें और कमिट लोड करें।",
-    "start": "रीबेस शुरू करें"
+    "start": "रीबेस शुरू करें",
+    "cherryPickTitle": "Cherry Pick Commits",
+    "cherryPickCount": "{count} commits selected",
+    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
+    "startCherryPick": "Cherry Pick"
   },
   "actions": {
     "pick": "पिक",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "नया कमिट संदेश"
   },
   "toast": {
-    "baseRequired": "बेस रेफ़ डालें (जैसे HEAD~5 या कोई ब्रांच)"
+    "baseRequired": "बेस रेफ़ डालें (जैसे HEAD~5 या कोई ब्रांच)",
+    "rootCommit": "Cannot squash a range that starts at the root commit."
   }
 }

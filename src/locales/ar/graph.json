@@ -43,7 +43,12 @@
     "resetHard": "صلب",
     "copySha": "نسخ SHA",
     "openOnGithub": "فتح على GitHub",
-    "hideAuthor": "إخفاء التزامات {name}"
+    "hideAuthor": "إخفاء التزامات {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "الخروج",
@@ -66,7 +71,10 @@
     "unpin": "إلغاء التثبيت من المفضلة",
     "createTag": "إنشاء وسم هنا…",
     "deleteRemote": "حذف الفرع البعيد",
-    "delete": "حذف الفرع"
+    "delete": "حذف الفرع",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "تطبيق الستاش",
@@ -106,7 +114,11 @@
     "noGithubRemote": "لا يوجد مستودع بعيد على GitHub مهيّأ لهذا المستودع",
     "clipboardUnavailable": "الحافظة غير متاحة",
     "copyFailed": "تعذّر النسخ إلى الحافظة",
-    "copied": "تم نسخ {target}"
+    "copied": "تم نسخ {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "اسم الفرع",
@@ -133,7 +145,8 @@
     "merge": "وُجد تعارض في ملف عند محاولة الدمج في {target}",
     "rebase": "وُجد تعارض في ملف أثناء إعادة الأساس",
     "cherryPick": "وُجد تعارض في ملف عند محاولة cherry-pick على {target}",
-    "revert": "وُجد تعارض في ملف عند محاولة التراجع عن التغييرات على {target}"
+    "revert": "وُجد تعارض في ملف عند محاولة التراجع عن التغييرات على {target}",
+    "pending": "تعارضات غير محلولة في {target}"
   },
   "viewMenu": {
     "title": "خيارات العرض",
@@ -143,11 +156,22 @@
     "noAuthors": "لا يوجد مؤلفون في العرض",
     "clearHiddenAuthors": "إظهار كل المؤلفين",
     "resetFilters": "إعادة ضبط مرشحات العرض",
-    "showHiddenBranches": "إظهار الفروع المخفية ({count})"
+    "showHiddenBranches": "إظهار الفروع المخفية ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "لا توجد التزامات تطابق مرشحات العرض",
     "body": "مرشحاتك تخفي كل الالتزامات المحمّلة. أعد ضبطها لرؤية السجل مجددًا.",
     "reset": "إعادة ضبط مرشحات العرض"
-  }
+  },
+  "detachedHead": {
+    "title": "HEAD منفصل",
+    "message": "الكوميتات التي تُنشأ هنا لا تنتمي إلى أي فرع.",
+    "createBranch": "إنشاء فرع هنا"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

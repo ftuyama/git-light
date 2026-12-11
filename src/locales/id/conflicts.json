@@ -1,13 +1,13 @@
 {
   "loading": "Memuat konflik…",
-  "binary": "File biner — selesaikan dengan alat merge eksternal atau pilih ours/theirs.",
-  "useOurs": "Gunakan Ours",
-  "useTheirs": "Gunakan Theirs",
+  "binary": "File biner — selesaikan dengan alat merge eksternal atau pilih saat ini/masuk.",
+  "useOurs": "Ambil saat ini",
+  "useTheirs": "Ambil masuk",
   "markResolved": "Tandai Selesai",
   "noMarkers": "Tidak ada penanda konflik tersisa. Tandai file ini sebagai selesai untuk di-stage.",
   "blockTitle": "Konflik {index}",
-  "oursHeader": "Ours — {label}",
-  "theirsHeader": "Theirs — {label}",
+  "oursHeader": "Saat ini — {label}",
+  "theirsHeader": "Masuk — {label}",
   "base": "Base (leluhur bersama)",
   "loadError": "Tidak dapat memuat detail konflik.",
   "panel": {

@@ -399,6 +399,8 @@ pub enum JournalCapture {
     Index,
     /// Index plus a snapshot of the working tree (stash rewrites the worktree).
     Stash,
+    /// A local branch ref whose presence the action changes (delete-branch).
+    Branch(String),
 }
 
 #[derive(Debug, Clone)]
@@ -411,6 +413,9 @@ pub struct Checkpoint {
     pub worktree_tree_sha: Option<String>,
     /// Tree of the untracked files a stash stored in its third parent.
     pub untracked_tree_sha: Option<String>,
+    /// Branch ref and its SHA at capture time. `None` SHA means the branch did
+    /// not exist, so the checkpoint restores its absence.
+    pub branch_ref: Option<(String, Option<String>)>,
     pub capture: JournalCapture,
 }
 
@@ -490,6 +495,18 @@ impl Journal {
         } else {
             None
         };
+        let branch_ref = match capture {
+            JournalCapture::Branch(name) => {
+                let ref_name = format!("refs/heads/{name}");
+                let (ok, out) = probe(cwd, &["rev-parse", "--verify", ref_name.as_str()]).await;
+                let sha = out.trim();
+                Some((
+                    name.clone(),
+                    (ok && !sha.is_empty()).then(|| sha.to_string()),
+                ))
+            }
+            _ => None,
+        };
         Ok(Checkpoint {
             head_sha,
             branch: {
@@ -504,6 +521,7 @@ impl Journal {
             reset_mode: None,
             worktree_tree_sha,
             untracked_tree_sha: None,
+            branch_ref,
             capture: capture.clone(),
         })
     }
@@ -667,6 +685,7 @@ async fn checkpoint_from_stash(cwd: &Path) -> Result<Checkpoint, GitError> {
         reset_mode: None,
         worktree_tree_sha: tree_of_rev(cwd, &sha).await,
         untracked_tree_sha: tree_of_rev(cwd, &format!("{sha}^3")).await,
+        branch_ref: None,
         capture: JournalCapture::Stash,
     })
 }
@@ -681,6 +700,34 @@ async fn current_head(cwd: &Path) -> Result<String, GitError> {
 
 async fn restore(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     let opts = RunOptions::default();
+    // A branch checkpoint only moves that ref: recreating it on undo, or
+    // removing it again on redo. HEAD and the index are untouched.
+    if let Some((name, sha)) = &entry.branch_ref {
+        let ref_name = format!("refs/heads/{name}");
+        match sha {
+            Some(sha) => {
+                run_git(
+                    cwd,
+                    vec!["update-ref".into(), ref_name, sha.clone()],
+                    opts,
+                    None,
+                    None,
+                )
+                .await?;
+            }
+            None => {
+                run_git(
+                    cwd,
+                    vec!["update-ref".into(), "-d".into(), ref_name],
+                    opts,
+                    None,
+                    None,
+                )
+                .await?;
+            }
+        }
+        return Ok(());
+    }
     if entry.capture == JournalCapture::Stash {
         return restore_stash(cwd, entry).await;
     }
@@ -862,6 +909,22 @@ async fn clear_intent_to_add(cwd: &Path) {
     let _ = probe(cwd, &args).await;
 }
 
+/// True when no tracked file has staged or unstaged changes. Untracked files
+/// do not block a cherry-pick, so they are ignored.
+async fn worktree_is_clean(cwd: &Path) -> bool {
+    let (ok, status) = probe(cwd, &["status", "--porcelain", "--untracked-files=no"]).await;
+    ok && status.trim().is_empty()
+}
+
+async fn cherry_pick_in_progress(cwd: &Path) -> bool {
+    probe(
+        cwd,
+        &["rev-parse", "--verify", "--quiet", "CHERRY_PICK_HEAD"],
+    )
+    .await
+    .0
+}
+
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
     !state.merging
         && !state.rebasing
@@ -871,8 +934,9 @@ pub fn is_undo_redo_safe(state: &RepoState) -> bool {
 }
 
 /// Mirrors `journalCaptureFor` in `shared/git/undoPolicy.ts`.
-pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
+pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCapture> {
     match kind {
+        "delete-branch" => target.map(|name| JournalCapture::Branch(name.to_string())),
         "commit"
         | "amend"
         | "commit-and-push"
@@ -881,6 +945,7 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
         | "merge-continue"
         | "rebase"
         | "rebase-from-here"
+        | "rebase-range"
         | "interactive-rebase"
         | "rebase-continue"
         | "cherry-pick"
@@ -895,8 +960,9 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
         | "checkout-tag"
         | "create-branch"
         | "pop-stash"
-        | "apply-stash" => Some(JournalCapture::Head),
-        "stash" | "stash-file" => Some(JournalCapture::Stash),
+        | "apply-stash"
+        | "apply-stash-file" => Some(JournalCapture::Head),
+        "stash" | "stash-file" | "stash-files" => Some(JournalCapture::Stash),
         "stage"
         | "unstage"
         | "stage-all"
@@ -906,13 +972,14 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
         | "resolve-conflict-ours"
         | "resolve-conflict-theirs"
         | "resolve-conflict-block"
-        | "mark-conflict-resolved" => Some(JournalCapture::Index),
+        | "mark-conflict-resolved"
+        | "mark-conflicts-resolved" => Some(JournalCapture::Index),
         _ => None,
     }
 }
 
-pub fn is_journalable_action(kind: &str) -> bool {
-    journal_capture_for(kind).is_some()
+pub fn is_journalable_action(kind: &str, target: Option<&str>) -> bool {
+    journal_capture_for(kind, target).is_some()
 }
 
 /// Mirrors `journalLabel` in `shared/git/undoPolicy.ts`.
@@ -931,6 +998,10 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             _ => "Rebase".to_string(),
         },
         "rebase-from-here" => "Rebase from commit".to_string(),
+        "rebase-range" => match target {
+            Some(t) if !t.is_empty() => format!("Rebase {t}"),
+            _ => "Rebase range".to_string(),
+        },
         "interactive-rebase" => "Interactive rebase".to_string(),
         "cherry-pick" | "cherry-pick-continue" => match target {
             Some(t) if !t.is_empty() => format!("Cherry-pick {}", &t[..t.len().min(7)]),
@@ -963,10 +1034,19 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
                 format!("Create branch {name}")
             }
         }
+        "delete-branch" => match target {
+            Some(t) if !t.is_empty() => format!("Delete branch {t}"),
+            _ => "Delete branch".to_string(),
+        },
         "stash" => "Stash changes".to_string(),
         "stash-file" => match target {
             Some(t) if !t.is_empty() => format!("Stash {t}"),
             _ => "Stash file".to_string(),
+        },
+        "stash-files" => "Stash selected files".to_string(),
+        "apply-stash-file" => match target {
+            Some(t) if !t.is_empty() => format!("Apply {t} from stash"),
+            _ => "Apply stashed file".to_string(),
         },
         "pop-stash" => "Pop stash".to_string(),
         "apply-stash" => "Apply stash".to_string(),
@@ -987,6 +1067,7 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             Some(t) if !t.is_empty() => format!("Resolve {t}"),
             _ => "Resolve conflict".to_string(),
         },
+        "mark-conflicts-resolved" => "Resolve conflicts".to_string(),
         _ => kind.to_string(),
     }
 }
@@ -1242,6 +1323,9 @@ fn record_result(
 pub struct ActionEnvelope {
     pub ok: bool,
     pub message: String,
+    /// A successful action that changed nothing (e.g. stash with no changes).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub noop: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<GitError>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1255,9 +1339,17 @@ impl ActionEnvelope {
         Self {
             ok: true,
             message,
+            noop: false,
             error: None,
             conflicts: None,
             commands: None,
+        }
+    }
+
+    fn noop(message: String) -> Self {
+        Self {
+            noop: true,
+            ..Self::ok(message)
         }
     }
 
@@ -1266,6 +1358,7 @@ impl ActionEnvelope {
         Self {
             ok: false,
             message: error.message.clone(),
+            noop: false,
             error: Some(error),
             conflicts,
             commands: None,
@@ -1313,6 +1406,18 @@ fn action_paths(target: Option<&str>, meta: &serde_json::Value) -> Vec<String> {
     }
 }
 
+/// Whether a path still contains merge-conflict markers. Binary or missing
+/// files report false so a deleted conflict can still be staged.
+async fn file_has_conflict_markers(cwd: &Path, safe: &str) -> Result<bool, GitError> {
+    let Ok(bytes) = tokio::fs::read(cwd.join(safe)).await else {
+        return Ok(false);
+    };
+    let Ok(text) = String::from_utf8(bytes) else {
+        return Ok(false);
+    };
+    Ok(crate::diff::parse_conflict_markers(&text).has_markers)
+}
+
 fn stage_message(verb: &str, paths: &[String]) -> String {
     if paths.len() == 1 {
         format!("{verb} {}", paths[0])
@@ -1325,10 +1430,49 @@ fn stage_message(verb: &str, paths: &[String]) -> String {
 /// Unknown values are rejected instead of silently falling back.
 fn pull_args(mode: Option<&str>) -> Result<Vec<String>, GitError> {
     match mode {
-        None | Some("ff-only") => Ok(vec![s_arg("pull"), s_arg("--ff-only")]),
-        Some("ff") => Ok(vec![s_arg("pull"), s_arg("--ff")]),
-        Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--rebase")]),
+        None | Some("ff-only") => Ok(vec![
+            s_arg("pull"),
+            s_arg("--autostash"),
+            s_arg("--ff-only"),
+        ]),
+        Some("ff") => Ok(vec![s_arg("pull"), s_arg("--autostash"), s_arg("--ff")]),
+        Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--autostash"), s_arg("--rebase")]),
         Some(other) => Err(GitError::unknown(format!("Unknown pull mode: {other}."))),
+    }
+}
+
+/// Checked-out branch and its configured upstream ("origin/main") as
+/// `(branch, upstream)`. Detached HEAD or a branch without upstream yields
+/// `None` for the missing half.
+async fn branch_and_upstream(cwd: &Path) -> (Option<String>, Option<String>) {
+    let (_, branch) = probe(cwd, &["symbolic-ref", "--quiet", "--short", "HEAD"]).await;
+    let branch = branch.trim();
+    let (ok, upstream) = probe(
+        cwd,
+        &[
+            "rev-parse",
+            "--abbrev-ref",
+            "--symbolic-full-name",
+            "@{upstream}",
+        ],
+    )
+    .await;
+    (
+        (!branch.is_empty()).then(|| branch.to_string()),
+        (ok && !upstream.trim().is_empty()).then(|| upstream.trim().to_string()),
+    )
+}
+
+/// Whether the upstream names the same branch, as `push.default=simple`
+/// requires. A branch created from `origin/main` can otherwise inherit
+/// `origin/main` as upstream, and a plain `git push` then exits 128 while a
+/// plain `git pull` merges `main` into the feature branch.
+fn upstream_tracks_branch(branch: Option<&str>, upstream: Option<&str>) -> bool {
+    match (branch, upstream) {
+        (Some(branch), Some(upstream)) => upstream
+            .split_once('/')
+            .is_some_and(|(_, remote_branch)| remote_branch == branch),
+        _ => false,
     }
 }
 
@@ -1424,11 +1568,11 @@ pub async fn execute_action(
     // `git stash push` records the pre-stash index and working tree in the
     // stash commit itself, so capturing them up front would scan the working
     // tree twice. Rebuild the checkpoint from that commit after it succeeds.
-    let derives_from_stash = kind == "stash";
+    let derives_from_stash = kind == "stash" || kind == "stash-files";
     let capture_kind = if squash_merge || derives_from_stash {
         None
     } else {
-        journal_capture_for(kind)
+        journal_capture_for(kind, target)
     };
     let stash_count_before = if derives_from_stash {
         Some(stash_reflog_count(cwd).await)
@@ -1465,7 +1609,7 @@ pub async fn execute_action(
     .await;
     ops.lock().await.unregister(operation_id);
     let commands = command_log.into_inner().unwrap_or_default();
-    let journalizable = is_journalable_action(kind);
+    let journalizable = is_journalable_action(kind, target);
     let undo_label = || {
         // A batch action has no `target`; label it by its path count.
         let batch = meta
@@ -1501,7 +1645,13 @@ pub async fn execute_action(
                 }
             }
             emit("Done", Some(100), true);
-            ActionEnvelope::ok(message).with_commands(commands)
+            if matches!(kind, "stash" | "stash-file" | "stash-files")
+                && message == "No local changes to stash"
+            {
+                ActionEnvelope::noop(message).with_commands(commands)
+            } else {
+                ActionEnvelope::ok(message).with_commands(commands)
+            }
         }
         Err(error) => {
             // `commit-and-push` commits first and pushes second: a failed push
@@ -1611,6 +1761,8 @@ async fn route_action(
             "checkout",
             "merge",
             "rebase",
+            "rebase-from-here",
+            "rebase-range",
             "cherry-pick",
             "reset-soft",
             "reset-mixed",
@@ -1742,6 +1894,18 @@ async fn route_action(
                     ))
                 }
                 None => {
+                    // A plain `git pull` follows the upstream. Refuse when the
+                    // upstream names a different branch (e.g. `origin/main` on
+                    // a feature branch): that silently merges `main` in.
+                    let (branch, upstream) = branch_and_upstream(cwd).await;
+                    if let (Some(branch), Some(upstream)) = (branch.as_deref(), upstream.as_deref())
+                    {
+                        if !upstream_tracks_branch(Some(branch), Some(upstream)) {
+                            return Err(GitError::unknown(format!(
+                                "{branch} tracks {upstream}, so pulling would merge it into {branch}. Set the upstream to {branch} first."
+                            )));
+                        }
+                    }
                     let args = pull_args(meta_str(meta, "mode"))?;
                     run_stream(args, "pull").await?;
                     Ok("Pulled latest changes".to_string())
@@ -1767,21 +1931,14 @@ async fn route_action(
                 Ok(format!("Pushed {branch} to {remote}/{remote_branch}"))
             }
             None => {
-                // A branch that was never published has no upstream: plain
-                // `git push` fails with "no upstream branch". Publish it to
-                // the default remote instead, setting the upstream as most
-                // Git clients do.
-                let (has_upstream, _) = probe(
-                    cwd,
-                    &[
-                        "rev-parse",
-                        "--abbrev-ref",
-                        "--symbolic-full-name",
-                        "@{upstream}",
-                    ],
-                )
-                .await;
-                if has_upstream {
+                // A plain `git push` needs an upstream that names the same
+                // branch (`push.default=simple`). A branch that was never
+                // published has none, and one created from a remote branch can
+                // inherit e.g. `origin/main`, which `git push` refuses with
+                // exit 128. Treat both as unpublished and publish `HEAD` under
+                // its own name, setting the upstream as most Git clients do.
+                let (branch, upstream) = branch_and_upstream(cwd).await;
+                if upstream_tracks_branch(branch.as_deref(), upstream.as_deref()) {
                     run_stream(vec![s_arg("push")], "push").await?;
                     Ok("Pushed to remote".to_string())
                 } else {
@@ -1850,7 +2007,7 @@ async fn route_action(
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
             let msg = meta_str(meta, "message").unwrap_or("WIP");
             clear_intent_to_add(cwd).await;
-            run(vec![
+            let result = run(vec![
                 s_arg("stash"),
                 s_arg("push"),
                 s_arg("--include-untracked"),
@@ -1860,7 +2017,39 @@ async fn route_action(
                 s_arg(&safe),
             ])
             .await?;
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
             Ok(format!("Stashed {t}"))
+        }
+        "stash-files" => {
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No files specified.".to_string()));
+            }
+            let mut safe_paths = Vec::new();
+            for path in &paths {
+                safe_paths.push(crate::diff::assert_path_inside_repo(
+                    &cwd.to_string_lossy(),
+                    path,
+                )?);
+            }
+            let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
+            let mut args = vec![
+                s_arg("stash"),
+                s_arg("push"),
+                s_arg("--include-untracked"),
+                s_arg("-m"),
+                s_arg(msg),
+                s_arg("--"),
+            ];
+            args.extend(safe_paths.iter().map(|path| s_arg(path)));
+            let result = run(args).await?;
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
+            Ok(format!("Stashed {} files", safe_paths.len()))
         }
         "ignore-file" => {
             let t = target.ok_or_else(no_target)?;
@@ -1903,6 +2092,19 @@ async fn route_action(
             tokio::fs::write(&gitignore, content)
                 .await
                 .map_err(|e| GitError::unknown(format!("Could not update .gitignore: {e}")))?;
+            if meta_bool(meta, "stopTracking") {
+                let (tracked, _) = probe(cwd, &["ls-files", "--error-unmatch", "--", &safe]).await;
+                if tracked {
+                    run(vec![
+                        s_arg("rm"),
+                        s_arg("--cached"),
+                        s_arg("--"),
+                        s_arg(&safe),
+                    ])
+                    .await?;
+                    return Ok(format!("Ignored and stopped tracking {safe}"));
+                }
+            }
             Ok(format!("Ignored {pattern}"))
         }
         "create-patch" => {
@@ -1956,6 +2158,69 @@ async fn route_action(
             let stash_ref = checked_rev(target.unwrap_or("stash@{0}"), "stash")?;
             run(vec![s_arg("stash"), s_arg("apply"), s_arg(&stash_ref)]).await?;
             Ok("Applied stash".to_string())
+        }
+        "apply-stash-file" => {
+            let t = checked_target(target, "file")?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let stash_ref = checked_rev(meta_str(meta, "stash").unwrap_or("stash@{0}"), "stash")?;
+            // Files that were untracked when the stash was created live in the
+            // stash's third parent, not in its main tree.
+            let third_parent_path = format!("{stash_ref}^3:{safe}");
+            let (untracked_in_stash, _) = probe(cwd, &["cat-file", "-e", &third_parent_path]).await;
+            if untracked_in_stash {
+                if cwd.join(&safe).exists() {
+                    return Err(GitError::unknown(format!(
+                        "{safe} already exists; remove it before applying the stashed file."
+                    )));
+                }
+                run(vec![
+                    s_arg("checkout"),
+                    s_arg(&format!("{stash_ref}^3")),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await?;
+                run(vec![s_arg("reset"), s_arg("--"), s_arg(&safe)]).await?;
+            } else {
+                let patch = run(vec![
+                    s_arg("diff"),
+                    s_arg("--binary"),
+                    s_arg(&format!("{stash_ref}^1")),
+                    s_arg(&stash_ref),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await?;
+                if patch.stdout.trim().is_empty() {
+                    // No diff against the base: restore straight from the stash
+                    // tree (also handles a file whose mode-only change is the
+                    // only difference).
+                    run(vec![
+                        s_arg("restore"),
+                        s_arg(&format!("--source={stash_ref}")),
+                        s_arg("--worktree"),
+                        s_arg("--"),
+                        s_arg(&safe),
+                    ])
+                    .await?;
+                } else {
+                    let argv = vec![s_arg("apply")];
+                    let res = run_git(
+                        cwd,
+                        argv.clone(),
+                        RunOptions {
+                            input: Some(patch.stdout),
+                            ..RunOptions::default()
+                        },
+                        Some(cancel.clone()),
+                        None,
+                    )
+                    .await;
+                    record_result(command_log, argv, &res);
+                    res?;
+                }
+            }
+            Ok(format!("Applied {t} from {stash_ref}"))
         }
         "drop-stash" => {
             let stash_ref = checked_rev(target.unwrap_or("stash@{0}"), "stash")?;
@@ -2234,8 +2499,37 @@ async fn route_action(
         "mark-conflict-resolved" => {
             let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            if file_has_conflict_markers(cwd, &safe).await? {
+                return Err(GitError::unknown(format!(
+                    "{t} still has conflict markers; resolve them before marking it resolved."
+                )));
+            }
             run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
             Ok(format!("Marked {t} as resolved"))
+        }
+        "mark-conflicts-resolved" => {
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No files specified.".to_string()));
+            }
+            let mut marked = 0usize;
+            let mut skipped = 0usize;
+            for path in &paths {
+                let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), path)?;
+                if file_has_conflict_markers(cwd, &safe).await? {
+                    skipped += 1;
+                    continue;
+                }
+                run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
+                marked += 1;
+            }
+            if skipped > 0 {
+                Ok(format!(
+                    "Marked {marked} resolved; {skipped} still have conflict markers"
+                ))
+            } else {
+                Ok(format!("Marked {marked} resolved"))
+            }
         }
 
         "commit" => {
@@ -2376,8 +2670,13 @@ async fn route_action(
             };
             if let Some(start) = meta_str(meta, "startPoint") {
                 let start = checked_rev(start, "start point")?;
+                // `--no-track`: starting from a remote-tracking branch must not
+                // make the new branch (usually a different name) push to and
+                // pull from that branch. That config makes plain `git push`
+                // fail with "upstream branch ... does not match".
                 run(vec![
                     s_arg("checkout"),
+                    s_arg("--no-track"),
                     s_arg("-b"),
                     s_arg(&name),
                     s_arg(&start),
@@ -2409,8 +2708,9 @@ async fn route_action(
         }
         "delete-branch" => {
             let t = checked_target(target, "branch")?;
-            let flag = if meta_bool(meta, "force") { "-D" } else { "-d" };
-            run(vec![s_arg("branch"), s_arg(flag), s_arg(t)]).await?;
+            // GitKraken-style: deleting a branch never blocks on merge state.
+            // The journal captures the ref so Undo can recreate it.
+            run(vec![s_arg("branch"), s_arg("-D"), s_arg(t)]).await?;
             Ok(format!("Deleted branch {t}"))
         }
         "delete-remote-branch" => {
@@ -2510,7 +2810,7 @@ async fn route_action(
 
         "merge" => {
             let t = checked_target(target, "branch")?;
-            let mut args = vec![s_arg("merge")];
+            let mut args = vec![s_arg("merge"), s_arg("--autostash")];
             if meta_bool(meta, "ffOnly") {
                 args.push(s_arg("--ff-only"));
             } else if meta_bool(meta, "noFf") {
@@ -2537,20 +2837,53 @@ async fn route_action(
 
         "rebase" => {
             let t = checked_target(target, "upstream")?;
-            run(vec![s_arg("rebase"), s_arg(t)]).await?;
+            run(vec![s_arg("rebase"), s_arg("--autostash"), s_arg(t)]).await?;
             Ok(format!("Rebased onto {t}"))
+        }
+        "rebase-range" => {
+            let onto = checked_target(target, "branch")?;
+            let upstream = checked_rev(
+                meta_str(meta, "upstream").ok_or_else(|| {
+                    GitError::unknown("No upstream commit specified.".to_string())
+                })?,
+                "upstream commit",
+            )?;
+            run(vec![
+                s_arg("rebase"),
+                s_arg("--autostash"),
+                s_arg("--onto"),
+                s_arg(onto),
+                s_arg(&upstream),
+            ])
+            .await?;
+            Ok(format!("Rebased commits onto {onto}"))
         }
         "rebase-from-here" => {
             let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
             let rev = checked_rev(t, "commit")?;
+            // Rebase the current branch onto `rev`, replaying only commits that
+            // are not already reachable from it. Using the merge base as the
+            // upstream keeps every commit after the fork point; `HEAD~1` here
+            // would replay just the tip and drop everything in between.
+            let merge_base = run(vec![s_arg("merge-base"), s_arg(&rev), s_arg("HEAD")]).await?;
+            let upstream = merge_base.stdout.trim();
+            if upstream.is_empty() {
+                return Err(GitError::unknown(
+                    "The selected commit shares no history with the current branch.".to_string(),
+                ));
+            }
             run(vec![
                 s_arg("rebase"),
+                s_arg("--autostash"),
                 s_arg("--onto"),
                 s_arg(&rev),
-                s_arg("HEAD~1"),
+                s_arg(upstream),
             ])
             .await?;
-            Ok("Rebased from commit".to_string())
+            Ok(format!(
+                "Rebased current branch onto {}",
+                &rev[..rev.len().min(7)]
+            ))
         }
         "interactive-rebase" => {
             let t = target.ok_or_else(|| GitError::unknown("No base specified.".to_string()))?;
@@ -2592,7 +2925,12 @@ async fn route_action(
             }
             let bundle = create_rebase_editor_bundle(&todo_entries)?;
             let env: Vec<(String, String)> = bundle.env.clone();
-            let argv_copy = vec![s_arg("rebase"), s_arg("-i"), s_arg(&base)];
+            let argv_copy = vec![
+                s_arg("rebase"),
+                s_arg("--autostash"),
+                s_arg("-i"),
+                s_arg(&base),
+            ];
             let result = run_git(
                 cwd,
                 argv_copy.clone(),
@@ -2624,10 +2962,157 @@ async fn route_action(
         }
 
         "cherry-pick" => {
+            let plan_entries = meta
+                .get("entries")
+                .and_then(|v| v.as_array())
+                .cloned()
+                .unwrap_or_default();
+            let commit = meta.get("commit").and_then(|v| v.as_bool()).unwrap_or(true);
+            // Git refuses to cherry-pick when uncommitted tracked or untracked
+            // changes would be overwritten. Park them first and put them back
+            // afterwards, like a Git GUI does, instead of failing outright.
+            let mut parked = false;
+            if !worktree_is_clean(cwd).await {
+                clear_intent_to_add(cwd).await;
+                let before = stash_reflog_count(cwd).await;
+                run(vec![
+                    s_arg("stash"),
+                    s_arg("push"),
+                    s_arg("-u"),
+                    s_arg("-m"),
+                    s_arg("git-light: before cherry-pick"),
+                ])
+                .await?;
+                parked = stash_reflog_count(cwd).await > before;
+            }
+
+            if !plan_entries.is_empty() {
+                if plan_entries.len() > 500 {
+                    return Err(GitError::unknown(
+                        "Cherry-pick plan is too large.".to_string(),
+                    ));
+                }
+                struct Group {
+                    shas: Vec<String>,
+                    message: Option<String>,
+                }
+                let mut groups: Vec<Group> = Vec::new();
+                for entry in &plan_entries {
+                    let action = entry
+                        .get("action")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("pick");
+                    if !matches!(action, "pick" | "reword" | "squash" | "drop") {
+                        return Err(GitError::unknown("Invalid cherry-pick action.".to_string()));
+                    }
+                    if action == "drop" {
+                        continue;
+                    }
+                    let sha = checked_rev(
+                        entry.get("sha").and_then(|v| v.as_str()).unwrap_or(""),
+                        "commit",
+                    )?;
+                    let message = entry
+                        .get("message")
+                        .and_then(|v| v.as_str())
+                        .map(str::trim)
+                        .filter(|m| !m.is_empty())
+                        .map(str::to_string);
+                    if action == "squash" {
+                        let Some(group) = groups.last_mut() else {
+                            return Err(GitError::unknown(
+                                "A squash entry needs a commit to squash into.".to_string(),
+                            ));
+                        };
+                        group.shas.push(sha);
+                        if message.is_some() {
+                            group.message = message;
+                        }
+                    } else {
+                        groups.push(Group {
+                            shas: vec![sha],
+                            message: if action == "reword" { message } else { None },
+                        });
+                    }
+                }
+                if groups.is_empty() {
+                    if parked {
+                        let _ = run(vec![s_arg("stash"), s_arg("pop")]).await;
+                    }
+                    return Err(GitError::unknown("No commits to cherry-pick.".to_string()));
+                }
+                let mut picked = 0usize;
+                for group in &groups {
+                    if group.shas.len() == 1 {
+                        run(vec![s_arg("cherry-pick"), s_arg(&group.shas[0])]).await?;
+                        if let Some(message) = &group.message {
+                            run(vec![
+                                s_arg("commit"),
+                                s_arg("--amend"),
+                                s_arg("-m"),
+                                s_arg(message),
+                            ])
+                            .await?;
+                        }
+                    } else {
+                        for sha in &group.shas {
+                            run(vec![s_arg("cherry-pick"), s_arg("--no-commit"), s_arg(sha)])
+                                .await?;
+                        }
+                        let last = group.shas.last().expect("group is not empty");
+                        run(vec![s_arg("commit"), s_arg("-C"), s_arg(last)]).await?;
+                        if let Some(message) = &group.message {
+                            run(vec![
+                                s_arg("commit"),
+                                s_arg("--amend"),
+                                s_arg("-m"),
+                                s_arg(message),
+                            ])
+                            .await?;
+                        }
+                    }
+                    picked += group.shas.len();
+                }
+                let mut message = format!("Cherry-picked {picked} commit(s)");
+                if parked && run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
+                    message.push_str(
+                        "; restoring your local changes failed, they are kept in the stash",
+                    );
+                }
+                return Ok(message);
+            }
+
             let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
             let rev = checked_rev(t, "commit")?;
-            run(vec![s_arg("cherry-pick"), s_arg(&rev)]).await?;
-            Ok(format!("Cherry-picked {}", &rev[..rev.len().min(7)]))
+            let mut args = vec![s_arg("cherry-pick")];
+            if !commit {
+                args.push(s_arg("--no-commit"));
+            }
+            args.push(s_arg(&rev));
+            let picked = run(args).await;
+            if let Err(error) = picked {
+                // Put the work back only when the pick left nothing behind; a
+                // conflicted or in-progress pick cannot take the stash.
+                if parked && !cherry_pick_in_progress(cwd).await && worktree_is_clean(cwd).await {
+                    let _ = run(vec![s_arg("stash"), s_arg("pop")]).await;
+                }
+                return Err(error);
+            }
+            let short = &rev[..rev.len().min(7)];
+            let mut message = if commit {
+                format!("Cherry-picked {short}")
+            } else {
+                format!("Applied {short} to the working tree")
+            };
+            if parked {
+                // A failed pop keeps the stash entry, so nothing is lost.
+                if run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
+                    message.push_str(
+                        "; restoring your local changes failed, they are kept in the stash",
+                    );
+                }
+            }
+            Ok(message)
         }
         "cherry-pick-continue" => {
             run(vec![s_arg("cherry-pick"), s_arg("--continue")]).await?;
@@ -2885,12 +3370,23 @@ mod tests {
 
     #[test]
     fn capture_table_matches_shared_policy() {
-        assert_eq!(journal_capture_for("stage"), Some(JournalCapture::Index));
-        assert_eq!(journal_capture_for("merge"), Some(JournalCapture::Head));
-        assert_eq!(journal_capture_for("push"), None);
-        assert_eq!(journal_capture_for("refresh"), None);
-        assert!(is_journalable_action("commit"));
-        assert!(!is_journalable_action("push"));
+        assert_eq!(
+            journal_capture_for("stage", None),
+            Some(JournalCapture::Index)
+        );
+        assert_eq!(
+            journal_capture_for("merge", Some("main")),
+            Some(JournalCapture::Head)
+        );
+        assert_eq!(
+            journal_capture_for("delete-branch", Some("feat")),
+            Some(JournalCapture::Branch("feat".to_string()))
+        );
+        assert_eq!(journal_capture_for("delete-branch", None), None);
+        assert_eq!(journal_capture_for("push", None), None);
+        assert_eq!(journal_capture_for("refresh", None), None);
+        assert!(is_journalable_action("commit", None));
+        assert!(!is_journalable_action("push", None));
     }
 
     #[test]
@@ -2904,6 +3400,7 @@ mod tests {
             bisecting: false,
             operation_label: None,
             operation_source: None,
+            merge_message: None,
         };
         assert!(!is_undo_redo_safe(&state));
         state.merging = false;
@@ -3137,6 +3634,200 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn deletes_unmerged_branch_and_undo_restores_it() {
+        let h = Harness::new().await;
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "feat" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let env = h.exec("checkout", Some("feat"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("feat.txt"), "work\n").unwrap();
+        let env = h.exec("stage", Some("feat.txt"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let env = h
+            .exec(
+                "commit",
+                None,
+                &serde_json::json!({ "message": "feat work" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let feat_sha = h.head().await;
+        let env = h.exec("checkout", Some("main"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+
+        // `feat` is not merged into main, but deletion must still succeed.
+        let env = h.exec("delete-branch", Some("feat"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (exists, _) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(!exists);
+
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (ok, out) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(ok);
+        assert_eq!(out.trim(), feat_sha);
+
+        let env = h.exec("redo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (exists, _) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(!exists);
+    }
+
+    #[tokio::test]
+    async fn rebase_from_here_replays_every_commit_since_the_fork() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        let first = first.trim().to_string();
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "side", "startPoint": first }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("d.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        let env = h
+            .exec("commit", None, &serde_json::json!({ "message": "side" }))
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, side_tip) = probe(&h.cwd, &["rev-parse", "side"]).await;
+        let env = h.exec("checkout", Some("main"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+
+        let env = h
+            .exec("rebase-from-here", Some(side_tip.trim()), &null_meta())
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["third", "second", "side", "first"]
+        );
+
+        // Selecting an ancestor is a no-op, not history loss.
+        let before = h.head().await;
+        let env = h.exec("rebase-from-here", Some(&first), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(h.head().await, before);
+    }
+
+    #[tokio::test]
+    async fn rebase_range_replays_only_the_selected_range() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "feature", "startPoint": first.trim() }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("d.txt"), "feature\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "feature" }))
+            .await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        let env = h
+            .exec(
+                "rebase-range",
+                Some("feature"),
+                &serde_json::json!({ "upstream": first.trim() }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["third", "second", "feature", "first"]
+        );
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_supports_squash_and_reword() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("b.txt"), "two\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "second" }))
+            .await;
+        std::fs::write(h.cwd.join("c.txt"), "three\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "third" }))
+            .await;
+        let (_, second) = probe(&h.cwd, &["rev-parse", "HEAD~1"]).await;
+        let (_, third) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let (_, first) = probe(&h.cwd, &["rev-parse", "HEAD~2"]).await;
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "target", "startPoint": first.trim() }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        let entries = serde_json::json!([
+            { "sha": second.trim(), "action": "pick", "message": "second" },
+            { "sha": third.trim(), "action": "squash", "message": "combined" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(log.lines().collect::<Vec<_>>(), vec!["combined", "first"]);
+    }
+
+    #[tokio::test]
+    async fn ignore_can_stop_tracking_a_tracked_file() {
+        let h = Harness::new().await;
+        let env = h
+            .exec(
+                "ignore-file",
+                Some("a.txt"),
+                &serde_json::json!({ "scope": "file", "stopTracking": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (tracked, _) = probe(&h.cwd, &["ls-files", "--error-unmatch", "--", "a.txt"]).await;
+        assert!(!tracked, "file must leave the index");
+        let gitignore = std::fs::read_to_string(h.cwd.join(".gitignore")).unwrap();
+        assert!(gitignore.lines().any(|line| line == "a.txt"));
+    }
+
+    #[tokio::test]
     async fn stash_roundtrip_and_reset_undo() {
         let h = Harness::new().await;
         std::fs::write(h.cwd.join("a.txt"), "modified\n").unwrap();
@@ -3231,6 +3922,275 @@ mod tests {
         assert!(env.message.contains("No local changes"), "{}", env.message);
         let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
         assert!(list.trim().is_empty());
+    }
+
+    #[tokio::test]
+    async fn stash_files_stashes_only_the_selected_paths() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "modified\n").unwrap();
+        std::fs::write(h.cwd.join("b.txt"), "fresh\n").unwrap();
+
+        let env = h
+            .exec(
+                "stash-files",
+                None,
+                &serde_json::json!({ "paths": ["b.txt"], "message": "partial" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!h.cwd.join("b.txt").exists());
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "modified\n"
+        );
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.contains("partial"), "{list}");
+
+        // The untracked file lives in the stash's third parent and comes back
+        // as untracked, not staged.
+        let env = h
+            .exec(
+                "apply-stash-file",
+                Some("b.txt"),
+                &serde_json::json!({ "stash": "stash@{0}" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("b.txt")).unwrap(),
+            "fresh\n"
+        );
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("?? b.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn apply_stash_file_restores_a_tracked_file() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "stashed\n").unwrap();
+        let env = h
+            .exec(
+                "stash-files",
+                None,
+                &serde_json::json!({ "paths": ["a.txt"], "message": "tracked" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+
+        let env = h
+            .exec(
+                "apply-stash-file",
+                Some("a.txt"),
+                &serde_json::json!({ "stash": "stash@{0}" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "stashed\n"
+        );
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains(" M a.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn mark_all_resolved_skips_files_with_conflict_markers() {
+        let h = Harness::new().await;
+        std::fs::write(
+            h.cwd.join("a.txt"),
+            "one\n<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> side\n",
+        )
+        .unwrap();
+        std::fs::write(h.cwd.join("b.txt"), "clean\n").unwrap();
+
+        let env = h
+            .exec(
+                "mark-conflicts-resolved",
+                None,
+                &serde_json::json!({ "paths": ["a.txt", "b.txt"] }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(
+            env.message.contains("still have conflict markers"),
+            "{}",
+            env.message
+        );
+
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains(" M a.txt"), "{status}");
+        assert!(status.contains("A  b.txt"), "{status}");
+
+        let env = h
+            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
+            .await;
+        assert!(!env.ok, "{}", env.message);
+        assert!(env.message.contains("conflict markers"), "{}", env.message);
+
+        std::fs::write(h.cwd.join("a.txt"), "resolved\n").unwrap();
+        let env = h
+            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("M  a.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_parks_and_restores_local_changes() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        std::fs::write(h.cwd.join("a.txt"), "wip\n").unwrap();
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        // The picked file landed and the parked change came back untouched.
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("b.txt")).unwrap(),
+            "side\n"
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "wip\n"
+        );
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.trim().is_empty(), "stash should be popped: {list}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_keeps_conflicting_stash() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("a.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        std::fs::write(h.cwd.join("a.txt"), "local\n").unwrap();
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert!(env.message.contains("stash"), "{}", env.message);
+        // The pick committed, then restoring the parked work conflicted.
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("UU a.txt"), "{status}");
+        let (_, log) = probe(&h.cwd, &["log", "-1", "--format=%s"]).await;
+        assert_eq!(log.trim(), "side work");
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(!list.trim().is_empty(), "conflicted stash must be kept");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_without_commit_leaves_staged_changes() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        let env = h
+            .exec(
+                "cherry-pick",
+                Some(&side),
+                &serde_json::json!({ "commit": false }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "-1", "--format=%s"]).await;
+        assert_eq!(log.trim(), "first");
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("A  b.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_does_not_pop_an_unrelated_stash() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("b.txt"), "side\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec(
+            "commit",
+            None,
+            &serde_json::json!({ "message": "side work" }),
+        )
+        .await;
+        let (_, out) = probe(&h.cwd, &["rev-parse", "HEAD"]).await;
+        let side = out.trim().to_string();
+        h.exec("checkout", Some("main"), &null_meta()).await;
+
+        // An older stash must survive an intent-to-add-only worktree, which
+        // `git stash push` cannot park.
+        std::fs::write(h.cwd.join("a.txt"), "older\n").unwrap();
+        h.exec(
+            "stash",
+            None,
+            &serde_json::json!({ "message": "older work" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("new.txt"), "fresh\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "-N", "--", "new.txt"]).await;
+        assert!(ok);
+
+        let env = h.exec("cherry-pick", Some(&side), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert!(h.cwd.join("b.txt").exists());
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+        assert!(h.cwd.join("new.txt").exists());
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert_eq!(list.lines().count(), 1, "{list}");
+        assert!(list.contains("older work"), "{list}");
     }
 
     #[tokio::test]
@@ -3488,13 +4448,22 @@ mod tests {
 
     #[test]
     fn pull_modes_map_to_git_flags() {
-        assert_eq!(pull_args(None).unwrap(), vec!["pull", "--ff-only"]);
+        assert_eq!(
+            pull_args(None).unwrap(),
+            vec!["pull", "--autostash", "--ff-only"]
+        );
         assert_eq!(
             pull_args(Some("ff-only")).unwrap(),
-            vec!["pull", "--ff-only"]
+            vec!["pull", "--autostash", "--ff-only"]
         );
-        assert_eq!(pull_args(Some("ff")).unwrap(), vec!["pull", "--ff"]);
-        assert_eq!(pull_args(Some("rebase")).unwrap(), vec!["pull", "--rebase"]);
+        assert_eq!(
+            pull_args(Some("ff")).unwrap(),
+            vec!["pull", "--autostash", "--ff"]
+        );
+        assert_eq!(
+            pull_args(Some("rebase")).unwrap(),
+            vec!["pull", "--autostash", "--rebase"]
+        );
         assert!(pull_args(Some("merge")).is_err());
     }
 
@@ -3590,45 +4559,60 @@ mod tests {
         }
     }
 
+    /// Origin bare repo wired to the harness checkout, with `main` published
+    /// so `origin/main` exists as a remote-tracking ref.
+    async fn repo_with_origin(h: &Harness) -> (tempfile::TempDir, PathBuf) {
+        let dir = tempfile::tempdir().expect("remote tempdir");
+        let path = dir.path().join("origin.git");
+        let arg = path.to_string_lossy().into_owned();
+        let run = |args: Vec<String>| run_git(&h.cwd, args, RunOptions::default(), None, None);
+        run(vec!["init".into(), "--bare".into(), arg.clone()])
+            .await
+            .expect("init bare remote");
+        run(vec!["remote".into(), "add".into(), "origin".into(), arg])
+            .await
+            .expect("remote add");
+        run(vec![
+            "push".into(),
+            "-u".into(),
+            "origin".into(),
+            "main".into(),
+        ])
+        .await
+        .expect("push main");
+        (dir, path)
+    }
+
+    /// `@{upstream}` of the checked-out branch, empty when it has none.
+    async fn upstream_of(cwd: &Path) -> String {
+        let (ok, out) = probe(
+            cwd,
+            &[
+                "rev-parse",
+                "--abbrev-ref",
+                "--symbolic-full-name",
+                "@{upstream}",
+            ],
+        )
+        .await;
+        if ok {
+            out.trim().to_string()
+        } else {
+            String::new()
+        }
+    }
+
     #[tokio::test]
     async fn push_publishes_branch_without_upstream() {
         let h = Harness::new().await;
-        let remote_dir = tempfile::tempdir().expect("remote tempdir");
-        let remote_path = remote_dir.path().join("origin.git");
-        let remote_arg = remote_path.to_string_lossy().into_owned();
-        let run = |args: Vec<String>| run_git(&h.cwd, args, RunOptions::default(), None, None);
-        run(vec!["init".into(), "--bare".into(), remote_arg.clone()])
-            .await
-            .expect("init bare remote");
-        run(vec![
-            "remote".into(),
-            "add".into(),
-            "origin".into(),
-            remote_arg.clone(),
-        ])
-        .await
-        .expect("remote add");
+        let (_remote_dir, remote_path) = repo_with_origin(&h).await;
 
         // No upstream yet: `git push` alone would exit 128. The action must
         // publish the branch and set its upstream instead.
         let env = h.exec("push", None, &null_meta()).await;
         assert!(env.ok, "{}", env.message);
 
-        let upstream = run_git(
-            &h.cwd,
-            vec![
-                "rev-parse".into(),
-                "--abbrev-ref".into(),
-                "--symbolic-full-name".into(),
-                "@{upstream}".into(),
-            ],
-            RunOptions::default(),
-            None,
-            None,
-        )
-        .await
-        .expect("upstream");
-        assert_eq!(upstream.stdout.trim(), "origin/main");
+        assert_eq!(upstream_of(&h.cwd).await, "origin/main");
 
         run_git(
             &remote_path,
@@ -3643,6 +4627,91 @@ mod tests {
         )
         .await
         .expect("remote branch exists");
+    }
+
+    #[tokio::test]
+    async fn create_branch_from_remote_branch_does_not_track_it() {
+        let h = Harness::new().await;
+        let _remote = repo_with_origin(&h).await;
+
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "feat", "startPoint": "origin/main" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        // A differently named branch must start unpublished: inheriting
+        // origin/main makes plain push fail and plain pull merge main in.
+        assert_eq!(upstream_of(&h.cwd).await, "");
+    }
+
+    #[tokio::test]
+    async fn push_repairs_upstream_that_names_another_branch() {
+        let h = Harness::new().await;
+        let (_remote_dir, remote_path) = repo_with_origin(&h).await;
+        // Reproduce a branch created from origin/main before the fix.
+        run_git(
+            &h.cwd,
+            vec![
+                "checkout".into(),
+                "-b".into(),
+                "feat".into(),
+                "origin/main".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("checkout");
+        assert_eq!(upstream_of(&h.cwd).await, "origin/main");
+
+        let env = h.exec("push", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(upstream_of(&h.cwd).await, "origin/feat");
+
+        run_git(
+            &remote_path,
+            vec![
+                "rev-parse".into(),
+                "--verify".into(),
+                "refs/heads/feat".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("remote feat exists");
+    }
+
+    #[tokio::test]
+    async fn pull_refuses_upstream_that_names_another_branch() {
+        let h = Harness::new().await;
+        let _remote = repo_with_origin(&h).await;
+        run_git(
+            &h.cwd,
+            vec![
+                "checkout".into(),
+                "-b".into(),
+                "feat".into(),
+                "origin/main".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("checkout");
+
+        let before = h.head().await;
+        let env = h.exec("pull", None, &null_meta()).await;
+        assert!(!env.ok, "{}", env.message);
+        assert!(env.message.contains("origin/main"), "{}", env.message);
+        assert_eq!(h.head().await, before);
     }
 
     #[tokio::test]

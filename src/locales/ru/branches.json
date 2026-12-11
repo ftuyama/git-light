@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Pop",
     "drop": "Удалить",
-    "summary": "в ветке {branch} · {count} файл | в ветке {branch} · {count} файла | в ветке {branch} · {count} файлов"
+    "summary": "в ветке {branch} · {count} файл | в ветке {branch} · {count} файла | в ветке {branch} · {count} файлов",
+    "hide": "Скрыть из графа",
+    "show": "Показать в графе",
+    "hideAll": "Скрыть все stash",
+    "showAll": "Показать все stash"
   },
   "worktrees": {
     "reveal": "Показать в Finder",

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   EyeOff,
   GitBranch,
+  GitCompare,
   GitMerge,
   ListTree,
   RotateCcw,
@@ -40,6 +41,7 @@ import { remoteNameFromRef } from '@/lib/git/remoteProvider'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { useRepositoryStore } from '@/stores/repository'
 import { useInteractiveRebaseStore } from '@/stores/interactiveRebase'
+import { usePromptStore } from '@/stores/prompt'
 import { useSelectionStore, PENDING_BRANCH_ROW } from '@/stores/selection'
 import { useToastStore } from '@/stores/toast'
 import { useUiStore } from '@/stores/ui'
@@ -141,8 +143,6 @@ const hasBranchRef = computed(() =>
   props.commit.refs.some((r) => r.type === 'localBranch' || r.type === 'remoteBranch'),
 )
 
-const hasTagRef = computed(() => props.commit.refs.some((r) => r.type === 'tag'))
-
 const isHovered = computed(() => hoveredSha.value === props.commit.sha)
 
 const commitIndex = computed(() => props.commitIndex)
@@ -155,9 +155,9 @@ const isCreatingBranchHere = computed(() => {
 
 const previewBranch = computed(() => {
   if (isCreatingBranchHere.value) return null
-  // A commit that already shows a ref chip (branch or tag) keeps that chip on
-  // hover instead of revealing the lane's branch underneath it.
-  if (!isHovered.value || hasBranchRef.value || hasTagRef.value) return null
+  // A commit that already shows a branch chip keeps that chip on hover. A tag
+  // chip can coexist with the ghost branch that contains the tagged commit.
+  if (!isHovered.value || hasBranchRef.value) return null
   const index = commitIndex.value
   if (index < 0) return null
   return findLaneBranchPreview(
@@ -284,6 +284,42 @@ const menu = computed<MenuItem[]>(() => {
   const items: MenuItem[] = []
   const branch = menuBranch.value
   const currentName = repo.currentBranch?.name ?? 'HEAD'
+  const batch = selection.selectedShas.length > 1 && selection.selectedShas.includes(props.commit.sha)
+
+  if (batch) {
+    const count = selection.selectedShas.length
+    items.push(
+      {
+        label: t('graph.commitMenu.cherryPickCount', { count }),
+        icon: Cherry,
+        onSelect: () => interactiveRebase.openCherryPick(selection.selectedShas),
+      },
+      {
+        label: t('graph.commitMenu.squashCount', { count }),
+        icon: GitMerge,
+        onSelect: () => interactiveRebase.openSquash(selection.selectedShas),
+      },
+      {
+        label: t('graph.commitMenu.rebaseSelection'),
+        icon: Spline,
+        onSelect: () => void rebaseSelection(),
+      },
+      ...(count === 2
+        ? [
+            {
+              label: t('graph.commitMenu.compareSelection'),
+              icon: GitCompare,
+              onSelect: () => selection.compareSelected(),
+            },
+          ]
+        : []),
+      {
+        label: t('graph.commitMenu.clearSelection'),
+        onSelect: () => selection.clearMultiSelection(),
+      },
+      { separator: true },
+    )
+  }
 
   if (branch) {
     items.push(
@@ -314,7 +350,7 @@ const menu = computed<MenuItem[]>(() => {
   )
 
   if (ui.isAdvanced) {
-    items.push({ label: t('graph.commitMenu.cherryPick'), icon: Cherry, onSelect: () => act('cherry-pick') })
+    items.push({ label: t('graph.commitMenu.cherryPick'), icon: Cherry, onSelect: () => void repo.cherryPickCommit(props.commit.sha) })
     items.push({ label: t('graph.commitMenu.revert'), icon: Undo2, onSelect: () => act('revert') })
   }
 
@@ -448,6 +484,16 @@ function checkoutPrimaryBranch(): void {
 
 function mergeSquash(): void {
   void repo.runAction({ kind: 'merge', target: props.commit.sha, meta: { squash: true } })
+}
+
+async function rebaseSelection(): Promise<void> {
+  const target = await usePromptStore().prompt({
+    title: t('graph.commitMenu.rebaseSelection'),
+    message: t('graph.prompts.rebaseSelectionMessage'),
+    placeholder: 'main',
+  })
+  if (!target) return
+  await repo.rebaseSelectionOnto(target)
 }
 
 function copySha(): void {

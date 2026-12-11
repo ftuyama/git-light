@@ -17,7 +17,8 @@
     "unstage": "إلغاء التجهيز",
     "discard": "تجاهل",
     "clearSelection": "مسح التحديد",
-    "selectedCount": "{count} محدد"
+    "selectedCount": "{count} محدد",
+    "stashSelected": "ستاش"
   },
   "state": {
     "loadingFiles": "جارٍ تحميل الملفات…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP على {branch}",
     "wip": "WIP",
-    "close": "إغلاق ملفات الستاش"
+    "close": "إغلاق ملفات الستاش",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "التزام تغييرات {count} ملف | الالتزام بتغييرات {count} ملف واحد | الالتزام بتغييرات {count} ملفان | الالتزام بتغييرات {count} ملفات | الالتزام بتغييرات {count} ملفًا | الالتزام بتغييرات {count} ملف",
@@ -68,8 +70,8 @@
     "pathCopied": "تم نسخ المسار إلى الحافظة",
     "viewDiff": "عرض الفروقات",
     "restoreVersion": "استعادة الملف من هذه النسخة",
-    "useOurs": "استخدام نسختنا",
-    "useTheirs": "استخدام نسختهم",
+    "useOurs": "اعتماد الحالي",
+    "useTheirs": "اعتماد الوارد",
     "markResolved": "وضع علامة محلول",
     "resolveConflict": "حل التعارض",
     "stage": "تجهيز التغييرات",
@@ -85,7 +87,9 @@
     "createPatch": "إنشاء رقعة…",
     "deleteFile": "حذف الملف",
     "stageFile": "تجهيز الملف",
-    "unstageFile": "إلغاء تجهيز الملف"
+    "unstageFile": "إلغاء تجهيز الملف",
+    "applyStashedFile": "تطبيق ملف من الستاش",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "عرض قائمة الملفات",

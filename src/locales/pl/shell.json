@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebase bieżącej gałęzi na",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA commita do cherry-pick",
+    "cherryPickCommitPrompt": "Czy od razu zatwierdzić zmiany z cherry-pick?",
     "resetTitle": "Reset",
     "resetMessage": "Commit, do którego zresetować (puste dla HEAD)",
     "renameStashTitle": "Edytuj wiadomość stasha",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Śledź w Git LFS",
     "lfsTrackMessage": "Wzorzec plików do śledzenia (np. *.zip)",
     "lfsUntrackTitle": "Przestań śledzić w Git LFS",
-    "lfsUntrackMessage": "Wzorzec plików do zaprzestania śledzenia"
+    "lfsUntrackMessage": "Wzorzec plików do zaprzestania śledzenia",
+    "pushRejectedTitle": "Push odrzucony",
+    "pushRejectedMessage": "Zdalne repozytorium ma commity, których {branch} nie ma.\nWykonaj Pull, aby je zintegrować, lub wymuś push, aby je nadpisać.",
+    "forcePush": "Wymuś push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Nie udało się otworzyć {path}.",

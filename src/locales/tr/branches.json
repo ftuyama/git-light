@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Pop",
     "drop": "Drop",
-    "summary": "{branch} üzerinde · {count} dosya"
+    "summary": "{branch} üzerinde · {count} dosya",
+    "hide": "Grafikten gizle",
+    "show": "Grafikte göster",
+    "hideAll": "Tüm stash'leri gizle",
+    "showAll": "Tüm stash'leri göster"
   },
   "worktrees": {
     "reveal": "Finder'da Göster",

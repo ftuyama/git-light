@@ -17,7 +17,8 @@
     "unstage": "Убрать из индекса",
     "discard": "Отбросить",
     "clearSelection": "Снять выделение",
-    "selectedCount": "Выбрано: {count}"
+    "selectedCount": "Выбрано: {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Загрузка файлов…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP в {branch}",
     "wip": "WIP",
-    "close": "Закрыть файлы stash"
+    "close": "Закрыть файлы stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Закоммитить изменения в {count} файл | Закоммитить изменения в {count} файла | Закоммитить изменения в {count} файлов",
@@ -68,8 +70,8 @@
     "pathCopied": "Путь скопирован в буфер обмена",
     "viewDiff": "Показать diff",
     "restoreVersion": "Восстановить файл из этой версии",
-    "useOurs": "Взять наши",
-    "useTheirs": "Взять их",
+    "useOurs": "Взять текущую",
+    "useTheirs": "Взять входящую",
     "markResolved": "Отметить как разрешённый",
     "resolveConflict": "Разрешить конфликт",
     "stage": "Добавить изменения в индекс",
@@ -85,7 +87,9 @@
     "createPatch": "Создать патч…",
     "deleteFile": "Удалить файл",
     "stageFile": "Добавить файл в индекс",
-    "unstageFile": "Убрать файл из индекса"
+    "unstageFile": "Убрать файл из индекса",
+    "applyStashedFile": "Применить файл из stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Вид списка файлов",

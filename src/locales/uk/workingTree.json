@@ -17,7 +17,8 @@
     "unstage": "Прибрати з індексу",
     "discard": "Відхилити",
     "clearSelection": "Очистити вибір",
-    "selectedCount": "Вибрано: {count}"
+    "selectedCount": "Вибрано: {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Завантаження файлів…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP на {branch}",
     "wip": "WIP",
-    "close": "Закрити файли stash"
+    "close": "Закрити файли stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Закомітити зміни у {count} файлі | Закомітити зміни у {count} файлах | Закомітити зміни у {count} файлах",
@@ -68,8 +70,8 @@
     "pathCopied": "Шлях скопійовано в буфер обміну",
     "viewDiff": "Переглянути diff",
     "restoreVersion": "Відновити файл із цієї версії",
-    "useOurs": "Взяти наше",
-    "useTheirs": "Взяти їхнє",
+    "useOurs": "Взяти поточну",
+    "useTheirs": "Взяти вхідну",
     "markResolved": "Позначити розв'язаним",
     "resolveConflict": "Розв'язати конфлікт",
     "stage": "Додати зміни до індексу",
@@ -85,7 +87,9 @@
     "createPatch": "Створити патч…",
     "deleteFile": "Видалити файл",
     "stageFile": "Додати файл до індексу",
-    "unstageFile": "Прибрати файл з індексу"
+    "unstageFile": "Прибрати файл з індексу",
+    "applyStashedFile": "Застосувати файл зі stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Перегляд списку файлів",

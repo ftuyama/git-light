@@ -9,6 +9,8 @@ export interface BranchPreview {
   hasLocal: boolean
   hasRemote: boolean
   remoteName?: string
+  /** Commit the previewed branch points at, when known. */
+  tipSha?: string
 }
 
 function refDisplayLabel(ref: Ref): string {
@@ -50,6 +52,7 @@ function branchRefsFromCommit(commit: Commit): BranchPreview[] {
     .map(([label, ref]) => ({
       ref: { ...ref, isHead: false },
       ...branchPresence(refsByLabel.get(label) ?? []),
+      tipSha: commit.sha,
     }))
     .sort((a, b) => {
       const byPriority = refPriority(a.ref) - refPriority(b.ref)
@@ -94,6 +97,7 @@ function previewFromBranch(
   return {
     ref,
     ...branchPresence(sameLabel.map(branchToRef)),
+    tipSha: branch.tipSha,
   }
 }
 
@@ -119,6 +123,36 @@ function fallbackFromBranches(
   return previewFromBranch(candidates[0]!, branches)
 }
 
+function nearestBranch(
+  targetSha: string,
+  commits: Commit[],
+  branches: Branch[],
+): BranchPreview | null {
+  const bySha = new Map(commits.map((commit) => [commit.sha, commit]))
+  let best: { branch: Branch; distance: number } | null = null
+  for (const branch of branches) {
+    if (isHeadBranch(branch) || !bySha.has(branch.tipSha)) continue
+    const seen = new Set<string>()
+    let frontier = [branch.tipSha]
+    let distance = 0
+    while (frontier.length > 0) {
+      if (frontier.includes(targetSha)) {
+        if (!best || distance < best.distance) best = { branch, distance }
+        break
+      }
+      const next: string[] = []
+      for (const sha of frontier) {
+        if (seen.has(sha)) continue
+        seen.add(sha)
+        for (const parent of bySha.get(sha)?.parents ?? []) next.push(parent)
+      }
+      frontier = next
+      distance++
+    }
+  }
+  return best ? previewFromBranch(best.branch, branches) : null
+}
+
 /** Finds the branch whose tip sits on the same graph lane as the given commit. */
 export function findLaneBranchPreview(
   commitIndex: number,
@@ -142,5 +176,8 @@ export function findLaneBranchPreview(
     if (previews.length > 0) return previews[0]!
   }
 
-  return fallbackFromBranches(lane, commits, layout, branches)
+  return (
+    fallbackFromBranches(lane, commits, layout, branches) ??
+    nearestBranch(commits[commitIndex]!.sha, commits, branches)
+  )
 }

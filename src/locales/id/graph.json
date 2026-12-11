@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Salin SHA",
     "openOnGithub": "Buka di GitHub",
-    "hideAuthor": "Sembunyikan commit dari {name}"
+    "hideAuthor": "Sembunyikan commit dari {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Lepas dari Favorit",
     "createTag": "Buat Tag di Sini…",
     "deleteRemote": "Hapus Branch Remote",
-    "delete": "Hapus Branch"
+    "delete": "Hapus Branch",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Terapkan Stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Tidak ada remote GitHub yang dikonfigurasi untuk repositori ini",
     "clipboardUnavailable": "Clipboard tidak tersedia",
     "copyFailed": "Tidak dapat menyalin ke clipboard",
-    "copied": "Disalin {target}"
+    "copied": "Disalin {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "nama branch",
@@ -133,7 +145,8 @@
     "merge": "Konflik file ditemukan saat mencoba merge ke {target}",
     "rebase": "Konflik file ditemukan saat me-rebase",
     "cherryPick": "Konflik file ditemukan saat mencoba cherry-pick ke {target}",
-    "revert": "Konflik file ditemukan saat mencoba me-revert perubahan pada {target}"
+    "revert": "Konflik file ditemukan saat mencoba me-revert perubahan pada {target}",
+    "pending": "Konflik belum terselesaikan di {target}"
   },
   "viewMenu": {
     "title": "Opsi tampilan",
@@ -143,11 +156,22 @@
     "noAuthors": "Tidak ada penulis dalam tampilan",
     "clearHiddenAuthors": "Tampilkan semua penulis",
     "resetFilters": "Reset filter tampilan",
-    "showHiddenBranches": "Tampilkan branch tersembunyi ({count})"
+    "showHiddenBranches": "Tampilkan branch tersembunyi ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Tidak ada commit yang cocok dengan filter tampilan",
     "body": "Filter Anda menyembunyikan semua commit yang dimuat. Reset untuk melihat riwayat lagi.",
     "reset": "Reset filter"
-  }
+  },
+  "detachedHead": {
+    "title": "HEAD terlepas",
+    "message": "Commit yang dibuat di sini tidak terhubung ke branch mana pun.",
+    "createBranch": "Buat branch di sini"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

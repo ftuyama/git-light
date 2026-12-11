@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebase nhánh hiện tại lên",
     "cherryPickTitle": "Cherry-pick",
     "cherryPickMessage": "SHA commit cần cherry-pick",
+    "cherryPickCommitPrompt": "Bạn có muốn commit ngay các thay đổi vừa cherry-pick không?",
     "resetTitle": "Reset",
     "resetMessage": "Commit để reset về (để trống cho HEAD)",
     "renameStashTitle": "Sửa thông điệp stash",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Theo dõi bằng Git LFS",
     "lfsTrackMessage": "Mẫu tệp cần theo dõi (ví dụ *.zip)",
     "lfsUntrackTitle": "Bỏ theo dõi Git LFS",
-    "lfsUntrackMessage": "Mẫu tệp cần ngừng theo dõi"
+    "lfsUntrackMessage": "Mẫu tệp cần ngừng theo dõi",
+    "pushRejectedTitle": "Push bị từ chối",
+    "pushRejectedMessage": "Remote có các commit mà {branch} không có.\nHãy Pull để tích hợp hoặc Force Push để ghi đè.",
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Không thể mở {path}.",

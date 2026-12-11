@@ -180,6 +180,7 @@
     "rebaseMessage": "現在のブランチのリベース先",
     "cherryPickTitle": "チェリーピック",
     "cherryPickMessage": "チェリーピックするコミットの SHA",
+    "cherryPickCommitPrompt": "チェリーピックした変更をすぐにコミットしますか？",
     "resetTitle": "リセット",
     "resetMessage": "リセット先のコミット（空欄の場合は HEAD）",
     "renameStashTitle": "スタッシュのメッセージを編集",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Git LFS で追跡",
     "lfsTrackMessage": "追跡するファイルパターン（例: *.zip）",
     "lfsUntrackTitle": "Git LFS の追跡を解除",
-    "lfsUntrackMessage": "追跡を停止するファイルパターン"
+    "lfsUntrackMessage": "追跡を停止するファイルパターン",
+    "pushRejectedTitle": "プッシュが拒否されました",
+    "pushRejectedMessage": "リモートには {branch} にないコミットがあります。\nPull で取り込むか、強制プッシュで上書きしてください。",
+    "forcePush": "強制プッシュ",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path}を開けませんでした。",

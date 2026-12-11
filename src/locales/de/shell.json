@@ -180,6 +180,7 @@
     "rebaseMessage": "Aktuellen Branch rebasen auf",
     "cherryPickTitle": "Cherry-Pick",
     "cherryPickMessage": "Commit-SHA für den Cherry-Pick",
+    "cherryPickCommitPrompt": "Möchten Sie die Änderungen des Cherry-Picks sofort committen?",
     "resetTitle": "Zurücksetzen",
     "resetMessage": "Commit, auf den zurückgesetzt wird (leer für HEAD)",
     "renameStashTitle": "Stash-Nachricht bearbeiten",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Mit Git LFS tracken",
     "lfsTrackMessage": "Zu trackendes Dateimuster (z. B. *.zip)",
     "lfsUntrackTitle": "Git-LFS-Tracking beenden",
-    "lfsUntrackMessage": "Dateimuster, das nicht mehr getrackt werden soll"
+    "lfsUntrackMessage": "Dateimuster, das nicht mehr getrackt werden soll",
+    "pushRejectedTitle": "Push abgelehnt",
+    "pushRejectedMessage": "Der Remote hat Commits, die {branch} nicht hat.\nPull zum Integrieren oder Force-Push zum Überschreiben.",
+    "forcePush": "Force-Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} konnte nicht geöffnet werden.",

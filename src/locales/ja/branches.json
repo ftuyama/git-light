@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "ポップ",
     "drop": "ドロップ",
-    "summary": "{branch} · {count}件のファイル"
+    "summary": "{branch} · {count}件のファイル",
+    "hide": "グラフから非表示",
+    "show": "グラフに表示",
+    "hideAll": "すべてのスタッシュを非表示",
+    "showAll": "すべてのスタッシュを表示"
   },
   "worktrees": {
     "reveal": "Finder に表示",

@@ -70,3 +70,48 @@ describe('branchChipMenuItems worktree deletion options', () => {
     ).toContain(translate('graph.branchMenu.deleteRemote'))
   })
 })
+
+function pushedAction(target: Branch): unknown {
+  const calls: unknown[] = []
+  const repo = {
+    branches: [target],
+    worktrees: [],
+    currentBranch: undefined,
+    repository: {
+      path: '/repo',
+      remoteUrl: '',
+      remotes: [{ name: 'origin', fetchUrl: '', pushUrl: '' }],
+    },
+    runAction: (action: unknown) => {
+      calls.push(action)
+    },
+    runPullMode: () => {},
+  } as unknown as Parameters<typeof branchChipMenuItems>[0]
+  const items = branchChipMenuItems(repo, target, { sync: true })
+  const push = items.find((item) => item.label === translate('shell.toolbar.push'))
+  expect(push).toBeTruthy()
+  push!.onSelect?.()
+  return calls[0]
+}
+
+describe('branchChipMenuItems push target', () => {
+  it('pushes to the same-named branch when the upstream names another branch', () => {
+    const target = branch({ name: 'feature', upstream: 'origin/main' })
+
+    expect(pushedAction(target)).toMatchObject({
+      kind: 'push',
+      target: 'feature',
+      meta: { remote: 'origin', remoteBranch: 'feature' },
+    })
+  })
+
+  it('keeps the upstream remote when the upstream branch name matches', () => {
+    const target = branch({ name: 'feature', upstream: 'upstream/feature' })
+
+    expect(pushedAction(target)).toMatchObject({
+      kind: 'push',
+      target: 'feature',
+      meta: { remote: 'upstream', remoteBranch: 'feature' },
+    })
+  })
+})

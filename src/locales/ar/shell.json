@@ -180,6 +180,7 @@
     "rebaseMessage": "إعادة أساس الفرع الحالي على",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "SHA الالتزام المراد تنفيذ cherry-pick له",
+    "cherryPickCommitPrompt": "هل تريد إثبات تغييرات cherry-pick فورًا؟",
     "resetTitle": "إعادة ضبط",
     "resetMessage": "الالتزام المراد إعادة الضبط إليه (اتركه فارغًا لـ HEAD)",
     "renameStashTitle": "تعديل رسالة الستاش",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "التتبع باستخدام Git LFS",
     "lfsTrackMessage": "نمط الملفات المراد تتبعها (مثل *.zip)",
     "lfsUntrackTitle": "إلغاء التتبع من Git LFS",
-    "lfsUntrackMessage": "نمط الملفات المراد إيقاف تتبعها"
+    "lfsUntrackMessage": "نمط الملفات المراد إيقاف تتبعها",
+    "pushRejectedTitle": "تم رفض الدفع",
+    "pushRejectedMessage": "يحتوي المستودع البعيد على commits غير موجودة في {branch}.\nنفّذ سحب لدمجها أو دفع قسري لاستبدالها.",
+    "forcePush": "دفع قسري",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "تعذّر فتح {path}.",

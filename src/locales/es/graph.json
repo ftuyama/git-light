@@ -43,7 +43,12 @@
     "resetHard": "Duro",
     "copySha": "Copiar SHA",
     "openOnGithub": "Abrir en GitHub",
-    "hideAuthor": "Ocultar commits de {name}"
+    "hideAuthor": "Ocultar commits de {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Dejar de fijar de favoritos",
     "createTag": "Crear etiqueta aquí…",
     "deleteRemote": "Eliminar rama remota",
-    "delete": "Eliminar rama"
+    "delete": "Eliminar rama",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Aplicar stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "No hay ningún remoto de GitHub configurado para este repositorio",
     "clipboardUnavailable": "El portapapeles no está disponible",
     "copyFailed": "No se pudo copiar en el portapapeles",
-    "copied": "Se copió {target}"
+    "copied": "Se copió {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "nombre de la rama",
@@ -133,7 +145,8 @@
     "merge": "Se encontró un conflicto de archivos al intentar fusionar en {target}",
     "rebase": "Se encontró un conflicto de archivos al hacer rebase",
     "cherryPick": "Se encontró un conflicto de archivos al intentar hacer cherry-pick sobre {target}",
-    "revert": "Se encontró un conflicto de archivos al intentar revertir cambios en {target}"
+    "revert": "Se encontró un conflicto de archivos al intentar revertir cambios en {target}",
+    "pending": "Conflictos sin resolver en {target}"
   },
   "viewMenu": {
     "title": "Opciones de vista",
@@ -143,11 +156,22 @@
     "noAuthors": "Ningún autor en la vista",
     "clearHiddenAuthors": "Mostrar todos los autores",
     "resetFilters": "Restablecer filtros de vista",
-    "showHiddenBranches": "Mostrar ramas ocultas ({count})"
+    "showHiddenBranches": "Mostrar ramas ocultas ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Ningún commit coincide con los filtros",
     "body": "Tus filtros ocultan todos los commits cargados. Restablécelos para ver el historial de nuevo.",
     "reset": "Restablecer filtros"
-  }
+  },
+  "detachedHead": {
+    "title": "HEAD desconectado",
+    "message": "Los commits creados aquí no pertenecen a ninguna rama.",
+    "createBranch": "Crear rama aquí"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

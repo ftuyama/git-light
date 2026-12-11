@@ -241,6 +241,47 @@ export function sanitizeHiddenBranchesByRepo(value: unknown): HiddenBranchesRepo
     .map(([path, ids]) => ({ path, branchIds: [...ids] }))
 }
 
+export function sanitizeHiddenStashesByRepo(value: unknown): HiddenStashesRepo[] {
+  return sanitizeStringListByRepo<HiddenStashesRepo>(value, 'shas')
+}
+
+function sanitizeStringListByRepo<T extends { path: string }>(
+  value: unknown,
+  field: string,
+): T[] {
+  if (!Array.isArray(value)) return []
+  const byPath = new Map<string, Set<string>>()
+  for (const entry of value) {
+    if (entry == null || typeof entry !== 'object') continue
+    const path = typeof (entry as { path?: unknown }).path === 'string'
+      ? (entry as { path: string }).path
+      : ''
+    if (!path) continue
+    const raw = (entry as Record<string, unknown>)[field]
+    if (!Array.isArray(raw)) continue
+    const list = byPath.get(path) ?? new Set<string>()
+    for (const item of raw) {
+      if (typeof item === 'string' && item.trim()) list.add(item.trim())
+    }
+    byPath.set(path, list)
+  }
+  return [...byPath.entries()]
+    .filter(([, items]) => items.size > 0)
+    .map(([path, items]) => ({ path, [field]: [...items] }) as T)
+}
+
+export function sanitizeHiddenTagsByRepo(value: unknown): HiddenTagsRepo[] {
+  return sanitizeStringListByRepo<HiddenTagsRepo>(value, 'names')
+}
+
+export function sanitizeHiddenRemotesByRepo(value: unknown): HiddenRemotesRepo[] {
+  return sanitizeStringListByRepo<HiddenRemotesRepo>(value, 'names')
+}
+
+export function sanitizeSoloRefsByRepo(value: unknown): SoloRefsRepo[] {
+  return sanitizeStringListByRepo<SoloRefsRepo>(value, 'refs')
+}
+
 export const AUTO_FETCH_INTERVAL_OPTIONS = [0, 60, 300, 600, 1800, 3600, 7200] as const
 
 export const DEFAULT_AUTO_FETCH_INTERVAL_SEC = 300
@@ -334,6 +375,30 @@ export interface HiddenBranchesRepo {
   branchIds: string[]
 }
 
+/** Stash commit SHAs hidden from the graph for one repository. */
+export interface HiddenStashesRepo {
+  path: string
+  shas: string[]
+}
+
+/** Tags hidden from the graph for one repository. */
+export interface HiddenTagsRepo {
+  path: string
+  names: string[]
+}
+
+/** Remotes whose branches are hidden from the graph for one repository. */
+export interface HiddenRemotesRepo {
+  path: string
+  names: string[]
+}
+
+/** Refs kept visible in Solo mode for one repository. */
+export interface SoloRefsRepo {
+  path: string
+  refs: string[]
+}
+
 export interface UserPreferences {
   leftSize: number
   rightSize: number
@@ -352,6 +417,14 @@ export interface UserPreferences {
   hiddenAuthors: HiddenAuthor[]
   /** Branches hidden from the graph, stored per repository path. */
   hiddenBranchesByRepo: HiddenBranchesRepo[]
+  /** Stashes hidden from the graph, stored per repository path. */
+  hiddenStashesByRepo: HiddenStashesRepo[]
+  /** Tags hidden from the graph, stored per repository path. */
+  hiddenTagsByRepo: HiddenTagsRepo[]
+  /** Remotes whose branches are hidden from the graph, stored per repository path. */
+  hiddenRemotesByRepo: HiddenRemotesRepo[]
+  /** Refs kept visible in Solo mode, stored per repository path. */
+  soloRefsByRepo: SoloRefsRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -465,6 +538,10 @@ export function defaultPreferences(): UserPreferences {
     graphOnlyMyWork: false,
     hiddenAuthors: [],
     hiddenBranchesByRepo: [],
+    hiddenStashesByRepo: [],
+    hiddenTagsByRepo: [],
+    hiddenRemotesByRepo: [],
+    soloRefsByRepo: [],
     commitGraphLimit: DEFAULT_COMMIT_GRAPH_LIMIT,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -517,6 +594,10 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     graphOnlyMyWork: saved.graphOnlyMyWork ?? defaults.graphOnlyMyWork,
     hiddenAuthors: sanitizeHiddenAuthors(saved.hiddenAuthors),
     hiddenBranchesByRepo: sanitizeHiddenBranchesByRepo(saved.hiddenBranchesByRepo),
+    hiddenStashesByRepo: sanitizeHiddenStashesByRepo(saved.hiddenStashesByRepo),
+    hiddenTagsByRepo: sanitizeHiddenTagsByRepo(saved.hiddenTagsByRepo),
+    hiddenRemotesByRepo: sanitizeHiddenRemotesByRepo(saved.hiddenRemotesByRepo),
+    soloRefsByRepo: sanitizeSoloRefsByRepo(saved.soloRefsByRepo),
     commitGraphLimit: clampCommitGraphLimit(saved.commitGraphLimit ?? defaults.commitGraphLimit),
     showTimeMarkers: saved.showTimeMarkers ?? defaults.showTimeMarkers,
     showMergeIndicators: saved.showMergeIndicators ?? defaults.showMergeIndicators,

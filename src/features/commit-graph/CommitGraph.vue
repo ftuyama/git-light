@@ -19,6 +19,7 @@ import {
 } from '@/stores/terminal'
 import ConflictPanel from '@/features/conflicts/ConflictPanel.vue'
 import ConflictWarningBar from './ConflictWarningBar.vue'
+import DetachedHeadBanner from './DetachedHeadBanner.vue'
 import DiffPanel from '@/features/diff/DiffPanel.vue'
 
 // xterm is only pulled in when the terminal dock is first opened.
@@ -55,13 +56,22 @@ const hiddenBranchCount = computed(() =>
   ui.hiddenBranchIdsFor(repo.repository?.path).length,
 )
 const hasViewFilters = computed(
-  () => ui.graphOnlyMyWork || ui.hiddenAuthors.length > 0 || hiddenBranchCount.value > 0,
+  () =>
+    ui.graphOnlyMyWork ||
+    ui.hiddenAuthors.length > 0 ||
+    hiddenBranchCount.value > 0 ||
+    ui.hiddenTagNamesFor(repo.repository?.path).length > 0 ||
+    ui.hiddenRemoteNamesFor(repo.repository?.path).length > 0 ||
+    ui.soloRefsFor(repo.repository?.path).length > 0,
 )
 
 function resetViewFilters(): void {
   ui.setGraphOnlyMyWork(false)
   ui.clearHiddenAuthors()
   ui.clearHiddenBranches(repo.repository?.path)
+  ui.clearHiddenTags(repo.repository?.path)
+  ui.clearHiddenRemotes(repo.repository?.path)
+  ui.clearSoloRefs(repo.repository?.path)
 }
 
 /** Share the center column between the graph and the terminal dock. */
@@ -245,7 +255,7 @@ const timeMarkers = computed(() => {
 
 /** Tooltip for the dotted stash box; names the base when it is floating. */
 function stashBoxTitle(stashIndex: number): string {
-  const stash = repo.stashes[stashIndex]
+  const stash = repo.visibleStashes[stashIndex]
   if (!stash?.baseSha) return t('graph.stashRow.boxTitleNoBase')
   const sha = stash.baseSha.slice(0, 7)
   const anchored = commitIndexBySha.value.has(stash.baseSha)
@@ -270,22 +280,44 @@ function isCommitDimmed(commitIndex: number): boolean {
 
 function isStashDimmed(stashIndex: number): boolean {
   if (!isFiltering.value) return false
-  const stash = repo.stashes[stashIndex]
+  const stash = repo.visibleStashes[stashIndex]
   return stash ? !stashMatchesFilter(stash, graphFilterText.value) : false
 }
 
-function isEditableDblClickTarget(event: Event): boolean {
+/** GitKraken hides the right panel when a commit is opened with a double-click. */
+function onCommitDoubleClick(event: MouseEvent): void {
   const target = event.target
-  if (!(target instanceof HTMLElement)) return false
-  return Boolean(target.closest('input, textarea, [contenteditable="true"]'))
+  if (
+    target instanceof HTMLElement &&
+    target.closest('input, textarea, [contenteditable="true"]')
+  ) {
+    return
+  }
+  ui.hideRightForCommit()
 }
 
-function checkoutCommitAt(commitIndex: number, event?: Event): void {
-  if (event && isEditableDblClickTarget(event)) return
-  if (selection.branchCreation) return
-  const sha = viewCommits.value[commitIndex]?.sha
-  if (!sha) return
-  void repo.runAction({ kind: 'checkout-commit', target: sha })
+/** Clicking a commit opens its files; clicking the selected commit again toggles the panel. */
+function onCommitRowClick(sha: string, event: MouseEvent): void {
+  if (event.shiftKey) {
+    selectRow(sha, event)
+    return
+  }
+
+  const rightVisible = !ui.rightCollapsed && !ui.rightHidden
+  if (selection.selectedSha === sha) {
+    if (rightVisible) ui.hideRightForCommit()
+    else ui.showRightForCommit()
+    return
+  }
+
+  selectRow(sha, event)
+  if (!rightVisible) ui.showRightForCommit()
+}
+
+/** Clicking the WIP row opens its changes, bringing the panel back if hidden. */
+function onPendingRowClick(): void {
+  selectPendingRow()
+  if (ui.rightCollapsed || ui.rightHidden) ui.showRightForCommit()
 }
 
 /** Dirty linked worktree row plus the worktree it opens. */
@@ -407,6 +439,7 @@ function openWorktreeWip(virtualIndex: number): void {
       </div>
     </div>
 
+    <DetachedHeadBanner />
     <ConflictWarningBar />
 
     <!-- Loading skeleton -->
@@ -588,7 +621,7 @@ function openWorktreeWip(virtualIndex: number): void {
             class="group/row h-full cursor-pointer border-s-2 transition-colors"
             :class="[
               selection.selectedStash ===
-              repo.stashes[resolveStashIndex(item.index)!]?.id
+              repo.visibleStashes[resolveStashIndex(item.index)!]?.id
                 ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]'
                 : 'border-transparent hover:bg-[var(--color-hover)]/25',
               isStashDimmed(resolveStashIndex(item.index)!) ? 'opacity-40' : '',
@@ -596,14 +629,14 @@ function openWorktreeWip(virtualIndex: number): void {
             role="row"
             :aria-selected="
               selection.selectedStash ===
-              repo.stashes[resolveStashIndex(item.index)!]?.id
+              repo.visibleStashes[resolveStashIndex(item.index)!]?.id
             "
             @click="
-              selectStashRow(repo.stashes[resolveStashIndex(item.index)!].id)
+              selectStashRow(repo.visibleStashes[resolveStashIndex(item.index)!].id)
             "
           >
             <StashGraphRow
-              :stash="repo.stashes[resolveStashIndex(item.index)!]"
+              :stash="repo.visibleStashes[resolveStashIndex(item.index)!]"
               :color="stashColor(resolveStashIndex(item.index)!)"
               :graph-width="graphColumnWidth"
               :node-x="stashBoxX(resolveStashIndex(item.index)!)"
@@ -612,7 +645,7 @@ function openWorktreeWip(virtualIndex: number): void {
               :fill-column="fillColumn"
               :selected="
                 selection.selectedStash ===
-                repo.stashes[resolveStashIndex(item.index)!]?.id
+                repo.visibleStashes[resolveStashIndex(item.index)!]?.id
               "
             />
           </div>
@@ -626,7 +659,7 @@ function openWorktreeWip(virtualIndex: number): void {
             "
             role="row"
             :aria-selected="pendingRowSelected"
-            @click="selectPendingRow()"
+            @click="onPendingRowClick()"
           >
             <PendingChangesRow
               :graph-width="graphColumnWidth"
@@ -664,8 +697,8 @@ function openWorktreeWip(virtualIndex: number): void {
             ]"
             role="row"
             :aria-selected="selectedSha === viewCommits[resolveCommitIndex(item.index)!]?.sha"
-            @click="selectRow(viewCommits[resolveCommitIndex(item.index)!].sha, $event)"
-            @dblclick="checkoutCommitAt(resolveCommitIndex(item.index)!, $event)"
+            @click="onCommitRowClick(viewCommits[resolveCommitIndex(item.index)!].sha, $event)"
+            @dblclick.stop="onCommitDoubleClick"
             @mouseenter="selection.hover(viewCommits[resolveCommitIndex(item.index)!].sha)"
             @mouseleave="selection.hover(null)"
           >

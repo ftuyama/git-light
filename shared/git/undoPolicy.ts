@@ -1,7 +1,7 @@
 import type { GitAction, GitActionKind } from './actions'
 
 /** What to snapshot before a journalable action runs. */
-export type JournalCapture = 'head' | 'index' | 'stash'
+export type JournalCapture = 'head' | 'index' | 'stash' | 'ref'
 
 const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   commit: 'head',
@@ -12,6 +12,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'merge-continue': 'head',
   rebase: 'head',
   'rebase-from-here': 'head',
+  'rebase-range': 'head',
   'interactive-rebase': 'head',
   'rebase-continue': 'head',
   'cherry-pick': 'head',
@@ -25,10 +26,13 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'checkout-commit': 'head',
   'checkout-tag': 'head',
   'create-branch': 'head',
+  'delete-branch': 'ref',
   'pop-stash': 'head',
   'apply-stash': 'head',
+  'apply-stash-file': 'head',
   stash: 'stash',
   'stash-file': 'stash',
+  'stash-files': 'stash',
   stage: 'index',
   unstage: 'index',
   'stage-all': 'index',
@@ -39,6 +43,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'resolve-conflict-theirs': 'index',
   'resolve-conflict-block': 'index',
   'mark-conflict-resolved': 'index',
+  'mark-conflicts-resolved': 'index',
 }
 
 export function journalCaptureFor(kind: GitActionKind): JournalCapture | null {
@@ -68,6 +73,8 @@ export function journalLabel(action: GitAction): string {
       return target ? `Rebase onto ${target}` : 'Rebase'
     case 'rebase-from-here':
       return 'Rebase from commit'
+    case 'rebase-range':
+      return target ? `Rebase ${target}` : 'Rebase'
     case 'interactive-rebase':
       return 'Interactive rebase'
     case 'cherry-pick':
@@ -92,10 +99,16 @@ export function journalLabel(action: GitAction): string {
       return String(action.meta?.name ?? action.target ?? 'branch')
         ? `Create branch ${String(action.meta?.name ?? action.target)}`
         : 'Create branch'
+    case 'delete-branch':
+      return action.target ? `Delete branch ${action.target}` : 'Delete branch'
     case 'stash':
       return 'Stash changes'
     case 'stash-file':
       return target ? `Stash ${target}` : 'Stash file'
+    case 'stash-files':
+      return 'Stash selected files'
+    case 'apply-stash-file':
+      return target ? `Apply ${target} from stash` : 'Apply stashed file'
     case 'pop-stash':
       return 'Pop stash'
     case 'apply-stash':
@@ -115,6 +128,8 @@ export function journalLabel(action: GitAction): string {
     case 'resolve-conflict-block':
     case 'mark-conflict-resolved':
       return target ? `Resolve ${target}` : 'Resolve conflict'
+    case 'mark-conflicts-resolved':
+      return 'Resolve conflicts'
     default:
       return action.kind
   }

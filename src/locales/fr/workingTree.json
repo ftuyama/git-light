@@ -17,7 +17,8 @@
     "unstage": "Désindexer",
     "discard": "Annuler",
     "clearSelection": "Effacer la sélection",
-    "selectedCount": "{count} sélectionné(s)"
+    "selectedCount": "{count} sélectionné(s)",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Chargement des fichiers…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP sur {branch}",
     "wip": "WIP",
-    "close": "Fermer les fichiers du stash"
+    "close": "Fermer les fichiers du stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Committer les modifications de {count} fichier | Committer les modifications de {count} fichiers",
@@ -68,8 +70,8 @@
     "pathCopied": "Chemin copié dans le presse-papiers",
     "viewDiff": "Voir les différences",
     "restoreVersion": "Restaurer le fichier depuis cette version",
-    "useOurs": "Utiliser notre version",
-    "useTheirs": "Utiliser leur version",
+    "useOurs": "Prendre l'actuel",
+    "useTheirs": "Prendre l'entrant",
     "markResolved": "Marquer comme résolu",
     "resolveConflict": "Résoudre le conflit",
     "stage": "Indexer les modifications",
@@ -85,7 +87,9 @@
     "createPatch": "Créer un patch…",
     "deleteFile": "Supprimer le fichier",
     "stageFile": "Indexer le fichier",
-    "unstageFile": "Désindexer le fichier"
+    "unstageFile": "Désindexer le fichier",
+    "applyStashedFile": "Appliquer le fichier du stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Vue de la liste des fichiers",

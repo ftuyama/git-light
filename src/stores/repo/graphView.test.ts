@@ -55,6 +55,9 @@ const NO_FILTERS: GraphViewFilters = {
   myAuthorKey: null,
   hiddenAuthorKeys: [],
   hiddenBranchIds: [],
+  hiddenTagNames: [],
+  hiddenRemoteNames: [],
+  soloRefs: [],
 }
 
 const ONLY_MINE: GraphViewFilters = {
@@ -62,6 +65,9 @@ const ONLY_MINE: GraphViewFilters = {
   myAuthorKey: 'me@example.com',
   hiddenAuthorKeys: [],
   hiddenBranchIds: [],
+  hiddenTagNames: [],
+  hiddenRemoteNames: [],
+  soloRefs: [],
 }
 
 function graphOf(
@@ -70,7 +76,7 @@ function graphOf(
   headSha: string,
   filters: GraphViewFilters = ONLY_MINE,
 ): GraphView {
-  return buildGraphView(commits, branches, headSha, filters)
+  return buildGraphView(commits, branches, [], headSha, filters)
 }
 
 function shas(view: GraphView): string[] {
@@ -227,5 +233,57 @@ describe('buildGraphView', () => {
 
     expect(shas(view)).toEqual(['m1', 'f1'])
     expect(view.commits.find((entry) => entry.sha === 'f1')?.refs).toEqual([])
+  })
+
+  it('hides every branch of a hidden remote', () => {
+    const remoteTip = commit('r1', 'c1', 'Other')
+    remoteTip.refs = [
+      { type: 'remoteBranch', name: 'refs/remotes/origin/feature', label: 'origin/feature' },
+    ]
+    const remoteBranch = {
+      ...branch('feature', 'r1', false, 'remote'),
+      id: 'remote:origin/feature',
+      remote: 'origin',
+    }
+    const view = graphOf(
+      [commit('c2', 'c1', 'Other'), remoteTip, commit('c1', null, 'Other')],
+      [branch('main', 'c2', true), remoteBranch],
+      'c2',
+      { ...NO_FILTERS, hiddenRemoteNames: ['origin'] },
+    )
+
+    expect(shas(view)).toEqual(['c2', 'c1'])
+    expect(view.commits.find((entry) => entry.sha === 'c1')?.refs).toEqual([])
+  })
+
+  it('hides a tag label without hiding its commit', () => {
+    const tagged = commit('c1', null, 'Other')
+    tagged.refs = [{ type: 'tag', name: 'refs/tags/v1', label: 'v1' }]
+    const view = graphOf(
+      [commit('c2', 'c1', 'Other'), tagged],
+      [branch('main', 'c2', true)],
+      'c2',
+      { ...NO_FILTERS, hiddenTagNames: ['v1'] },
+    )
+
+    expect(shas(view)).toEqual(['c2', 'c1'])
+    expect(view.commits.find((entry) => entry.sha === 'c1')?.refs).toEqual([])
+  })
+
+  it('solo keeps the selected branch history and its ref only', () => {
+    const view = graphOf(
+      history(
+        ['m2', 'c1', 'Other'],
+        ['m1', 'c1', 'Other'],
+        ['f2', 'f1', 'Other'],
+        ['f1', 'c1', 'Other'],
+        ['c1', null, 'Other'],
+      ),
+      [branch('main', 'm2', true), branch('feature', 'f2')],
+      '',
+      { ...NO_FILTERS, soloRefs: ['branch:feature'] },
+    )
+
+    expect(shas(view)).toEqual(['f2', 'f1', 'c1'])
   })
 })

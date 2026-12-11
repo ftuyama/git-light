@@ -17,7 +17,8 @@
     "unstage": "Usuń ze stagingu",
     "discard": "Odrzuć",
     "clearSelection": "Wyczyść zaznaczenie",
-    "selectedCount": "Zaznaczono {count}"
+    "selectedCount": "Zaznaczono {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Ładowanie plików…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP na {branch}",
     "wip": "WIP",
-    "close": "Zamknij pliki stasha"
+    "close": "Zamknij pliki stasha",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Zacommituj zmiany w {count} pliku | Zacommituj zmiany w {count} plikach | Zacommituj zmiany w {count} plikach",
@@ -68,8 +70,8 @@
     "pathCopied": "Skopiowano ścieżkę do schowka",
     "viewDiff": "Pokaż diff",
     "restoreVersion": "Przywróć plik z tej wersji",
-    "useOurs": "Użyj naszej",
-    "useTheirs": "Użyj ich",
+    "useOurs": "Weź bieżącą",
+    "useTheirs": "Weź przychodzącą",
     "markResolved": "Oznacz jako rozwiązany",
     "resolveConflict": "Rozwiąż konflikt",
     "stage": "Dodaj zmiany do stagingu",
@@ -85,7 +87,9 @@
     "createPatch": "Utwórz patch…",
     "deleteFile": "Usuń plik",
     "stageFile": "Dodaj plik do stagingu",
-    "unstageFile": "Usuń plik ze stagingu"
+    "unstageFile": "Usuń plik ze stagingu",
+    "applyStashedFile": "Zastosuj plik ze schowka",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Widok listy plików",

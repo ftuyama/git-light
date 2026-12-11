@@ -9,7 +9,11 @@
     "warning": "Thao tác này viết lại lịch sử commit. Kéo để sắp xếp lại commit, chọn hành động cho từng dòng, rồi bắt đầu rebase.",
     "loading": "Đang tải commit…",
     "empty": "Nhập ref gốc và tải commit để lập kế hoạch rebase.",
-    "start": "Bắt đầu rebase"
+    "start": "Bắt đầu rebase",
+    "cherryPickTitle": "Cherry Pick Commits",
+    "cherryPickCount": "{count} commits selected",
+    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
+    "startCherryPick": "Cherry Pick"
   },
   "actions": {
     "pick": "Pick",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "Thông điệp commit mới"
   },
   "toast": {
-    "baseRequired": "Nhập ref gốc (ví dụ HEAD~5 hoặc một nhánh)"
+    "baseRequired": "Nhập ref gốc (ví dụ HEAD~5 hoặc một nhánh)",
+    "rootCommit": "Cannot squash a range that starts at the root commit."
   }
 }

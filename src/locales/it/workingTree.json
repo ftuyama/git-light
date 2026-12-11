@@ -17,7 +17,8 @@
     "unstage": "Rimuovi dallo staging",
     "discard": "Scarta",
     "clearSelection": "Cancella selezione",
-    "selectedCount": "{count} selezionati"
+    "selectedCount": "{count} selezionati",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Caricamento file…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP su {branch}",
     "wip": "WIP",
-    "close": "Chiudi file dello stash"
+    "close": "Chiudi file dello stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Committa modifiche a {count} file | Committa modifiche a {count} file",
@@ -68,8 +70,8 @@
     "pathCopied": "Percorso copiato negli appunti",
     "viewDiff": "Mostra diff",
     "restoreVersion": "Ripristina il file da questa versione",
-    "useOurs": "Usa Ours",
-    "useTheirs": "Usa Theirs",
+    "useOurs": "Prendi attuale",
+    "useTheirs": "Prendi in arrivo",
     "markResolved": "Segna come risolto",
     "resolveConflict": "Risolvi conflitto",
     "stage": "Metti modifiche in staging",
@@ -85,7 +87,9 @@
     "createPatch": "Crea patch…",
     "deleteFile": "Elimina file",
     "stageFile": "Metti file in staging",
-    "unstageFile": "Rimuovi file dallo staging"
+    "unstageFile": "Rimuovi file dallo staging",
+    "applyStashedFile": "Applica file dallo stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Vista elenco file",

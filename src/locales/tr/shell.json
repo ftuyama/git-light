@@ -180,6 +180,7 @@
     "rebaseMessage": "Mevcut dalı şunun üzerine rebase yap",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "Cherry-pick yapılacak commit SHA'sı",
+    "cherryPickCommitPrompt": "Cherry-pick ile alınan değişiklikler hemen commit edilsin mi?",
     "resetTitle": "Sıfırla",
     "resetMessage": "Sıfırlanacak commit (HEAD için boş bırakın)",
     "renameStashTitle": "Stash mesajını düzenle",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Git LFS ile İzle",
     "lfsTrackMessage": "İzlenecek dosya kalıbı (ör. *.zip)",
     "lfsUntrackTitle": "Git LFS İzlemesini Kaldır",
-    "lfsUntrackMessage": "İzlemesi durdurulacak dosya kalıbı"
+    "lfsUntrackMessage": "İzlemesi durdurulacak dosya kalıbı",
+    "pushRejectedTitle": "Push reddedildi",
+    "pushRejectedMessage": "Uzakta {branch} dalında olmayan commit'ler var.\nBirleştirmek için Pull, üzerine yazmak için Zorla Push yapın.",
+    "forcePush": "Zorla Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} açılamadı.",

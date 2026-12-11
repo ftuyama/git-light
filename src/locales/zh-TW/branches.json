@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "彈出",
     "drop": "捨棄",
-    "summary": "在 {branch} 上 · {count} 個檔案"
+    "summary": "在 {branch} 上 · {count} 個檔案",
+    "hide": "在圖中隱藏",
+    "show": "在圖中顯示",
+    "hideAll": "隱藏所有貯藏",
+    "showAll": "顯示所有貯藏"
   },
   "worktrees": {
     "reveal": "在 Finder 中顯示",

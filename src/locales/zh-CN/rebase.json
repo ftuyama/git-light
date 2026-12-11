@@ -9,7 +9,11 @@
     "warning": "这会改写提交历史。拖动可调整提交顺序，为每一行选择操作，然后开始变基。",
     "loading": "正在加载提交…",
     "empty": "请输入基准引用并加载提交，以生成变基计划。",
-    "start": "开始变基"
+    "start": "开始变基",
+    "cherryPickTitle": "Cherry Pick Commits",
+    "cherryPickCount": "{count} commits selected",
+    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
+    "startCherryPick": "Cherry Pick"
   },
   "actions": {
     "pick": "保留",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "新的提交信息"
   },
   "toast": {
-    "baseRequired": "请输入基准引用（例如 HEAD~5 或分支名）"
+    "baseRequired": "请输入基准引用（例如 HEAD~5 或分支名）",
+    "rootCommit": "Cannot squash a range that starts at the root commit."
   }
 }

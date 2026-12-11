@@ -17,7 +17,8 @@
     "unstage": "Bỏ stage",
     "discard": "Bỏ thay đổi",
     "clearSelection": "Bỏ chọn",
-    "selectedCount": "Đã chọn {count}"
+    "selectedCount": "Đã chọn {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Đang tải tệp…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP trên {branch}",
     "wip": "WIP",
-    "close": "Đóng tệp của stash"
+    "close": "Đóng tệp của stash",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commit thay đổi cho {count} tệp",
@@ -68,8 +70,8 @@
     "pathCopied": "Đã sao chép đường dẫn vào clipboard",
     "viewDiff": "Xem diff",
     "restoreVersion": "Khôi phục tệp từ phiên bản này",
-    "useOurs": "Dùng Ours",
-    "useTheirs": "Dùng Theirs",
+    "useOurs": "Lấy hiện tại",
+    "useTheirs": "Lấy đến",
     "markResolved": "Đánh dấu đã giải quyết",
     "resolveConflict": "Giải quyết xung đột",
     "stage": "Stage thay đổi",
@@ -85,7 +87,9 @@
     "createPatch": "Tạo patch…",
     "deleteFile": "Xóa tệp",
     "stageFile": "Stage tệp",
-    "unstageFile": "Bỏ stage tệp"
+    "unstageFile": "Bỏ stage tệp",
+    "applyStashedFile": "Áp dụng tệp từ stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Chế độ xem danh sách tệp",

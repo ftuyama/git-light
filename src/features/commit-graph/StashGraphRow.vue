@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArchiveRestore, ArrowDownToLine, Pencil, Trash2 } from '@lucide/vue'
+import { ArchiveRestore, ArrowDownToLine, EyeOff, Pencil, Trash2 } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
@@ -9,6 +9,7 @@ import { relativeTime } from '@/lib/format'
 import type { Stash } from '@/types/git'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import { useRepositoryStore } from '@/stores/repository'
+import { useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
 
 const props = defineProps<{
@@ -23,6 +24,7 @@ const props = defineProps<{
 }>()
 
 const repo = useRepositoryStore()
+const selection = useSelectionStore()
 const ui = useUiStore()
 const { t } = useI18n()
 const { columnWidths } = storeToRefs(ui)
@@ -109,6 +111,15 @@ const menu = computed<MenuItem[]>(() => [
     label: t('graph.stashMenu.editMessage'),
     icon: Pencil,
     onSelect: () => void repo.renameStash(stashRef.value, props.stash.message),
+  },
+  { separator: true },
+  {
+    label: t('branches.stashes.hide'),
+    icon: EyeOff,
+    onSelect: () => {
+      if (selection.selectedStash === props.stash.id) selection.selectStash(null)
+      ui.toggleStashHidden(repo.repository?.path, props.stash.sha)
+    },
   },
 ])
 </script>

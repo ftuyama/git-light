@@ -1,13 +1,13 @@
 {
   "loading": "Cargando conflicto…",
-  "binary": "Archivo binario — resuélvelo con una herramienta de fusión externa o elige el nuestro o el suyo.",
-  "useOurs": "Usar el nuestro",
-  "useTheirs": "Usar el suyo",
+  "binary": "Archivo binario: resuélvelo con una herramienta de fusión externa o elige actual/entrante.",
+  "useOurs": "Tomar actual",
+  "useTheirs": "Tomar entrante",
   "markResolved": "Marcar como resuelto",
   "noMarkers": "No quedan marcadores de conflicto. Marca este archivo como resuelto para prepararlo.",
   "blockTitle": "Conflicto {index}",
-  "oursHeader": "Nuestro — {label}",
-  "theirsHeader": "Suyo — {label}",
+  "oursHeader": "Actual — {label}",
+  "theirsHeader": "Entrante — {label}",
   "base": "Base (ancestro común)",
   "loadError": "No se pudieron cargar los detalles del conflicto.",
   "panel": {

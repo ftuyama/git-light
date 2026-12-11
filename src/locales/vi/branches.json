@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Pop",
     "drop": "Drop",
-    "summary": "trên {branch} · {count} tệp"
+    "summary": "trên {branch} · {count} tệp",
+    "hide": "Ẩn khỏi đồ thị",
+    "show": "Hiện trong đồ thị",
+    "hideAll": "Ẩn tất cả stash",
+    "showAll": "Hiện tất cả stash"
   },
   "worktrees": {
     "reveal": "Hiện trong Finder",

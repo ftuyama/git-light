@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Копировать SHA",
     "openOnGithub": "Открыть на GitHub",
-    "hideAuthor": "Скрыть коммиты автора {name}"
+    "hideAuthor": "Скрыть коммиты автора {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Переключиться",
@@ -66,7 +71,10 @@
     "unpin": "Убрать из избранного",
     "createTag": "Создать тег здесь…",
     "deleteRemote": "Удалить удалённую ветку",
-    "delete": "Удалить ветку"
+    "delete": "Удалить ветку",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Применить stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "Для этого репозитория не настроен удалённый GitHub",
     "clipboardUnavailable": "Буфер обмена недоступен",
     "copyFailed": "Не удалось скопировать в буфер обмена",
-    "copied": "Скопировано: {target}"
+    "copied": "Скопировано: {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "имя ветки",
@@ -133,7 +145,8 @@
     "merge": "При попытке слияния с {target} обнаружен конфликт файлов",
     "rebase": "При rebase обнаружен конфликт файлов",
     "cherryPick": "При попытке cherry-pick на {target} обнаружен конфликт файлов",
-    "revert": "При попытке откатить изменения на {target} обнаружен конфликт файлов"
+    "revert": "При попытке откатить изменения на {target} обнаружен конфликт файлов",
+    "pending": "Неразрешённые конфликты в {target}"
   },
   "viewMenu": {
     "title": "Параметры просмотра",
@@ -143,11 +156,22 @@
     "noAuthors": "В просмотре нет авторов",
     "clearHiddenAuthors": "Показать всех авторов",
     "resetFilters": "Сбросить фильтры просмотра",
-    "showHiddenBranches": "Показать скрытые ветки ({count})"
+    "showHiddenBranches": "Показать скрытые ветки ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "Нет коммитов, соответствующих фильтрам",
     "body": "Фильтры скрывают все загруженные коммиты. Сбросьте их, чтобы снова увидеть историю.",
     "reset": "Сбросить фильтры"
-  }
+  },
+  "detachedHead": {
+    "title": "Отделённый HEAD",
+    "message": "Коммиты, созданные здесь, не привязаны ни к одной ветке.",
+    "createBranch": "Создать ветку здесь"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

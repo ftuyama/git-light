@@ -44,6 +44,11 @@ export interface BranchChipMenuOptions {
   /** Current graph visibility of the branch, so the menu can offer hide/show. */
   hiddenFromGraph?: boolean
   onToggleHidden?: () => void
+  /** Whether this ref is kept by Solo mode. */
+  soloed?: boolean
+  onToggleSolo?: () => void
+  /** Number of commits selected in the graph for batch actions. */
+  selectedCommitCount?: number
 }
 
 /** Full ref name used for git commands: `origin/feature` for remote branches. */
@@ -82,15 +87,19 @@ function syncTargetFor(
   repo: RepositoryStore,
   branch: Branch,
 ): { remote: string; remoteBranch: string } {
-  const upstream = branch.upstream ?? ''
-  const slash = upstream.indexOf('/')
-  if (slash > 0) {
-    return { remote: upstream.slice(0, slash), remoteBranch: upstream.slice(slash + 1) }
-  }
-  return {
+  const fallback = {
     remote: repo.repository?.remotes?.[0]?.name ?? 'origin',
     remoteBranch: branch.name,
   }
+  const upstream = branch.upstream ?? ''
+  const slash = upstream.indexOf('/')
+  if (slash <= 0) return fallback
+  const remote = upstream.slice(0, slash)
+  const remoteBranch = upstream.slice(slash + 1)
+  // A branch can only sync with a same-named remote branch: git refuses to
+  // push elsewhere (`push.default=simple`), and pulling would merge a
+  // different branch in. Ignore an inherited upstream such as origin/main.
+  return remoteBranch === branch.name ? { remote, remoteBranch } : fallback
 }
 
 /** Worktree that has this local branch checked out outside the open checkout. */
@@ -193,6 +202,17 @@ export function branchChipMenuItems(
         icon: Spline,
         onSelect: () => void repo.runAction({ kind: 'rebase', target: fullName }),
       },
+      ...((options.selectedCommitCount ?? 0) > 1
+        ? [
+            {
+              label: translate('graph.branchMenu.rebaseSelectionOnto', {
+                count: options.selectedCommitCount,
+              }),
+              icon: Spline,
+              onSelect: () => void repo.rebaseSelectionOnto(fullName),
+            },
+          ]
+        : []),
     )
   }
 
@@ -239,7 +259,7 @@ export function branchChipMenuItems(
       items.push({
         label: translate('graph.branchMenu.cherryPickTip'),
         icon: Cherry,
-        onSelect: () => void repo.runAction({ kind: 'cherry-pick', target: sha }),
+        onSelect: () => void repo.cherryPickCommit(sha),
       })
     }
   }
@@ -327,6 +347,14 @@ export function branchChipMenuItems(
       label: translate(options.hiddenFromGraph ? 'branches.row.show' : 'branches.row.hide'),
       icon: options.hiddenFromGraph ? EyeOff : Eye,
       onSelect: options.onToggleHidden,
+    })
+  }
+
+  if (options.onToggleSolo) {
+    items.push({
+      label: translate(options.soloed ? 'graph.branchMenu.stopSolo' : 'graph.branchMenu.solo'),
+      icon: Eye,
+      onSelect: options.onToggleSolo,
     })
   }
 

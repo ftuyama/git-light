@@ -17,7 +17,8 @@
     "unstage": "Unstagen",
     "discard": "Verwerpen",
     "clearSelection": "Selectie wissen",
-    "selectedCount": "{count} geselecteerd"
+    "selectedCount": "{count} geselecteerd",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Bestanden laden…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP op {branch}",
     "wip": "WIP",
-    "close": "Stashbestanden sluiten"
+    "close": "Stashbestanden sluiten",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Wijzigingen committen naar {count} bestand | Wijzigingen committen naar {count} bestanden",
@@ -68,8 +70,8 @@
     "pathCopied": "Pad naar klembord gekopieerd",
     "viewDiff": "Diff bekijken",
     "restoreVersion": "Bestand uit deze versie herstellen",
-    "useOurs": "Onze versie gebruiken",
-    "useTheirs": "Hun versie gebruiken",
+    "useOurs": "Huidige nemen",
+    "useTheirs": "Inkomende nemen",
     "markResolved": "Als opgelost markeren",
     "resolveConflict": "Conflict oplossen",
     "stage": "Wijzigingen stagen",
@@ -85,7 +87,9 @@
     "createPatch": "Patch aanmaken…",
     "deleteFile": "Bestand verwijderen",
     "stageFile": "Bestand stagen",
-    "unstageFile": "Bestand unstagen"
+    "unstageFile": "Bestand unstagen",
+    "applyStashedFile": "Bestand uit stash toepassen",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Weergave bestandslijst",

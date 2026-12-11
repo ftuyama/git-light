@@ -17,7 +17,8 @@
     "unstage": "Avstaga",
     "discard": "Förkasta",
     "clearSelection": "Rensa markering",
-    "selectedCount": "{count} valda"
+    "selectedCount": "{count} valda",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Läser in filer…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP på {branch}",
     "wip": "WIP",
-    "close": "Stäng stashfiler"
+    "close": "Stäng stashfiler",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commita ändringar i {count} fil | Committa ändringar i {count} filer",
@@ -68,8 +70,8 @@
     "pathCopied": "Sökvägen kopierades till urklipp",
     "viewDiff": "Visa diff",
     "restoreVersion": "Återställ filen från den här versionen",
-    "useOurs": "Använd vår version",
-    "useTheirs": "Använd deras version",
+    "useOurs": "Ta aktuell",
+    "useTheirs": "Ta inkommande",
     "markResolved": "Markera som löst",
     "resolveConflict": "Lös konflikt",
     "stage": "Staga ändringar",
@@ -85,7 +87,9 @@
     "createPatch": "Skapa patch…",
     "deleteFile": "Radera fil",
     "stageFile": "Staga fil",
-    "unstageFile": "Avstaga fil"
+    "unstageFile": "Avstaga fil",
+    "applyStashedFile": "Tillämpa fil från stash",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Fillistvy",

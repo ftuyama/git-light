@@ -24,7 +24,7 @@ const repo = useRepositoryStore()
 const selection = useSelectionStore()
 const ui = useUiStore()
 const branchDrag = useBranchDragStore()
-const { selectedBranchId } = storeToRefs(selection)
+const { selectedBranchId, selectedShas } = storeToRefs(selection)
 
 const dragEnabled = computed(
   () => !repo.branchSwitching && !repo.busyAction && !repo.inProgressOperation,
@@ -79,7 +79,7 @@ function onDrop(event: DragEvent): void {
   const source = findBranch(sourceId)
   if (!source) return
 
-  branchDrag.pendingIntegrate = { source, target: props.branch }
+  branchDrag.pendingIntegrate = { source, target: props.branch, x: event.clientX, y: event.clientY }
 }
 
 const dotColor = computed(
@@ -102,9 +102,16 @@ const nameSegments = computed(() => highlightBranchName(displayName.value, props
 const isHiddenFromGraph = computed(() =>
   ui.isBranchHidden(repo.repository?.path, props.branch.id),
 )
+const isSoloed = computed(() =>
+  ui.isRefSoloed(repo.repository?.path, `branch:${props.branch.id}`),
+)
 
 function toggleHiddenFromGraph(): void {
   ui.toggleBranchHidden(repo.repository?.path, props.branch.id)
+}
+
+function toggleSolo(): void {
+  ui.toggleSoloRef(repo.repository?.path, `branch:${props.branch.id}`)
 }
 
 const menu = computed(() =>
@@ -114,6 +121,9 @@ const menu = computed(() =>
     history: true,
     hiddenFromGraph: isHiddenFromGraph.value,
     onToggleHidden: toggleHiddenFromGraph,
+    soloed: isSoloed.value,
+    onToggleSolo: toggleSolo,
+    selectedCommitCount: selectedShas.value.length,
   }),
 )
 </script>
@@ -121,7 +131,7 @@ const menu = computed(() =>
 <template>
   <ContextMenu :items="menu">
     <div
-      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pe-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
+      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pe-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)] [-webkit-user-drag:element]"
       :class="[
         branch.isCurrent ? 'bg-[var(--color-accent-soft)]' : '',
         isHiddenFromGraph ? 'opacity-60' : '',
@@ -133,6 +143,7 @@ const menu = computed(() =>
       :aria-selected="isSidebarSelected"
       :style="{ paddingLeft: indent }"
       :draggable="dragEnabled"
+      :data-branch-drop-id="branch.id"
       :title="dragEnabled ? $t('branches.row.dragHint') : undefined"
       @dragstart="onDragStart"
       @dragend="onDragEnd"

@@ -1,13 +1,13 @@
 {
   "loading": "Çakışma yükleniyor…",
-  "binary": "İkili dosya — harici bir birleştirme aracıyla çözün veya bizimkini/onlarınkini seçin.",
-  "useOurs": "Bizimkini Kullan",
-  "useTheirs": "Onlarınkini Kullan",
+  "binary": "İkili dosya — harici bir birleştirme aracıyla çözün veya mevcut/gelen seçin.",
+  "useOurs": "Mevcut olanı al",
+  "useTheirs": "Geleni al",
   "markResolved": "Çözüldü Olarak İşaretle",
   "noMarkers": "Çakışma işaretçisi kalmadı. Hazırlamak için bu dosyayı çözüldü olarak işaretleyin.",
   "blockTitle": "Çakışma {index}",
-  "oursHeader": "Bizimki — {label}",
-  "theirsHeader": "Onlarınki — {label}",
+  "oursHeader": "Mevcut — {label}",
+  "theirsHeader": "Gelen — {label}",
   "base": "Temel (ortak ata)",
   "loadError": "Çakışma ayrıntıları yüklenemedi.",
   "panel": {

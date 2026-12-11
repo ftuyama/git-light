@@ -9,6 +9,19 @@ export interface ConfirmOptions {
   danger?: boolean
 }
 
+/** Three-way answer for actions that also have a "do it without committing" path. */
+export type ConfirmChoice = 'yes' | 'no' | 'cancel'
+
+export interface ChoiceOptions {
+  title: string
+  message: string
+  yesLabel: string
+  noLabel: string
+  cancelLabel: string
+  /** Style the alternate ("no") button as destructive. */
+  alternateDanger?: boolean
+}
+
 export interface PromptOptions {
   title: string
   message?: string
@@ -20,15 +33,17 @@ export interface PromptOptions {
 
 interface PromptState {
   open: boolean
-  mode: 'confirm' | 'prompt'
+  mode: 'confirm' | 'prompt' | 'choice'
   title: string
   message: string
   placeholder: string
   value: string
   confirmLabel: string
+  alternateLabel: string
   cancelLabel: string
   danger: boolean
-  resolver: ((result: boolean | string | null) => void) | null
+  alternateDanger: boolean
+  resolver: ((result: boolean | string | null | ConfirmChoice) => void) | null
 }
 
 export const usePromptStore = defineStore('prompt', {
@@ -40,8 +55,10 @@ export const usePromptStore = defineStore('prompt', {
     placeholder: '',
     value: '',
     confirmLabel: '',
+    alternateLabel: '',
     cancelLabel: '',
     danger: false,
+    alternateDanger: false,
     resolver: null,
   }),
   actions: {
@@ -57,6 +74,23 @@ export const usePromptStore = defineStore('prompt', {
         this.cancelLabel = options.cancelLabel ?? translate('common.actions.cancel')
         this.danger = options.danger ?? false
         this.resolver = (result) => resolve(result === true)
+      })
+    },
+
+    confirmChoice(options: ChoiceOptions): Promise<ConfirmChoice> {
+      return new Promise((resolve) => {
+        if (this.resolver) this.cancel()
+        this.open = true
+        this.mode = 'choice'
+        this.title = options.title
+        this.message = options.message
+        this.confirmLabel = options.yesLabel
+        this.alternateLabel = options.noLabel
+        this.cancelLabel = options.cancelLabel
+        this.danger = false
+        this.alternateDanger = options.alternateDanger ?? false
+        this.resolver = (result) =>
+          resolve(result === 'yes' ? 'yes' : result === 'no' ? 'no' : 'cancel')
       })
     },
 
@@ -77,6 +111,14 @@ export const usePromptStore = defineStore('prompt', {
       })
     },
 
+    /** Answer a `confirmChoice` dialog with one of its two non-cancelling options. */
+    choose(choice: 'yes' | 'no'): void {
+      const resolve = this.resolver
+      this.resolver = null
+      this.open = false
+      resolve?.(choice)
+    },
+
     submit(): void {
       const resolve = this.resolver
       this.resolver = null
@@ -91,7 +133,7 @@ export const usePromptStore = defineStore('prompt', {
       this.resolver = null
       this.open = false
       if (!resolve) return
-      resolve(this.mode === 'confirm' ? false : null)
+      resolve(this.mode === 'confirm' ? false : this.mode === 'choice' ? 'cancel' : null)
     },
   },
 })

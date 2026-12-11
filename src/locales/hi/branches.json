@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "पॉप",
     "drop": "ड्रॉप",
-    "summary": "{branch} पर · {count} फ़ाइल | {branch} पर · {count} फ़ाइल"
+    "summary": "{branch} पर · {count} फ़ाइल | {branch} पर · {count} फ़ाइल",
+    "hide": "ग्राफ़ से छिपाएँ",
+    "show": "ग्राफ़ में दिखाएँ",
+    "hideAll": "सभी स्टैश छिपाएँ",
+    "showAll": "सभी स्टैश दिखाएँ"
   },
   "worktrees": {
     "reveal": "Finder में दिखाएँ",

@@ -2,14 +2,13 @@ import { headCommitIndex as computeHeadCommitIndex } from '@/lib/graph/pendingGr
 import { authorKey } from '@/lib/graph/authorKey'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { placeStashes, type StashLaneResult } from '@/lib/graph/stashLanes'
-import { splitForeignHeadLane } from '@/lib/graph/computeGraphLayout'
 import { branchColor } from '@/lib/utils'
 import { translate } from '@/locales'
 import { isHeadBranch } from '@/lib/git/headRef'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import { useUiStore } from '@/stores/ui'
 import { buildGraphView, type GraphView } from './graphView'
-import type { Branch, Commit } from '@/types/git'
+import type { Branch, Commit, Stash } from '@/types/git'
 import type { RepositoryState } from './types'
 
 export const repositoryGetters = {
@@ -25,6 +24,13 @@ export const repositoryGetters = {
     state.workingTree.filter((f) => !f.staged && f.status !== 'conflicted'),
   conflictedFiles: (state: RepositoryState) =>
     state.workingTree.filter((f) => f.status === 'conflicted'),
+  /** Stashes the graph renders; hidden stashes stay in the sidebar and data. */
+  visibleStashes(state: RepositoryState): Stash[] {
+    const hidden = new Set(
+      useUiStore().hiddenStashShasFor(state.repository?.path),
+    )
+    return hidden.size === 0 ? state.stashes : state.stashes.filter((s) => !hidden.has(s.sha))
+  },
   hasPendingChanges(): boolean {
     return (
       this.unstagedFiles.length > 0 ||
@@ -42,10 +48,16 @@ export const repositoryGetters = {
   graphView(state: RepositoryState): GraphView {
     const ui = useUiStore()
     const hiddenBranchIds = ui.hiddenBranchIdsFor(state.repository?.path)
+    const hiddenTagNames = ui.hiddenTagNamesFor(state.repository?.path)
+    const hiddenRemoteNames = ui.hiddenRemoteNamesFor(state.repository?.path)
+    const soloRefs = ui.soloRefsFor(state.repository?.path)
     if (
       !ui.graphOnlyMyWork &&
       ui.hiddenAuthors.length === 0 &&
-      hiddenBranchIds.length === 0
+      hiddenBranchIds.length === 0 &&
+      hiddenTagNames.length === 0 &&
+      hiddenRemoteNames.length === 0 &&
+      soloRefs.length === 0
     ) {
       return {
         commits: state.commits,
@@ -54,22 +66,32 @@ export const repositoryGetters = {
       }
     }
     const myAuthorKey = state.commitAuthor ? authorKey(state.commitAuthor) : ''
-    return buildGraphView(state.commits, state.branches, state.repository?.headSha ?? null, {
-      onlyMyWork: ui.graphOnlyMyWork,
-      myAuthorKey: myAuthorKey || null,
-      hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
-      hiddenBranchIds,
-    })
+    return buildGraphView(
+      state.commits,
+      state.branches,
+      state.tags,
+      state.repository?.headSha ?? null,
+      {
+        onlyMyWork: ui.graphOnlyMyWork,
+        myAuthorKey: myAuthorKey || null,
+        hiddenAuthorKeys: ui.hiddenAuthors.map((author) => author.key),
+        hiddenBranchIds,
+        hiddenTagNames,
+        hiddenRemoteNames,
+        soloRefs,
+      },
+    )
   },
   /**
-   * The layout the commit graph actually draws: the filtered view with HEAD's
-   * foreign segment split out and the stash lanes inserted.
+   * The layout the commit graph actually draws: the filtered view with the
+   * stash lanes inserted.
    */
   graphDisplayLayout(state: RepositoryState): StashLaneResult {
     // Pinia resolves sibling getters on `this` at runtime, but option getters
     // are typed as functions; the cast reaches the resolved value.
     const view = (this as unknown as { graphView: GraphView }).graphView
     const hasPending = (this as unknown as { hasPendingChanges: boolean }).hasPendingChanges
+    const stashes = (this as unknown as { visibleStashes: Stash[] }).visibleStashes
     const indexBySha = buildCommitIndex(view.commits)
 
     // Commits that already show a WIP row: the pending row and dirty linked
@@ -86,12 +108,10 @@ export const repositoryGetters = {
       if (tipIndex != null) wipCommits.add(tipIndex)
     }
 
-    const baseLayout = splitForeignHeadLane(view.commits, view.layout, view.headIndex)
-
     return placeStashes({
-      layout: baseLayout,
+      layout: view.layout,
       commits: view.commits,
-      stashes: state.stashes,
+      stashes,
       indexBySha,
       headIndex: view.headIndex,
       wipCommits,

@@ -6,8 +6,6 @@ import SearchInput from '@/components/ui/SearchInput.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import SidebarSection from './SidebarSection.vue'
 import BranchSidebarSectionContent from './BranchSidebarSectionContent.vue'
-import BranchIntegrateDialog from './BranchIntegrateDialog.vue'
-import { useBranchDragStore } from '@/stores/branchDrag'
 import { useBranchSidebarData } from './useBranchSidebarData'
 import { useSidebarSectionCounts } from './useSidebarSectionCounts'
 import { useSidebarSectionMenu } from './useSidebarSectionMenu'
@@ -15,11 +13,9 @@ import { useRepositoryStore } from '@/stores/repository'
 import { useUiStore } from '@/stores/ui'
 import { SECTION_KEYS, SECTION_LABEL_KEYS, ADVANCED_SECTION_KEYS, type SectionKey } from '@/lib/preferences'
 import { formatBindings } from '@/lib/keybindings'
-import type { MergeMode } from '@/lib/mergeMode'
 
 const repo = useRepositoryStore()
 const ui = useUiStore()
-const branchDrag = useBranchDragStore()
 const query = ref('')
 const search = ref<InstanceType<typeof SearchInput>>()
 
@@ -78,21 +74,6 @@ function sectionCount(key: SectionKey): number {
     default:
       return totalSectionCount(key)
   }
-}
-
-const integrateOpen = computed(() => branchDrag.pendingIntegrate != null)
-const integrateSource = computed(() => branchDrag.pendingIntegrate?.source ?? null)
-const integrateTarget = computed(() => branchDrag.pendingIntegrate?.target ?? null)
-
-function closeIntegrateDialog(): void {
-  branchDrag.pendingIntegrate = null
-}
-
-async function confirmIntegrate(mode: 'merge' | 'rebase', mergeMode?: MergeMode): Promise<void> {
-  const request = branchDrag.pendingIntegrate
-  if (!request) return
-  branchDrag.pendingIntegrate = null
-  await repo.integrateBranches(request.source, request.target, mode, mergeMode)
 }
 </script>
 
@@ -167,15 +148,6 @@ async function confirmIntegrate(mode: 'merge' | 'rebase', mergeMode?: MergeMode)
         <BranchSidebarSectionContent :section="sectionKey" />
       </SidebarSection>
     </div>
-
-    <BranchIntegrateDialog
-      :open="integrateOpen"
-      :source="integrateSource"
-      :target="integrateTarget"
-      @cancel="closeIntegrateDialog"
-      @merge="(mode) => void confirmIntegrate('merge', mode)"
-      @rebase="void confirmIntegrate('rebase')"
-    />
   </aside>
 </template>
 

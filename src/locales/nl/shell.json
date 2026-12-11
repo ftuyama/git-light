@@ -180,6 +180,7 @@
     "rebaseMessage": "Huidige branch rebasen op",
     "cherryPickTitle": "Cherry-picken",
     "cherryPickMessage": "Commit-SHA om te cherry-picken",
+    "cherryPickCommitPrompt": "Wil je de cherry-pick-wijzigingen meteen committen?",
     "resetTitle": "Resetten",
     "resetMessage": "Commit om naar te resetten (leeg laten voor HEAD)",
     "renameStashTitle": "Stashbericht bewerken",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Volgen met Git LFS",
     "lfsTrackMessage": "Bestandspatroon om te volgen (bijv. *.zip)",
     "lfsUntrackTitle": "Niet meer volgen met Git LFS",
-    "lfsUntrackMessage": "Bestandspatroon om niet meer te volgen"
+    "lfsUntrackMessage": "Bestandspatroon om niet meer te volgen",
+    "pushRejectedTitle": "Push geweigerd",
+    "pushRejectedMessage": "De remote heeft commits die {branch} niet heeft.\nPull om ze te integreren of geforceerd pushen om ze te overschrijven.",
+    "forcePush": "Geforceerd pushen",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Kon {path} niet openen.",

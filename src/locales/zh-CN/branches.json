@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "弹出",
     "drop": "丢弃",
-    "summary": "基于 {branch} · {count} 个文件"
+    "summary": "基于 {branch} · {count} 个文件",
+    "hide": "在图中隐藏",
+    "show": "在图中显示",
+    "hideAll": "隐藏所有贮藏",
+    "showAll": "显示所有贮藏"
   },
   "worktrees": {
     "reveal": "在访达中显示",

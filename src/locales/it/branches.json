@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Pop",
     "drop": "Scarta",
-    "summary": "su {branch} · {count} file | su {branch} · {count} file"
+    "summary": "su {branch} · {count} file | su {branch} · {count} file",
+    "hide": "Nascondi dal grafo",
+    "show": "Mostra nel grafo",
+    "hideAll": "Nascondi tutti gli stash",
+    "showAll": "Mostra tutti gli stash"
   },
   "worktrees": {
     "reveal": "Mostra nel Finder",

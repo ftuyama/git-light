@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "Copy SHA",
     "openOnGithub": "Open on GitHub",
-    "hideAuthor": "Hide commits from {name}"
+    "hideAuthor": "Hide commits from {name}",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -66,7 +71,10 @@
     "unpin": "Unpin from Favorites",
     "createTag": "Create Tag Here…",
     "deleteRemote": "Delete Remote Branch",
-    "delete": "Delete Branch"
+    "delete": "Delete Branch",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "Apply Stash",
@@ -106,7 +114,11 @@
     "noGithubRemote": "No GitHub remote configured for this repository",
     "clipboardUnavailable": "Clipboard is not available",
     "copyFailed": "Could not copy to clipboard",
-    "copied": "Copied {target}"
+    "copied": "Copied {target}",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "branch name",
@@ -133,7 +145,8 @@
     "merge": "A file conflict was found when attempting to merge into {target}",
     "rebase": "A file conflict was found while rebasing",
     "cherryPick": "A file conflict was found when attempting to cherry-pick onto {target}",
-    "revert": "A file conflict was found when attempting to revert changes on {target}"
+    "revert": "A file conflict was found when attempting to revert changes on {target}",
+    "pending": "Unresolved conflicts in {target}"
   },
   "viewMenu": {
     "title": "View options",
@@ -143,11 +156,22 @@
     "noAuthors": "No authors in view",
     "clearHiddenAuthors": "Show all authors",
     "resetFilters": "Reset view filters",
-    "showHiddenBranches": "Show hidden branches ({count})"
+    "showHiddenBranches": "Show hidden branches ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "No commits match the view filters",
     "body": "Your filters hide every loaded commit. Reset them to see the history again.",
     "reset": "Reset view filters"
-  }
+  },
+  "detachedHead": {
+    "title": "Detached HEAD",
+    "message": "Commits made here are not attached to any branch.",
+    "createBranch": "Create branch here"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

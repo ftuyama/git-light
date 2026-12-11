@@ -17,7 +17,8 @@
     "unstage": "Zrušit přípravu",
     "discard": "Zahodit",
     "clearSelection": "Zrušit výběr",
-    "selectedCount": "vybráno: {count}"
+    "selectedCount": "vybráno: {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Načítání souborů…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "WIP na {branch}",
     "wip": "WIP",
-    "close": "Zavřít soubory stashe"
+    "close": "Zavřít soubory stashe",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "Commit změn v {count} souboru | Commit změn ve {count} souborech | Commit změn v {count} souborech",
@@ -68,8 +70,8 @@
     "pathCopied": "Cesta zkopírována do schránky",
     "viewDiff": "Zobrazit diff",
     "restoreVersion": "Obnovit soubor z této verze",
-    "useOurs": "Použít naši verzi",
-    "useTheirs": "Použít jejich verzi",
+    "useOurs": "Převzít aktuální",
+    "useTheirs": "Převzít příchozí",
     "markResolved": "Označit jako vyřešené",
     "resolveConflict": "Vyřešit konflikt",
     "stage": "Připravit změny",
@@ -85,7 +87,9 @@
     "createPatch": "Vytvořit patch…",
     "deleteFile": "Smazat soubor",
     "stageFile": "Připravit soubor",
-    "unstageFile": "Zrušit přípravu souboru"
+    "unstageFile": "Zrušit přípravu souboru",
+    "applyStashedFile": "Použít soubor ze stashe",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "Zobrazení seznamu souborů",

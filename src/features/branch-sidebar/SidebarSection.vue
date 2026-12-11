@@ -16,12 +16,13 @@ const props = defineProps<{
 const ui = useUiStore()
 const open = computed(() => ui.isSectionOpen(props.sectionKey))
 const icon = computed(() => SECTION_ICONS[props.sectionKey])
-const { sectionMenu } = useSidebarSectionMenu()
+const { sectionMenuFor } = useSidebarSectionMenu()
+const menu = computed(() => sectionMenuFor(props.sectionKey))
 </script>
 
 <template>
   <section class="select-none">
-    <ContextMenu :items="sectionMenu">
+    <ContextMenu :items="menu">
       <button
         class="focus-ring group flex h-7 w-full items-center gap-1 px-2 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase hover:text-[var(--color-fg)]"
         @click="ui.toggleSection(sectionKey)"

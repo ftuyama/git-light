@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Wyciągnij",
     "drop": "Odrzuć",
-    "summary": "w {branch} · {count} plik | w {branch} · {count} pliki | w {branch} · {count} plików"
+    "summary": "w {branch} · {count} plik | w {branch} · {count} pliki | w {branch} · {count} plików",
+    "hide": "Ukryj w grafie",
+    "show": "Pokaż w grafie",
+    "hideAll": "Ukryj wszystkie schowki",
+    "showAll": "Pokaż wszystkie schowki"
   },
   "worktrees": {
     "reveal": "Pokaż w Finderze",

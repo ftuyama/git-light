@@ -17,7 +17,8 @@
     "unstage": "取消暫存",
     "discard": "丟棄",
     "clearSelection": "清除選取",
-    "selectedCount": "已選取 {count} 項"
+    "selectedCount": "已選取 {count} 項",
+    "stashSelected": "貯藏"
   },
   "state": {
     "loadingFiles": "正在載入檔案…",
@@ -32,7 +33,8 @@
   "stash": {
     "wipOn": "在 {branch} 上的 WIP",
     "wip": "WIP",
-    "close": "關閉貯藏檔案"
+    "close": "關閉貯藏檔案",
+    "nothingToStash": "Nothing to stash."
   },
   "commit": {
     "summary": "提交 {count} 個檔案的變更",
@@ -68,8 +70,8 @@
     "pathCopied": "已將路徑複製到剪貼簿",
     "viewDiff": "檢視差異",
     "restoreVersion": "從此版本還原檔案",
-    "useOurs": "使用我方",
-    "useTheirs": "使用對方",
+    "useOurs": "採用目前",
+    "useTheirs": "採用傳入",
     "markResolved": "標記為已解決",
     "resolveConflict": "解決衝突",
     "stage": "暫存變更",
@@ -85,7 +87,9 @@
     "createPatch": "建立補丁…",
     "deleteFile": "刪除檔案",
     "stageFile": "暫存檔案",
-    "unstageFile": "取消暫存檔案"
+    "unstageFile": "取消暫存檔案",
+    "applyStashedFile": "套用貯藏中的檔案",
+    "ignoreAndStopTracking": "Ignore and Stop Tracking"
   },
   "view": {
     "aria": "檔案清單檢視",

@@ -50,6 +50,12 @@ function isCheckoutAction(kind: GitAction['kind']): boolean {
   return kind === 'checkout' || kind === 'checkout-commit' || kind === 'checkout-tag'
 }
 
+/** Actions that end in a plain `git push`, so a non-fast-forward rejection can
+ * be recovered by pulling the remote commits or force-pushing over them. */
+function isPushAction(kind: GitAction['kind']): boolean {
+  return kind === 'push' || kind === 'commit-and-push'
+}
+
 /** Resolve a repo-relative path for filesystem/shell APIs, rejecting traversal. */
 function resolveRepoPath(root: string, target: string): string | null {
   const full = target.startsWith('/') ? target : `${root}/${target}`
@@ -203,6 +209,18 @@ export const gitActions = {
       }
     })()
 
+    // A rejected push of the current branch gets its own recovery bar below;
+    // toasting the raw git stderr ("To github.com:…") would only repeat the
+    // same failure. `force-push` always pushes the current branch, so a push
+    // of another branch (from the branch menu) cannot be recovered that way.
+    const currentBranch = this.repository?.currentBranch
+    const pushRejected =
+      !result.ok &&
+      result.errorCode === 'RemoteRejected' &&
+      isPushAction(action.kind) &&
+      Boolean(currentBranch) &&
+      (action.target ?? currentBranch) === currentBranch
+
     const blockingFiles =
       !result.ok && result.errorCode === 'DirtyWorktree' && isCheckoutAction(action.kind)
         ? (result.files ?? [])
@@ -214,11 +232,15 @@ export const gitActions = {
           count: blockingFiles.length,
         }),
       })
-    } else {
+    } else if (!pushRejected) {
       const hint =
         !result.ok && result.errorCode ? credentialHintFor(result.errorCode) : undefined
       const toastMessage = hint ? `${result.message} — ${hint}` : result.message
-      toast.push(toastMessage, result.ok ? 'success' : 'error')
+      if (result.noop) {
+        toast.push(translate('workingTree.stash.nothingToStash'), 'info')
+      } else {
+        toast.push(toastMessage, result.ok ? 'success' : 'error')
+      }
     }
     useGitOutputStore().log(startPath, action, result)
     // A switch while the action ran means the result belongs to the outgoing
@@ -235,11 +257,37 @@ export const gitActions = {
         this.refreshing = false
       }
       if (switchingBranch) {
-        useSelectionStore().select(this.commits[0]?.sha ?? null)
+        // Show the new HEAD centered, instead of the newest commit from any
+        // branch, so commits on both sides of it stay visible.
+        const headIndex = computeHeadCommitIndex(this.commits, this.repository?.headSha)
+        const headSha = headIndex >= 0 ? this.commits[headIndex].sha : this.commits[0]?.sha
+        useSelectionStore().revealCommit(headSha ?? null)
         useRepoDiffStore().resetOnRepoClose()
       }
-    } else if (this.inProgressOperation) {
+    } else if (result.errorCode === 'MergeConflict' || this.inProgressOperation) {
+      // A conflicting merge/rebase/cherry-pick leaves worktree state the UI
+      // must show immediately; watcher events fired during the action were
+      // suppressed, so refresh status here instead of waiting for the next one.
       await this.refreshSnapshot(['status', 'branches'])
+    }
+
+    // A non-fast-forward rejection is the one push failure with a safe next
+    // step, so offer it here instead of leaving the user with a toast.
+    if (pushRejected) {
+      const choice = await usePromptStore().confirmChoice({
+        title: translate('shell.prompts.pushRejectedTitle'),
+        message: translate('shell.prompts.pushRejectedMessage', { branch: currentBranch }),
+        yesLabel: translate('shell.toolbar.pullFf'),
+        noLabel: translate('shell.prompts.forcePush'),
+        cancelLabel: translate('common.actions.cancel'),
+        alternateDanger: true,
+      })
+      // The dialog is not modal to the tab bar: the user may have switched
+      // repositories while it was open.
+      if (!sameRepoPath(startPath, this.repository?.path)) return false
+      if (choice === 'yes') return this.runPullMode('ff')
+      if (choice === 'no') return this.runAction({ kind: 'force-push' }, { skipConfirm: true })
+      return false
     }
 
     return result.ok
@@ -391,8 +439,8 @@ export const gitActions = {
     await this.runAction({ kind: 'rename-branch', target: branchName, meta: { newName } })
   },
 
-  async deleteBranch(this: GitActionsStore, branchName: string, force = false): Promise<void> {
-    await this.runAction({ kind: 'delete-branch', target: branchName, meta: { force } })
+  async deleteBranch(this: GitActionsStore, branchName: string): Promise<void> {
+    await this.runAction({ kind: 'delete-branch', target: branchName })
   },
 
   async deleteBranches(
@@ -425,10 +473,7 @@ export const gitActions = {
     if (!ok) return
 
     for (const name of targets) {
-      await this.runAction(
-        { kind: 'delete-branch', target: name, meta: { force: false } },
-        { skipConfirm: true },
-      )
+      await this.runAction({ kind: 'delete-branch', target: name }, { skipConfirm: true })
     }
   },
 
@@ -529,7 +574,61 @@ export const gitActions = {
         placeholder: 'abc1234',
       }))
     if (!target) return
-    await this.runAction({ kind: 'cherry-pick', target })
+    // Defer until after context menus restore focus to their trigger.
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve())
+      })
+    })
+    const choice = await usePromptStore().confirmChoice({
+      title: translate('shell.prompts.cherryPickTitle'),
+      message: translate('shell.prompts.cherryPickCommitPrompt'),
+      yesLabel: translate('common.labels.yes'),
+      noLabel: translate('common.labels.no'),
+      cancelLabel: translate('common.actions.cancel'),
+    })
+    if (choice === 'cancel') return
+    await this.runAction({
+      kind: 'cherry-pick',
+      target,
+      meta: { commit: choice === 'yes' },
+    })
+  },
+
+  /** Rebase the contiguous selection's commits on top of `target`. */
+  async rebaseSelectionOnto(this: GitActionsStore, target: string): Promise<boolean> {
+    const selected = new Set(useSelectionStore().selectedShas)
+    if (selected.size < 2) return false
+    const commits = this.commits
+    const indexes = commits
+      .map((commit, index) => (selected.has(commit.sha) ? index : -1))
+      .filter((index) => index >= 0)
+      .sort((a, b) => a - b)
+    if (indexes.length !== selected.size) {
+      useToastStore().push(translate('graph.toast.selectionNotLoaded'), 'error')
+      return false
+    }
+    for (let i = 0; i < indexes.length - 1; i++) {
+      if (commits[indexes[i]].parents[0] !== commits[indexes[i + 1]].sha) {
+        useToastStore().push(translate('graph.toast.linearRangeRequired'), 'error')
+        return false
+      }
+    }
+    const newest = commits[indexes[0]]
+    if (newest.sha !== this.repository?.headSha) {
+      useToastStore().push(translate('graph.toast.rebaseFromHead'), 'error')
+      return false
+    }
+    const upstream = commits[indexes[indexes.length - 1]].parents[0]
+    if (!upstream) {
+      useToastStore().push(translate('graph.toast.rootCommitRange'), 'error')
+      return false
+    }
+    return this.runAction({
+      kind: 'rebase-range',
+      target,
+      meta: { upstream },
+    })
   },
 
   async resetTo(this: GitActionsStore, mode: 'reset-soft' | 'reset-mixed' | 'reset-hard', sha?: string): Promise<void> {
@@ -642,10 +741,7 @@ export const gitActions = {
       { skipConfirm: true },
     )
     if (!removed) return
-    await this.runAction(
-      { kind: 'delete-branch', target: branchName, meta: { force: true } },
-      { skipConfirm: true },
-    )
+    await this.runAction({ kind: 'delete-branch', target: branchName }, { skipConfirm: true })
   },
 
   async continueOperation(this: GitActionsStore): Promise<void> {
@@ -658,10 +754,28 @@ export const gitActions = {
 
   async abortOperation(this: GitActionsStore): Promise<void> {
     const s = this.repository?.state
-    if (s?.merging) await this.runAction({ kind: 'merge-abort' }, { skipConfirm: true })
-    else if (s?.rebasing) await this.runAction({ kind: 'rebase-abort' }, { skipConfirm: true })
-    else if (s?.cherryPicking) await this.runAction({ kind: 'cherry-pick-abort' }, { skipConfirm: true })
-    else if (s?.reverting) await this.runAction({ kind: 'revert-abort' }, { skipConfirm: true })
+    if (!s) return
+    const operation = s.merging
+      ? 'merge'
+      : s.rebasing
+        ? 'rebase'
+        : s.cherryPicking
+          ? 'cherry-pick'
+          : s.reverting
+            ? 'revert'
+            : null
+    if (!operation) return
+    const ok = await usePromptStore().confirm({
+      title: translate('shell.prompts.abortOperationTitle'),
+      message: translate('shell.prompts.abortOperationMessage', { operation }),
+      confirmLabel: translate('shell.prompts.abortOperationConfirm'),
+      danger: true,
+    })
+    if (!ok) return
+    if (s.merging) await this.runAction({ kind: 'merge-abort' }, { skipConfirm: true })
+    else if (s.rebasing) await this.runAction({ kind: 'rebase-abort' }, { skipConfirm: true })
+    else if (s.cherryPicking) await this.runAction({ kind: 'cherry-pick-abort' }, { skipConfirm: true })
+    else if (s.reverting) await this.runAction({ kind: 'revert-abort' }, { skipConfirm: true })
   },
 
   async skipRebaseOperation(this: GitActionsStore): Promise<void> {

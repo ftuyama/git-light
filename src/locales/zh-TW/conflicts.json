@@ -1,13 +1,13 @@
 {
   "loading": "正在載入衝突…",
-  "binary": "二進位檔案 — 請使用外部合併工具解決，或選擇「我方」/「對方」。",
-  "useOurs": "使用我方",
-  "useTheirs": "使用對方",
+  "binary": "二進位檔案 — 請使用外部合併工具解決，或選擇目前/傳入。",
+  "useOurs": "採用目前",
+  "useTheirs": "採用傳入",
   "markResolved": "標記為已解決",
   "noMarkers": "已沒有衝突標記。將此檔案標記為已解決即可暫存。",
   "blockTitle": "衝突 {index}",
-  "oursHeader": "我方 — {label}",
-  "theirsHeader": "對方 — {label}",
+  "oursHeader": "目前 — {label}",
+  "theirsHeader": "傳入 — {label}",
   "base": "基底（共同祖先）",
   "loadError": "無法載入衝突詳細資料。",
   "panel": {

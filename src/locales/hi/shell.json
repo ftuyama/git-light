@@ -180,6 +180,7 @@
     "rebaseMessage": "वर्तमान ब्रांच को इस पर रीबेस करें",
     "cherryPickTitle": "चेरी पिक",
     "cherryPickMessage": "चेरी-पिक करने के लिए कमिट SHA",
+    "cherryPickCommitPrompt": "क्या आप cherry-pick किए गए परिवर्तनों को तुरंत commit करना चाहते हैं?",
     "resetTitle": "रीसेट",
     "resetMessage": "इस पर रीसेट करने के लिए कमिट (HEAD के लिए खाली छोड़ें)",
     "renameStashTitle": "स्टैश संदेश संपादित करें",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Git LFS से ट्रैक करें",
     "lfsTrackMessage": "ट्रैक करने के लिए फ़ाइल पैटर्न (जैसे *.zip)",
     "lfsUntrackTitle": "Git LFS से अनट्रैक करें",
-    "lfsUntrackMessage": "ट्रैक करना बंद करने के लिए फ़ाइल पैटर्न"
+    "lfsUntrackMessage": "ट्रैक करना बंद करने के लिए फ़ाइल पैटर्न",
+    "pushRejectedTitle": "पुश अस्वीकृत",
+    "pushRejectedMessage": "रिमोट में ऐसे कमिट हैं जो {branch} में नहीं हैं।\nउन्हें मिलाने के लिए पुल करें या अधिलेखित करने के लिए फ़ोर्स पुश करें।",
+    "forcePush": "फ़ोर्स पुश",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "{path} खोल नहीं सके।",

@@ -180,6 +180,7 @@
     "rebaseMessage": "Rebase branch saat ini ke",
     "cherryPickTitle": "Cherry Pick",
     "cherryPickMessage": "SHA commit untuk di-cherry-pick",
+    "cherryPickCommitPrompt": "Commit perubahan hasil cherry-pick sekarang?",
     "resetTitle": "Reset",
     "resetMessage": "Commit untuk di-reset (kosongkan untuk HEAD)",
     "renameStashTitle": "Edit pesan stash",
@@ -199,7 +200,13 @@
     "lfsTrackTitle": "Lacak dengan Git LFS",
     "lfsTrackMessage": "Pola file untuk dilacak (mis. *.zip)",
     "lfsUntrackTitle": "Berhenti Melacak dari Git LFS",
-    "lfsUntrackMessage": "Pola file untuk berhenti dilacak"
+    "lfsUntrackMessage": "Pola file untuk berhenti dilacak",
+    "pushRejectedTitle": "Push ditolak",
+    "pushRejectedMessage": "Remote memiliki commit yang tidak dimiliki {branch}.\nLakukan Pull untuk menggabungkannya atau Force Push untuk menimpanya.",
+    "forcePush": "Force Push",
+    "abortOperationTitle": "Abort operation?",
+    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
+    "abortOperationConfirm": "Abort"
   },
   "toasts": {
     "couldNotOpen": "Tidak dapat membuka {path}.",

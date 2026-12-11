@@ -1,13 +1,13 @@
 {
   "loading": "Conflict laden…",
-  "binary": "Binair bestand — los het op met een extern mergehulpprogramma of kies onze/hun versie.",
-  "useOurs": "Onze versie gebruiken",
-  "useTheirs": "Hun versie gebruiken",
+  "binary": "Binair bestand — los het op met een externe merge-tool of kies huidig/inkomend.",
+  "useOurs": "Huidige nemen",
+  "useTheirs": "Inkomende nemen",
   "markResolved": "Als opgelost markeren",
   "noMarkers": "Er zijn geen conflictmarkeringen meer. Markeer dit bestand als opgelost om het te stagen.",
   "blockTitle": "Conflict {index}",
-  "oursHeader": "Onze versie — {label}",
-  "theirsHeader": "Hun versie — {label}",
+  "oursHeader": "Huidig — {label}",
+  "theirsHeader": "Inkomend — {label}",
   "base": "Basis (gemeenschappelijke voorouder)",
   "loadError": "Kon conflictdetails niet laden.",
   "panel": {

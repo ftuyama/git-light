@@ -43,7 +43,12 @@
     "resetHard": "ハード",
     "copySha": "SHA をコピー",
     "openOnGithub": "GitHub で開く",
-    "hideAuthor": "{name} のコミットを非表示"
+    "hideAuthor": "{name} のコミットを非表示",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "チェックアウト",
@@ -66,7 +71,10 @@
     "unpin": "お気に入りから外す",
     "createTag": "ここにタグを作成…",
     "deleteRemote": "リモートブランチを削除",
-    "delete": "ブランチを削除"
+    "delete": "ブランチを削除",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "スタッシュを適用",
@@ -106,7 +114,11 @@
     "noGithubRemote": "このリポジトリには GitHub リモートが設定されていません",
     "clipboardUnavailable": "クリップボードを利用できません",
     "copyFailed": "クリップボードにコピーできませんでした",
-    "copied": "{target}をコピーしました"
+    "copied": "{target}をコピーしました",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "ブランチ名",
@@ -133,7 +145,8 @@
     "merge": "{target}へのマージ中にファイル競合が見つかりました",
     "rebase": "リベース中にファイル競合が見つかりました",
     "cherryPick": "{target}へのチェリーピック中にファイル競合が見つかりました",
-    "revert": "{target}の変更を打ち消す際にファイル競合が見つかりました"
+    "revert": "{target}の変更を打ち消す際にファイル競合が見つかりました",
+    "pending": "{target} に未解決の競合があります"
   },
   "viewMenu": {
     "title": "表示オプション",
@@ -143,11 +156,22 @@
     "noAuthors": "表示中の作成者はありません",
     "clearHiddenAuthors": "すべての作成者を表示",
     "resetFilters": "表示フィルターをリセット",
-    "showHiddenBranches": "非表示のブランチを表示 ({count})"
+    "showHiddenBranches": "非表示のブランチを表示 ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "表示フィルターに一致するコミットがありません",
     "body": "フィルターにより読み込み済みのコミットがすべて非表示になっています。リセットして履歴を表示してください。",
     "reset": "フィルターをリセット"
-  }
+  },
+  "detachedHead": {
+    "title": "切り離された HEAD",
+    "message": "ここで作成したコミットはどのブランチにも属しません。",
+    "createBranch": "ここにブランチを作成"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }

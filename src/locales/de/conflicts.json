@@ -1,13 +1,13 @@
 {
   "loading": "Konflikt wird geladen…",
-  "binary": "Binärdatei — lösen Sie den Konflikt mit einem externen Merge-Tool oder wählen Sie Ours/Theirs.",
-  "useOurs": "Ours verwenden",
-  "useTheirs": "Theirs verwenden",
+  "binary": "Binärdatei — mit einem externen Merge-Tool auflösen oder aktuell/eingehend wählen.",
+  "useOurs": "Aktuelle übernehmen",
+  "useTheirs": "Eingehende übernehmen",
   "markResolved": "Als gelöst markieren",
   "noMarkers": "Es sind keine Konfliktmarker mehr vorhanden. Markieren Sie diese Datei als gelöst, um sie zu stagen.",
   "blockTitle": "Konflikt {index}",
-  "oursHeader": "Ours — {label}",
-  "theirsHeader": "Theirs — {label}",
+  "oursHeader": "Aktuell — {label}",
+  "theirsHeader": "Eingehend — {label}",
   "base": "Basis (gemeinsamer Vorfahre)",
   "loadError": "Konfliktdetails konnten nicht geladen werden.",
   "panel": {

@@ -1,13 +1,13 @@
 {
   "loading": "競合を読み込み中…",
-  "binary": "バイナリファイル — 外部マージツールで解決するか、ours/theirs を選択してください。",
-  "useOurs": "ours を使用",
-  "useTheirs": "theirs を使用",
+  "binary": "バイナリファイル — 外部マージツールで解決するか、現在/受信を選択してください。",
+  "useOurs": "現在を採用",
+  "useTheirs": "受信を採用",
   "markResolved": "解決済みにする",
   "noMarkers": "競合マーカーは残っていません。このファイルを解決済みにしてステージしてください。",
   "blockTitle": "競合 {index}",
-  "oursHeader": "ours — {label}",
-  "theirsHeader": "theirs — {label}",
+  "oursHeader": "現在 — {label}",
+  "theirsHeader": "受信 — {label}",
   "base": "ベース（共通の祖先）",
   "loadError": "競合の詳細を読み込めませんでした。",
   "panel": {

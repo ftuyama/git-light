@@ -1,7 +1,7 @@
 import type { GraphLayout } from '@/lib/graph/computeGraphLayout'
 import { authorKey } from '@/lib/graph/authorKey'
 import { headCommitIndex } from '@/lib/graph/pendingGraphRow'
-import type { Branch, Commit } from '@/types/git'
+import type { Branch, Commit, Tag } from '@/types/git'
 import { buildGraphLayout } from './graphLayout'
 
 export interface GraphView {
@@ -19,6 +19,12 @@ export interface GraphViewFilters {
   hiddenAuthorKeys: string[]
   /** Branch ids (`local:…`, `remote:…`) hidden from the graph. */
   hiddenBranchIds: string[]
+  /** Tag names hidden from the graph. */
+  hiddenTagNames: string[]
+  /** Remote names whose branches are hidden from the graph. */
+  hiddenRemoteNames: string[]
+  /** `branch:<id>`, `tag:<name>` and `remote:<name>` kept by Solo. */
+  soloRefs: string[]
 }
 
 /**
@@ -63,15 +69,26 @@ function hideBranches(
   branches: Branch[],
   headSha: string | null,
   hiddenIds: Set<string>,
+  hiddenTagNames: Set<string>,
+  hiddenRemoteNames: Set<string>,
 ): Commit[] {
-  if (hiddenIds.size === 0) return commits
+  if (hiddenIds.size === 0 && hiddenTagNames.size === 0 && hiddenRemoteNames.size === 0) {
+    return commits
+  }
+
+  const hiddenRemoteIds = new Set(
+    branches
+      .filter((branch) => branch.kind === 'remote' && branch.remote && hiddenRemoteNames.has(branch.remote))
+      .map((branch) => branch.id),
+  )
+  const hiddenBranchIds = new Set([...hiddenIds, ...hiddenRemoteIds])
 
   const bySha = new Map(commits.map((commit) => [commit.sha, commit]))
   const visibleTips = branches
-    .filter((branch) => !hiddenIds.has(branch.id) && branch.tipSha)
+    .filter((branch) => !hiddenBranchIds.has(branch.id) && branch.tipSha)
     .map((branch) => branch.tipSha)
   if (headSha) visibleTips.push(headSha)
-  if (visibleTips.length === 0) return commits
+  if (visibleTips.length === 0) visibleTips.push(...commits.slice(0, 1).map((commit) => commit.sha))
 
   const keep = new Set<string>()
   const stack = [...visibleTips]
@@ -84,17 +101,28 @@ function hideBranches(
 
   const hiddenRefs = new Set(
     branches
-      .filter((branch) => hiddenIds.has(branch.id))
+      .filter((branch) => hiddenBranchIds.has(branch.id))
       .map((branch) => branchRefName(branch)),
   )
+  for (const name of hiddenTagNames) hiddenRefs.add(`refs/tags/${name}`)
+  for (const branch of branches) {
+    if (branch.kind === 'remote' && branch.remote && hiddenRemoteNames.has(branch.remote)) {
+      hiddenRefs.add(branchRefName(branch))
+    }
+  }
+
+  const stripRefs = (commit: Commit): Commit => {
+    if (hiddenRefs.size === 0) return commit
+    const refs = commit.refs.filter((ref) => !hiddenRefs.has(ref.name))
+    return refs.length === commit.refs.length ? commit : { ...commit, refs }
+  }
+
+  // Hiding only tags must not drop history that no branch points at.
+  if (hiddenBranchIds.size === 0) return commits.map(stripRefs)
 
   return commits
     .filter((commit) => keep.has(commit.sha))
-    .map((commit) => {
-      if (hiddenRefs.size === 0) return commit
-      const refs = commit.refs.filter((ref) => !hiddenRefs.has(ref.name))
-      return refs.length === commit.refs.length ? commit : { ...commit, refs }
-    })
+    .map(stripRefs)
 }
 
 /** Visible commits reached first when walking up from a hidden commit. */
@@ -218,16 +246,89 @@ function onlyMyWorkCommits(
     })
 }
 
+/**
+ * Solo keeps only commits reachable from the soloed refs (plus HEAD, so the
+ * checked-out line never disappears), and strips every other ref label.
+ */
+function soloCommits(
+  commits: Commit[],
+  branches: Branch[],
+  tags: Tag[],
+  headSha: string | null,
+  soloRefs: string[],
+): Commit[] {
+  if (soloRefs.length === 0) return commits
+  const bySha = new Map(commits.map((commit) => [commit.sha, commit]))
+  const tips = new Set<string>()
+  const keptRefs = new Set<string>()
+
+  for (const key of soloRefs) {
+    if (key.startsWith('branch:')) {
+      const id = key.slice('branch:'.length)
+      const branch = branches.find((entry) => entry.id === id)
+      if (branch?.tipSha && bySha.has(branch.tipSha)) {
+        tips.add(branch.tipSha)
+        keptRefs.add(branchRefName(branch))
+      }
+    } else if (key.startsWith('tag:')) {
+      const name = key.slice('tag:'.length)
+      const tag = tags.find((entry) => entry.name === name)
+      if (tag?.sha && bySha.has(tag.sha)) {
+        tips.add(tag.sha)
+        keptRefs.add(`refs/tags/${name}`)
+      }
+    } else if (key.startsWith('remote:')) {
+      const remote = key.slice('remote:'.length)
+      for (const branch of branches) {
+        if (branch.kind !== 'remote' || branch.remote !== remote) continue
+        if (branch.tipSha && bySha.has(branch.tipSha)) {
+          tips.add(branch.tipSha)
+          keptRefs.add(branchRefName(branch))
+        }
+      }
+    }
+  }
+  if (tips.size === 0) return commits
+  if (headSha && bySha.has(headSha)) tips.add(headSha)
+
+  const keep = new Set<string>()
+  const stack = [...tips]
+  while (stack.length > 0) {
+    const sha = stack.pop()
+    if (!sha || keep.has(sha)) continue
+    keep.add(sha)
+    for (const parent of bySha.get(sha)?.parents ?? []) stack.push(parent)
+  }
+
+  return commits
+    .filter((commit) => keep.has(commit.sha))
+    .map((commit) => {
+      const refs = commit.refs.filter(
+        (ref) => ref.isHead || keptRefs.has(ref.name),
+      )
+      return refs.length === commit.refs.length ? commit : { ...commit, refs }
+    })
+}
+
 export function buildGraphView(
   commits: Commit[],
   branches: Branch[],
+  tags: Tag[],
   headSha: string | null,
   filters: GraphViewFilters,
 ): GraphView {
   const hidden = new Set(filters.hiddenAuthorKeys.map((key) => key.toLowerCase()))
   const onlyMine = filters.onlyMyWork && filters.myAuthorKey != null
   const hiddenBranchIds = new Set(filters.hiddenBranchIds)
-  let visible = hideBranches(commits, branches, headSha, hiddenBranchIds)
+  let visible = hideBranches(
+    commits,
+    branches,
+    headSha,
+    hiddenBranchIds,
+    new Set(filters.hiddenTagNames),
+    new Set(filters.hiddenRemoteNames),
+  )
+  visible = soloCommits(visible, branches, tags, headSha, filters.soloRefs)
 
   if (onlyMine) {
     visible = onlyMyWorkCommits(
@@ -245,7 +346,7 @@ export function buildGraphView(
   const index = headCommitIndex(visible, headSha ?? undefined)
   return {
     commits: visible,
-    layout: buildGraphLayout(visible, index),
+    layout: buildGraphLayout(visible),
     headIndex: index,
   }
 }

@@ -20,6 +20,7 @@ function makeCommit(overrides: Partial<Commit> = {}): Commit {
 function makeStash(overrides: Partial<Stash> = {}): Stash {
   return {
     id: 'stash@{0}',
+    sha: 'abc123def456',
     index: 0,
     message: 'WIP on main: checkout work',
     branch: 'main',

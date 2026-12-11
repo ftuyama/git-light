@@ -9,7 +9,11 @@
     "warning": "Bu işlem commit geçmişini yeniden yazar. Commit'leri sürükleyerek yeniden sıralayın, her satır için bir eylem seçin ve ardından rebase'i başlatın.",
     "loading": "Commit'ler yükleniyor…",
     "empty": "Rebase planınızı oluşturmak için bir temel ref girin ve commit'leri yükleyin.",
-    "start": "Rebase'i Başlat"
+    "start": "Rebase'i Başlat",
+    "cherryPickTitle": "Cherry Pick Commits",
+    "cherryPickCount": "{count} commits selected",
+    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
+    "startCherryPick": "Cherry Pick"
   },
   "actions": {
     "pick": "Pick",
@@ -24,6 +28,7 @@
     "messagePlaceholder": "Yeni commit mesajı"
   },
   "toast": {
-    "baseRequired": "Bir temel ref girin (ör. HEAD~5 veya bir dal)"
+    "baseRequired": "Bir temel ref girin (ör. HEAD~5 veya bir dal)",
+    "rootCommit": "Cannot squash a range that starts at the root commit."
   }
 }

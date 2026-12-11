@@ -1,13 +1,13 @@
 {
   "loading": "Läser in konflikt…",
-  "binary": "Binär fil — lös med ett externt sammanslagningsverktyg eller välj vår/deras version.",
-  "useOurs": "Använd vår version",
-  "useTheirs": "Använd deras version",
+  "binary": "Binärfil — lös den med ett externt merge-verktyg eller välj aktuell/inkommande.",
+  "useOurs": "Ta aktuell",
+  "useTheirs": "Ta inkommande",
   "markResolved": "Markera som löst",
   "noMarkers": "Inga konfliktmarkörer kvar. Markera filen som löst för att staga den.",
   "blockTitle": "Konflikt {index}",
-  "oursHeader": "Vår version — {label}",
-  "theirsHeader": "Deras version — {label}",
+  "oursHeader": "Aktuell — {label}",
+  "theirsHeader": "Inkommande — {label}",
   "base": "Bas (gemensam förfader)",
   "loadError": "Det gick inte att läsa in konfliktdetaljerna.",
   "panel": {

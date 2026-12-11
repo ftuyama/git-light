@@ -1,13 +1,13 @@
 {
   "loading": "충돌을 불러오는 중…",
-  "binary": "바이너리 파일입니다 — 외부 병합 도구로 해결하거나 ours/theirs를 선택하세요.",
-  "useOurs": "ours 사용",
-  "useTheirs": "theirs 사용",
+  "binary": "바이너리 파일 — 외부 병합 도구로 해결하거나 현재/들어오는을 선택하세요.",
+  "useOurs": "현재 적용",
+  "useTheirs": "들어오는 적용",
   "markResolved": "해결됨으로 표시",
   "noMarkers": "남은 충돌 마커가 없습니다. 이 파일을 해결됨으로 표시해 스테이징하세요.",
   "blockTitle": "충돌 {index}",
-  "oursHeader": "ours — {label}",
-  "theirsHeader": "theirs — {label}",
+  "oursHeader": "현재 — {label}",
+  "theirsHeader": "들어오는 — {label}",
   "base": "베이스(공통 조상)",
   "loadError": "충돌 세부 정보를 불러오지 못했습니다.",
   "panel": {

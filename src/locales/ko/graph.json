@@ -43,7 +43,12 @@
     "resetHard": "Hard",
     "copySha": "SHA 복사",
     "openOnGithub": "GitHub에서 열기",
-    "hideAuthor": "{name}의 커밋 숨기기"
+    "hideAuthor": "{name}의 커밋 숨기기",
+    "cherryPickCount": "Cherry Pick {count} Commits…",
+    "squashCount": "Squash {count} Commits…",
+    "rebaseSelection": "Rebase Selected Commits…",
+    "clearSelection": "Clear Selection",
+    "compareSelection": "Compare Selected Commits"
   },
   "branchMenu": {
     "checkout": "체크아웃",
@@ -66,7 +71,10 @@
     "unpin": "즐겨찾기에서 고정 해제",
     "createTag": "여기에 태그 만들기…",
     "deleteRemote": "리모트 브랜치 삭제",
-    "delete": "브랜치 삭제"
+    "delete": "브랜치 삭제",
+    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "solo": "Solo",
+    "stopSolo": "Stop Soloing"
   },
   "stashMenu": {
     "apply": "스태시 적용",
@@ -106,7 +114,11 @@
     "noGithubRemote": "이 리포지토리에 설정된 GitHub 리모트가 없습니다",
     "clipboardUnavailable": "클립보드를 사용할 수 없습니다",
     "copyFailed": "클립보드에 복사하지 못했습니다",
-    "copied": "{target} 복사됨"
+    "copied": "{target} 복사됨",
+    "selectionNotLoaded": "Some selected commits are not loaded.",
+    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
+    "rebaseFromHead": "The selected range must include the current branch tip.",
+    "rootCommitRange": "A range starting at the root commit cannot be rebased."
   },
   "copyTarget": {
     "branchName": "브랜치 이름",
@@ -133,7 +145,8 @@
     "merge": "{target}에 병합하는 중 파일 충돌이 발견되었습니다",
     "rebase": "리베이스하는 중 파일 충돌이 발견되었습니다",
     "cherryPick": "{target}에 체리픽하는 중 파일 충돌이 발견되었습니다",
-    "revert": "{target}에서 변경 사항을 되돌리는 중 파일 충돌이 발견되었습니다"
+    "revert": "{target}에서 변경 사항을 되돌리는 중 파일 충돌이 발견되었습니다",
+    "pending": "{target}에 해결되지 않은 충돌이 있습니다"
   },
   "viewMenu": {
     "title": "보기 옵션",
@@ -143,11 +156,22 @@
     "noAuthors": "보기에 작성자가 없습니다",
     "clearHiddenAuthors": "모든 작성자 표시",
     "resetFilters": "보기 필터 초기화",
-    "showHiddenBranches": "숨긴 브랜치 표시 ({count})"
+    "showHiddenBranches": "숨긴 브랜치 표시 ({count})",
+    "stopSoloing": "Stop Soloing ({count})",
+    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
   },
   "emptyFiltered": {
     "title": "보기 필터와 일치하는 커밋이 없습니다",
     "body": "필터가 로드된 모든 커밋을 숨기고 있습니다. 초기화하여 기록을 다시 확인하세요.",
     "reset": "필터 초기화"
-  }
+  },
+  "detachedHead": {
+    "title": "분리된 HEAD",
+    "message": "여기서 만든 커밋은 어떤 브랜치에도 속하지 않습니다.",
+    "createBranch": "여기에 브랜치 만들기"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+  },
+  "rebaseFromHere": "Rebase Current Branch onto This Commit"
 }
