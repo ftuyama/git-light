@@ -1,4 +1,4 @@
-import { computed, watch, type ComputedRef, type Ref } from 'vue'
+import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
@@ -132,6 +132,37 @@ export function useCommitGraphVirtualList(options: {
     }
   })
 
+  /**
+   * Checkout reveal waiting for the graph to settle. Scrolling right when the
+   * action finishes can land on the outgoing scroll element (the graph
+   * re-mounts while the branch switch skeleton clears), which then resets to
+   * the top; the pending request is re-applied once the new element and its
+   * rows are in place.
+   */
+  const pendingReveal = ref<{ sha: string; token: number } | null>(null)
+
+  function applyReveal(): void {
+    const request = pendingReveal.value
+    if (!request) return
+    const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
+    if (commitIndex < 0) return
+    const virtualIndex = virtualIndexForCommitIndex(commitIndex)
+    if (virtualIndex < 0) return
+    virtualizer.value.scrollToIndex(virtualIndex, { align: 'start' })
+  }
+
+  /**
+   * Apply after Vue has patched the rows and the virtualizer has picked up the
+   * new scroll element. The animation frame covers a measurement pass that
+   * lands one paint after the patch.
+   */
+  function scheduleReveal(): void {
+    void nextTick(() => {
+      applyReveal()
+      requestAnimationFrame(applyReveal)
+    })
+  }
+
   // Checkout and similar jumps anchor the commit at the top of the viewport:
   // its ancestors sit on the rows below, so "align: auto" would leave the
   // branch's own history off screen.
@@ -139,13 +170,26 @@ export function useCommitGraphVirtualList(options: {
     () => selection.revealRequest,
     (request) => {
       if (!request) return
-      const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
-      if (commitIndex < 0) return
-      const virtualIndex = virtualIndexForCommitIndex(commitIndex)
-      if (virtualIndex < 0) return
-      virtualizer.value.scrollToIndex(virtualIndex, { align: 'start' })
+      pendingReveal.value = request
+      scheduleReveal()
+      // Bounded: after this window the request must not override a later scroll.
+      setTimeout(() => {
+        if (pendingReveal.value?.token === request.token) pendingReveal.value = null
+      }, 2000)
     },
   )
+
+  // The graph is unmounted behind the branch-switch skeleton and re-mounted
+  // when it clears; re-apply on the new element instead of the outgoing one.
+  watch(scrollEl, (element) => {
+    if (element && pendingReveal.value) scheduleReveal()
+  })
+
+  // A refresh can land after the reveal request; retry once the target commit
+  // (and its virtual index) is finally in the rows.
+  watch(commitIndexBySha, () => {
+    if (pendingReveal.value) scheduleReveal()
+  })
 
   return {
     virtualizer,
