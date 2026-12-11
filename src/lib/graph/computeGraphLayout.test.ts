@@ -68,6 +68,29 @@ describe('splitForeignHeadLane', () => {
     expect(layout.maxLanes).toBe(4)
   })
 
+  it('does not reuse the lane of a branch converging on the shared parent', () => {
+    // `featuer` forked from local main (`head`), while `origin/main` is two
+    // commits ahead of it. The split segment must not land in origin/main's
+    // lane, or the branch tip would read as sitting on top of that branch.
+    const commits = [
+      makeCommit('feature', ['head'], [branchRef('featuer')]),
+      makeCommit('origin-2', ['origin-1'], [branchRef('main', 'remoteBranch')]),
+      makeCommit('origin-1', ['head']),
+      makeCommit('head', ['base'], [branchRef('main', 'localBranch', true)]),
+      makeCommit('base', []),
+    ]
+
+    const layout = splitForeignHeadLane(commits, computeGraphLayout(commits), 3)
+
+    const laneOf = (sha: string): number => layout.nodes.find((node) => node.sha === sha)!.lane
+    expect(laneOf('feature')).not.toBe(laneOf('origin-2'))
+    // `feature` runs straight in its own lane down to the shared parent.
+    expect(laneOf('feature')).toBe(2)
+    expect(layout.bands[2]).toContainEqual(
+      expect.objectContaining({ fromLane: 2, toLane: 0, kind: 'converge' }),
+    )
+  })
+
   it('leaves shared history and HEAD’s own lane unchanged', () => {
     // A remote-tracking ref behind the current branch is shared history.
     const ancestor = makeCommit('ancestor', ['base'])

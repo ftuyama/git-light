@@ -96,7 +96,7 @@ function onBlur(): void {
 
 <template>
   <span
-    class="inline-flex h-[18px] w-full max-w-full min-w-0 items-center gap-0.5 overflow-hidden rounded px-1.5 text-[11px] font-medium"
+    class="inline-flex h-[22px] w-full max-w-full min-w-0 items-center gap-0.5 overflow-hidden rounded px-1.5 text-[11px] font-medium"
     :style="chipStyle"
   >
     <label class="sr-only" :for="inputId">{{ $t('graph.branchInput.placeholder') }}</label>

@@ -305,11 +305,25 @@ export function splitForeignHeadLane(
   const movedRows = layout.nodes.flatMap((node, row) => (moved.has(node.sha) ? [row] : []))
   const firstRow = Math.min(...movedRows)
   const lastRow = Math.max(...movedRows)
+
+  // The split lane must stay clear for the segment's whole run, not just its
+  // own rows: its straight run continues down to the shared parent. Reusing a
+  // lane that another branch occupies on the way there would visually chain
+  // the moved commits into that branch (e.g. a feature tip drawn above the
+  // remote branch it forked beside).
+  let spanEnd = lastRow
+  for (const row of movedRows) {
+    for (const parent of commits[row].parents) {
+      const parentRow = rowOf.get(parent)
+      if (parentRow !== undefined && parentRow > spanEnd) spanEnd = parentRow
+    }
+  }
+
   const occupied = new Set<number>()
   layout.nodes.forEach((node, row) => {
-    if (row >= firstRow && row <= lastRow && !moved.has(node.sha)) occupied.add(node.lane)
+    if (row >= firstRow && row <= spanEnd && !moved.has(node.sha)) occupied.add(node.lane)
   })
-  for (let row = firstRow; row <= lastRow; row++) {
+  for (let row = firstRow; row <= spanEnd; row++) {
     for (const edge of layout.bands[row] ?? []) {
       occupied.add(edge.fromLane)
       occupied.add(edge.toLane)
