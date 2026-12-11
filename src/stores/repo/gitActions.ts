@@ -395,8 +395,8 @@ export const gitActions = {
     await this.runAction({ kind: 'rename-branch', target: branchName, meta: { newName } })
   },
 
-  async deleteBranch(this: GitActionsStore, branchName: string, force = false): Promise<void> {
-    await this.runAction({ kind: 'delete-branch', target: branchName, meta: { force } })
+  async deleteBranch(this: GitActionsStore, branchName: string): Promise<void> {
+    await this.runAction({ kind: 'delete-branch', target: branchName })
   },
 
   async deleteBranches(
@@ -429,10 +429,7 @@ export const gitActions = {
     if (!ok) return
 
     for (const name of targets) {
-      await this.runAction(
-        { kind: 'delete-branch', target: name, meta: { force: false } },
-        { skipConfirm: true },
-      )
+      await this.runAction({ kind: 'delete-branch', target: name }, { skipConfirm: true })
     }
   },
 
@@ -664,10 +661,7 @@ export const gitActions = {
       { skipConfirm: true },
     )
     if (!removed) return
-    await this.runAction(
-      { kind: 'delete-branch', target: branchName, meta: { force: true } },
-      { skipConfirm: true },
-    )
+    await this.runAction({ kind: 'delete-branch', target: branchName }, { skipConfirm: true })
   },
 
   async continueOperation(this: GitActionsStore): Promise<void> {

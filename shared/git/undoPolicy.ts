@@ -1,7 +1,7 @@
 import type { GitAction, GitActionKind } from './actions'
 
 /** What to snapshot before a journalable action runs. */
-export type JournalCapture = 'head' | 'index' | 'stash'
+export type JournalCapture = 'head' | 'index' | 'stash' | 'ref'
 
 const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   commit: 'head',
@@ -25,6 +25,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'checkout-commit': 'head',
   'checkout-tag': 'head',
   'create-branch': 'head',
+  'delete-branch': 'ref',
   'pop-stash': 'head',
   'apply-stash': 'head',
   stash: 'stash',
@@ -92,6 +93,8 @@ export function journalLabel(action: GitAction): string {
       return String(action.meta?.name ?? action.target ?? 'branch')
         ? `Create branch ${String(action.meta?.name ?? action.target)}`
         : 'Create branch'
+    case 'delete-branch':
+      return action.target ? `Delete branch ${action.target}` : 'Delete branch'
     case 'stash':
       return 'Stash changes'
     case 'stash-file':

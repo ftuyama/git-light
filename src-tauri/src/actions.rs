@@ -399,6 +399,8 @@ pub enum JournalCapture {
     Index,
     /// Index plus a snapshot of the working tree (stash rewrites the worktree).
     Stash,
+    /// A local branch ref whose presence the action changes (delete-branch).
+    Branch(String),
 }
 
 #[derive(Debug, Clone)]
@@ -411,6 +413,9 @@ pub struct Checkpoint {
     pub worktree_tree_sha: Option<String>,
     /// Tree of the untracked files a stash stored in its third parent.
     pub untracked_tree_sha: Option<String>,
+    /// Branch ref and its SHA at capture time. `None` SHA means the branch did
+    /// not exist, so the checkpoint restores its absence.
+    pub branch_ref: Option<(String, Option<String>)>,
     pub capture: JournalCapture,
 }
 
@@ -490,6 +495,18 @@ impl Journal {
         } else {
             None
         };
+        let branch_ref = match capture {
+            JournalCapture::Branch(name) => {
+                let ref_name = format!("refs/heads/{name}");
+                let (ok, out) = probe(cwd, &["rev-parse", "--verify", ref_name.as_str()]).await;
+                let sha = out.trim();
+                Some((
+                    name.clone(),
+                    (ok && !sha.is_empty()).then(|| sha.to_string()),
+                ))
+            }
+            _ => None,
+        };
         Ok(Checkpoint {
             head_sha,
             branch: {
@@ -504,6 +521,7 @@ impl Journal {
             reset_mode: None,
             worktree_tree_sha,
             untracked_tree_sha: None,
+            branch_ref,
             capture: capture.clone(),
         })
     }
@@ -667,6 +685,7 @@ async fn checkpoint_from_stash(cwd: &Path) -> Result<Checkpoint, GitError> {
         reset_mode: None,
         worktree_tree_sha: tree_of_rev(cwd, &sha).await,
         untracked_tree_sha: tree_of_rev(cwd, &format!("{sha}^3")).await,
+        branch_ref: None,
         capture: JournalCapture::Stash,
     })
 }
@@ -681,6 +700,34 @@ async fn current_head(cwd: &Path) -> Result<String, GitError> {
 
 async fn restore(cwd: &Path, entry: &Checkpoint) -> Result<(), GitError> {
     let opts = RunOptions::default();
+    // A branch checkpoint only moves that ref: recreating it on undo, or
+    // removing it again on redo. HEAD and the index are untouched.
+    if let Some((name, sha)) = &entry.branch_ref {
+        let ref_name = format!("refs/heads/{name}");
+        match sha {
+            Some(sha) => {
+                run_git(
+                    cwd,
+                    vec!["update-ref".into(), ref_name, sha.clone()],
+                    opts,
+                    None,
+                    None,
+                )
+                .await?;
+            }
+            None => {
+                run_git(
+                    cwd,
+                    vec!["update-ref".into(), "-d".into(), ref_name],
+                    opts,
+                    None,
+                    None,
+                )
+                .await?;
+            }
+        }
+        return Ok(());
+    }
     if entry.capture == JournalCapture::Stash {
         return restore_stash(cwd, entry).await;
     }
@@ -887,8 +934,9 @@ pub fn is_undo_redo_safe(state: &RepoState) -> bool {
 }
 
 /// Mirrors `journalCaptureFor` in `shared/git/undoPolicy.ts`.
-pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
+pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCapture> {
     match kind {
+        "delete-branch" => target.map(|name| JournalCapture::Branch(name.to_string())),
         "commit"
         | "amend"
         | "commit-and-push"
@@ -927,8 +975,8 @@ pub fn journal_capture_for(kind: &str) -> Option<JournalCapture> {
     }
 }
 
-pub fn is_journalable_action(kind: &str) -> bool {
-    journal_capture_for(kind).is_some()
+pub fn is_journalable_action(kind: &str, target: Option<&str>) -> bool {
+    journal_capture_for(kind, target).is_some()
 }
 
 /// Mirrors `journalLabel` in `shared/git/undoPolicy.ts`.
@@ -979,6 +1027,10 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
                 format!("Create branch {name}")
             }
         }
+        "delete-branch" => match target {
+            Some(t) if !t.is_empty() => format!("Delete branch {t}"),
+            _ => "Delete branch".to_string(),
+        },
         "stash" => "Stash changes".to_string(),
         "stash-file" => match target {
             Some(t) if !t.is_empty() => format!("Stash {t}"),
@@ -1444,7 +1496,7 @@ pub async fn execute_action(
     let capture_kind = if squash_merge || derives_from_stash {
         None
     } else {
-        journal_capture_for(kind)
+        journal_capture_for(kind, target)
     };
     let stash_count_before = if derives_from_stash {
         Some(stash_reflog_count(cwd).await)
@@ -1481,7 +1533,7 @@ pub async fn execute_action(
     .await;
     ops.lock().await.unregister(operation_id);
     let commands = command_log.into_inner().unwrap_or_default();
-    let journalizable = is_journalable_action(kind);
+    let journalizable = is_journalable_action(kind, target);
     let undo_label = || {
         // A batch action has no `target`; label it by its path count.
         let batch = meta
@@ -2425,8 +2477,9 @@ async fn route_action(
         }
         "delete-branch" => {
             let t = checked_target(target, "branch")?;
-            let flag = if meta_bool(meta, "force") { "-D" } else { "-d" };
-            run(vec![s_arg("branch"), s_arg(flag), s_arg(t)]).await?;
+            // GitKraken-style: deleting a branch never blocks on merge state.
+            // The journal captures the ref so Undo can recreate it.
+            run(vec![s_arg("branch"), s_arg("-D"), s_arg(t)]).await?;
             Ok(format!("Deleted branch {t}"))
         }
         "delete-remote-branch" => {
@@ -2950,12 +3003,23 @@ mod tests {
 
     #[test]
     fn capture_table_matches_shared_policy() {
-        assert_eq!(journal_capture_for("stage"), Some(JournalCapture::Index));
-        assert_eq!(journal_capture_for("merge"), Some(JournalCapture::Head));
-        assert_eq!(journal_capture_for("push"), None);
-        assert_eq!(journal_capture_for("refresh"), None);
-        assert!(is_journalable_action("commit"));
-        assert!(!is_journalable_action("push"));
+        assert_eq!(
+            journal_capture_for("stage", None),
+            Some(JournalCapture::Index)
+        );
+        assert_eq!(
+            journal_capture_for("merge", Some("main")),
+            Some(JournalCapture::Head)
+        );
+        assert_eq!(
+            journal_capture_for("delete-branch", Some("feat")),
+            Some(JournalCapture::Branch("feat".to_string()))
+        );
+        assert_eq!(journal_capture_for("delete-branch", None), None);
+        assert_eq!(journal_capture_for("push", None), None);
+        assert_eq!(journal_capture_for("refresh", None), None);
+        assert!(is_journalable_action("commit", None));
+        assert!(!is_journalable_action("push", None));
     }
 
     #[test]
@@ -3199,6 +3263,52 @@ mod tests {
         assert!(env.ok, "{}", env.message);
         let env = h.exec("delete-tag", Some("v1"), &null_meta()).await;
         assert!(env.ok, "{}", env.message);
+    }
+
+    #[tokio::test]
+    async fn deletes_unmerged_branch_and_undo_restores_it() {
+        let h = Harness::new().await;
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "feat" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let env = h.exec("checkout", Some("feat"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(h.cwd.join("feat.txt"), "work\n").unwrap();
+        let env = h.exec("stage", Some("feat.txt"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let env = h
+            .exec(
+                "commit",
+                None,
+                &serde_json::json!({ "message": "feat work" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let feat_sha = h.head().await;
+        let env = h.exec("checkout", Some("main"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+
+        // `feat` is not merged into main, but deletion must still succeed.
+        let env = h.exec("delete-branch", Some("feat"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (exists, _) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(!exists);
+
+        let env = h.exec("undo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (ok, out) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(ok);
+        assert_eq!(out.trim(), feat_sha);
+
+        let env = h.exec("redo", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (exists, _) = probe(&h.cwd, &["rev-parse", "--verify", "refs/heads/feat"]).await;
+        assert!(!exists);
     }
 
     #[tokio::test]
