@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Etiket Adını Kopyala"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "dal adı",
     "commitSha": "commit SHA'sı",
-    "link": "bağlantı"
+    "link": "bağlantı",
+    "tagName": "etiket adı"
   },
   "timeMarkers": {
     "hour1": "1 saat önce",

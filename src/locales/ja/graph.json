@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "タグ名をコピー"
   },
   "branchMenu": {
     "checkout": "チェックアウト",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "ブランチ名",
     "commitSha": "コミット SHA",
-    "link": "リンク"
+    "link": "リンク",
+    "tagName": "タグ名"
   },
   "timeMarkers": {
     "hour1": "1時間前",

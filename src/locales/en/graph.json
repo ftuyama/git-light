@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Copy Tag Name"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "branch name",
     "commitSha": "commit SHA",
-    "link": "link"
+    "link": "link",
+    "tagName": "tag name"
   },
   "timeMarkers": {
     "hour1": "1 hour ago",

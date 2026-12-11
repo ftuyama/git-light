@@ -60,6 +60,10 @@
     "hint": "Shift+klik na innym commicie, aby porównać",
     "exit": "Wyjdź z trybu porównywania"
   },
+  "multiSelect": {
+    "count": "Wybrano {count} commitów",
+    "title": "Wyświetlanie różnic {count} commitów"
+  },
   "fileHistory": {
     "title": "Historia pliku"
   },

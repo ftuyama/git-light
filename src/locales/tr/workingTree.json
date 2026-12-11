@@ -60,6 +60,10 @@
     "hint": "Karşılaştırmak için başka bir commit'e Shift+tıkla",
     "exit": "Karşılaştırma modundan çık"
   },
+  "multiSelect": {
+    "count": "{count} commit seçildi",
+    "title": "{count} commitin farkı görüntüleniyor"
+  },
   "fileHistory": {
     "title": "Dosya Geçmişi"
   },

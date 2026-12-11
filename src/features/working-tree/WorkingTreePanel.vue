@@ -9,7 +9,9 @@ import { useProcessingLock } from '@/composables/useProcessingLock'
 import FileList from './FileList.vue'
 import CommitDetailHeader from './CommitDetailHeader.vue'
 import CompareDetailHeader from './CompareDetailHeader.vue'
+import MultiCommitDetailHeader from './MultiCommitDetailHeader.vue'
 import FileListViewToggle from './FileListViewToggle.vue'
+import { multiCommitRange } from '@/lib/graph/multiCommitRange'
 import { useRepositoryStore } from '@/stores/repository'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import { useSelectionStore } from '@/stores/selection'
@@ -23,13 +25,24 @@ const diffStore = useRepoDiffStore()
 const selection = useSelectionStore()
 const ui = useUiStore()
 const { t } = useI18n()
-const { selectedSha, selectedStash, compareRange, isCompareMode } = storeToRefs(selection)
+const { selectedSha, selectedShas, selectedStash, compareRange, isCompareMode } =
+  storeToRefs(selection)
 const { workingTreeChangesSize } = storeToRefs(ui)
 
 const unstaged = computed(() => repo.unstagedFiles)
 const staged = computed(() => repo.stagedFiles)
 const conflicts = computed(() => repo.conflictedFiles)
-const viewingCommit = computed(() => Boolean(selectedSha.value) && !isCompareMode.value)
+const selectedCommits = computed(() => {
+  const shas = new Set(selectedShas.value)
+  if (shas.size < 2) return []
+  // Graph order is newest first, matching the sidebar's commit cards.
+  return repo.commits.filter((commit) => shas.has(commit.sha))
+})
+const multiRange = computed(() => multiCommitRange(selectedCommits.value))
+const viewingMultiple = computed(() => !isCompareMode.value && multiRange.value != null)
+const viewingCommit = computed(
+  () => Boolean(selectedSha.value) && !isCompareMode.value && !viewingMultiple.value,
+)
 const viewingCompare = computed(() => isCompareMode.value && compareRange.value != null)
 const viewingStash = computed(
   () => selectedStash.value != null && !selectedSha.value && !isCompareMode.value,
@@ -116,13 +129,18 @@ function exitStash(): void {
 }
 
 watch(
-  selectedSha,
-  (sha) => {
+  [selectedShas, selectedSha, compareRange],
+  () => {
     if (isCompareMode.value && compareRange.value) {
       void diffStore.loadCompareFiles(compareRange.value.fromSha, compareRange.value.toSha)
       return
     }
-    if (sha) void diffStore.loadCommitFiles(sha)
+    const range = multiRange.value
+    if (range) {
+      void diffStore.loadMultiCommitFiles(range.fromSha, range.toSha)
+      return
+    }
+    if (selectedSha.value) void diffStore.loadCommitFiles(selectedSha.value)
     else if (selectedStash.value == null) diffStore.clearCommitFiles()
   },
   { immediate: true },
@@ -131,10 +149,6 @@ watch(
 watch(selectedStash, (id) => {
   if (id) void diffStore.loadCommitFiles(id)
   else if (selectedSha.value == null) diffStore.clearCommitFiles()
-})
-
-watch(compareRange, (range) => {
-  if (range) void diffStore.loadCompareFiles(range.fromSha, range.toSha)
 })
 
 // Rows move between panes after stage/unstage, so drop keys that no longer exist.
@@ -181,6 +195,44 @@ watch(
         <FileList
           v-else-if="compareFiles.length"
           :key="`${compareRange.fromSha}-${compareRange.toSha}`"
+          :files="compareFiles"
+          readonly
+        />
+        <div
+          v-else
+          class="flex flex-1 items-center justify-center px-4 text-center text-xs text-[var(--color-fg-subtle)]"
+        >
+          {{ compareEmptyMessage }}
+        </div>
+      </div>
+    </template>
+
+    <template v-else-if="viewingMultiple && multiRange">
+      <MultiCommitDetailHeader :commits="selectedCommits" :files="compareFiles" />
+
+      <div class="flex min-h-0 flex-1 flex-col">
+        <header
+          class="flex h-9 shrink-0 items-center gap-2 px-3 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase"
+        >
+          <span class="flex-1">{{ $t('workingTree.headers.files') }}</span>
+          <span
+            v-if="compareFiles.length"
+            class="shrink-0 font-mono text-[10px] font-medium normal-case tracking-normal text-[var(--color-fg-muted)]"
+          >
+            {{ $t('common.count.files', { count: compareFileStats.count }) }}
+          </span>
+          <FileListViewToggle with-labels />
+        </header>
+
+        <div
+          v-if="diffStore.compareFilesLoading"
+          class="flex flex-1 items-center justify-center text-xs text-[var(--color-fg-subtle)]"
+        >
+          <Loader2 :size="16" class="me-2 animate-spin" /> {{ $t('workingTree.state.loadingFiles') }}
+        </div>
+        <FileList
+          v-else-if="compareFiles.length"
+          :key="`multi-${multiRange.fromSha}-${multiRange.toSha}`"
           :files="compareFiles"
           readonly
         />

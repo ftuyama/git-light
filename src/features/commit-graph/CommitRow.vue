@@ -143,6 +143,13 @@ const hasBranchRef = computed(() =>
   props.commit.refs.some((r) => r.type === 'localBranch' || r.type === 'remoteBranch'),
 )
 
+const tagNames = computed(() =>
+  props.commit.refs
+    .filter((r) => r.type === 'tag')
+    .map(refDisplayLabel)
+    .sort((a, b) => a.localeCompare(b)),
+)
+
 const isHovered = computed(() => hoveredSha.value === props.commit.sha)
 
 const commitIndex = computed(() => props.commitIndex)
@@ -155,9 +162,8 @@ const isCreatingBranchHere = computed(() => {
 
 const previewBranch = computed(() => {
   if (isCreatingBranchHere.value) return null
-  // A commit that already shows a branch chip keeps that chip on hover. A tag
-  // chip can coexist with the ghost branch that contains the tagged commit.
-  if (!isHovered.value || hasBranchRef.value) return null
+  // A commit that already shows a branch or tag chip keeps that chip on hover.
+  if (!isHovered.value || hasBranchRef.value || tagNames.value.length > 0) return null
   const index = commitIndex.value
   if (index < 0) return null
   return findLaneBranchPreview(
@@ -424,6 +430,24 @@ const menu = computed<MenuItem[]>(() => {
 
   items.push(
     { label: t('graph.commitMenu.copySha'), icon: Copy, shortcut: '⌘C', onSelect: copySha },
+    ...(tagNames.value.length > 0
+      ? [
+          tagNames.value.length === 1
+            ? {
+                label: t('graph.commitMenu.copyTagName'),
+                icon: TagIcon,
+                onSelect: () => copyTagName(tagNames.value[0]!),
+              }
+            : {
+                label: t('graph.commitMenu.copyTagName'),
+                icon: TagIcon,
+                children: tagNames.value.map((name) => ({
+                  label: name,
+                  onSelect: () => copyTagName(name),
+                })),
+              },
+        ]
+      : []),
     { label: t('graph.commitMenu.openOnGithub'), icon: ExternalLink, onSelect: openOnGithub },
     { separator: true },
     {
@@ -504,6 +528,11 @@ function copySha(): void {
 function copyBranchName(fullName: string): void {
   void navigator.clipboard?.writeText(fullName)
   toast.push(t('graph.toast.copied', { target: t('graph.copyTarget.branchName') }), 'info')
+}
+
+function copyTagName(name: string): void {
+  void navigator.clipboard?.writeText(name)
+  toast.push(t('graph.toast.copied', { target: t('graph.copyTarget.tagName') }), 'info')
 }
 
 function deleteMenuBranch(entry: { branch: Branch; fullName: string }): void {

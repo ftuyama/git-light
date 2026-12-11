@@ -60,6 +60,10 @@
     "hint": "Shift+klik commit lain untuk membandingkan",
     "exit": "Keluar dari mode banding"
   },
+  "multiSelect": {
+    "count": "{count} commit dipilih",
+    "title": "Melihat diff dari {count} commit"
+  },
   "fileHistory": {
     "title": "Riwayat File"
   },

@@ -60,6 +60,10 @@
     "hint": "Skift-klicka på en annan commit för att jämföra",
     "exit": "Avsluta jämförelseläge"
   },
+  "multiSelect": {
+    "count": "{count} commits valda",
+    "title": "Visar diff för {count} commits"
+  },
   "fileHistory": {
     "title": "Filhistorik"
   },

@@ -60,6 +60,10 @@
     "hint": "Shift+클릭으로 다른 커밋을 비교하세요",
     "exit": "비교 모드 종료"
   },
+  "multiSelect": {
+    "count": "{count}개의 커밋 선택됨",
+    "title": "{count}개 커밋의 차이를 보는 중"
+  },
   "fileHistory": {
     "title": "파일 기록"
   },

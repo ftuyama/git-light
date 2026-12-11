@@ -60,6 +60,10 @@
     "hint": "Porovnání spustíte Shift+kliknutím na jiný commit",
     "exit": "Ukončit režim porovnání"
   },
+  "multiSelect": {
+    "count": "Vybráno {count} commitů",
+    "title": "Zobrazení diffu {count} commitů"
+  },
   "fileHistory": {
     "title": "Historie souboru"
   },

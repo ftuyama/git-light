@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Kopírovat název štítku"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "název větve",
     "commitSha": "SHA commitu",
-    "link": "odkaz"
+    "link": "odkaz",
+    "tagName": "název štítku"
   },
   "timeMarkers": {
     "hour1": "před hodinou",

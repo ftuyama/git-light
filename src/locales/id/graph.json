@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Salin Nama Tag"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "nama branch",
     "commitSha": "SHA commit",
-    "link": "tautan"
+    "link": "tautan",
+    "tagName": "nama tag"
   },
   "timeMarkers": {
     "hour1": "1 jam lalu",

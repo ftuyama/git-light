@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Kopiera taggnamn"
   },
   "branchMenu": {
     "checkout": "Checka ut",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "grennamn",
     "commitSha": "commit-SHA",
-    "link": "länk"
+    "link": "länk",
+    "tagName": "taggnamn"
   },
   "timeMarkers": {
     "hour1": "för 1 timme sedan",

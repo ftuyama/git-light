@@ -38,6 +38,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     commitFilesLoading: false,
     compareFiles: [] as WorkingTreeFile[],
     compareFilesLoading: false,
+    /** Range behind a multi-commit selection's file list; null for a single commit/compare. */
+    multiCommitRange: null as { fromSha: string; toSha: string } | null,
     diff: null as DiffResult | null,
     diffLoading: false,
     blame: null as BlameResult | null,
@@ -185,6 +187,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.diff = null
       this.blame = null
       this.compareFiles = []
+      this.multiCommitRange = null
       try {
         const files = await gitService.getCommitFiles(sha)
         if (seq !== listSeq) return
@@ -200,8 +203,25 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     async loadCompareFiles(fromSha: string, toSha: string): Promise<void> {
+      await this.loadRangeFiles(fromSha, toSha, false)
+    },
+
+    /**
+     * Aggregate file list for several selected commits, applied to the range
+     * from the oldest selected commit's parent to the newest.
+     */
+    async loadMultiCommitFiles(fromSha: string, toSha: string): Promise<void> {
+      await this.loadRangeFiles(fromSha, toSha, true)
+    },
+
+    async loadRangeFiles(
+      fromSha: string,
+      toSha: string,
+      multiCommit: boolean,
+    ): Promise<void> {
       const seq = ++listSeq
       viewSeq += 1
+      this.multiCommitRange = multiCommit ? { fromSha, toSha } : null
       this.compareFilesLoading = true
       this.commitFilesLoading = false
       this.commitFiles = []
@@ -228,6 +248,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     clearCommitFiles(): void {
       this.commitFiles = []
       this.compareFiles = []
+      this.multiCommitRange = null
       this.commitFilesLoading = false
       this.compareFilesLoading = false
       this.selectedFilePath = null
@@ -250,6 +271,10 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       const stashRef = selection.selectedStash
       const listedInCommit = this.commitFiles.some((f) => f.path === path)
 
+      const multi = this.multiCommitRange
+      if (multi && this.compareFiles.some((f) => f.path === path)) {
+        return { source: 'range', sha: multi.fromSha, toSha: multi.toSha }
+      }
       if (compare && this.compareFiles.some((f) => f.path === path)) {
         return { source: 'range', sha: compare.fromSha, toSha: compare.toSha }
       }
@@ -428,6 +453,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.panelMode = 'diff'
       this.commitFiles = []
       this.compareFiles = []
+      this.multiCommitRange = null
       this.commitFilesLoading = false
       this.compareFilesLoading = false
       this.diff = null

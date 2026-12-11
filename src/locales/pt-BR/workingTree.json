@@ -60,6 +60,10 @@
     "hint": "Shift+clique em outro commit para comparar",
     "exit": "Sair do modo de comparação"
   },
+  "multiSelect": {
+    "count": "{count} commits selecionados",
+    "title": "Exibindo diff de {count} commits"
+  },
   "fileHistory": {
     "title": "Histórico do arquivo"
   },

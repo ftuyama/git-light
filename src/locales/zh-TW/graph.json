@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "複製標籤名稱"
   },
   "branchMenu": {
     "checkout": "簽出",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "分支名稱",
     "commitSha": "提交 SHA",
-    "link": "連結"
+    "link": "連結",
+    "tagName": "標籤名稱"
   },
   "timeMarkers": {
     "hour1": "1 小時前",

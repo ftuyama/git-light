@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "태그 이름 복사"
   },
   "branchMenu": {
     "checkout": "체크아웃",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "브랜치 이름",
     "commitSha": "커밋 SHA",
-    "link": "링크"
+    "link": "링크",
+    "tagName": "태그 이름"
   },
   "timeMarkers": {
     "hour1": "1시간 전",

@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Sao chép tên thẻ"
   },
   "branchMenu": {
     "checkout": "Checkout",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "tên nhánh",
     "commitSha": "SHA commit",
-    "link": "liên kết"
+    "link": "liên kết",
+    "tagName": "tên thẻ"
   },
   "timeMarkers": {
     "hour1": "1 giờ trước",

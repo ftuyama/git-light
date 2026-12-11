@@ -167,7 +167,9 @@ function onResized(payload: SplitpanesResizedPayload): void {
  * keeps arrow keys for the graph; its lists are navigated while focused.
  */
 function navigableFiles(): WorkingTreeFile[] {
-  if (selection.compareRange) return sortFilesForDisplay(diffStore.compareFiles)
+  if (selection.compareRange || diffStore.multiCommitRange) {
+    return sortFilesForDisplay(diffStore.compareFiles)
+  }
   if (selection.selectedSha || selection.selectedStash) {
     return sortFilesForDisplay(diffStore.commitFiles)
   }

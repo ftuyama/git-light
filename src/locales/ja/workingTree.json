@@ -60,6 +60,10 @@
     "hint": "Shift キーを押しながら別のコミットをクリックすると比較できます",
     "exit": "比較モードを終了"
   },
+  "multiSelect": {
+    "count": "{count} 件のコミットを選択中",
+    "title": "{count} 件のコミットの差分を表示中"
+  },
   "fileHistory": {
     "title": "ファイル履歴"
   },

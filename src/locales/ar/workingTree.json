@@ -60,6 +60,10 @@
     "hint": "Shift+النقر على التزام آخر للمقارنة",
     "exit": "الخروج من وضع المقارنة"
   },
+  "multiSelect": {
+    "count": "تم تحديد {count} commits",
+    "title": "عرض فرق {count} commits"
+  },
   "fileHistory": {
     "title": "سجل الملف"
   },

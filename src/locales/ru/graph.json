@@ -48,7 +48,8 @@
     "squashCount": "Squash {count} Commits…",
     "rebaseSelection": "Rebase Selected Commits…",
     "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits"
+    "compareSelection": "Compare Selected Commits",
+    "copyTagName": "Копировать имя тега"
   },
   "branchMenu": {
     "checkout": "Переключиться",
@@ -123,7 +124,8 @@
   "copyTarget": {
     "branchName": "имя ветки",
     "commitSha": "SHA коммита",
-    "link": "ссылка"
+    "link": "ссылка",
+    "tagName": "имя тега"
   },
   "timeMarkers": {
     "hour1": "1 час назад",

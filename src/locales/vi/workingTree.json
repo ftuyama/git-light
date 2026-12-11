@@ -60,6 +60,10 @@
     "hint": "Shift+nhấp vào commit khác để so sánh",
     "exit": "Thoát chế độ so sánh"
   },
+  "multiSelect": {
+    "count": "Đã chọn {count} commit",
+    "title": "Đang xem diff của {count} commit"
+  },
   "fileHistory": {
     "title": "Lịch sử tệp"
   },

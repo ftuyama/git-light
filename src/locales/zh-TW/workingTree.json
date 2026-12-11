@@ -60,6 +60,10 @@
     "hint": "按住 Shift 點選另一個提交以進行比較",
     "exit": "結束比較模式"
   },
+  "multiSelect": {
+    "count": "已選擇 {count} 個提交",
+    "title": "正在檢視 {count} 個提交的差異"
+  },
   "fileHistory": {
     "title": "檔案歷史"
   },
