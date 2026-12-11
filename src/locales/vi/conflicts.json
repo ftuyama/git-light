@@ -1,13 +1,13 @@
 {
   "loading": "Đang tải xung đột…",
-  "binary": "Tệp nhị phân — hãy giải quyết bằng công cụ merge bên ngoài hoặc chọn ours/theirs.",
-  "useOurs": "Dùng Ours",
-  "useTheirs": "Dùng Theirs",
+  "binary": "Tệp nhị phân — hãy giải quyết bằng công cụ hợp nhất bên ngoài hoặc chọn hiện tại/đến.",
+  "useOurs": "Lấy hiện tại",
+  "useTheirs": "Lấy đến",
   "markResolved": "Đánh dấu đã giải quyết",
   "noMarkers": "Không còn dấu xung đột nào. Đánh dấu tệp này là đã giải quyết để stage nó.",
   "blockTitle": "Xung đột {index}",
-  "oursHeader": "Ours — {label}",
-  "theirsHeader": "Theirs — {label}",
+  "oursHeader": "Hiện tại — {label}",
+  "theirsHeader": "Đến — {label}",
   "base": "Base (tổ tiên chung)",
   "loadError": "Không thể tải chi tiết xung đột.",
   "panel": {

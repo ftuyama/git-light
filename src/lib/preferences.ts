@@ -241,6 +241,28 @@ export function sanitizeHiddenBranchesByRepo(value: unknown): HiddenBranchesRepo
     .map(([path, ids]) => ({ path, branchIds: [...ids] }))
 }
 
+export function sanitizeHiddenStashesByRepo(value: unknown): HiddenStashesRepo[] {
+  if (!Array.isArray(value)) return []
+  const byPath = new Map<string, Set<string>>()
+  for (const entry of value) {
+    if (entry == null || typeof entry !== 'object') continue
+    const path = typeof (entry as HiddenStashesRepo).path === 'string'
+      ? (entry as HiddenStashesRepo).path
+      : ''
+    if (!path) continue
+    const shas = (entry as HiddenStashesRepo).shas
+    if (!Array.isArray(shas)) continue
+    const list = byPath.get(path) ?? new Set<string>()
+    for (const sha of shas) {
+      if (typeof sha === 'string' && sha.trim()) list.add(sha.trim())
+    }
+    byPath.set(path, list)
+  }
+  return [...byPath.entries()]
+    .filter(([, shas]) => shas.size > 0)
+    .map(([path, shas]) => ({ path, shas: [...shas] }))
+}
+
 export const AUTO_FETCH_INTERVAL_OPTIONS = [0, 60, 300, 600, 1800, 3600, 7200] as const
 
 export const DEFAULT_AUTO_FETCH_INTERVAL_SEC = 300
@@ -334,6 +356,12 @@ export interface HiddenBranchesRepo {
   branchIds: string[]
 }
 
+/** Stash commit SHAs hidden from the graph for one repository. */
+export interface HiddenStashesRepo {
+  path: string
+  shas: string[]
+}
+
 export interface UserPreferences {
   leftSize: number
   rightSize: number
@@ -352,6 +380,8 @@ export interface UserPreferences {
   hiddenAuthors: HiddenAuthor[]
   /** Branches hidden from the graph, stored per repository path. */
   hiddenBranchesByRepo: HiddenBranchesRepo[]
+  /** Stashes hidden from the graph, stored per repository path. */
+  hiddenStashesByRepo: HiddenStashesRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -465,6 +495,7 @@ export function defaultPreferences(): UserPreferences {
     graphOnlyMyWork: false,
     hiddenAuthors: [],
     hiddenBranchesByRepo: [],
+    hiddenStashesByRepo: [],
     commitGraphLimit: DEFAULT_COMMIT_GRAPH_LIMIT,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -517,6 +548,7 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     graphOnlyMyWork: saved.graphOnlyMyWork ?? defaults.graphOnlyMyWork,
     hiddenAuthors: sanitizeHiddenAuthors(saved.hiddenAuthors),
     hiddenBranchesByRepo: sanitizeHiddenBranchesByRepo(saved.hiddenBranchesByRepo),
+    hiddenStashesByRepo: sanitizeHiddenStashesByRepo(saved.hiddenStashesByRepo),
     commitGraphLimit: clampCommitGraphLimit(saved.commitGraphLimit ?? defaults.commitGraphLimit),
     showTimeMarkers: saved.showTimeMarkers ?? defaults.showTimeMarkers,
     showMergeIndicators: saved.showMergeIndicators ?? defaults.showMergeIndicators,

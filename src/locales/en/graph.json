@@ -133,7 +133,8 @@
     "merge": "A file conflict was found when attempting to merge into {target}",
     "rebase": "A file conflict was found while rebasing",
     "cherryPick": "A file conflict was found when attempting to cherry-pick onto {target}",
-    "revert": "A file conflict was found when attempting to revert changes on {target}"
+    "revert": "A file conflict was found when attempting to revert changes on {target}",
+    "pending": "Unresolved conflicts in {target}"
   },
   "viewMenu": {
     "title": "View options",
@@ -149,5 +150,10 @@
     "title": "No commits match the view filters",
     "body": "Your filters hide every loaded commit. Reset them to see the history again.",
     "reset": "Reset view filters"
+  },
+  "detachedHead": {
+    "title": "Detached HEAD",
+    "message": "Commits made here are not attached to any branch.",
+    "createBranch": "Create branch here"
   }
 }

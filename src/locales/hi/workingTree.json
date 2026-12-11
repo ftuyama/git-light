@@ -17,7 +17,8 @@
     "unstage": "अनस्टेज करें",
     "discard": "त्यागें",
     "clearSelection": "चयन साफ़ करें",
-    "selectedCount": "{count} चुने गए"
+    "selectedCount": "{count} चुने गए",
+    "stashSelected": "स्टैश"
   },
   "state": {
     "loadingFiles": "फ़ाइलें लोड हो रही हैं…",
@@ -68,8 +69,8 @@
     "pathCopied": "पथ क्लिपबोर्ड पर कॉपी हो गया",
     "viewDiff": "diff देखें",
     "restoreVersion": "इस संस्करण से फ़ाइल बहाल करें",
-    "useOurs": "हमारा इस्तेमाल करें",
-    "useTheirs": "उनका इस्तेमाल करें",
+    "useOurs": "वर्तमान लें",
+    "useTheirs": "आने वाला लें",
     "markResolved": "हल किया गया चिह्नित करें",
     "resolveConflict": "कॉन्फ़्लिक्ट हल करें",
     "stage": "परिवर्तन स्टेज करें",
@@ -85,7 +86,8 @@
     "createPatch": "पैच बनाएँ…",
     "deleteFile": "फ़ाइल हटाएँ",
     "stageFile": "फ़ाइल स्टेज करें",
-    "unstageFile": "फ़ाइल अनस्टेज करें"
+    "unstageFile": "फ़ाइल अनस्टेज करें",
+    "applyStashedFile": "स्टैश से फ़ाइल लागू करें"
   },
   "view": {
     "aria": "फ़ाइल सूची दृश्य",

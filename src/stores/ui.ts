@@ -34,6 +34,7 @@ import {
   type FileListView,
   type HiddenAuthor,
   type HiddenBranchesRepo,
+  type HiddenStashesRepo,
   type PullDefault,
   type RepoTabPref,
   type SectionKey,
@@ -89,6 +90,7 @@ function snapshot(state: {
   graphOnlyMyWork: boolean
   hiddenAuthors: HiddenAuthor[]
   hiddenBranchesByRepo: HiddenBranchesRepo[]
+  hiddenStashesByRepo: HiddenStashesRepo[]
   commitGraphLimit: number
   showTimeMarkers: boolean
   showMergeIndicators: boolean
@@ -132,6 +134,7 @@ function snapshot(state: {
     graphOnlyMyWork: state.graphOnlyMyWork,
     hiddenAuthors: state.hiddenAuthors,
     hiddenBranchesByRepo: state.hiddenBranchesByRepo,
+    hiddenStashesByRepo: state.hiddenStashesByRepo,
     commitGraphLimit: state.commitGraphLimit,
     showTimeMarkers: state.showTimeMarkers,
     showMergeIndicators: state.showMergeIndicators,
@@ -169,6 +172,8 @@ export const useUiStore = defineStore('ui', {
     workingTreeChangesSize: defaultPreferences().workingTreeChangesSize,
     leftCollapsed: false,
     rightCollapsed: false,
+    /** Right panel closed by a double-clicked commit; shows no collapse rail. */
+    rightHidden: false,
     sections: { ...DEFAULT_SECTIONS } as Record<string, boolean>,
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS } as Record<string, boolean>,
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS } as Record<string, boolean>,
@@ -178,6 +183,7 @@ export const useUiStore = defineStore('ui', {
     graphOnlyMyWork: false,
     hiddenAuthors: [] as HiddenAuthor[],
     hiddenBranchesByRepo: [] as HiddenBranchesRepo[],
+    hiddenStashesByRepo: [] as HiddenStashesRepo[],
     commitGraphLimit: defaultPreferences().commitGraphLimit,
     showTimeMarkers: true,
     showMergeIndicators: true,
@@ -265,6 +271,7 @@ export const useUiStore = defineStore('ui', {
       this.workingTreeChangesSize = saved.workingTreeChangesSize
       this.leftCollapsed = saved.leftCollapsed
       this.rightCollapsed = saved.rightCollapsed
+      this.rightHidden = false
       this.sections = { ...saved.sections }
       this.visibleSections = { ...saved.visibleSections }
       this.statusBarItems = { ...saved.statusBarItems }
@@ -276,6 +283,10 @@ export const useUiStore = defineStore('ui', {
       this.hiddenBranchesByRepo = saved.hiddenBranchesByRepo.map((entry) => ({
         path: entry.path,
         branchIds: [...entry.branchIds],
+      }))
+      this.hiddenStashesByRepo = saved.hiddenStashesByRepo.map((entry) => ({
+        path: entry.path,
+        shas: [...entry.shas],
       }))
       this.commitGraphLimit = saved.commitGraphLimit
       this.showTimeMarkers = saved.showTimeMarkers
@@ -335,6 +346,7 @@ export const useUiStore = defineStore('ui', {
           graphOnlyMyWork: this.graphOnlyMyWork,
           hiddenAuthors: this.hiddenAuthors,
           hiddenBranchesByRepo: this.hiddenBranchesByRepo,
+          hiddenStashesByRepo: this.hiddenStashesByRepo,
           commitGraphLimit: this.clampedCommitGraphLimit,
           showTimeMarkers: this.showTimeMarkers,
           showMergeIndicators: this.showMergeIndicators,
@@ -405,7 +417,20 @@ export const useUiStore = defineStore('ui', {
       this.leftCollapsed = !this.leftCollapsed
     },
     toggleRight(): void {
-      this.rightCollapsed = !this.rightCollapsed
+      const visible = !this.rightCollapsed && !this.rightHidden
+      this.rightHidden = false
+      this.rightCollapsed = visible
+    },
+    /** Double-clicking a commit closes the right panel without leaving a rail. */
+    hideRightForCommit(): void {
+      this.suppressPaneAnimation = true
+      this.rightHidden = true
+    },
+    /** Opening that commit again brings the panel back, on the commit's files. */
+    showRightForCommit(): void {
+      this.suppressPaneAnimation = true
+      this.rightHidden = false
+      this.rightCollapsed = false
     },
     autoCollapseLeftForDiff(): void {
       if (this.leftCollapsedBeforeDiff !== null) return
@@ -499,6 +524,7 @@ export const useUiStore = defineStore('ui', {
       this.leftCollapsed = !visible
     },
     setRightVisible(visible: boolean): void {
+      this.rightHidden = false
       this.rightCollapsed = !visible
     },
     setGraphScopeAll(value: boolean): void {
@@ -547,6 +573,43 @@ export const useUiStore = defineStore('ui', {
     clearHiddenBranches(path: string | null | undefined): void {
       if (!path) return
       this.hiddenBranchesByRepo = this.hiddenBranchesByRepo.filter(
+        (entry) => entry.path !== path,
+      )
+    },
+    hiddenStashShasFor(path: string | null | undefined): string[] {
+      if (!path) return []
+      return this.hiddenStashesByRepo.find((entry) => entry.path === path)?.shas ?? []
+    },
+    isStashHidden(path: string | null | undefined, sha: string): boolean {
+      return this.hiddenStashShasFor(path).includes(sha)
+    },
+    setStashHidden(
+      path: string | null | undefined,
+      sha: string,
+      hidden: boolean,
+    ): void {
+      if (!path || !sha) return
+      const others = this.hiddenStashesByRepo.filter((entry) => entry.path !== path)
+      const current = new Set(this.hiddenStashShasFor(path))
+      if (hidden) current.add(sha)
+      else current.delete(sha)
+      this.hiddenStashesByRepo = current.size
+        ? [...others, { path, shas: [...current] }]
+        : others
+    },
+    toggleStashHidden(path: string | null | undefined, sha: string): void {
+      this.setStashHidden(path, sha, !this.isStashHidden(path, sha))
+    },
+    hideAllStashes(path: string | null | undefined, shas: string[]): void {
+      if (!path) return
+      const unique = [...new Set(shas.filter(Boolean))]
+      if (unique.length === 0) return
+      const others = this.hiddenStashesByRepo.filter((entry) => entry.path !== path)
+      this.hiddenStashesByRepo = [...others, { path, shas: unique }]
+    },
+    clearHiddenStashes(path: string | null | undefined): void {
+      if (!path) return
+      this.hiddenStashesByRepo = this.hiddenStashesByRepo.filter(
         (entry) => entry.path !== path,
       )
     },

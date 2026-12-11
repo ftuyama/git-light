@@ -94,9 +94,7 @@ async function markAllResolved(): Promise<void> {
   if (markingAll.value || busy.value || conflictCount.value === 0) return
   markingAll.value = true
   try {
-    for (const file of [...conflicts.value]) {
-      await repo.markConflictResolved(file.path)
-    }
+    await repo.markAllConflictsResolved()
   } finally {
     markingAll.value = false
   }

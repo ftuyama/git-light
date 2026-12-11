@@ -356,7 +356,7 @@ export function useCommitGraphOverlay(options: {
       const firstVisible = items[0].index
       const lastVisible = items[items.length - 1].index
       const indexBySha = commitIndexBySha.value
-      repo.stashes.forEach((stash, stashIndex) => {
+      repo.visibleStashes.forEach((stash, stashIndex) => {
         const stashVirtual = stashVirtualByStash.get(stashIndex)
         if (stashVirtual == null) return
         if (stashVirtual < firstVisible || stashVirtual > lastVisible) return
@@ -426,13 +426,13 @@ export function useCommitGraphOverlay(options: {
       }
       const stashIndex = resolveStashIndex(item.index)
       if (stashIndex !== null) {
-        const stash = repo.stashes[stashIndex]
+        const stash = repo.visibleStashes[stashIndex]
         nodes.push({
           key: `stash-${stashIndex}`,
           cx: stashBoxX(stashIndex),
           cy: rowCenterY(item.index, rowHeight),
           color: stashColor(stashIndex),
-          selected: repo.stashes[stashIndex]?.id === selectedStash.value,
+          selected: repo.visibleStashes[stashIndex]?.id === selectedStash.value,
           merge: false,
           stash: true,
           stashIndex,

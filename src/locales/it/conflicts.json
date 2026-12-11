@@ -1,13 +1,13 @@
 {
   "loading": "Caricamento conflitto…",
-  "binary": "File binario — risolvi con uno strumento di merge esterno o scegli ours/theirs.",
-  "useOurs": "Usa Ours",
-  "useTheirs": "Usa Theirs",
+  "binary": "File binario — risolvilo con uno strumento di merge esterno o scegli attuale/in arrivo.",
+  "useOurs": "Prendi attuale",
+  "useTheirs": "Prendi in arrivo",
   "markResolved": "Segna come risolto",
   "noMarkers": "Nessun marcatore di conflitto rimane. Segna questo file come risolto per metterlo in staging.",
   "blockTitle": "Conflitto {index}",
-  "oursHeader": "Ours — {label}",
-  "theirsHeader": "Theirs — {label}",
+  "oursHeader": "Attuale — {label}",
+  "theirsHeader": "In arrivo — {label}",
   "base": "Base (antenato comune)",
   "loadError": "Impossibile caricare i dettagli del conflitto.",
   "panel": {

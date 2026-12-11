@@ -17,7 +17,8 @@
     "unstage": "스테이징 해제",
     "discard": "버리기",
     "clearSelection": "선택 해제",
-    "selectedCount": "{count}개 선택됨"
+    "selectedCount": "{count}개 선택됨",
+    "stashSelected": "스태시"
   },
   "state": {
     "loadingFiles": "파일을 불러오는 중…",
@@ -68,8 +69,8 @@
     "pathCopied": "경로를 클립보드에 복사했습니다",
     "viewDiff": "Diff 보기",
     "restoreVersion": "이 버전에서 파일 복원",
-    "useOurs": "ours 사용",
-    "useTheirs": "theirs 사용",
+    "useOurs": "현재 적용",
+    "useTheirs": "들어오는 적용",
     "markResolved": "해결됨으로 표시",
     "resolveConflict": "충돌 해결",
     "stage": "변경 사항 스테이징",
@@ -85,7 +86,8 @@
     "createPatch": "패치 만들기…",
     "deleteFile": "파일 삭제",
     "stageFile": "파일 스테이징",
-    "unstageFile": "파일 스테이징 해제"
+    "unstageFile": "파일 스테이징 해제",
+    "applyStashedFile": "스태시에서 파일 적용"
   },
   "view": {
     "aria": "파일 목록 보기",

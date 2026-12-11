@@ -17,7 +17,8 @@
     "unstage": "Usuń ze stagingu",
     "discard": "Odrzuć",
     "clearSelection": "Wyczyść zaznaczenie",
-    "selectedCount": "Zaznaczono {count}"
+    "selectedCount": "Zaznaczono {count}",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Ładowanie plików…",
@@ -68,8 +69,8 @@
     "pathCopied": "Skopiowano ścieżkę do schowka",
     "viewDiff": "Pokaż diff",
     "restoreVersion": "Przywróć plik z tej wersji",
-    "useOurs": "Użyj naszej",
-    "useTheirs": "Użyj ich",
+    "useOurs": "Weź bieżącą",
+    "useTheirs": "Weź przychodzącą",
     "markResolved": "Oznacz jako rozwiązany",
     "resolveConflict": "Rozwiąż konflikt",
     "stage": "Dodaj zmiany do stagingu",
@@ -85,7 +86,8 @@
     "createPatch": "Utwórz patch…",
     "deleteFile": "Usuń plik",
     "stageFile": "Dodaj plik do stagingu",
-    "unstageFile": "Usuń plik ze stagingu"
+    "unstageFile": "Usuń plik ze stagingu",
+    "applyStashedFile": "Zastosuj plik ze schowka"
   },
   "view": {
     "aria": "Widok listy plików",

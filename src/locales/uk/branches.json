@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Застосувати",
     "drop": "Відкинути",
-    "summary": "на {branch} · {count} файл | на {branch} · {count} файли | на {branch} · {count} файлів"
+    "summary": "на {branch} · {count} файл | на {branch} · {count} файли | на {branch} · {count} файлів",
+    "hide": "Сховати з графа",
+    "show": "Показати в графі",
+    "hideAll": "Сховати всі stash",
+    "showAll": "Показати всі stash"
   },
   "worktrees": {
     "reveal": "Показати у Finder",

@@ -66,6 +66,8 @@ export interface WireTag {
 
 export interface WireStash {
   id: string
+  /** Commit SHA of the stash entry; stable across index shifts. */
+  sha: string
   index: number
   message: string
   branch: string

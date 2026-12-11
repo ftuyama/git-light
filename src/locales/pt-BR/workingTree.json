@@ -17,7 +17,8 @@
     "unstage": "Remover do staging",
     "discard": "Descartar",
     "clearSelection": "Limpar seleção",
-    "selectedCount": "{count} selecionados"
+    "selectedCount": "{count} selecionados",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Carregando arquivos…",
@@ -68,8 +69,8 @@
     "pathCopied": "Caminho copiado para a área de transferência",
     "viewDiff": "Ver diff",
     "restoreVersion": "Restaurar arquivo desta versão",
-    "useOurs": "Usar a nossa versão",
-    "useTheirs": "Usar a versão deles",
+    "useOurs": "Aceitar atual",
+    "useTheirs": "Aceitar entrada",
     "markResolved": "Marcar como resolvido",
     "resolveConflict": "Resolver conflito",
     "stage": "Preparar alterações",
@@ -85,7 +86,8 @@
     "createPatch": "Criar patch…",
     "deleteFile": "Excluir arquivo",
     "stageFile": "Preparar arquivo",
-    "unstageFile": "Remover arquivo do staging"
+    "unstageFile": "Remover arquivo do staging",
+    "applyStashedFile": "Aplicar arquivo do stash"
   },
   "view": {
     "aria": "Visualização da lista de arquivos",

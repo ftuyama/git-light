@@ -121,7 +121,7 @@ const menu = computed(() =>
 <template>
   <ContextMenu :items="menu">
     <div
-      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pe-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)]"
+      class="app-no-drag group/branch focus-ring relative flex h-7 items-center gap-2 rounded-md pe-1.5 text-[13px] transition-colors hover:bg-[var(--color-hover)] [-webkit-user-drag:element]"
       :class="[
         branch.isCurrent ? 'bg-[var(--color-accent-soft)]' : '',
         isHiddenFromGraph ? 'opacity-60' : '',
@@ -133,6 +133,7 @@ const menu = computed(() =>
       :aria-selected="isSidebarSelected"
       :style="{ paddingLeft: indent }"
       :draggable="dragEnabled"
+      :data-branch-drop-id="branch.id"
       :title="dragEnabled ? $t('branches.row.dragHint') : undefined"
       @dragstart="onDragStart"
       @dragend="onDragEnd"

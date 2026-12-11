@@ -65,6 +65,8 @@ export interface Tag {
 
 export interface Stash {
   id: string
+  /** Commit SHA of the stash entry; stable across index shifts. */
+  sha: string
   index: number
   message: string
   branch: string

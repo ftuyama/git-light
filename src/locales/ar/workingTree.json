@@ -17,7 +17,8 @@
     "unstage": "إلغاء التجهيز",
     "discard": "تجاهل",
     "clearSelection": "مسح التحديد",
-    "selectedCount": "{count} محدد"
+    "selectedCount": "{count} محدد",
+    "stashSelected": "ستاش"
   },
   "state": {
     "loadingFiles": "جارٍ تحميل الملفات…",
@@ -68,8 +69,8 @@
     "pathCopied": "تم نسخ المسار إلى الحافظة",
     "viewDiff": "عرض الفروقات",
     "restoreVersion": "استعادة الملف من هذه النسخة",
-    "useOurs": "استخدام نسختنا",
-    "useTheirs": "استخدام نسختهم",
+    "useOurs": "اعتماد الحالي",
+    "useTheirs": "اعتماد الوارد",
     "markResolved": "وضع علامة محلول",
     "resolveConflict": "حل التعارض",
     "stage": "تجهيز التغييرات",
@@ -85,7 +86,8 @@
     "createPatch": "إنشاء رقعة…",
     "deleteFile": "حذف الملف",
     "stageFile": "تجهيز الملف",
-    "unstageFile": "إلغاء تجهيز الملف"
+    "unstageFile": "إلغاء تجهيز الملف",
+    "applyStashedFile": "تطبيق ملف من الستاش"
   },
   "view": {
     "aria": "عرض قائمة الملفات",

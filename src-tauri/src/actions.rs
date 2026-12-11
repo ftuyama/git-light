@@ -959,8 +959,9 @@ pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCa
         | "checkout-tag"
         | "create-branch"
         | "pop-stash"
-        | "apply-stash" => Some(JournalCapture::Head),
-        "stash" | "stash-file" => Some(JournalCapture::Stash),
+        | "apply-stash"
+        | "apply-stash-file" => Some(JournalCapture::Head),
+        "stash" | "stash-file" | "stash-files" => Some(JournalCapture::Stash),
         "stage"
         | "unstage"
         | "stage-all"
@@ -970,7 +971,8 @@ pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCa
         | "resolve-conflict-ours"
         | "resolve-conflict-theirs"
         | "resolve-conflict-block"
-        | "mark-conflict-resolved" => Some(JournalCapture::Index),
+        | "mark-conflict-resolved"
+        | "mark-conflicts-resolved" => Some(JournalCapture::Index),
         _ => None,
     }
 }
@@ -1036,6 +1038,11 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             Some(t) if !t.is_empty() => format!("Stash {t}"),
             _ => "Stash file".to_string(),
         },
+        "stash-files" => "Stash selected files".to_string(),
+        "apply-stash-file" => match target {
+            Some(t) if !t.is_empty() => format!("Apply {t} from stash"),
+            _ => "Apply stashed file".to_string(),
+        },
         "pop-stash" => "Pop stash".to_string(),
         "apply-stash" => "Apply stash".to_string(),
         "stage" | "stage-patch" => match target {
@@ -1055,6 +1062,7 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
             Some(t) if !t.is_empty() => format!("Resolve {t}"),
             _ => "Resolve conflict".to_string(),
         },
+        "mark-conflicts-resolved" => "Resolve conflicts".to_string(),
         _ => kind.to_string(),
     }
 }
@@ -1381,6 +1389,18 @@ fn action_paths(target: Option<&str>, meta: &serde_json::Value) -> Vec<String> {
     }
 }
 
+/// Whether a path still contains merge-conflict markers. Binary or missing
+/// files report false so a deleted conflict can still be staged.
+async fn file_has_conflict_markers(cwd: &Path, safe: &str) -> Result<bool, GitError> {
+    let Ok(bytes) = tokio::fs::read(cwd.join(safe)).await else {
+        return Ok(false);
+    };
+    let Ok(text) = String::from_utf8(bytes) else {
+        return Ok(false);
+    };
+    Ok(crate::diff::parse_conflict_markers(&text).has_markers)
+}
+
 fn stage_message(verb: &str, paths: &[String]) -> String {
     if paths.len() == 1 {
         format!("{verb} {}", paths[0])
@@ -1397,6 +1417,41 @@ fn pull_args(mode: Option<&str>) -> Result<Vec<String>, GitError> {
         Some("ff") => Ok(vec![s_arg("pull"), s_arg("--ff")]),
         Some("rebase") => Ok(vec![s_arg("pull"), s_arg("--rebase")]),
         Some(other) => Err(GitError::unknown(format!("Unknown pull mode: {other}."))),
+    }
+}
+
+/// Checked-out branch and its configured upstream ("origin/main") as
+/// `(branch, upstream)`. Detached HEAD or a branch without upstream yields
+/// `None` for the missing half.
+async fn branch_and_upstream(cwd: &Path) -> (Option<String>, Option<String>) {
+    let (_, branch) = probe(cwd, &["symbolic-ref", "--quiet", "--short", "HEAD"]).await;
+    let branch = branch.trim();
+    let (ok, upstream) = probe(
+        cwd,
+        &[
+            "rev-parse",
+            "--abbrev-ref",
+            "--symbolic-full-name",
+            "@{upstream}",
+        ],
+    )
+    .await;
+    (
+        (!branch.is_empty()).then(|| branch.to_string()),
+        (ok && !upstream.trim().is_empty()).then(|| upstream.trim().to_string()),
+    )
+}
+
+/// Whether the upstream names the same branch, as `push.default=simple`
+/// requires. A branch created from `origin/main` can otherwise inherit
+/// `origin/main` as upstream, and a plain `git push` then exits 128 while a
+/// plain `git pull` merges `main` into the feature branch.
+fn upstream_tracks_branch(branch: Option<&str>, upstream: Option<&str>) -> bool {
+    match (branch, upstream) {
+        (Some(branch), Some(upstream)) => upstream
+            .split_once('/')
+            .is_some_and(|(_, remote_branch)| remote_branch == branch),
+        _ => false,
     }
 }
 
@@ -1492,7 +1547,7 @@ pub async fn execute_action(
     // `git stash push` records the pre-stash index and working tree in the
     // stash commit itself, so capturing them up front would scan the working
     // tree twice. Rebuild the checkpoint from that commit after it succeeds.
-    let derives_from_stash = kind == "stash";
+    let derives_from_stash = kind == "stash" || kind == "stash-files";
     let capture_kind = if squash_merge || derives_from_stash {
         None
     } else {
@@ -1810,6 +1865,18 @@ async fn route_action(
                     ))
                 }
                 None => {
+                    // A plain `git pull` follows the upstream. Refuse when the
+                    // upstream names a different branch (e.g. `origin/main` on
+                    // a feature branch): that silently merges `main` in.
+                    let (branch, upstream) = branch_and_upstream(cwd).await;
+                    if let (Some(branch), Some(upstream)) = (branch.as_deref(), upstream.as_deref())
+                    {
+                        if !upstream_tracks_branch(Some(branch), Some(upstream)) {
+                            return Err(GitError::unknown(format!(
+                                "{branch} tracks {upstream}, so pulling would merge it into {branch}. Set the upstream to {branch} first."
+                            )));
+                        }
+                    }
                     let args = pull_args(meta_str(meta, "mode"))?;
                     run_stream(args, "pull").await?;
                     Ok("Pulled latest changes".to_string())
@@ -1835,21 +1902,14 @@ async fn route_action(
                 Ok(format!("Pushed {branch} to {remote}/{remote_branch}"))
             }
             None => {
-                // A branch that was never published has no upstream: plain
-                // `git push` fails with "no upstream branch". Publish it to
-                // the default remote instead, setting the upstream as most
-                // Git clients do.
-                let (has_upstream, _) = probe(
-                    cwd,
-                    &[
-                        "rev-parse",
-                        "--abbrev-ref",
-                        "--symbolic-full-name",
-                        "@{upstream}",
-                    ],
-                )
-                .await;
-                if has_upstream {
+                // A plain `git push` needs an upstream that names the same
+                // branch (`push.default=simple`). A branch that was never
+                // published has none, and one created from a remote branch can
+                // inherit e.g. `origin/main`, which `git push` refuses with
+                // exit 128. Treat both as unpublished and publish `HEAD` under
+                // its own name, setting the upstream as most Git clients do.
+                let (branch, upstream) = branch_and_upstream(cwd).await;
+                if upstream_tracks_branch(branch.as_deref(), upstream.as_deref()) {
                     run_stream(vec![s_arg("push")], "push").await?;
                     Ok("Pushed to remote".to_string())
                 } else {
@@ -1929,6 +1989,35 @@ async fn route_action(
             ])
             .await?;
             Ok(format!("Stashed {t}"))
+        }
+        "stash-files" => {
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No files specified.".to_string()));
+            }
+            let mut safe_paths = Vec::new();
+            for path in &paths {
+                safe_paths.push(crate::diff::assert_path_inside_repo(
+                    &cwd.to_string_lossy(),
+                    path,
+                )?);
+            }
+            let msg = meta_str(meta, "message").unwrap_or("WIP");
+            clear_intent_to_add(cwd).await;
+            let mut args = vec![
+                s_arg("stash"),
+                s_arg("push"),
+                s_arg("--include-untracked"),
+                s_arg("-m"),
+                s_arg(msg),
+                s_arg("--"),
+            ];
+            args.extend(safe_paths.iter().map(|path| s_arg(path)));
+            let result = run(args).await?;
+            if result.stdout.contains("No local changes to save") {
+                return Ok("No local changes to stash".to_string());
+            }
+            Ok(format!("Stashed {} files", safe_paths.len()))
         }
         "ignore-file" => {
             let t = target.ok_or_else(no_target)?;
@@ -2024,6 +2113,69 @@ async fn route_action(
             let stash_ref = checked_rev(target.unwrap_or("stash@{0}"), "stash")?;
             run(vec![s_arg("stash"), s_arg("apply"), s_arg(&stash_ref)]).await?;
             Ok("Applied stash".to_string())
+        }
+        "apply-stash-file" => {
+            let t = checked_target(target, "file")?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            let stash_ref = checked_rev(meta_str(meta, "stash").unwrap_or("stash@{0}"), "stash")?;
+            // Files that were untracked when the stash was created live in the
+            // stash's third parent, not in its main tree.
+            let third_parent_path = format!("{stash_ref}^3:{safe}");
+            let (untracked_in_stash, _) = probe(cwd, &["cat-file", "-e", &third_parent_path]).await;
+            if untracked_in_stash {
+                if cwd.join(&safe).exists() {
+                    return Err(GitError::unknown(format!(
+                        "{safe} already exists; remove it before applying the stashed file."
+                    )));
+                }
+                run(vec![
+                    s_arg("checkout"),
+                    s_arg(&format!("{stash_ref}^3")),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await?;
+                run(vec![s_arg("reset"), s_arg("--"), s_arg(&safe)]).await?;
+            } else {
+                let patch = run(vec![
+                    s_arg("diff"),
+                    s_arg("--binary"),
+                    s_arg(&format!("{stash_ref}^1")),
+                    s_arg(&stash_ref),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await?;
+                if patch.stdout.trim().is_empty() {
+                    // No diff against the base: restore straight from the stash
+                    // tree (also handles a file whose mode-only change is the
+                    // only difference).
+                    run(vec![
+                        s_arg("restore"),
+                        s_arg(&format!("--source={stash_ref}")),
+                        s_arg("--worktree"),
+                        s_arg("--"),
+                        s_arg(&safe),
+                    ])
+                    .await?;
+                } else {
+                    let argv = vec![s_arg("apply")];
+                    let res = run_git(
+                        cwd,
+                        argv.clone(),
+                        RunOptions {
+                            input: Some(patch.stdout),
+                            ..RunOptions::default()
+                        },
+                        Some(cancel.clone()),
+                        None,
+                    )
+                    .await;
+                    record_result(command_log, argv, &res);
+                    res?;
+                }
+            }
+            Ok(format!("Applied {t} from {stash_ref}"))
         }
         "drop-stash" => {
             let stash_ref = checked_rev(target.unwrap_or("stash@{0}"), "stash")?;
@@ -2302,8 +2454,37 @@ async fn route_action(
         "mark-conflict-resolved" => {
             let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            if file_has_conflict_markers(cwd, &safe).await? {
+                return Err(GitError::unknown(format!(
+                    "{t} still has conflict markers; resolve them before marking it resolved."
+                )));
+            }
             run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
             Ok(format!("Marked {t} as resolved"))
+        }
+        "mark-conflicts-resolved" => {
+            let paths = action_paths(target, meta);
+            if paths.is_empty() {
+                return Err(GitError::unknown("No files specified.".to_string()));
+            }
+            let mut marked = 0usize;
+            let mut skipped = 0usize;
+            for path in &paths {
+                let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), path)?;
+                if file_has_conflict_markers(cwd, &safe).await? {
+                    skipped += 1;
+                    continue;
+                }
+                run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
+                marked += 1;
+            }
+            if skipped > 0 {
+                Ok(format!(
+                    "Marked {marked} resolved; {skipped} still have conflict markers"
+                ))
+            } else {
+                Ok(format!("Marked {marked} resolved"))
+            }
         }
 
         "commit" => {
@@ -2444,8 +2625,13 @@ async fn route_action(
             };
             if let Some(start) = meta_str(meta, "startPoint") {
                 let start = checked_rev(start, "start point")?;
+                // `--no-track`: starting from a remote-tracking branch must not
+                // make the new branch (usually a different name) push to and
+                // pull from that branch. That config makes plain `git push`
+                // fail with "upstream branch ... does not match".
                 run(vec![
                     s_arg("checkout"),
+                    s_arg("--no-track"),
                     s_arg("-b"),
                     s_arg(&name),
                     s_arg(&start),
@@ -3409,6 +3595,122 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn stash_files_stashes_only_the_selected_paths() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "modified\n").unwrap();
+        std::fs::write(h.cwd.join("b.txt"), "fresh\n").unwrap();
+
+        let env = h
+            .exec(
+                "stash-files",
+                None,
+                &serde_json::json!({ "paths": ["b.txt"], "message": "partial" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!h.cwd.join("b.txt").exists());
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "modified\n"
+        );
+        let (_, list) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(list.contains("partial"), "{list}");
+
+        // The untracked file lives in the stash's third parent and comes back
+        // as untracked, not staged.
+        let env = h
+            .exec(
+                "apply-stash-file",
+                Some("b.txt"),
+                &serde_json::json!({ "stash": "stash@{0}" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("b.txt")).unwrap(),
+            "fresh\n"
+        );
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("?? b.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn apply_stash_file_restores_a_tracked_file() {
+        let h = Harness::new().await;
+        std::fs::write(h.cwd.join("a.txt"), "stashed\n").unwrap();
+        let env = h
+            .exec(
+                "stash-files",
+                None,
+                &serde_json::json!({ "paths": ["a.txt"], "message": "tracked" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "one\n"
+        );
+
+        let env = h
+            .exec(
+                "apply-stash-file",
+                Some("a.txt"),
+                &serde_json::json!({ "stash": "stash@{0}" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "stashed\n"
+        );
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains(" M a.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn mark_all_resolved_skips_files_with_conflict_markers() {
+        let h = Harness::new().await;
+        std::fs::write(
+            h.cwd.join("a.txt"),
+            "one\n<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> side\n",
+        )
+        .unwrap();
+        std::fs::write(h.cwd.join("b.txt"), "clean\n").unwrap();
+
+        let env = h
+            .exec(
+                "mark-conflicts-resolved",
+                None,
+                &serde_json::json!({ "paths": ["a.txt", "b.txt"] }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(
+            env.message.contains("still have conflict markers"),
+            "{}",
+            env.message
+        );
+
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains(" M a.txt"), "{status}");
+        assert!(status.contains("A  b.txt"), "{status}");
+
+        let env = h
+            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
+            .await;
+        assert!(!env.ok, "{}", env.message);
+        assert!(env.message.contains("conflict markers"), "{}", env.message);
+
+        std::fs::write(h.cwd.join("a.txt"), "resolved\n").unwrap();
+        let env = h
+            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("M  a.txt"), "{status}");
+    }
+
+    #[tokio::test]
     async fn cherry_pick_parks_and_restores_local_changes() {
         let h = Harness::new().await;
         h.exec(
@@ -3918,45 +4220,60 @@ mod tests {
         }
     }
 
+    /// Origin bare repo wired to the harness checkout, with `main` published
+    /// so `origin/main` exists as a remote-tracking ref.
+    async fn repo_with_origin(h: &Harness) -> (tempfile::TempDir, PathBuf) {
+        let dir = tempfile::tempdir().expect("remote tempdir");
+        let path = dir.path().join("origin.git");
+        let arg = path.to_string_lossy().into_owned();
+        let run = |args: Vec<String>| run_git(&h.cwd, args, RunOptions::default(), None, None);
+        run(vec!["init".into(), "--bare".into(), arg.clone()])
+            .await
+            .expect("init bare remote");
+        run(vec!["remote".into(), "add".into(), "origin".into(), arg])
+            .await
+            .expect("remote add");
+        run(vec![
+            "push".into(),
+            "-u".into(),
+            "origin".into(),
+            "main".into(),
+        ])
+        .await
+        .expect("push main");
+        (dir, path)
+    }
+
+    /// `@{upstream}` of the checked-out branch, empty when it has none.
+    async fn upstream_of(cwd: &Path) -> String {
+        let (ok, out) = probe(
+            cwd,
+            &[
+                "rev-parse",
+                "--abbrev-ref",
+                "--symbolic-full-name",
+                "@{upstream}",
+            ],
+        )
+        .await;
+        if ok {
+            out.trim().to_string()
+        } else {
+            String::new()
+        }
+    }
+
     #[tokio::test]
     async fn push_publishes_branch_without_upstream() {
         let h = Harness::new().await;
-        let remote_dir = tempfile::tempdir().expect("remote tempdir");
-        let remote_path = remote_dir.path().join("origin.git");
-        let remote_arg = remote_path.to_string_lossy().into_owned();
-        let run = |args: Vec<String>| run_git(&h.cwd, args, RunOptions::default(), None, None);
-        run(vec!["init".into(), "--bare".into(), remote_arg.clone()])
-            .await
-            .expect("init bare remote");
-        run(vec![
-            "remote".into(),
-            "add".into(),
-            "origin".into(),
-            remote_arg.clone(),
-        ])
-        .await
-        .expect("remote add");
+        let (_remote_dir, remote_path) = repo_with_origin(&h).await;
 
         // No upstream yet: `git push` alone would exit 128. The action must
         // publish the branch and set its upstream instead.
         let env = h.exec("push", None, &null_meta()).await;
         assert!(env.ok, "{}", env.message);
 
-        let upstream = run_git(
-            &h.cwd,
-            vec![
-                "rev-parse".into(),
-                "--abbrev-ref".into(),
-                "--symbolic-full-name".into(),
-                "@{upstream}".into(),
-            ],
-            RunOptions::default(),
-            None,
-            None,
-        )
-        .await
-        .expect("upstream");
-        assert_eq!(upstream.stdout.trim(), "origin/main");
+        assert_eq!(upstream_of(&h.cwd).await, "origin/main");
 
         run_git(
             &remote_path,
@@ -3971,6 +4288,91 @@ mod tests {
         )
         .await
         .expect("remote branch exists");
+    }
+
+    #[tokio::test]
+    async fn create_branch_from_remote_branch_does_not_track_it() {
+        let h = Harness::new().await;
+        let _remote = repo_with_origin(&h).await;
+
+        let env = h
+            .exec(
+                "create-branch",
+                None,
+                &serde_json::json!({ "name": "feat", "startPoint": "origin/main" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+
+        // A differently named branch must start unpublished: inheriting
+        // origin/main makes plain push fail and plain pull merge main in.
+        assert_eq!(upstream_of(&h.cwd).await, "");
+    }
+
+    #[tokio::test]
+    async fn push_repairs_upstream_that_names_another_branch() {
+        let h = Harness::new().await;
+        let (_remote_dir, remote_path) = repo_with_origin(&h).await;
+        // Reproduce a branch created from origin/main before the fix.
+        run_git(
+            &h.cwd,
+            vec![
+                "checkout".into(),
+                "-b".into(),
+                "feat".into(),
+                "origin/main".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("checkout");
+        assert_eq!(upstream_of(&h.cwd).await, "origin/main");
+
+        let env = h.exec("push", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(upstream_of(&h.cwd).await, "origin/feat");
+
+        run_git(
+            &remote_path,
+            vec![
+                "rev-parse".into(),
+                "--verify".into(),
+                "refs/heads/feat".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("remote feat exists");
+    }
+
+    #[tokio::test]
+    async fn pull_refuses_upstream_that_names_another_branch() {
+        let h = Harness::new().await;
+        let _remote = repo_with_origin(&h).await;
+        run_git(
+            &h.cwd,
+            vec![
+                "checkout".into(),
+                "-b".into(),
+                "feat".into(),
+                "origin/main".into(),
+            ],
+            RunOptions::default(),
+            None,
+            None,
+        )
+        .await
+        .expect("checkout");
+
+        let before = h.head().await;
+        let env = h.exec("pull", None, &null_meta()).await;
+        assert!(!env.ok, "{}", env.message);
+        assert!(env.message.contains("origin/main"), "{}", env.message);
+        assert_eq!(h.head().await, before);
     }
 
     #[tokio::test]

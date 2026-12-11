@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   Download,
+  GitBranch,
   GitCommitHorizontal,
   Loader2,
   Search,
@@ -38,6 +39,12 @@ const canZoomOut = computed(() => ui.canZoomOut)
 
 const stagedCount = computed(() => repo.stagedFiles.length)
 const changedCount = computed(() => repo.workingTree.length)
+const headSha = computed(() => repo.repository?.headSha ?? '')
+
+function createBranchAtHead(): void {
+  if (!headSha.value) return
+  repo.beginCreateBranch({ startPoint: headSha.value, sha: headSha.value })
+}
 
 const showVersion = computed(() => ui.isStatusBarItemVisible('version'))
 const showZoom = computed(() => ui.isStatusBarItemVisible('zoom'))
@@ -74,6 +81,17 @@ const zoomMenuItems = computed<MenuItem[]>(() => [
       class="flex h-6 shrink-0 items-center gap-3 border-t border-[var(--color-border)] bg-[var(--color-panel)] px-3 text-[11px] text-[var(--color-fg-muted)]"
     >
       <span v-if="showVersion" class="shrink-0 text-[var(--color-fg-subtle)]">v{{ appVersion }}</span>
+
+      <button
+        v-if="repo.repository?.detached"
+        class="app-no-drag focus-ring flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-[var(--color-warning)] hover:bg-[var(--color-hover)]"
+        :title="$t('graph.detachedHead.createBranch')"
+        @click="createBranchAtHead"
+      >
+        <GitBranch :size="12" />
+        {{ $t('graph.detachedHead.title') }}
+        <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">{{ headSha.slice(0, 7) }}</span>
+      </button>
 
       <Tooltip v-if="updates.available" :label="updates.available.hint" side="top">
         <button

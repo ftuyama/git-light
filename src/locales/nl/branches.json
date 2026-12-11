@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Poppen",
     "drop": "Verwijderen",
-    "summary": "op {branch} · {count} bestand | op {branch} · {count} bestanden"
+    "summary": "op {branch} · {count} bestand | op {branch} · {count} bestanden",
+    "hide": "Verbergen in grafiek",
+    "show": "Tonen in grafiek",
+    "hideAll": "Alle stashes verbergen",
+    "showAll": "Alle stashes tonen"
   },
   "worktrees": {
     "reveal": "Toon in Finder",

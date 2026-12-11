@@ -17,7 +17,8 @@
     "unstage": "Unstagen",
     "discard": "Verwerpen",
     "clearSelection": "Selectie wissen",
-    "selectedCount": "{count} geselecteerd"
+    "selectedCount": "{count} geselecteerd",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Bestanden laden…",
@@ -68,8 +69,8 @@
     "pathCopied": "Pad naar klembord gekopieerd",
     "viewDiff": "Diff bekijken",
     "restoreVersion": "Bestand uit deze versie herstellen",
-    "useOurs": "Onze versie gebruiken",
-    "useTheirs": "Hun versie gebruiken",
+    "useOurs": "Huidige nemen",
+    "useTheirs": "Inkomende nemen",
     "markResolved": "Als opgelost markeren",
     "resolveConflict": "Conflict oplossen",
     "stage": "Wijzigingen stagen",
@@ -85,7 +86,8 @@
     "createPatch": "Patch aanmaken…",
     "deleteFile": "Bestand verwijderen",
     "stageFile": "Bestand stagen",
-    "unstageFile": "Bestand unstagen"
+    "unstageFile": "Bestand unstagen",
+    "applyStashedFile": "Bestand uit stash toepassen"
   },
   "view": {
     "aria": "Weergave bestandslijst",

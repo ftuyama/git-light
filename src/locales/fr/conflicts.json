@@ -1,13 +1,13 @@
 {
   "loading": "Chargement du conflit…",
-  "binary": "Fichier binaire — résolvez avec un outil de fusion externe ou choisissez notre version ou la leur.",
-  "useOurs": "Utiliser notre version",
-  "useTheirs": "Utiliser leur version",
+  "binary": "Fichier binaire — résolvez-le avec un outil de fusion externe ou choisissez actuel/entrant.",
+  "useOurs": "Prendre l'actuel",
+  "useTheirs": "Prendre l'entrant",
   "markResolved": "Marquer comme résolu",
   "noMarkers": "Aucun marqueur de conflit restant. Marquez ce fichier comme résolu pour l’indexer.",
   "blockTitle": "Conflit {index}",
-  "oursHeader": "Notre version — {label}",
-  "theirsHeader": "Leur version — {label}",
+  "oursHeader": "Actuel — {label}",
+  "theirsHeader": "Entrant — {label}",
   "base": "Base (ancêtre commun)",
   "loadError": "Impossible de charger les détails du conflit.",
   "panel": {

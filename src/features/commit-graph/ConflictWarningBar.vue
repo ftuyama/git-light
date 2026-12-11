@@ -21,9 +21,7 @@ const operationKind = computed<OperationKind | null>(() => {
   return null
 })
 
-const visible = computed(
-  () => operationKind.value != null && repo.conflictedFiles.length > 0,
-)
+const visible = computed(() => repo.conflictedFiles.length > 0)
 
 const targetBranch = computed(
   () => repo.currentBranch?.name ?? repo.repository?.currentBranch ?? 'HEAD',
@@ -38,7 +36,10 @@ const MESSAGE_KEYS = {
 
 const message = computed(() => {
   const kind = operationKind.value
-  return kind ? t(MESSAGE_KEYS[kind], { target: targetBranch.value }) : ''
+  if (!kind) {
+    return t('graph.conflictBanner.pending', { target: targetBranch.value })
+  }
+  return t(MESSAGE_KEYS[kind], { target: targetBranch.value })
 })
 
 function openFirstConflict(): void {

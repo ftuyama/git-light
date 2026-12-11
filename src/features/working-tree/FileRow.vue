@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Archive, Copy, ExternalLink, EyeOff, FileCode, FileDiff, FileX, FolderOpen, GitMerge, History, Minus, Plus, RotateCcw, Trash2, UserRound } from '@lucide/vue'
+import { Archive, ArchiveRestore, Copy, ExternalLink, EyeOff, FileCode, FileDiff, FileX, FolderOpen, GitMerge, History, Minus, Plus, RotateCcw, Trash2, UserRound } from '@lucide/vue'
 import { save } from '@tauri-apps/plugin-dialog'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
@@ -48,6 +48,7 @@ const batchActions = computed(() => {
     stageable: files.filter((f) => !f.staged && f.status !== 'conflicted'),
     unstageable: files.filter((f) => f.staged),
     discardable: files.filter((f) => f.status !== 'conflicted'),
+    stashable: files.filter((f) => f.status !== 'conflicted'),
   }
 })
 const hasDiffStats = computed(() => props.file.additions > 0 || props.file.deletions > 0)
@@ -92,6 +93,14 @@ const menu = computed<MenuItem[]>(() => {
             target: props.file.path,
             meta: { sha: selection.selectedSha },
           }),
+      })
+    }
+    if (selection.selectedStash && !selection.selectedSha) {
+      items.push({
+        label: t('workingTree.fileMenu.applyStashedFile'),
+        icon: ArchiveRestore,
+        onSelect: () =>
+          void repo.applyStashFile(selection.selectedStash!, props.file.path),
       })
     }
     return items
@@ -146,6 +155,13 @@ const menu = computed<MenuItem[]>(() => {
         icon: FileX,
         danger: true,
         onSelect: () => void repo.discardSelectedFiles(),
+      })
+    }
+    if (batch.stashable.length) {
+      items.push({
+        label: t('workingTree.actions.stashSelected', { count: batch.stashable.length }),
+        icon: Archive,
+        onSelect: () => void repo.stashSelectedFiles(),
       })
     }
     items.push({ separator: true })

@@ -133,7 +133,8 @@
     "merge": "En filkonflikt upptäcktes vid försök att slå samman i {target}",
     "rebase": "En filkonflikt upptäcktes vid rebase",
     "cherryPick": "En filkonflikt upptäcktes vid försök att cherry-picka ovanpå {target}",
-    "revert": "En filkonflikt upptäcktes vid försök att återställa ändringar på {target}"
+    "revert": "En filkonflikt upptäcktes vid försök att återställa ändringar på {target}",
+    "pending": "Olösta konflikter i {target}"
   },
   "viewMenu": {
     "title": "Visningsalternativ",
@@ -149,5 +150,10 @@
     "title": "Inga commits matchar vyfiltren",
     "body": "Dina filter döljer alla inlästa commits. Återställ dem för att se historiken igen.",
     "reset": "Återställ vyfilter"
+  },
+  "detachedHead": {
+    "title": "Frånkopplad HEAD",
+    "message": "Commits som skapas här tillhör ingen branch.",
+    "createBranch": "Skapa branch här"
   }
 }

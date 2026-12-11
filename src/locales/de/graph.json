@@ -133,7 +133,8 @@
     "merge": "Beim Versuch, in {target} zu mergen, wurde ein Dateikonflikt gefunden",
     "rebase": "Beim Rebase wurde ein Dateikonflikt gefunden",
     "cherryPick": "Beim Versuch, auf {target} zu cherry-picken, wurde ein Dateikonflikt gefunden",
-    "revert": "Beim Versuch, Änderungen auf {target} rückgängig zu machen, wurde ein Dateikonflikt gefunden"
+    "revert": "Beim Versuch, Änderungen auf {target} rückgängig zu machen, wurde ein Dateikonflikt gefunden",
+    "pending": "Ungelöste Konflikte in {target}"
   },
   "viewMenu": {
     "title": "Ansichtsoptionen",
@@ -149,5 +150,10 @@
     "title": "Keine Commits entsprechen den Ansichtsfiltern",
     "body": "Ihre Filter blenden alle geladenen Commits aus. Setzen Sie sie zurück, um den Verlauf wiederzusehen.",
     "reset": "Ansichtsfilter zurücksetzen"
+  },
+  "detachedHead": {
+    "title": "Losgelöster HEAD",
+    "message": "Hier erstellte Commits gehören zu keinem Branch.",
+    "createBranch": "Branch hier erstellen"
   }
 }

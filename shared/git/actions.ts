@@ -16,8 +16,10 @@ export type GitActionKind =
   | 'sync'
   // Stash
   | 'stash'
-  | 'pop-stash'
+  | 'stash-files'
   | 'apply-stash'
+  | 'apply-stash-file'
+  | 'pop-stash'
   | 'drop-stash'
   | 'rename-stash'
   // History rewrite / integration
@@ -96,6 +98,7 @@ export type GitActionKind =
   | 'resolve-conflict-theirs'
   | 'resolve-conflict-block'
   | 'mark-conflict-resolved'
+  | 'mark-conflicts-resolved'
   // Commit
   | 'commit'
   | 'amend'

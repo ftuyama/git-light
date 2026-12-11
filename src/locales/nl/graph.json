@@ -133,7 +133,8 @@
     "merge": "Er is een bestandsconflict gevonden bij het samenvoegen in {target}",
     "rebase": "Er is een bestandsconflict gevonden tijdens het rebasen",
     "cherryPick": "Er is een bestandsconflict gevonden bij het cherry-picken naar {target}",
-    "revert": "Er is een bestandsconflict gevonden bij het terugdraaien van wijzigingen op {target}"
+    "revert": "Er is een bestandsconflict gevonden bij het terugdraaien van wijzigingen op {target}",
+    "pending": "Onopgeloste conflicten in {target}"
   },
   "viewMenu": {
     "title": "Weergaveopties",
@@ -149,5 +150,10 @@
     "title": "Geen commits komen overeen met de weergavefilters",
     "body": "Je filters verbergen alle geladen commits. Reset ze om de geschiedenis weer te zien.",
     "reset": "Filters resetten"
+  },
+  "detachedHead": {
+    "title": "Losgekoppelde HEAD",
+    "message": "Commits die hier worden gemaakt, horen bij geen enkele branch.",
+    "createBranch": "Branch hier maken"
   }
 }

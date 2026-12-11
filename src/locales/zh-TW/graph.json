@@ -133,7 +133,8 @@
     "merge": "嘗試合併至 {target} 時發現檔案衝突",
     "rebase": "變基時發現檔案衝突",
     "cherryPick": "嘗試揀選至 {target} 時發現檔案衝突",
-    "revert": "嘗試在 {target} 上還原變更時發現檔案衝突"
+    "revert": "嘗試在 {target} 上還原變更時發現檔案衝突",
+    "pending": "{target} 中有未解決的衝突"
   },
   "viewMenu": {
     "title": "檢視選項",
@@ -149,5 +150,10 @@
     "title": "沒有提交符合檢視篩選條件",
     "body": "你的篩選條件隱藏了所有已載入的提交。重設篩選條件即可再次看到歷史記錄。",
     "reset": "重設檢視篩選條件"
+  },
+  "detachedHead": {
+    "title": "分離的 HEAD",
+    "message": "在此建立的提交不屬於任何分支。",
+    "createBranch": "在此建立分支"
   }
 }

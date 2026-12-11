@@ -133,7 +133,8 @@
     "merge": "Podczas próby scalania do {target} wykryto konflikt pliku",
     "rebase": "Podczas rebase wykryto konflikt pliku",
     "cherryPick": "Podczas próby cherry-pick na {target} wykryto konflikt pliku",
-    "revert": "Podczas próby odwrócenia zmian na {target} wykryto konflikt pliku"
+    "revert": "Podczas próby odwrócenia zmian na {target} wykryto konflikt pliku",
+    "pending": "Nierozwiązane konflikty w {target}"
   },
   "viewMenu": {
     "title": "Opcje widoku",
@@ -149,5 +150,10 @@
     "title": "Żaden commit nie pasuje do filtrów widoku",
     "body": "Filtry ukrywają wszystkie wczytane commity. Zresetuj je, aby ponownie zobaczyć historię.",
     "reset": "Resetuj filtry"
+  },
+  "detachedHead": {
+    "title": "Odłączony HEAD",
+    "message": "Commity utworzone tutaj nie należą do żadnej gałęzi.",
+    "createBranch": "Utwórz gałąź tutaj"
   }
 }

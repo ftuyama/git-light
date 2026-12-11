@@ -28,8 +28,10 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'delete-branch': 'ref',
   'pop-stash': 'head',
   'apply-stash': 'head',
+  'apply-stash-file': 'head',
   stash: 'stash',
   'stash-file': 'stash',
+  'stash-files': 'stash',
   stage: 'index',
   unstage: 'index',
   'stage-all': 'index',
@@ -40,6 +42,7 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'resolve-conflict-theirs': 'index',
   'resolve-conflict-block': 'index',
   'mark-conflict-resolved': 'index',
+  'mark-conflicts-resolved': 'index',
 }
 
 export function journalCaptureFor(kind: GitActionKind): JournalCapture | null {
@@ -99,6 +102,10 @@ export function journalLabel(action: GitAction): string {
       return 'Stash changes'
     case 'stash-file':
       return target ? `Stash ${target}` : 'Stash file'
+    case 'stash-files':
+      return 'Stash selected files'
+    case 'apply-stash-file':
+      return target ? `Apply ${target} from stash` : 'Apply stashed file'
     case 'pop-stash':
       return 'Pop stash'
     case 'apply-stash':
@@ -118,6 +125,8 @@ export function journalLabel(action: GitAction): string {
     case 'resolve-conflict-block':
     case 'mark-conflict-resolved':
       return target ? `Resolve ${target}` : 'Resolve conflict'
+    case 'mark-conflicts-resolved':
+      return 'Resolve conflicts'
     default:
       return action.kind
   }

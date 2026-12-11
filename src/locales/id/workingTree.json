@@ -17,7 +17,8 @@
     "unstage": "Unstage",
     "discard": "Buang",
     "clearSelection": "Hapus pilihan",
-    "selectedCount": "{count} dipilih"
+    "selectedCount": "{count} dipilih",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Memuat file…",
@@ -68,8 +69,8 @@
     "pathCopied": "Path disalin ke clipboard",
     "viewDiff": "Lihat Diff",
     "restoreVersion": "Pulihkan File dari Versi Ini",
-    "useOurs": "Gunakan Ours",
-    "useTheirs": "Gunakan Theirs",
+    "useOurs": "Ambil saat ini",
+    "useTheirs": "Ambil masuk",
     "markResolved": "Tandai Selesai",
     "resolveConflict": "Selesaikan Konflik",
     "stage": "Stage Perubahan",
@@ -85,7 +86,8 @@
     "createPatch": "Buat Patch…",
     "deleteFile": "Hapus File",
     "stageFile": "Stage file",
-    "unstageFile": "Unstage file"
+    "unstageFile": "Unstage file",
+    "applyStashedFile": "Terapkan file dari stash"
   },
   "view": {
     "aria": "Tampilan daftar file",

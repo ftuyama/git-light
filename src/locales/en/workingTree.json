@@ -17,7 +17,8 @@
     "unstage": "Unstage",
     "discard": "Discard",
     "clearSelection": "Clear selection",
-    "selectedCount": "{count} selected"
+    "selectedCount": "{count} selected",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Loading files…",
@@ -68,8 +69,8 @@
     "pathCopied": "Copied path to clipboard",
     "viewDiff": "View Diff",
     "restoreVersion": "Restore File from This Version",
-    "useOurs": "Use Ours",
-    "useTheirs": "Use Theirs",
+    "useOurs": "Take current",
+    "useTheirs": "Take incoming",
     "markResolved": "Mark Resolved",
     "resolveConflict": "Resolve Conflict",
     "stage": "Stage Changes",
@@ -85,7 +86,8 @@
     "createPatch": "Create Patch…",
     "deleteFile": "Delete File",
     "stageFile": "Stage file",
-    "unstageFile": "Unstage file"
+    "unstageFile": "Unstage file",
+    "applyStashedFile": "Apply Stashed File"
   },
   "view": {
     "aria": "File list view",

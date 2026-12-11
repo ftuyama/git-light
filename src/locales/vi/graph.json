@@ -133,7 +133,8 @@
     "merge": "Đã phát hiện xung đột tệp khi merge vào {target}",
     "rebase": "Đã phát hiện xung đột tệp khi rebase",
     "cherryPick": "Đã phát hiện xung đột tệp khi cherry-pick lên {target}",
-    "revert": "Đã phát hiện xung đột tệp khi revert thay đổi trên {target}"
+    "revert": "Đã phát hiện xung đột tệp khi revert thay đổi trên {target}",
+    "pending": "Xung đột chưa giải quyết trong {target}"
   },
   "viewMenu": {
     "title": "Tùy chọn hiển thị",
@@ -149,5 +150,10 @@
     "title": "Không có commit nào khớp bộ lọc hiển thị",
     "body": "Bộ lọc của bạn đang ẩn mọi commit đã tải. Đặt lại để xem lại lịch sử.",
     "reset": "Đặt lại bộ lọc"
+  },
+  "detachedHead": {
+    "title": "HEAD tách rời",
+    "message": "Các commit tạo ở đây không thuộc nhánh nào.",
+    "createBranch": "Tạo nhánh tại đây"
   }
 }

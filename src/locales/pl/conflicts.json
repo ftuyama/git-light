@@ -1,13 +1,13 @@
 {
   "loading": "Ładowanie konfliktu…",
-  "binary": "Plik binarny — rozwiąż go zewnętrznym narzędziem do scalania lub wybierz naszą/ich wersję.",
-  "useOurs": "Użyj naszej",
-  "useTheirs": "Użyj ich",
+  "binary": "Plik binarny — rozwiąż go zewnętrznym narzędziem do scalania lub wybierz bieżącą/przychodzącą.",
+  "useOurs": "Weź bieżącą",
+  "useTheirs": "Weź przychodzącą",
   "markResolved": "Oznacz jako rozwiązany",
   "noMarkers": "Nie pozostały żadne znaczniki konfliktu. Oznacz ten plik jako rozwiązany, aby dodać go do stagingu.",
   "blockTitle": "Konflikt {index}",
-  "oursHeader": "Nasza — {label}",
-  "theirsHeader": "Ich — {label}",
+  "oursHeader": "Bieżąca — {label}",
+  "theirsHeader": "Przychodząca — {label}",
   "base": "Baza (wspólny przodek)",
   "loadError": "Nie udało się wczytać szczegółów konfliktu.",
   "panel": {

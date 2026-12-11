@@ -82,15 +82,19 @@ function syncTargetFor(
   repo: RepositoryStore,
   branch: Branch,
 ): { remote: string; remoteBranch: string } {
-  const upstream = branch.upstream ?? ''
-  const slash = upstream.indexOf('/')
-  if (slash > 0) {
-    return { remote: upstream.slice(0, slash), remoteBranch: upstream.slice(slash + 1) }
-  }
-  return {
+  const fallback = {
     remote: repo.repository?.remotes?.[0]?.name ?? 'origin',
     remoteBranch: branch.name,
   }
+  const upstream = branch.upstream ?? ''
+  const slash = upstream.indexOf('/')
+  if (slash <= 0) return fallback
+  const remote = upstream.slice(0, slash)
+  const remoteBranch = upstream.slice(slash + 1)
+  // A branch can only sync with a same-named remote branch: git refuses to
+  // push elsewhere (`push.default=simple`), and pulling would merge a
+  // different branch in. Ignore an inherited upstream such as origin/main.
+  return remoteBranch === branch.name ? { remote, remoteBranch } : fallback
 }
 
 /** Worktree that has this local branch checked out outside the open checkout. */

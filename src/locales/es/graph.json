@@ -133,7 +133,8 @@
     "merge": "Se encontró un conflicto de archivos al intentar fusionar en {target}",
     "rebase": "Se encontró un conflicto de archivos al hacer rebase",
     "cherryPick": "Se encontró un conflicto de archivos al intentar hacer cherry-pick sobre {target}",
-    "revert": "Se encontró un conflicto de archivos al intentar revertir cambios en {target}"
+    "revert": "Se encontró un conflicto de archivos al intentar revertir cambios en {target}",
+    "pending": "Conflictos sin resolver en {target}"
   },
   "viewMenu": {
     "title": "Opciones de vista",
@@ -149,5 +150,10 @@
     "title": "Ningún commit coincide con los filtros",
     "body": "Tus filtros ocultan todos los commits cargados. Restablécelos para ver el historial de nuevo.",
     "reset": "Restablecer filtros"
+  },
+  "detachedHead": {
+    "title": "HEAD desconectado",
+    "message": "Los commits creados aquí no pertenecen a ninguna rama.",
+    "createBranch": "Crear rama aquí"
   }
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, inject, reactive } from 'vue'
 import {
+  Eye,
+  EyeOff,
   Folder,
   FolderOpen,
   Inbox,
@@ -21,12 +23,16 @@ import { sortCurrentBranchFirst } from './sortBranches'
 import type { BranchSidebarData } from './useBranchSidebarData'
 import type { SectionKey } from '@/lib/preferences'
 import { translate } from '@/locales'
+import { useSelectionStore } from '@/stores/selection'
+import { useUiStore } from '@/stores/ui'
 import type { Branch, Stash, Tag, Worktree } from '@/types/git'
 
 const props = defineProps<{ section: SectionKey }>()
 
 const data = inject<BranchSidebarData>('branchSidebarData')!
 const { repo, normalizedQuery, rootBranches, groupedBranches, groupedRemoteBranches } = data
+const ui = useUiStore()
+const selection = useSelectionStore()
 
 /** Row height inside a windowed section (`h-7`); windowing assumes fixed heights. */
 const ROW_HEIGHT = 28
@@ -145,10 +151,20 @@ function tagMenu(tag: Tag): MenuItem[] {
 
 function stashMenu(stash: Stash): MenuItem[] {
   const ref = `stash@{${stash.index}}`
+  const hidden = ui.isStashHidden(repo.repository?.path, stash.sha)
   return [
     { label: translate('common.actions.apply'), onSelect: () => void repo.runAction({ kind: 'apply-stash', target: ref }) },
     { label: translate('branches.stashes.pop'), onSelect: () => void repo.runAction({ kind: 'pop-stash', target: ref }) },
     { label: translate('branches.stashes.drop'), danger: true, onSelect: () => void repo.runAction({ kind: 'drop-stash', target: ref }) },
+    { separator: true },
+    {
+      label: translate(hidden ? 'branches.stashes.show' : 'branches.stashes.hide'),
+      icon: hidden ? Eye : EyeOff,
+      onSelect: () => {
+        if (!hidden && selection.selectedStash === stash.id) selection.selectStash(null)
+        ui.toggleStashHidden(repo.repository?.path, stash.sha)
+      },
+    },
   ]
 }
 
@@ -234,6 +250,7 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
     <ContextMenu v-for="stash in repo.stashes" :key="stash.id" :items="stashMenu(stash)">
       <div
         class="flex h-8 cursor-pointer items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+        :class="ui.isStashHidden(repo.repository?.path, stash.sha) ? 'opacity-55' : ''"
       >
         <Inbox :size="13" class="text-[var(--color-info)]" />
         <div class="min-w-0 flex-1">
@@ -242,6 +259,11 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
             {{ $t('branches.stashes.summary', { branch: stash.branch, count: stash.filesChanged }) }}
           </div>
         </div>
+        <EyeOff
+          v-if="ui.isStashHidden(repo.repository?.path, stash.sha)"
+          :size="12"
+          class="shrink-0 text-[var(--color-fg-subtle)]"
+        />
       </div>
     </ContextMenu>
   </template>

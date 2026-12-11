@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Pop",
     "drop": "Zahodit",
-    "summary": "na {branch} · {count} soubor | na {branch} · {count} soubory | na {branch} · {count} souborů"
+    "summary": "na {branch} · {count} soubor | na {branch} · {count} soubory | na {branch} · {count} souborů",
+    "hide": "Skrýt z grafu",
+    "show": "Zobrazit v grafu",
+    "hideAll": "Skrýt všechny stashe",
+    "showAll": "Zobrazit všechny stashe"
   },
   "worktrees": {
     "reveal": "Zobrazit ve Finderu",

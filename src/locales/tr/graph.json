@@ -133,7 +133,8 @@
     "merge": "{target} dalına birleştirilmeye çalışılırken bir dosya çakışması bulundu",
     "rebase": "Rebase yapılırken bir dosya çakışması bulundu",
     "cherryPick": "{target} üzerine cherry-pick yapılmaya çalışılırken bir dosya çakışması bulundu",
-    "revert": "{target} üzerindeki değişiklikler geri alınırken bir dosya çakışması bulundu"
+    "revert": "{target} üzerindeki değişiklikler geri alınırken bir dosya çakışması bulundu",
+    "pending": "{target} içinde çözülmemiş çakışmalar"
   },
   "viewMenu": {
     "title": "Görünüm seçenekleri",
@@ -149,5 +150,10 @@
     "title": "Görünüm filtreleriyle eşleşen commit yok",
     "body": "Filtreleriniz yüklenen tüm commit'leri gizliyor. Geçmişi yeniden görmek için sıfırlayın.",
     "reset": "Filtreleri sıfırla"
+  },
+  "detachedHead": {
+    "title": "Ayrık HEAD",
+    "message": "Burada oluşturulan commit'ler hiçbir branch'e bağlı değildir.",
+    "createBranch": "Burada branch oluştur"
   }
 }

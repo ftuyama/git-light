@@ -133,7 +133,8 @@
     "merge": "Um conflito de arquivo foi encontrado ao tentar fazer merge em {target}",
     "rebase": "Um conflito de arquivo foi encontrado durante o rebase",
     "cherryPick": "Um conflito de arquivo foi encontrado ao tentar aplicar cherry-pick sobre {target}",
-    "revert": "Um conflito de arquivo foi encontrado ao tentar reverter alterações em {target}"
+    "revert": "Um conflito de arquivo foi encontrado ao tentar reverter alterações em {target}",
+    "pending": "Conflitos não resolvidos em {target}"
   },
   "viewMenu": {
     "title": "Opções de visualização",
@@ -149,5 +150,10 @@
     "title": "Nenhum commit corresponde aos filtros",
     "body": "Seus filtros ocultam todos os commits carregados. Redefina-os para ver o histórico novamente.",
     "reset": "Redefinir filtros"
+  },
+  "detachedHead": {
+    "title": "HEAD destacado",
+    "message": "Commits feitos aqui não pertencem a nenhuma branch.",
+    "createBranch": "Criar branch aqui"
   }
 }

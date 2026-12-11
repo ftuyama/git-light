@@ -48,7 +48,7 @@ export function useCommitGraphVirtualList(options: {
     buildGraphRows(
       repo.graphView.commits,
       hasPendingRow.value,
-      repo.stashes,
+      repo.visibleStashes,
       worktreeAnchors.value,
     ),
   )
@@ -101,7 +101,7 @@ export function useCommitGraphVirtualList(options: {
   }
 
   function virtualIndexForStashId(stashId: string): number {
-    const stashIndex = repo.stashes.findIndex((s) => s.id === stashId)
+    const stashIndex = repo.visibleStashes.findIndex((s) => s.id === stashId)
     if (stashIndex < 0) return -1
     return stashVirtualIndexByStash(rows.value).get(stashIndex) ?? -1
   }

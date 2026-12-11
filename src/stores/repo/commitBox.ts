@@ -6,6 +6,7 @@ import type { RepositoryState } from './types'
 type CommitBoxStore = RepositoryState & {
   canCommit: boolean
   headCommit: Commit | undefined
+  repository: RepositoryState['repository']
   stagedFiles: { length: number }
   workingTree: RepositoryState['workingTree']
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
@@ -56,6 +57,48 @@ export const commitBoxActions = {
   async markConflictResolved(this: CommitBoxStore, path: string): Promise<void> {
     await this.runAction({ kind: 'mark-conflict-resolved', target: path }, { skipConfirm: true })
     await useRepoDiffStore().afterConflictAction(path)
+  },
+
+  /** Stages every conflicted file that no longer has conflict markers. */
+  async markAllConflictsResolved(this: CommitBoxStore): Promise<boolean> {
+    const paths = [
+      ...new Set(
+        this.workingTree
+          .filter((file) => file.status === 'conflicted')
+          .map((file) => file.path),
+      ),
+    ]
+    if (paths.length === 0) return false
+    const selected = useRepoDiffStore().selectedFilePath
+    const ok = await this.runAction(
+      { kind: 'mark-conflicts-resolved', meta: { paths } },
+      { skipConfirm: true },
+    )
+    if (selected) await useRepoDiffStore().afterConflictAction(selected)
+    return ok
+  },
+
+  async applyStashFile(this: CommitBoxStore, stashRef: string, path: string): Promise<boolean> {
+    return this.runAction(
+      { kind: 'apply-stash-file', target: path, meta: { stash: stashRef } },
+      { skipConfirm: true },
+    )
+  },
+
+  async stashSelectedFiles(this: CommitBoxStore): Promise<boolean> {
+    const files = useRepoDiffStore().selectedFiles.filter(
+      (file) => file.status !== 'conflicted',
+    )
+    if (files.length === 0) return false
+    const paths = [...new Set(files.map((file) => file.path))]
+    const branch = this.repository?.currentBranch
+    const message = branch ? `WIP on ${branch}` : 'WIP'
+    const ok = await this.runAction({
+      kind: 'stash-files',
+      meta: { paths, message },
+    })
+    if (ok) useRepoDiffStore().clearFileSelection()
+    return ok
   },
 
   async stageSelectedFiles(this: CommitBoxStore): Promise<boolean> {

@@ -17,7 +17,8 @@
     "unstage": "取消暂存",
     "discard": "丢弃",
     "clearSelection": "清除选择",
-    "selectedCount": "已选择 {count} 项"
+    "selectedCount": "已选择 {count} 项",
+    "stashSelected": "贮藏"
   },
   "state": {
     "loadingFiles": "正在加载文件…",
@@ -68,8 +69,8 @@
     "pathCopied": "路径已复制到剪贴板",
     "viewDiff": "查看差异",
     "restoreVersion": "从此版本还原文件",
-    "useOurs": "使用当前分支版本",
-    "useTheirs": "使用对方分支版本",
+    "useOurs": "采用当前",
+    "useTheirs": "采用传入",
     "markResolved": "标记为已解决",
     "resolveConflict": "解决冲突",
     "stage": "暂存更改",
@@ -85,7 +86,8 @@
     "createPatch": "创建补丁…",
     "deleteFile": "删除文件",
     "stageFile": "暂存文件",
-    "unstageFile": "取消暂存文件"
+    "unstageFile": "取消暂存文件",
+    "applyStashedFile": "应用贮藏中的文件"
   },
   "view": {
     "aria": "文件列表视图",

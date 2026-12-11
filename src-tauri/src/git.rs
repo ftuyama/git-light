@@ -217,6 +217,8 @@ pub struct WireTag {
 #[serde(rename_all = "camelCase")]
 pub struct WireStash {
     pub id: String,
+    /// Commit SHA of the stash entry; stable across index shifts.
+    pub sha: String,
     pub index: u32,
     pub message: String,
     pub branch: String,

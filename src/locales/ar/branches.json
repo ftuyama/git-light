@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "استخراج",
     "drop": "إسقاط",
-    "summary": "على {branch} · {count} ملف | على {branch} · {count} ملف واحد | على {branch} · {count} ملفان | على {branch} · {count} ملفات | على {branch} · {count} ملفًا | على {branch} · {count} ملف"
+    "summary": "على {branch} · {count} ملف | على {branch} · {count} ملف واحد | على {branch} · {count} ملفان | على {branch} · {count} ملفات | على {branch} · {count} ملفًا | على {branch} · {count} ملف",
+    "hide": "إخفاء من الرسم البياني",
+    "show": "إظهار في الرسم البياني",
+    "hideAll": "إخفاء كل الستاشات",
+    "showAll": "إظهار كل الستاشات"
   },
   "worktrees": {
     "reveal": "إظهار في Finder",

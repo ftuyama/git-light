@@ -6,6 +6,7 @@ import { storeToRefs } from 'pinia'
 import Toolbar from '@/features/toolbar/Toolbar.vue'
 import RepoTabs from '@/features/toolbar/RepoTabs.vue'
 import BranchSidebar from '@/features/branch-sidebar/BranchSidebar.vue'
+import BranchIntegrateDialogHost from '@/features/branch-sidebar/BranchIntegrateDialogHost.vue'
 import CommitGraph from '@/features/commit-graph/CommitGraph.vue'
 import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
 import StatusBar from '@/features/status-bar/StatusBar.vue'
@@ -57,7 +58,7 @@ const selection = useSelectionStore()
 const diffStore = useRepoDiffStore()
 const tabsStore = useRepoTabsStore()
 const terminalStore = useTerminalStore()
-const { leftSize, rightSize, leftCollapsed, rightCollapsed, leftCollapseHint, rightCollapseHint, suppressPaneAnimation } =
+const { leftSize, rightSize, leftCollapsed, rightCollapsed, rightHidden, leftCollapseHint, rightCollapseHint, suppressPaneAnimation } =
   storeToRefs(ui)
 const { screen, pendingRepoPath, pendingRepoHeavy } = storeToRefs(repo)
 
@@ -67,15 +68,17 @@ const presentPanes = computed(() => {
   const keys: ('left' | 'center' | 'right')[] = []
   if (!leftCollapsed.value) keys.push('left')
   keys.push('center')
-  if (!rightCollapsed.value) keys.push('right')
+  if (!rightCollapsed.value && !rightHidden.value) keys.push('right')
   return keys
 })
+
+const rightPaneVisible = computed(() => !rightCollapsed.value && !rightHidden.value)
 
 const centerSize = computed(
   () =>
     100 -
     (leftCollapsed.value ? 0 : leftSize.value) -
-    (rightCollapsed.value ? 0 : rightSize.value),
+    (rightPaneVisible.value ? rightSize.value : 0),
 )
 
 const showBlameOverlay = computed(
@@ -121,14 +124,20 @@ let paneInstantTimer: ReturnType<typeof setTimeout> | undefined
 watch(isFileDiffActive, (active, previous) => {
   if (active && !previous) ui.autoCollapseLeftForDiff()
   else if (!active && previous) ui.restoreLeftAfterDiff()
-  else return
-  // Keep the instant-snap class for one paint cycle past the 0.2s
-  // splitpanes width transition so only the auto-toggle skips animation.
-  clearTimeout(paneInstantTimer)
-  paneInstantTimer = setTimeout(() => {
-    ui.suppressPaneAnimation = false
-  }, 250)
 })
+
+// Keep the instant-snap class for one paint cycle past the 0.2s splitpanes
+// width transition, then let manual toggles animate again.
+watch(
+  () => ui.suppressPaneAnimation,
+  (active) => {
+    if (!active) return
+    clearTimeout(paneInstantTimer)
+    paneInstantTimer = setTimeout(() => {
+      ui.suppressPaneAnimation = false
+    }, 250)
+  },
+)
 
 function onResize(payload: SplitpanesResizePayload): void {
   presentPanes.value.forEach((key, index) => {
@@ -258,6 +267,7 @@ useKeyboardShortcuts(dynamicShortcuts)
       -->
       <div class="relative flex min-h-0 flex-1 flex-col">
         <Toolbar />
+        <PromptHost />
 
         <div class="relative flex min-h-0 flex-1">
           <SidebarRail v-if="leftCollapsed" side="left" @expand="ui.toggleLeft()" />
@@ -284,7 +294,7 @@ useKeyboardShortcuts(dynamicShortcuts)
               <CommitGraph />
             </Pane>
             <Pane
-              v-if="!rightCollapsed"
+              v-if="rightPaneVisible"
               :size="rightSize"
               :min-size="RIGHT_SIDEBAR_COLLAPSE_SIZE"
               :max-size="RIGHT_SIDEBAR_SIZE_MAX"
@@ -293,7 +303,7 @@ useKeyboardShortcuts(dynamicShortcuts)
             </Pane>
           </Splitpanes>
 
-          <SidebarRail v-if="rightCollapsed" side="right" @expand="ui.toggleRight()" />
+          <SidebarRail v-if="rightCollapsed && !rightHidden" side="right" @expand="ui.toggleRight()" />
 
           <BlameOverlay v-if="showBlameOverlay" />
         </div>
@@ -310,11 +320,11 @@ useKeyboardShortcuts(dynamicShortcuts)
     </div>
     <AlertBar />
     <ToastViewport />
-    <PromptHost />
     <CommandPalette />
     <SearchOverlay />
     <FileHistoryDialog />
     <InteractiveRebaseDialog />
+    <BranchIntegrateDialogHost />
     </template>
 
     <AppSettingsDialog />

@@ -133,7 +133,8 @@
     "merge": "È stato rilevato un conflitto di file durante il merge in {target}",
     "rebase": "È stato rilevato un conflitto di file durante il rebase",
     "cherryPick": "È stato rilevato un conflitto di file durante il cherry-pick su {target}",
-    "revert": "È stato rilevato un conflitto di file durante il revert delle modifiche su {target}"
+    "revert": "È stato rilevato un conflitto di file durante il revert delle modifiche su {target}",
+    "pending": "Conflitti irrisolti in {target}"
   },
   "viewMenu": {
     "title": "Opzioni di visualizzazione",
@@ -149,5 +150,10 @@
     "title": "Nessun commit corrisponde ai filtri",
     "body": "I filtri nascondono tutti i commit caricati. Ripristinali per rivedere la cronologia.",
     "reset": "Ripristina filtri"
+  },
+  "detachedHead": {
+    "title": "HEAD scollegato",
+    "message": "I commit creati qui non appartengono a nessun branch.",
+    "createBranch": "Crea branch qui"
   }
 }

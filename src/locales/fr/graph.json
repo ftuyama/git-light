@@ -133,7 +133,8 @@
     "merge": "Un conflit de fichier a été détecté lors de la tentative de fusion dans {target}",
     "rebase": "Un conflit de fichier a été détecté pendant le rebase",
     "cherryPick": "Un conflit de fichier a été détecté lors de la tentative de cherry-pick sur {target}",
-    "revert": "Un conflit de fichier a été détecté lors de la tentative d’annulation des modifications sur {target}"
+    "revert": "Un conflit de fichier a été détecté lors de la tentative d’annulation des modifications sur {target}",
+    "pending": "Conflits non résolus dans {target}"
   },
   "viewMenu": {
     "title": "Options d'affichage",
@@ -149,5 +150,10 @@
     "title": "Aucun commit ne correspond aux filtres",
     "body": "Vos filtres masquent tous les commits chargés. Réinitialisez-les pour revoir l'historique.",
     "reset": "Réinitialiser les filtres"
+  },
+  "detachedHead": {
+    "title": "HEAD détaché",
+    "message": "Les commits créés ici n'appartiennent à aucune branche.",
+    "createBranch": "Créer une branche ici"
   }
 }

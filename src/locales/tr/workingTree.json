@@ -17,7 +17,8 @@
     "unstage": "Hazırlamayı Kaldır",
     "discard": "At",
     "clearSelection": "Seçimi temizle",
-    "selectedCount": "{count} seçildi"
+    "selectedCount": "{count} seçildi",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Dosyalar yükleniyor…",
@@ -68,8 +69,8 @@
     "pathCopied": "Yol panoya kopyalandı",
     "viewDiff": "Farkı Görüntüle",
     "restoreVersion": "Dosyayı Bu Sürümden Geri Yükle",
-    "useOurs": "Bizimkini Kullan",
-    "useTheirs": "Onlarınkini Kullan",
+    "useOurs": "Mevcut olanı al",
+    "useTheirs": "Geleni al",
     "markResolved": "Çözüldü Olarak İşaretle",
     "resolveConflict": "Çakışmayı Çöz",
     "stage": "Değişiklikleri Hazırla",
@@ -85,7 +86,8 @@
     "createPatch": "Yama Oluştur…",
     "deleteFile": "Dosyayı Sil",
     "stageFile": "Dosyayı hazırla",
-    "unstageFile": "Dosyanın hazırlamasını kaldır"
+    "unstageFile": "Dosyanın hazırlamasını kaldır",
+    "applyStashedFile": "Stash'ten dosya uygula"
   },
   "view": {
     "aria": "Dosya listesi görünümü",

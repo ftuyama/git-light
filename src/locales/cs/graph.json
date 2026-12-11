@@ -133,7 +133,8 @@
     "merge": "Při pokusu o sloučení do {target} byl nalezen konflikt souboru",
     "rebase": "Při rebase byl nalezen konflikt souboru",
     "cherryPick": "Při pokusu o cherry-pick na {target} byl nalezen konflikt souboru",
-    "revert": "Při pokusu o vrácení změn na {target} byl nalezen konflikt souboru"
+    "revert": "Při pokusu o vrácení změn na {target} byl nalezen konflikt souboru",
+    "pending": "Nevyřešené konflikty v {target}"
   },
   "viewMenu": {
     "title": "Možnosti zobrazení",
@@ -149,5 +150,10 @@
     "title": "Filtrům zobrazení neodpovídají žádné commity",
     "body": "Vaše filtry skrývají všechny načtené commity. Obnovte je, abyste historii znovu viděli.",
     "reset": "Obnovit filtry zobrazení"
+  },
+  "detachedHead": {
+    "title": "Odpojený HEAD",
+    "message": "Commity vytvořené zde nejsou připojeny k žádné větvi.",
+    "createBranch": "Vytvořit větev zde"
   }
 }

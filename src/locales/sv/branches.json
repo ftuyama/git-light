@@ -33,7 +33,11 @@
   "stashes": {
     "pop": "Poppa",
     "drop": "Släng",
-    "summary": "på {branch} · {count} fil | på {branch} · {count} filer"
+    "summary": "på {branch} · {count} fil | på {branch} · {count} filer",
+    "hide": "Dölj i grafen",
+    "show": "Visa i grafen",
+    "hideAll": "Dölj alla stasher",
+    "showAll": "Visa alla stasher"
   },
   "worktrees": {
     "reveal": "Visa i Finder",

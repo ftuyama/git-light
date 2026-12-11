@@ -133,7 +133,8 @@
     "merge": "Konflik file ditemukan saat mencoba merge ke {target}",
     "rebase": "Konflik file ditemukan saat me-rebase",
     "cherryPick": "Konflik file ditemukan saat mencoba cherry-pick ke {target}",
-    "revert": "Konflik file ditemukan saat mencoba me-revert perubahan pada {target}"
+    "revert": "Konflik file ditemukan saat mencoba me-revert perubahan pada {target}",
+    "pending": "Konflik belum terselesaikan di {target}"
   },
   "viewMenu": {
     "title": "Opsi tampilan",
@@ -149,5 +150,10 @@
     "title": "Tidak ada commit yang cocok dengan filter tampilan",
     "body": "Filter Anda menyembunyikan semua commit yang dimuat. Reset untuk melihat riwayat lagi.",
     "reset": "Reset filter"
+  },
+  "detachedHead": {
+    "title": "HEAD terlepas",
+    "message": "Commit yang dibuat di sini tidak terhubung ke branch mana pun.",
+    "createBranch": "Buat branch di sini"
   }
 }

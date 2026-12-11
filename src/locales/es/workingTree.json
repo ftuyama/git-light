@@ -17,7 +17,8 @@
     "unstage": "Quitar de preparación",
     "discard": "Descartar",
     "clearSelection": "Borrar selección",
-    "selectedCount": "{count} seleccionados"
+    "selectedCount": "{count} seleccionados",
+    "stashSelected": "Stash"
   },
   "state": {
     "loadingFiles": "Cargando archivos…",
@@ -68,8 +69,8 @@
     "pathCopied": "Ruta copiada en el portapapeles",
     "viewDiff": "Ver las diferencias",
     "restoreVersion": "Restaurar el archivo desde esta versión",
-    "useOurs": "Usar el nuestro",
-    "useTheirs": "Usar el suyo",
+    "useOurs": "Tomar actual",
+    "useTheirs": "Tomar entrante",
     "markResolved": "Marcar como resuelto",
     "resolveConflict": "Resolver conflicto",
     "stage": "Preparar cambios",
@@ -85,7 +86,8 @@
     "createPatch": "Crear parche…",
     "deleteFile": "Eliminar archivo",
     "stageFile": "Preparar archivo",
-    "unstageFile": "Quitar archivo de la preparación"
+    "unstageFile": "Quitar archivo de la preparación",
+    "applyStashedFile": "Aplicar archivo del stash"
   },
   "view": {
     "aria": "Vista de lista de archivos",

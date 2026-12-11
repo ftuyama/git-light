@@ -8,7 +8,7 @@ import { isHeadBranch } from '@/lib/git/headRef'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import { useUiStore } from '@/stores/ui'
 import { buildGraphView, type GraphView } from './graphView'
-import type { Branch, Commit } from '@/types/git'
+import type { Branch, Commit, Stash } from '@/types/git'
 import type { RepositoryState } from './types'
 
 export const repositoryGetters = {
@@ -24,6 +24,13 @@ export const repositoryGetters = {
     state.workingTree.filter((f) => !f.staged && f.status !== 'conflicted'),
   conflictedFiles: (state: RepositoryState) =>
     state.workingTree.filter((f) => f.status === 'conflicted'),
+  /** Stashes the graph renders; hidden stashes stay in the sidebar and data. */
+  visibleStashes(state: RepositoryState): Stash[] {
+    const hidden = new Set(
+      useUiStore().hiddenStashShasFor(state.repository?.path),
+    )
+    return hidden.size === 0 ? state.stashes : state.stashes.filter((s) => !hidden.has(s.sha))
+  },
   hasPendingChanges(): boolean {
     return (
       this.unstagedFiles.length > 0 ||
@@ -69,6 +76,7 @@ export const repositoryGetters = {
     // are typed as functions; the cast reaches the resolved value.
     const view = (this as unknown as { graphView: GraphView }).graphView
     const hasPending = (this as unknown as { hasPendingChanges: boolean }).hasPendingChanges
+    const stashes = (this as unknown as { visibleStashes: Stash[] }).visibleStashes
     const indexBySha = buildCommitIndex(view.commits)
 
     // Commits that already show a WIP row: the pending row and dirty linked
@@ -88,7 +96,7 @@ export const repositoryGetters = {
     return placeStashes({
       layout: view.layout,
       commits: view.commits,
-      stashes: state.stashes,
+      stashes,
       indexBySha,
       headIndex: view.headIndex,
       wipCommits,
