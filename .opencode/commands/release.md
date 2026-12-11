@@ -42,12 +42,13 @@ Run `/update-docs` first if other documentation is not yet synced with the codeb
 
 ## Input
 
-- **`$ARGUMENTS`** (optional): bump type or explicit version.
-  - `patch` (default) — `0.1.0` → `0.1.1`
+- **`$ARGUMENTS`** (optional): bump type, `auto`, or explicit version.
+  - `auto` (default) — infer the bump from the changes since the last `v*` tag (see Phase 2)
+  - `patch` — `0.1.0` → `0.1.1`
   - `minor` — `0.1.0` → `0.2.0`
   - `major` — `0.1.0` → `1.0.0`
   - explicit semver — e.g. `0.2.0` (use as-is)
-- If no argument, default to **patch**.
+- If no argument, default to **auto**.
 
 ## Phase 2 — Bump version
 
@@ -58,7 +59,29 @@ Run `/update-docs` first if other documentation is not yet synced with the codeb
 git tag -l 'v*'
 git ls-remote --tags origin 'v*'
 ```
-3. Compute the new semver from `$ARGUMENTS` (default patch).
+3. Determine the bump type. With `$ARGUMENTS` set to `patch`, `minor`, `major` or an explicit semver, use it as-is. With `auto` (default), inspect every commit since the last `v*` tag:
+
+```bash
+git describe --tags --abbrev=0 --match 'v*'
+git log --format='%s%n%b%n---' "$(git describe --tags --abbrev=0 --match 'v*')..HEAD"
+```
+
+   Pick the highest bump that any change justifies, following
+   [Conventional Commits](https://www.conventionalcommits.org/):
+
+   | Signal in the range | Bump |
+   |---------------------|------|
+   | Subject with `!` before `:` (`feat(api)!: …`, `fix!: …`) or a `BREAKING CHANGE:` footer | **major** |
+   | Any `feat:` / `feat(scope):` commit | **minor** |
+   | Any other commit (`fix`, `perf`, `refactor`, `chore`, `build`, `ci`, `docs`, `style`, `test`, `revert`) | **patch** |
+
+   - The range starts after the last release tag, so `Release vX.Y.Z` commits never influence the result. If the last tag is not an ancestor of `HEAD` (e.g. a tag on another branch), fall back to `git log` of the commits not on any tag (`git log --format='%s' --not $(git tag -l 'v*')`) and say so.
+   - Uncommitted work is not classified by type. If the range has no `feat`/breaking signal but `git status` shows pending changes, treat it as at least **patch**.
+   - If the range is empty and there is nothing to commit, stop — there is nothing to release.
+   - State the decision before bumping: the last tag, the commit types found, the chosen bump, and the resulting version. For example: `v1.4.9 → v1.5.0 (minor): 3 feat, 1 chore since v1.4.9`.
+   - Prefer a higher bump when a change is ambiguous (mixing features and fixes is minor; a breaking change anywhere is major).
+   - An explicit `$ARGUMENTS` type always wins; inference only runs for `auto` or when no argument is given.
+
 4. Update `"version"` in `package.json` only (source of truth).
 5. Sync all other version markers from `package.json` via [`scripts/sync-version.mjs`](../../scripts/sync-version.mjs):
 
@@ -143,6 +166,7 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 ## Response checklist
 
 - [ ] Screenshots at 1440×900 refreshed **only if the UI changed visually** (`docs/screenshot.png` + all four gallery assets, captured after the version bump so the footer shows the new version; README captions and landing page alt/titlebar/gallery copy synced alongside); otherwise the existing assets are kept
+- [ ] Bump type inferred from the commits since the last tag (or taken from `$ARGUMENTS`) and reported before bumping
 - [ ] Version bumped in `package.json`
 - [ ] `npm run sync-version` run (`package-lock.json`, `docs/llms.txt`, `docs/llms-full.txt`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` match; `docs/` site + sitemap regenerated; `src-tauri/Cargo.lock` staged)
 - [ ] `npm run typecheck`, `npm run test`, `npm run build`, `cargo clippy`, `cargo fmt --check` pass

@@ -194,6 +194,8 @@ Update `"version"` in [package.json](package.json) only, following
 | Minor | `0.1.2` → `0.2.0` |
 | Major | `0.1.2` → `1.0.0` |
 
+The `/release` command picks this automatically from the commits since the last tag: breaking changes bump major, `feat` bumps minor, everything else bumps patch. Pass `patch`, `minor`, `major` or an explicit version to override.
+
 Then sync derived markers:
 
 ```bash
