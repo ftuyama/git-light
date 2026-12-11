@@ -2,7 +2,6 @@ import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
-import { revealScrollAlign } from '@/lib/graph/revealScroll'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import {
   buildGraphRows,
@@ -157,21 +156,13 @@ export function useCommitGraphVirtualList(options: {
   function applyReveal(): void {
     const request = pendingReveal.value
     if (!request) return
-    const element = scrollEl.value
-    if (!element) return
+    if (!scrollEl.value) return
     const commitIndex = commitIndexBySha.value.get(request.sha) ?? -1
     if (commitIndex < 0) return
     const virtualIndex = virtualIndexForCommitIndex(commitIndex)
     if (virtualIndex < 0) return
-    const size = rowHeight.value
-    const align = revealScrollAlign({
-      rowTop: virtualIndex * size,
-      rowHeight: size,
-      scrollTop: element.scrollTop,
-      viewportHeight: element.clientHeight,
-    })
-    if (!align) return
-    virtualizer.value.scrollToIndex(virtualIndex, { align })
+    // Center so the commit's ancestors and descendants both stay in view.
+    virtualizer.value.scrollToIndex(virtualIndex, { align: 'center' })
   }
 
   /**
@@ -186,8 +177,7 @@ export function useCommitGraphVirtualList(options: {
     })
   }
 
-  // Checkout and similar jumps mirror GitKraken: a commit already in view
-  // keeps the scroll where it is, otherwise it is centered.
+  // Checkout centers the new HEAD so commits on both sides stay visible.
   watch(
     () => selection.revealRequest,
     (request) => {

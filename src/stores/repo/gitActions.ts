@@ -235,9 +235,8 @@ export const gitActions = {
         this.refreshing = false
       }
       if (switchingBranch) {
-        // Show the new HEAD instead of the newest commit from any branch. The
-        // graph keeps the viewport when HEAD is already visible and centers it
-        // otherwise, mirroring GitKraken.
+        // Show the new HEAD centered, instead of the newest commit from any
+        // branch, so commits on both sides of it stay visible.
         const headIndex = computeHeadCommitIndex(this.commits, this.repository?.headSha)
         const headSha = headIndex >= 0 ? this.commits[headIndex].sha : this.commits[0]?.sha
         useSelectionStore().revealCommit(headSha ?? null)
