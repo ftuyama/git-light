@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Απόκρυψη αριστερής πλαϊνής στήλης",
+    "searchPlaceholder": "Αναζήτηση κλάδων",
+    "noMatches": "Δεν υπάρχουν κλάδοι που να ταιριάζουν με «{query}»",
+    "allHidden": "Όλα τα πάνελ είναι κρυμμένα — δεξί κλικ για εμφάνιση πάνελ"
+  },
+  "row": {
+    "dragHint": "Σύρετε πάνω σε άλλον κλάδο για συγχώνευση ή rebase",
+    "actions": "Ενέργειες κλάδου",
+    "pin": "Καρφίτσωμα κλάδου",
+    "unpin": "Ξεκαρφίτσωμα κλάδου",
+    "hide": "Απόκρυψη κλάδου από τον γράφο",
+    "show": "Εμφάνιση κλάδου στον γράφο"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout τοπικού κλάδου",
+    "deleteRemote": "Διαγραφή απομακρυσμένου κλάδου",
+    "createHere": "Δημιουργία κλάδου εδώ",
+    "setUpstream": "Ορισμός upstream",
+    "compareWithCurrent": "Σύγκριση με τον τρέχοντα",
+    "pin": "Καρφίτσωμα στα αγαπημένα",
+    "unpin": "Ξεκαρφίτσωμα",
+    "deleteInFolder": "Διαγραφή {count} κλάδου στον φάκελο \"{folder}\" | Διαγραφή {count} κλαδών στον φάκελο \"{folder}\"",
+    "noneToDelete": "Δεν υπάρχουν κλάδοι για διαγραφή"
+  },
+  "tags": {
+    "checkout": "Checkout ετικέτας",
+    "deleteTag": "Διαγραφή ετικέτας",
+    "create": "Δημιουργία ετικέτας"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Διαγραφή",
+    "summary": "στον {branch} · {count} αρχείο | στον {branch} · {count} αρχεία",
+    "hide": "Απόκρυψη από τον γράφο",
+    "show": "Εμφάνιση στον γράφο",
+    "hideAll": "Απόκρυψη όλων των stash",
+    "showAll": "Εμφάνιση όλων των stash"
+  },
+  "worktrees": {
+    "reveal": "Εμφάνιση στον Finder",
+    "remove": "Αφαίρεση αυτού του worktree",
+    "removeAndDeleteBranch": "Αφαίρεση worktree και διαγραφή κλάδου",
+    "add": "Προσθήκη worktree"
+  },
+  "favorites": {
+    "empty": "Καρφιτσώστε κλάδους για να τους βλέπετε εδώ"
+  },
+  "integrate": {
+    "title": "Ενσωμάτωση κλάδων",
+    "description": "Επιλέξτε πώς θα ενσωματωθεί ο {source} με τον {target}.",
+    "mergeTitle": "Συγχώνευση στον στόχο",
+    "mergeDescription": "Συγχώνευση του {source} στον {target}",
+    "mergeStrategy": "Στρατηγική συγχώνευσης",
+    "merge": "Συγχώνευση με την επιλεγμένη στρατηγική",
+    "rebaseTitle": "Rebase στον στόχο",
+    "rebaseDescription": "Rebase του {source} πάνω στον {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Προεπιλεγμένη",
+      "description": "Fast-forward όταν είναι δυνατό, αλλιώς δημιουργία commit συγχώνευσης"
+    },
+    "ffOnly": {
+      "label": "Μόνο fast-forward",
+      "description": "Άρνηση συγχώνευσης εκτός αν είναι δυνατό fast-forward"
+    },
+    "noFf": {
+      "label": "Χωρίς fast-forward",
+      "description": "Πάντα δημιουργία commit συγχώνευσης"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash όλων των commit του κλάδου πηγής σε ένα commit"
+    }
+  }
+}

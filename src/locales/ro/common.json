@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Anulează",
+    "close": "Închide",
+    "save": "Salvează",
+    "delete": "Șterge",
+    "remove": "Elimină",
+    "rename": "Redenumește",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "retry": "Reîncearcă",
+    "refresh": "Reîmprospătează",
+    "open": "Deschide",
+    "apply": "Aplică",
+    "discard": "Renunță",
+    "confirm": "Confirmă",
+    "create": "Creează",
+    "edit": "Editează",
+    "add": "Adaugă",
+    "select": "Selectează",
+    "search": "Caută",
+    "clear": "Golește",
+    "learnMore": "Află mai multe",
+    "showMore": "Arată mai mult",
+    "showLess": "Arată mai puțin"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Data",
+    "message": "Mesaj",
+    "path": "Cale",
+    "branch": "Ramură",
+    "tag": "Etichetă",
+    "commit": "Commit",
+    "repository": "Depozit",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Închide worktree-ul",
+    "checkedOutInWorktree": "Efectuat checkout în worktree-ul {path}",
+    "changes": "Modificări",
+    "conflict": "Conflict",
+    "file": "Fișier",
+    "yes": "Da",
+    "no": "Nu"
+  },
+  "state": {
+    "loading": "Se încarcă…",
+    "empty": "Nimic de afișat aici",
+    "error": "Ceva nu a funcționat",
+    "unknown": "Necunoscut",
+    "upToDate": "La zi"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commit-uri | {count} de commit-uri",
+    "files": "{count} fișier | {count} fișiere | {count} de fișiere",
+    "changes": "{count} modificare | {count} modificări | {count} de modificări",
+    "conflicts": "{count} conflict | {count} conflicte | {count} de conflicte",
+    "branches": "{count} ramură | {count} ramuri | {count} de ramuri"
+  }
+}

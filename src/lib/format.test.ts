@@ -25,6 +25,13 @@ describe('dateFnsLocale', () => {
     expect(dateFnsLocale('sv').code).toBe('sv')
     expect(dateFnsLocale('ar').code).toBe('ar')
     expect(dateFnsLocale('hi').code).toBe('hi')
+    expect(dateFnsLocale('pt-PT').code).toBe('pt')
+    expect(dateFnsLocale('fa').code).toBe('fa-IR')
+    expect(dateFnsLocale('he').code).toBe('he')
+    expect(dateFnsLocale('th').code).toBe('th')
+    expect(dateFnsLocale('el').code).toBe('el')
+    expect(dateFnsLocale('ro').code).toBe('ro')
+    expect(dateFnsLocale('hu').code).toBe('hu')
   })
 })
 

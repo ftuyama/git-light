@@ -41,7 +41,7 @@
       "Fetch, pull, push e sincronizzazione",
       "Terminale integrato nella radice del repository (⌘J)",
       "Modalità interfaccia Base e Avanzata",
-      "Interfaccia in inglese, portoghese (Brasile), cinese semplificato, cinese tradizionale, spagnolo, francese, tedesco, giapponese, italiano, coreano, russo, turco, polacco, olandese, indonesiano, vietnamita, ucraino, ceco, svedese, arabo e hindi"
+      "Interfaccia in 28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Quali lingue sono supportate?",
-        "a": "Inglese, portoghese (Brasile), cinese semplificato, cinese tradizionale, spagnolo, francese, tedesco, giapponese, italiano, coreano, russo, turco, polacco, olandese, indonesiano, vietnamita, ucraino, ceco, svedese, arabo e hindi. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 21 lingue."
+        "a": "28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 28 lingue."
       }
     ]
   },
@@ -203,7 +203,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 lingue, incluso RTL",
+        "label": "28 lingue, incluso RTL",
         "gitkraken": "parziale",
         "githubDesktop": "parziale",
         "sourcetree": "parziale"

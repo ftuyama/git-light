@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "Αλλαγμένα αρχεία",
+    "files": "Αρχεία",
+    "changes": "Αλλαγές ({count})",
+    "staged": "Προετοιμασμένα ({count})",
+    "conflicts": "Συγκρούσεις ({count})"
+  },
+  "actions": {
+    "discardAll": "Απόρριψη όλων των αλλαγών",
+    "stageAll": "Προετοιμασία όλων",
+    "unstageAll": "Αφαίρεση όλων από προετοιμασία",
+    "stageSelected": "Προετοιμασία επιλεγμένων ({count})",
+    "unstageSelected": "Αφαίρεση επιλεγμένων από προετοιμασία ({count})",
+    "discardSelected": "Απόρριψη επιλεγμένων ({count})",
+    "stage": "Προετοιμασία",
+    "unstage": "Αφαίρεση από προετοιμασία",
+    "discard": "Απόρριψη",
+    "clearSelection": "Εκκαθάριση επιλογής",
+    "selectedCount": "{count} επιλεγμένα",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Φόρτωση αρχείων…",
+    "noFilesInCommit": "Δεν άλλαξαν αρχεία σε αυτό το commit",
+    "noChangesBetweenCommits": "Δεν υπάρχουν αλλαγές αρχείων μεταξύ αυτών των commit",
+    "noUnstaged": "Δεν υπάρχουν μη προετοιμασμένες αλλαγές",
+    "nothingStaged": "Προετοιμάστε αρχεία για να κάνετε commit"
+  },
+  "changes": {
+    "summary": "{count} αρχείο άλλαξε στον {branch} | {count} αρχεία άλλαξαν στον {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP στον {branch}",
+    "wip": "WIP",
+    "close": "Κλείσιμο αρχείων stash",
+    "nothingToStash": "Δεν υπάρχει τίποτα για stash."
+  },
+  "commit": {
+    "summary": "Commit αλλαγών σε {count} αρχείο | Commit αλλαγών σε {count} αρχεία",
+    "summaryAmend": "Amend αλλαγών σε {count} αρχείο | Amend αλλαγών σε {count} αρχεία",
+    "summaryPlaceholder": "Σύνοψη commit",
+    "summaryPlaceholderAmend": "Σύνοψη commit (κενό διατηρεί το προηγούμενο μήνυμα)",
+    "summaryLimit": "Έως {count} χαρακτήρες",
+    "descriptionPlaceholder": "Περιγραφή",
+    "noCommitsToAmend": "Δεν υπάρχουν commit για amend ακόμη",
+    "amend": "Amend προηγούμενου commit",
+    "commitAndPush": "Commit και push",
+    "amendAndPush": "Amend και push",
+    "commitAndForcePush": "Commit και force push (με lease)",
+    "amendAndForcePush": "Amend και force push (με lease)",
+    "pushOptions": "Επιλογές commit και push",
+    "shaCopied": "Αντιγράφηκε το SHA στο πρόχειρο",
+    "mergeCommit": "Commit συγχώνευσης",
+    "parents": "Γονείς:"
+  },
+  "compare": {
+    "title": "Σύγκριση commit",
+    "filesChanged": "{count} αρχείο άλλαξε | {count} αρχεία άλλαξαν",
+    "hint": "Shift+κλικ σε άλλο commit για σύγκριση",
+    "exit": "Έξοδος από λειτουργία σύγκρισης"
+  },
+  "multiSelect": {
+    "count": "{count} commit επιλεγμένα",
+    "title": "Προβολή diff {count} commit"
+  },
+  "fileHistory": {
+    "title": "Ιστορικό αρχείου"
+  },
+  "fileMenu": {
+    "viewHistory": "Ιστορικό αρχείου",
+    "revealInFinder": "Εμφάνιση στον Finder",
+    "copyPath": "Αντιγραφή διαδρομής αρχείου",
+    "pathCopied": "Αντιγράφηκε η διαδρομή στο πρόχειρο",
+    "viewDiff": "Προβολή diff",
+    "restoreVersion": "Επαναφορά αρχείου από αυτή την έκδοση",
+    "useOurs": "Διατήρηση τρέχοντος ({branch})",
+    "useTheirs": "Διατήρηση εισερχόμενου ({branch})",
+    "markResolved": "Επισήμανση ως επιλυμένο",
+    "markConflicted": "Επισήμανση ως σε σύγκρουση",
+    "resolveConflict": "Επίλυση σύγκρουσης",
+    "stage": "Προετοιμασία αλλαγών",
+    "unstage": "Αφαίρεση αλλαγών από προετοιμασία",
+    "discard": "Απόρριψη αλλαγών",
+    "ignore": "Παράβλεψη",
+    "ignoreFile": "Παράβλεψη '{name}'",
+    "ignoreFolder": "Όλα τα αρχεία στον '{folder}/'",
+    "ignoreExtension": "Όλα τα αρχεία με επέκταση '{extension}'",
+    "stashFile": "Stash αρχείου",
+    "fileBlame": "Blame αρχείου",
+    "openFile": "Άνοιγμα αρχείου",
+    "createPatch": "Δημιουργία patch από αλλαγές αρχείου",
+    "deleteFile": "Διαγραφή αρχείου",
+    "stageFile": "Προετοιμασία αρχείου",
+    "unstageFile": "Αφαίρεση αρχείου από προετοιμασία",
+    "applyStashedFile": "Εφαρμογή stash αρχείου",
+    "ignoreAndStopTracking": "Παράβλεψη και διακοπή παρακολούθησης",
+    "openInMergeTool": "Άνοιγμα σε εξωτερικό εργαλείο συγχώνευσης",
+    "openInDiffTool": "Άνοιγμα σε εξωτερικό εργαλείο diff",
+    "openInExternalEditor": "Άνοιγμα σε εξωτερικό επεξεργαστή",
+    "openInDefaultProgram": "Άνοιγμα αρχείου στο προεπιλεγμένο πρόγραμμα",
+    "editFile": "Επεξεργασία αρχείου"
+  },
+  "view": {
+    "aria": "Προβολή λίστας αρχείων",
+    "path": "Διαδρομή",
+    "tree": "Δέντρο"
+  },
+  "status": {
+    "modified": "Τροποποιημένο",
+    "added": "Προστέθηκε",
+    "deleted": "Διαγράφηκε",
+    "renamed": "Μετονομάστηκε",
+    "conflicted": "Σε σύγκρουση",
+    "copied": "Αντιγράφηκε",
+    "ignored": "Αγνοήθηκε"
+  }
+}

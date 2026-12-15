@@ -9,7 +9,8 @@ matters more than a "nicer" individual translation.
 | Code | Language | Notes |
 | --- | --- | --- |
 | `en` | English | Source of truth. Every other locale mirrors its key set. |
-| `pt-BR` | Português (Brasil) | Also used for `pt`/`pt-PT` at detection time. |
+| `pt-BR` | Português (Brasil) | Also used for bare `pt`, `pt-BR` and unrecognised `pt-*` fallbacks. |
+| `pt-PT` | Português (Portugal) | Used for `pt-PT` and European-standard variants (`pt-AO`, `pt-MZ`, `pt-CV`, `pt-GW`, `pt-ST`, `pt-TL`, `pt-MO`). Two plural forms. |
 | `zh-CN` | 简体中文 (Simplified Chinese) | `zh-TW`/`zh-Hant` are **not** covered yet. |
 | `es` | Español | Also used for `es-*` (es-419, es-MX, …) at detection time. |
 | `fr` | Français | Also used for `fr-*` (fr-CA, …) at detection time. |
@@ -29,6 +30,12 @@ matters more than a "nicer" individual translation.
 | `sv` | Svenska (Swedish) | Also used for `sv-*`. Two plural forms. |
 | `ar` | العربية (Arabic) | Also used for `ar-*`. **Six** plural forms (zero / one / two / few / many / other). Right-to-left. |
 | `hi` | हिन्दी (Hindi) | Also used for `hi-*`. Two plural forms. |
+| `fa` | فارسی (Persian) | Also used for `fa-*`. Two plural forms. Right-to-left. |
+| `he` | עברית (Hebrew) | Also used for `he-*`. **Three** plural forms (one / two / other). Right-to-left. |
+| `th` | ไทย (Thai) | Also used for `th-*`. No plural forms: **single** form. |
+| `el` | Ελληνικά (Greek) | Also used for `el-*`. Two plural forms. |
+| `ro` | Română (Romanian) | Also used for `ro-*`. **Three** plural forms (one / few / other). |
+| `hu` | Magyar (Hungarian) | Also used for `hu-*`. Count phrases use a **single** form after numerals. |
 
 Adding a locale: create `src/locales/<code>/` with the same 13 domain files,
 add the code to `APP_LOCALES` in `src/lib/locales.ts`, add the native label to
@@ -75,9 +82,11 @@ file, never in `common.json` as a one-off.
 - Interpolation is named: `{count}`, `{name}`, `{path}` — never concatenate
   translated fragments.
 - Plurals use vue-i18n pipe syntax: `{count} commit | {count} commits`.
-  pt-BR and it also have two forms; zh-CN, zh-TW, ja, ko, id and vi use a
-  **single** form. ru and pl use three; uk and cs use three; ar uses six and
-  must follow `zero | one | two | few | many | other`.
+  pt-BR, pt-PT, el and it also have two forms; fa has two; zh-CN, zh-TW, ja,
+  ko, th, id, vi and hu (after numerals) use a **single** form. ru, pl, uk and
+  cs use three; he uses three (`one | two | other`); ro uses three
+  (`one | few | other`); ar uses six and must follow
+  `zero | one | two | few | many | other`.
 - Sentence case for sentences, no trailing period for labels and buttons.
 - Never put HTML in messages; build markup around the string.
 - Empty values are rejected by the parity test.
@@ -142,6 +151,25 @@ file, never in `common.json` as a one-off.
 | shortcut / keybinding | atalho | 快捷键 | atajo | raccourci | Tastenkürzel | ショートカット | scorciatoia | 단축키 | сочетание клавиш | kısayol | skrót | sneltoets | pintasan | phím tắt |
 | command palette | paleta de comandos | 命令面板 | paleta de comandos | palette de commandes | Befehlspalette | コマンドパレット | palette dei comandi | 명령 팔레트 | палитра команд | komut paleti | paleta poleceń | opdrachtenpalet | palet perintah | bảng lệnh |
 | undo / redo | desfazer / refazer | 撤销 / 重做 | deshacer / rehacer | annuler / rétablir | Rückgängig / Wiederholen | 元に戻す / やり直す | annulla / ripeti | 실행 취소 / 다시 실행 | отменить / повторить | geri al / yinele | cofnij / ponów | ongedaan maken / opnieuw | urungkan / ulangi | hoàn tác / làm lại |
+
+### Additional locales
+
+| English | pt-PT | fa | he | th | el | ro | hu |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| repository | repositório | مخزن | מאגר | รีโพซิทอรี | αποθετήριο | depozit | tároló |
+| branch | ramo | شاخه | ענף | สาขา | κλάδος | ramură | ág |
+| remote | remoto | ریموت | מרוחק | รีโมต | απομακρυσμένο | remote | távoli |
+| remote-tracking branch | ramo de acompanhamento remoto | شاخه ردیابی ریموت | ענף מרוחק במעקב | สาขาที่ติดตามรีโมต | κλάδος παρακολούθησης απομακρυσμένου | ramură de urmărire remote | távoli követő ág |
+| tag | tag | برچسب | תג | แท็ก | ετικέτα | etichetă | címke |
+| commit | commit | کامیت | קומיט | คอมมิต | commit | commit | commit |
+| conflict | conflito | تعارض | קונפליקט | ความขัดแย้ง | σύγκρουση | conflict | konfliktus |
+| merge | merge | ادغام | מיזוג | รวม | συγχώνευση | fuziune | egyesítés |
+| merge conflict | conflito de merge | تعارض ادغام | קונפליקט מיזוג | ความขัดแย้งในการรวม | σύγκρουση συγχώνευσης | conflict de fuziune | egyesítési konfliktus |
+| stash | stash | استش | סטאש | แสตช์ | stash | stash | stash |
+| worktree | worktree | ورک‌تری | וורקטרי | เวิร์กทรี | worktree | worktree | worktree |
+| working tree | árvore de trabalho | درخت کاری | עץ עבודה | ทรีการทำงาน | δέντρο εργασίας | arbore de lucru | munkakönyvtár |
+| staging area | área de preparação | ناحیه استیج | אזור העמדה | พื้นที่จัดเตรียม | περιοχή προετοιμασίας | zonă de pregătire | előkészítő terület |
+| discard changes | descartar alterações | دور ریختن تغییرات | השלכת שינויים | ทิ้งการเปลี่ยนแปลง | απόρριψη αλλαγών | renunță la modificări | változások elvetése |
 
 ## Migration guard
 

@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "Ramură / etichetă",
+    "graph": "Grafic",
+    "sha": "SHA",
+    "when": "Când"
+  },
+  "showColumns": "Arată coloanele",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Când",
+    "timeIndicators": "Indicatori de timp",
+    "mergeIndicators": "Indicatori de fuziune"
+  },
+  "empty": {
+    "title": "Niciun commit încă",
+    "body": "Fă primul commit pentru a vedea istoricul aici."
+  },
+  "loadingMore": "Se încarcă mai multe commit-uri…",
+  "commitRow": {
+    "hiddenRefs": "+{count} mai multe",
+    "mergeCommit": "Commit de fuziune"
+  },
+  "branchInput": {
+    "placeholder": "Introdu numele ramurii"
+  },
+  "commitMenu": {
+    "checkout": "Checkout la commit",
+    "createBranch": "Creează ramură aici",
+    "mergeBranchIntoCurrent": "Fuzionează {branch} în {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} pe {branch}",
+    "deleteBranch": "Șterge {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Revert commit",
+    "mergeIntoCurrent": "Fuzionează în cea curentă",
+    "merge": "Fuziune",
+    "squashMerge": "Fuziune squash",
+    "rebaseFromHere": "Rebase de aici",
+    "interactiveRebase": "Rebase interactiv de aici",
+    "resetToHere": "Resetează ramura curentă la acest punct",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Copiază SHA",
+    "openOnGithub": "Deschide pe GitHub",
+    "hideAuthor": "Ascunde commit-urile de la {name}",
+    "cherryPickCount": "Cherry-pick {count} commit-uri…",
+    "squashCount": "Squash {count} commit-uri…",
+    "rebaseSelection": "Rebase commit-urile selectate…",
+    "clearSelection": "Golește selecția",
+    "compareSelection": "Compară commit-urile selectate",
+    "copyTagName": "Copiază numele etichetei"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout ramură locală",
+    "createBranch": "Creează ramură aici",
+    "createWorktree": "Creează worktree din ramură",
+    "mergeIntoCurrent": "Fuzionează în cea curentă",
+    "rebaseCurrentOntoThis": "Rebase ramura curentă pe aceasta",
+    "interactiveRebaseOntoThis": "Rebase interactiv pe aceasta…",
+    "cherryPickTip": "Cherry-pick ultimul commit",
+    "copyBranchName": "Copiază numele ramurii",
+    "copyTipSha": "Copiază SHA-ul ultimului commit",
+    "copyCommitLink": "Copiază linkul către commit pe GitHub",
+    "copyBranchLink": "Copiază linkul către ramură pe GitHub",
+    "copy": "Copiază",
+    "compareWithCurrent": "Compară cu cea curentă",
+    "setUpstream": "Setează upstream…",
+    "rename": "Redenumește…",
+    "pin": "Fixează la favorite",
+    "unpin": "Anulează fixarea din favorite",
+    "createTag": "Creează etichetă aici…",
+    "deleteRemote": "Șterge ramura remote",
+    "delete": "Șterge ramura",
+    "rebaseSelectionOnto": "Rebase {count} commit-uri pe această ramură",
+    "solo": "Solo",
+    "stopSolo": "Oprește solo"
+  },
+  "stashMenu": {
+    "apply": "Aplică stash-ul",
+    "pop": "Pop la stash",
+    "delete": "Șterge stash-ul",
+    "editMessage": "Editează mesajul stash-ului"
+  },
+  "stashRow": {
+    "wipOn": "WIP pe {branch}",
+    "wip": "WIP",
+    "unknownBase": "bază necunoscută",
+    "hint": "bază {sha} · în afara intervalului",
+    "hintWithSubject": "bază {sha} · {subject} · în afara intervalului",
+    "title": "Stash creat peste {base}. Acest commit nu este în intervalul încărcat (încarcă mai multe commit-uri) sau a fost rescris prin amend/rebase — în acest caz aplică stash-ul manual pe commitul succesor.",
+    "titleWithSubject": "Stash creat peste {base}, „{subject}”. Acest commit nu este în intervalul încărcat (încarcă mai multe commit-uri) sau a fost rescris prin amend/rebase — în acest caz aplică stash-ul manual pe commitul succesor.",
+    "boxTitleNoBase": "Stash (bază necunoscută)",
+    "boxTitle": "Stash peste {sha}",
+    "boxTitleOutsideView": "Stash peste {sha} — în afara intervalului încărcat",
+    "boxTitleOutsideViewWithSubject": "Stash peste {sha} „{subject}” — în afara intervalului încărcat"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Mesajul commitului",
+    "worktreeOn": "pe {branch}",
+    "status": {
+      "modified": "Modificat",
+      "added": "Adăugat",
+      "deleted": "Șters",
+      "renamed": "Redenumit",
+      "copied": "Copiat",
+      "conflicted": "În conflict",
+      "ignored": "Ignorat"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA copiat în clipboard",
+    "openingOnGithub": "Se deschide commitul pe GitHub",
+    "noGithubRemote": "Nu este configurat niciun remote GitHub pentru acest depozit",
+    "clipboardUnavailable": "Clipboard-ul nu este disponibil",
+    "copyFailed": "Nu s-a putut copia în clipboard",
+    "copied": "Copiat {target}",
+    "selectionNotLoaded": "Unele commit-uri selectate nu sunt încărcate.",
+    "linearRangeRequired": "Selectează un interval contiguu și liniar pe ramura curentă.",
+    "rebaseFromHead": "Intervalul selectat trebuie să includă vârful ramurii curente.",
+    "rootCommitRange": "Un interval care începe de la commitul rădăcină nu poate face obiectul unui rebase."
+  },
+  "copyTarget": {
+    "branchName": "numele ramurii",
+    "commitSha": "SHA-ul commitului",
+    "link": "linkul",
+    "tagName": "numele etichetei"
+  },
+  "timeMarkers": {
+    "hour1": "acum o oră",
+    "hours2": "acum 2 ore",
+    "hours6": "acum 6 ore",
+    "day1": "acum o zi",
+    "days2": "acum 2 zile",
+    "week1": "acum o săptămână",
+    "weeks2": "acum 2 săptămâni",
+    "month1": "acum o lună",
+    "months2": "acum 2 luni",
+    "months3": "acum 3 luni",
+    "months6": "acum 6 luni",
+    "year1": "acum un an",
+    "years2": "acum 2 ani",
+    "years5": "acum 5 ani"
+  },
+  "conflictBanner": {
+    "merge": "S-a găsit {count} conflict de fișier la încercarea de fuziune în {target} | S-au găsit {count} conflicte de fișier la încercarea de fuziune în {target} | S-au găsit {count} de conflicte de fișier la încercarea de fuziune în {target}",
+    "rebase": "S-a găsit {count} conflict de fișier în timpul rebase-ului | S-au găsit {count} conflicte de fișier în timpul rebase-ului | S-au găsit {count} de conflicte de fișier în timpul rebase-ului",
+    "cherryPick": "S-a găsit {count} conflict de fișier la încercarea de cherry-pick pe {target} | S-au găsit {count} conflicte de fișier la încercarea de cherry-pick pe {target} | S-au găsit {count} de conflicte de fișier la încercarea de cherry-pick pe {target}",
+    "revert": "S-a găsit {count} conflict de fișier la încercarea de revert pe {target} | S-au găsit {count} conflicte de fișier la încercarea de revert pe {target} | S-au găsit {count} de conflicte de fișier la încercarea de revert pe {target}",
+    "pending": "{count} conflict nerezolvat în {target} | {count} conflicte nerezolvate în {target} | {count} de conflicte nerezolvate în {target}"
+  },
+  "viewMenu": {
+    "title": "Opțiuni de afișare",
+    "heading": "Vizualizare commit-uri",
+    "onlyMyWork": "Doar munca mea",
+    "hiddenAuthors": "Ascunde commit-urile de la autori",
+    "noAuthors": "Niciun autor în vizualizare",
+    "clearHiddenAuthors": "Arată toți autorii",
+    "resetFilters": "Resetează filtrele de vizualizare",
+    "showHiddenBranches": "Arată ramurile ascunse ({count})",
+    "stopSoloing": "Oprește solo ({count})",
+    "showHiddenRefs": "Arată {count} etichete/remote-uri ascunse"
+  },
+  "emptyFiltered": {
+    "title": "Niciun commit nu corespunde filtrelor de vizualizare",
+    "body": "Filtrele ascund toate commit-urile încărcate. Resetează-le pentru a vedea din nou istoricul.",
+    "reset": "Resetează filtrele de vizualizare"
+  },
+  "detachedHead": {
+    "title": "HEAD detașat",
+    "message": "Commit-urile făcute aici nu sunt atașate de nicio ramură.",
+    "createBranch": "Creează ramură aici"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Pe care ramură rebasezi commit-urile selectate?"
+  },
+  "rebaseFromHere": "Rebase ramura curentă pe acest commit"
+}

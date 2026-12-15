@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "پنهان کردن نوار کناری چپ",
+    "searchPlaceholder": "جستجوی شاخه‌ها",
+    "noMatches": "هیچ شاخه‌ای با «{query}» مطابقت ندارد",
+    "allHidden": "همه پنل‌ها پنهان هستند — برای نمایش پنل‌ها راست‌کلیک کنید"
+  },
+  "row": {
+    "dragHint": "برای ادغام یا ریبیس روی شاخه دیگری بکشید",
+    "actions": "اقدامات شاخه",
+    "pin": "سنجاق کردن شاخه",
+    "unpin": "برداشتن سنجاق شاخه",
+    "hide": "پنهان کردن شاخه از نمودار",
+    "show": "نمایش شاخه در نمودار"
+  },
+  "menu": {
+    "checkout": "چک‌اوت",
+    "checkoutLocal": "چک‌اوت شاخه محلی",
+    "deleteRemote": "حذف شاخه ریموت",
+    "createHere": "ایجاد شاخه در اینجا",
+    "setUpstream": "تنظیم آپ‌استریم",
+    "compareWithCurrent": "مقایسه با شاخه فعلی",
+    "pin": "سنجاق به برگزیده‌ها",
+    "unpin": "برداشتن سنجاق",
+    "deleteInFolder": "حذف {count} شاخه در پوشه «{folder}» | حذف {count} شاخه در پوشه «{folder}»",
+    "noneToDelete": "شاخه‌ای برای حذف وجود ندارد"
+  },
+  "tags": {
+    "checkout": "چک‌اوت برچسب",
+    "deleteTag": "حذف برچسب",
+    "create": "ایجاد برچسب"
+  },
+  "stashes": {
+    "pop": "پاپ",
+    "drop": "حذف",
+    "summary": "روی {branch} · {count} فایل | روی {branch} · {count} فایل",
+    "hide": "پنهان کردن از نمودار",
+    "show": "نمایش در نمودار",
+    "hideAll": "پنهان کردن همه استش‌ها",
+    "showAll": "نمایش همه استش‌ها"
+  },
+  "worktrees": {
+    "reveal": "نمایش در Finder",
+    "remove": "حذف این ورک‌تری",
+    "removeAndDeleteBranch": "حذف ورک‌تری و شاخه",
+    "add": "افزودن ورک‌تری"
+  },
+  "favorites": {
+    "empty": "شاخه‌ها را سنجاق کنید تا اینجا نمایش داده شوند"
+  },
+  "integrate": {
+    "title": "یکپارچه‌سازی شاخه‌ها",
+    "description": "انتخاب کنید چگونه {source} را با {target} یکپارچه کنید.",
+    "mergeTitle": "ادغام در مقصد",
+    "mergeDescription": "ادغام {source} در {target}",
+    "mergeStrategy": "راهبرد ادغام",
+    "merge": "ادغام با راهبرد انتخاب‌شده",
+    "rebaseTitle": "ریبیس روی مقصد",
+    "rebaseDescription": "ریبیس {source} روی {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "پیش‌فرض",
+      "description": "در صورت امکان فست‌فوروارد، در غیر این صورت ایجاد کامیت ادغام"
+    },
+    "ffOnly": {
+      "label": "فقط فست‌فوروارد",
+      "description": "ادغام را رد کن مگر اینکه فست‌فوروارد ممکن باشد"
+    },
+    "noFf": {
+      "label": "بدون فست‌فوروارد",
+      "description": "همیشه کامیت ادغام ایجاد کن"
+    },
+    "squash": {
+      "label": "اسکواش",
+      "description": "همه کامیت‌های شاخه مبدأ را در یک کامیت اسکواش کن"
+    }
+  }
+}

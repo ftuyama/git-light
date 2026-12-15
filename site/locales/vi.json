@@ -41,7 +41,7 @@
       "Fetch, pull, push và đồng bộ",
       "Terminal tích hợp tại gốc kho lưu trữ (⌘J)",
       "Chế độ giao diện Basic và Advanced",
-      "Giao diện tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi"
+      "Giao diện 28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Những ngôn ngữ nào được hỗ trợ?",
-        "a": "Tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 21 ngôn ngữ đó."
+        "a": "28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 28 ngôn ngữ đó."
       }
     ]
   },
@@ -203,7 +203,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 ngôn ngữ, bao gồm RTL",
+        "label": "28 ngôn ngữ, bao gồm RTL",
         "gitkraken": "một phần",
         "githubDesktop": "một phần",
         "sourcetree": "một phần"

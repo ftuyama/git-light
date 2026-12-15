@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "Módosított fájlok",
+    "files": "Fájlok",
+    "changes": "Változások ({count})",
+    "staged": "Előkészítve ({count})",
+    "conflicts": "Konfliktusok ({count})"
+  },
+  "actions": {
+    "discardAll": "Minden változás elvetése",
+    "stageAll": "Összes előkészítése",
+    "unstageAll": "Összes kivétele az előkészítésből",
+    "stageSelected": "Kijelöltek előkészítése ({count})",
+    "unstageSelected": "Kijelöltek kivétele az előkészítésből ({count})",
+    "discardSelected": "Kijelöltek elvetése ({count})",
+    "stage": "Előkészít",
+    "unstage": "Előkészítésből kivesz",
+    "discard": "Elvetés",
+    "clearSelection": "Kijelölés törlése",
+    "selectedCount": "{count} kijelölve",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Fájlok betöltése…",
+    "noFilesInCommit": "Ebben a commitban nem módosult fájl",
+    "noChangesBetweenCommits": "Nincs fájlváltozás ezen commitok között",
+    "noUnstaged": "Nincsenek előkészítetlen változások",
+    "nothingStaged": "Készíts elő fájlokat a commitoláshoz"
+  },
+  "changes": {
+    "summary": "{count} fájl módosult ezen az ágon: {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP ezen az ágon: {branch}",
+    "wip": "WIP",
+    "close": "Stash-fájlok bezárása",
+    "nothingToStash": "Nincs mit stasholni."
+  },
+  "commit": {
+    "summary": "Változások commitolása ({count} fájl)",
+    "summaryAmend": "Változások amendelése ({count} fájl)",
+    "summaryPlaceholder": "Commit összefoglalója",
+    "summaryPlaceholderAmend": "Commit összefoglalója (üresen hagyva az előző üzenet marad)",
+    "summaryLimit": "Legfeljebb {count} karakter",
+    "descriptionPlaceholder": "Leírás",
+    "noCommitsToAmend": "Még nincs commit, amelyet amendelni lehetne",
+    "amend": "Előző commit amendelése",
+    "commitAndPush": "Commit és push",
+    "amendAndPush": "Amend és push",
+    "commitAndForcePush": "Commit és force push (with lease)",
+    "amendAndForcePush": "Amend és force push (with lease)",
+    "pushOptions": "Commit és push beállításai",
+    "shaCopied": "SHA a vágólapra másolva",
+    "mergeCommit": "Egyesítési commit",
+    "parents": "Szülők:"
+  },
+  "compare": {
+    "title": "Commitok összehasonlítása",
+    "filesChanged": "{count} fájl módosult",
+    "hint": "Shift+kattintás egy másik commitra az összehasonlításhoz",
+    "exit": "Kilépés az összehasonlításból"
+  },
+  "multiSelect": {
+    "count": "{count} commit kijelölve",
+    "title": "{count} commit diffjének megtekintése"
+  },
+  "fileHistory": {
+    "title": "Fájl előzményei"
+  },
+  "fileMenu": {
+    "viewHistory": "Fájl előzményei",
+    "revealInFinder": "Megjelenítés a Finderben",
+    "copyPath": "Fájl elérési útjának másolása",
+    "pathCopied": "Elérési út a vágólapra másolva",
+    "viewDiff": "Diff megtekintése",
+    "restoreVersion": "Fájl visszaállítása ebből a verzióból",
+    "useOurs": "Aktuális átvétele ({branch})",
+    "useTheirs": "Beérkező átvétele ({branch})",
+    "markResolved": "Megoldottnak jelölés",
+    "markConflicted": "Konfliktusosnak jelölés",
+    "resolveConflict": "Konfliktus feloldása",
+    "stage": "Változások előkészítése",
+    "unstage": "Változások kivétele az előkészítésből",
+    "discard": "Változások elvetése",
+    "ignore": "Figyelmen kívül hagyás",
+    "ignoreFile": "„{name}” figyelmen kívül hagyása",
+    "ignoreFolder": "Minden fájl a „{folder}/” mappában",
+    "ignoreExtension": "Minden fájl a következő kiterjesztéssel: „{extension}”",
+    "stashFile": "Fájl stasholása",
+    "fileBlame": "Fájl blame",
+    "openFile": "Fájl megnyitása",
+    "createPatch": "Patch létrehozása a fájlváltozásokból",
+    "deleteFile": "Fájl törlése",
+    "stageFile": "Fájl előkészítése",
+    "unstageFile": "Fájl kivétele az előkészítésből",
+    "applyStashedFile": "Stashbe tett fájl alkalmazása",
+    "ignoreAndStopTracking": "Figyelmen kívül hagyás és követés leállítása",
+    "openInMergeTool": "Megnyitás külső egyesítő eszközben",
+    "openInDiffTool": "Megnyitás külső diff eszközben",
+    "openInExternalEditor": "Megnyitás külső szerkesztőben",
+    "openInDefaultProgram": "Fájl megnyitása az alapértelmezett programban",
+    "editFile": "Fájl szerkesztése"
+  },
+  "view": {
+    "aria": "Fájllista nézet",
+    "path": "Elérési út",
+    "tree": "Fa"
+  },
+  "status": {
+    "modified": "Módosított",
+    "added": "Hozzáadva",
+    "deleted": "Törölt",
+    "renamed": "Átnevezve",
+    "conflicted": "Konfliktusos",
+    "copied": "Másolt",
+    "ignored": "Figyelmen kívül hagyva"
+  }
+}

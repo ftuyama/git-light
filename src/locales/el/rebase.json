@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Διαδραστικό rebase",
+    "ariaLabel": "Διαδραστικό rebase",
+    "onto": "Rebase πάνω σε",
+    "basePlaceholder": "HEAD~5, main ή SHA commit",
+    "load": "Φόρτωση",
+    "commitsAfter": "{count} commit μετά το {sha} | {count} commit μετά το {sha}",
+    "warning": "Αυτό ξαναγράφει το ιστορικό commit. Αναδιατάξτε τα commit με σύρσιμο, επιλέξτε ενέργεια για κάθε γραμμή και μετά ξεκινήστε το rebase.",
+    "loading": "Φόρτωση commit…",
+    "empty": "Εισαγάγετε ένα base ref και φορτώστε commit για να φτιάξετε το πλάνο rebase.",
+    "start": "Έναρξη rebase",
+    "cherryPickTitle": "Cherry-pick commit",
+    "cherryPickCount": "{count} commit επιλεγμένα",
+    "cherryPickWarning": "Αυτό ξαναγράφει τον τρέχοντα κλάδο εφαρμόζοντας τα επιλεγμένα commit με τη σειρά. Μπορεί να προκύψουν συγκρούσεις.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Σύρετε για αλλαγή σειράς",
+    "messagePlaceholder": "Νέο μήνυμα commit"
+  },
+  "toast": {
+    "baseRequired": "Εισαγάγετε ένα base ref (π.χ. HEAD~5 ή έναν κλάδο)",
+    "rootCommit": "Δεν είναι δυνατό squash εύρους που ξεκινά από το αρχικό commit."
+  }
+}

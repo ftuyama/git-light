@@ -41,7 +41,7 @@
       "Fetch, pull, push och synkronisering",
       "Inbäddad terminal i repositoriets rot (⌘J)",
       "Enkelt och avancerat gränssnittsläge",
-      "Gränssnitt på engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi"
+      "Gränssnitt på 28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Vilka språk stöds?",
-        "a": "Engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 21 språk."
+        "a": "28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 28 språk."
       }
     ]
   },
@@ -203,7 +203,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 språk, inklusive RTL",
+        "label": "28 språk, inklusive RTL",
         "gitkraken": "delvis",
         "githubDesktop": "delvis",
         "sourcetree": "delvis"

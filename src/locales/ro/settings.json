@@ -1,0 +1,310 @@
+{
+  "button": "Setări",
+  "dialog": {
+    "title": "Preferințe",
+    "close": "Închide preferințele"
+  },
+  "categories": {
+    "general": "General",
+    "appearance": "Aspect",
+    "editor": "Editor",
+    "interface": "Interfață",
+    "language": "Limbă",
+    "views": "Vizualizări",
+    "commitGraph": "Graficul commit-urilor",
+    "sidebar": "Bară laterală",
+    "repository": "Depozit",
+    "changes": "Modificări",
+    "commits": "Commit-uri",
+    "sync": "Sincronizare",
+    "application": "Aplicație",
+    "privacy": "Confidențialitate",
+    "shortcuts": "Scurtături",
+    "credits": "Credite"
+  },
+  "appearance": {
+    "theme": "Temă de culori",
+    "themeDescription": "Alege o paletă de culori pentru interfața aplicației.",
+    "typography": "Tipografie",
+    "codeColors": "Culori pentru cod",
+    "codeColorsDescription": "Alege culorile de sintaxă folosite pentru cod în diff-uri și blame."
+  },
+  "syntaxThemes": {
+    "app": "Potrivit cu tema aplicației",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Modul interfeței",
+    "description": "Modul de bază ascunde acțiuni avansate precum stash, rebase și terminalul. Modul avansat arată totul.",
+    "basic": "De bază",
+    "basicDescription": "Doar acțiunile Git esențiale. Ascunde stash, rebase, cherry-pick, etichetele și altele.",
+    "advanced": "Avansat",
+    "advancedDescription": "Bara de instrumente completă, secțiunile barei laterale și acțiunile commit-urilor."
+  },
+  "fontSize": {
+    "title": "Dimensiunea fontului",
+    "description": "Mărește sau micșorează textul și elementele interfeței în toată aplicația."
+  },
+  "language": {
+    "title": "Limbă",
+    "description": "Limba interfeței aplicației.",
+    "system": "Sistem",
+    "systemDescription": "Urmează limba sistemului de operare. În prezent: {language}."
+  },
+  "avatars": {
+    "title": "Avatare",
+    "authorAvatars": "Avatarele autorilor",
+    "authorAvatarsDescription": "Încarcă imagini GitHub și Gravatar pentru autorii commit-urilor. Dezactivează pentru a afișa doar inițiale și a nu trimite cereri de avatar.",
+    "clearCache": "Golește cache-ul de avatare",
+    "clearCacheDescription": "Uită numele de utilizator GitHub memorate și căutările eșuate, apoi rezolvă din nou avatarele.",
+    "clear": "Golește",
+    "cleared": "Golit"
+  },
+  "privacy": {
+    "description": "Controlează imaginile remote și datele memorate pentru autorii commit-urilor."
+  },
+  "layout": {
+    "panels": "Panouri",
+    "showLeftSidebar": "Arată bara laterală stângă",
+    "showLeftSidebarDescription": "Afișează bara laterală cu ramuri în stânga.",
+    "showRightPanel": "Arată panoul din dreapta",
+    "showRightPanelDescription": "Afișează arborele de lucru și panoul diff în dreapta.",
+    "reset": "Resetează",
+    "resetDescription": "Restaurează dimensiunile implicite ale panourilor și extinde ambele panouri laterale.",
+    "resetAction": "Resetează aspectul panourilor"
+  },
+  "statusBar": {
+    "title": "Bara de stare",
+    "description": "Alege ce elemente apar în bara de stare de jos.",
+    "version": "Versiunea aplicației",
+    "versionDescription": "Afișează versiunea aplicației în marginea stângă.",
+    "zoom": "Control zoom",
+    "zoomDescription": "Afișează selectorul de zoom al interfeței.",
+    "commits": "Numărul de commit-uri",
+    "commitsDescription": "Afișează câte commit-uri sunt încărcate în grafic.",
+    "output": "Comutator ieșire",
+    "outputDescription": "Afișează butonul care deschide panoul de ieșire Git.",
+    "stagedChanged": "Fișiere pregătite și modificate",
+    "stagedChangedDescription": "Afișează numărul de fișiere pregătite și modificate."
+  },
+  "changes": {
+    "description": "Controlează modul în care sunt listate fișierele modificate în arborele de lucru și panourile de commit-uri.",
+    "fileList": "Listă de fișiere",
+    "treeView": "Vizualizare arbore",
+    "treeViewDescription": "Grupează fișierele modificate într-o ierarhie de foldere pliabilă.",
+    "mergeConflicts": "Conflicte de fuziune",
+    "mergeTool": "Instrument extern de fuziune",
+    "mergeToolDescription": "Numele pentru git mergetool folosit la conflicte (de ex. opendiff, meld, vscode). Lasă gol pentru a folosi git config merge.tool.",
+    "mergeToolPlaceholder": "Folosește git config merge.tool"
+  },
+  "commits": {
+    "description": "Opțiuni implicite aplicate commit-urilor noi.",
+    "options": "Opțiuni commit",
+    "signOff": "Adaugă sign-off la commit",
+    "signOffDescription": "Adaugă un footer Signed-off-by în mesajele commit-urilor (--signoff).",
+    "sign": "Semnează commitul (GPG/SSH)",
+    "signDescription": "Semnează cu cheia GPG/SSH (-S). Necesită user.signingkey în configurația git."
+  },
+  "commitGraph": {
+    "description": "Controlează ce commit-uri apar în grafic și ce coloane sunt afișate.",
+    "history": "Istoric",
+    "showAllBranches": "Arată toate ramurile",
+    "showAllBranchesDescription": "Afișează commit-urile din toate ramurile, nu doar cele din ramura curentă.",
+    "recentCommits": "Commit-uri recente de încărcat",
+    "recentCommitsSummary": "Numărul maxim de commit-uri preluate pentru grafic.",
+    "recentCommitsDescription": "Numărul maxim de commit-uri preluate pentru grafic. Minim {min}; recomandat {recommended}.",
+    "columns": "Coloane",
+    "columnsDescription": "Alege ce coloane opționale sunt afișate în rândurile graficului.",
+    "indicators": "Indicatori",
+    "timeIndicators": "Indicatori de timp",
+    "timeIndicatorsDescription": "Afișează separatoare precum „acum o săptămână” între commit-uri în grafic.",
+    "mergeIndicators": "Indicatori de fuziune",
+    "mergeIndicatorsDescription": "Marchează commit-urile de fuziune cu o pictogramă de fuziune în coloana mesajului commitului.",
+    "columnWidths": "Lățimi coloane",
+    "resetWidths": "Resetează lățimile",
+    "columnWidthsDescription": "Lățimi exacte în pixeli sau trage marginile coloanelor în antetul graficului.",
+    "filters": "Filtre",
+    "onlyMyWork": "Doar munca mea",
+    "onlyMyWorkDescription": "Afișează toate commit-urile tale plus istoricul first-parent al ramurilor main/qa pentru context. Ramurile laterale ale altor persoane rămân ascunse. Se potrivește cu emailul din git user.email.",
+    "hiddenAuthors": "Autori ascunși",
+    "hiddenAuthorsDescription": "Commit-urile de la acești autori sunt ascunse din grafic. Ascunde mai mulți din meniul clic dreapta al unui commit.",
+    "noLoadedAuthors": "Nu sunt încărcați autori încă. Deschide un depozit pentru a-i vedea.",
+    "clearHiddenAuthors": "Arată toți autorii"
+  },
+  "columnDescriptions": {
+    "author": "Afișează avatarul și numele autorului commitului în fiecare rând.",
+    "sha": "Afișează hash-ul prescurtat al commitului în fiecare rând.",
+    "when": "Afișează cât timp a trecut de la fiecare commit."
+  },
+  "sidebar": {
+    "description": "Alege cum este afișată fiecare secțiune a barei laterale de ramuri: extinsă, restrânsă la antet sau ascunsă complet.",
+    "sections": "Secțiuni"
+  },
+  "sectionDescriptions": {
+    "favorites": "Ramuri fixate afișate în partea de sus a barei laterale.",
+    "localBranches": "Lista ramurilor locale și grupurile de ramuri.",
+    "remoteBranches": "Ramuri de urmărire remote grupate pe remote.",
+    "tags": "Etichete adnotate și ușoare din depozit.",
+    "stashes": "Stash-uri salvate cu mesaj și contextul ramurii.",
+    "worktrees": "Worktree-uri legate și căile lor de checkout."
+  },
+  "sync": {
+    "description": "Menține ramurile de urmărire remote actualizate fără a părăsi aplicația.",
+    "backgroundFetch": "Fetch în fundal",
+    "autoFetchInterval": "Interval de auto-fetch",
+    "autoFetchIntervalDescription": "Face fetch în tăcere la toate remote-urile conform unui program. Fără banner, fără notificare — graficul se actualizează pur și simplu."
+  },
+  "intervals": {
+    "disabled": "Dezactivat",
+    "everyMinute": "În fiecare minut",
+    "every5Minutes": "La fiecare 5 minute",
+    "every10Minutes": "La fiecare 10 minute",
+    "every30Minutes": "La fiecare 30 de minute",
+    "everyHour": "În fiecare oră",
+    "every2Hours": "La fiecare 2 ore"
+  },
+  "credits": {
+    "version": "Versiunea {version}",
+    "description": "Client Git desktop gratuit și open-source (Tauri 2, Vue 3, TypeScript, Rust) — alternativă orientată spre grafic la GitKraken, cu grafic de commit-uri, ramuri, zonă de pregătire și operații Git locale reale.",
+    "builtBy": "Creat de",
+    "license": "Licența {license}",
+    "website": "Site web",
+    "sourceCode": "Cod sursă",
+    "sponsor": "Susține pe Ko-fi",
+    "links": "Linkuri",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light există datorită acestor proiecte și contribuitorilor lor."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Când"
+  },
+  "columnWidths": {
+    "refs": "Ramură / etichetă",
+    "graph": "Grafic",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Când",
+    "ariaLabel": "Lățimea coloanei {name}",
+    "hidden": "{range} · ascuns"
+  },
+  "sections": {
+    "favorites": "Favorite",
+    "localBranches": "Locale",
+    "remoteBranches": "Remote",
+    "tags": "Etichete",
+    "stashes": "Stash-uri",
+    "worktrees": "Worktree-uri"
+  },
+  "sectionStates": {
+    "expanded": "Extinsă",
+    "collapsed": "Restrânsă",
+    "hidden": "Ascunsă"
+  },
+  "themes": {
+    "default": {
+      "label": "Implicit",
+      "description": "Paletă întunecată cu accente albastre."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Temă Dracula clasică cu accente mov și roz."
+    },
+    "light": {
+      "label": "Deschis",
+      "description": "Paletă deschisă curată, inspirată de GitHub și VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Paletă întunecată caldă, cărbune, inspirată de claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Paletă albastru închis Tokyo Night cu accente albastru viu și mov."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Paletă rece arctică albastru-cenușiu cu accente de gheață."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Paletă retro caldă cu galben îndrăzneț și tonuri pământii."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Paletă de miezul nopții stinsă, cu accente delicate de roz și iris."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Cunoscuta paletă Atom One Dark cu un accent albastru."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Paletă deschisă caldă cu contrast redus, din Solarized."
+    },
+    "custom": {
+      "label": "Personalizat",
+      "description": "Alege propriile culori de bază, iar restul sunt derivate automat."
+    },
+    "system": {
+      "label": "Sistem",
+      "description": "Se potrivește cu aspectul sistemului de operare."
+    }
+  },
+  "customTheme": {
+    "title": "Culori personalizate",
+    "description": "Alege culorile de bază. Bordurile, stările de hover, textul estompat și evidențierea sintaxei sunt derivate din ele.",
+    "reset": "Resetează culorile",
+    "app": "Fundal",
+    "panel": "Suprafață",
+    "fg": "Text",
+    "accent": "Accent",
+    "success": "Succes",
+    "warning": "Avertisment",
+    "danger": "Pericol"
+  },
+  "shortcuts": {
+    "disable": "Dezactivează scurtătura {name}",
+    "reset": "Resetează scurtătura {name}",
+    "conflictsWith": "Intră în conflict cu: {names}",
+    "description": "Apasă pe o scurtătură pentru a înregistra una nouă. Esc anulează. Conflictele sunt evidențiate.",
+    "restoreDefaults": "Restaurează valorile implicite",
+    "disableTooltip": "Dezactivează (șterge scurtătura)",
+    "resetTooltip": "Resetează la valoarea implicită",
+    "recordHint": "Apasă pentru a înregistra o scurtătură nouă",
+    "recordingHint": "Apasă tastele pentru scurtătură, Esc pentru a anula",
+    "recording": "Apasă tastele…"
+  },
+  "search": {
+    "title": "Caută setări",
+    "open": "Caută setări",
+    "openTooltip": "Caută setări (/)",
+    "placeholder": "Caută setări…",
+    "resultOne": "{count} rezultat",
+    "resultMany": "{count} rezultate",
+    "empty": "Nicio setare nu corespunde cu „{query}”.",
+    "columnAuthor": "Coloana Autor",
+    "columnSha": "Coloana SHA",
+    "columnWhen": "Coloana Când",
+    "credits": "Credite și versiune",
+    "creditsDescription": "Versiunea aplicației, linkurile autorului și creditele terților.",
+    "shortcutDescription": "Scurtătură · {category}"
+  },
+  "editor": {
+    "font": "Font",
+    "defaultFont": "Implicit",
+    "monospaceOnly": "Arată doar fonturi monospațiate",
+    "fontSize": "Dimensiunea fontului",
+    "tabSize": "Dimensiunea tabului",
+    "display": "Afișare",
+    "syntaxHighlighting": "Evidențierea sintaxei",
+    "lineNumbers": "Arată numerele liniilor",
+    "wordWrap": "Împărțire pe linii"
+  }
+}

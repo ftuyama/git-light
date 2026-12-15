@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Ocultar barra lateral esquerda",
+    "searchPlaceholder": "Pesquisar ramos",
+    "noMatches": "Nenhum ramo corresponde a “{query}”",
+    "allHidden": "Todos os painéis estão ocultos — clique com o botão direito para mostrar painéis"
+  },
+  "row": {
+    "dragHint": "Arraste para outro ramo para fazer merge ou rebase",
+    "actions": "Ações do ramo",
+    "pin": "Afixar ramo",
+    "unpin": "Desafixar ramo",
+    "hide": "Ocultar ramo do grafo",
+    "show": "Mostrar ramo no grafo"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Fazer checkout do ramo local",
+    "deleteRemote": "Eliminar ramo remoto",
+    "createHere": "Criar ramo aqui",
+    "setUpstream": "Definir upstream",
+    "compareWithCurrent": "Comparar com o atual",
+    "pin": "Afixar nos favoritos",
+    "unpin": "Remover dos favoritos",
+    "deleteInFolder": "Eliminar {count} ramo na pasta \"{folder}\" | Eliminar {count} ramos na pasta \"{folder}\"",
+    "noneToDelete": "Não há ramos para eliminar"
+  },
+  "tags": {
+    "checkout": "Fazer checkout da tag",
+    "deleteTag": "Eliminar tag",
+    "create": "Criar tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Descartar",
+    "summary": "em {branch} · {count} ficheiro | em {branch} · {count} ficheiros",
+    "hide": "Ocultar do grafo",
+    "show": "Mostrar no grafo",
+    "hideAll": "Ocultar todos os stashes",
+    "showAll": "Mostrar todos os stashes"
+  },
+  "worktrees": {
+    "reveal": "Revelar no Finder",
+    "remove": "Remover este worktree",
+    "removeAndDeleteBranch": "Remover worktree e eliminar ramo",
+    "add": "Adicionar worktree"
+  },
+  "favorites": {
+    "empty": "Afixe ramos para os ver aqui"
+  },
+  "integrate": {
+    "title": "Integrar ramos",
+    "description": "Escolha como integrar {source} em {target}.",
+    "mergeTitle": "Fazer merge no destino",
+    "mergeDescription": "Fazer merge de {source} em {target}",
+    "mergeStrategy": "Estratégia de merge",
+    "merge": "Fazer merge com a estratégia selecionada",
+    "rebaseTitle": "Fazer rebase sobre o destino",
+    "rebaseDescription": "Fazer rebase de {source} sobre {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Predefinido",
+      "description": "Fast-forward quando possível; caso contrário, criar um commit de merge"
+    },
+    "ffOnly": {
+      "label": "Apenas fast-forward",
+      "description": "Recusar o merge a menos que seja possível um fast-forward"
+    },
+    "noFf": {
+      "label": "Sem fast-forward",
+      "description": "Criar sempre um commit de merge"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Juntar todos os commits do ramo de origem num único commit"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "A operação produziu conflitos de merge que precisam de ser resolvidos.",
+  "Authentication": "A autenticação falhou. Verifique as suas chaves SSH ou o gestor de credenciais.",
+  "RepositoryNotFound": "Não foi possível encontrar o repositório.",
+  "NotARepository": "Esta pasta não é um repositório Git.",
+  "BareRepository": "Os repositórios bare não são suportados.",
+  "DetachedHead": "O HEAD está separado.",
+  "RemoteRejected": "O remoto rejeitou o push.",
+  "NothingToCommit": "Não há alterações preparadas para fazer commit.",
+  "Network": "Ocorreu um erro de rede ao contactar o remoto.",
+  "DirtyWorktree": "Tem alterações sem commit que seriam substituídas.",
+  "Cancelled": "A operação foi cancelada.",
+  "Unknown": "Ocorreu um erro inesperado do Git."
+}

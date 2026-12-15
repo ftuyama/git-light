@@ -41,7 +41,7 @@
       "Fetch, Pull, Push und Sync",
       "Eingebettetes Terminal im Repository-Stamm (⌘J)",
       "Grund- und Erweitert-Modus der Oberfläche",
-      "Oberfläche auf Englisch, Portugiesisch (Brasilien), vereinfachtem Chinesisch, traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi"
+      "Oberfläche in 28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Welche Sprachen werden unterstützt?",
-        "a": "Englisch, Portugiesisch (Brasilien), vereinfachtes Chinesisch, traditionelles Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 21 Sprachen verfügbar."
+        "a": "28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 28 Sprachen verfügbar."
       }
     ]
   },
@@ -203,7 +203,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 Sprachen, inklusive RTL",
+        "label": "28 Sprachen, inklusive RTL",
         "gitkraken": "teilweise",
         "githubDesktop": "teilweise",
         "sourcetree": "teilweise"

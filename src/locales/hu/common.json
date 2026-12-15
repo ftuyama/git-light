@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "save": "Mentés",
+    "delete": "Törlés",
+    "remove": "Eltávolítás",
+    "rename": "Átnevezés",
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "retry": "Újrapróbálás",
+    "refresh": "Frissítés",
+    "open": "Megnyitás",
+    "apply": "Alkalmazás",
+    "discard": "Elvetés",
+    "confirm": "Megerősítés",
+    "create": "Létrehozás",
+    "edit": "Szerkesztés",
+    "add": "Hozzáadás",
+    "select": "Kiválasztás",
+    "search": "Keresés",
+    "clear": "Kiürítés",
+    "learnMore": "További információ",
+    "showMore": "Továbbiak",
+    "showLess": "Kevesebb"
+  },
+  "labels": {
+    "author": "Szerző",
+    "date": "Dátum",
+    "message": "Üzenet",
+    "path": "Elérési út",
+    "branch": "Ág",
+    "tag": "Címke",
+    "commit": "Commit",
+    "repository": "Tároló",
+    "remote": "Távoli",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Worktree bezárása",
+    "checkedOutInWorktree": "Checkoutolva a(z) {path} worktree-ban",
+    "changes": "Változások",
+    "conflict": "Konfliktus",
+    "file": "Fájl",
+    "yes": "Igen",
+    "no": "Nem"
+  },
+  "state": {
+    "loading": "Betöltés…",
+    "empty": "Itt nincs megjeleníthető elem",
+    "error": "Valami hiba történt",
+    "unknown": "Ismeretlen",
+    "upToDate": "Naprakész"
+  },
+  "count": {
+    "commits": "{count} commit",
+    "files": "{count} fájl",
+    "changes": "{count} változás",
+    "conflicts": "{count} konfliktus",
+    "branches": "{count} ág"
+  }
+}

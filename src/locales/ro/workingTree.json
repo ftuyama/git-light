@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "Fișiere modificate",
+    "files": "Fișiere",
+    "changes": "Modificări ({count})",
+    "staged": "Pregătite ({count})",
+    "conflicts": "Conflicte ({count})"
+  },
+  "actions": {
+    "discardAll": "Renunță la toate modificările",
+    "stageAll": "Pregătește tot",
+    "unstageAll": "Scoate tot din pregătire",
+    "stageSelected": "Pregătește selecția ({count})",
+    "unstageSelected": "Scoate selecția din pregătire ({count})",
+    "discardSelected": "Renunță la selecție ({count})",
+    "stage": "Pregătește",
+    "unstage": "Scoate din pregătire",
+    "discard": "Renunță",
+    "clearSelection": "Golește selecția",
+    "selectedCount": "{count} selectate",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Se încarcă fișierele…",
+    "noFilesInCommit": "Niciun fișier modificat în acest commit",
+    "noChangesBetweenCommits": "Nicio modificare de fișier între aceste commit-uri",
+    "noUnstaged": "Nicio modificare nepregătită",
+    "nothingStaged": "Pregătește fișiere pentru a face commit"
+  },
+  "changes": {
+    "summary": "{count} fișier modificat pe {branch} | {count} fișiere modificate pe {branch} | {count} de fișiere modificate pe {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP pe {branch}",
+    "wip": "WIP",
+    "close": "Închide fișierele din stash",
+    "nothingToStash": "Nimic de pus în stash."
+  },
+  "commit": {
+    "summary": "Fă commit cu modificările din {count} fișier | Fă commit cu modificările din {count} fișiere | Fă commit cu modificările din {count} de fișiere",
+    "summaryAmend": "Modifică ultimul commit cu modificările din {count} fișier | Modifică ultimul commit cu modificările din {count} fișiere | Modifică ultimul commit cu modificările din {count} de fișiere",
+    "summaryPlaceholder": "Rezumatul commitului",
+    "summaryPlaceholderAmend": "Rezumatul commitului (gol păstrează mesajul anterior)",
+    "summaryLimit": "Până la {count} caractere",
+    "descriptionPlaceholder": "Descriere",
+    "noCommitsToAmend": "Niciun commit de modificat încă",
+    "amend": "Modifică ultimul commit",
+    "commitAndPush": "Commit și Push",
+    "amendAndPush": "Modifică și Push",
+    "commitAndForcePush": "Commit și Force Push (cu lease)",
+    "amendAndForcePush": "Modifică și Force Push (cu lease)",
+    "pushOptions": "Opțiuni commit și push",
+    "shaCopied": "SHA copiat în clipboard",
+    "mergeCommit": "Commit de fuziune",
+    "parents": "Părinți:"
+  },
+  "compare": {
+    "title": "Se compară commit-urile",
+    "filesChanged": "{count} fișier modificat | {count} fișiere modificate | {count} de fișiere modificate",
+    "hint": "Shift + clic pe alt commit pentru a compara",
+    "exit": "Ieși din modul de comparare"
+  },
+  "multiSelect": {
+    "count": "{count} commit-uri selectate",
+    "title": "Se afișează diff-ul pentru {count} commit-uri"
+  },
+  "fileHistory": {
+    "title": "Istoricul fișierului"
+  },
+  "fileMenu": {
+    "viewHistory": "Istoricul fișierului",
+    "revealInFinder": "Arată în Finder",
+    "copyPath": "Copiază calea fișierului",
+    "pathCopied": "Cale copiată în clipboard",
+    "viewDiff": "Vezi diff-ul",
+    "restoreVersion": "Restaurează fișierul din această versiune",
+    "useOurs": "Ia varianta curentă ({branch})",
+    "useTheirs": "Ia varianta primită ({branch})",
+    "markResolved": "Marchează ca rezolvat",
+    "markConflicted": "Marchează ca în conflict",
+    "resolveConflict": "Rezolvă conflictul",
+    "stage": "Pregătește modificările",
+    "unstage": "Scoate modificările din pregătire",
+    "discard": "Renunță la modificări",
+    "ignore": "Ignoră",
+    "ignoreFile": "Ignoră '{name}'",
+    "ignoreFolder": "Toate fișierele din '{folder}/'",
+    "ignoreExtension": "Toate fișierele cu extensia '{extension}'",
+    "stashFile": "Pune fișierul în stash",
+    "fileBlame": "Blame fișier",
+    "openFile": "Deschide fișierul",
+    "createPatch": "Creează patch din modificările fișierului",
+    "deleteFile": "Șterge fișierul",
+    "stageFile": "Pregătește fișierul",
+    "unstageFile": "Scoate fișierul din pregătire",
+    "applyStashedFile": "Aplică fișierul din stash",
+    "ignoreAndStopTracking": "Ignoră și oprește urmărirea",
+    "openInMergeTool": "Deschide în instrumentul extern de fuziune",
+    "openInDiffTool": "Deschide în instrumentul extern de diff",
+    "openInExternalEditor": "Deschide în editorul extern",
+    "openInDefaultProgram": "Deschide fișierul în programul implicit",
+    "editFile": "Editează fișierul"
+  },
+  "view": {
+    "aria": "Vizualizarea listei de fișiere",
+    "path": "Cale",
+    "tree": "Arbore"
+  },
+  "status": {
+    "modified": "Modificat",
+    "added": "Adăugat",
+    "deleted": "Șters",
+    "renamed": "Redenumit",
+    "conflicted": "În conflict",
+    "copied": "Copiat",
+    "ignored": "Ignorat"
+  }
+}

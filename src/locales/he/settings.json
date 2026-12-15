@@ -1,0 +1,310 @@
+{
+  "button": "הגדרות",
+  "dialog": {
+    "title": "העדפות",
+    "close": "סגירת ההעדפות"
+  },
+  "categories": {
+    "general": "כללי",
+    "appearance": "מראה",
+    "editor": "עורך",
+    "interface": "ממשק",
+    "language": "שפה",
+    "views": "תצוגות",
+    "commitGraph": "גרף קומיטים",
+    "sidebar": "סרגל צד",
+    "repository": "מאגר",
+    "changes": "שינויים",
+    "commits": "קומיטים",
+    "sync": "סנכרון",
+    "application": "אפליקציה",
+    "privacy": "פרטיות",
+    "shortcuts": "קיצורי מקשים",
+    "credits": "קרדיטים"
+  },
+  "appearance": {
+    "theme": "ערכת נושא",
+    "themeDescription": "בחר ערכת צבעים לממשק האפליקציה.",
+    "typography": "טיפוגרפיה",
+    "codeColors": "צבעי קוד",
+    "codeColorsDescription": "בחר את צבעי התחביר המשמשים לקוד בדיפים וב-blame."
+  },
+  "syntaxThemes": {
+    "app": "התאמה לערכת הנושא של האפליקציה",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "מצב ממשק",
+    "description": "מצב בסיסי מסתיר פעולות מתקדמות כמו סטאש, ריבייס וטרמינל. מצב מתקדם מציג הכול.",
+    "basic": "בסיסי",
+    "basicDescription": "רק פעולות Git חיוניות. מסתיר סטאש, ריבייס, צ'רי-פיק, תגים ועוד.",
+    "advanced": "מתקדם",
+    "advancedDescription": "סרגל כלים מלא, מקטעי סרגל צד ופעולות קומיט."
+  },
+  "fontSize": {
+    "title": "גודל גופן",
+    "description": "הגדלה או הקטנה של טקסט ורכיבי ממשק בכל האפליקציה."
+  },
+  "language": {
+    "title": "שפה",
+    "description": "שפת ממשק האפליקציה.",
+    "system": "מערכת",
+    "systemDescription": "לעקוב אחר שפת מערכת ההפעלה. כרגע {language}."
+  },
+  "avatars": {
+    "title": "תמונות פרופיל",
+    "authorAvatars": "תמונות פרופיל של מחברים",
+    "authorAvatarsDescription": "טעינת תמונות מ-GitHub ומ-Gravatar עבור מחברי קומיטים. כבה כדי להציג ראשי תיבות בלבד ולא לשלוח בקשות לתמונות.",
+    "clearCache": "ניקוי מטמון תמונות הפרופיל",
+    "clearCacheDescription": "שכחת התחברויות GitHub שנשמרו במטמון וכשלי חיפוש, ואז פתרון התמונות מחדש.",
+    "clear": "ניקוי",
+    "cleared": "נוקה"
+  },
+  "privacy": {
+    "description": "שליטה בתמונות מרוחקות ובנתונים שנשמרים במטמון עבור מחברי קומיטים."
+  },
+  "layout": {
+    "panels": "חלוניות",
+    "showLeftSidebar": "הצגת סרגל הצד השמאלי",
+    "showLeftSidebarDescription": "הצגת סרגל הענפים בצד שמאל.",
+    "showRightPanel": "הצגת החלונית הימנית",
+    "showRightPanelDescription": "הצגת עץ העבודה וחלונית הדיף בצד ימין.",
+    "reset": "איפוס",
+    "resetDescription": "שחזור גדלי החלוניות המוגדרים כברירת מחדל והרחבת שתי חלוניות הצד.",
+    "resetAction": "איפוס פריסת החלוניות"
+  },
+  "statusBar": {
+    "title": "שורת מצב",
+    "description": "בחר אילו פריטים יופיעו בשורת המצב התחתונה.",
+    "version": "גרסת האפליקציה",
+    "versionDescription": "הצגת גרסת האפליקציה בקצה השמאלי.",
+    "zoom": "בקרת זום",
+    "zoomDescription": "הצגת בורר הזום של הממשק.",
+    "commits": "ספירת קומיטים",
+    "commitsDescription": "הצגת מספר הקומיטים הטעונים בגרף.",
+    "output": "מתג פלט",
+    "outputDescription": "הצגת הכפתור שפותח את חלונית הפלט של Git.",
+    "stagedChanged": "קבצים מועמדים ומשתנים",
+    "stagedChangedDescription": "הצגת ספירת הקבצים המועמדים והמשתנים."
+  },
+  "changes": {
+    "description": "שליטה באופן הצגת הקבצים המשתנים בעץ העבודה ובחלוניות הקומיטים.",
+    "fileList": "רשימת קבצים",
+    "treeView": "תצוגת עץ",
+    "treeViewDescription": "קיבוץ קבצים משתנים במבנה תיקיות מתקפל.",
+    "mergeConflicts": "קונפליקטי מיזוג",
+    "mergeTool": "כלי מיזוג חיצוני",
+    "mergeToolDescription": "שם כלי ה-mergetool של Git לשימוש בקונפליקטים (למשל opendiff, meld, vscode). השאר ריק כדי להשתמש ב-git config merge.tool.",
+    "mergeToolPlaceholder": "שימוש ב-git config merge.tool"
+  },
+  "commits": {
+    "description": "אפשרויות ברירת מחדל המוחלות על קומיטים חדשים.",
+    "options": "אפשרויות קומיט",
+    "signOff": "חתימת אישור לקומיט",
+    "signOffDescription": "הוספת שורת Signed-off-by להודעות קומיט (--signoff).",
+    "sign": "חתימת קומיט (GPG/SSH)",
+    "signDescription": "חתימה באמצעות מפתח GPG/SSH (-S). נדרש user.signingkey ב-git config."
+  },
+  "commitGraph": {
+    "description": "שליטה אילו קומיטים יופיעו בגרף ואילו עמודות יוצגו.",
+    "history": "היסטוריה",
+    "showAllBranches": "הצגת כל הענפים",
+    "showAllBranchesDescription": "הצגת קומיטים מכל הענפים, לא רק מהענף שנמצא בצ'ק-אאוט.",
+    "recentCommits": "קומיטים אחרונים לטעינה",
+    "recentCommitsSummary": "מספר הקומיטים המרבי שנטענים לגרף.",
+    "recentCommitsDescription": "מספר הקומיטים המרבי שנטענים לגרף. מינימום {min}; מומלץ {recommended}.",
+    "columns": "עמודות",
+    "columnsDescription": "בחר אילו עמודות אופציונליות יוצגו בשורות הגרף.",
+    "indicators": "מחוונים",
+    "timeIndicators": "מחווני זמן",
+    "timeIndicatorsDescription": "הצגת מפרידים כמו “לפני שבוע” בין קומיטים בגרף.",
+    "mergeIndicators": "מחווני מיזוג",
+    "mergeIndicatorsDescription": "סימון קומיטי מיזוג בסמל מיזוג בעמודת הודעת הקומיט.",
+    "columnWidths": "רוחב עמודות",
+    "resetWidths": "איפוס רוחבים",
+    "columnWidthsDescription": "רוחבים מדויקים בפיקסלים, או גרירת קצוות העמודות בכותרת הגרף.",
+    "filters": "מסננים",
+    "onlyMyWork": "רק העבודה שלי",
+    "onlyMyWorkDescription": "הצגת כל הקומיטים שלך בתוספת היסטוריית ההורה הראשון של main/qa להקשר. ענפי הצד של אחרים נשארים מוסתרים. תואם לכתובת הדוא\"ל ב-git user.email.",
+    "hiddenAuthors": "מחברים מוסתרים",
+    "hiddenAuthorsDescription": "קומיטים ממחברים אלה מוסתרים מהגרף. הסתרת מחברים נוספים מתפריט הלחיצה הימנית של קומיט.",
+    "noLoadedAuthors": "אין עדיין מחברים טעונים. פתח מאגר כדי לראות אותם.",
+    "clearHiddenAuthors": "הצגת כל המחברים"
+  },
+  "columnDescriptions": {
+    "author": "הצגת תמונת הפרופיל והשם של מחבר הקומיט בכל שורה.",
+    "sha": "הצגת ה-hash המקוצר של הקומיט בכל שורה.",
+    "when": "הצגת כמה זמן עבר מאז כל קומיט."
+  },
+  "sidebar": {
+    "description": "בחר כיצד יוצג כל מקטע בסרגל הענפים: מורחב, מכווץ לכותרת או מוסתר לחלוטין.",
+    "sections": "מקטעים"
+  },
+  "sectionDescriptions": {
+    "favorites": "ענפים מוצמדים המוצגים בראש סרגל הצד.",
+    "localBranches": "רשימת ענפים מקומיים וקבוצות ענפים.",
+    "remoteBranches": "ענפים מרוחקים במעקב, מקובצים לפי מרוחק.",
+    "tags": "תגים מסומנים וקלים במאגר.",
+    "stashes": "סטאשים שמורים עם הודעה והקשר ענף.",
+    "worktrees": "וורקטריים מקושרים ונתיבי הצ'ק-אאוט שלהם."
+  },
+  "sync": {
+    "description": "שמירה על עדכניות הענפים המרוחקים במעקב מבלי לצאת מהאפליקציה.",
+    "backgroundFetch": "שליפה ברקע",
+    "autoFetchInterval": "מרווח שליפה אוטומטית",
+    "autoFetchIntervalDescription": "שליפה שקטה של כל המרוחקים לפי לוח זמנים. ללא באנר, ללא התראה — הגרף פשוט מתעדכן."
+  },
+  "intervals": {
+    "disabled": "מושבת",
+    "everyMinute": "כל דקה",
+    "every5Minutes": "כל 5 דקות",
+    "every10Minutes": "כל 10 דקות",
+    "every30Minutes": "כל 30 דקות",
+    "everyHour": "כל שעה",
+    "every2Hours": "כל שעתיים"
+  },
+  "credits": {
+    "version": "גרסה {version}",
+    "description": "לקוח Git לשולחן העבודה חינמי וקוד פתוח (Tauri 2, Vue 3, TypeScript, Rust) — חלופה ממוקדת-גרף ל-GitKraken עם גרף קומיטים, ענפים, העמדה ופעולות Git מקומיות אמיתיות.",
+    "builtBy": "נבנה על ידי",
+    "license": "רישיון {license}",
+    "website": "אתר אינטרנט",
+    "sourceCode": "קוד מקור",
+    "sponsor": "תמיכה ב-Ko-fi",
+    "links": "קישורים",
+    "openSource": "קוד פתוח",
+    "openSourceDescription": "Git Light אפשרי בזכות הפרויקטים והתורמים האלה."
+  },
+  "columns": {
+    "author": "מחבר",
+    "sha": "SHA",
+    "when": "מתי"
+  },
+  "columnWidths": {
+    "refs": "ענף / תג",
+    "graph": "גרף",
+    "commit": "קומיט",
+    "author": "מחבר",
+    "sha": "SHA",
+    "when": "מתי",
+    "ariaLabel": "רוחב עמודת {name}",
+    "hidden": "{range} · מוסתר"
+  },
+  "sections": {
+    "favorites": "מועדפים",
+    "localBranches": "מקומי",
+    "remoteBranches": "מרוחק",
+    "tags": "תגים",
+    "stashes": "סטאשים",
+    "worktrees": "וורקטריים"
+  },
+  "sectionStates": {
+    "expanded": "מורחב",
+    "collapsed": "מכווץ",
+    "hidden": "מוסתר"
+  },
+  "themes": {
+    "default": {
+      "label": "ברירת מחדל",
+      "description": "פלטה כהה עם הדגשות כחולות."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "ערכת נושא Dracula קלאסית עם הדגשות סגול וורוד."
+    },
+    "light": {
+      "label": "בהיר",
+      "description": "פלטה בהירה ונקייה בהשראת GitHub ו-VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "פלטת פחם כהה וחמה בהשראת claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "פלטת Tokyo Night כחולה כהה עם הדגשות כחול וסגול עזים."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "פלטת כחול-אפור ארקטית קרה עם הדגשות כפור."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "פלטה רטרו חמה עם צהוב נועז וגוונים אדמתיים."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "פלטת חצות מעוכה עם הדגשות ורד חיוורות ואיריס."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "פלטת Atom One Dark המוכרת עם הדגשת כחול."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "פלטת אור חמה בעלת ניגודיות נמוכה מ-Solarized."
+    },
+    "custom": {
+      "label": "מותאם אישית",
+      "description": "בחר את צבעי הבסיס שלך והשאר נגזר אוטומטית."
+    },
+    "system": {
+      "label": "מערכת",
+      "description": "מתאים למראה מערכת ההפעלה שלך."
+    }
+  },
+  "customTheme": {
+    "title": "צבעים מותאמים אישית",
+    "description": "בחר את צבעי הבסיס. גבולות, מצבי ריחוף, טקסט מעומעם והדגשת תחביר נגזרים מהם.",
+    "reset": "איפוס צבעים",
+    "app": "רקע",
+    "panel": "משטח",
+    "fg": "טקסט",
+    "accent": "הדגשה",
+    "success": "הצלחה",
+    "warning": "אזהרה",
+    "danger": "סכנה"
+  },
+  "shortcuts": {
+    "disable": "השבתת קיצור המקשים של {name}",
+    "reset": "איפוס קיצור המקשים של {name}",
+    "conflictsWith": "מתנגש עם: {names}",
+    "description": "לחץ על קיצור מקשים כדי להקליט חדש. Esc מבטל. קונפליקטים מודגשים.",
+    "restoreDefaults": "שחזור ברירות מחדל",
+    "disableTooltip": "השבתה (ניקוי קיצור המקשים)",
+    "resetTooltip": "איפוס לברירת מחדל",
+    "recordHint": "לחץ כדי להקליט קיצור מקשים חדש",
+    "recordingHint": "הקש מקשים לקיצור, Esc לביטול",
+    "recording": "הקש מקשים…"
+  },
+  "search": {
+    "title": "חיפוש בהגדרות",
+    "open": "חיפוש בהגדרות",
+    "openTooltip": "חיפוש בהגדרות (/)",
+    "placeholder": "חיפוש בהגדרות…",
+    "resultOne": "{count} תוצאה",
+    "resultMany": "{count} תוצאות",
+    "empty": "אין הגדרות שתואמות ל-“{query}”.",
+    "columnAuthor": "עמודת מחבר",
+    "columnSha": "עמודת SHA",
+    "columnWhen": "עמודת מתי",
+    "credits": "קרדיטים וגרסה",
+    "creditsDescription": "גרסת האפליקציה, קישורי המחבר וקרדיטים לצדדים שלישיים.",
+    "shortcutDescription": "קיצור מקשים · {category}"
+  },
+  "editor": {
+    "font": "גופן",
+    "defaultFont": "ברירת מחדל",
+    "monospaceOnly": "הצגת גופנים ברוחב אחיד בלבד",
+    "fontSize": "גודל גופן",
+    "tabSize": "גודל טאב",
+    "display": "תצוגה",
+    "syntaxHighlighting": "הדגשת תחביר",
+    "lineNumbers": "הצגת מספרי שורות",
+    "wordWrap": "גלישת מילים"
+  }
+}

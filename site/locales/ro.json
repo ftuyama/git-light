@@ -1,0 +1,290 @@
+{
+  "brand": {
+    "logoAlt": "Pictograma aplicației Git Light"
+  },
+  "nav": {
+    "screenshots": "Capturi de ecran",
+    "compare": "Comparație",
+    "download": "Descărcare",
+    "faq": "Întrebări frecvente",
+    "github": "GitHub",
+    "language": "Limbă"
+  },
+  "hint": {
+    "message": "Această pagină este disponibilă și în {language}.",
+    "view": "Vezi în {language}",
+    "close": "Închide sugestia de limbă"
+  },
+  "seo": {
+    "title": "Git Light — Client Git desktop gratuit și cu sursă deschisă, cu grafic de commit-uri",
+    "description": "Git Light este un client Git desktop gratuit și cu sursă deschisă pentru macOS, Windows și Linux, cu grafic de commit-uri, bară laterală de ramuri, arbore de lucru, rebase interactiv și operații Git locale reale. Alternativă ușoară la GitKraken și Sourcetree.",
+    "keywords": "client Git, interfață grafică Git desktop, grafic de commit-uri, vizualizator istoric Git, aplicație Git Tauri, client Git cu sursă deschisă, client Git macOS, alternativă GitKraken, alternativă Sourcetree, rebase interactiv, manager de ramuri",
+    "ogTitle": "Git Light — Client Git desktop gratuit și cu sursă deschisă",
+    "ogDescription": "O modalitate mai ușoară de a vedea istoricul Git. Grafic de commit-uri, bară laterală de ramuri, arbore de lucru și operații Git locale reale — construit cu Tauri 2, Vue 3, TypeScript și Rust.",
+    "twitterDescription": "Grafic de commit-uri, bară laterală de ramuri, arbore de lucru și operații Git locale reale. Cu sursă deschisă și gratuit.",
+    "imageAlt": "Git Light afișând repository-ul AwesomeShop cu file de repository-uri, grafic de commit-uri, bară laterală de ramuri și arbore de lucru",
+    "pageDescription": "Client Git desktop gratuit pentru macOS, Windows și Linux, cu grafic de commit-uri, bară laterală de ramuri, arbore de lucru și operații Git locale reale.",
+    "softwareDescription": "Client Git desktop cu grafic de commit-uri, bară laterală de ramuri, arbore de lucru, rebase interactiv și operații Git locale reale prin CLI-ul Git nativ.",
+    "featureList": [
+      "Grafic de commit-uri cu benzi SVG virtualizate",
+      "Clonare din URL, inițializare de repository-uri noi și descoperire automată de foldere",
+      "File pentru mai multe repository-uri, cu aliasuri, redeschidere a filelor închise și navigare cu tastatura",
+      "Profiluri cu setări și file de repository-uri independente",
+      "Bară laterală de ramuri cu foldere grupate, ștergere în bloc și tragere pentru merge/rebase",
+      "Arbore de lucru cu pregătire (staging) pe bucăți (hunk)",
+      "Diff-uri text plus previzualizări de imagini cu zoom și vizualizare mărită",
+      "Jurnal de ieșire Git cu comenzile executate",
+      "Comenzi rapide de la tastatură personalizabile",
+      "Fetch automat la un interval configurabil",
+      "Suprapunere Blame cu istoricul fișierului",
+      "Rebase interactiv",
+      "Fetch, pull, push și sincronizare",
+      "Terminal integrat în rădăcina repository-ului (⌘J)",
+      "Moduri de interfață de bază și avansat",
+      "Interfață în 28 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga"
+    ],
+    "faq": [
+      {
+        "q": "Git Light este chiar gratuit?",
+        "a": "Da. Licență MIT, fără nivel plătit, fără perioadă de probă, fără reclame, fără funcții blocate. Toate funcțiile enumerate pe această pagină sunt disponibile în versiunea gratuită."
+      },
+      {
+        "q": "Am nevoie de un cont GitHub, GitLab sau Bitbucket?",
+        "a": "Nu. Nu există autentificare, cheie de licență sau telemetrie. Git Light funcționează cu orice repository de pe disc și cu orice remote deja configurat în Git-ul tău, prin HTTPS sau SSH."
+      },
+      {
+        "q": "Funcționează offline?",
+        "a": "Da. Răsfoirea istoricului, graficul de commit-uri, pregătirea modificărilor, diff-urile, commit-urile, ramurile, merge-urile, rebase-urile și stash-urile sunt toate operații locale. Doar fetch, pull, push și clonarea necesită acces la rețea."
+      },
+      {
+        "q": "Vine cu propria instalare de Git?",
+        "a": "Nu — folosește binarul <code>git</code> din sistemul tău, astfel încât configurația, aliasurile, ajutorul de acreditări, cheile SSH, hook-urile și comportamentul fișierului <code>.gitignore</code> existente se aplică neschimbate."
+      },
+      {
+        "q": "Pot folosi repository-urile mele existente?",
+        "a": "Da. Deschide orice folder care conține un director <code>.git</code> (sau clonează / inițializează unul nou). Git Light nu adaugă niciun index proprietar și nu scrie fișiere suplimentare în repository-ul tău."
+      },
+      {
+        "q": "Funcționează pe Mac-uri Apple Silicon și Intel?",
+        "a": "Apple Silicon (arm64) este pe deplin acceptat. Mac-urile Intel nu sunt acceptate de versiunile actuale — procesul de lansare produce doar un <code>aarch64</code> <code>.dmg</code>. Sunt disponibile și versiunile pentru Windows x64 și Linux x86_64."
+      },
+      {
+        "q": "macOS spune că aplicația este deteriorată sau o mută în Trash.",
+        "a": "Este Gatekeeper care reacționează la o semnătură ad-hoc, nu o descărcare defectă — vezi <a href=\"#install\">nota de instalare pentru macOS</a>."
+      },
+      {
+        "q": "Ce limbi sunt acceptate?",
+        "a": "28 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga. Interfața urmează limba sistemului tău de operare și poate fi schimbată din Setări. Acest site web este disponibil în aceleași limbi."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Sursă deschisă · Aplicație desktop Tauri",
+    "title": "Git Light — o modalitate mai ușoară de a <span>vedea istoricul Git</span>",
+    "subtitle": "Client Git desktop gratuit și cu sursă deschisă pentru macOS, Windows și Linux. Răsfoiește istoricul commit-urilor pe un grafic rapid, gestionează ramuri, pregătește modificări și rulează comenzi Git reale pe repository-uri locale — fără cont.",
+    "download": "Descarcă",
+    "viewGithub": "Vezi pe GitHub",
+    "getStarted": "Începe",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light afișând repository-ul AwesomeShop cu file de repository-uri, un grafic de commit-uri cu benzi pentru ramuri, stash și arbore de lucru cu modificări, bară laterală de ramuri, arbore de lucru și un aspect redimensionabil în trei panouri"
+  },
+  "screenshots": {
+    "eyebrow": "Capturi de ecran",
+    "title": "Toate suprafețele, dintr-o privire",
+    "subtitle": "Vizualizatorul de diff-uri, spațiul de lucru pentru conflicte, blame, căutarea, paleta de comenzi și aspectul — aceleași capturi ca în README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Vizualizator de diff-uri",
+      "body": "Diff-uri unificate sau împărțite, cu evidențierea sintaxei, blame și pregătirea/aruncarea modificărilor pe bucăți (hunk).",
+      "alt": "Vizualizator de diff-uri cu evidențierea sintaxei și pregătire pe bucăți"
+    },
+    "search": {
+      "title": "Căutare",
+      "body": "Caută commit-uri, fișiere și ramuri dintr-o singură suprapunere.",
+      "alt": "Suprapunere de căutare care listează fișierele potrivite"
+    },
+    "palette": {
+      "title": "Paletă de comenzi",
+      "body": "Rulează fetch, pull, push, stash, merge, rebase și altele din ⌘K.",
+      "alt": "Paletă de comenzi care listează comenzile Git"
+    },
+    "settings": {
+      "title": "Aspect și teme",
+      "body": "Palete luminoasă și întunecoasă integrate, plus o paletă personalizată cu propriile tale culori.",
+      "alt": "Preferințe de aspect cu o grilă de palete de culori"
+    },
+    "lightbox": {
+      "open": "Extinde captura de ecran",
+      "close": "Închide captura de ecran",
+      "label": "Previzualizare captură de ecran"
+    },
+    "conflict": {
+      "title": "Spațiu de lucru pentru conflicte",
+      "body": "Modificările curente și cele primite alăturate, rezultat editabil și rezolvare linie cu linie.",
+      "alt": "Spațiu de lucru pentru conflicte de fuziune în trei căi, cu panouri pentru modificările curente și primite și rezultat editabil"
+    },
+    "blame": {
+      "title": "Vizualizare Blame",
+      "body": "Autorul fiecărei linii, cu mesajele de commit, datele și istoricul fișierului.",
+      "alt": "Vizualizare Blame cu blocuri de autori, datele commit-urilor și bară laterală cu istoricul fișierului"
+    }
+  },
+  "compare": {
+    "eyebrow": "De ce Git Light?",
+    "title": "Același flux de lucru, fără balast",
+    "subtitle": "Funcții Git esențiale la același nivel — gratuit, cu sursă deschisă și ușor.",
+    "note": "* GitHub Desktop are sursă deschisă, dar este centrat pe GitHub. ** Fără versiune oficială pentru Linux.",
+    "rows": [
+      {
+        "label": "Gratuit + sursă deschisă (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ gratuit, ❌ închis"
+      },
+      {
+        "label": "Fără cont obligatoriu",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Grafic de commit-uri + ramuri + pregătire",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "parțial",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Pregătire pe bucăți + editor de conflicte",
+        "gitkraken": "✅",
+        "githubDesktop": "parțial",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Rebase interactiv",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Undo / redo + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "parțial",
+        "sourcetree": "parțial"
+      },
+      {
+        "label": "Diff-uri de imagini + blame + istoricul fișierului",
+        "gitkraken": "✅",
+        "githubDesktop": "parțial",
+        "sourcetree": "parțial"
+      },
+      {
+        "label": "File pentru mai multe repository-uri",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Paletă de comenzi + comenzi rapide personalizate",
+        "gitkraken": "parțial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Filtre de focalizare: Doar munca mea, ascunde autorii, Solo",
+        "gitkraken": "parțial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profiluri cu setări independente și repository-uri deschise",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 de limbi, inclusiv scriere de la dreapta la stânga",
+        "gitkraken": "parțial",
+        "githubDesktop": "parțial",
+        "sourcetree": "parțial"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Ușor, gândit întâi pentru offline",
+        "gitkraken": "❌ greu",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ greu"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Cum funcționează",
+    "title": "Construit cu instrumente moderne",
+    "subtitle": "Shell desktop Tauri 2, renderer Vue 3 și un strat de comenzi Git tipizat."
+  },
+  "install": {
+    "eyebrow": "Obține aplicația",
+    "title": "Descarcă Git Light",
+    "subtitle": "Aplicație desktop gratuită pentru macOS, Windows și Linux — cu sursă deschisă, fără cont obligatoriu.",
+    "copy": "Copiază",
+    "copied": "Copiat!",
+    "copyAria": "Copiază comanda de instalare",
+    "note": "Instalare ușoară cu o singură comandă — fără avertismente Gatekeeper.",
+    "guideTitle": "Ghid de instalare",
+    "mac": {
+      "label": "Descarcă pentru macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Recomandat:</strong> rulează comanda de o linie de mai sus în Terminal — instalează în Applications fără avertismente Gatekeeper. Rulează-o din nou pentru actualizare.",
+      "step2": "Sau descarcă <strong>.dmg</strong>-ul de mai sus (Apple Silicon), deschide-l și trage <strong>Git Light</strong> în <strong>Applications</strong>.",
+      "step3": "Lansează aplicația — apoi folosește oricând <strong>Git Light → Check for Updates…</strong> pentru a rămâne la zi."
+    },
+    "windows": {
+      "label": "Descarcă pentru Windows",
+      "sub": "Instalator .exe",
+      "step1": "Descarcă <strong>instalatorul .exe</strong> de mai sus.",
+      "step2": "Rulează-l și urmează asistentul de configurare.",
+      "step3": "Lansează din meniul Start — apoi folosește oricând <strong>Git Light → Check for Updates…</strong> pentru a rămâne la zi."
+    },
+    "linux": {
+      "label": "Descarcă pentru Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Descarcă <strong>.AppImage</strong>-ul sau <strong>.deb</strong>-ul de mai sus.",
+      "step2": "AppImage: fă-l executabil cu <code>chmod +x *.AppImage</code> și rulează-l. Deb: instalează cu <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Lansează aplicația — apoi folosește oricând <strong>Git Light → Check for Updates…</strong> pentru a rămâne la zi."
+    },
+    "gatekeeper": {
+      "summary": "macOS spune „mută-l în Trash” sau refuză să îl deschidă?",
+      "p1": "Browserele atașează un indicator de carantină fișierelor descărcate, ceea ce macOS blochează pentru aplicațiile fără un Apple Developer ID. Descărcarea ta nu are nimic în neregulă:",
+      "p2": "<strong>Cea mai simplă soluție:</strong> rulează în schimb comanda de instalare de o linie — descărcările ei ocolesc complet indicatorul de carantină. Dacă ai instalat deja din <code>.dmg</code>, rulează o dată în Terminal:"
+    },
+    "allReleases": {
+      "title": "Toate versiunile",
+      "body": "Versiunile anterioare, sumele de control și instalatoarele specifice platformelor (.dmg, .exe, .msi, .AppImage, .deb, .rpm) se află pe <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>pagina GitHub Releases</strong></a>."
+    },
+    "source": {
+      "title": "Construiește din sursă",
+      "comment": "Clonează și rulează"
+    }
+  },
+  "faq": {
+    "eyebrow": "Întrebări frecvente",
+    "title": "Întrebări frecvente",
+    "subtitle": "Răspunsuri rapide despre Git Light."
+  },
+  "footer": {
+    "license": "Licența MIT",
+    "builtBy": "Construit de",
+    "sponsor": "Susține pe Ko-fi"
+  }
+}

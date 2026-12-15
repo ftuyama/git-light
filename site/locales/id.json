@@ -41,7 +41,7 @@
       "Fetch, pull, push, dan sinkronisasi",
       "Terminal bawaan di root repo (⌘J)",
       "Mode UI Basic dan Advanced",
-      "Antarmuka dalam bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi"
+      "Antarmuka dalam 28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Bahasa apa yang didukung?",
-        "a": "Bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 21 bahasa yang sama."
+        "a": "28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 28 bahasa yang sama."
       }
     ]
   },
@@ -203,7 +203,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 bahasa, termasuk RTL",
+        "label": "28 bahasa, termasuk RTL",
         "gitkraken": "sebagian",
         "githubDesktop": "sebagian",
         "sourcetree": "sebagian"

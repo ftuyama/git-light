@@ -41,7 +41,7 @@
       "Fetch, pull, push, and sync",
       "Embedded terminal at the repo root (⌘J)",
       "Basic and Advanced UI modes",
-      "English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi UI"
+      "28 languages, including right-to-left Arabic, Persian and Hebrew UI"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Which languages are supported?",
-        "a": "English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi. The UI follows your OS language and can be switched in Settings. This website is available in the same 21 languages."
+        "a": "28 languages, including right-to-left Arabic, Persian and Hebrew. The UI follows your OS language and can be switched in Settings. This website is available in the same languages."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "21 languages, including RTL",
+        "label": "28 languages, including RTL",
         "gitkraken": "partial",
         "githubDesktop": "partial",
         "sourcetree": "partial"

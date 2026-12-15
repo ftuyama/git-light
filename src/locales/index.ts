@@ -303,6 +303,104 @@ import hiShell from './hi/shell.json'
 import hiShortcuts from './hi/shortcuts.json'
 import hiWorkingTree from './hi/workingTree.json'
 
+import ptPTBranches from './pt-PT/branches.json'
+import ptPTCommon from './pt-PT/common.json'
+import ptPTConflicts from './pt-PT/conflicts.json'
+import ptPTDiff from './pt-PT/diff.json'
+import ptPTErrors from './pt-PT/errors.json'
+import ptPTGraph from './pt-PT/graph.json'
+import ptPTMenu from './pt-PT/menu.json'
+import ptPTPalette from './pt-PT/palette.json'
+import ptPTRebase from './pt-PT/rebase.json'
+import ptPTSettings from './pt-PT/settings.json'
+import ptPTShell from './pt-PT/shell.json'
+import ptPTShortcuts from './pt-PT/shortcuts.json'
+import ptPTWorkingTree from './pt-PT/workingTree.json'
+
+import faBranches from './fa/branches.json'
+import faCommon from './fa/common.json'
+import faConflicts from './fa/conflicts.json'
+import faDiff from './fa/diff.json'
+import faErrors from './fa/errors.json'
+import faGraph from './fa/graph.json'
+import faMenu from './fa/menu.json'
+import faPalette from './fa/palette.json'
+import faRebase from './fa/rebase.json'
+import faSettings from './fa/settings.json'
+import faShell from './fa/shell.json'
+import faShortcuts from './fa/shortcuts.json'
+import faWorkingTree from './fa/workingTree.json'
+
+import heBranches from './he/branches.json'
+import heCommon from './he/common.json'
+import heConflicts from './he/conflicts.json'
+import heDiff from './he/diff.json'
+import heErrors from './he/errors.json'
+import heGraph from './he/graph.json'
+import heMenu from './he/menu.json'
+import hePalette from './he/palette.json'
+import heRebase from './he/rebase.json'
+import heSettings from './he/settings.json'
+import heShell from './he/shell.json'
+import heShortcuts from './he/shortcuts.json'
+import heWorkingTree from './he/workingTree.json'
+
+import thBranches from './th/branches.json'
+import thCommon from './th/common.json'
+import thConflicts from './th/conflicts.json'
+import thDiff from './th/diff.json'
+import thErrors from './th/errors.json'
+import thGraph from './th/graph.json'
+import thMenu from './th/menu.json'
+import thPalette from './th/palette.json'
+import thRebase from './th/rebase.json'
+import thSettings from './th/settings.json'
+import thShell from './th/shell.json'
+import thShortcuts from './th/shortcuts.json'
+import thWorkingTree from './th/workingTree.json'
+
+import elBranches from './el/branches.json'
+import elCommon from './el/common.json'
+import elConflicts from './el/conflicts.json'
+import elDiff from './el/diff.json'
+import elErrors from './el/errors.json'
+import elGraph from './el/graph.json'
+import elMenu from './el/menu.json'
+import elPalette from './el/palette.json'
+import elRebase from './el/rebase.json'
+import elSettings from './el/settings.json'
+import elShell from './el/shell.json'
+import elShortcuts from './el/shortcuts.json'
+import elWorkingTree from './el/workingTree.json'
+
+import roBranches from './ro/branches.json'
+import roCommon from './ro/common.json'
+import roConflicts from './ro/conflicts.json'
+import roDiff from './ro/diff.json'
+import roErrors from './ro/errors.json'
+import roGraph from './ro/graph.json'
+import roMenu from './ro/menu.json'
+import roPalette from './ro/palette.json'
+import roRebase from './ro/rebase.json'
+import roSettings from './ro/settings.json'
+import roShell from './ro/shell.json'
+import roShortcuts from './ro/shortcuts.json'
+import roWorkingTree from './ro/workingTree.json'
+
+import huBranches from './hu/branches.json'
+import huCommon from './hu/common.json'
+import huConflicts from './hu/conflicts.json'
+import huDiff from './hu/diff.json'
+import huErrors from './hu/errors.json'
+import huGraph from './hu/graph.json'
+import huMenu from './hu/menu.json'
+import huPalette from './hu/palette.json'
+import huRebase from './hu/rebase.json'
+import huSettings from './hu/settings.json'
+import huShell from './hu/shell.json'
+import huShortcuts from './hu/shortcuts.json'
+import huWorkingTree from './hu/workingTree.json'
+
 /**
  * Catalogs are split by feature domain so a change to the commit graph never
  * touches the settings file (and so parallel work stays conflict-free).
@@ -625,18 +723,128 @@ const messages = {
     shortcuts: hiShortcuts,
     errors: hiErrors,
   },
+
+  'pt-PT': {
+    branches: ptPTBranches,
+    common: ptPTCommon,
+    conflicts: ptPTConflicts,
+    diff: ptPTDiff,
+    errors: ptPTErrors,
+    graph: ptPTGraph,
+    menu: ptPTMenu,
+    palette: ptPTPalette,
+    rebase: ptPTRebase,
+    settings: ptPTSettings,
+    shell: ptPTShell,
+    shortcuts: ptPTShortcuts,
+    workingTree: ptPTWorkingTree,
+  },
+  fa: {
+    branches: faBranches,
+    common: faCommon,
+    conflicts: faConflicts,
+    diff: faDiff,
+    errors: faErrors,
+    graph: faGraph,
+    menu: faMenu,
+    palette: faPalette,
+    rebase: faRebase,
+    settings: faSettings,
+    shell: faShell,
+    shortcuts: faShortcuts,
+    workingTree: faWorkingTree,
+  },
+  he: {
+    branches: heBranches,
+    common: heCommon,
+    conflicts: heConflicts,
+    diff: heDiff,
+    errors: heErrors,
+    graph: heGraph,
+    menu: heMenu,
+    palette: hePalette,
+    rebase: heRebase,
+    settings: heSettings,
+    shell: heShell,
+    shortcuts: heShortcuts,
+    workingTree: heWorkingTree,
+  },
+  th: {
+    branches: thBranches,
+    common: thCommon,
+    conflicts: thConflicts,
+    diff: thDiff,
+    errors: thErrors,
+    graph: thGraph,
+    menu: thMenu,
+    palette: thPalette,
+    rebase: thRebase,
+    settings: thSettings,
+    shell: thShell,
+    shortcuts: thShortcuts,
+    workingTree: thWorkingTree,
+  },
+  el: {
+    branches: elBranches,
+    common: elCommon,
+    conflicts: elConflicts,
+    diff: elDiff,
+    errors: elErrors,
+    graph: elGraph,
+    menu: elMenu,
+    palette: elPalette,
+    rebase: elRebase,
+    settings: elSettings,
+    shell: elShell,
+    shortcuts: elShortcuts,
+    workingTree: elWorkingTree,
+  },
+  ro: {
+    branches: roBranches,
+    common: roCommon,
+    conflicts: roConflicts,
+    diff: roDiff,
+    errors: roErrors,
+    graph: roGraph,
+    menu: roMenu,
+    palette: roPalette,
+    rebase: roRebase,
+    settings: roSettings,
+    shell: roShell,
+    shortcuts: roShortcuts,
+    workingTree: roWorkingTree,
+  },
+  hu: {
+    branches: huBranches,
+    common: huCommon,
+    conflicts: huConflicts,
+    diff: huDiff,
+    errors: huErrors,
+    graph: huGraph,
+    menu: huMenu,
+    palette: huPalette,
+    rebase: huRebase,
+    settings: huSettings,
+    shell: huShell,
+    shortcuts: huShortcuts,
+    workingTree: huWorkingTree,
+  },
 }
 
 /**
  * Plural category order per locale, matching the forms used in its catalogs.
- * vue-i18n has no built-in CLDR rules, so locales whose form count differs from
- * the default English pair declare one here.
+ * vue-i18n has no built-in CLDR rules, so locales whose plural categories
+ * differ from the default English pair (including zero handled as "one" in
+ * Persian) declare one here.
  */
 const PLURAL_CATEGORY_ORDER: Record<string, string[]> = {
   ar: ['zero', 'one', 'two', 'few', 'many', 'other'],
   uk: ['one', 'few', 'many'],
   cs: ['one', 'few', 'other'],
   hi: ['one', 'other'],
+  fa: ['one', 'other'],
+  he: ['one', 'two', 'other'],
+  ro: ['one', 'few', 'other'],
 }
 
 const pluralRules: Record<string, (choice: number, choicesLength: number) => number> =

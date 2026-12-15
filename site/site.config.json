@@ -1,10 +1,11 @@
 {
   "baseUrl": "https://ftuyama.github.io/git-light/",
-  "lastmod": "2026-12-04",
+  "lastmod": "2026-12-15",
   "defaultLocale": "en",
   "locales": [
     { "code": "en", "label": "English", "htmlLang": "en", "ogLocale": "en_US", "dir": "ltr" },
     { "code": "pt-BR", "label": "Português (Brasil)", "htmlLang": "pt-BR", "ogLocale": "pt_BR", "dir": "ltr" },
+    { "code": "pt-PT", "label": "Português (Portugal)", "htmlLang": "pt-PT", "ogLocale": "pt_PT", "dir": "ltr" },
     { "code": "es", "label": "Español", "htmlLang": "es", "ogLocale": "es_ES", "dir": "ltr" },
     { "code": "fr", "label": "Français", "htmlLang": "fr", "ogLocale": "fr_FR", "dir": "ltr" },
     { "code": "de", "label": "Deutsch", "htmlLang": "de", "ogLocale": "de_DE", "dir": "ltr" },
@@ -23,6 +24,12 @@
     { "code": "cs", "label": "Čeština", "htmlLang": "cs", "ogLocale": "cs_CZ", "dir": "ltr" },
     { "code": "sv", "label": "Svenska", "htmlLang": "sv", "ogLocale": "sv_SE", "dir": "ltr" },
     { "code": "ar", "label": "العربية", "htmlLang": "ar", "ogLocale": "ar_AR", "dir": "rtl" },
-    { "code": "hi", "label": "हिन्दी", "htmlLang": "hi", "ogLocale": "hi_IN", "dir": "ltr" }
+    { "code": "hi", "label": "हिन्दी", "htmlLang": "hi", "ogLocale": "hi_IN", "dir": "ltr" },
+    { "code": "fa", "label": "فارسی", "htmlLang": "fa", "ogLocale": "fa_IR", "dir": "rtl" },
+    { "code": "he", "label": "עברית", "htmlLang": "he", "ogLocale": "he_IL", "dir": "rtl" },
+    { "code": "th", "label": "ไทย", "htmlLang": "th", "ogLocale": "th_TH", "dir": "ltr" },
+    { "code": "el", "label": "Ελληνικά", "htmlLang": "el", "ogLocale": "el_GR", "dir": "ltr" },
+    { "code": "ro", "label": "Română", "htmlLang": "ro", "ogLocale": "ro_RO", "dir": "ltr" },
+    { "code": "hu", "label": "Magyar", "htmlLang": "hu", "ogLocale": "hu_HU", "dir": "ltr" }
   ]
 }

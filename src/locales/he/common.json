@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "ביטול",
+    "close": "סגירה",
+    "save": "שמירה",
+    "delete": "מחיקה",
+    "remove": "הסרה",
+    "rename": "שינוי שם",
+    "copy": "העתקה",
+    "copied": "הועתק",
+    "retry": "ניסיון חוזר",
+    "refresh": "רענון",
+    "open": "פתיחה",
+    "apply": "החלה",
+    "discard": "השלכה",
+    "confirm": "אישור",
+    "create": "יצירה",
+    "edit": "עריכה",
+    "add": "הוספה",
+    "select": "בחירה",
+    "search": "חיפוש",
+    "clear": "ניקוי",
+    "learnMore": "מידע נוסף",
+    "showMore": "הצג עוד",
+    "showLess": "הצג פחות"
+  },
+  "labels": {
+    "author": "מחבר",
+    "date": "תאריך",
+    "message": "הודעה",
+    "path": "נתיב",
+    "branch": "ענף",
+    "tag": "תג",
+    "commit": "קומיט",
+    "repository": "מאגר",
+    "remote": "מרוחק",
+    "stash": "סטאש",
+    "worktree": "וורקטרי",
+    "closeWorktree": "סגירת וורקטרי",
+    "checkedOutInWorktree": "בצ'ק-אאוט בוורקטרי {path}",
+    "changes": "שינויים",
+    "conflict": "קונפליקט",
+    "file": "קובץ",
+    "yes": "כן",
+    "no": "לא"
+  },
+  "state": {
+    "loading": "טוען…",
+    "empty": "אין מה להציג כאן",
+    "error": "משהו השתבש",
+    "unknown": "לא ידוע",
+    "upToDate": "מעודכן"
+  },
+  "count": {
+    "commits": "{count} קומיט | {count} קומיטים | {count} קומיטים",
+    "files": "{count} קובץ | {count} קבצים | {count} קבצים",
+    "changes": "{count} שינוי | {count} שינויים | {count} שינויים",
+    "conflicts": "{count} קונפליקט | {count} קונפליקטים | {count} קונפליקטים",
+    "branches": "{count} ענף | {count} ענפים | {count} ענפים"
+  }
+}

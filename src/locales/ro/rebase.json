@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Rebase interactiv",
+    "ariaLabel": "Rebase interactiv",
+    "onto": "Rebase pe",
+    "basePlaceholder": "HEAD~5, main sau SHA-ul commitului",
+    "load": "Încarcă",
+    "commitsAfter": "{count} commit după {sha} | {count} commit-uri după {sha} | {count} de commit-uri după {sha}",
+    "warning": "Aceasta rescrie istoricul commit-urilor. Reordonează commit-urile prin tragere, alege o acțiune pentru fiecare rând, apoi începe rebase-ul.",
+    "loading": "Se încarcă commit-urile…",
+    "empty": "Introdu o referință de bază și încarcă commit-urile pentru a construi planul de rebase.",
+    "start": "Începe rebase-ul",
+    "cherryPickTitle": "Cherry-pick commit-uri",
+    "cherryPickCount": "{count} commit-uri selectate",
+    "cherryPickWarning": "Aceasta rescrie ramura curentă aplicând commit-urile selectate în ordine. Pot apărea conflicte.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reformulează",
+    "edit": "Editează",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Elimină"
+  },
+  "row": {
+    "dragToReorder": "Trage pentru a reordona",
+    "messagePlaceholder": "Mesaj nou pentru commit"
+  },
+  "toast": {
+    "baseRequired": "Introdu o referință de bază (de ex. HEAD~5 sau o ramură)",
+    "rootCommit": "Nu se poate face squash pe un interval care începe de la commitul rădăcină."
+  }
+}

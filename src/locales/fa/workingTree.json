@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "فایل‌های تغییریافته",
+    "files": "فایل‌ها",
+    "changes": "تغییرات ({count})",
+    "staged": "استیج‌شده ({count})",
+    "conflicts": "تعارض‌ها ({count})"
+  },
+  "actions": {
+    "discardAll": "دور ریختن همه تغییرات",
+    "stageAll": "استیج همه",
+    "unstageAll": "لغو استیج همه",
+    "stageSelected": "استیج انتخاب‌شده‌ها ({count})",
+    "unstageSelected": "لغو استیج انتخاب‌شده‌ها ({count})",
+    "discardSelected": "دور ریختن انتخاب‌شده‌ها ({count})",
+    "stage": "استیج",
+    "unstage": "لغو استیج",
+    "discard": "دور ریختن",
+    "clearSelection": "پاک کردن انتخاب",
+    "selectedCount": "{count} انتخاب‌شده",
+    "stashSelected": "استش"
+  },
+  "state": {
+    "loadingFiles": "در حال بارگذاری فایل‌ها…",
+    "noFilesInCommit": "هیچ فایلی در این کامیت تغییر نکرده است",
+    "noChangesBetweenCommits": "هیچ فایل تغییری بین این کامیت‌ها وجود ندارد",
+    "noUnstaged": "تغییر استیج‌نشده‌ای وجود ندارد",
+    "nothingStaged": "برای کامیت کردن، فایل‌ها را استیج کنید"
+  },
+  "changes": {
+    "summary": "{count} فایل روی {branch} تغییر کرد | {count} فایل روی {branch} تغییر کرد"
+  },
+  "stash": {
+    "wipOn": "WIP روی {branch}",
+    "wip": "WIP",
+    "close": "بستن فایل‌های استش",
+    "nothingToStash": "چیزی برای استش وجود ندارد."
+  },
+  "commit": {
+    "summary": "کامیت تغییرات {count} فایل | کامیت تغییرات {count} فایل",
+    "summaryAmend": "اصلاح تغییرات {count} فایل | اصلاح تغییرات {count} فایل",
+    "summaryPlaceholder": "خلاصه کامیت",
+    "summaryPlaceholderAmend": "خلاصه کامیت (خالی = حفظ پیام قبلی)",
+    "summaryLimit": "حداکثر {count} نویسه",
+    "descriptionPlaceholder": "توضیح",
+    "noCommitsToAmend": "هنوز کامیتی برای اصلاح وجود ندارد",
+    "amend": "اصلاح کامیت قبلی",
+    "commitAndPush": "کامیت و پوش",
+    "amendAndPush": "اصلاح و پوش",
+    "commitAndForcePush": "کامیت و پوش اجباری (با lease)",
+    "amendAndForcePush": "اصلاح و پوش اجباری (با lease)",
+    "pushOptions": "گزینه‌های کامیت و پوش",
+    "shaCopied": "SHA در کلیپ‌بورد کپی شد",
+    "mergeCommit": "کامیت ادغام",
+    "parents": "والدها:"
+  },
+  "compare": {
+    "title": "در حال مقایسه کامیت‌ها",
+    "filesChanged": "{count} فایل تغییر کرد | {count} فایل تغییر کرد",
+    "hint": "برای مقایسه، با Shift روی کامیت دیگری کلیک کنید",
+    "exit": "خروج از حالت مقایسه"
+  },
+  "multiSelect": {
+    "count": "{count} کامیت انتخاب شد",
+    "title": "نمایش دیف {count} کامیت"
+  },
+  "fileHistory": {
+    "title": "تاریخچه فایل"
+  },
+  "fileMenu": {
+    "viewHistory": "تاریخچه فایل",
+    "revealInFinder": "نمایش در Finder",
+    "copyPath": "کپی مسیر فایل",
+    "pathCopied": "مسیر در کلیپ‌بورد کپی شد",
+    "viewDiff": "مشاهده دیف",
+    "restoreVersion": "بازیابی فایل از این نسخه",
+    "useOurs": "گرفتن نسخه فعلی ({branch})",
+    "useTheirs": "گرفتن نسخه ورودی ({branch})",
+    "markResolved": "علامت‌گذاری به عنوان حل‌شده",
+    "markConflicted": "علامت‌گذاری به عنوان دارای تعارض",
+    "resolveConflict": "برطرف کردن تعارض",
+    "stage": "استیج تغییرات",
+    "unstage": "لغو استیج تغییرات",
+    "discard": "دور ریختن تغییرات",
+    "ignore": "نادیده گرفتن",
+    "ignoreFile": "نادیده گرفتن «{name}»",
+    "ignoreFolder": "همه فایل‌های «{folder}/»",
+    "ignoreExtension": "همه فایل‌های با پسوند «{extension}»",
+    "stashFile": "استش فایل",
+    "fileBlame": "بلیم فایل",
+    "openFile": "باز کردن فایل",
+    "createPatch": "ایجاد پچ از تغییرات فایل",
+    "deleteFile": "حذف فایل",
+    "stageFile": "استیج فایل",
+    "unstageFile": "لغو استیج فایل",
+    "applyStashedFile": "اعمال فایل استش‌شده",
+    "ignoreAndStopTracking": "نادیده گرفتن و توقف ردیابی",
+    "openInMergeTool": "باز کردن در ابزار ادغام خارجی",
+    "openInDiffTool": "باز کردن در ابزار دیف خارجی",
+    "openInExternalEditor": "باز کردن در ویرایشگر خارجی",
+    "openInDefaultProgram": "باز کردن فایل در برنامه پیش‌فرض",
+    "editFile": "ویرایش فایل"
+  },
+  "view": {
+    "aria": "نمای فهرست فایل",
+    "path": "مسیر",
+    "tree": "درختی"
+  },
+  "status": {
+    "modified": "تغییریافته",
+    "added": "افزوده‌شده",
+    "deleted": "حذف‌شده",
+    "renamed": "تغییرنام‌یافته",
+    "conflicted": "دارای تعارض",
+    "copied": "کپی‌شده",
+    "ignored": "نادیده‌گرفته‌شده"
+  }
+}

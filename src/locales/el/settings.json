@@ -1,0 +1,310 @@
+{
+  "button": "Ρυθμίσεις",
+  "dialog": {
+    "title": "Προτιμήσεις",
+    "close": "Κλείσιμο προτιμήσεων"
+  },
+  "categories": {
+    "general": "Γενικά",
+    "appearance": "Εμφάνιση",
+    "editor": "Επεξεργαστής",
+    "interface": "Διεπαφή",
+    "language": "Γλώσσα",
+    "views": "Προβολές",
+    "commitGraph": "Γράφος commit",
+    "sidebar": "Πλαϊνή στήλη",
+    "repository": "Αποθετήριο",
+    "changes": "Αλλαγές",
+    "commits": "Commit",
+    "sync": "Συγχρονισμός",
+    "application": "Εφαρμογή",
+    "privacy": "Απόρρητο",
+    "shortcuts": "Συντομεύσεις",
+    "credits": "Συντελεστές"
+  },
+  "appearance": {
+    "theme": "Χρωματικό θέμα",
+    "themeDescription": "Επιλέξτε μια χρωματική παλέτα για τη διεπαφή της εφαρμογής.",
+    "typography": "Τυπογραφία",
+    "codeColors": "Χρώματα κώδικα",
+    "codeColorsDescription": "Επιλέξτε τα χρώματα σύνταξης για τον κώδικα σε diff και blame."
+  },
+  "syntaxThemes": {
+    "app": "Αντιστοίχιση με θέμα εφαρμογής",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Λειτουργία διεπαφής",
+    "description": "Η Βασική κρύβει προχωρημένες ενέργειες όπως stash, rebase και τερματικό. Η Προχωρημένη τα εμφανίζει όλα.",
+    "basic": "Βασική",
+    "basicDescription": "Μόνο βασικές ενέργειες Git. Κρύβει stash, rebase, cherry-pick, ετικέτες και άλλα.",
+    "advanced": "Προχωρημένη",
+    "advancedDescription": "Πλήρης γραμμή εργαλείων, ενότητες πλαϊνής στήλης και ενέργειες commit."
+  },
+  "fontSize": {
+    "title": "Μέγεθος γραμματοσειράς",
+    "description": "Αυξήστε ή μειώστε το κείμενο και τα στοιχεία διεπαφής σε όλη την εφαρμογή."
+  },
+  "language": {
+    "title": "Γλώσσα",
+    "description": "Γλώσσα της διεπαφής της εφαρμογής.",
+    "system": "Σύστημα",
+    "systemDescription": "Ακολουθεί τη γλώσσα του λειτουργικού συστήματος. Τρέχουσα: {language}."
+  },
+  "avatars": {
+    "title": "Αβατάρ",
+    "authorAvatars": "Αβατάρ συγγραφέων",
+    "authorAvatarsDescription": "Φόρτωση εικόνων GitHub και Gravatar για τους συγγραφείς commit. Απενεργοποιήστε το για εμφάνιση μόνο αρχικών και καμία αίτηση αβατάρ.",
+    "clearCache": "Εκκαθάριση προσωρινής μνήμης αβατάρ",
+    "clearCacheDescription": "Διαγράφει τους αποθηκευμένους λογαριασμούς GitHub και τις αποτυχημένες αναζητήσεις, μετά επιλύει ξανά τα αβατάρ.",
+    "clear": "Εκκαθάριση",
+    "cleared": "Εκκαθαρίστηκε"
+  },
+  "privacy": {
+    "description": "Ελέγξτε τις απομακρυσμένες εικόνες και τα δεδομένα που αποθηκεύονται για τους συγγραφείς commit."
+  },
+  "layout": {
+    "panels": "Πάνελ",
+    "showLeftSidebar": "Εμφάνιση αριστερής πλαϊνής στήλης",
+    "showLeftSidebarDescription": "Εμφάνιση της πλαϊνής στήλης κλάδων στα αριστερά.",
+    "showRightPanel": "Εμφάνιση δεξιού πάνελ",
+    "showRightPanelDescription": "Εμφάνιση του δέντρου εργασίας και του πάνελ diff στα δεξιά.",
+    "reset": "Επαναφορά",
+    "resetDescription": "Επαναφορά προεπιλεγμένων μεγεθών πάνελ και ανάπτυξη και των δύο πλαϊνών πάνελ.",
+    "resetAction": "Επαναφορά διάταξης πάνελ"
+  },
+  "statusBar": {
+    "title": "Γραμμή κατάστασης",
+    "description": "Επιλέξτε ποια στοιχεία εμφανίζονται στην κάτω γραμμή κατάστασης.",
+    "version": "Έκδοση εφαρμογής",
+    "versionDescription": "Εμφάνιση της έκδοσης της εφαρμογής στην αριστερή άκρη.",
+    "zoom": "Έλεγχος ζουμ",
+    "zoomDescription": "Εμφάνιση του επιλογέα ζουμ διεπαφής.",
+    "commits": "Πλήθος commit",
+    "commitsDescription": "Εμφάνιση πόσα commit είναι φορτωμένα στον γράφο.",
+    "output": "Εναλλαγή εξόδου",
+    "outputDescription": "Εμφάνιση του κουμπιού που ανοίγει το πάνελ εξόδου Git.",
+    "stagedChanged": "Προετοιμασμένα και αλλαγμένα αρχεία",
+    "stagedChangedDescription": "Εμφάνιση των πλήθους προετοιμασμένων και αλλαγμένων αρχείων."
+  },
+  "changes": {
+    "description": "Ελέγξτε πώς εμφανίζονται τα αλλαγμένα αρχεία στα πάνελ δέντρου εργασίας και commit.",
+    "fileList": "Λίστα αρχείων",
+    "treeView": "Προβολή δέντρου",
+    "treeViewDescription": "Ομαδοποίηση αλλαγμένων αρχείων σε πτυσσόμενη ιεραρχία φακέλων.",
+    "mergeConflicts": "Συγκρούσεις συγχώνευσης",
+    "mergeTool": "Εξωτερικό εργαλείο συγχώνευσης",
+    "mergeToolDescription": "Όνομα του mergetool του Git για χρήση σε συγκρούσεις (π.χ. opendiff, meld, vscode). Αφήστε κενό για χρήση του git config merge.tool.",
+    "mergeToolPlaceholder": "Χρήση git config merge.tool"
+  },
+  "commits": {
+    "description": "Προεπιλεγμένες επιλογές που εφαρμόζονται σε νέα commit.",
+    "options": "Επιλογές commit",
+    "signOff": "Sign-off commit",
+    "signOffDescription": "Προσθήκη υπογραφής Signed-off-by στα μηνύματα commit (--signoff).",
+    "sign": "Υπογραφή commit (GPG/SSH)",
+    "signDescription": "Υπογραφή με κλειδί GPG/SSH (-S). Απαιτεί user.signingkey στο git config."
+  },
+  "commitGraph": {
+    "description": "Ελέγξτε ποια commit εμφανίζονται στον γράφο και ποιες στήλες προβάλλονται.",
+    "history": "Ιστορικό",
+    "showAllBranches": "Εμφάνιση όλων των κλάδων",
+    "showAllBranchesDescription": "Εμφάνιση commit από κάθε κλάδο, όχι μόνο από τον κλάδο σε checkout.",
+    "recentCommits": "Πρόσφατα commit για φόρτωση",
+    "recentCommitsSummary": "Μέγιστος αριθμός commit που φορτώνονται για τον γράφο.",
+    "recentCommitsDescription": "Μέγιστος αριθμός commit που φορτώνονται για τον γράφο. Ελάχιστο {min}, συνιστάται {recommended}.",
+    "columns": "Στήλες",
+    "columnsDescription": "Επιλέξτε ποιες προαιρετικές στήλες εμφανίζονται στις γραμμές του γράφου.",
+    "indicators": "Δείκτες",
+    "timeIndicators": "Δείκτες χρόνου",
+    "timeIndicatorsDescription": "Εμφάνιση διαχωριστικών όπως «πριν 1 εβδομάδα» ανάμεσα στα commit του γράφου.",
+    "mergeIndicators": "Δείκτες συγχώνευσης",
+    "mergeIndicatorsDescription": "Επισήμανση των commit συγχώνευσης με εικονίδιο συγχώνευσης στη στήλη μηνύματος commit.",
+    "columnWidths": "Πλάτη στηλών",
+    "resetWidths": "Επαναφορά πλατών",
+    "columnWidthsDescription": "Ακριβή πλάτη σε pixel ή σύρετε τις άκρες των στηλών στην κεφαλίδα του γράφου.",
+    "filters": "Φίλτρα",
+    "onlyMyWork": "Μόνο η δουλειά μου",
+    "onlyMyWorkDescription": "Εμφάνιση όλων των commit σας συν το ιστορικό πρώτου γονέα των main/qa για περιεχόμενο. Άλλοι πλαϊνοί κλάδοι παραμένουν κρυφοί. Αντιστοιχεί στο email του git user.email.",
+    "hiddenAuthors": "Κρυφοί συγγραφείς",
+    "hiddenAuthorsDescription": "Commit από αυτούς τους συγγραφείς κρύβονται από τον γράφο. Κρύψτε κι άλλους από το μενού δεξιού κλικ ενός commit.",
+    "noLoadedAuthors": "Δεν έχουν φορτωθεί συγγραφείς ακόμη. Ανοίξτε ένα αποθετήριο για να τους δείτε.",
+    "clearHiddenAuthors": "Εμφάνιση όλων των συγγραφέων"
+  },
+  "columnDescriptions": {
+    "author": "Εμφάνιση αβατάρ και ονόματος συγγραφέα του commit σε κάθε γραμμή.",
+    "sha": "Εμφάνιση συντομευμένου hash commit σε κάθε γραμμή.",
+    "when": "Εμφάνιση πόσο καιρό πριν έγινε κάθε commit."
+  },
+  "sidebar": {
+    "description": "Επιλέξτε πώς εμφανίζεται κάθε ενότητα της πλαϊνής στήλης κλάδων: αναπτυγμένη, συμπτυγμένη στην κεφαλίδα της ή πλήρως κρυμμένη.",
+    "sections": "Ενότητες"
+  },
+  "sectionDescriptions": {
+    "favorites": "Καρφιτσωμένοι κλάδοι στην κορυφή της πλαϊνής στήλης.",
+    "localBranches": "Λίστα τοπικών κλάδων και ομάδες κλάδων.",
+    "remoteBranches": "Κλάδοι παρακολούθησης απομακρυσμένου ομαδοποιημένοι κατά απομακρυσμένο.",
+    "tags": "Σχολιασμένες και ελαφριές ετικέτες στο αποθετήριο.",
+    "stashes": "Αποθηκευμένα stash με μήνυμα και πλαίσιο κλάδου.",
+    "worktrees": "Συνδεδεμένα worktree και οι διαδρομές checkout τους."
+  },
+  "sync": {
+    "description": "Διατηρήστε φρέσκους τους κλάδους παρακολούθησης απομακρυσμένου χωρίς να φύγετε από την εφαρμογή.",
+    "backgroundFetch": "Fetch στο παρασκήνιο",
+    "autoFetchInterval": "Διάστημα αυτόματου fetch",
+    "autoFetchIntervalDescription": "Σιωπηλό fetch όλων των απομακρυσμένων σε τακτά διαστήματα. Χωρίς banner, χωρίς ειδοποίηση — απλώς ενημερώνεται ο γράφος."
+  },
+  "intervals": {
+    "disabled": "Απενεργοποιημένο",
+    "everyMinute": "Κάθε λεπτό",
+    "every5Minutes": "Κάθε 5 λεπτά",
+    "every10Minutes": "Κάθε 10 λεπτά",
+    "every30Minutes": "Κάθε 30 λεπτά",
+    "everyHour": "Κάθε ώρα",
+    "every2Hours": "Κάθε 2 ώρες"
+  },
+  "credits": {
+    "version": "Έκδοση {version}",
+    "description": "Δωρεάν, ανοιχτού κώδικα desktop πελάτης Git (Tauri 2, Vue 3, TypeScript, Rust) — εναλλακτική του GitKraken με έμφαση στον γράφο, με γράφο commit, κλάδους, προετοιμασία και πραγματικές τοπικές λειτουργίες Git.",
+    "builtBy": "Κατασκευάστηκε από",
+    "license": "Άδεια {license}",
+    "website": "Ιστότοπος",
+    "sourceCode": "Πηγαίος κώδικας",
+    "sponsor": "Υποστήριξη στο Ko-fi",
+    "links": "Σύνδεσμοι",
+    "openSource": "Ανοιχτός κώδικας",
+    "openSourceDescription": "Το Git Light είναι εφικτό χάρη σε αυτά τα έργα και τους συντελεστές τους."
+  },
+  "columns": {
+    "author": "Συγγραφέας",
+    "sha": "SHA",
+    "when": "Πότε"
+  },
+  "columnWidths": {
+    "refs": "Κλάδος / ετικέτα",
+    "graph": "Γράφος",
+    "commit": "Commit",
+    "author": "Συγγραφέας",
+    "sha": "SHA",
+    "when": "Πότε",
+    "ariaLabel": "Πλάτος στήλης {name}",
+    "hidden": "{range} · κρυφή"
+  },
+  "sections": {
+    "favorites": "Αγαπημένα",
+    "localBranches": "Τοπικοί",
+    "remoteBranches": "Απομακρυσμένοι",
+    "tags": "Ετικέτες",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Αναπτυγμένη",
+    "collapsed": "Συμπτυγμένη",
+    "hidden": "Κρυμμένη"
+  },
+  "themes": {
+    "default": {
+      "label": "Προεπιλεγμένο",
+      "description": "Σκοτεινή παλέτα με μπλε τόνους."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Κλασικό θέμα Dracula με μωβ και ροζ τόνους."
+    },
+    "light": {
+      "label": "Φωτεινό",
+      "description": "Καθαρή φωτεινή παλέτα εμπνευσμένη από GitHub και VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Ζεστή σκοτεινή παλέτα άνθρακα εμπνευσμένη από το claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Σκοτεινή μπλε παλέτα Tokyo Night με ζωντανούς μπλε και μωβ τόνους."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Ψυχρή αρκτική μπλε-γκρι παλέτα με παγωμένους τόνους."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Ζεστή ρετρό παλέτα με έντονο κίτρινο και γήινους τόνους."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Ήπια νυχτερινή παλέτα με απαλούς τόνους ροζ και ίριδας."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Η γνώριμη παλέτα Atom One Dark με μπλε τόνο."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Φωτεινή ζεστή παλέτα χαμηλής αντίθεσης από το Solarized."
+    },
+    "custom": {
+      "label": "Προσαρμοσμένο",
+      "description": "Επιλέξτε τα δικά σας βασικά χρώματα και τα υπόλοιπα παράγονται αυτόματα."
+    },
+    "system": {
+      "label": "Σύστημα",
+      "description": "Αντιστοιχεί στην εμφάνιση του λειτουργικού συστήματος."
+    }
+  },
+  "customTheme": {
+    "title": "Προσαρμοσμένα χρώματα",
+    "description": "Επιλέξτε τα βασικά χρώματα. Περιγράμματα, καταστάσεις hover, απαλό κείμενο και χρωματισμός σύνταξης παράγονται από αυτά.",
+    "reset": "Επαναφορά χρωμάτων",
+    "app": "Φόντο",
+    "panel": "Επιφάνεια",
+    "fg": "Κείμενο",
+    "accent": "Τονισμός",
+    "success": "Επιτυχία",
+    "warning": "Προειδοποίηση",
+    "danger": "Κίνδυνος"
+  },
+  "shortcuts": {
+    "disable": "Απενεργοποίηση συντόμευσης {name}",
+    "reset": "Επαναφορά συντόμευσης {name}",
+    "conflictsWith": "Σύγκρουση με: {names}",
+    "description": "Κάντε κλικ σε μια συντόμευση για να καταγράψετε νέα. Το Esc ακυρώνει. Οι συγκρούσεις επισημαίνονται.",
+    "restoreDefaults": "Επαναφορά προεπιλογών",
+    "disableTooltip": "Απενεργοποίηση (καθαρισμός συντόμευσης)",
+    "resetTooltip": "Επαναφορά στην προεπιλογή",
+    "recordHint": "Κλικ για καταγραφή νέας συντόμευσης",
+    "recordingHint": "Πατήστε πλήκτρα για συντόμευση, Esc για ακύρωση",
+    "recording": "Πιέστε πλήκτρα…"
+  },
+  "search": {
+    "title": "Αναζήτηση ρυθμίσεων",
+    "open": "Αναζήτηση ρυθμίσεων",
+    "openTooltip": "Αναζήτηση ρυθμίσεων (/)",
+    "placeholder": "Αναζήτηση ρυθμίσεων…",
+    "resultOne": "{count} αποτέλεσμα",
+    "resultMany": "{count} αποτελέσματα",
+    "empty": "Δεν υπάρχουν ρυθμίσεις που να ταιριάζουν με «{query}».",
+    "columnAuthor": "Στήλη συγγραφέα",
+    "columnSha": "Στήλη SHA",
+    "columnWhen": "Στήλη Πότε",
+    "credits": "Συντελεστές και έκδοση",
+    "creditsDescription": "Έκδοση εφαρμογής, σύνδεσμοι δημιουργού και συντελεστές τρίτων.",
+    "shortcutDescription": "Συντόμευση · {category}"
+  },
+  "editor": {
+    "font": "Γραμματοσειρά",
+    "defaultFont": "Προεπιλεγμένη",
+    "monospaceOnly": "Εμφάνιση μόνο γραμματοσειρών σταθερού πλάτους",
+    "fontSize": "Μέγεθος γραμματοσειράς",
+    "tabSize": "Μέγεθος tab",
+    "display": "Εμφάνιση",
+    "syntaxHighlighting": "Χρωματισμός σύνταξης",
+    "lineNumbers": "Εμφάνιση αριθμών γραμμών",
+    "wordWrap": "Αναδίπλωση λέξεων"
+  }
+}

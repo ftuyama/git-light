@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operația a produs conflicte de fuziune care trebuie rezolvate.",
+  "Authentication": "Autentificarea a eșuat. Verifică cheile SSH sau managerul de credențiale.",
+  "RepositoryNotFound": "Depozitul nu a putut fi găsit.",
+  "NotARepository": "Acest folder nu este un depozit Git.",
+  "BareRepository": "Depozitele bare nu sunt acceptate.",
+  "DetachedHead": "HEAD este detașat.",
+  "RemoteRejected": "Remote-ul a respins push-ul.",
+  "NothingToCommit": "Nu există modificări pregătite pentru commit.",
+  "Network": "A apărut o eroare de rețea la contactarea remote-ului.",
+  "DirtyWorktree": "Ai modificări necomise care ar fi suprascrise.",
+  "Cancelled": "Operația a fost anulată.",
+  "Unknown": "A apărut o eroare Git neașteptată."
+}

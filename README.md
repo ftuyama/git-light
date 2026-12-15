@@ -43,7 +43,7 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 - **Move fast.** ⌘K command palette, custom shortcuts, multi-repo tabs.
 - **Fix mistakes.** Undo/redo, hunk staging, a three-way merge conflict workspace, force-push with lease.
 - **Go deep.** Interactive rebase, cherry-pick, bisect, blame, file history, image diffs.
-- **Make it yours.** 21 languages, custom themes, Basic/Advanced modes.
+- **Make it yours.** 28 languages, custom themes, Basic/Advanced modes.
 - **Stay yours.** No account, no sign-in, no telemetry. Fully offline.
 
 ## How it stacks up
@@ -60,7 +60,7 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 | Command palette + custom shortcuts | ✅ | partial | ❌ | ❌ |
 | Focus filters: Only my work, hide authors, Solo | ✅ | partial | ❌ | ❌ |
 | Profiles with independent settings and open repos | ✅ | ✅ | ❌ | ❌ |
-| 21 languages, including RTL | ✅ | partial | partial | partial |
+| 28 languages, including RTL | ✅ | partial | partial | partial |
 | macOS / Windows / Linux | ✅ | ✅ | ✅ / ✅ / ❌** | ✅ / ✅ / ❌ |
 | Lightweight, offline-first | ✅ | ❌ heavy | ✅ | ❌ heavy |
 
@@ -124,7 +124,7 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"
 
 **Intel Macs?** Not supported by current builds — releases are Apple Silicon (`aarch64`) only. Windows x64 and Linux x86_64 are available.
 
-**Languages?** English, Portuguese (BR), Simplified & Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi.
+**Languages?** English, Portuguese (BR & PT), Simplified & Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic, Hindi, Persian, Hebrew, Thai, Greek, Romanian and Hungarian.
 
 ## For developers
 

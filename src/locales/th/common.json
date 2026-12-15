@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "ยกเลิก",
+    "close": "ปิด",
+    "save": "บันทึก",
+    "delete": "ลบ",
+    "remove": "นำออก",
+    "rename": "เปลี่ยนชื่อ",
+    "copy": "คัดลอก",
+    "copied": "คัดลอกแล้ว",
+    "retry": "ลองอีกครั้ง",
+    "refresh": "รีเฟรช",
+    "open": "เปิด",
+    "apply": "ใช้",
+    "discard": "ทิ้ง",
+    "confirm": "ยืนยัน",
+    "create": "สร้าง",
+    "edit": "แก้ไข",
+    "add": "เพิ่ม",
+    "select": "เลือก",
+    "search": "ค้นหา",
+    "clear": "ล้าง",
+    "learnMore": "เรียนรู้เพิ่มเติม",
+    "showMore": "แสดงเพิ่มเติม",
+    "showLess": "แสดงน้อยลง"
+  },
+  "labels": {
+    "author": "ผู้เขียน",
+    "date": "วันที่",
+    "message": "ข้อความ",
+    "path": "พาธ",
+    "branch": "สาขา",
+    "tag": "แท็ก",
+    "commit": "คอมมิต",
+    "repository": "รีโพซิทอรี",
+    "remote": "รีโมต",
+    "stash": "แสตช์",
+    "worktree": "เวิร์กทรี",
+    "closeWorktree": "ปิดเวิร์กทรี",
+    "checkedOutInWorktree": "เช็กเอาต์ในเวิร์กทรี {path}",
+    "changes": "การเปลี่ยนแปลง",
+    "conflict": "ความขัดแย้ง",
+    "file": "ไฟล์",
+    "yes": "ใช่",
+    "no": "ไม่ใช่"
+  },
+  "state": {
+    "loading": "กำลังโหลด…",
+    "empty": "ไม่มีอะไรให้แสดง",
+    "error": "เกิดข้อผิดพลาด",
+    "unknown": "ไม่ทราบ",
+    "upToDate": "อัปเดตล่าสุดแล้ว"
+  },
+  "count": {
+    "commits": "{count} คอมมิต",
+    "files": "{count} ไฟล์",
+    "changes": "{count} การเปลี่ยนแปลง",
+    "conflicts": "{count} ความขัดแย้ง",
+    "branches": "{count} สาขา"
+  }
+}

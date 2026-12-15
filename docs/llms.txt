@@ -10,6 +10,7 @@ Use this file as a curated index. For complete landing-page content in one fetch
 
 - [Website](https://ftuyama.github.io/git-light/): Landing page with features, FAQ, download links, and screenshots.
 - [Website — Português (Brasil)](https://ftuyama.github.io/git-light/pt-BR/): Landing page in Brazilian Portuguese.
+- [Website — Português (Portugal)](https://ftuyama.github.io/git-light/pt-PT/): Landing page in European Portuguese.
 - [Website — Español](https://ftuyama.github.io/git-light/es/): Landing page in Spanish.
 - [Website — Français](https://ftuyama.github.io/git-light/fr/): Landing page in French.
 - [Website — Deutsch](https://ftuyama.github.io/git-light/de/): Landing page in German.
@@ -29,6 +30,12 @@ Use this file as a curated index. For complete landing-page content in one fetch
 - [Website — Svenska](https://ftuyama.github.io/git-light/sv/): Landing page in Swedish.
 - [Website — العربية](https://ftuyama.github.io/git-light/ar/): Landing page in Arabic.
 - [Website — हिन्दी](https://ftuyama.github.io/git-light/hi/): Landing page in Hindi.
+- [Website — فارسی](https://ftuyama.github.io/git-light/fa/): Landing page in Persian.
+- [Website — עברית](https://ftuyama.github.io/git-light/he/): Landing page in Hebrew.
+- [Website — ไทย](https://ftuyama.github.io/git-light/th/): Landing page in Thai.
+- [Website — Ελληνικά](https://ftuyama.github.io/git-light/el/): Landing page in Greek.
+- [Website — Română](https://ftuyama.github.io/git-light/ro/): Landing page in Romanian.
+- [Website — Magyar](https://ftuyama.github.io/git-light/hu/): Landing page in Hungarian.
 - [Download latest release](https://github.com/ftuyama/git-light/releases/latest): macOS `.dmg`, Windows `.exe`, Linux `.AppImage` and `.deb` installers.
 - [All releases](https://github.com/ftuyama/git-light/releases): Version history and release notes on GitHub.
 

@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktív rebase",
+    "ariaLabel": "Interaktív rebase",
+    "onto": "Rebase erre",
+    "basePlaceholder": "HEAD~5, main vagy commit SHA",
+    "load": "Betöltés",
+    "commitsAfter": "{count} commit a(z) {sha} után",
+    "warning": "Ez átírja a commit előzményeket. Rendezd át a commitokat húzással, válassz műveletet minden sorhoz, majd indítsd el a rebase-t.",
+    "loading": "Commitok betöltése…",
+    "empty": "Adj meg egy alap ref-et és tölts be commitokat a rebase terv összeállításához.",
+    "start": "Rebase indítása",
+    "cherryPickTitle": "Commitok cherry-pickelése",
+    "cherryPickCount": "{count} commit kijelölve",
+    "cherryPickWarning": "Ez átírja az aktuális ágat a kijelölt commitok sorrendbeli alkalmazásával. Konfliktusok előfordulhatnak.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Húzd az átrendezéshez",
+    "messagePlaceholder": "Új commit üzenete"
+  },
+  "toast": {
+    "baseRequired": "Adj meg egy alap ref-et (pl. HEAD~5 vagy egy ág)",
+    "rootCommit": "Nem squasholható a gyökércommittól induló tartomány."
+  }
+}

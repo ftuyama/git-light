@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "A művelet egyesítési konfliktusokat eredményezett, amelyeket fel kell oldani.",
+  "Authentication": "A hitelesítés nem sikerült. Ellenőrizd az SSH-kulcsaidat vagy a hitelesítőadat-kezelőt.",
+  "RepositoryNotFound": "A tároló nem található.",
+  "NotARepository": "Ez a mappa nem Git-tároló.",
+  "BareRepository": "A bare tárolók nem támogatottak.",
+  "DetachedHead": "A HEAD leválasztott állapotban van.",
+  "RemoteRejected": "A távoli tároló elutasította a pusht.",
+  "NothingToCommit": "Nincsenek előkészített változások a commitoláshoz.",
+  "Network": "Hálózati hiba történt a távoli tároló elérésekor.",
+  "DirtyWorktree": "Nem commitolt változásaid vannak, amelyek felül lennének írva.",
+  "Cancelled": "A művelet megszakítva.",
+  "Unknown": "Váratlan Git hiba történt."
+}
