@@ -41,7 +41,7 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 
 - **See everything.** Commit graph with branch, stash and worktree lanes — never lose your place again.
 - **Move fast.** ⌘K command palette, custom shortcuts, multi-repo tabs.
-- **Fix mistakes.** Undo/redo, hunk staging, a real conflict editor, force-push with lease.
+- **Fix mistakes.** Undo/redo, hunk staging, a three-way merge conflict workspace, force-push with lease.
 - **Go deep.** Interactive rebase, cherry-pick, bisect, blame, file history, image diffs.
 - **Make it yours.** 22 languages, custom themes, Basic/Advanced modes.
 - **Stay yours.** No account, no sign-in, no telemetry. Fully offline.

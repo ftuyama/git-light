@@ -2,7 +2,7 @@
 
 > Git Light is a free, MIT-licensed desktop Git client for macOS, Windows, and Linux with a graph-first interface — commit graph, branch sidebar, working tree, multi-repo tabs, and real local Git operations via the native Git CLI. No account or subscription required.
 
-Version: 1.5.1 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
+Version: 1.6.0 · License: MIT · Author: ftuyama · Stack: Tauri 2, Vue 3, TypeScript, Rust, Pinia, Tailwind CSS 4
 
 Website: https://ftuyama.github.io/git-light/ (also in Brazilian Portuguese: https://ftuyama.github.io/git-light/pt-BR/, Spanish: https://ftuyama.github.io/git-light/es/, French: https://ftuyama.github.io/git-light/fr/, German: https://ftuyama.github.io/git-light/de/, Simplified Chinese: https://ftuyama.github.io/git-light/zh-CN/, Japanese: https://ftuyama.github.io/git-light/ja/, Italian: https://ftuyama.github.io/git-light/it/, Korean: https://ftuyama.github.io/git-light/ko/, Russian: https://ftuyama.github.io/git-light/ru/, Turkish: https://ftuyama.github.io/git-light/tr/, Polish: https://ftuyama.github.io/git-light/pl/, Dutch: https://ftuyama.github.io/git-light/nl/, Indonesian: https://ftuyama.github.io/git-light/id/, Vietnamese: https://ftuyama.github.io/git-light/vi/, Traditional Chinese: https://ftuyama.github.io/git-light/zh-TW/, Ukrainian: https://ftuyama.github.io/git-light/uk/, Czech: https://ftuyama.github.io/git-light/cs/, Swedish: https://ftuyama.github.io/git-light/sv/, Arabic: https://ftuyama.github.io/git-light/ar/ and Hindi: https://ftuyama.github.io/git-light/hi/)
 Repository: https://github.com/ftuyama/git-light
@@ -28,7 +28,10 @@ Virtualized SVG lanes with a pending-changes row, infinite scroll, and arrow-key
 Favorites, remotes, tags, stashes, and worktrees — drag branches to merge or rebase; folder context menus, and worktree remove/delete-branch actions.
 
 ### Working tree
-Flat or tree file list, per-hunk staging, conflict resolution, and commit composition. File type icons per path.
+Flat or tree file list, per-hunk staging, and commit composition. File type icons per path, plus a context menu with file history, reveal, patch creation, and external editor/merge/diff tools.
+
+### Merge conflict workspace
+A three-way conflict editor with current and incoming panes, an editable output pane, per-line and per-block resolution, a resolved-files section (mark conflicted again anytime), and external merge, diff, and editor tools. Continue, abort, or skip directly from the workspace.
 
 ### Diff viewer
 Unified hunk, inline (whole file) and split (whole file) modes, syntax highlighting, per-hunk staging, blame overlay with file history, and word wrap. Binary images render side-by-side with zoom, pan, and a fullscreen lightbox.
@@ -81,7 +84,7 @@ Collapsible sidebars with expand rails, resizable panes, and commit graph zoom f
 | Diff viewer — hunk/inline/split views with whole-file context, syntax highlighting, per-hunk staging, blame overlay with file history, word wrap · image diffs (zoom, pan, lightbox) | Supported |
 | Fetch / pull / push / sync · remote maintenance (fetch all, prune, push tags) · auto-fetch interval | Supported |
 | Merge / rebase / interactive rebase / cherry-pick (continue/abort banner) | Supported |
-| Merge conflict resolution (ours/theirs/per-block) | Supported |
+| Merge conflict workspace — three-way editor, current/incoming/output panes, per-line/per-block resolution, resolved files, external merge/diff/editor tools | Supported |
 | Undo / redo (reflog-backed) · stash · search | Supported |
 | Git output log — per-tab executed commands with stdout/stderr | Supported |
 | Command palette (⌘K) · customizable keyboard shortcuts (remappable, conflict detection) | Supported |
@@ -89,7 +92,7 @@ Collapsible sidebars with expand rails, resizable panes, and commit graph zoom f
 | Themes — Default, Dracula, Light, Claude, Tokyo Night, Nord, Gruvbox, Rosé Pine, One Dark, Solarized Light, Custom, System (settings) | Supported |
 | Collapsible sidebars with expand rails · commit graph zoom | Supported |
 | UI mode — Basic (essential actions) or Advanced (full toolbar and sidebar) | Supported |
-| Open on GitHub · app preferences (appearance, layout, graph, sidebar, sync/auto-fetch, shortcuts, credits) | Supported |
+| Open on GitHub · app preferences (appearance, layout, changes/external merge tool, graph, sidebar, sync/auto-fetch, shortcuts, credits) | Supported |
 | Credits & attribution (settings panel + native About dialog) | Supported |
 | Resizable three-pane layout · file watcher auto-refresh | Supported |
 | Auto-update check (packaged builds) · Check for Updates… menu | Supported |
