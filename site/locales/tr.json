@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Ekran görüntüleri",
     "title": "Tüm yüzeyler bir bakışta",
-    "subtitle": "Fark görüntüleyici, arama, komut paleti ve görünüm — README'deki aynı ekran görüntüleri."
+    "subtitle": "Fark görüntüleyici, çakışma çalışma alanı, blame, arama, komut paleti ve görünüm — README'deki aynı ekran görüntüleri."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Ekran görüntüsünü genişlet",
       "close": "Ekran görüntüsünü kapat",
       "label": "Ekran görüntüsü önizlemesi"
+    },
+    "conflict": {
+      "title": "Çakışma çalışma alanı",
+      "body": "Mevcut ve gelen değişiklikler yan yana, düzenlenebilir çıktı ve satır bazında çözümleme.",
+      "alt": "Mevcut ve gelen bölmeleri ile düzenlenebilir çıktıya sahip üç yönlü birleştirme çakışma çalışma alanı"
+    },
+    "blame": {
+      "title": "Blame görünümü",
+      "body": "Commit mesajları, tarihler ve dosya geçmişiyle satır bazında yazarlık.",
+      "alt": "Yazar blokları, commit tarihleri ve dosya geçmişini gösteren blame görünümü"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Odak filtreleri: Yalnızca benim işim, yazarları gizle, Solo",
+        "gitkraken": "kısmi",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Bağımsız ayarlar ve açık depolar içeren profiller",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "RTL dahil 21 dil",
+        "gitkraken": "kısmi",
+        "githubDesktop": "kısmi",
+        "sourcetree": "kısmi"
       },
       {
         "label": "Komut paleti + özel kısayollar",

@@ -1370,7 +1370,7 @@
         <div class="wrap">
           <span class="eyebrow">스크린샷</span>
           <h2>모든 화면을 한눈에</h2>
-          <p class="section-sub">Diff 뷰어, 검색, 명령 팔레트, 모양 — README와 동일한 화면입니다.</p>
+          <p class="section-sub">Diff 뷰어, 충돌 작업 공간, Blame, 검색, 명령 팔레트, 모양 — README와 동일한 화면입니다.</p>
           <div class="gallery">
             <figure class="gallery-item">
               <a
@@ -1389,6 +1389,44 @@
               <figcaption>
                 <strong>Diff 뷰어</strong>
                 구문 강조, Blame, 헌크별 스테이징/버리기를 지원하는 통합 또는 분할 Diff.
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a
+                class="gallery-trigger"
+                href="../screenshots/conflict-view.png"
+                data-lightbox
+                aria-label="스크린샷 확대 — 현재/들어오는 패널과 편집 가능한 출력이 있는 3방향 병합 충돌 작업 공간"
+              ></a>
+              <img
+                src="../screenshots/conflict-view.png"
+                alt="현재/들어오는 패널과 편집 가능한 출력이 있는 3방향 병합 충돌 작업 공간"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>충돌 작업 공간</strong>
+                현재 변경과 들어오는 변경을 나란히 보고, 출력을 편집하며 줄 단위로 해결합니다.
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <a
+                class="gallery-trigger"
+                href="../screenshots/blame-view.png"
+                data-lightbox
+                aria-label="스크린샷 확대 — 작성자 블록, 커밋 날짜, 파일 기록을 보여 주는 Blame 보기"
+              ></a>
+              <img
+                src="../screenshots/blame-view.png"
+                alt="작성자 블록, 커밋 날짜, 파일 기록을 보여 주는 Blame 보기"
+                width="1440"
+                height="900"
+                loading="lazy"
+              />
+              <figcaption>
+                <strong>Blame 보기</strong>
+                커밋 메시지, 날짜, 파일 기록이 포함된 줄별 작성자 정보.
               </figcaption>
             </figure>
             <figure class="gallery-item">
@@ -1531,6 +1569,27 @@
                   <td>✅</td>
                   <td>❌</td>
                   <td>✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">포커스 필터: 내 작업만, 작성자 숨기기, Solo</th>
+                  <td class="yes">✅</td>
+                  <td>일부</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">프로필: 독립된 설정과 열린 저장소</th>
+                  <td class="yes">✅</td>
+                  <td>✅</td>
+                  <td>❌</td>
+                  <td>❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">RTL을 포함한 21개 언어</th>
+                  <td class="yes">✅</td>
+                  <td>일부</td>
+                  <td>일부</td>
+                  <td>일부</td>
                 </tr>
                 <tr>
                   <th scope="row">명령 팔레트 + 사용자 지정 단축키</th>

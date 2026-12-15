@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Snímky obrazovky",
     "title": "Vše na jednom místě",
-    "subtitle": "Prohlížeč diffů, hledání, paleta příkazů a vzhled — stejné snímky jako v README."
+    "subtitle": "Prohlížeč diffů, prostor konfliktů, blame, hledání, paleta příkazů a vzhled — stejné snímky jako v README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Rozbalit snímek obrazovky",
       "close": "Zavřít snímek obrazovky",
       "label": "Náhled snímku obrazovky"
+    },
+    "conflict": {
+      "title": "Prostor konfliktů",
+      "body": "Aktuální a příchozí změny vedle sebe, upravitelný výstup a řešení řádek po řádku.",
+      "alt": "Prostor třístranného konfliktu sloučení s aktuálním a příchozím panelem a upravitelným výstupem"
+    },
+    "blame": {
+      "title": "Zobrazení blame",
+      "body": "Autorství řádek po řádku se zprávami commitů, daty a historií souboru.",
+      "alt": "Zobrazení blame s bloky autorů, daty commitů a historií souboru"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filtry zaměření: Pouze moje práce, skrýt autory, Solo",
+        "gitkraken": "částečně",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profily s nezávislým nastavením a otevřenými repozitáři",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "21 jazyků, včetně RTL",
+        "gitkraken": "částečně",
+        "githubDesktop": "částečně",
+        "sourcetree": "částečně"
       },
       {
         "label": "Paleta příkazů + vlastní zkratky",

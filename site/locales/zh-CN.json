@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "界面截图",
     "title": "一览所有界面",
-    "subtitle": "差异查看器、搜索、命令面板和外观 —— 与 README 中相同的截图。"
+    "subtitle": "差异查看器、冲突工作区、追溯、搜索、命令面板和外观 —— 与 README 中相同的截图。"
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "放大截图",
       "close": "关闭截图",
       "label": "截图预览"
+    },
+    "conflict": {
+      "title": "冲突工作区",
+      "body": "当前与传入更改并排显示，可编辑输出并逐行解决冲突。",
+      "alt": "三方合并冲突工作区，含当前与传入面板及可编辑输出"
+    },
+    "blame": {
+      "title": "追溯视图",
+      "body": "逐行作者信息，含提交消息、日期和文件历史。",
+      "alt": "追溯视图，显示作者区块、提交日期和文件历史"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "聚焦筛选：仅我的工作、隐藏作者、Solo",
+        "gitkraken": "部分支持",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "配置文件：独立设置与打开的仓库",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "21 种语言，包括 RTL",
+        "gitkraken": "部分支持",
+        "githubDesktop": "部分支持",
+        "sourcetree": "部分支持"
       },
       {
         "label": "命令面板 + 自定义快捷键",

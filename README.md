@@ -43,7 +43,7 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 - **Move fast.** ⌘K command palette, custom shortcuts, multi-repo tabs.
 - **Fix mistakes.** Undo/redo, hunk staging, a three-way merge conflict workspace, force-push with lease.
 - **Go deep.** Interactive rebase, cherry-pick, bisect, blame, file history, image diffs.
-- **Make it yours.** 22 languages, custom themes, Basic/Advanced modes.
+- **Make it yours.** 21 languages, custom themes, Basic/Advanced modes.
 - **Stay yours.** No account, no sign-in, no telemetry. Fully offline.
 
 ## How it stacks up
@@ -58,6 +58,9 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 | Image diffs + blame + file history | ✅ | ✅ | partial | partial |
 | Multi-repo tabs | ✅ | ✅ | ❌ | ✅ |
 | Command palette + custom shortcuts | ✅ | partial | ❌ | ❌ |
+| Focus filters: Only my work, hide authors, Solo | ✅ | partial | ❌ | ❌ |
+| Profiles with independent settings and open repos | ✅ | ✅ | ❌ | ❌ |
+| 21 languages, including RTL | ✅ | partial | partial | partial |
 | macOS / Windows / Linux | ✅ | ✅ | ✅ / ✅ / ❌** | ✅ / ✅ / ❌ |
 | Lightweight, offline-first | ✅ | ❌ heavy | ✅ | ❌ heavy |
 
@@ -65,10 +68,15 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 
 ## See it in action
 
-| Diff viewer | Search |
+| Diff viewer | Conflict workspace |
 |:---:|:---:|
-| ![Diff viewer with syntax highlighting and per-hunk staging](docs/screenshots/diff-viewer.png) | ![Search overlay listing matching files](docs/screenshots/search.png) |
-| Hunk, inline or split views — stage and discard per hunk. | Find commits, files and branches instantly. |
+| ![Diff viewer with syntax highlighting and per-hunk staging](docs/screenshots/diff-viewer.png) | ![Three-way merge conflict workspace with current and incoming panes and editable output](docs/screenshots/conflict-view.png) |
+| Hunk, inline or split views — stage and discard per hunk. | Current and incoming side by side, with an editable merged output. |
+
+| Blame view | Search |
+|:---:|:---:|
+| ![Blame view with author blocks, commit dates and file history](docs/screenshots/blame-view.png) | ![Search overlay listing matching files](docs/screenshots/search.png) |
+| Line-by-line authorship, commit context and file history. | Find commits, files and branches instantly. |
 
 | Command palette | Themes |
 |:---:|:---:|

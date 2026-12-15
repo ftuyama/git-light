@@ -65,6 +65,10 @@ async function bootstrap(): Promise<void> {
   // the default store state renders StartupView.
   app.mount('#app')
 
+  // Dev preview hook: hold the restore splash so the loading screen can be
+  // inspected. Reload (Cmd+R) replays it; never runs in production builds.
+  if (import.meta.env.DEV) await new Promise((resolve) => setTimeout(resolve, 8000))
+
   let useMock = false
   try {
     useMock = await useMockGitServiceIfRequested()

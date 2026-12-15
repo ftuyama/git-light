@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "螢幕擷取畫面",
     "title": "一眼看盡每個介面",
-    "subtitle": "差異檢視器、搜尋、命令面板與外觀 — 與 README 相同的擷取畫面。"
+    "subtitle": "差異檢視器、衝突工作區、追溯、搜尋、命令面板與外觀 — 與 README 相同的擷取畫面。"
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "展開螢幕擷取畫面",
       "close": "關閉螢幕擷取畫面",
       "label": "螢幕擷取畫面預覽"
+    },
+    "conflict": {
+      "title": "衝突工作區",
+      "body": "目前與傳入的變更並排顯示，可編輯輸出並逐行解決衝突。",
+      "alt": "三方合併衝突工作區，含目前與傳入面板及可編輯輸出"
+    },
+    "blame": {
+      "title": "追溯檢視",
+      "body": "逐行作者資訊，含提交訊息、日期與檔案歷史。",
+      "alt": "追溯檢視，顯示作者區塊、提交日期與檔案歷史"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "聚焦篩選：僅我的工作、隱藏作者、Solo",
+        "gitkraken": "部分",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "設定檔：獨立設定與開啟的儲存庫",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "21 種語言，包括 RTL",
+        "gitkraken": "部分",
+        "githubDesktop": "部分",
+        "sourcetree": "部分"
       },
       {
         "label": "命令面板 + 自訂快速鍵",

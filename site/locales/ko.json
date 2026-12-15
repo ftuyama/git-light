@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "스크린샷",
     "title": "모든 화면을 한눈에",
-    "subtitle": "Diff 뷰어, 검색, 명령 팔레트, 모양 — README와 동일한 화면입니다."
+    "subtitle": "Diff 뷰어, 충돌 작업 공간, Blame, 검색, 명령 팔레트, 모양 — README와 동일한 화면입니다."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "스크린샷 확대",
       "close": "스크린샷 닫기",
       "label": "스크린샷 미리보기"
+    },
+    "conflict": {
+      "title": "충돌 작업 공간",
+      "body": "현재 변경과 들어오는 변경을 나란히 보고, 출력을 편집하며 줄 단위로 해결합니다.",
+      "alt": "현재/들어오는 패널과 편집 가능한 출력이 있는 3방향 병합 충돌 작업 공간"
+    },
+    "blame": {
+      "title": "Blame 보기",
+      "body": "커밋 메시지, 날짜, 파일 기록이 포함된 줄별 작성자 정보.",
+      "alt": "작성자 블록, 커밋 날짜, 파일 기록을 보여 주는 Blame 보기"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "포커스 필터: 내 작업만, 작성자 숨기기, Solo",
+        "gitkraken": "일부",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "프로필: 독립된 설정과 열린 저장소",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "RTL을 포함한 21개 언어",
+        "gitkraken": "일부",
+        "githubDesktop": "일부",
+        "sourcetree": "일부"
       },
       {
         "label": "명령 팔레트 + 사용자 지정 단축키",

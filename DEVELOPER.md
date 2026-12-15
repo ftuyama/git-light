@@ -165,17 +165,19 @@ Before bumping the version:
    VITE_USE_MOCK=true npx vite --port 1421 --strictPort
    ```
 
-   Open <http://localhost:1421> at **1440×900**, expand the left sidebar, then capture:
+   Open <http://localhost:1421> at **1440×900** with a dark color scheme, expand the left sidebar, then capture:
 
    | File | View |
    |------|------|
    | [docs/screenshot.png](docs/screenshot.png) | Main repository view: sidebar, commit graph, working tree and commit box (README + landing page hero) |
    | [docs/screenshots/diff-viewer.png](docs/screenshots/diff-viewer.png) | Open `docs/elliptical.ts` from the working tree; diff with hunks and stage actions |
+   | [docs/screenshots/conflict-view.png](docs/screenshots/conflict-view.png) | Open <http://localhost:1421/?mock=conflict>, click `src/features/payment/checkout.ts` under Conflicts |
+   | [docs/screenshots/blame-view.png](docs/screenshots/blame-view.png) | Open `docs/elliptical.ts`, then click **Blame** in the diff header |
    | [docs/screenshots/search.png](docs/screenshots/search.png) | Search (`Cmd/Ctrl+Shift+F`), query `payment`, press Enter for file results |
    | [docs/screenshots/command-palette.png](docs/screenshots/command-palette.png) | Command palette (`Cmd/Ctrl+K`) over the main view |
    | [docs/screenshots/settings.png](docs/screenshots/settings.png) | Settings → Appearance (palette grid) |
 
-   Mock mode serves deterministic diffs from `src/data/mockDiff.ts`. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. If the visible UI changed, update the README captions and the `hero.screenshotTitle` / `hero.screenshotAlt` / `gallery.*` keys in every `site/locales/*.json` catalog, then run `npm run site:build`.
+   Mock mode serves deterministic diffs, conflict and blame content from `src/data/mockDiff.ts`, `src/data/mockConflict.ts` and `src/data/mockBlame.ts`; `?mock=conflict` loads AwesomeShop in a conflicted merge. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. If the visible UI changed, update the README captions and the `hero.screenshotTitle` / `hero.screenshotAlt` / `gallery.*` keys in every `site/locales/*.json` catalog, then run `npm run site:build`.
 
 3. **Verify** the tree is healthy:
 

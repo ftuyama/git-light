@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Capturas",
     "title": "Todas las pantallas de un vistazo",
-    "subtitle": "Visor de diffs, búsqueda, paleta de comandos y apariencia — las mismas capturas que el README."
+    "subtitle": "Visor de diffs, espacio de conflictos, blame, búsqueda, paleta de comandos y apariencia — las mismas capturas que el README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Ampliar captura de pantalla",
       "close": "Cerrar captura de pantalla",
       "label": "Vista previa de la captura"
+    },
+    "conflict": {
+      "title": "Espacio de conflictos",
+      "body": "Cambios actuales y entrantes lado a lado, salida editable y resolución por línea.",
+      "alt": "Espacio de conflictos de fusión a tres bandas con paneles actual y entrante y salida editable"
+    },
+    "blame": {
+      "title": "Vista de blame",
+      "body": "Autoría línea a línea con mensajes de commit, fechas e historial del archivo.",
+      "alt": "Vista de blame con bloques de autor, fechas de commit e historial del archivo"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filtros de enfoque: Solo mi trabajo, ocultar autores, Solo",
+        "gitkraken": "parcial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Perfiles con ajustes y repositorios abiertos independientes",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "21 idiomas, incluido RTL",
+        "gitkraken": "parcial",
+        "githubDesktop": "parcial",
+        "sourcetree": "parcial"
       },
       {
         "label": "Paleta de comandos + atajos personalizados",

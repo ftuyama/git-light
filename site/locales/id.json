@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Tangkapan Layar",
     "title": "Setiap tampilan dalam sekilas",
-    "subtitle": "Penampil diff, pencarian, palet perintah, dan tampilan — tangkapan yang sama seperti di README."
+    "subtitle": "Penampil diff, ruang kerja konflik, blame, pencarian, palet perintah, dan tampilan — tangkapan yang sama seperti di README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Perluas tangkapan layar",
       "close": "Tutup tangkapan layar",
       "label": "Pratinjau tangkapan layar"
+    },
+    "conflict": {
+      "title": "Ruang kerja konflik",
+      "body": "Perubahan saat ini dan masuk berdampingan, keluaran yang dapat diedit, dan resolusi per baris.",
+      "alt": "Ruang kerja konflik merge tiga arah dengan panel saat ini dan masuk serta keluaran yang dapat diedit"
+    },
+    "blame": {
+      "title": "Tampilan blame",
+      "body": "Kepenulisan baris demi baris dengan pesan commit, tanggal, dan riwayat file.",
+      "alt": "Tampilan blame dengan blok penulis, tanggal commit, dan riwayat file"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filter fokus: Hanya pekerjaan saya, sembunyikan penulis, Solo",
+        "gitkraken": "sebagian",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profil dengan pengaturan dan repositori terbuka yang independen",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "21 bahasa, termasuk RTL",
+        "gitkraken": "sebagian",
+        "githubDesktop": "sebagian",
+        "sourcetree": "sebagian"
       },
       {
         "label": "Palet perintah + pintasan kustom",
