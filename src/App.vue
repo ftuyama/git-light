@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { Splitpanes, Pane, type SplitpanesResizePayload, type SplitpanesResizedPayload } from 'splitpanes'
 import { TooltipProvider } from 'reka-ui'
 import { storeToRefs } from 'pinia'
@@ -9,6 +9,10 @@ import BranchSidebar from '@/features/branch-sidebar/BranchSidebar.vue'
 import BranchIntegrateMenu from '@/features/branch-sidebar/BranchIntegrateMenu.vue'
 import CommitGraph from '@/features/commit-graph/CommitGraph.vue'
 import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
+
+const ConflictWorkspace = defineAsyncComponent(
+  () => import('@/features/conflicts/ConflictWorkspace.vue'),
+)
 import StatusBar from '@/features/status-bar/StatusBar.vue'
 import SidebarRail from '@/features/layout/SidebarRail.vue'
 import ToastViewport from '@/features/layout/ToastViewport.vue'
@@ -271,7 +275,8 @@ useKeyboardShortcuts(dynamicShortcuts)
         <Toolbar />
         <PromptHost />
 
-        <div class="relative flex min-h-0 flex-1">
+        <ConflictWorkspace v-if="diffStore.selectedFileIsConflicted" />
+        <div v-else class="relative flex min-h-0 flex-1">
           <SidebarRail v-if="leftCollapsed" side="left" @expand="ui.toggleLeft()" />
 
           <Splitpanes

@@ -222,6 +222,9 @@ export class MockGitService implements GitService {
       hasMarkers: false,
       blocks: [],
       versions: { base: null, ours: null, theirs: null },
+      oursCommit: null,
+      theirsCommit: null,
+      worktree: null,
     }
   }
 

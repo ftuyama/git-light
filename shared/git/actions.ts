@@ -97,7 +97,7 @@ export type GitActionKind =
   // Merge conflicts
   | 'resolve-conflict-ours'
   | 'resolve-conflict-theirs'
-  | 'resolve-conflict-block'
+  | 'save-conflict-resolution'
   | 'mark-conflict-resolved'
   | 'mark-conflicts-resolved'
   // Commit

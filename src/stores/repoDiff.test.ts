@@ -52,6 +52,9 @@ function conflict(path: string, ours: string): ConflictResult {
       },
     ],
     versions: { base: null, ours: null, theirs: null },
+    oursCommit: null,
+    theirsCommit: null,
+    worktree: null,
   }
 }
 

@@ -343,7 +343,7 @@ function deleteFile(): void {
         <component
           v-if="meta.icon"
           :is="meta.icon"
-          :size="10"
+          :size="meta.iconSize ?? 10"
           :stroke-width="2.5"
         />
         <template v-else>{{ meta.letter }}</template>

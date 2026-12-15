@@ -116,13 +116,21 @@ async function markAllResolved(): Promise<void> {
             {{ subtitle }}
           </p>
         </div>
+        <FileListViewToggle />
       </div>
 
-      <div class="mt-3 flex items-center justify-between gap-2">
-        <span class="text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase">
+      <div class="mt-3 flex items-center gap-2">
+        <span class="flex-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase">
           {{ $t('workingTree.headers.conflicts', { count: conflictCount }) }}
         </span>
-        <FileListViewToggle with-labels />
+        <button
+          v-if="conflictCount"
+          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-warning)] normal-case hover:bg-[var(--color-warning)]/10 disabled:opacity-40"
+          :disabled="busy || markingAll"
+          @click="markAllResolved"
+        >
+          <CheckCheck :size="13" /> {{ $t('conflicts.panel.markAllResolved') }}
+        </button>
       </div>
     </div>
 
@@ -177,16 +185,6 @@ async function markAllResolved(): Promise<void> {
       </template>
 
       <template v-else>
-        <Button
-          v-if="conflictCount"
-          variant="warning"
-          block
-          :busy="markingAll"
-          :disabled="busy"
-          @click="markAllResolved"
-        >
-          <CheckCheck :size="14" /> {{ $t('conflicts.panel.markAllResolved') }}
-        </Button>
         <p
           v-if="!canContinue"
           class="flex items-center gap-1.5 text-[11px] leading-4 text-[var(--color-fg-muted)]"

@@ -41,17 +41,15 @@ export const commitBoxActions = {
     await useRepoDiffStore().afterConflictAction(path)
   },
 
-  async resolveConflictBlock(
+  async saveConflictResolution(
     this: CommitBoxStore,
     path: string,
-    blockIndex: number,
-    side: 'ours' | 'theirs',
-  ): Promise<void> {
-    await this.runAction(
-      { kind: 'resolve-conflict-block', target: path, meta: { blockIndex, side } },
+    content: string,
+  ): Promise<boolean> {
+    return this.runAction(
+      { kind: 'save-conflict-resolution', target: path, meta: { content } },
       { skipConfirm: true },
     )
-    await useRepoDiffStore().afterConflictAction(path)
   },
 
   async markConflictResolved(this: CommitBoxStore, path: string): Promise<void> {

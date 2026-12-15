@@ -441,42 +441,6 @@ pub struct ConflictParse {
     pub has_markers: bool,
 }
 
-/// Replace one conflict block with the chosen side (mirrors
-/// `applyConflictResolution` in `conflictParser.ts`).
-pub fn apply_conflict_resolution(
-    content: &str,
-    block_index: usize,
-    side: &str,
-) -> Result<String, GitError> {
-    use crate::git::GitError;
-    let parsed = parse_conflict_markers(content);
-    let block = parsed
-        .blocks
-        .get(block_index)
-        .ok_or_else(|| GitError::unknown(format!("Conflict block {block_index} not found")))?;
-    let replacement = if side == "theirs" {
-        &block.theirs
-    } else {
-        &block.ours
-    };
-    let lines: Vec<&str> = content.split('\n').collect();
-    let crlf = content.contains("\r\n");
-    let mut out: Vec<&str> = Vec::new();
-    out.extend_from_slice(&lines[..block.start_line as usize - 1]);
-    // `parse_conflict_markers` strips `\r`; put it back so a CRLF file stays CRLF.
-    let restored: Vec<String> = if crlf {
-        replacement
-            .split('\n')
-            .map(|line| format!("{line}\r"))
-            .collect()
-    } else {
-        replacement.split('\n').map(str::to_string).collect()
-    };
-    out.extend(restored.iter().map(String::as_str));
-    out.extend_from_slice(&lines[block.end_line as usize..]);
-    Ok(out.join("\n"))
-}
-
 /// Parses merge-conflict markers incl. `|||||||` base (mirrors `conflictParser`).
 pub fn parse_conflict_markers(content: &str) -> ConflictParse {
     let lines: Vec<&str> = content
@@ -974,6 +938,9 @@ fn empty_conflict(path: &str, binary: bool) -> ConflictResult {
             ours: None,
             theirs: None,
         },
+        ours_commit: None,
+        theirs_commit: None,
+        worktree: None,
     }
 }
 
@@ -1002,10 +969,12 @@ pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, Gi
         return Ok(empty_conflict(&safe_path, true));
     }
     let parsed = parse_conflict_markers(&content);
-    let (base, ours, theirs) = tokio::join!(
+    let (base, ours, theirs, ours_commit, theirs_commit) = tokio::join!(
         read_stage_version(cwd, 1, &safe_path),
         read_stage_version(cwd, 2, &safe_path),
         read_stage_version(cwd, 3, &safe_path),
+        resolve_commit(cwd, &["HEAD"]),
+        resolve_incoming_commit(cwd),
     );
     Ok(ConflictResult {
         path: safe_path,
@@ -1013,7 +982,39 @@ pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, Gi
         has_markers: parsed.has_markers,
         blocks: parsed.blocks,
         versions: ConflictVersions { base, ours, theirs },
+        ours_commit,
+        theirs_commit,
+        worktree: Some(content),
     })
+}
+
+async fn resolve_commit(cwd: &Path, refs: &[&str]) -> Option<String> {
+    use crate::git::git_text;
+    for name in refs {
+        let Ok((true, stdout, _)) =
+            git_text(cwd, &["rev-parse", "--verify", "--quiet", name]).await
+        else {
+            continue;
+        };
+        let sha = stdout.trim();
+        if !sha.is_empty() {
+            return Some(sha.to_string());
+        }
+    }
+    None
+}
+
+async fn resolve_incoming_commit(cwd: &Path) -> Option<String> {
+    resolve_commit(
+        cwd,
+        &[
+            "MERGE_HEAD",
+            "REBASE_HEAD",
+            "CHERRY_PICK_HEAD",
+            "REVERT_HEAD",
+        ],
+    )
+    .await
 }
 
 /// The extra parent `git stash push --include-untracked` uses to store

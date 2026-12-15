@@ -412,6 +412,9 @@ pub struct ConflictResult {
     pub has_markers: bool,
     pub blocks: Vec<ConflictBlock>,
     pub versions: ConflictVersions,
+    pub ours_commit: Option<String>,
+    pub theirs_commit: Option<String>,
+    pub worktree: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
