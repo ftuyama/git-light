@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Xác nhận thao tác nguy hiểm",
+    "worktreeHasChangesTitle": "Worktree có thay đổi",
+    "worktreeHasChangesMessage": "Worktree này chứa các tệp đã sửa đổi hoặc chưa được theo dõi. Xóa nó sẽ hủy các thay đổi đó. Vẫn xóa?",
+    "worktreeForceRemove": "Vẫn xóa",
     "destructiveContinue": "Tiếp tục",
     "renameBranchTitle": "Đổi tên nhánh",
     "renameBranchMessage": "Đổi tên {name}",

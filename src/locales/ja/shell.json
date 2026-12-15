@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "破壊的な操作の確認",
+    "worktreeHasChangesTitle": "ワークツリーに変更があります",
+    "worktreeHasChangesMessage": "このワークツリーには変更されたファイルまたは追跡されていないファイルがあります。削除するとこれらの変更は失われます。それでも削除しますか？",
+    "worktreeForceRemove": "それでも削除",
     "destructiveContinue": "続行",
     "renameBranchTitle": "ブランチ名を変更",
     "renameBranchMessage": "{name}の名前を変更",

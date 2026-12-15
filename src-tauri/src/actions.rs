@@ -67,6 +67,7 @@ pub fn classify_git_error(stderr: &str, exit_code: Option<i32>) -> GitError {
     if lower.contains("would be overwritten")
         || lower.contains("your local changes")
         || lower.contains("please commit your changes or stash")
+        || lower.contains("contains modified or untracked files")
     {
         let mut err = make("DirtyWorktree");
         let files = extract_overwrite_files(text);
@@ -2783,7 +2784,13 @@ async fn route_action(
         }
         "worktree-remove" => {
             let t = checked_target(target, "worktree path")?;
-            run(vec![s_arg("worktree"), s_arg("remove"), s_arg(t)]).await?;
+            let force = meta.get("force").and_then(|v| v.as_bool()).unwrap_or(false);
+            let mut args = vec![s_arg("worktree"), s_arg("remove")];
+            if force {
+                args.push(s_arg("--force"));
+            }
+            args.push(s_arg(t));
+            run(args).await?;
             Ok(format!("Removed worktree at {t}"))
         }
 
@@ -3608,6 +3615,42 @@ mod tests {
         let env = h.exec("undo", None, &null_meta()).await;
         assert!(env.ok, "{}", env.message);
         assert_ne!(h.head().await, before_undo);
+    }
+
+    #[tokio::test]
+    async fn removes_a_worktree_with_changes_only_with_force() {
+        let h = Harness::new().await;
+        let worktrees = tempfile::tempdir().expect("worktree tempdir");
+        let path = worktrees.path().join("wt");
+        let path_str = path.to_string_lossy().to_string();
+        let env = h
+            .exec(
+                "worktree-add",
+                None,
+                &serde_json::json!({ "path": path_str }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::write(path.join("untracked.txt"), "work\n").unwrap();
+
+        let env = h
+            .exec("worktree-remove", Some(&path_str), &null_meta())
+            .await;
+        assert!(!env.ok);
+        assert_eq!(
+            env.error.as_ref().map(|e| e.code.as_str()),
+            Some("DirtyWorktree")
+        );
+
+        let env = h
+            .exec(
+                "worktree-remove",
+                Some(&path_str),
+                &serde_json::json!({ "force": true }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert!(!path.exists());
     }
 
     #[tokio::test]

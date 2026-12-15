@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Yıkıcı eylemi onayla",
+    "worktreeHasChangesTitle": "Worktree'de değişiklikler var",
+    "worktreeHasChangesMessage": "Bu worktree değiştirilmiş veya izlenmeyen dosyalar içeriyor. Kaldırmak bu değişiklikleri silecek. Yine de silinsin mi?",
+    "worktreeForceRemove": "Yine de sil",
     "destructiveContinue": "Devam",
     "renameBranchTitle": "Dalı Yeniden Adlandır",
     "renameBranchMessage": "{name} dalını yeniden adlandır",

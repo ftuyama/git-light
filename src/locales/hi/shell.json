@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "विनाशकारी क्रिया की पुष्टि करें",
+    "worktreeHasChangesTitle": "वर्कट्री में परिवर्तन हैं",
+    "worktreeHasChangesMessage": "इस वर्कट्री में संशोधित या अनट्रैक की गई फ़ाइलें हैं। इसे हटाने पर ये परिवर्तन खो जाएँगे। फिर भी हटाएँ?",
+    "worktreeForceRemove": "फिर भी हटाएँ",
     "destructiveContinue": "जारी रखें",
     "renameBranchTitle": "ब्रांच का नाम बदलें",
     "renameBranchMessage": "{name} का नाम बदलें",

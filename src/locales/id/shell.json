@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Konfirmasi aksi destruktif",
+    "worktreeHasChangesTitle": "Worktree memiliki perubahan",
+    "worktreeHasChangesMessage": "Worktree ini berisi file yang dimodifikasi atau tidak dilacak. Menghapusnya akan membuang perubahan tersebut. Hapus saja?",
+    "worktreeForceRemove": "Hapus saja",
     "destructiveContinue": "Lanjutkan",
     "renameBranchTitle": "Ganti Nama Branch",
     "renameBranchMessage": "Ganti nama {name}",

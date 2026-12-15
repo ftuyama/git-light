@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Destruktive Aktion bestätigen",
+    "worktreeHasChangesTitle": "Worktree hat Änderungen",
+    "worktreeHasChangesMessage": "Dieser Worktree enthält geänderte oder nicht verfolgte Dateien. Beim Entfernen gehen diese Änderungen verloren. Trotzdem löschen?",
+    "worktreeForceRemove": "Trotzdem löschen",
     "destructiveContinue": "Fortfahren",
     "renameBranchTitle": "Branch umbenennen",
     "renameBranchMessage": "{name} umbenennen",

@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Bevestig destructieve actie",
+    "worktreeHasChangesTitle": "Worktree heeft wijzigingen",
+    "worktreeHasChangesMessage": "Deze worktree bevat gewijzigde of niet-gevolgde bestanden. Bij verwijderen gaan deze wijzigingen verloren. Toch verwijderen?",
+    "worktreeForceRemove": "Toch verwijderen",
     "destructiveContinue": "Doorgaan",
     "renameBranchTitle": "Branchnaam wijzigen",
     "renameBranchMessage": "Naam van {name} wijzigen",
