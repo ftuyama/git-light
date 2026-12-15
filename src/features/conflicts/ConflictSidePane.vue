@@ -162,7 +162,9 @@ function highlight(text: string): string {
 function scrollToConflict(blockIndex: number): void {
   const rowIndex = props.rows.findIndex((row) => row.conflictIndex === blockIndex)
   if (rowIndex < 0) return
-  virtualizer.value.scrollToOffset(Math.max(0, rowIndex * ROW_HEIGHT - 56))
+  virtualizer.value.scrollToOffset(Math.max(0, rowIndex * ROW_HEIGHT - 56), {
+    behavior: 'instant',
+  })
 }
 
 function setScrollTop(scrollTop: number): void {

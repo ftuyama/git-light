@@ -204,11 +204,13 @@ watch(
 )
 
 watch(
-  () => [session.value?.path, session.value?.activeBlock],
-  async () => {
+  () => [sessionReady.value, session.value?.path, session.value?.activeBlock] as const,
+  async ([ready]) => {
+    if (!ready) return
     await nextTick()
     scrollToActive()
   },
+  { immediate: true },
 )
 
 watch(
@@ -217,6 +219,7 @@ watch(
     if (!ready || !request) return
     await nextTick()
     outputRef.value?.focus()
+    scrollToActive()
     diffStore.conflictEditorFocusRequest = 0
   },
   { immediate: true },
@@ -256,6 +259,20 @@ function onKeydown(event: KeyboardEvent): void {
   if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 's') {
     event.preventDefault()
     void save()
+    return
+  }
+  if (
+    event.key === 'Escape' &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.altKey &&
+    !event.shiftKey
+  ) {
+    // Let nested editors/overlays consume Escape first.
+    if (event.defaultPrevented || prompt.open) return
+    if (document.querySelector('[role="dialog"], [role="menu"]')) return
+    event.preventDefault()
+    void close()
     return
   }
   if (event.altKey && !event.metaKey && !event.ctrlKey) {
