@@ -89,7 +89,8 @@ function scrollToFirstChange(): void {
 }
 
 onMounted(scrollToFirstChange)
-watch([() => props.diff, () => props.full], scrollToFirstChange)
+// Jump only when the target changes; refreshing the same file keeps the scroll.
+watch([() => props.diff.path, () => props.full], scrollToFirstChange)
 
 /** A del/add pair worth an intra-line highlight, keyed by both line keys. */
 interface InlinePair {

@@ -209,6 +209,27 @@ export const gitActions = {
       }
     })()
 
+    // Removing a worktree with uncommitted files is refused by git. Ask
+    // separately before forcing it, since the changes will be lost.
+    if (
+      !result.ok &&
+      action.kind === 'worktree-remove' &&
+      result.errorCode === 'DirtyWorktree' &&
+      action.meta?.force !== true
+    ) {
+      const ok = await usePromptStore().confirm({
+        title: translate('shell.prompts.worktreeHasChangesTitle'),
+        message: translate('shell.prompts.worktreeHasChangesMessage'),
+        confirmLabel: translate('shell.prompts.worktreeForceRemove'),
+        danger: true,
+      })
+      if (!ok || !sameRepoPath(startPath, this.repository?.path)) return false
+      return this.runAction(
+        { ...action, meta: { ...(action.meta ?? {}), force: true } },
+        { skipConfirm: true },
+      )
+    }
+
     // A rejected push of the current branch gets its own recovery bar below;
     // toasting the raw git stderr ("To github.com:…") would only repeat the
     // same failure. `force-push` always pushes the current branch, so a push

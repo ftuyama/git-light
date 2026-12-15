@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Підтвердити руйнівну дію",
+    "worktreeHasChangesTitle": "Worktree має зміни",
+    "worktreeHasChangesMessage": "Цей worktree містить змінені або невідстежувані файли. Видалення призведе до втрати цих змін. Все одно видалити?",
+    "worktreeForceRemove": "Все одно видалити",
     "destructiveContinue": "Продовжити",
     "renameBranchTitle": "Перейменувати гілку",
     "renameBranchMessage": "Перейменувати {name}",

@@ -2,7 +2,9 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-use notify::{RecommendedWatcher, RecursiveMode, Watcher as NotifyWatcher};
+use notify::{
+    EventKind, EventKindMask, RecommendedWatcher, RecursiveMode, Watcher as NotifyWatcher,
+};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter};
 
@@ -182,6 +184,18 @@ const DEBOUNCE: Duration = Duration::from_millis(150);
 /// pending this long.
 const MAX_LATENCY: Duration = Duration::from_millis(300);
 
+/// Only mutating filesystem events matter. notify's default config also asks
+/// for `ACCESS_OPEN` / `ACCESS_CLOSE`, which on Linux/inotify turn every read
+/// by our own git commands (`.git/HEAD`, refs, worktree files) into an event
+/// and make the app refresh itself in a loop.
+fn watcher_config() -> notify::Config {
+    notify::Config::default().with_event_kinds(EventKindMask::CORE)
+}
+
+fn is_relevant_event(kind: &EventKind) -> bool {
+    !matches!(kind, EventKind::Access(_))
+}
+
 /// Watches the working tree + git dir for out-of-band changes, debouncing to
 /// scoped `git:changed` events (150 ms quiet window, 300 ms cap).
 #[derive(Default)]
@@ -204,15 +218,19 @@ impl RepoWatcher {
             paths
         };
         let (event_tx, event_rx) = mpsc::channel::<Vec<PathBuf>>();
-        let mut watcher: RecommendedWatcher =
-            match notify::recommended_watcher(move |res: Result<notify::Event, notify::Error>| {
+        let mut watcher: RecommendedWatcher = match RecommendedWatcher::new(
+            move |res: Result<notify::Event, notify::Error>| {
                 if let Ok(event) = res {
-                    let _ = event_tx.send(event.paths);
+                    if is_relevant_event(&event.kind) {
+                        let _ = event_tx.send(event.paths);
+                    }
                 }
-            }) {
-                Ok(w) => w,
-                Err(_) => return,
-            };
+            },
+            watcher_config(),
+        ) {
+            Ok(w) => w,
+            Err(_) => return,
+        };
         let mut watched = false;
         for path in &watch_paths {
             if watcher.watch(path, RecursiveMode::Recursive).is_ok() {
@@ -304,6 +322,23 @@ impl RepoWatcher {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn watcher_ignores_read_only_access_events() {
+        assert!(!is_relevant_event(&EventKind::Access(
+            notify::event::AccessKind::Any
+        )));
+        assert!(is_relevant_event(&EventKind::Create(
+            notify::event::CreateKind::Any
+        )));
+        assert!(is_relevant_event(&EventKind::Modify(
+            notify::event::ModifyKind::Any
+        )));
+        assert!(is_relevant_event(&EventKind::Remove(
+            notify::event::RemoveKind::Any
+        )));
+        assert_eq!(watcher_config().event_kinds(), EventKindMask::CORE);
+    }
 
     #[test]
     fn head_and_refs_trigger_graph_scopes() {

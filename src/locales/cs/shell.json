@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Potvrdit destruktivní akci",
+    "worktreeHasChangesTitle": "Worktree má změny",
+    "worktreeHasChangesMessage": "Tento worktree obsahuje upravené nebo nesledované soubory. Jeho odebráním tyto změny zahodíte. Přesto smazat?",
+    "worktreeForceRemove": "Přesto smazat",
     "destructiveContinue": "Pokračovat",
     "renameBranchTitle": "Přejmenovat větev",
     "renameBranchMessage": "Přejmenovat {name}",

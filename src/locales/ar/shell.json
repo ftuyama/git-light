@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "تأكيد إجراء مدمّر",
+    "worktreeHasChangesTitle": "يحتوي worktree على تغييرات",
+    "worktreeHasChangesMessage": "يحتوي هذا worktree على ملفات معدّلة أو غير متتبعة. ستُفقد هذه التغييرات عند إزالته. هل تريد الحذف على أي حال؟",
+    "worktreeForceRemove": "حذف على أي حال",
     "destructiveContinue": "متابعة",
     "renameBranchTitle": "إعادة تسمية الفرع",
     "renameBranchMessage": "إعادة تسمية {name}",

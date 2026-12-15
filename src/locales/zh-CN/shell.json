@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "确认破坏性操作",
+    "worktreeHasChangesTitle": "工作树有更改",
+    "worktreeHasChangesMessage": "此工作树包含已修改或未跟踪的文件。移除它将丢弃这些更改。仍要删除吗？",
+    "worktreeForceRemove": "仍然删除",
     "destructiveContinue": "继续",
     "renameBranchTitle": "重命名分支",
     "renameBranchMessage": "重命名 {name}",

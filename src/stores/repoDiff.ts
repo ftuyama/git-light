@@ -309,7 +309,10 @@ export const useRepoDiffStore = defineStore('repoDiff', {
 
     async loadDiff(path: string): Promise<void> {
       const seq = ++viewSeq
-      this.diffLoading = true
+      // Refreshing the file already on screen keeps its content mounted (no
+      // spinner flash and no scroll reset); only a new target clears the view.
+      const keepsDiff = this.diff?.path === path
+      this.diffLoading = !keepsDiff
       this.blameLoading = false
       this.conflictLoading = false
       this.conflict = null
@@ -320,7 +323,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
         this.diff = diff
       } catch (error) {
         if (seq !== viewSeq) return
-        this.diff = null
+        if (!keepsDiff) this.diff = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.diffFailed', { detail }), 'error')
       } finally {
@@ -330,7 +333,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
 
     async loadBlame(path: string): Promise<void> {
       const seq = ++viewSeq
-      this.blameLoading = true
+      const keepsBlame = this.blame?.path === path
+      this.blameLoading = !keepsBlame
       this.diffLoading = false
       this.conflictLoading = false
       this.conflict = null
@@ -342,7 +346,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
         this.blame = blame
       } catch (error) {
         if (seq !== viewSeq) return
-        this.blame = null
+        if (!keepsBlame) this.blame = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.blameFailed', { detail }), 'error')
       } finally {
@@ -410,7 +414,8 @@ export const useRepoDiffStore = defineStore('repoDiff', {
 
     async loadConflict(path: string): Promise<void> {
       const seq = ++viewSeq
-      this.conflictLoading = true
+      const keepsConflict = this.conflict?.path === path
+      this.conflictLoading = !keepsConflict
       this.diffLoading = false
       this.blameLoading = false
       this.diff = null
@@ -421,7 +426,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
         this.conflict = conflict
       } catch (error) {
         if (seq !== viewSeq) return
-        this.conflict = null
+        if (!keepsConflict) this.conflict = null
         const detail = error instanceof Error ? error.message : String(error)
         useToastStore().push(translate('diff.toast.conflictFailed', { detail }), 'error')
       } finally {

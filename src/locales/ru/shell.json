@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Подтвердить необратимое действие",
+    "worktreeHasChangesTitle": "В worktree есть изменения",
+    "worktreeHasChangesMessage": "Этот worktree содержит изменённые или неотслеживаемые файлы. При удалении эти изменения будут потеряны. Всё равно удалить?",
+    "worktreeForceRemove": "Всё равно удалить",
     "destructiveContinue": "Продолжить",
     "renameBranchTitle": "Переименовать ветку",
     "renameBranchMessage": "Переименовать {name}",

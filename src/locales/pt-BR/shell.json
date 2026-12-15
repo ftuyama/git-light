@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Confirmar ação destrutiva",
+    "worktreeHasChangesTitle": "Worktree com alterações",
+    "worktreeHasChangesMessage": "Este worktree contém arquivos modificados ou não rastreados. Removê-lo descartará essas alterações. Excluir mesmo assim?",
+    "worktreeForceRemove": "Excluir mesmo assim",
     "destructiveContinue": "Continuar",
     "renameBranchTitle": "Renomear branch",
     "renameBranchMessage": "Renomear {name}",

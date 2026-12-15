@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Confirm destructive action",
+    "worktreeHasChangesTitle": "Worktree Has Changes",
+    "worktreeHasChangesMessage": "This worktree contains modified or untracked files. Removing it will discard those changes. Delete it anyway?",
+    "worktreeForceRemove": "Delete Anyway",
     "destructiveContinue": "Continue",
     "renameBranchTitle": "Rename Branch",
     "renameBranchMessage": "Rename {name}",

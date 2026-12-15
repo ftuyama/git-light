@@ -164,6 +164,9 @@
   },
   "prompts": {
     "confirmDestructive": "Bekräfta destruktiv åtgärd",
+    "worktreeHasChangesTitle": "Worktree har ändringar",
+    "worktreeHasChangesMessage": "Denna worktree innehåller ändrade eller ospårade filer. Om du tar bort den förloras dessa ändringar. Ta bort ändå?",
+    "worktreeForceRemove": "Ta bort ändå",
     "destructiveContinue": "Fortsätt",
     "renameBranchTitle": "Byt namn på gren",
     "renameBranchMessage": "Byt namn på {name}",
