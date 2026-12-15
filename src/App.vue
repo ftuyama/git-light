@@ -319,9 +319,11 @@ useKeyboardShortcuts(dynamicShortcuts)
 <template>
   <TooltipProvider :delay-duration="320" :skip-delay-duration="120">
     <StartupView v-if="screen === 'startup'" />
-    <RestoreSplash v-else-if="screen === 'restoring'" />
+    <Transition name="splash-fade">
+      <RestoreSplash v-if="screen === 'restoring'" />
+    </Transition>
 
-    <template v-else>
+    <template v-if="screen !== 'startup' && screen !== 'restoring'">
     <div class="flex h-screen w-screen flex-col overflow-hidden bg-[var(--color-app)]">
       <RepoTabs />
 
@@ -400,3 +402,24 @@ useKeyboardShortcuts(dynamicShortcuts)
     <AboutDialog />
   </TooltipProvider>
 </template>
+
+<style>
+/* The restore splash fades out over the incoming screen instead of snapping. */
+.splash-fade-leave-active {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.splash-fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-fade-leave-active {
+    transition: none;
+  }
+}
+</style>

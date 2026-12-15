@@ -4,10 +4,10 @@ import { FolderGit2, FolderOpen, FolderSearch, GitFork, Loader2, Plus, Trash2 } 
 import { open } from '@tauri-apps/plugin-dialog'
 import { storeToRefs } from 'pinia'
 import type { DiscoveredRepo } from '@shared/git/models'
-import iconUrl from '@/assets/icon.png'
 import AppSettingsMenu from '@/features/settings/AppSettingsMenu.vue'
 import ProfileSwitcher from '@/features/profiles/ProfileSwitcher.vue'
 import UiModePicker from '@/features/settings/UiModePicker.vue'
+import BrandMark from './BrandMark.vue'
 import CloneDialog from './CloneDialog.vue'
 import InitDialog from './InitDialog.vue'
 import { useRepositoryStore } from '@/stores/repository'
@@ -93,13 +93,7 @@ async function scanFolder(): Promise<void> {
 
     <div class="w-full max-w-lg">
       <div class="mb-10 text-center">
-        <img
-          :src="iconUrl"
-          alt=""
-          width="64"
-          height="64"
-          class="mx-auto mb-4 h-16 w-16"
-        />
+        <BrandMark class="mx-auto mb-4 h-16 w-16" />
         <h1 class="text-2xl font-semibold tracking-tight text-[var(--color-fg)]">Git Light</h1>
         <p class="mt-2 text-sm text-[var(--color-fg-muted)]">
           {{ $t('shell.startup.subtitle') }}

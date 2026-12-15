@@ -11,7 +11,10 @@ import { useUiStore } from './stores/ui'
 import { useProfilesStore } from './stores/profiles'
 import { useRepositoryStore } from './stores/repository'
 import { useRepoTabsStore } from './stores/repoTabs'
+import { applyCachedTabState, loadPersistedTabSnapshot } from './stores/repoTabCache'
 import { preloadSavedTabs } from './stores/repo/tabPreload'
+import { sameRepoPath } from './lib/git/repoPath'
+import { repositoryTabPath } from './lib/git/worktree'
 import { attachPerfToTerminal } from '@/lib/tauri/perfBridge'
 import 'splitpanes/dist/splitpanes.css'
 import 'file-icons-js/css/style.css'
@@ -34,12 +37,10 @@ function startupRepositoryCandidates(
 }
 
 async function restoreSession(
-  lastPath: string | null,
-  tabs: { path: string }[],
-  recentRepos: RecentRepository[],
+  candidates: string[],
   open: (path: string) => Promise<boolean>,
 ): Promise<string | null> {
-  for (const path of startupRepositoryCandidates(tabs, lastPath, recentRepos)) {
+  for (const path of candidates) {
     try {
       if (await open(path)) return path
     } catch (err) {
@@ -65,10 +66,6 @@ async function bootstrap(): Promise<void> {
   // the default store state renders StartupView.
   app.mount('#app')
 
-  // Dev preview hook: hold the restore splash so the loading screen can be
-  // inspected. Reload (Cmd+R) replays it; never runs in production builds.
-  if (import.meta.env.DEV) await new Promise((resolve) => setTimeout(resolve, 8000))
-
   let useMock = false
   try {
     useMock = await useMockGitServiceIfRequested()
@@ -91,12 +88,6 @@ async function bootstrap(): Promise<void> {
     console.error('[git-light] UI prefs hydrate failed:', err)
   }
   try {
-    // Persisted choice wins; otherwise follow the OS locale.
-    ui.setSystemLocale(await resolveSystemLocale())
-  } catch (err) {
-    console.error('[git-light] locale detection failed:', err)
-  }
-  try {
     syncThemePreference(ui.theme, ui.customTheme)
     applySyntaxTheme(ui.syntaxTheme)
   } catch (err) {
@@ -114,6 +105,11 @@ async function bootstrap(): Promise<void> {
         .catch((err) => console.error('[git-light] app menu rebuild failed:', err))
     },
   )
+  // Persisted choice wins; otherwise follow the OS locale. Detection is an OS
+  // round-trip, so it must not hold up session restore.
+  void resolveSystemLocale()
+    .then((locale) => ui.setSystemLocale(locale))
+    .catch((err) => console.error('[git-light] locale detection failed:', err))
 
   const tabs = useRepoTabsStore(pinia)
   try {
@@ -123,22 +119,52 @@ async function bootstrap(): Promise<void> {
   }
 
   const repo = useRepositoryStore(pinia)
-  try {
-    await repo.init()
-  } catch (err) {
-    console.error('[git-light] backend init failed (is the Tauri IPC reachable?):', err)
-    // No backend, no restore: fall back to the startup picker instead of
-    // leaving the restore splash on screen forever.
-    repo.screen = 'startup'
-    return
-  }
-  try {
-    tabs.syncFromRecent(repo.recentRepos)
-  } catch (err) {
-    console.error('[git-light] tabs sync failed:', err)
+  const preferredPath = tabs.activePath ?? ui.lastRepositoryPath
+
+  // Warm launch: paint the previous session's last snapshot right away and
+  // revalidate it below. The restore splash stays for cold starts or when no
+  // usable snapshot exists.
+  const persisted = loadPersistedTabSnapshot()
+  if (
+    persisted &&
+    preferredPath &&
+    sameRepoPath(persisted.repository.path || persisted.path, preferredPath)
+  ) {
+    const cachedPath = persisted.repository.path || persisted.path
+    try {
+      applyCachedTabState(repo, persisted)
+      repo.screen = 'main'
+      tabs.addTab(
+        cachedPath,
+        persisted.repository.name,
+        repositoryTabPath(cachedPath, persisted.worktrees),
+      )
+      ui.setLastRepositoryPath(cachedPath)
+    } catch (err) {
+      console.error('[git-light] startup snapshot restore failed:', err)
+      repo.screen = 'restoring'
+    }
   }
 
+  let initFailed = false
+  const initPromise = repo.init().catch((err) => {
+    console.error('[git-light] backend init failed (is the Tauri IPC reachable?):', err)
+    initFailed = true
+  })
+
   if (useMock && typeof repo.loadMock === 'function') {
+    await initPromise
+    if (initFailed) {
+      // No backend, no restore: fall back to the startup picker instead of
+      // leaving the restore splash on screen forever.
+      repo.screen = 'startup'
+      return
+    }
+    try {
+      tabs.syncFromRecent(repo.recentRepos)
+    } catch (err) {
+      console.error('[git-light] tabs sync failed:', err)
+    }
     try {
       await repo.loadMock()
     } catch (err) {
@@ -146,16 +172,38 @@ async function bootstrap(): Promise<void> {
       repo.screen = 'startup'
     }
   } else {
+    const open = (path: string): Promise<boolean> => repo.openRepository(path, { silent: true })
+    // Start opening the preferred repository while repo.init finishes its
+    // recents round-trip, instead of stacking the two IPCs.
     let openedPath: string | null = null
+    if (preferredPath) {
+      try {
+        if (await open(preferredPath)) openedPath = preferredPath
+      } catch (err) {
+        console.error(`[git-light] failed to restore ${preferredPath}:`, err)
+      }
+    }
+    await initPromise
+    if (initFailed) {
+      repo.screen = 'startup'
+      return
+    }
     try {
-      openedPath = await restoreSession(
-        tabs.activePath ?? ui.lastRepositoryPath,
-        tabs.tabs,
-        repo.recentRepos,
-        (path) => repo.openRepository(path, { silent: true }),
-      )
+      tabs.syncFromRecent(repo.recentRepos)
     } catch (err) {
-      console.error('[git-light] session restore failed:', err)
+      console.error('[git-light] tabs sync failed:', err)
+    }
+    if (!openedPath) {
+      try {
+        const remaining = startupRepositoryCandidates(
+          tabs.tabs,
+          ui.lastRepositoryPath,
+          repo.recentRepos,
+        ).filter((path) => !preferredPath || !sameRepoPath(path, preferredPath))
+        openedPath = await restoreSession(remaining, open)
+      } catch (err) {
+        console.error('[git-light] session restore failed:', err)
+      }
     }
     if (openedPath) {
       ui.setLastRepositoryPath(openedPath)
