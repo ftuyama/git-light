@@ -74,9 +74,10 @@
     "pathCopied": "Đã sao chép đường dẫn vào clipboard",
     "viewDiff": "Xem diff",
     "restoreVersion": "Khôi phục tệp từ phiên bản này",
-    "useOurs": "Lấy hiện tại",
-    "useTheirs": "Lấy đến",
+    "useOurs": "Lấy hiện tại ({branch})",
+    "useTheirs": "Lấy đến ({branch})",
     "markResolved": "Đánh dấu đã giải quyết",
+    "markConflicted": "Đánh dấu xung đột",
     "resolveConflict": "Giải quyết xung đột",
     "stage": "Stage thay đổi",
     "unstage": "Bỏ stage thay đổi",
@@ -93,7 +94,12 @@
     "stageFile": "Stage tệp",
     "unstageFile": "Bỏ stage tệp",
     "applyStashedFile": "Áp dụng tệp từ stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Mở trong công cụ hợp nhất bên ngoài",
+    "openInDiffTool": "Mở trong công cụ so sánh bên ngoài",
+    "openInExternalEditor": "Mở trong trình soạn thảo bên ngoài",
+    "openInDefaultProgram": "Mở tệp bằng chương trình mặc định",
+    "editFile": "Chỉnh sửa tệp"
   },
   "view": {
     "aria": "Chế độ xem danh sách tệp",

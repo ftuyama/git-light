@@ -29,13 +29,14 @@
     "bisectEmpty": "बाइसेक्ट आगे बढ़ाने के लिए अच्छा, ख़राब या छोड़ें इस्तेमाल करें।",
     "noConflicts": "सभी कॉन्फ़्लिक्ट हल हो गए हैं। परिवर्तन तैयार होने पर जारी रखें।",
     "resolveToContinue": "जारी रखने के लिए सभी कॉन्फ़्लिक्ट हल करें।",
-    "markAllResolved": "सभी हल किए गए चिह्नित करें"
+    "markAllResolved": "सभी हल किए गए चिह्नित करें",
+    "resolvedFiles": "Resolved ({count})"
   },
   "merge": {
     "fileOf": "File {current} of {total}",
     "current": "Current",
     "incoming": "Incoming",
-    "selectAllSide": "Select all from {side} for this conflict",
+    "selectAllSide": "Select all from {side} for this file",
     "selectLine": "Toggle line {line}",
     "output": "Output",
     "conflictOf": "Conflict {current} of {total}",
@@ -67,6 +68,9 @@
     "unsaved": "Unsaved",
     "save": "Save",
     "close": "Close",
-    "showBase": "Show common ancestor"
+    "showBase": "Show common ancestor",
+    "unresolvedPrompt": "You have unresolved conflicts. How would you like to proceed?",
+    "saveOutput": "Save Output",
+    "createConflictChunks": "Create Conflict Chunks"
   }
 }

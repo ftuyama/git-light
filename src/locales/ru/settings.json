@@ -95,7 +95,11 @@
     "description": "Управляйте тем, как изменённые файлы перечисляются на панелях рабочего дерева и коммитов.",
     "fileList": "Список файлов",
     "treeView": "Дерево",
-    "treeViewDescription": "Группировать изменённые файлы в сворачиваемую иерархию папок."
+    "treeViewDescription": "Группировать изменённые файлы в сворачиваемую иерархию папок.",
+    "mergeConflicts": "Конфликты слияния",
+    "mergeTool": "Внешний инструмент слияния",
+    "mergeToolDescription": "Имя git mergetool для конфликтов (например, opendiff, meld, vscode). Оставьте пустым, чтобы использовать git config merge.tool.",
+    "mergeToolPlaceholder": "Использовать git config merge.tool"
   },
   "commits": {
     "description": "Параметры по умолчанию для новых коммитов.",

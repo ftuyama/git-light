@@ -51,6 +51,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     fileHistoryLoading: false,
     conflict: null as ConflictResult | null,
     conflictLoading: false,
+    conflictEditorFocusRequest: 0,
   }),
 
   getters: {
@@ -77,7 +78,9 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       if (!this.selectedFilePath) return
       if (mode === 'blame') {
         void this.loadBlame(this.selectedFilePath)
-      } else if (!this.selectedFileIsConflicted) {
+      } else if (this.selectedFileIsConflicted) {
+        void this.loadConflict(this.selectedFilePath)
+      } else {
         void this.loadDiff(this.selectedFilePath)
       }
     },
@@ -85,6 +88,13 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     /** Select a file and switch the detail panel straight to its blame view. */
     openFileBlame(path: string, options?: { staged?: boolean }): void {
       this.panelMode = 'blame'
+      this.selectFile(path, options)
+    },
+
+    /** Open the conflict workspace and focus its output editor. */
+    openConflictEditor(path: string, options?: { staged?: boolean }): void {
+      this.panelMode = 'diff'
+      this.conflictEditorFocusRequest += 1
       this.selectFile(path, options)
     },
 
@@ -119,8 +129,12 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.conflict = null
       if (!path) return
       if (repo.workingTree.find((f) => f.path === path)?.status === 'conflicted') {
-        this.panelMode = 'diff'
-        void this.loadConflict(path)
+        if (this.panelMode === 'blame') {
+          void this.loadBlame(path)
+        } else {
+          this.panelMode = 'diff'
+          void this.loadConflict(path)
+        }
       } else if (this.panelMode === 'blame') {
         void this.loadBlame(path)
       } else {
@@ -295,6 +309,12 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     blameRequestForPath(path: string) {
       if (this.blameRevisionSha) {
         return { path, source: 'commit' as const, sha: this.blameRevisionSha }
+      }
+      const conflicted = useRepositoryStore().workingTree.some(
+        (file) => file.path === path && file.status === 'conflicted',
+      )
+      if (conflicted) {
+        return { path, source: 'commit' as const, sha: 'HEAD' }
       }
       return { path, ...this.fileSourceForPath(path) }
     },

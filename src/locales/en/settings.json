@@ -95,7 +95,11 @@
     "description": "Control how changed files are listed in the working tree and commit panels.",
     "fileList": "File list",
     "treeView": "Tree view",
-    "treeViewDescription": "Group changed files in a collapsible folder hierarchy."
+    "treeViewDescription": "Group changed files in a collapsible folder hierarchy.",
+    "mergeConflicts": "Merge conflicts",
+    "mergeTool": "External merge tool",
+    "mergeToolDescription": "Git mergetool name to use for conflicts (e.g. opendiff, meld, vscode). Leave empty to use git config merge.tool.",
+    "mergeToolPlaceholder": "Use git config merge.tool"
   },
   "commits": {
     "description": "Default options applied to new commits.",

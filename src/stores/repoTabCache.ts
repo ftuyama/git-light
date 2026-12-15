@@ -25,6 +25,7 @@ export interface CachedTabState {
   stashes: Stash[]
   worktrees: Worktree[]
   workingTree: WorkingTreeFile[]
+  resolvedConflictPaths: string[]
   layout: GraphLayout
   commitAuthor: Author | null
   commitMessage: string
@@ -48,6 +49,7 @@ type CacheableStore = Pick<
   | 'stashes'
   | 'worktrees'
   | 'workingTree'
+  | 'resolvedConflictPaths'
   | 'layout'
   | 'commitAuthor'
   | 'commitMessage'
@@ -77,6 +79,7 @@ function captureTabState(store: CacheableStore): CachedTabState | null {
     stashes: [...toRaw(store.stashes)],
     worktrees: [...toRaw(store.worktrees)],
     workingTree: [...toRaw(store.workingTree)],
+    resolvedConflictPaths: [...toRaw(store.resolvedConflictPaths ?? [])],
     layout: {
       nodes: [...toRaw(layout.nodes)],
       bands: [...toRaw(layout.bands)],
@@ -104,6 +107,7 @@ export function applyCachedTabState(store: CacheableStore, cached: CachedTabStat
     stashes: cached.stashes,
     worktrees: cached.worktrees,
     workingTree: cached.workingTree,
+    resolvedConflictPaths: cached.resolvedConflictPaths ?? [],
     layout: cached.layout,
     commitAuthor: cached.commitAuthor,
     commitMessage: cached.commitMessage,

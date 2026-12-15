@@ -65,6 +65,11 @@ function getHighlighter(): HighlighterCore {
   return highlighter
 }
 
+/** Loads grammars and themes ahead of the first highlighted view. */
+export function warmHighlighter(): void {
+  getHighlighter()
+}
+
 /**
  * Bumped whenever the resolved theme changes so components re-render the code
  * they already highlighted. Reads inside the highlight helpers make the

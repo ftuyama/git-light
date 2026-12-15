@@ -74,9 +74,10 @@
     "pathCopied": "Pfad in die Zwischenablage kopiert",
     "viewDiff": "Diff anzeigen",
     "restoreVersion": "Datei aus dieser Version wiederherstellen",
-    "useOurs": "Aktuelle übernehmen",
-    "useTheirs": "Eingehende übernehmen",
+    "useOurs": "Aktuelle übernehmen ({branch})",
+    "useTheirs": "Eingehende übernehmen ({branch})",
     "markResolved": "Als gelöst markieren",
+    "markConflicted": "Als Konflikt markieren",
     "resolveConflict": "Konflikt lösen",
     "stage": "Änderungen stagen",
     "unstage": "Änderungen unstagen",
@@ -93,7 +94,12 @@
     "stageFile": "Datei stagen",
     "unstageFile": "Datei unstagen",
     "applyStashedFile": "Datei aus Stash anwenden",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "In externem Merge-Tool öffnen",
+    "openInDiffTool": "In externem Diff-Tool öffnen",
+    "openInExternalEditor": "In externem Editor öffnen",
+    "openInDefaultProgram": "Datei im Standardprogramm öffnen",
+    "editFile": "Datei bearbeiten"
   },
   "view": {
     "aria": "Dateilistenansicht",

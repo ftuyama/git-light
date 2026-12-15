@@ -74,9 +74,10 @@
     "pathCopied": "Путь скопирован в буфер обмена",
     "viewDiff": "Показать diff",
     "restoreVersion": "Восстановить файл из этой версии",
-    "useOurs": "Взять текущую",
-    "useTheirs": "Взять входящую",
+    "useOurs": "Взять текущую ({branch})",
+    "useTheirs": "Взять входящую ({branch})",
     "markResolved": "Отметить как разрешённый",
+    "markConflicted": "Отметить как конфликт",
     "resolveConflict": "Разрешить конфликт",
     "stage": "Добавить изменения в индекс",
     "unstage": "Убрать изменения из индекса",
@@ -93,7 +94,12 @@
     "stageFile": "Добавить файл в индекс",
     "unstageFile": "Убрать файл из индекса",
     "applyStashedFile": "Применить файл из stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Открыть во внешнем инструменте слияния",
+    "openInDiffTool": "Открыть во внешнем инструменте сравнения",
+    "openInExternalEditor": "Открыть во внешнем редакторе",
+    "openInDefaultProgram": "Открыть файл в программе по умолчанию",
+    "editFile": "Редактировать файл"
   },
   "view": {
     "aria": "Вид списка файлов",

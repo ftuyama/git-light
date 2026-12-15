@@ -26,6 +26,7 @@ export const useRepositoryStore = defineStore('repository', {
     stashes: [],
     worktrees: [],
     workingTree: [],
+    resolvedConflictPaths: [],
     layout: EMPTY_LAYOUT,
     operation: null,
     operationPhase: null,

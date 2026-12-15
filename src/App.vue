@@ -10,9 +10,8 @@ import BranchIntegrateMenu from '@/features/branch-sidebar/BranchIntegrateMenu.v
 import CommitGraph from '@/features/commit-graph/CommitGraph.vue'
 import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
 
-const ConflictWorkspace = defineAsyncComponent(
-  () => import('@/features/conflicts/ConflictWorkspace.vue'),
-)
+const loadConflictWorkspace = () => import('@/features/conflicts/ConflictWorkspace.vue')
+const ConflictWorkspace = defineAsyncComponent(loadConflictWorkspace)
 import StatusBar from '@/features/status-bar/StatusBar.vue'
 import SidebarRail from '@/features/layout/SidebarRail.vue'
 import ToastViewport from '@/features/layout/ToastViewport.vue'
@@ -51,6 +50,7 @@ import {
 import { useKeyboardShortcuts, type ShortcutHandler } from '@/composables/useKeyboardShortcuts'
 import { COMMAND_META, type CommandId } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { warmHighlighter } from '@/lib/diff/highlight'
 import { useDelayedFlag } from '@/composables/useDelayedFlag'
 import { sortFilesForDisplay } from '@/features/working-tree/fileStatus'
 import { fileNavTargetIndex, selectedFileIndex } from '@/features/working-tree/fileNavigation'
@@ -85,11 +85,36 @@ const centerSize = computed(
     (rightPaneVisible.value ? rightSize.value : 0),
 )
 
+const showConflictWorkspace = computed(
+  () => diffStore.selectedFileIsConflicted && diffStore.panelMode !== 'blame',
+)
+
+// Conflicts are known from the snapshot before any file is clicked: fetch the
+// workspace chunk and spin up Shiki while the user picks a file, so the first
+// click paints the editor without waiting on either.
+let conflictWarmupStarted = false
+function warmConflictWorkspace(): void {
+  if (conflictWarmupStarted) return
+  conflictWarmupStarted = true
+  void loadConflictWorkspace()
+    .then(() => {
+      window.setTimeout(() => warmHighlighter(), 0)
+    })
+    .catch(() => {
+      conflictWarmupStarted = false
+    })
+}
+
+watch(
+  () => repo.conflictedFiles.length > 0,
+  (hasConflicts) => {
+    if (hasConflicts) warmConflictWorkspace()
+  },
+  { immediate: true },
+)
+
 const showBlameOverlay = computed(
-  () =>
-    diffStore.panelMode === 'blame' &&
-    Boolean(diffStore.selectedFilePath) &&
-    !diffStore.selectedFileIsConflicted,
+  () => diffStore.panelMode === 'blame' && Boolean(diffStore.selectedFilePath),
 )
 
 /**
@@ -275,8 +300,8 @@ useKeyboardShortcuts(dynamicShortcuts)
         <Toolbar />
         <PromptHost />
 
-        <ConflictWorkspace v-if="diffStore.selectedFileIsConflicted" />
-        <div v-else class="relative flex min-h-0 flex-1">
+        <ConflictWorkspace v-if="showConflictWorkspace" />
+        <div v-show="!showConflictWorkspace" class="relative flex min-h-0 flex-1">
           <SidebarRail v-if="leftCollapsed" side="left" @expand="ui.toggleLeft()" />
 
           <Splitpanes

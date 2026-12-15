@@ -74,9 +74,10 @@
     "pathCopied": "تم نسخ المسار إلى الحافظة",
     "viewDiff": "عرض الفروقات",
     "restoreVersion": "استعادة الملف من هذه النسخة",
-    "useOurs": "اعتماد الحالي",
-    "useTheirs": "اعتماد الوارد",
+    "useOurs": "اعتماد الحالي ({branch})",
+    "useTheirs": "اعتماد الوارد ({branch})",
     "markResolved": "وضع علامة محلول",
+    "markConflicted": "تعليم كتعارض",
     "resolveConflict": "حل التعارض",
     "stage": "تجهيز التغييرات",
     "unstage": "إلغاء تجهيز التغييرات",
@@ -93,7 +94,12 @@
     "stageFile": "تجهيز الملف",
     "unstageFile": "إلغاء تجهيز الملف",
     "applyStashedFile": "تطبيق ملف من الستاش",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "فتح في أداة دمج خارجية",
+    "openInDiffTool": "فتح في أداة فروق خارجية",
+    "openInExternalEditor": "فتح في محرر خارجي",
+    "openInDefaultProgram": "فتح الملف في البرنامج الافتراضي",
+    "editFile": "تحرير الملف"
   },
   "view": {
     "aria": "عرض قائمة الملفات",

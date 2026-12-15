@@ -29,13 +29,14 @@
     "bisectEmpty": "استخدم جيد أو سيئ أو تخطٍ للمضي في البحث الثنائي.",
     "noConflicts": "تم حل كل التعارضات. تابع عندما تصبح التغييرات جاهزة.",
     "resolveToContinue": "حل كل التعارضات للمتابعة.",
-    "markAllResolved": "وضع علامة محلول على الكل"
+    "markAllResolved": "وضع علامة محلول على الكل",
+    "resolvedFiles": "Resolved ({count})"
   },
   "merge": {
     "fileOf": "File {current} of {total}",
     "current": "Current",
     "incoming": "Incoming",
-    "selectAllSide": "Select all from {side} for this conflict",
+    "selectAllSide": "Select all from {side} for this file",
     "selectLine": "Toggle line {line}",
     "output": "Output",
     "conflictOf": "Conflict {current} of {total}",
@@ -67,6 +68,9 @@
     "unsaved": "Unsaved",
     "save": "Save",
     "close": "Close",
-    "showBase": "Show common ancestor"
+    "showBase": "Show common ancestor",
+    "unresolvedPrompt": "You have unresolved conflicts. How would you like to proceed?",
+    "saveOutput": "Save Output",
+    "createConflictChunks": "Create Conflict Chunks"
   }
 }

@@ -95,7 +95,11 @@
     "description": "Kontroluj, jak zmienione pliki są listowane w drzewie roboczym i panelach commitów.",
     "fileList": "Lista plików",
     "treeView": "Widok drzewa",
-    "treeViewDescription": "Grupuj zmienione pliki w zwijalnej hierarchii folderów."
+    "treeViewDescription": "Grupuj zmienione pliki w zwijalnej hierarchii folderów.",
+    "mergeConflicts": "Konflikty scalania",
+    "mergeTool": "Zewnętrzne narzędzie scalania",
+    "mergeToolDescription": "Nazwa git mergetool używana dla konfliktów (np. opendiff, meld, vscode). Pozostaw puste, aby użyć git config merge.tool.",
+    "mergeToolPlaceholder": "Użyj git config merge.tool"
   },
   "commits": {
     "description": "Domyślne opcje stosowane do nowych commitów.",

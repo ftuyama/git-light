@@ -294,5 +294,9 @@
     "confirmDelete": "Confirmar exclusão",
     "deleteHint": "Remove as configurações e as abas abertas deste perfil.",
     "defaultName": "Perfil {n}"
+  },
+  "mergeTool": {
+    "notFound": "A ferramenta de merge configurada não foi encontrada",
+    "viewSettings": "Ver configurações da ferramenta de merge"
   }
 }

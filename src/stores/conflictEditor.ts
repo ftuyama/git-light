@@ -5,10 +5,11 @@ import {
   buildConflictDraft,
   buildConflictLayout,
   clearBlock,
+  insertConflictChunks,
   sourceLines,
   textOfLines,
   toggleBlockLine,
-  toggleBlockSide,
+  toggleFileSide,
   unresolvedCount,
   useBothBlockSides,
   useOnlyBlockSide,
@@ -84,10 +85,6 @@ export const useConflictEditorStore = defineStore('conflictEditor', {
     unresolved(state): number {
       return state.current ? unresolvedCount(state.current.draft) : 0
     },
-    canSave(): boolean {
-      const session = this.current
-      return Boolean(session && !this.saving && unresolvedCount(session.draft) === 0)
-    },
   },
 
   actions: {
@@ -140,11 +137,10 @@ export const useConflictEditorStore = defineStore('conflictEditor', {
       session.activeBlock = (session.activeBlock + delta + count) % count
     },
 
-    toggleSide(blockIndex: number, side: ConflictSide): void {
+    toggleSide(side: ConflictSide): void {
       const session = this.current
       if (!session) return
-      session.draft = toggleBlockSide(session.draft, blockIndex, side, { source: session.source })
-      session.activeBlock = blockIndex
+      session.draft = toggleFileSide(session.draft, side, { source: session.source })
     },
 
     toggleLine(blockIndex: number, side: ConflictSide, lineNumber: number): void {
@@ -183,6 +179,14 @@ export const useConflictEditorStore = defineStore('conflictEditor', {
       session.draft = applyEditorChange(session.draft, change)
     },
 
+    createConflictChunks(): void {
+      const session = this.current
+      if (!session) return
+      session.draft = insertConflictChunks(session.draft, session.result.blocks, {
+        source: session.source,
+      })
+    },
+
     discardAndReset(): void {
       this.$reset()
     },
@@ -190,7 +194,6 @@ export const useConflictEditorStore = defineStore('conflictEditor', {
     async save(): Promise<boolean> {
       const session = this.current
       if (!session || this.saving) return false
-      if (unresolvedCount(session.draft) > 0) return false
       this.saving = true
       const repo = useRepositoryStore()
       const diffStore = useRepoDiffStore()

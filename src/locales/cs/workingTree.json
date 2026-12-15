@@ -74,9 +74,10 @@
     "pathCopied": "Cesta zkopírována do schránky",
     "viewDiff": "Zobrazit diff",
     "restoreVersion": "Obnovit soubor z této verze",
-    "useOurs": "Převzít aktuální",
-    "useTheirs": "Převzít příchozí",
+    "useOurs": "Převzít aktuální ({branch})",
+    "useTheirs": "Převzít příchozí ({branch})",
     "markResolved": "Označit jako vyřešené",
+    "markConflicted": "Označit jako konflikt",
     "resolveConflict": "Vyřešit konflikt",
     "stage": "Připravit změny",
     "unstage": "Zrušit přípravu změn",
@@ -93,7 +94,12 @@
     "stageFile": "Připravit soubor",
     "unstageFile": "Zrušit přípravu souboru",
     "applyStashedFile": "Použít soubor ze stashe",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Otevřít v externím nástroji pro sloučení",
+    "openInDiffTool": "Otevřít v externím nástroji pro diff",
+    "openInExternalEditor": "Otevřít v externím editoru",
+    "openInDefaultProgram": "Otevřít soubor ve výchozím programu",
+    "editFile": "Upravit soubor"
   },
   "view": {
     "aria": "Zobrazení seznamu souborů",

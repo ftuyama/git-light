@@ -74,9 +74,10 @@
     "pathCopied": "路径已复制到剪贴板",
     "viewDiff": "查看差异",
     "restoreVersion": "从此版本还原文件",
-    "useOurs": "采用当前",
-    "useTheirs": "采用传入",
+    "useOurs": "采用当前 ({branch})",
+    "useTheirs": "采用传入 ({branch})",
     "markResolved": "标记为已解决",
+    "markConflicted": "标记为冲突",
     "resolveConflict": "解决冲突",
     "stage": "暂存更改",
     "unstage": "取消暂存更改",
@@ -93,7 +94,12 @@
     "stageFile": "暂存文件",
     "unstageFile": "取消暂存文件",
     "applyStashedFile": "应用贮藏中的文件",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "在外部合并工具中打开",
+    "openInDiffTool": "在外部差异工具中打开",
+    "openInExternalEditor": "在外部编辑器中打开",
+    "openInDefaultProgram": "使用默认程序打开文件",
+    "editFile": "编辑文件"
   },
   "view": {
     "aria": "文件列表视图",

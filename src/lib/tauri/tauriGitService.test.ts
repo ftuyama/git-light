@@ -149,6 +149,17 @@ describe('TauriGitService', () => {
     expect(invoker).toHaveBeenCalledWith('git_reveal_path', { path: '/repo/file' })
   })
 
+  it('opens the external diff tool with the staged flag', async () => {
+    const { service, invoker } = setup(async () => undefined)
+    await service.openInDiffTool('/repo', 'src/a.ts', true, 'meld')
+    expect(invoker).toHaveBeenCalledWith('git_open_diff_tool', {
+      repoRoot: '/repo',
+      path: 'src/a.ts',
+      staged: true,
+      tool: 'meld',
+    })
+  })
+
   it('preloads a tab without taking over pagination state', async () => {
     const wire = snapshotFixture()
     wire.page = { oldestSha: 'abc', hasMore: true, total: null }

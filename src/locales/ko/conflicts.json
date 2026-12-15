@@ -29,13 +29,14 @@
     "bisectEmpty": "Good, Bad, Skip을 사용해 bisect를 진행하세요.",
     "noConflicts": "모든 충돌이 해결되었습니다. 변경 사항이 준비되면 계속하세요.",
     "resolveToContinue": "계속하려면 모든 충돌을 해결하세요.",
-    "markAllResolved": "모두 해결됨으로 표시"
+    "markAllResolved": "모두 해결됨으로 표시",
+    "resolvedFiles": "Resolved ({count})"
   },
   "merge": {
     "fileOf": "File {current} of {total}",
     "current": "Current",
     "incoming": "Incoming",
-    "selectAllSide": "Select all from {side} for this conflict",
+    "selectAllSide": "Select all from {side} for this file",
     "selectLine": "Toggle line {line}",
     "output": "Output",
     "conflictOf": "Conflict {current} of {total}",
@@ -67,6 +68,9 @@
     "unsaved": "Unsaved",
     "save": "Save",
     "close": "Close",
-    "showBase": "Show common ancestor"
+    "showBase": "Show common ancestor",
+    "unresolvedPrompt": "You have unresolved conflicts. How would you like to proceed?",
+    "saveOutput": "Save Output",
+    "createConflictChunks": "Create Conflict Chunks"
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { Pane, Splitpanes, type SplitpanesResizedPayload } from 'splitpanes'
 import {
   Check,
   CheckCheck,
@@ -13,11 +14,15 @@ import {
 import Button from '@/components/ui/Button.vue'
 import FileList from '@/features/working-tree/FileList.vue'
 import FileListViewToggle from '@/features/working-tree/FileListViewToggle.vue'
+import ConflictWarningIcon from '@/features/working-tree/ConflictWarningIcon.vue'
+import ResolvedFilesSection from './ResolvedFilesSection.vue'
 import { useRepositoryStore } from '@/stores/repository'
+import { useRepoDiffStore } from '@/stores/repoDiff'
 
 type OperationKind = 'merge' | 'rebase' | 'cherry-pick' | 'revert' | 'bisect'
 
 const repo = useRepositoryStore()
+const diffStore = useRepoDiffStore()
 const { t } = useI18n()
 
 const operationState = computed(() => repo.repository?.state)
@@ -89,6 +94,12 @@ const subtitle = computed(() => {
 })
 
 const markingAll = ref(false)
+const splitSize = ref(62)
+
+function onResized(payload: SplitpanesResizedPayload): void {
+  const size = payload.panes[0]?.size
+  if (size != null) splitSize.value = size
+}
 
 async function markAllResolved(): Promise<void> {
   if (markingAll.value || busy.value || conflictCount.value === 0) return
@@ -98,6 +109,11 @@ async function markAllResolved(): Promise<void> {
   } finally {
     markingAll.value = false
   }
+}
+
+function openResolved(path: string): void {
+  const file = repo.workingTree.find((candidate) => candidate.path === path)
+  diffStore.selectFile(path, { staged: file?.staged ?? true })
 }
 </script>
 
@@ -134,12 +150,38 @@ async function markAllResolved(): Promise<void> {
       </div>
     </div>
 
-    <FileList v-if="conflictCount" :files="conflicts" />
-    <div
-      v-else
-      class="flex flex-1 items-center justify-center px-5 text-center text-xs text-[var(--color-fg-subtle)]"
+    <Splitpanes
+      v-if="repo.resolvedConflictPaths.length"
+      horizontal
+      class="working-tree-split min-h-0 flex-1"
+      @resized="onResized"
     >
-      {{ isBisecting ? $t('conflicts.panel.bisectEmpty') : $t('conflicts.panel.noConflicts') }}
+      <Pane :size="splitSize" min-size="20">
+        <div class="flex h-full min-h-0 flex-col">
+          <FileList v-if="conflictCount" :files="conflicts" />
+          <div
+            v-else
+            class="flex flex-1 items-center justify-center px-5 text-center text-xs text-[var(--color-fg-subtle)]"
+          >
+            {{ isBisecting ? $t('conflicts.panel.bisectEmpty') : $t('conflicts.panel.noConflicts') }}
+          </div>
+        </div>
+      </Pane>
+      <Pane :size="100 - splitSize" min-size="20">
+        <ResolvedFilesSection
+          :paths="repo.resolvedConflictPaths"
+          @select="openResolved"
+        />
+      </Pane>
+    </Splitpanes>
+    <div v-else class="flex min-h-0 flex-1 flex-col">
+      <FileList v-if="conflictCount" :files="conflicts" />
+      <div
+        v-else
+        class="flex flex-1 items-center justify-center px-5 text-center text-xs text-[var(--color-fg-subtle)]"
+      >
+        {{ isBisecting ? $t('conflicts.panel.bisectEmpty') : $t('conflicts.panel.noConflicts') }}
+      </div>
     </div>
 
     <div class="flex shrink-0 flex-col gap-2 border-t border-[var(--color-border)] p-2.5">
@@ -189,7 +231,7 @@ async function markAllResolved(): Promise<void> {
           v-if="!canContinue"
           class="flex items-center gap-1.5 text-[11px] leading-4 text-[var(--color-fg-muted)]"
         >
-          <TriangleAlert :size="12" class="shrink-0 text-[var(--color-warning)]" />
+          <ConflictWarningIcon :size="14" class="text-[var(--color-warning)]" />
           {{ $t('conflicts.panel.resolveToContinue') }}
         </p>
         <div class="flex items-center gap-2">

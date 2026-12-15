@@ -294,5 +294,9 @@
     "confirmDelete": "Confirmar eliminación",
     "deleteHint": "Elimina la configuración y las pestañas abiertas de este perfil.",
     "defaultName": "Perfil {n}"
+  },
+  "mergeTool": {
+    "notFound": "No se encontró la herramienta de fusión configurada",
+    "viewSettings": "Ver configuración de la herramienta de fusión"
   }
 }

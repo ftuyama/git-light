@@ -294,5 +294,9 @@
     "confirmDelete": "Silmeyi onayla",
     "deleteHint": "Bu profilin ayarlarını ve açık sekmelerini kaldırır.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Yapılandırılan birleştirme aracı bulunamadı",
+    "viewSettings": "Birleştirme Aracı Ayarlarını Görüntüle"
   }
 }

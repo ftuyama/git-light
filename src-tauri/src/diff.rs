@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::git::{
     commit_parents, BlameResult, ConflictBlock, ConflictResult, ConflictVersions, DiffHunk,
@@ -1004,17 +1004,36 @@ async fn resolve_commit(cwd: &Path, refs: &[&str]) -> Option<String> {
     None
 }
 
+/// Git writes the in-progress operation's incoming commit as a plain SHA file
+/// in the git dir; reading it directly avoids one git spawn per missing ref.
+fn read_git_head_file(cwd: &Path, name: &str) -> Option<String> {
+    let dotgit = cwd.join(".git");
+    let git_dir = if dotgit.is_dir() {
+        dotgit
+    } else {
+        let line = std::fs::read_to_string(&dotgit).ok()?;
+        let raw = line.strip_prefix("gitdir:")?.trim();
+        let dir = PathBuf::from(raw);
+        if dir.is_absolute() {
+            dir
+        } else {
+            cwd.join(dir)
+        }
+    };
+    let value = std::fs::read_to_string(git_dir.join(name)).ok()?;
+    let sha = value.trim();
+    (!sha.is_empty()).then(|| sha.to_string())
+}
+
 async fn resolve_incoming_commit(cwd: &Path) -> Option<String> {
-    resolve_commit(
-        cwd,
-        &[
-            "MERGE_HEAD",
-            "REBASE_HEAD",
-            "CHERRY_PICK_HEAD",
-            "REVERT_HEAD",
-        ],
-    )
-    .await
+    [
+        "MERGE_HEAD",
+        "REBASE_HEAD",
+        "CHERRY_PICK_HEAD",
+        "REVERT_HEAD",
+    ]
+    .into_iter()
+    .find_map(|name| read_git_head_file(cwd, name))
 }
 
 /// The extra parent `git stash push --include-untracked` uses to store

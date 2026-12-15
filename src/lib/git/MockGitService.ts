@@ -52,6 +52,10 @@ const ACTION_MESSAGES: Partial<Record<GitActionKind, (target?: string) => string
   'stash-file': (t) => `Stashed ${t ?? 'file'}`,
   'mark-conflicts-resolved': () => 'Marked conflicts resolved',  'ignore-file': (t) => `Ignored ${t ?? 'file'}`,
   'create-patch': (t) => `Exported patch for ${t ?? 'file'}`,
+  'mark-conflict': (t) => `Marked ${t ?? 'file'} as conflicted`,
+  'open-in-editor': (t) => `Opened ${t ?? 'file'} in editor`,
+  'open-merge-tool': (t) => `Opened ${t ?? 'file'} in merge tool`,
+  'open-diff-tool': (t) => `Opened ${t ?? 'file'} in diff tool`,
   'delete-file': (t) => `Deleted ${t ?? 'file'}`,
   'worktree-add': () => 'Added worktree',
   'worktree-remove': (t) => `Removed worktree at ${t ?? ''}`.trim(),
@@ -303,6 +307,14 @@ export class MockGitService implements GitService {
   }
 
   async openPath(): Promise<void> {}
+
+  async openInEditor(): Promise<void> {}
+
+  async openInMergeTool(): Promise<boolean> {
+    return true
+  }
+
+  async openInDiffTool(): Promise<void> {}
 
   async revealPath(): Promise<void> {}
 

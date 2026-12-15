@@ -95,7 +95,11 @@
     "description": "Kendalikan cara file yang berubah ditampilkan di working tree dan panel commit.",
     "fileList": "Daftar file",
     "treeView": "Tampilan pohon",
-    "treeViewDescription": "Kelompokkan file yang berubah dalam hierarki folder yang dapat diciutkan."
+    "treeViewDescription": "Kelompokkan file yang berubah dalam hierarki folder yang dapat diciutkan.",
+    "mergeConflicts": "Konflik merge",
+    "mergeTool": "Alat merge eksternal",
+    "mergeToolDescription": "Nama git mergetool untuk konflik (mis. opendiff, meld, vscode). Biarkan kosong untuk menggunakan git config merge.tool.",
+    "mergeToolPlaceholder": "Gunakan git config merge.tool"
   },
   "commits": {
     "description": "Opsi default yang diterapkan pada commit baru.",

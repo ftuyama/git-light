@@ -294,5 +294,9 @@
     "confirmDelete": "Bekräfta borttagning",
     "deleteHint": "Tar bort den här profilens inställningar och öppna flikar.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Det konfigurerade sammanfogningsverktyget hittades inte",
+    "viewSettings": "Visa inställningar för sammanfogningsverktyg"
   }
 }

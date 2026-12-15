@@ -95,7 +95,11 @@
     "description": "Steuern, wie geänderte Dateien im Arbeitsbaum und in Commit-Bereichen aufgelistet werden.",
     "fileList": "Dateiliste",
     "treeView": "Baumansicht",
-    "treeViewDescription": "Geänderte Dateien in einer ausklappbaren Ordnerhierarchie gruppieren."
+    "treeViewDescription": "Geänderte Dateien in einer ausklappbaren Ordnerhierarchie gruppieren.",
+    "mergeConflicts": "Merge-Konflikte",
+    "mergeTool": "Externes Merge-Tool",
+    "mergeToolDescription": "Git-Mergetool-Name für Konflikte (z. B. opendiff, meld, vscode). Leer lassen, um git config merge.tool zu verwenden.",
+    "mergeToolPlaceholder": "git config merge.tool verwenden"
   },
   "commits": {
     "description": "Standardeinstellungen für neue Commits.",

@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useVirtualizer } from '@tanstack/vue-virtual'
 import { Check, Copy } from '@lucide/vue'
 import Checkbox from '@/components/ui/Checkbox.vue'
 import { highlightLine } from '@/lib/diff/highlight'
+import { widestLine } from '@/lib/diff/widestLine'
 import { translate } from '@/locales'
 import { useToastStore } from '@/stores/toast'
 import {
   isLineSelected,
-  isSideFullySelected,
+  sideSelectionState,
   type ConflictDraft,
   type ConflictRow,
   type ConflictSide,
@@ -27,22 +29,58 @@ const toast = useToastStore()
 
 const emit = defineEmits<{
   toggleLine: [blockIndex: number, side: ConflictSide, lineNumber: number]
-  toggleSide: [blockIndex: number, side: ConflictSide]
+  toggleSide: [side: ConflictSide]
   activate: [blockIndex: number]
   syncScroll: [side: ConflictSide, scrollTop: number]
 }>()
 
+const ROW_HEIGHT = 24
+const scrollEl = ref<HTMLElement | null>(null)
+
+const virtualizer = useVirtualizer(
+  computed(() => ({
+    count: props.rows.length,
+    getScrollElement: () => scrollEl.value,
+    estimateSize: () => ROW_HEIGHT,
+    overscan: 20,
+  })),
+)
+const virtualRows = computed(() =>
+  virtualizer.value.getVirtualItems().flatMap((item) => {
+    const row = props.rows[item.index]
+    return row ? [{ key: row.key, row, index: item.index, start: item.start }] : []
+  }),
+)
+const totalSize = computed(() => virtualizer.value.getTotalSize())
+
+watch(
+  () => props.rows.length,
+  () => virtualizer.value.measure(),
+)
+
+const widest = computed(() =>
+  widestLine(
+    (function* () {
+      for (const row of props.rows) {
+        const cell = props.side === 'ours' ? row.left : row.right
+        if (cell) yield cell.text
+      }
+    })(),
+  ),
+)
+
 const sideLabel = computed(() => (props.side === 'ours' ? 'A' : 'B'))
 const shortCommit = computed(() => props.commit?.slice(0, 7) ?? null)
 const isOurs = computed(() => props.side === 'ours')
-const activeRegion = computed(() => {
-  const sessionSource = props.draft.blocks[props.activeBlock]
-  return sessionSource ? sessionSource.source[props.side] : []
+const sideSelection = computed(() => sideSelectionState(props.draft, props.side))
+const headerCheckboxValue = computed<boolean | 'indeterminate'>(() => {
+  if (sideSelection.value === 'all') return true
+  if (sideSelection.value === 'partial') return 'indeterminate'
+  return false
 })
-const activeFullySelected = computed(() =>
-  isSideFullySelected(props.draft, props.activeBlock, props.side),
+const hasSelectableLines = computed(() =>
+  props.draft.blocks.some((block) => block.source[props.side].length > 0),
 )
-const hasActiveBlock = computed(() => props.activeBlock < props.draft.blocks.length)
 
 const accent = computed(() =>
   isOurs.value
@@ -120,6 +158,19 @@ function onScroll(event: Event): void {
 function highlight(text: string): string {
   return highlightLine(text, props.language)
 }
+
+function scrollToConflict(blockIndex: number): void {
+  const rowIndex = props.rows.findIndex((row) => row.conflictIndex === blockIndex)
+  if (rowIndex < 0) return
+  virtualizer.value.scrollToOffset(Math.max(0, rowIndex * ROW_HEIGHT - 56))
+}
+
+function setScrollTop(scrollTop: number): void {
+  const el = scrollEl.value
+  if (el && Math.abs(el.scrollTop - scrollTop) > 0.5) el.scrollTop = scrollTop
+}
+
+defineExpose({ scrollToConflict, setScrollTop })
 </script>
 
 <template>
@@ -131,14 +182,14 @@ function highlight(text: string): string {
       class="flex h-9 shrink-0 items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] px-2.5"
     >
       <Checkbox
-        :model-value="activeFullySelected"
-        :disabled="!hasActiveBlock || activeRegion.length === 0"
+        :model-value="headerCheckboxValue"
+        :disabled="!hasSelectableLines"
         :aria-label="
           $t('conflicts.merge.selectAllSide', {
             side: sideLabel,
           })
         "
-        @update:model-value="emit('toggleSide', activeBlock, side)"
+        @update:model-value="emit('toggleSide', side)"
       />
       <span
         class="flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px] font-bold"
@@ -161,62 +212,93 @@ function highlight(text: string): string {
     </header>
 
     <div
+      ref="scrollEl"
       class="conflict-scroll relative min-h-0 flex-1 overflow-auto font-mono text-[12px] leading-6"
       @scroll="onScroll"
     >
-      <div class="min-w-max pb-10">
-        <div
-          v-for="(row, index) in rows"
-          :key="row.key"
-          :data-conflict-row="firstRowOfConflict(row, index) ? row.conflictIndex : undefined"
-          class="flex h-6 items-stretch border-s-2"
-          :class="rowClasses(row)"
-          @click="onRowClick(row)"
-        >
-          <div class="flex w-6 shrink-0 items-center justify-center">
-            <button
-              v-if="cellOf(row) && row.conflictIndex !== null"
-              type="button"
-              role="checkbox"
-              :aria-checked="
-                isLineSelected(draft, row.conflictIndex!, side, cellOf(row)!.lineNumber)
-              "
-              :aria-label="
-                $t('conflicts.merge.selectLine', { line: cellOf(row)!.lineNumber })
-              "
-              class="focus-ring flex h-3.5 w-3.5 items-center justify-center rounded-sm border transition-colors"
-              :class="
-                isLineSelected(draft, row.conflictIndex!, side, cellOf(row)!.lineNumber)
-                  ? accent.check
-                  : 'border-[var(--color-border-strong)] bg-[var(--color-app)] hover:border-current'
-              "
-              @click.stop="onCheckbox(row)"
-            >
-              <Check
-                v-if="isLineSelected(draft, row.conflictIndex!, side, cellOf(row)!.lineNumber)"
-                :size="11"
-                :stroke-width="3"
-                class="text-white"
-              />
-            </button>
-          </div>
-          <div
-            class="w-10 shrink-0 select-none pr-2 text-right text-[11px] text-[var(--color-fg-subtle)] tabular-nums"
-          >
-            {{ cellOf(row)?.lineNumber ?? '' }}
-          </div>
-          <div
-            v-if="cellOf(row)"
-            class="conflict-code min-w-0 flex-1 px-2 whitespace-pre"
-            :class="
-              row.conflictIndex !== null
-                ? 'cursor-pointer text-[var(--color-fg)]'
-                : 'text-[var(--color-fg-muted)]'
-            "
-            v-html="highlight(cellOf(row)!.text)"
-          />
-          <div v-else class="flex-1" />
+      <div
+        class="relative min-w-max"
+        :style="{ height: `${Math.max(totalSize + 40, rows.length ? 0 : 128)}px` }"
+      >
+        <div class="invisible flex h-6" aria-hidden="true">
+          <div class="w-6 shrink-0" />
+          <div class="w-10 shrink-0 pr-2" />
+          <div class="whitespace-pre px-2">{{ widest }}</div>
         </div>
+        <template v-for="entry in virtualRows" :key="entry.key">
+          <div
+            :data-conflict-row="
+              firstRowOfConflict(entry.row, entry.index) ? entry.row.conflictIndex : undefined
+            "
+            class="absolute left-0 flex h-6 w-full items-stretch border-s-2"
+            :class="rowClasses(entry.row)"
+            :style="{ transform: `translateY(${entry.start}px)` }"
+            @click="onRowClick(entry.row)"
+          >
+            <div class="flex w-6 shrink-0 items-center justify-center">
+              <button
+                v-if="cellOf(entry.row) && entry.row.conflictIndex !== null"
+                type="button"
+                role="checkbox"
+                :aria-checked="
+                  isLineSelected(
+                    draft,
+                    entry.row.conflictIndex!,
+                    side,
+                    cellOf(entry.row)!.lineNumber,
+                  )
+                "
+                :aria-label="
+                  $t('conflicts.merge.selectLine', {
+                    line: cellOf(entry.row)!.lineNumber,
+                  })
+                "
+                class="focus-ring flex h-3.5 w-3.5 items-center justify-center rounded-sm border transition-colors"
+                :class="
+                  isLineSelected(
+                    draft,
+                    entry.row.conflictIndex!,
+                    side,
+                    cellOf(entry.row)!.lineNumber,
+                  )
+                    ? accent.check
+                    : 'border-[var(--color-border-strong)] bg-[var(--color-app)] hover:border-current'
+                "
+                @click.stop="onCheckbox(entry.row)"
+              >
+                <Check
+                  v-if="
+                    isLineSelected(
+                      draft,
+                      entry.row.conflictIndex!,
+                      side,
+                      cellOf(entry.row)!.lineNumber,
+                    )
+                  "
+                  :size="11"
+                  :stroke-width="3"
+                  class="text-white"
+                />
+              </button>
+            </div>
+            <div
+              class="w-10 shrink-0 select-none pr-2 text-right text-[11px] text-[var(--color-fg-subtle)] tabular-nums"
+            >
+              {{ cellOf(entry.row)?.lineNumber ?? '' }}
+            </div>
+            <div
+              v-if="cellOf(entry.row)"
+              class="conflict-code min-w-0 flex-1 px-2 whitespace-pre"
+              :class="
+                entry.row.conflictIndex !== null
+                  ? 'cursor-pointer text-[var(--color-fg)]'
+                  : 'text-[var(--color-fg-muted)]'
+              "
+              v-html="highlight(cellOf(entry.row)!.text)"
+            />
+            <div v-else class="flex-1" />
+          </div>
+        </template>
         <div
           v-if="rows.length === 0"
           class="flex h-32 items-center justify-center font-sans text-xs text-[var(--color-fg-subtle)]"

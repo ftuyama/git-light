@@ -13,6 +13,7 @@ import { resetPerRepoUiState } from './resetPerRepoUi'
 import { isAutoFetchInFlight } from './gitActions'
 import { useRepoTabsStore } from '@/stores/repoTabs'
 import { applyCachedTabState, useRepoTabCacheStore, type CachedTabState } from '@/stores/repoTabCache'
+import { loadResolvedConflictFiles } from '@/lib/conflicts/resolvedStore'
 import { markBackendRepoPending, whenBackendRepoReady } from '@/lib/tauri/backendGate'
 import { onWindowFocus } from '@/lib/tauri/windowFocus'
 import { syncGithubAuthors } from '@/lib/githubAvatarSync'
@@ -245,6 +246,7 @@ export const lifecycleActions = {
       commitAuthor: data.commitAuthor,
       commitPage: page ?? gitService.commitPage ?? { ...EMPTY_PAGE },
       layout,
+      resolvedConflictPaths: loadResolvedConflictFiles(data.repository, data.workingTree),
     })
 
     // Best-effort: resolve commit-author emails to GitHub avatars in the background.
@@ -256,6 +258,7 @@ export const lifecycleActions = {
     this.commitDescription = ''
     this.amend = false
     this.preAmendDraft = null
+    this.resolvedConflictPaths = []
   },
 
   /**

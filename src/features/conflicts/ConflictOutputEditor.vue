@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ChevronDown, ChevronUp, MoreHorizontal } from '@lucide/vue'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Combine,
+  ChevronDown,
+  ChevronUp,
+  Eraser,
+  MoreHorizontal,
+} from '@lucide/vue'
 import {
   EditorState,
   StateEffect,
@@ -441,7 +449,11 @@ function scrollToBlock(index: number): void {
   })
 }
 
-defineExpose({ scrollToBlock })
+function focus(): void {
+  view?.focus()
+}
+
+defineExpose({ scrollToBlock, focus })
 
 const actionItems = computed<MenuItem[]>(() => {
   const index = props.activeBlock
@@ -449,19 +461,23 @@ const actionItems = computed<MenuItem[]>(() => {
   return [
     {
       label: t('conflicts.merge.useAOnly'),
+      icon: ArrowLeft,
       onSelect: () => emit('useOnly', index, 'ours'),
     },
     {
       label: t('conflicts.merge.useBOnly'),
+      icon: ArrowRight,
       onSelect: () => emit('useOnly', index, 'theirs'),
     },
     {
       label: t('conflicts.merge.useBoth'),
+      icon: Combine,
       onSelect: () => emit('useBoth', index),
     },
     { separator: true },
     {
       label: t('conflicts.merge.clear'),
+      icon: Eraser,
       onSelect: () => emit('clear', index),
     },
   ]
@@ -471,19 +487,21 @@ const actionItems = computed<MenuItem[]>(() => {
 <template>
   <section class="flex h-full min-h-0 flex-1 flex-col bg-[var(--color-app)]">
     <header
-      class="flex h-9 shrink-0 items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] px-3"
+      class="grid h-9 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] px-3"
     >
-      <span class="text-[12px] font-semibold text-[var(--color-fg)]">
-        {{ $t('conflicts.merge.output') }}
-      </span>
-      <span
-        v-if="blocks.some((b) => b.resolution === 'unresolved')"
-        class="rounded bg-[var(--color-warning)]/15 px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-warning)]"
-      >
-        {{ $t('common.count.conflicts', blocks.filter((b) => b.resolution === 'unresolved').length) }}
-      </span>
-      <div class="flex-1" />
-      <template v-if="blocks.length">
+      <div class="flex min-w-0 items-center gap-2">
+        <span class="text-[12px] font-semibold text-[var(--color-fg)]">
+          {{ $t('conflicts.merge.output') }}
+        </span>
+        <span
+          v-if="blocks.some((b) => b.resolution === 'unresolved')"
+          class="shrink-0 rounded bg-[var(--color-warning)]/15 px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-warning)]"
+        >
+          {{ $t('common.count.conflicts', blocks.filter((b) => b.resolution === 'unresolved').length) }}
+        </span>
+      </div>
+
+      <div v-if="blocks.length" class="flex items-center justify-center gap-1">
         <span class="text-[11px] text-[var(--color-fg-muted)] tabular-nums">
           {{ $t('conflicts.merge.conflictOf', { current: activeBlock + 1, total: blocks.length }) }}
         </span>
@@ -505,7 +523,11 @@ const actionItems = computed<MenuItem[]>(() => {
         >
           <ChevronDown :size="15" />
         </button>
-        <DropdownMenu :items="actionItems" align="end">
+      </div>
+      <div v-else />
+
+      <div class="flex items-center justify-end">
+        <DropdownMenu v-if="blocks.length" :items="actionItems" align="end">
           <button
             type="button"
             class="focus-ring flex h-6 w-6 items-center justify-center rounded text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
@@ -515,7 +537,7 @@ const actionItems = computed<MenuItem[]>(() => {
             <MoreHorizontal :size="15" />
           </button>
         </DropdownMenu>
-      </template>
+      </div>
     </header>
     <div ref="host" class="conflict-output-editor min-h-0 flex-1 overflow-hidden" />
   </section>

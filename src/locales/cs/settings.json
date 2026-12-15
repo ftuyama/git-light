@@ -95,7 +95,11 @@
     "description": "Ovládejte, jak jsou změněné soubory uvedeny v pracovním stromu a v panelu commitů.",
     "fileList": "Seznam souborů",
     "treeView": "Stromové zobrazení",
-    "treeViewDescription": "Seskupit změněné soubory do rozbalovací hierarchie složek."
+    "treeViewDescription": "Seskupit změněné soubory do rozbalovací hierarchie složek.",
+    "mergeConflicts": "Konflikty sloučení",
+    "mergeTool": "Externí nástroj pro sloučení",
+    "mergeToolDescription": "Název git mergetool pro konflikty (např. opendiff, meld, vscode). Ponechte prázdné pro použití git config merge.tool.",
+    "mergeToolPlaceholder": "Použít git config merge.tool"
   },
   "commits": {
     "description": "Výchozí možnosti použité u nových commitů.",

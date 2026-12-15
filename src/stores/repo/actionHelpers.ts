@@ -1,7 +1,29 @@
 import { translate } from '@/locales'
-import type { GitAction } from '@/types/git'
+import type { GitAction, GitActionKind } from '@/types/git'
 
 export { scopesForAction } from '@shared/git/snapshotScopes'
+
+/** Paths a conflict-resolving action hands back to the resolved list. */
+export function conflictResolutionPaths(action: GitAction): string[] {
+  switch (action.kind) {
+    case 'resolve-conflict-ours':
+    case 'resolve-conflict-theirs':
+    case 'save-conflict-resolution':
+    case 'mark-conflict-resolved':
+      return action.target ? [action.target] : []
+    case 'mark-conflicts-resolved':
+      return Array.isArray(action.meta?.paths)
+        ? action.meta.paths.filter((path): path is string => typeof path === 'string')
+        : []
+    default:
+      return []
+  }
+}
+
+/** Actions that move the operation to the next commit/step or close it. */
+export function isOperationAdvanceAction(kind: GitActionKind): boolean {
+  return kind.endsWith('-continue') || kind.endsWith('-abort') || kind === 'rebase-skip'
+}
 
 export function describeAction(action: GitAction): string {
   const paths = Array.isArray(action.meta?.paths)

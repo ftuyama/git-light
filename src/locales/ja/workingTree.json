@@ -74,9 +74,10 @@
     "pathCopied": "パスをクリップボードにコピーしました",
     "viewDiff": "差分を表示",
     "restoreVersion": "このバージョンからファイルを復元",
-    "useOurs": "現在を採用",
-    "useTheirs": "受信を採用",
+    "useOurs": "現在を採用 ({branch})",
+    "useTheirs": "受信を採用 ({branch})",
     "markResolved": "解決済みにする",
+    "markConflicted": "競合としてマーク",
     "resolveConflict": "競合を解決",
     "stage": "変更をステージ",
     "unstage": "変更のステージを解除",
@@ -93,7 +94,12 @@
     "stageFile": "ファイルをステージ",
     "unstageFile": "ファイルのステージを解除",
     "applyStashedFile": "スタッシュからファイルを適用",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "外部マージツールで開く",
+    "openInDiffTool": "外部差分ツールで開く",
+    "openInExternalEditor": "外部エディターで開く",
+    "openInDefaultProgram": "既定のプログラムでファイルを開く",
+    "editFile": "ファイルを編集"
   },
   "view": {
     "aria": "ファイルリストの表示",

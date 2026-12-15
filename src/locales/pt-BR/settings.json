@@ -95,7 +95,11 @@
     "description": "Controle como os arquivos alterados são listados na árvore de trabalho e nos painéis de commit.",
     "fileList": "Lista de arquivos",
     "treeView": "Visualização em árvore",
-    "treeViewDescription": "Agrupa os arquivos alterados em uma hierarquia de pastas recolhível."
+    "treeViewDescription": "Agrupa os arquivos alterados em uma hierarquia de pastas recolhível.",
+    "mergeConflicts": "Conflitos de merge",
+    "mergeTool": "Ferramenta de merge externa",
+    "mergeToolDescription": "Nome da ferramenta do git mergetool para conflitos (ex.: opendiff, meld, vscode). Deixe vazio para usar git config merge.tool.",
+    "mergeToolPlaceholder": "Usar git config merge.tool"
   },
   "commits": {
     "description": "Opções padrão aplicadas aos novos commits.",

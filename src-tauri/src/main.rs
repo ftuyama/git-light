@@ -2,6 +2,7 @@ mod actions;
 mod app;
 mod app_updater;
 mod diff;
+mod external;
 mod git;
 mod image;
 mod log;
@@ -1309,6 +1310,9 @@ fn main() {
             git_remove_recent,
             git_reveal_path,
             git_open_terminal_external,
+            external::git_open_in_editor,
+            external::git_open_merge_tool,
+            external::git_open_diff_tool,
             terminal::terminal_open,
             terminal::terminal_write,
             terminal::terminal_resize,

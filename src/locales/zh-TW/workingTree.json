@@ -74,9 +74,10 @@
     "pathCopied": "已將路徑複製到剪貼簿",
     "viewDiff": "檢視差異",
     "restoreVersion": "從此版本還原檔案",
-    "useOurs": "採用目前",
-    "useTheirs": "採用傳入",
+    "useOurs": "採用目前 ({branch})",
+    "useTheirs": "採用傳入 ({branch})",
     "markResolved": "標記為已解決",
+    "markConflicted": "標記為衝突",
     "resolveConflict": "解決衝突",
     "stage": "暫存變更",
     "unstage": "取消暫存變更",
@@ -93,7 +94,12 @@
     "stageFile": "暫存檔案",
     "unstageFile": "取消暫存檔案",
     "applyStashedFile": "套用貯藏中的檔案",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "在外部合併工具中開啟",
+    "openInDiffTool": "在外部差異工具中開啟",
+    "openInExternalEditor": "在外部編輯器中開啟",
+    "openInDefaultProgram": "使用預設程式開啟檔案",
+    "editFile": "編輯檔案"
   },
   "view": {
     "aria": "檔案清單檢視",

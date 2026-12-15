@@ -294,5 +294,9 @@
     "confirmDelete": "Verwijderen bevestigen",
     "deleteHint": "Verwijdert de instellingen en geopende tabbladen van dit profiel.",
     "defaultName": "Profiel {n}"
+  },
+  "mergeTool": {
+    "notFound": "Het geconfigureerde samenvoegprogramma is niet gevonden",
+    "viewSettings": "Instellingen samenvoegprogramma bekijken"
   }
 }

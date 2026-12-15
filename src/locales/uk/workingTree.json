@@ -74,9 +74,10 @@
     "pathCopied": "Шлях скопійовано в буфер обміну",
     "viewDiff": "Переглянути diff",
     "restoreVersion": "Відновити файл із цієї версії",
-    "useOurs": "Взяти поточну",
-    "useTheirs": "Взяти вхідну",
+    "useOurs": "Взяти поточну ({branch})",
+    "useTheirs": "Взяти вхідну ({branch})",
     "markResolved": "Позначити розв'язаним",
+    "markConflicted": "Позначити як конфлікт",
     "resolveConflict": "Розв'язати конфлікт",
     "stage": "Додати зміни до індексу",
     "unstage": "Прибрати зміни з індексу",
@@ -93,7 +94,12 @@
     "stageFile": "Додати файл до індексу",
     "unstageFile": "Прибрати файл з індексу",
     "applyStashedFile": "Застосувати файл зі stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Відкрити у зовнішньому інструменті злиття",
+    "openInDiffTool": "Відкрити у зовнішньому інструменті порівняння",
+    "openInExternalEditor": "Відкрити у зовнішньому редакторі",
+    "openInDefaultProgram": "Відкрити файл у програмі за замовчуванням",
+    "editFile": "Редагувати файл"
   },
   "view": {
     "aria": "Перегляд списку файлів",

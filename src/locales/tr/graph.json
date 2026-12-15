@@ -144,11 +144,11 @@
     "years5": "5 yıl önce"
   },
   "conflictBanner": {
-    "merge": "{target} dalına birleştirilmeye çalışılırken bir dosya çakışması bulundu",
-    "rebase": "Rebase yapılırken bir dosya çakışması bulundu",
-    "cherryPick": "{target} üzerine cherry-pick yapılmaya çalışılırken bir dosya çakışması bulundu",
-    "revert": "{target} üzerindeki değişiklikler geri alınırken bir dosya çakışması bulundu",
-    "pending": "{target} içinde çözülmemiş çakışmalar"
+    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
+    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
+    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
+    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
+    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
   },
   "viewMenu": {
     "title": "Görünüm seçenekleri",

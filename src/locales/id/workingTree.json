@@ -74,9 +74,10 @@
     "pathCopied": "Path disalin ke clipboard",
     "viewDiff": "Lihat Diff",
     "restoreVersion": "Pulihkan File dari Versi Ini",
-    "useOurs": "Ambil saat ini",
-    "useTheirs": "Ambil masuk",
+    "useOurs": "Ambil saat ini ({branch})",
+    "useTheirs": "Ambil masuk ({branch})",
     "markResolved": "Tandai Selesai",
+    "markConflicted": "Tandai konflik",
     "resolveConflict": "Selesaikan Konflik",
     "stage": "Stage Perubahan",
     "unstage": "Unstage Perubahan",
@@ -93,7 +94,12 @@
     "stageFile": "Stage file",
     "unstageFile": "Unstage file",
     "applyStashedFile": "Terapkan file dari stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Buka di alat merge eksternal",
+    "openInDiffTool": "Buka di alat diff eksternal",
+    "openInExternalEditor": "Buka di editor eksternal",
+    "openInDefaultProgram": "Buka file di program bawaan",
+    "editFile": "Edit file"
   },
   "view": {
     "aria": "Tampilan daftar file",

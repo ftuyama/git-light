@@ -13,10 +13,13 @@ import { useGitOutputStore } from '@/stores/gitOutput'
 import { mergeMetaForMode, type MergeMode } from '@/lib/mergeMode'
 import { sameRepoPath } from '@/lib/git/repoPath'
 import { findWorktreeForBranch } from '@/lib/git/worktree'
+import { persistResolvedConflictFiles } from '@/lib/conflicts/resolvedStore'
 import { translate } from '@/locales'
 import {
+  conflictResolutionPaths,
   describeAction,
   isBranchSwitchAction,
+  isOperationAdvanceAction,
   labelForOperation,
   scopesForAction,
 } from './actionHelpers'
@@ -81,6 +84,7 @@ type GitActionsStore = RepositoryState & {
     extra?: Pick<import('@shared/git/models').SnapshotOptions, 'invalidateCommits'>,
   ) => Promise<void>
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
+  syncResolvedConflictPaths(action: GitAction): void
   switchRepository(path: string): Promise<boolean>
   runPullDefault(): Promise<boolean>
   runPullMode(mode: PullDefault): Promise<boolean>
@@ -154,6 +158,92 @@ export const gitActions = {
           translate('shell.toasts.couldNotOpen', { path: action.target }),
           'error',
         )
+        return false
+      }
+      return true
+    }
+
+    if (action.kind === 'open-in-editor' && action.target && this.repository) {
+      const safe = resolveRepoPath(this.repository.path, action.target)
+      if (!safe) {
+        useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
+        return false
+      }
+      try {
+        await gitService.openInEditor(this.repository.path, action.target)
+      } catch (error) {
+        const fallback = translate('shell.toasts.couldNotOpen', { path: action.target })
+        const message =
+          typeof error === 'string' && error.trim()
+            ? error
+            : error instanceof Error && error.message.trim()
+              ? error.message
+              : fallback
+        useToastStore().push(message, 'error')
+        return false
+      }
+      return true
+    }
+
+    if (action.kind === 'open-diff-tool' && action.target && this.repository) {
+      const safe = resolveRepoPath(this.repository.path, action.target)
+      if (!safe) {
+        useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
+        return false
+      }
+      try {
+        await gitService.openInDiffTool(
+          this.repository.path,
+          action.target,
+          action.meta?.staged === true,
+          useUiStore().mergeTool || undefined,
+        )
+      } catch (error) {
+        const fallback = translate('shell.toasts.couldNotOpen', { path: action.target })
+        const message =
+          typeof error === 'string' && error.trim()
+            ? error
+            : error instanceof Error && error.message.trim()
+              ? error.message
+              : fallback
+        useToastStore().push(message, 'error')
+        return false
+      }
+      return true
+    }
+
+    if (action.kind === 'open-merge-tool' && action.target && this.repository) {
+      const safe = resolveRepoPath(this.repository.path, action.target)
+      if (!safe) {
+        useToastStore().push(translate('shell.toasts.invalidPath'), 'error')
+        return false
+      }
+      let opened = false
+      try {
+        opened = await gitService.openInMergeTool(
+          this.repository.path,
+          action.target,
+          useUiStore().mergeTool || undefined,
+        )
+      } catch (error) {
+        const fallback = translate('shell.toasts.couldNotOpen', { path: action.target })
+        const message =
+          typeof error === 'string' && error.trim()
+            ? error
+            : error instanceof Error && error.message.trim()
+              ? error.message
+              : fallback
+        useToastStore().push(message, 'error')
+        return false
+      }
+      if (!opened) {
+        const viewSettings = await usePromptStore().confirm({
+          title: translate('shell.mergeTool.notFound'),
+          message: translate('shell.mergeTool.notFound'),
+          confirmLabel: translate('shell.mergeTool.viewSettings'),
+          cancelLabel: translate('common.actions.cancel'),
+        })
+        if (viewSettings) useUiStore().openSettings('settings-merge-tool')
         return false
       }
       return true
@@ -277,6 +367,7 @@ export const gitActions = {
       } finally {
         this.refreshing = false
       }
+      this.syncResolvedConflictPaths(action)
       if (switchingBranch) {
         // Show the new HEAD centered, instead of the newest commit from any
         // branch, so commits on both sides of it stay visible.
@@ -312,6 +403,29 @@ export const gitActions = {
     }
 
     return result.ok
+  },
+
+  /** Keeps the resolved-files list in sync with the current operation. */
+  syncResolvedConflictPaths(this: GitActionsStore, action: GitAction): void {
+    if (!this.inProgressOperation) {
+      this.resolvedConflictPaths = []
+      persistResolvedConflictFiles(this.repository, [])
+      return
+    }
+    const conflicted = new Set(
+      this.workingTree
+        .filter((file) => file.status === 'conflicted')
+        .map((file) => file.path),
+    )
+    const next = new Set(
+      this.resolvedConflictPaths.filter((path) => !conflicted.has(path)),
+    )
+    if (isOperationAdvanceAction(action.kind)) next.clear()
+    for (const path of conflictResolutionPaths(action)) {
+      if (!conflicted.has(path)) next.add(path)
+    }
+    this.resolvedConflictPaths = [...next]
+    persistResolvedConflictFiles(this.repository, this.resolvedConflictPaths)
   },
 
   /** Runs the pull/fetch operation selected in the toolbar chevron. */

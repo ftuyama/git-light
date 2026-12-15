@@ -6,8 +6,11 @@ import {
   Check,
   ChevronDown,
   FileCode2,
+  GitCompareArrows,
+  GitMerge,
   Loader2,
   MoreHorizontal,
+  RotateCcw,
   Save,
   SkipForward,
   TriangleAlert,
@@ -31,7 +34,8 @@ const diffStore = useRepoDiffStore()
 const editor = useConflictEditorStore()
 const prompt = usePromptStore()
 
-const root = ref<HTMLElement | null>(null)
+const oursPane = ref<InstanceType<typeof ConflictSidePane> | null>(null)
+const theirsPane = ref<InstanceType<typeof ConflictSidePane> | null>(null)
 const outputRef = ref<InstanceType<typeof ConflictOutputEditor> | null>(null)
 const topSize = ref(58)
 const sideSplit = ref(50)
@@ -136,13 +140,7 @@ const hasUnsaved = computed(
 const canContinue = computed(() => conflictFiles.value.length === 0)
 const busy = computed(() => Boolean(repo.busyAction) || editor.saving)
 
-const saveDisabled = computed(
-  () => !sessionReady.value || !editor.canSave || editor.saving,
-)
-const saveTitle = computed(() => {
-  if (editor.unresolved > 0) return t('conflicts.merge.resolveBeforeSave')
-  return undefined
-})
+const saveDisabled = computed(() => !sessionReady.value || editor.saving)
 
 const moreItems = computed<MenuItem[]>(() => {
   const items: MenuItem[] = []
@@ -150,6 +148,7 @@ const moreItems = computed<MenuItem[]>(() => {
     items.push(
       {
         label: t('conflicts.merge.showBase'),
+        icon: GitCompareArrows,
         checked: showBase.value,
         disabled: !activeBase.value,
         onSelect: () => {
@@ -159,10 +158,12 @@ const moreItems = computed<MenuItem[]>(() => {
       { separator: true },
       {
         label: t('conflicts.merge.takeCurrentFile'),
+        icon: GitMerge,
         onSelect: () => void takeWholeFile('ours'),
       },
       {
         label: t('conflicts.merge.takeIncomingFile'),
+        icon: GitMerge,
         onSelect: () => void takeWholeFile('theirs'),
       },
     )
@@ -170,12 +171,14 @@ const moreItems = computed<MenuItem[]>(() => {
   if (operationKind.value === 'rebase') {
     items.push({ separator: true }, {
       label: t('conflicts.merge.skipRebase'),
+      icon: SkipForward,
       onSelect: () => void repo.skipRebaseOperation(),
     })
   }
   if (items.length) items.push({ separator: true })
   items.push({
     label: t('conflicts.merge.abort'),
+    icon: RotateCcw,
     danger: true,
     onSelect: () => void abortOperation(),
   })
@@ -208,30 +211,29 @@ watch(
   },
 )
 
+watch(
+  () => [sessionReady.value, diffStore.conflictEditorFocusRequest] as const,
+  async ([ready, request]) => {
+    if (!ready || !request) return
+    await nextTick()
+    outputRef.value?.focus()
+    diffStore.conflictEditorFocusRequest = 0
+  },
+  { immediate: true },
+)
+
 function scrollToActive(): void {
   const current = session.value
-  if (!current || !root.value) return
+  if (!current) return
   const index = current.activeBlock
-  for (const side of ['ours', 'theirs'] as const) {
-    const container = root.value.querySelector<HTMLElement>(
-      `[data-conflict-pane="${side}"] .conflict-scroll`,
-    )
-    const row = container?.querySelector<HTMLElement>(`[data-conflict-row="${index}"]`)
-    if (container && row) {
-      container.scrollTop = Math.max(0, row.offsetTop - 56)
-    }
-  }
+  oursPane.value?.scrollToConflict(index)
+  theirsPane.value?.scrollToConflict(index)
   outputRef.value?.scrollToBlock(index)
 }
 
 function syncSideScroll(side: ConflictSide, scrollTop: number): void {
-  const other = side === 'ours' ? 'theirs' : 'ours'
-  const container = root.value?.querySelector<HTMLElement>(
-    `[data-conflict-pane="${other}"] .conflict-scroll`,
-  )
-  if (container && Math.abs(container.scrollTop - scrollTop) > 0.5) {
-    container.scrollTop = scrollTop
-  }
+  const other = side === 'ours' ? theirsPane.value : oursPane.value
+  other?.setScrollTop(scrollTop)
 }
 
 function onTopResized(payload: SplitpanesResizedPayload): void {
@@ -272,6 +274,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 async function save(): Promise<void> {
   if (saveDisabled.value) return
+  if (editor.unresolved > 0) {
+    const choice = await prompt.confirmChoice({
+      title: t('conflicts.merge.unresolvedPrompt'),
+      message: t('conflicts.merge.unresolvedPrompt'),
+      yesLabel: t('conflicts.merge.saveOutput'),
+      noLabel: t('conflicts.merge.createConflictChunks'),
+      cancelLabel: t('common.actions.cancel'),
+      alternateDanger: true,
+    })
+    if (choice === 'yes') await editor.save()
+    else if (choice === 'no') editor.createConflictChunks()
+    return
+  }
   await editor.save()
 }
 
@@ -320,7 +335,6 @@ async function abortOperation(): Promise<void> {
 
 <template>
   <section
-    ref="root"
     class="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--color-app)]"
     data-conflict-workspace
   >
@@ -386,7 +400,6 @@ async function abortOperation(): Promise<void> {
           variant="secondary"
           :busy="editor.saving"
           :disabled="saveDisabled"
-          :title="saveTitle"
           @click="save"
         >
           <Save v-if="!editor.saving" :size="13" /> {{ $t('conflicts.merge.save') }}
@@ -483,6 +496,7 @@ async function abortOperation(): Promise<void> {
         <Splitpanes class="h-full min-h-0" @resized="onSideResized">
           <Pane :size="sideSplit" min-size="20">
             <ConflictSidePane
+              ref="oursPane"
               side="ours"
               :label="oursTitle"
               :commit="oursCommit"
@@ -498,6 +512,7 @@ async function abortOperation(): Promise<void> {
           </Pane>
           <Pane :size="100 - sideSplit" min-size="20">
             <ConflictSidePane
+              ref="theirsPane"
               side="theirs"
               :label="theirsTitle"
               :commit="theirsCommit"

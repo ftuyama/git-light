@@ -294,5 +294,9 @@
     "confirmDelete": "Xác nhận xóa",
     "deleteHint": "Xóa cài đặt và các tab đang mở của hồ sơ này.",
     "defaultName": "Hồ sơ {n}"
+  },
+  "mergeTool": {
+    "notFound": "Không tìm thấy công cụ hợp nhất đã cấu hình",
+    "viewSettings": "Xem cài đặt công cụ hợp nhất"
   }
 }

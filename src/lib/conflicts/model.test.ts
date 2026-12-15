@@ -5,12 +5,15 @@ import {
   buildConflictDraft,
   buildConflictLayout,
   clearBlock,
+  insertConflictChunks,
   isLineSelected,
   isSideFullySelected,
   lineStartOffsets,
+  sideSelectionState,
   textOfLines,
   toggleBlockLine,
   toggleBlockSide,
+  toggleFileSide,
   unresolvedCount,
   useOnlyBlockSide,
   useBothBlockSides,
@@ -268,5 +271,57 @@ describe('conflict draft', () => {
     expect(draft.blocks[0].resolution).toBe('unresolved')
     expect(draft.blocks[0].startLine).toBe(2)
     expect(unresolvedCount(draft)).toBe(1)
+  })
+
+  it('toggles a whole side across every conflict in the file', () => {
+    const r = result({
+      blocks: [
+        { index: 0, oursLabel: 'HEAD', theirsLabel: 'x', ours: 'a', theirs: 'b', startLine: 2, endLine: 6 },
+        { index: 1, oursLabel: 'HEAD', theirsLabel: 'x', ours: 'c', theirs: 'd', startLine: 8, endLine: 12 },
+      ],
+      versions: { base: null, ours: 'top\na\nkeep\nc\nend', theirs: 'top\nb\nkeep\nd\nend' },
+      worktree: 'top\n<<<<<<< HEAD\na\n=======\nb\n>>>>>>> x\nkeep\n<<<<<<< HEAD\nc\n=======\nd\n>>>>>>> x\nend',
+    })
+    const l = buildConflictLayout(r)
+    const c = {
+      source: { ours: ['top', 'a', 'keep', 'c', 'end'], theirs: ['top', 'b', 'keep', 'd', 'end'] },
+    }
+    let draft = buildConflictDraft(r, l)
+    expect(sideSelectionState(draft, 'ours')).toBe('none')
+
+    draft = toggleBlockSide(draft, 0, 'ours', c)
+    expect(sideSelectionState(draft, 'ours')).toBe('partial')
+
+    draft = toggleFileSide(draft, 'ours', c)
+    expect(sideSelectionState(draft, 'ours')).toBe('all')
+    expect(draft.blocks.every((b) => b.resolution === 'selected')).toBe(true)
+    expect(textOfLines(draft.lines)).toBe('top\na\nkeep\nc\nend')
+
+    draft = toggleFileSide(draft, 'ours', c)
+    expect(sideSelectionState(draft, 'ours')).toBe('none')
+    expect(unresolvedCount(draft)).toBe(2)
+  })
+
+  it('inserts conflict marker chunks for unresolved blocks only', () => {
+    const r = result({
+      blocks: [
+        { index: 0, oursLabel: 'HEAD', theirsLabel: 'x', ours: 'a', theirs: 'b', startLine: 2, endLine: 6 },
+        { index: 1, oursLabel: 'HEAD', theirsLabel: 'x', ours: 'c', theirs: 'd', startLine: 8, endLine: 12 },
+      ],
+      versions: { base: null, ours: 'top\na\nkeep\nc\nend', theirs: 'top\nb\nkeep\nd\nend' },
+      worktree: 'top\n<<<<<<< HEAD\na\n=======\nb\n>>>>>>> x\nkeep\n<<<<<<< HEAD\nc\n=======\nd\n>>>>>>> x\nend',
+    })
+    const l = buildConflictLayout(r)
+    const c = {
+      source: { ours: ['top', 'a', 'keep', 'c', 'end'], theirs: ['top', 'b', 'keep', 'd', 'end'] },
+    }
+    let draft = buildConflictDraft(r, l)
+    draft = toggleBlockSide(draft, 1, 'ours', c)
+    draft = insertConflictChunks(draft, r.blocks, c)
+    expect(draft.blocks.map((b) => b.resolution)).toEqual(['custom', 'selected'])
+    expect(unresolvedCount(draft)).toBe(0)
+    expect(textOfLines(draft.lines)).toBe(
+      'top\n<<<<<<< HEAD\na\n=======\nb\n>>>>>>> x\nkeep\nc\nend',
+    )
   })
 })

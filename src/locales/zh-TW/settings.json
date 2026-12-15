@@ -95,7 +95,11 @@
     "description": "控制變更的檔案在工作區與提交面板中的列出方式。",
     "fileList": "檔案清單",
     "treeView": "樹狀檢視",
-    "treeViewDescription": "將變更的檔案依可收合的資料夾階層分組。"
+    "treeViewDescription": "將變更的檔案依可收合的資料夾階層分組。",
+    "mergeConflicts": "合併衝突",
+    "mergeTool": "外部合併工具",
+    "mergeToolDescription": "用於解決衝突的 Git mergetool 名稱（例如 opendiff、meld、vscode）。留空則使用 git config merge.tool。",
+    "mergeToolPlaceholder": "使用 git config merge.tool"
   },
   "commits": {
     "description": "套用至新提交的預設選項。",

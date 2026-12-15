@@ -294,5 +294,9 @@
     "confirmDelete": "確認刪除",
     "deleteHint": "將移除此設定檔的設定與已開啟的標籤頁。",
     "defaultName": "設定檔 {n}"
+  },
+  "mergeTool": {
+    "notFound": "找不到已設定的合併工具",
+    "viewSettings": "檢視合併工具設定"
   }
 }

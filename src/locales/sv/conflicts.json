@@ -29,13 +29,14 @@
     "bisectEmpty": "Använd Bra, Dålig eller Hoppa över för att gå vidare i bisect.",
     "noConflicts": "Alla konflikter är lösta. Fortsätt när ändringarna är klara.",
     "resolveToContinue": "Lös alla konflikter för att fortsätta.",
-    "markAllResolved": "Markera alla som lösta"
+    "markAllResolved": "Markera alla som lösta",
+    "resolvedFiles": "Resolved ({count})"
   },
   "merge": {
     "fileOf": "File {current} of {total}",
     "current": "Current",
     "incoming": "Incoming",
-    "selectAllSide": "Select all from {side} for this conflict",
+    "selectAllSide": "Select all from {side} for this file",
     "selectLine": "Toggle line {line}",
     "output": "Output",
     "conflictOf": "Conflict {current} of {total}",
@@ -67,6 +68,9 @@
     "unsaved": "Unsaved",
     "save": "Save",
     "close": "Close",
-    "showBase": "Show common ancestor"
+    "showBase": "Show common ancestor",
+    "unresolvedPrompt": "You have unresolved conflicts. How would you like to proceed?",
+    "saveOutput": "Save Output",
+    "createConflictChunks": "Create Conflict Chunks"
   }
 }

@@ -74,9 +74,10 @@
     "pathCopied": "Caminho copiado para a área de transferência",
     "viewDiff": "Ver diff",
     "restoreVersion": "Restaurar arquivo desta versão",
-    "useOurs": "Aceitar atual",
-    "useTheirs": "Aceitar entrada",
+    "useOurs": "Aceitar atual ({branch})",
+    "useTheirs": "Aceitar entrada ({branch})",
     "markResolved": "Marcar como resolvido",
+    "markConflicted": "Marcar como em conflito",
     "resolveConflict": "Resolver conflito",
     "stage": "Preparar alterações",
     "unstage": "Remover alterações do staging",
@@ -93,7 +94,12 @@
     "stageFile": "Preparar arquivo",
     "unstageFile": "Remover arquivo do staging",
     "applyStashedFile": "Aplicar arquivo do stash",
-    "ignoreAndStopTracking": "Ignorar e parar de rastrear"
+    "ignoreAndStopTracking": "Ignorar e parar de rastrear",
+    "openInMergeTool": "Abrir em ferramenta de merge externa",
+    "openInDiffTool": "Abrir em ferramenta de diff externa",
+    "openInExternalEditor": "Abrir em editor externo",
+    "openInDefaultProgram": "Abrir arquivo no programa padrão",
+    "editFile": "Editar arquivo"
   },
   "view": {
     "aria": "Visualização da lista de arquivos",

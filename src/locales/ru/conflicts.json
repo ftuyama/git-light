@@ -29,13 +29,14 @@
     "bisectEmpty": "Используйте «Хороший», «Плохой» или «Пропустить», чтобы продвинуть bisect.",
     "noConflicts": "Все конфликты разрешены. Продолжите, когда изменения будут готовы.",
     "resolveToContinue": "Разрешите все конфликты, чтобы продолжить.",
-    "markAllResolved": "Отметить все как разрешённые"
+    "markAllResolved": "Отметить все как разрешённые",
+    "resolvedFiles": "Resolved ({count})"
   },
   "merge": {
     "fileOf": "File {current} of {total}",
     "current": "Current",
     "incoming": "Incoming",
-    "selectAllSide": "Select all from {side} for this conflict",
+    "selectAllSide": "Select all from {side} for this file",
     "selectLine": "Toggle line {line}",
     "output": "Output",
     "conflictOf": "Conflict {current} of {total}",
@@ -67,6 +68,9 @@
     "unsaved": "Unsaved",
     "save": "Save",
     "close": "Close",
-    "showBase": "Show common ancestor"
+    "showBase": "Show common ancestor",
+    "unresolvedPrompt": "You have unresolved conflicts. How would you like to proceed?",
+    "saveOutput": "Save Output",
+    "createConflictChunks": "Create Conflict Chunks"
   }
 }

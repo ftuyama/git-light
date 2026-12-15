@@ -485,13 +485,45 @@ function allSelected(runs: SelectionRun[], side: ConflictSide, lineNumbers: numb
   return lineNumbers.every((n) => selected.has(n))
 }
 
+function isBlockSideFullySelected(block: DraftBlock, side: ConflictSide): boolean {
+  return block.resolution !== 'custom' && allSelected(block.runs, side, block.source[side])
+}
+
 export function isSideFullySelected(
   draft: ConflictDraft,
   blockIndex: number,
   side: ConflictSide,
 ): boolean {
   const block = draft.blocks[blockIndex]
-  return block ? allSelected(block.runs, side, block.source[side]) : false
+  return block ? isBlockSideFullySelected(block, side) : false
+}
+
+export type SideSelectionState = 'none' | 'partial' | 'all'
+
+function hasBlockSideSelection(block: DraftBlock, side: ConflictSide): boolean {
+  if (block.resolution === 'custom') return false
+  return block.runs.some((run) => run.side === side && run.lines.length > 0)
+}
+
+export function sideSelectionState(
+  draft: ConflictDraft,
+  side: ConflictSide,
+): SideSelectionState {
+  let selectable = 0
+  let selected = false
+  let all = true
+  for (const block of draft.blocks) {
+    if (!block.source[side].length) continue
+    selectable++
+    if (isBlockSideFullySelected(block, side)) {
+      selected = true
+    } else {
+      all = false
+      if (hasBlockSideSelection(block, side)) selected = true
+    }
+  }
+  if (!selectable || !selected) return 'none'
+  return all ? 'all' : 'partial'
 }
 
 export function isLineSelected(
@@ -531,12 +563,13 @@ function rewriteBlock(
   resolution: BlockResolution,
   runs: SelectionRun[],
   ctx: DraftContext,
+  linesOverride?: string[],
 ): ConflictDraft {
   const blocks = draft.blocks.map((b) => ({ ...b, runs: b.runs.map((r) => ({ ...r, lines: [...r.lines] })) }))
   const block = blocks[blockIndex]
   if (!block) return draft
   const newLines =
-    resolution === 'selected' ? selectedLinesForBlock(runs, ctx.source) : ['']
+    linesOverride ?? (resolution === 'selected' ? selectedLinesForBlock(runs, ctx.source) : [''])
   const out = [...draft.lines]
   out.splice(block.startLine, block.endLine - block.startLine, ...newLines)
   const delta = newLines.length - (block.endLine - block.startLine)
@@ -590,6 +623,24 @@ export function toggleBlockSide(
   }
   const resolution = runs.length ? 'selected' : 'unresolved'
   return rewriteBlock(draft, blockIndex, resolution, runs, ctx)
+}
+
+/** Ticks or unticks a whole side across every conflict in the file (the pane header checkbox). */
+export function toggleFileSide(
+  draft: ConflictDraft,
+  side: ConflictSide,
+  ctx: ToggleOptions,
+): ConflictDraft {
+  if (!draft.blocks.some((block) => block.source[side].length)) return draft
+  const clearing = sideSelectionState(draft, side) === 'all'
+  let next = draft
+  for (let index = 0; index < next.blocks.length; index++) {
+    const block = next.blocks[index]
+    if (!block.source[side].length) continue
+    if (!clearing && isBlockSideFullySelected(block, side)) continue
+    next = toggleBlockSide(next, index, side, ctx)
+  }
+  return next
 }
 
 /** Ticks or unticks one source line. */
@@ -677,6 +728,36 @@ export function clearBlock(draft: ConflictDraft, blockIndex: number, ctx: Toggle
   const block = draft.blocks[blockIndex]
   if (!block || (block.resolution === 'unresolved' && block.runs.length === 0)) return draft
   return rewriteBlock(draft, blockIndex, 'unresolved', [], ctx)
+}
+
+export interface ConflictChunkLabels {
+  oursLabel: string
+  theirsLabel: string
+}
+
+/** Replaces every unresolved block with standard conflict marker chunks. */
+export function insertConflictChunks(
+  draft: ConflictDraft,
+  labels: ConflictChunkLabels[],
+  ctx: DraftContext,
+): ConflictDraft {
+  let next = draft
+  for (let index = 0; index < next.blocks.length; index++) {
+    const block = next.blocks[index]
+    if (!block || block.resolution !== 'unresolved') continue
+    const label = labels[block.index]
+    const ours = block.source.ours.map((n) => ctx.source.ours[n - 1] ?? '')
+    const theirs = block.source.theirs.map((n) => ctx.source.theirs[n - 1] ?? '')
+    const lines = [
+      `<<<<<<< ${label?.oursLabel ?? 'HEAD'}`,
+      ...ours,
+      '=======',
+      ...theirs,
+      `>>>>>>> ${label?.theirsLabel ?? 'incoming'}`,
+    ]
+    next = rewriteBlock(next, index, 'custom', [], ctx, lines)
+  }
+  return next
 }
 
 export function unresolvedCount(draft: ConflictDraft): number {

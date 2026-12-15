@@ -95,7 +95,11 @@
     "description": "작업 트리와 커밋 패널에서 변경된 파일을 나열하는 방식을 제어합니다.",
     "fileList": "파일 목록",
     "treeView": "트리 보기",
-    "treeViewDescription": "변경된 파일을 접을 수 있는 폴더 계층으로 묶습니다."
+    "treeViewDescription": "변경된 파일을 접을 수 있는 폴더 계층으로 묶습니다.",
+    "mergeConflicts": "병합 충돌",
+    "mergeTool": "외부 병합 도구",
+    "mergeToolDescription": "충돌에 사용할 git mergetool 이름(예: opendiff, meld, vscode). 비워 두면 git config merge.tool을 사용합니다.",
+    "mergeToolPlaceholder": "git config merge.tool 사용"
   },
   "commits": {
     "description": "새 커밋에 적용할 기본 옵션입니다.",

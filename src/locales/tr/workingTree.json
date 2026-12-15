@@ -74,9 +74,10 @@
     "pathCopied": "Yol panoya kopyalandı",
     "viewDiff": "Farkı Görüntüle",
     "restoreVersion": "Dosyayı Bu Sürümden Geri Yükle",
-    "useOurs": "Mevcut olanı al",
-    "useTheirs": "Geleni al",
+    "useOurs": "Mevcut olanı al ({branch})",
+    "useTheirs": "Geleni al ({branch})",
     "markResolved": "Çözüldü Olarak İşaretle",
+    "markConflicted": "Çakışmalı olarak işaretle",
     "resolveConflict": "Çakışmayı Çöz",
     "stage": "Değişiklikleri Hazırla",
     "unstage": "Değişikliklerin Hazırlamasını Kaldır",
@@ -93,7 +94,12 @@
     "stageFile": "Dosyayı hazırla",
     "unstageFile": "Dosyanın hazırlamasını kaldır",
     "applyStashedFile": "Stash'ten dosya uygula",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Harici birleştirme aracında aç",
+    "openInDiffTool": "Harici diff aracında aç",
+    "openInExternalEditor": "Harici düzenleyicide aç",
+    "openInDefaultProgram": "Dosyayı varsayılan programda aç",
+    "editFile": "Dosyayı düzenle"
   },
   "view": {
     "aria": "Dosya listesi görünümü",

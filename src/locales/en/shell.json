@@ -294,5 +294,9 @@
     "confirmDelete": "Confirm delete",
     "deleteHint": "Removes this profile's settings and open tabs.",
     "defaultName": "Profile {n}"
+  },
+  "mergeTool": {
+    "notFound": "The configured merge tool was not found",
+    "viewSettings": "View Merge Tool Settings"
   }
 }

@@ -52,12 +52,17 @@ export const commitBoxActions = {
     )
   },
 
+  async markConflict(this: CommitBoxStore, path: string): Promise<void> {
+    await this.runAction({ kind: 'mark-conflict', target: path }, { skipConfirm: true })
+    await useRepoDiffStore().afterConflictAction(path)
+  },
+
   async markConflictResolved(this: CommitBoxStore, path: string): Promise<void> {
     await this.runAction({ kind: 'mark-conflict-resolved', target: path }, { skipConfirm: true })
     await useRepoDiffStore().afterConflictAction(path)
   },
 
-  /** Stages every conflicted file that no longer has conflict markers. */
+  /** Marks every conflicted file resolved by staging it as-is. */
   async markAllConflictsResolved(this: CommitBoxStore): Promise<boolean> {
     const paths = [
       ...new Set(

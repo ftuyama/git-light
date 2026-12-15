@@ -9,6 +9,7 @@ describe('undoPolicy', () => {
     expect(journalCaptureFor('stage')).toBe('index')
     expect(isJournalableAction('delete-branch')).toBe(true)
     expect(journalCaptureFor('delete-branch')).toBe('ref')
+    expect(journalCaptureFor('mark-conflict')).toBe('index')
   })
 
   it('does not journal remote operations', () => {
@@ -23,6 +24,9 @@ describe('undoPolicy', () => {
     expect(journalLabel({ kind: 'checkout', target: 'main' })).toBe('Checkout main')
     expect(journalLabel({ kind: 'delete-branch', target: 'featuer' })).toBe(
       'Delete branch featuer',
+    )
+    expect(journalLabel({ kind: 'mark-conflict', target: 'src/app.ts' })).toBe(
+      'Mark src/app.ts conflicted',
     )
   })
 })

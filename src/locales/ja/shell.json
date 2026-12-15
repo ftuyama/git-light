@@ -294,5 +294,9 @@
     "confirmDelete": "削除を確認",
     "deleteHint": "このプロファイルの設定と開いているタブを削除します。",
     "defaultName": "プロファイル {n}"
+  },
+  "mergeTool": {
+    "notFound": "設定されているマージ ツールが見つかりません",
+    "viewSettings": "マージ ツールの設定を表示"
   }
 }
