@@ -309,8 +309,33 @@ function contextScore(
   return score
 }
 
+type LineIndex = Map<string, number[]>
+
+function buildLineIndex(lines: string[]): LineIndex {
+  const index: LineIndex = new Map()
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    const positions = index.get(line)
+    if (positions) positions.push(i)
+    else index.set(line, [i])
+  }
+  return index
+}
+
+function firstPositionAtOrAfter(positions: number[], cursor: number): number {
+  let low = 0
+  let high = positions.length
+  while (low < high) {
+    const mid = (low + high) >>> 1
+    if (positions[mid] < cursor) low = mid + 1
+    else high = mid
+  }
+  return low
+}
+
 function locateBlockRange(
   lines: string[],
+  index: LineIndex,
   blockLines: string[],
   cursor: number,
   before: string[],
@@ -318,13 +343,22 @@ function locateBlockRange(
 ): LocatedRange | null {
   let best: LocatedRange | null = null
   let bestScore = -1
-  for (let at = cursor; at <= lines.length; at++) {
-    if (!lineMatchesAt(lines, at, blockLines)) continue
+  const consider = (at: number): void => {
+    if (!lineMatchesAt(lines, at, blockLines)) return
     const score = contextScore(lines, at, blockLines.length, before, after)
     if (score > bestScore) {
       best = { start: at, end: at + blockLines.length }
       bestScore = score
     }
+  }
+  if (blockLines.length === 0) {
+    for (let at = cursor; at <= lines.length; at++) consider(at)
+    return best
+  }
+  const positions = index.get(blockLines[0])
+  if (!positions) return null
+  for (let i = firstPositionAtOrAfter(positions, cursor); i < positions.length; i++) {
+    consider(positions[i])
   }
   return best
 }
@@ -383,6 +417,8 @@ export function buildConflictLayout(
 ): ConflictLayout {
   const ours = sourceLines(result.versions.ours)
   const theirs = sourceLines(result.versions.theirs)
+  const oursIndex = buildLineIndex(ours)
+  const theirsIndex = buildLineIndex(theirs)
   const worktree = result.worktree ? worktreeLines(result.worktree) : []
   const located: Array<{ ours: LocatedRange | null; theirs: LocatedRange | null }> = []
   let cursorA = 0
@@ -391,9 +427,17 @@ export function buildConflictLayout(
   for (const block of result.blocks) {
     const before = worktree.slice(Math.max(0, block.startLine - 4), block.startLine - 1)
     const after = worktree.slice(block.endLine, Math.min(worktree.length, block.endLine + 3))
-    const rangeA = locateBlockRange(ours, splitBlockText(block.ours), cursorA, before, after)
+    const rangeA = locateBlockRange(
+      ours,
+      oursIndex,
+      splitBlockText(block.ours),
+      cursorA,
+      before,
+      after,
+    )
     const rangeB = locateBlockRange(
       theirs,
+      theirsIndex,
       splitBlockText(block.theirs),
       cursorB,
       before,

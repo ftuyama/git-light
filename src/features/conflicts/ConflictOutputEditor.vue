@@ -35,7 +35,6 @@ import {
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import {
   HighlightStyle,
-  LanguageDescription,
   bracketMatching,
   foldGutter,
   foldKeymap,
@@ -43,11 +42,11 @@ import {
   syntaxHighlighting,
 } from '@codemirror/language'
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search'
-import { languages } from '@codemirror/language-data'
 import { tags } from '@lezer/highlight'
 import { translate } from '@/locales'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
+import { loadLanguageSupport } from './language'
 import {
   textOfLines,
   type BlockResolution,
@@ -385,13 +384,9 @@ function onUpdate(update: ViewUpdate): void {
 
 async function loadLanguage(): Promise<void> {
   if (!view) return
-  const description = LanguageDescription.matchFilename(languages, props.path)
-  if (!description) return
-  try {
-    const support = await description.load()
-    if (view) view.dispatch({ effects: StateEffect.appendConfig.of(support) })
-  } catch {
-    // Unknown or unavailable grammar: plain text is still fully editable.
+  const support = await loadLanguageSupport(props.path)
+  if (view && support) {
+    view.dispatch({ effects: StateEffect.appendConfig.of(support) })
   }
 }
 

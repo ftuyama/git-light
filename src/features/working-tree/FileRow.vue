@@ -230,6 +230,12 @@ const menu = computed<MenuItem[]>(() => {
   ]
 })
 
+/** Warm the conflict payload while the pointer travels to the row. */
+function onRowPointerEnter(): void {
+  if (props.readonly || props.file.status !== 'conflicted') return
+  void diffStore.prefetchConflict(props.file.path)
+}
+
 /** Focus the row so arrow keys can walk the list without leaving it. */
 function onRowClick(event: MouseEvent): void {
   if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus()
@@ -266,6 +272,7 @@ function stashFile(): void {
       tabindex="-1"
       :data-file-row-id="file.id"
       :data-file-selected="selected ? 'true' : undefined"
+      @pointerenter="onRowPointerEnter"
       @click="onRowClick"
       @contextmenu="onRowContextMenu"
     >

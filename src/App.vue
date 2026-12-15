@@ -50,7 +50,8 @@ import {
 import { useKeyboardShortcuts, type ShortcutHandler } from '@/composables/useKeyboardShortcuts'
 import { COMMAND_META, type CommandId } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
-import { warmHighlighter } from '@/lib/diff/highlight'
+import { warmHighlighter, warmHighlighterLanguage } from '@/lib/diff/highlight'
+import { guessLanguage } from '@shared/diff/guessLanguage'
 import { useDelayedFlag } from '@/composables/useDelayedFlag'
 import { sortFilesForDisplay } from '@/features/working-tree/fileStatus'
 import { fileNavTargetIndex, selectedFileIndex } from '@/features/working-tree/fileNavigation'
@@ -90,25 +91,61 @@ const showConflictWorkspace = computed(
 )
 
 // Conflicts are known from the snapshot before any file is clicked: fetch the
-// workspace chunk and spin up Shiki while the user picks a file, so the first
-// click paints the editor without waiting on either.
-let conflictWarmupStarted = false
-function warmConflictWorkspace(): void {
-  if (conflictWarmupStarted) return
-  conflictWarmupStarted = true
-  void loadConflictWorkspace()
-    .then(() => {
-      window.setTimeout(() => warmHighlighter(), 0)
+// workspace chunk, compile the grammars that file needs and warm the first
+// conflict payload while the user picks a file.
+let conflictWorkspaceReady: Promise<void> | null = null
+const warmedConflictPaths = new Set<string>()
+const warmedHighlightLanguages = new Set<string>()
+
+function warmConflictSurfaces(paths: string[]): void {
+  if (!paths.length) return
+  void import('@/features/conflicts/language')
+    .then(({ preloadConflictLanguages }) => preloadConflictLanguages(paths))
+    .catch(() => {})
+  void diffStore.prefetchConflict(paths[0])
+}
+
+function warmConflictWorkspace(paths: string[]): void {
+  const newPaths = paths.filter((path) => !warmedConflictPaths.has(path))
+  if (!newPaths.length && conflictWorkspaceReady) return
+  for (const path of newPaths) warmedConflictPaths.add(path)
+  const newLanguages = [...new Set(newPaths.map(guessLanguage))].filter(
+    (language) => !warmedHighlightLanguages.has(language),
+  )
+  for (const language of newLanguages) warmedHighlightLanguages.add(language)
+
+  if (!conflictWorkspaceReady) {
+    const loading = loadConflictWorkspace().then(() => {
+      window.setTimeout(() => {
+        warmHighlighter()
+        for (const language of newLanguages) warmHighlighterLanguage(language)
+        warmConflictSurfaces(newPaths)
+      }, 0)
     })
-    .catch(() => {
-      conflictWarmupStarted = false
+    conflictWorkspaceReady = loading
+    void loading.catch(() => {
+      if (conflictWorkspaceReady === loading) conflictWorkspaceReady = null
+      warmedConflictPaths.clear()
+      warmedHighlightLanguages.clear()
     })
+    return
+  }
+
+  void conflictWorkspaceReady.then(
+    () => {
+      window.setTimeout(() => {
+        for (const language of newLanguages) warmHighlighterLanguage(language)
+        warmConflictSurfaces(newPaths)
+      }, 0)
+    },
+    () => {},
+  )
 }
 
 watch(
-  () => repo.conflictedFiles.length > 0,
-  (hasConflicts) => {
-    if (hasConflicts) warmConflictWorkspace()
+  () => repo.conflictedFiles.map((file) => file.path).join('\u0000'),
+  (joined) => {
+    if (joined) warmConflictWorkspace(joined.split('\u0000'))
   },
   { immediate: true },
 )

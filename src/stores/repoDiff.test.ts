@@ -12,6 +12,7 @@ const backend = vi.hoisted(() => ({
 vi.mock('@/lib/git', () => ({ gitService: backend }))
 
 import { useRepoDiffStore } from './repoDiff'
+import { useRepositoryStore } from './repository'
 
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -71,6 +72,7 @@ beforeEach(() => {
   backend.getBlame.mockReset()
   backend.getConflict.mockReset()
   backend.getFileHistory.mockResolvedValue({ path: 'a.ts', entries: [] })
+  useRepoDiffStore().resetOnRepoClose()
 })
 
 describe('repoDiff reloads without blanking the current file', () => {
@@ -141,5 +143,79 @@ describe('repoDiff reloads without blanking the current file', () => {
     second.resolve(conflict('a.ts', 'new'))
     await refresh
     expect(store.conflict?.blocks[0]?.ours).toBe('new')
+  })
+})
+
+describe('conflict prefetch', () => {
+  function conflictedRepo(path = 'a.ts'): void {
+    useRepositoryStore().workingTree = [
+      {
+        id: `conflict:${path}`,
+        path,
+        fileName: path,
+        directory: '',
+        status: 'conflicted',
+        staged: false,
+        additions: 0,
+        deletions: 0,
+      },
+    ]
+  }
+
+  it('dedupes concurrent prefetches for the same path', async () => {
+    const store = useRepoDiffStore()
+    const pending = deferred<ConflictResult>()
+    backend.getConflict.mockReturnValueOnce(pending.promise)
+
+    const first = store.prefetchConflict('a.ts')
+    const second = store.prefetchConflict('a.ts')
+    expect(backend.getConflict).toHaveBeenCalledTimes(1)
+
+    pending.resolve(conflict('a.ts', 'cached'))
+    await Promise.all([first, second])
+    await expect(store.prefetchConflict('a.ts')).resolves.toBeUndefined()
+    expect(backend.getConflict).toHaveBeenCalledTimes(1)
+  })
+
+  it('paints a prefetched conflict immediately and refreshes it in the background', async () => {
+    conflictedRepo()
+    const store = useRepoDiffStore()
+    const prefetched = deferred<ConflictResult>()
+    backend.getConflict.mockReturnValueOnce(prefetched.promise)
+    const warming = store.prefetchConflict('a.ts')
+    prefetched.resolve(conflict('a.ts', 'cached'))
+    await warming
+
+    const refresh = deferred<ConflictResult>()
+    backend.getConflict.mockReturnValueOnce(refresh.promise)
+    store.selectFile('a.ts', { staged: false })
+
+    expect(store.conflictLoading).toBe(false)
+    expect(store.conflict?.blocks[0]?.ours).toBe('cached')
+    expect(backend.getConflict).toHaveBeenCalledTimes(2)
+
+    refresh.resolve(conflict('a.ts', 'fresh'))
+    await vi.waitFor(() => {
+      expect(store.conflict?.blocks[0]?.ours).toBe('fresh')
+    })
+    expect(store.conflictLoading).toBe(false)
+  })
+
+  it('reuses an in-flight prefetch instead of fetching twice on click', async () => {
+    conflictedRepo()
+    const store = useRepoDiffStore()
+    const pending = deferred<ConflictResult>()
+    backend.getConflict.mockReturnValueOnce(pending.promise)
+    void store.prefetchConflict('a.ts')
+
+    store.selectFile('a.ts', { staged: false })
+    expect(backend.getConflict).toHaveBeenCalledTimes(1)
+    expect(store.conflictLoading).toBe(true)
+
+    pending.resolve(conflict('a.ts', 'ready'))
+    await vi.waitFor(() => {
+      expect(store.conflict?.blocks[0]?.ours).toBe('ready')
+    })
+    expect(store.conflictLoading).toBe(false)
   })
 })

@@ -26,6 +26,45 @@ let viewSeq = 0
 let listSeq = 0
 let historySeq = 0
 
+const CONFLICT_CACHE_TTL_MS = 30_000
+const conflictCache = new Map<string, { result: ConflictResult; at: number }>()
+const conflictInFlight = new Map<string, Promise<ConflictResult>>()
+let conflictCacheVersion = 0
+
+function getCachedConflict(path: string): ConflictResult | null {
+  const entry = conflictCache.get(path)
+  if (!entry) return null
+  if (Date.now() - entry.at > CONFLICT_CACHE_TTL_MS) {
+    conflictCache.delete(path)
+    return null
+  }
+  return entry.result
+}
+
+function invalidateConflictCache(): void {
+  conflictCacheVersion += 1
+  conflictCache.clear()
+  conflictInFlight.clear()
+}
+
+function fetchConflict(path: string): Promise<ConflictResult> {
+  const pending = conflictInFlight.get(path)
+  if (pending) return pending
+  const version = conflictCacheVersion
+  const request = gitService.getConflict({ path }).then((result) => {
+    if (version === conflictCacheVersion) {
+      conflictCache.set(path, { result, at: Date.now() })
+    }
+    return result
+  })
+  const cleanup = (): void => {
+    if (conflictInFlight.get(path) === request) conflictInFlight.delete(path)
+  }
+  request.then(cleanup, cleanup)
+  conflictInFlight.set(path, request)
+  return request
+}
+
 export const useRepoDiffStore = defineStore('repoDiff', {
   state: () => ({
     selectedFilePath: null as string | null,
@@ -98,6 +137,15 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.selectFile(path, options)
     },
 
+    /** Warms a conflicted file before the click; failures stay silent. */
+    prefetchConflict(path: string): Promise<void> {
+      if (getCachedConflict(path)) return Promise.resolve()
+      return fetchConflict(path).then(
+        () => undefined,
+        () => undefined,
+      )
+    },
+
     selectFile(path: string | null, options?: { staged?: boolean }): void {
       this.setPrimaryFile(path, options?.staged)
       if (path == null) {
@@ -116,19 +164,22 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.selectedFilePath = path
       this.blameRevisionSha = null
       const repo = useRepositoryStore()
+      const file = path ? repo.workingTree.find((f) => f.path === path) : undefined
       if (path == null) {
         this.selectedFileStaged = null
       } else if (staged !== undefined) {
         this.selectedFileStaged = staged
       } else {
-        const file = repo.workingTree.find((f) => f.path === path)
         this.selectedFileStaged = file?.staged ?? false
       }
+      const conflicted = file?.status === 'conflicted'
       this.diff = null
       this.blame = null
-      this.conflict = null
+      // Hover-prefetched conflicts paint immediately; loadConflict still
+      // refreshes them from disk without a spinner flash.
+      this.conflict = path && conflicted ? getCachedConflict(path) : null
       if (!path) return
-      if (repo.workingTree.find((f) => f.path === path)?.status === 'conflicted') {
+      if (conflicted) {
         if (this.panelMode === 'blame') {
           void this.loadBlame(path)
         } else {
@@ -441,7 +492,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       this.diff = null
       this.blame = null
       try {
-        const conflict = await gitService.getConflict({ path })
+        const conflict = await fetchConflict(path)
         if (seq !== viewSeq) return
         this.conflict = conflict
       } catch (error) {
@@ -455,6 +506,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
     },
 
     async afterConflictAction(path: string): Promise<void> {
+      invalidateConflictCache()
       const repo = useRepositoryStore()
       const stillConflicted = repo.workingTree.some(
         (f) => f.path === path && f.status === 'conflicted',
@@ -471,6 +523,7 @@ export const useRepoDiffStore = defineStore('repoDiff', {
       viewSeq += 1
       listSeq += 1
       historySeq += 1
+      invalidateConflictCache()
       this.selectedFilePath = null
       this.selectedFileStaged = null
       this.selectedFileKeys = []
