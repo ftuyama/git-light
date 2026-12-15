@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { APP_NAME } from '@shared/app/metadata'
 import BrandMark from './BrandMark.vue'
 
 /**
@@ -35,7 +36,7 @@ const ringStyle = pageElapsed > 0 ? { animationDelay: `-${pageElapsed}ms` } : un
       </div>
 
       <h1 class="splash-title splash-wordmark text-[22px] font-semibold tracking-[-0.02em]">
-        Git Light
+        {{ APP_NAME }}
       </h1>
       <p class="splash-status mt-2 text-xs text-[var(--color-fg-muted)]">
         {{ $t('shell.startup.opening') }}
