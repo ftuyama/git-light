@@ -95,7 +95,11 @@
     "description": "Controlla come i file modificati sono elencati nei pannelli dell'albero di lavoro e dei commit.",
     "fileList": "Elenco file",
     "treeView": "Vista ad albero",
-    "treeViewDescription": "Raggruppa i file modificati in una gerarchia di cartelle comprimibili."
+    "treeViewDescription": "Raggruppa i file modificati in una gerarchia di cartelle comprimibili.",
+    "mergeConflicts": "Conflitti di merge",
+    "mergeTool": "Strumento di merge esterno",
+    "mergeToolDescription": "Nome di git mergetool per i conflitti (es. opendiff, meld, vscode). Lascia vuoto per usare git config merge.tool.",
+    "mergeToolPlaceholder": "Usa git config merge.tool"
   },
   "commits": {
     "description": "Opzioni predefinite applicate ai nuovi commit.",

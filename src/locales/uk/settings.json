@@ -95,7 +95,11 @@
     "description": "Керуйте тим, як змінені файли відображаються в робочому дереві та панелях комітів.",
     "fileList": "Список файлів",
     "treeView": "Дерево",
-    "treeViewDescription": "Групувати змінені файли в згортувану ієрархію тек."
+    "treeViewDescription": "Групувати змінені файли в згортувану ієрархію тек.",
+    "mergeConflicts": "Конфлікти злиття",
+    "mergeTool": "Зовнішній інструмент злиття",
+    "mergeToolDescription": "Назва git mergetool для конфліктів (наприклад, opendiff, meld, vscode). Залиште порожнім, щоб використати git config merge.tool.",
+    "mergeToolPlaceholder": "Використовувати git config merge.tool"
   },
   "commits": {
     "description": "Типові параметри для нових комітів.",

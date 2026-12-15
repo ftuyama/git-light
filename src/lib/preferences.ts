@@ -199,6 +199,11 @@ export function sanitizePullDefault(value: unknown): PullDefault {
     : DEFAULT_PULL_DEFAULT
 }
 
+/** Git mergetool name; empty inherits `git config merge.tool`. */
+export function sanitizeMergeTool(value: unknown): string {
+  return typeof value === 'string' ? value.trim() : ''
+}
+
 export function sanitizeHiddenAuthors(value: unknown): HiddenAuthor[] {
   if (!Array.isArray(value)) return []
   const seen = new Set<string>()
@@ -458,6 +463,8 @@ export interface UserPreferences {
   remoteAvatars: boolean
   autoFetchIntervalSec: number
   pullDefault: PullDefault
+  /** Git mergetool name; empty inherits `git config merge.tool`. */
+  mergeTool: string
   keybindings?: Keymap
 }
 
@@ -570,6 +577,7 @@ export function defaultPreferences(): UserPreferences {
     remoteAvatars: true,
     autoFetchIntervalSec: DEFAULT_AUTO_FETCH_INTERVAL_SEC,
     pullDefault: DEFAULT_PULL_DEFAULT,
+    mergeTool: '',
     keybindings: undefined,
   }
 }
@@ -643,6 +651,7 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
       saved.autoFetchIntervalSec ?? defaults.autoFetchIntervalSec,
     ),
     pullDefault: sanitizePullDefault(saved.pullDefault),
+    mergeTool: sanitizeMergeTool(saved.mergeTool),
     keybindings: saved.keybindings !== undefined ? sanitizeKeymap(saved.keybindings) : undefined,
   }
 }

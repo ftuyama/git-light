@@ -95,7 +95,11 @@
     "description": "Styr hur ändrade filer listas i arbetskopian och commitpanelerna.",
     "fileList": "Fillista",
     "treeView": "Trädvy",
-    "treeViewDescription": "Gruppera ändrade filer i en ihopfällbar mapphierarki."
+    "treeViewDescription": "Gruppera ändrade filer i en ihopfällbar mapphierarki.",
+    "mergeConflicts": "Sammanfogningskonflikter",
+    "mergeTool": "Externt sammanfogningsverktyg",
+    "mergeToolDescription": "Namn på git mergetool för konflikter (t.ex. opendiff, meld, vscode). Lämna tomt för att använda git config merge.tool.",
+    "mergeToolPlaceholder": "Använd git config merge.tool"
   },
   "commits": {
     "description": "Standardalternativ som tillämpas på nya commits.",

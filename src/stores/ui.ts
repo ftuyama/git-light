@@ -26,6 +26,7 @@ import {
   DEFAULT_VISIBLE_SECTIONS,
   defaultPreferences,
   mergePreferences,
+  sanitizeMergeTool,
   sanitizePullDefault,
   stepFontScale,
   type CommitColumnKey,
@@ -123,6 +124,7 @@ function snapshot(state: {
   remoteAvatars: boolean
   autoFetchIntervalSec: number
   pullDefault: PullDefault
+  mergeTool: string
   keybindings: Keymap
 }): UserPreferences {
   return {
@@ -170,6 +172,7 @@ function snapshot(state: {
     remoteAvatars: state.remoteAvatars,
     autoFetchIntervalSec: state.autoFetchIntervalSec,
     pullDefault: state.pullDefault,
+    mergeTool: state.mergeTool,
     keybindings: state.keybindings,
   }
 }
@@ -224,6 +227,7 @@ export const useUiStore = defineStore('ui', {
     remoteAvatars: true,
     autoFetchIntervalSec: defaultPreferences().autoFetchIntervalSec,
     pullDefault: DEFAULT_PULL_DEFAULT as PullDefault,
+    mergeTool: defaultPreferences().mergeTool,
     keybindings: defaultKeymap(),
     commandPaletteOpen: false,
     settingsOpen: false,
@@ -339,6 +343,7 @@ export const useUiStore = defineStore('ui', {
       setRemoteAvatarsEnabled(saved.remoteAvatars)
       this.autoFetchIntervalSec = saved.autoFetchIntervalSec
       this.pullDefault = saved.pullDefault
+      this.mergeTool = saved.mergeTool
       this.keybindings = saved.keybindings ? sanitizeKeymap(saved.keybindings) : defaultKeymap()
       if (typeof document !== 'undefined') {
         syncThemePreference(this.theme, this.customTheme)
@@ -400,6 +405,7 @@ export const useUiStore = defineStore('ui', {
           remoteAvatars: this.remoteAvatars,
           autoFetchIntervalSec: this.autoFetchIntervalSec,
           pullDefault: this.pullDefault,
+          mergeTool: this.mergeTool,
           keybindings: this.keybindings,
         }),
       )
@@ -779,6 +785,9 @@ export const useUiStore = defineStore('ui', {
     },
     setPullDefault(value: PullDefault): void {
       this.pullDefault = sanitizePullDefault(value)
+    },
+    setMergeTool(value: string): void {
+      this.mergeTool = sanitizeMergeTool(value)
     },
     setFileListView(view: FileListView): void {
       this.fileListView = view

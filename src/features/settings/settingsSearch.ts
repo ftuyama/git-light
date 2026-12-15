@@ -226,6 +226,13 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     keywords: ['files', 'folders', 'working tree'],
   },
   {
+    id: 'merge-tool',
+    category: 'changes',
+    labelKey: 'settings.changes.mergeTool',
+    descriptionKey: 'settings.changes.mergeToolDescription',
+    keywords: ['merge', 'conflict', 'mergetool', 'external', 'tool'],
+  },
+  {
     id: 'sign-off',
     category: 'commits',
     labelKey: 'settings.commits.signOff',

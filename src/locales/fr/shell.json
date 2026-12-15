@@ -294,5 +294,9 @@
     "confirmDelete": "Confirmer la suppression",
     "deleteHint": "Supprime les paramètres et les onglets ouverts de ce profil.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "L'outil de fusion configuré est introuvable",
+    "viewSettings": "Voir les paramètres de l'outil de fusion"
   }
 }

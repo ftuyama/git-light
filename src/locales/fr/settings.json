@@ -95,7 +95,11 @@
     "description": "Contrôlez la façon dont les fichiers modifiés sont listés dans l’arbre de travail et les panneaux de commit.",
     "fileList": "Liste de fichiers",
     "treeView": "Vue arborescente",
-    "treeViewDescription": "Regrouper les fichiers modifiés dans une hiérarchie de dossiers repliable."
+    "treeViewDescription": "Regrouper les fichiers modifiés dans une hiérarchie de dossiers repliable.",
+    "mergeConflicts": "Conflits de fusion",
+    "mergeTool": "Outil de fusion externe",
+    "mergeToolDescription": "Nom de git mergetool pour les conflits (par ex. opendiff, meld, vscode). Laissez vide pour utiliser git config merge.tool.",
+    "mergeToolPlaceholder": "Utiliser git config merge.tool"
   },
   "commits": {
     "description": "Options par défaut appliquées aux nouveaux commits.",

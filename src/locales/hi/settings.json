@@ -95,7 +95,11 @@
     "description": "नियंत्रित करें कि वर्किंग ट्री और कमिट पैनल में बदली फ़ाइलें कैसे सूचीबद्ध हों।",
     "fileList": "फ़ाइल सूची",
     "treeView": "ट्री दृश्य",
-    "treeViewDescription": "बदली फ़ाइलों को संक्षिप्त करने योग्य फ़ोल्डर पदानुक्रम में समूहित करें।"
+    "treeViewDescription": "बदली फ़ाइलों को संक्षिप्त करने योग्य फ़ोल्डर पदानुक्रम में समूहित करें।",
+    "mergeConflicts": "मर्ज विरोध",
+    "mergeTool": "बाहरी मर्ज टूल",
+    "mergeToolDescription": "विरोध के लिए git mergetool नाम (जैसे opendiff, meld, vscode)। git config merge.tool उपयोग करने के लिए खाली छोड़ें।",
+    "mergeToolPlaceholder": "git config merge.tool उपयोग करें"
   },
   "commits": {
     "description": "नए कमिट पर लागू डिफ़ॉल्ट विकल्प।",

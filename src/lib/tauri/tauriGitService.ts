@@ -374,6 +374,33 @@ export class TauriGitService implements GitService {
     await openPath(path)
   }
 
+  async openInEditor(repoRoot: string, path: string): Promise<void> {
+    await this.invoker('git_open_in_editor', { repoRoot, path })
+  }
+
+  async openInMergeTool(repoRoot: string, path: string, tool?: string): Promise<boolean> {
+    const opened = (await this.invoker('git_open_merge_tool', {
+      repoRoot,
+      path,
+      tool: tool || null,
+    })) as boolean
+    return Boolean(opened)
+  }
+
+  async openInDiffTool(
+    repoRoot: string,
+    path: string,
+    staged: boolean,
+    tool?: string,
+  ): Promise<void> {
+    await this.invoker('git_open_diff_tool', {
+      repoRoot,
+      path,
+      staged,
+      tool: tool || null,
+    })
+  }
+
   async revealPath(path: string): Promise<void> {
     await this.invoker('git_reveal_path', { path })
   }

@@ -78,6 +78,9 @@ export type GitActionKind =
   | 'stash-file'
   | 'create-patch'
   | 'open-file'
+  | 'open-in-editor'
+  | 'open-merge-tool'
+  | 'open-diff-tool'
   | 'restore-file'
   | 'stage-patch'
   | 'unstage-patch'
@@ -97,7 +100,8 @@ export type GitActionKind =
   // Merge conflicts
   | 'resolve-conflict-ours'
   | 'resolve-conflict-theirs'
-  | 'resolve-conflict-block'
+  | 'save-conflict-resolution'
+  | 'mark-conflict'
   | 'mark-conflict-resolved'
   | 'mark-conflicts-resolved'
   // Commit

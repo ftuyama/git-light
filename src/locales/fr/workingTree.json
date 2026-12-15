@@ -74,9 +74,10 @@
     "pathCopied": "Chemin copié dans le presse-papiers",
     "viewDiff": "Voir les différences",
     "restoreVersion": "Restaurer le fichier depuis cette version",
-    "useOurs": "Prendre l'actuel",
-    "useTheirs": "Prendre l'entrant",
+    "useOurs": "Prendre l'actuel ({branch})",
+    "useTheirs": "Prendre l'entrant ({branch})",
     "markResolved": "Marquer comme résolu",
+    "markConflicted": "Marquer comme en conflit",
     "resolveConflict": "Résoudre le conflit",
     "stage": "Indexer les modifications",
     "unstage": "Désindexer les modifications",
@@ -93,7 +94,12 @@
     "stageFile": "Indexer le fichier",
     "unstageFile": "Désindexer le fichier",
     "applyStashedFile": "Appliquer le fichier du stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Ouvrir dans un outil de fusion externe",
+    "openInDiffTool": "Ouvrir dans un outil de diff externe",
+    "openInExternalEditor": "Ouvrir dans un éditeur externe",
+    "openInDefaultProgram": "Ouvrir le fichier dans le programme par défaut",
+    "editFile": "Modifier le fichier"
   },
   "view": {
     "aria": "Vue de la liste des fichiers",

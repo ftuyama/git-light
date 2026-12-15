@@ -1,11 +1,14 @@
 import type { Component } from 'vue'
 import { Minus, Pencil, Plus } from '@lucide/vue'
+import ConflictWarningIcon from './ConflictWarningIcon.vue'
 import { translate } from '@/locales'
 import type { FileStatus, WorkingTreeFile } from '@/types/git'
 
 interface StatusMeta {
   letter: string
   icon?: Component
+  /** Optional explicit icon size for status marks that need more visual weight. */
+  iconSize?: number
   /** Translated lazily so the badge follows the active locale. */
   readonly label: string
   color: string
@@ -50,11 +53,13 @@ export const STATUS_META: Record<FileStatus, StatusMeta> = {
   },
   conflicted: {
     letter: '!',
+    icon: ConflictWarningIcon,
+    iconSize: 14,
     get label() {
       return translate('workingTree.status.conflicted')
     },
-    color: 'var(--color-danger)',
-    bg: 'color-mix(in srgb, var(--color-danger) 24%, transparent)',
+    color: 'var(--color-warning)',
+    bg: 'color-mix(in srgb, var(--color-warning) 24%, transparent)',
   },
   copied: {
     letter: 'C',

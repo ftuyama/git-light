@@ -41,7 +41,8 @@ const JOURNALABLE: Partial<Record<GitActionKind, JournalCapture>> = {
   'unstage-patch': 'index',
   'resolve-conflict-ours': 'index',
   'resolve-conflict-theirs': 'index',
-  'resolve-conflict-block': 'index',
+  'save-conflict-resolution': 'index',
+  'mark-conflict': 'index',
   'mark-conflict-resolved': 'index',
   'mark-conflicts-resolved': 'index',
 }
@@ -125,11 +126,13 @@ export function journalLabel(action: GitAction): string {
       return 'Unstage all'
     case 'resolve-conflict-ours':
     case 'resolve-conflict-theirs':
-    case 'resolve-conflict-block':
+    case 'save-conflict-resolution':
     case 'mark-conflict-resolved':
       return target ? `Resolve ${target}` : 'Resolve conflict'
     case 'mark-conflicts-resolved':
       return 'Resolve conflicts'
+    case 'mark-conflict':
+      return target ? `Mark ${target} conflicted` : 'Mark conflicted'
     default:
       return action.kind
   }

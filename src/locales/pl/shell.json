@@ -294,5 +294,9 @@
     "confirmDelete": "Potwierdź usunięcie",
     "deleteHint": "Usuwa ustawienia i otwarte karty tego profilu.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Nie znaleziono skonfigurowanego narzędzia scalania",
+    "viewSettings": "Zobacz ustawienia narzędzia scalania"
   }
 }

@@ -5,6 +5,7 @@ import { buildGraphLayout } from './graphLayout'
 import { MAX_CACHED_TABS, useRepoTabCacheStore, type CachedTabState } from '@/stores/repoTabCache'
 import type { RepoTab } from '@/stores/repoTabs'
 import type { RepositoryState } from './types'
+import { loadResolvedConflictFiles } from '@/lib/conflicts/resolvedStore'
 import type { RepositoryData } from '@/types/git'
 
 type PreloadStore = RepositoryState & {
@@ -39,6 +40,7 @@ function toCachedEntry(data: RepositoryData, page: CommitPageInfo): CachedTabSta
     stashes: [...data.stashes],
     worktrees: [...data.worktrees],
     workingTree: [...data.workingTree],
+    resolvedConflictPaths: loadResolvedConflictFiles(data.repository, data.workingTree),
     layout,
     commitAuthor: data.commitAuthor ? { ...data.commitAuthor } : null,
     commitMessage: '',

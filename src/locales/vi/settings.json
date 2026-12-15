@@ -95,7 +95,11 @@
     "description": "Kiểm soát cách liệt kê tệp đã thay đổi trong cây làm việc và bảng commit.",
     "fileList": "Danh sách tệp",
     "treeView": "Dạng cây",
-    "treeViewDescription": "Nhóm các tệp đã thay đổi theo cấu trúc thư mục có thể thu gọn."
+    "treeViewDescription": "Nhóm các tệp đã thay đổi theo cấu trúc thư mục có thể thu gọn.",
+    "mergeConflicts": "Xung đột hợp nhất",
+    "mergeTool": "Công cụ hợp nhất bên ngoài",
+    "mergeToolDescription": "Tên git mergetool cho xung đột (ví dụ opendiff, meld, vscode). Để trống để dùng git config merge.tool.",
+    "mergeToolPlaceholder": "Dùng git config merge.tool"
   },
   "commits": {
     "description": "Tùy chọn mặc định áp dụng cho commit mới.",

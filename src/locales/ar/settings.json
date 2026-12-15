@@ -95,7 +95,11 @@
     "description": "التحكم في طريقة عرض الملفات المتغيرة في شجرة العمل ولوحات الالتزام.",
     "fileList": "قائمة الملفات",
     "treeView": "عرض الشجرة",
-    "treeViewDescription": "تجميع الملفات المتغيرة في تسلسل هرمي قابل للطي."
+    "treeViewDescription": "تجميع الملفات المتغيرة في تسلسل هرمي قابل للطي.",
+    "mergeConflicts": "تعارضات الدمج",
+    "mergeTool": "أداة دمج خارجية",
+    "mergeToolDescription": "اسم git mergetool للتعارضات (مثل opendiff وmeld وvscode). اتركه فارغًا لاستخدام git config merge.tool.",
+    "mergeToolPlaceholder": "استخدام git config merge.tool"
   },
   "commits": {
     "description": "الخيارات الافتراضية المطبقة على الالتزامات الجديدة.",

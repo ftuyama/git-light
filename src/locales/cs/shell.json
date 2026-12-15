@@ -294,5 +294,9 @@
     "confirmDelete": "Potvrdit smazání",
     "deleteHint": "Odstraní nastavení tohoto profilu a otevřené karty.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Nakonfigurovaný nástroj pro sloučení nebyl nalezen",
+    "viewSettings": "Zobrazit nastavení nástroje pro sloučení"
   }
 }

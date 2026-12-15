@@ -17,8 +17,6 @@ import {
   TERMINAL_MIN_HEIGHT,
   useTerminalStore,
 } from '@/stores/terminal'
-import ConflictPanel from '@/features/conflicts/ConflictPanel.vue'
-import ConflictWarningBar from './ConflictWarningBar.vue'
 import DetachedHeadBanner from './DetachedHeadBanner.vue'
 import DiffPanel from '@/features/diff/DiffPanel.vue'
 
@@ -440,7 +438,6 @@ function openWorktreeWip(virtualIndex: number): void {
     </div>
 
     <DetachedHeadBanner />
-    <ConflictWarningBar />
 
     <!-- Loading skeleton -->
     <div v-if="showLoading" class="flex-1 space-y-2 p-3">
@@ -748,8 +745,7 @@ function openWorktreeWip(virtualIndex: number): void {
     </div>
     </div>
 
-          <ConflictPanel v-if="diffStore.selectedFileIsConflicted" />
-          <DiffPanel v-else-if="diffStore.panelMode === 'diff'" />
+          <DiffPanel v-if="diffStore.panelMode === 'diff'" />
         </div>
       </Pane>
       <Pane

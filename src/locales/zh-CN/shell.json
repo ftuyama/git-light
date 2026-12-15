@@ -294,5 +294,9 @@
     "confirmDelete": "确认删除",
     "deleteHint": "将移除此配置文件的设置和已打开的标签页。",
     "defaultName": "配置文件 {n}"
+  },
+  "mergeTool": {
+    "notFound": "未找到已配置的合并工具",
+    "viewSettings": "查看合并工具设置"
   }
 }

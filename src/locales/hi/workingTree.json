@@ -74,9 +74,10 @@
     "pathCopied": "पथ क्लिपबोर्ड पर कॉपी हो गया",
     "viewDiff": "diff देखें",
     "restoreVersion": "इस संस्करण से फ़ाइल बहाल करें",
-    "useOurs": "वर्तमान लें",
-    "useTheirs": "आने वाला लें",
+    "useOurs": "वर्तमान लें ({branch})",
+    "useTheirs": "आने वाला लें ({branch})",
     "markResolved": "हल किया गया चिह्नित करें",
+    "markConflicted": "संघर्ष के रूप में चिह्नित करें",
     "resolveConflict": "कॉन्फ़्लिक्ट हल करें",
     "stage": "परिवर्तन स्टेज करें",
     "unstage": "परिवर्तन अनस्टेज करें",
@@ -93,7 +94,12 @@
     "stageFile": "फ़ाइल स्टेज करें",
     "unstageFile": "फ़ाइल अनस्टेज करें",
     "applyStashedFile": "स्टैश से फ़ाइल लागू करें",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "बाहरी मर्ज टूल में खोलें",
+    "openInDiffTool": "बाहरी डिफ़ टूल में खोलें",
+    "openInExternalEditor": "बाहरी संपादक में खोलें",
+    "openInDefaultProgram": "फ़ाइल को डिफ़ॉल्ट प्रोग्राम में खोलें",
+    "editFile": "फ़ाइल संपादित करें"
   },
   "view": {
     "aria": "फ़ाइल सूची दृश्य",

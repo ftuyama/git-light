@@ -70,7 +70,7 @@ const { t } = useI18n()
 const ui = useUiStore()
 const trafficLights = useTrafficLights()
 const repo = useRepositoryStore()
-const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
+const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, mergeTool, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
   storeToRefs(ui)
 
 const activeCategory = ref<SettingsCategory>('appearance')
@@ -437,9 +437,12 @@ watch(settingsOpen, async (open) => {
   if (open) {
     document.addEventListener('keydown', onKeydown)
     // Opened from an in-app shortcut (e.g. the diff header gear): land on the
-    // editor category and reveal the requested setting.
+    // category that owns the requested setting and reveal it.
     if (ui.settingsAnchor) {
-      activeCategory.value = 'editor'
+      const entry = buildSettingsSearchEntries({ isAdvanced: ui.isAdvanced }).find(
+        (item) => item.anchor === ui.settingsAnchor,
+      )
+      activeCategory.value = entry?.category ?? 'editor'
       await nextTick()
       revealAnchor(ui.settingsAnchor)
     }
@@ -904,6 +907,38 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         :model-value="fileListView === 'tree'"
                         @update:model-value="ui.setFileListView($event ? 'tree' : 'path')"
                       />
+                    </section>
+                    <section class="mt-5 space-y-0.5">
+                      <h3
+                        class="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.changes.mergeConflicts') }}
+                      </h3>
+                      <div
+                        id="settings-merge-tool"
+                        class="flex items-start justify-between gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--color-hover)]"
+                      >
+                        <div class="min-w-0 pt-0.5">
+                          <label
+                            for="settings-merge-tool-input"
+                            class="text-[13px] font-medium text-[var(--color-fg)]"
+                          >
+                            {{ $t('settings.changes.mergeTool') }}
+                          </label>
+                          <p class="mt-0.5 text-[12px] leading-snug text-[var(--color-fg-muted)]">
+                            {{ $t('settings.changes.mergeToolDescription') }}
+                          </p>
+                        </div>
+                        <input
+                          id="settings-merge-tool-input"
+                          type="text"
+                          spellcheck="false"
+                          class="focus-ring w-44 shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-app)] px-2 py-1 text-[13px] text-[var(--color-fg)]"
+                          :value="mergeTool"
+                          :placeholder="$t('settings.changes.mergeToolPlaceholder')"
+                          @change="ui.setMergeTool(($event.target as HTMLInputElement).value)"
+                        />
+                      </div>
                     </section>
                   </template>
 

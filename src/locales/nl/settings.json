@@ -95,7 +95,11 @@
     "description": "Bepaal hoe gewijzigde bestanden in de werkboom en commitpanelen worden weergegeven.",
     "fileList": "Bestandslijst",
     "treeView": "Boomweergave",
-    "treeViewDescription": "Groepeer gewijzigde bestanden in een inklapbare maphiërarchie."
+    "treeViewDescription": "Groepeer gewijzigde bestanden in een inklapbare maphiërarchie.",
+    "mergeConflicts": "Mergeconflicten",
+    "mergeTool": "Extern samenvoegprogramma",
+    "mergeToolDescription": "Naam van git mergetool voor conflicten (bijv. opendiff, meld, vscode). Laat leeg om git config merge.tool te gebruiken.",
+    "mergeToolPlaceholder": "git config merge.tool gebruiken"
   },
   "commits": {
     "description": "Standaardopties die op nieuwe commits worden toegepast.",

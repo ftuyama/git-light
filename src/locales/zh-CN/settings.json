@@ -95,7 +95,11 @@
     "description": "控制更改的文件在工作区和提交面板中的列出方式。",
     "fileList": "文件列表",
     "treeView": "树状视图",
-    "treeViewDescription": "将更改的文件按可折叠的文件夹层级分组。"
+    "treeViewDescription": "将更改的文件按可折叠的文件夹层级分组。",
+    "mergeConflicts": "合并冲突",
+    "mergeTool": "外部合并工具",
+    "mergeToolDescription": "用于解决冲突的 Git mergetool 名称（例如 opendiff、meld、vscode）。留空则使用 git config merge.tool。",
+    "mergeToolPlaceholder": "使用 git config merge.tool"
   },
   "commits": {
     "description": "应用于新提交的默认选项。",

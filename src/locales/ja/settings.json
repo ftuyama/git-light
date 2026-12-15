@@ -95,7 +95,11 @@
     "description": "作業ツリーとコミットパネルでの変更ファイルの表示方法を管理します。",
     "fileList": "ファイルリスト",
     "treeView": "ツリービュー",
-    "treeViewDescription": "変更されたファイルを折りたたみ可能なフォルダ階層でグループ化します。"
+    "treeViewDescription": "変更されたファイルを折りたたみ可能なフォルダ階層でグループ化します。",
+    "mergeConflicts": "マージ競合",
+    "mergeTool": "外部マージ ツール",
+    "mergeToolDescription": "競合に使用する git mergetool の名前（例: opendiff、meld、vscode）。空欄の場合は git config merge.tool を使用します。",
+    "mergeToolPlaceholder": "git config merge.tool を使用"
   },
   "commits": {
     "description": "新しいコミットに適用される既定のオプションです。",

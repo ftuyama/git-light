@@ -74,9 +74,10 @@
     "pathCopied": "Sökvägen kopierades till urklipp",
     "viewDiff": "Visa diff",
     "restoreVersion": "Återställ filen från den här versionen",
-    "useOurs": "Ta aktuell",
-    "useTheirs": "Ta inkommande",
+    "useOurs": "Ta aktuell ({branch})",
+    "useTheirs": "Ta inkommande ({branch})",
     "markResolved": "Markera som löst",
+    "markConflicted": "Markera som konflikt",
     "resolveConflict": "Lös konflikt",
     "stage": "Staga ändringar",
     "unstage": "Avstaga ändringar",
@@ -93,7 +94,12 @@
     "stageFile": "Staga fil",
     "unstageFile": "Avstaga fil",
     "applyStashedFile": "Tillämpa fil från stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Öppna i externt sammanfogningsverktyg",
+    "openInDiffTool": "Öppna i externt diff-verktyg",
+    "openInExternalEditor": "Öppna i extern redigerare",
+    "openInDefaultProgram": "Öppna fil i standardprogram",
+    "editFile": "Redigera fil"
   },
   "view": {
     "aria": "Fillistvy",

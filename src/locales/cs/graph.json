@@ -144,11 +144,11 @@
     "years5": "před 5 lety"
   },
   "conflictBanner": {
-    "merge": "Při pokusu o sloučení do {target} byl nalezen konflikt souboru",
-    "rebase": "Při rebase byl nalezen konflikt souboru",
-    "cherryPick": "Při pokusu o cherry-pick na {target} byl nalezen konflikt souboru",
-    "revert": "Při pokusu o vrácení změn na {target} byl nalezen konflikt souboru",
-    "pending": "Nevyřešené konflikty v {target}"
+    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
+    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
+    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
+    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
+    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
   },
   "viewMenu": {
     "title": "Možnosti zobrazení",

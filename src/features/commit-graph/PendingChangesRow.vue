@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { TriangleAlert } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import BranchNameChipInput from './BranchNameChipInput.vue'
 import { useBranchInputFocus } from './composables/useBranchInputFocus'
 import { ROW_LEFT_PADDING } from './composables/useCommitGraphColumns'
 import type { CommitColumnWidthKey } from '@/lib/preferences'
 import { useRepositoryStore } from '@/stores/repository'
+import { useRepoDiffStore } from '@/stores/repoDiff'
 import { PENDING_BRANCH_ROW, useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
 import {
@@ -24,13 +27,37 @@ const props = defineProps<{
 }>()
 
 const repo = useRepositoryStore()
+const diffStore = useRepoDiffStore()
 const selection = useSelectionStore()
+const { t } = useI18n()
 const ui = useUiStore()
 const { columnWidths } = storeToRefs(ui)
 const { branchCreation } = storeToRefs(selection)
 const { commitMessage } = storeToRefs(repo)
 
 const MESSAGE_PLACEHOLDER = '// WIP'
+
+const conflictMessage = computed(() => {
+  const count = repo.conflictedFiles.length
+  if (!count) return ''
+  const state = repo.repository?.state
+  const target = repo.currentBranch?.name ?? repo.repository?.currentBranch ?? 'HEAD'
+  const key = state?.merging
+    ? 'graph.conflictBanner.merge'
+    : state?.rebasing
+      ? 'graph.conflictBanner.rebase'
+      : state?.cherryPicking
+        ? 'graph.conflictBanner.cherryPick'
+        : state?.reverting
+          ? 'graph.conflictBanner.revert'
+          : 'graph.conflictBanner.pending'
+  return t(key, { count, target })
+})
+
+function openFirstConflict(): void {
+  const first = repo.conflictedFiles[0]
+  if (first) diffStore.selectFile(first.path, { staged: first.staged })
+}
 
 const changedCount = computed(() => repo.workingTree.length)
 
@@ -138,42 +165,57 @@ function onBranchNameCancel(): void {
     </div>
 
     <div
-      class="relative flex h-full items-center gap-2 px-2"
-      :class="fillColumn === 'commit' ? 'min-w-0 flex-auto' : 'shrink-0'"
+      class="relative flex h-full items-center gap-2"
+      :class="[
+        fillColumn === 'commit' ? 'min-w-0 flex-auto' : 'shrink-0',
+        conflictMessage ? 'px-0' : 'px-2',
+      ]"
       :style="{ width: `${columnWidths.commit}px` }"
     >
       <div
-        class="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-full"
+        class="absolute top-1.5 bottom-1.5 left-0 z-10 w-[3px] rounded-full"
         :style="{ backgroundColor: chipColor }"
       />
-      <input
-        v-model="commitMessage"
-        type="text"
-        :placeholder="MESSAGE_PLACEHOLDER"
-        spellcheck="false"
-        :aria-label="$t('graph.pendingRow.messagePlaceholder')"
-        :style="{ width: messageWidth }"
-        class="w-auto min-w-[4ch] max-w-full shrink truncate bg-transparent font-mono text-[13px] text-[var(--color-fg-muted)] placeholder:text-[var(--color-fg-subtle)]/60 focus:outline-none"
-      />
-      <span class="flex shrink-0 items-center gap-2 text-[11px] text-[var(--color-fg-subtle)]">
-        <span
-          v-for="group in statusBreakdown"
-          :key="group.status"
-          class="flex items-center gap-1"
-          :title="$t(`graph.pendingRow.status.${group.status}`)"
-        >
-          <component
-            :is="STATUS_META[group.status].icon"
-            v-if="STATUS_META[group.status].icon"
-            :size="12"
-            :style="{ color: STATUS_META[group.status].color }"
-          />
-          <span v-else class="font-mono" :style="{ color: STATUS_META[group.status].color }">
-            {{ STATUS_META[group.status].letter }}
+      <button
+        v-if="conflictMessage"
+        type="button"
+        class="focus-ring flex h-full w-full min-w-0 items-center gap-2 bg-[var(--color-warning)]/12 px-3 text-start text-[13px] text-[var(--color-fg)] transition-colors hover:bg-[var(--color-warning)]/16"
+        :title="conflictMessage"
+        @click.stop="openFirstConflict"
+      >
+        <TriangleAlert :size="14" class="shrink-0 text-[var(--color-warning)]" />
+        <span class="truncate">{{ conflictMessage }}</span>
+      </button>
+      <template v-else>
+        <input
+          v-model="commitMessage"
+          type="text"
+          :placeholder="MESSAGE_PLACEHOLDER"
+          spellcheck="false"
+          :aria-label="$t('graph.pendingRow.messagePlaceholder')"
+          :style="{ width: messageWidth }"
+          class="w-auto min-w-[4ch] max-w-full shrink truncate bg-transparent font-mono text-[13px] text-[var(--color-fg-muted)] placeholder:text-[var(--color-fg-subtle)]/60 focus:outline-none"
+        />
+        <span class="flex shrink-0 items-center gap-2 text-[11px] text-[var(--color-fg-subtle)]">
+          <span
+            v-for="group in statusBreakdown"
+            :key="group.status"
+            class="flex items-center gap-1"
+            :title="$t(`graph.pendingRow.status.${group.status}`)"
+          >
+            <component
+              :is="STATUS_META[group.status].icon"
+              v-if="STATUS_META[group.status].icon"
+              :size="STATUS_META[group.status].iconSize ?? 12"
+              :style="{ color: STATUS_META[group.status].color }"
+            />
+            <span v-else class="font-mono" :style="{ color: STATUS_META[group.status].color }">
+              {{ STATUS_META[group.status].letter }}
+            </span>
+            <span>{{ group.count }}</span>
           </span>
-          <span>{{ group.count }}</span>
         </span>
-      </span>
+      </template>
     </div>
   </div>
 </template>

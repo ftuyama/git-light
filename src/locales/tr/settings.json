@@ -95,7 +95,11 @@
     "description": "Değişen dosyaların çalışma ağacında ve commit panellerinde nasıl listeleneceğini denetleyin.",
     "fileList": "Dosya listesi",
     "treeView": "Ağaç görünümü",
-    "treeViewDescription": "Değişen dosyaları daraltılabilir bir klasör hiyerarşisinde grupla."
+    "treeViewDescription": "Değişen dosyaları daraltılabilir bir klasör hiyerarşisinde grupla.",
+    "mergeConflicts": "Birleştirme çakışmaları",
+    "mergeTool": "Harici birleştirme aracı",
+    "mergeToolDescription": "Çakışmalar için git mergetool adı (ör. opendiff, meld, vscode). git config merge.tool kullanmak için boş bırakın.",
+    "mergeToolPlaceholder": "git config merge.tool kullan"
   },
   "commits": {
     "description": "Yeni commit'lere uygulanan varsayılan seçenekler.",

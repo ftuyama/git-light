@@ -380,6 +380,10 @@ export interface ConflictResult {
   hasMarkers: boolean
   blocks: ConflictBlock[]
   versions: ConflictVersions
+  oursCommit: string | null
+  theirsCommit: string | null
+  /** Current on-disk contents, including conflict markers when present. */
+  worktree: string | null
 }
 
 /* ---------------------------- Search models ---------------------------- */

@@ -972,7 +972,8 @@ pub fn journal_capture_for(kind: &str, target: Option<&str>) -> Option<JournalCa
         | "unstage-patch"
         | "resolve-conflict-ours"
         | "resolve-conflict-theirs"
-        | "resolve-conflict-block"
+        | "save-conflict-resolution"
+        | "mark-conflict"
         | "mark-conflict-resolved"
         | "mark-conflicts-resolved" => Some(JournalCapture::Index),
         _ => None,
@@ -1063,12 +1064,16 @@ pub fn journal_label(kind: &str, target: Option<&str>, meta_name: Option<&str>) 
         "unstage-all" => "Unstage all".to_string(),
         "resolve-conflict-ours"
         | "resolve-conflict-theirs"
-        | "resolve-conflict-block"
+        | "save-conflict-resolution"
         | "mark-conflict-resolved" => match target {
             Some(t) if !t.is_empty() => format!("Resolve {t}"),
             _ => "Resolve conflict".to_string(),
         },
         "mark-conflicts-resolved" => "Resolve conflicts".to_string(),
+        "mark-conflict" => match target {
+            Some(t) if !t.is_empty() => format!("Mark {t} conflicted"),
+            _ => "Mark conflicted".to_string(),
+        },
         _ => kind.to_string(),
     }
 }
@@ -1405,18 +1410,6 @@ fn action_paths(target: Option<&str>, meta: &serde_json::Value) -> Vec<String> {
     } else {
         from_meta
     }
-}
-
-/// Whether a path still contains merge-conflict markers. Binary or missing
-/// files report false so a deleted conflict can still be staged.
-async fn file_has_conflict_markers(cwd: &Path, safe: &str) -> Result<bool, GitError> {
-    let Ok(bytes) = tokio::fs::read(cwd.join(safe)).await else {
-        return Ok(false);
-    };
-    let Ok(text) = String::from_utf8(bytes) else {
-        return Ok(false);
-    };
-    Ok(crate::diff::parse_conflict_markers(&text).has_markers)
 }
 
 fn stage_message(verb: &str, paths: &[String]) -> String {
@@ -2467,44 +2460,86 @@ async fn route_action(
             };
             Ok(format!("Resolved {t} using {label}"))
         }
-        "resolve-conflict-block" => {
+        "save-conflict-resolution" => {
             let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
-            let block_index: usize = meta
-                .get("blockIndex")
-                .and_then(|v| v.as_u64())
-                .unwrap_or(u64::MAX) as usize;
-            let side = if meta_str(meta, "side") == Some("theirs") {
-                "theirs"
-            } else {
-                "ours"
-            };
-            if block_index == usize::MAX {
-                return Err(GitError::unknown(
-                    "Invalid conflict block index.".to_string(),
-                ));
+            let content = meta_str(meta, "content")
+                .ok_or_else(|| GitError::unknown("No resolved content provided.".to_string()))?;
+            if crate::diff::parse_conflict_markers(content).has_markers {
+                return Err(GitError::unknown(format!(
+                    "{t} still contains conflict markers; resolve them before saving."
+                )));
+            }
+            let (probed, unmerged) = probe(cwd, &["ls-files", "--unmerged", "--", &safe]).await;
+            if !probed || unmerged.trim().is_empty() {
+                return Err(GitError::unknown(format!(
+                    "{t} is no longer conflicted; reload before saving."
+                )));
             }
             let full = cwd.join(&safe);
-            let content = tokio::fs::read_to_string(&full)
+            let uses_crlf = tokio::fs::read_to_string(&full)
                 .await
-                .map_err(|e| GitError::unknown(format!("could not read conflicted file: {e}")))?;
-            let updated = crate::diff::apply_conflict_resolution(&content, block_index, side)?;
-            tokio::fs::write(&full, updated.as_bytes())
+                .map(|existing| existing.contains("\r\n"))
+                .unwrap_or(false);
+            let normalized = content.replace("\r\n", "\n");
+            let final_content = if uses_crlf {
+                normalized.replace('\n', "\r\n")
+            } else {
+                normalized
+            };
+            tokio::fs::write(&full, final_content.as_bytes())
                 .await
-                .map_err(|e| GitError::unknown(format!("could not write conflicted file: {e}")))?;
-            if !crate::diff::parse_conflict_markers(&updated).has_markers {
-                run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
+                .map_err(|e| GitError::unknown(format!("could not write resolved file: {e}")))?;
+            run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
+            Ok(format!("Saved and staged {t}"))
+        }
+        "mark-conflict" => {
+            let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
+            let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
+            // `git add` keeps the pre-resolution stages in the index's
+            // resolve-undo data; this restores them as unmerged entries.
+            run(vec![
+                s_arg("update-index"),
+                s_arg("--unresolve"),
+                s_arg("--"),
+                s_arg(&safe),
+            ])
+            .await?;
+            let (_, unmerged) = probe(cwd, &["ls-files", "--unmerged", "--", &safe]).await;
+            if unmerged.trim().is_empty() {
+                return Err(GitError::unknown(format!(
+                    "{t} has no resolved conflict to restore."
+                )));
             }
-            Ok(format!("Resolved conflict block in {t}"))
+            let mut has_ours = false;
+            let mut has_theirs = false;
+            for line in unmerged.lines() {
+                if let Some((meta, _)) = line.split_once('\t') {
+                    match meta.split_whitespace().nth(2) {
+                        Some("2") => has_ours = true,
+                        Some("3") => has_theirs = true,
+                        _ => {}
+                    }
+                }
+            }
+            // Content conflicts can recreate the marker file; delete/modify
+            // conflicts only have one side so their index state is enough.
+            if has_ours && has_theirs {
+                let _ = run_allow(vec![
+                    s_arg("checkout"),
+                    s_arg("-m"),
+                    s_arg("--"),
+                    s_arg(&safe),
+                ])
+                .await;
+            }
+            Ok(format!("Marked {t} as conflicted"))
         }
         "mark-conflict-resolved" => {
             let t = target.ok_or_else(|| GitError::unknown("No file specified.".to_string()))?;
             let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), t)?;
-            if file_has_conflict_markers(cwd, &safe).await? {
-                return Err(GitError::unknown(format!(
-                    "{t} still has conflict markers; resolve them before marking it resolved."
-                )));
-            }
+            // Manual "mark resolved" stages whatever is on disk, like GitKraken,
+            // so conflicts are never blocked by leftover markers.
             run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
             Ok(format!("Marked {t} as resolved"))
         }
@@ -2514,23 +2549,12 @@ async fn route_action(
                 return Err(GitError::unknown("No files specified.".to_string()));
             }
             let mut marked = 0usize;
-            let mut skipped = 0usize;
             for path in &paths {
                 let safe = crate::diff::assert_path_inside_repo(&cwd.to_string_lossy(), path)?;
-                if file_has_conflict_markers(cwd, &safe).await? {
-                    skipped += 1;
-                    continue;
-                }
                 run(vec![s_arg("add"), s_arg("--"), s_arg(&safe)]).await?;
                 marked += 1;
             }
-            if skipped > 0 {
-                Ok(format!(
-                    "Marked {marked} resolved; {skipped} still have conflict markers"
-                ))
-            } else {
-                Ok(format!("Marked {marked} resolved"))
-            }
+            Ok(format!("Marked {marked} resolved"))
         }
 
         "commit" => {
@@ -4041,13 +4065,10 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn mark_all_resolved_skips_files_with_conflict_markers() {
+    async fn mark_resolved_stages_files_even_with_conflict_markers() {
         let h = Harness::new().await;
-        std::fs::write(
-            h.cwd.join("a.txt"),
-            "one\n<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> side\n",
-        )
-        .unwrap();
+        let markers = "one\n<<<<<<< HEAD\nmine\n=======\ntheirs\n>>>>>>> side\n";
+        std::fs::write(h.cwd.join("a.txt"), markers).unwrap();
         std::fs::write(h.cwd.join("b.txt"), "clean\n").unwrap();
 
         let env = h
@@ -4058,29 +4079,176 @@ mod tests {
             )
             .await;
         assert!(env.ok, "{}", env.message);
-        assert!(
-            env.message.contains("still have conflict markers"),
-            "{}",
-            env.message
-        );
+        assert!(env.message.contains("Marked 2 resolved"), "{}", env.message);
 
         let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
-        assert!(status.contains(" M a.txt"), "{status}");
+        assert!(status.contains("M  a.txt"), "{status}");
         assert!(status.contains("A  b.txt"), "{status}");
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            markers
+        );
 
+        std::fs::write(h.cwd.join("c.txt"), markers).unwrap();
         let env = h
-            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
-            .await;
-        assert!(!env.ok, "{}", env.message);
-        assert!(env.message.contains("conflict markers"), "{}", env.message);
-
-        std::fs::write(h.cwd.join("a.txt"), "resolved\n").unwrap();
-        let env = h
-            .exec("mark-conflict-resolved", Some("a.txt"), &null_meta())
+            .exec("mark-conflict-resolved", Some("c.txt"), &null_meta())
             .await;
         assert!(env.ok, "{}", env.message);
         let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("A  c.txt"), "{status}");
+    }
+
+    #[tokio::test]
+    async fn mark_conflict_restores_unmerged_state_and_markers() {
+        let h = conflicted_harness().await;
+        let env = h
+            .exec(
+                "save-conflict-resolution",
+                Some("a.txt"),
+                &serde_json::json!({ "content": "resolved\n" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (_, unmerged) = probe(&h.cwd, &["ls-files", "--unmerged"]).await;
+        assert!(unmerged.trim().is_empty(), "{unmerged}");
+
+        let env = h.exec("mark-conflict", Some("a.txt"), &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (_, unmerged) = probe(&h.cwd, &["ls-files", "--unmerged"]).await;
+        assert!(!unmerged.trim().is_empty(), "{unmerged}");
+        let content = std::fs::read_to_string(h.cwd.join("a.txt")).unwrap();
+        assert!(content.contains("<<<<<<<"), "{content}");
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
+        assert!(status.contains("UU a.txt"), "{status}");
+
+        let unknown = h
+            .exec("mark-conflict", Some("missing.txt"), &null_meta())
+            .await;
+        assert!(!unknown.ok, "{}", unknown.message);
+    }
+
+    async fn git_ok(cwd: &Path, args: &[&str]) {
+        let argv: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+        run_git(cwd, argv, RunOptions::default(), None, None)
+            .await
+            .unwrap_or_else(|e| panic!("git {:?} failed: {}", args, e.message));
+    }
+
+    async fn conflicted_harness() -> Harness {
+        let h = Harness::new().await;
+        git_ok(&h.cwd, &["checkout", "-b", "side"]).await;
+        std::fs::write(h.cwd.join("a.txt"), "theirs\n").unwrap();
+        git_ok(&h.cwd, &["commit", "-am", "side"]).await;
+        git_ok(&h.cwd, &["checkout", "main"]).await;
+        std::fs::write(h.cwd.join("a.txt"), "ours\n").unwrap();
+        git_ok(&h.cwd, &["commit", "-am", "main"]).await;
+        let env = h
+            .exec(
+                "merge",
+                Some("side"),
+                &serde_json::json!({ "skipConfirm": true }),
+            )
+            .await;
+        assert!(!env.ok, "merge should conflict: {}", env.message);
+        h
+    }
+
+    #[tokio::test]
+    async fn save_conflict_resolution_writes_and_stages_the_file() {
+        let h = conflicted_harness().await;
+        let conflict = crate::diff::fetch_conflict(&h.cwd, "a.txt").await.unwrap();
+        assert_eq!(conflict.blocks.len(), 1);
+        assert!(conflict.ours_commit.is_some());
+        assert!(conflict.theirs_commit.is_some());
+        assert_ne!(conflict.ours_commit, conflict.theirs_commit);
+        assert!(conflict.worktree.as_deref().unwrap().contains("<<<<<<<"));
+
+        let env = h
+            .exec(
+                "save-conflict-resolution",
+                Some("a.txt"),
+                &serde_json::json!({ "content": "resolved\nboth\n" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "resolved\nboth\n"
+        );
+        let (_, unmerged) = probe(&h.cwd, &["ls-files", "--unmerged"]).await;
+        assert!(unmerged.trim().is_empty(), "{unmerged}");
+        let (_, status) = probe(&h.cwd, &["status", "--porcelain"]).await;
         assert!(status.contains("M  a.txt"), "{status}");
+
+        let again = h
+            .exec(
+                "save-conflict-resolution",
+                Some("a.txt"),
+                &serde_json::json!({ "content": "overwrite\n" }),
+            )
+            .await;
+        assert!(!again.ok, "{}", again.message);
+        assert!(
+            again.message.contains("no longer conflicted"),
+            "{}",
+            again.message
+        );
+    }
+
+    #[tokio::test]
+    async fn save_conflict_resolution_rejects_markers_and_crlf_is_preserved() {
+        let h = conflicted_harness().await;
+        let original = std::fs::read_to_string(h.cwd.join("a.txt")).unwrap();
+        let rejected = h
+            .exec(
+                "save-conflict-resolution",
+                Some("a.txt"),
+                &serde_json::json!({ "content": original }),
+            )
+            .await;
+        assert!(!rejected.ok, "{}", rejected.message);
+        assert!(
+            rejected.message.contains("conflict markers"),
+            "{}",
+            rejected.message
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            original
+        );
+
+        let crlf = original.replace('\n', "\r\n");
+        std::fs::write(h.cwd.join("a.txt"), crlf).unwrap();
+        let env = h
+            .exec(
+                "save-conflict-resolution",
+                Some("a.txt"),
+                &serde_json::json!({ "content": "resolved\nnext\n" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "resolved\r\nnext\r\n"
+        );
+    }
+
+    #[tokio::test]
+    async fn save_conflict_resolution_rejects_unrelated_paths() {
+        let h = conflicted_harness().await;
+        std::fs::write(h.cwd.join("untracked.txt"), "keep\n").unwrap();
+        let env = h
+            .exec(
+                "save-conflict-resolution",
+                Some("untracked.txt"),
+                &serde_json::json!({ "content": "clobbered\n" }),
+            )
+            .await;
+        assert!(!env.ok, "{}", env.message);
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("untracked.txt")).unwrap(),
+            "keep\n"
+        );
     }
 
     #[tokio::test]

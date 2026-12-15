@@ -294,5 +294,9 @@
     "confirmDelete": "Löschen bestätigen",
     "deleteHint": "Entfernt die Einstellungen und geöffneten Tabs dieses Profils.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Das konfigurierte Merge-Tool wurde nicht gefunden",
+    "viewSettings": "Merge-Tool-Einstellungen anzeigen"
   }
 }

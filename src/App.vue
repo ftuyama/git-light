@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { Splitpanes, Pane, type SplitpanesResizePayload, type SplitpanesResizedPayload } from 'splitpanes'
 import { TooltipProvider } from 'reka-ui'
 import { storeToRefs } from 'pinia'
@@ -9,6 +9,9 @@ import BranchSidebar from '@/features/branch-sidebar/BranchSidebar.vue'
 import BranchIntegrateMenu from '@/features/branch-sidebar/BranchIntegrateMenu.vue'
 import CommitGraph from '@/features/commit-graph/CommitGraph.vue'
 import WorkingTreePanel from '@/features/working-tree/WorkingTreePanel.vue'
+
+const loadConflictWorkspace = () => import('@/features/conflicts/ConflictWorkspace.vue')
+const ConflictWorkspace = defineAsyncComponent(loadConflictWorkspace)
 import StatusBar from '@/features/status-bar/StatusBar.vue'
 import SidebarRail from '@/features/layout/SidebarRail.vue'
 import ToastViewport from '@/features/layout/ToastViewport.vue'
@@ -47,6 +50,8 @@ import {
 import { useKeyboardShortcuts, type ShortcutHandler } from '@/composables/useKeyboardShortcuts'
 import { COMMAND_META, type CommandId } from '@/lib/keybindings'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { warmHighlighter, warmHighlighterLanguage } from '@/lib/diff/highlight'
+import { guessLanguage } from '@shared/diff/guessLanguage'
 import { useDelayedFlag } from '@/composables/useDelayedFlag'
 import { sortFilesForDisplay } from '@/features/working-tree/fileStatus'
 import { fileNavTargetIndex, selectedFileIndex } from '@/features/working-tree/fileNavigation'
@@ -81,11 +86,72 @@ const centerSize = computed(
     (rightPaneVisible.value ? rightSize.value : 0),
 )
 
+const showConflictWorkspace = computed(
+  () => diffStore.selectedFileIsConflicted && diffStore.panelMode !== 'blame',
+)
+
+// Conflicts are known from the snapshot before any file is clicked: fetch the
+// workspace chunk, compile the grammars that file needs and warm the first
+// conflict payload while the user picks a file.
+let conflictWorkspaceReady: Promise<void> | null = null
+const warmedConflictPaths = new Set<string>()
+const warmedHighlightLanguages = new Set<string>()
+
+function warmConflictSurfaces(paths: string[]): void {
+  if (!paths.length) return
+  void import('@/features/conflicts/language')
+    .then(({ preloadConflictLanguages }) => preloadConflictLanguages(paths))
+    .catch(() => {})
+  void diffStore.prefetchConflict(paths[0])
+}
+
+function warmConflictWorkspace(paths: string[]): void {
+  const newPaths = paths.filter((path) => !warmedConflictPaths.has(path))
+  if (!newPaths.length && conflictWorkspaceReady) return
+  for (const path of newPaths) warmedConflictPaths.add(path)
+  const newLanguages = [...new Set(newPaths.map(guessLanguage))].filter(
+    (language) => !warmedHighlightLanguages.has(language),
+  )
+  for (const language of newLanguages) warmedHighlightLanguages.add(language)
+
+  if (!conflictWorkspaceReady) {
+    const loading = loadConflictWorkspace().then(() => {
+      window.setTimeout(() => {
+        warmHighlighter()
+        for (const language of newLanguages) warmHighlighterLanguage(language)
+        warmConflictSurfaces(newPaths)
+      }, 0)
+    })
+    conflictWorkspaceReady = loading
+    void loading.catch(() => {
+      if (conflictWorkspaceReady === loading) conflictWorkspaceReady = null
+      warmedConflictPaths.clear()
+      warmedHighlightLanguages.clear()
+    })
+    return
+  }
+
+  void conflictWorkspaceReady.then(
+    () => {
+      window.setTimeout(() => {
+        for (const language of newLanguages) warmHighlighterLanguage(language)
+        warmConflictSurfaces(newPaths)
+      }, 0)
+    },
+    () => {},
+  )
+}
+
+watch(
+  () => repo.conflictedFiles.map((file) => file.path).join('\u0000'),
+  (joined) => {
+    if (joined) warmConflictWorkspace(joined.split('\u0000'))
+  },
+  { immediate: true },
+)
+
 const showBlameOverlay = computed(
-  () =>
-    diffStore.panelMode === 'blame' &&
-    Boolean(diffStore.selectedFilePath) &&
-    !diffStore.selectedFileIsConflicted,
+  () => diffStore.panelMode === 'blame' && Boolean(diffStore.selectedFilePath),
 )
 
 /**
@@ -271,7 +337,8 @@ useKeyboardShortcuts(dynamicShortcuts)
         <Toolbar />
         <PromptHost />
 
-        <div class="relative flex min-h-0 flex-1">
+        <ConflictWorkspace v-if="showConflictWorkspace" />
+        <div v-show="!showConflictWorkspace" class="relative flex min-h-0 flex-1">
           <SidebarRail v-if="leftCollapsed" side="left" @expand="ui.toggleLeft()" />
 
           <Splitpanes

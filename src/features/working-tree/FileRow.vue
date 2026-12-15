@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Archive, ArchiveRestore, Copy, ExternalLink, EyeOff, FileCode, FileDiff, FileX, FolderOpen, GitMerge, History, Minus, Plus, RotateCcw, Trash2, UserRound } from '@lucide/vue'
-import { save } from '@tauri-apps/plugin-dialog'
+import { Archive, ArchiveRestore, ExternalLink, FileCheck, FileX, GitMerge, Minus, Plus, RotateCcw } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import type { MenuItem } from '@/components/ui/menu'
 import { cn } from '@/lib/utils'
 import type { FileListView } from '@/lib/preferences'
 import { STATUS_META } from './fileStatus'
 import FileTypeIcon from './FileTypeIcon.vue'
+import { useFileMenu } from './useFileMenu'
 import type { WorkingTreeFile } from '@/types/git'
 import { useRepositoryStore } from '@/stores/repository'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import { useSelectionStore } from '@/stores/selection'
-import { useToastStore } from '@/stores/toast'
 
 const props = withDefaults(
   defineProps<{
@@ -28,8 +27,8 @@ const props = withDefaults(
 const repo = useRepositoryStore()
 const diffStore = useRepoDiffStore()
 const selection = useSelectionStore()
-const toast = useToastStore()
 const { t } = useI18n()
+const actions = useFileMenu(() => props.file)
 
 const meta = computed(() => STATUS_META[props.file.status])
 /** Row that owns the open diff (also drives scroll-into-view in the lists). */
@@ -56,28 +55,34 @@ const diffStatsTitle = computed(
   () => `+${props.file.additions} −${props.file.deletions}`,
 )
 
+const conflictCurrentLabel = computed(() => {
+  const conflict = diffStore.conflict
+  if (conflict?.path === props.file.path) {
+    const raw = conflict.blocks[0]?.oursLabel
+    if (raw && raw !== 'HEAD' && raw !== 'HEAD^{}') return raw
+  }
+  return repo.currentBranch?.name ?? repo.repository?.currentBranch ?? 'HEAD'
+})
+
+const conflictIncomingLabel = computed(() => {
+  const conflict = diffStore.conflict
+  if (conflict?.path === props.file.path) {
+    const raw = conflict.blocks[0]?.theirsLabel
+    if (raw) return raw
+  }
+  return repo.repository?.state?.operationSource ?? t('conflicts.merge.incoming')
+})
+
 const menu = computed<MenuItem[]>(() => {
-  const historyItem: MenuItem = {
-    label: t('workingTree.fileMenu.viewHistory'),
-    icon: History,
-    onSelect: () => void diffStore.openFileHistory(props.file.path),
-  }
-  const blameItem: MenuItem = {
-    label: t('workingTree.fileMenu.fileBlame'),
-    icon: UserRound,
-    onSelect: () => diffStore.openFileBlame(props.file.path, { staged: props.file.staged }),
-  }
-  const openFileItem: MenuItem = {
-    label: t('workingTree.fileMenu.openFile'),
-    icon: FileCode,
-    onSelect: openFile,
-  }
+  const historyItem = actions.historyItem.value
+  const blameItem = actions.blameItem.value
+  const openFileItem = actions.openFileItem.value
 
   if (props.readonly) {
     const items: MenuItem[] = [
       openFileItem,
-      { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
-      { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
+      actions.revealItem.value,
+      actions.copyPathItem.value,
       { label: t('workingTree.fileMenu.viewDiff'), icon: ExternalLink, onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }) },
       historyItem,
       blameItem,
@@ -108,28 +113,39 @@ const menu = computed<MenuItem[]>(() => {
   if (props.file.status === 'conflicted') {
     return [
       {
-        label: t('workingTree.fileMenu.useOurs'),
+        label: t('workingTree.fileMenu.openInMergeTool'),
+        icon: GitMerge,
+        onSelect: () => void repo.runAction({ kind: 'open-merge-tool', target: props.file.path }),
+      },
+      {
+        label: t('workingTree.fileMenu.useOurs', { branch: conflictCurrentLabel.value }),
         icon: GitMerge,
         onSelect: () => void repo.resolveConflictOurs(props.file.path),
       },
       {
-        label: t('workingTree.fileMenu.useTheirs'),
+        label: t('workingTree.fileMenu.useTheirs', { branch: conflictIncomingLabel.value }),
         icon: GitMerge,
         onSelect: () => void repo.resolveConflictTheirs(props.file.path),
       },
       {
         label: t('workingTree.fileMenu.markResolved'),
+        icon: FileCheck,
         onSelect: () => void repo.markConflictResolved(props.file.path),
       },
       { separator: true },
-      openFileItem,
-      { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
-      { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
-      {
-        label: t('workingTree.fileMenu.resolveConflict'),
-        icon: ExternalLink,
-        onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }),
-      },
+      actions.ignoreItem.value,
+      historyItem,
+      blameItem,
+      { separator: true },
+      actions.openInExternalEditorItem.value,
+      actions.openInDefaultProgramItem.value,
+      actions.revealItem.value,
+      actions.copyPathItem.value,
+      { separator: true },
+      actions.createPatchItem.value,
+      actions.editFileItem.value,
+      { separator: true },
+      actions.deleteFileItem.value,
     ]
   }
   const batch = batchActions.value
@@ -166,8 +182,8 @@ const menu = computed<MenuItem[]>(() => {
     }
     items.push({ separator: true })
     items.push(
-      { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
-      { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
+      actions.revealItem.value,
+      actions.copyPathItem.value,
       {
         label: t('workingTree.fileMenu.viewDiff'),
         icon: ExternalLink,
@@ -177,31 +193,6 @@ const menu = computed<MenuItem[]>(() => {
     )
     return items
   }
-  const ignoreItems: MenuItem[] = [
-    {
-      label: t('workingTree.fileMenu.ignoreFile', { name: props.file.fileName }),
-      onSelect: () => ignorePath('file'),
-    },
-  ]
-  if (props.file.status !== 'untracked') {
-    ignoreItems.push({
-      label: t('workingTree.fileMenu.ignoreAndStopTracking'),
-      onSelect: () => ignorePath('file', true),
-    })
-  }
-  if (props.file.directory) {
-    ignoreItems.push({
-      label: t('workingTree.fileMenu.ignoreFolder', { folder: props.file.directory }),
-      onSelect: () => ignorePath('folder'),
-    })
-  }
-  if (extension.value) {
-    ignoreItems.push({
-      label: t('workingTree.fileMenu.ignoreExtension', { extension: `.${extension.value}` }),
-      onSelect: () => ignorePath('extension'),
-    })
-  }
-
   return [
     {
       label: t(props.file.staged ? 'workingTree.fileMenu.unstage' : 'workingTree.fileMenu.stage'),
@@ -215,11 +206,7 @@ const menu = computed<MenuItem[]>(() => {
       onSelect: () => void repo.runAction({ kind: 'discard-file', target: props.file.path }),
     },
     { separator: true },
-    {
-      label: t('workingTree.fileMenu.ignore'),
-      icon: EyeOff,
-      children: ignoreItems,
-    },
+    actions.ignoreItem.value,
     {
       label: t('workingTree.fileMenu.stashFile'),
       icon: Archive,
@@ -230,32 +217,24 @@ const menu = computed<MenuItem[]>(() => {
     blameItem,
     { separator: true },
     openFileItem,
-    { label: t('workingTree.fileMenu.revealInFinder'), icon: FolderOpen, onSelect: reveal },
-    { label: t('workingTree.fileMenu.copyPath'), icon: Copy, onSelect: copyPath },
+    actions.revealItem.value,
+    actions.copyPathItem.value,
     {
       label: t('workingTree.fileMenu.viewDiff'),
       icon: ExternalLink,
       onSelect: () => diffStore.selectFile(props.file.path, { staged: props.file.staged }),
     },
     { separator: true },
-    {
-      label: t('workingTree.fileMenu.createPatch'),
-      icon: FileDiff,
-      onSelect: createPatch,
-    },
-    {
-      label: t('workingTree.fileMenu.deleteFile'),
-      icon: Trash2,
-      danger: true,
-      onSelect: deleteFile,
-    },
+    actions.createPatchItem.value,
+    actions.deleteFileItem.value,
   ]
 })
 
-const extension = computed(() => {
-  const dot = props.file.fileName.lastIndexOf('.')
-  return dot > 0 ? props.file.fileName.slice(dot + 1) : ''
-})
+/** Warm the conflict payload while the pointer travels to the row. */
+function onRowPointerEnter(): void {
+  if (props.readonly || props.file.status !== 'conflicted') return
+  void diffStore.prefetchConflict(props.file.path)
+}
 
 /** Focus the row so arrow keys can walk the list without leaving it. */
 function onRowClick(event: MouseEvent): void {
@@ -274,53 +253,14 @@ function onRowClick(event: MouseEvent): void {
 /** Right-clicking outside the current selection selects the row before its menu opens. */
 function onRowContextMenu(): void {
   if (props.readonly || isSelected.value) return
+  // Selecting a conflicted row replaces the layout with the conflict workspace,
+  // which would unmount this menu before the user can pick an action.
+  if (props.file.status === 'conflicted') return
   diffStore.selectFile(props.file.path, { staged: props.file.staged })
-}
-
-function reveal(): void {
-  if (!repo.repository) return
-  void repo.runAction({
-    kind: 'reveal-in-finder',
-    target: `${repo.repository.path}/${props.file.path}`,
-  })
-}
-
-function copyPath(): void {
-  void navigator.clipboard?.writeText(props.file.path)
-  toast.push(t('workingTree.fileMenu.pathCopied'), 'info')
-}
-
-function openFile(): void {
-  void repo.runAction({ kind: 'open-file', target: props.file.path })
-}
-
-function ignorePath(scope: 'file' | 'folder' | 'extension', stopTracking = false): void {
-  void repo.runAction({
-    kind: 'ignore-file',
-    target: props.file.path,
-    meta: { scope, ...(stopTracking ? { stopTracking: true } : {}) },
-  })
 }
 
 function stashFile(): void {
   void repo.runAction({ kind: 'stash-file', target: props.file.path })
-}
-
-async function createPatch(): Promise<void> {
-  const destination = await save({
-    defaultPath: `${props.file.fileName}.patch`,
-    filters: [{ name: 'Patch', extensions: ['patch'] }],
-  })
-  if (!destination) return
-  await repo.runAction({
-    kind: 'create-patch',
-    target: props.file.path,
-    meta: { savePath: destination },
-  })
-}
-
-function deleteFile(): void {
-  void repo.runAction({ kind: 'delete-file', target: props.file.path })
 }
 </script>
 
@@ -332,6 +272,7 @@ function deleteFile(): void {
       tabindex="-1"
       :data-file-row-id="file.id"
       :data-file-selected="selected ? 'true' : undefined"
+      @pointerenter="onRowPointerEnter"
       @click="onRowClick"
       @contextmenu="onRowContextMenu"
     >
@@ -343,7 +284,7 @@ function deleteFile(): void {
         <component
           v-if="meta.icon"
           :is="meta.icon"
-          :size="10"
+          :size="meta.iconSize ?? 10"
           :stroke-width="2.5"
         />
         <template v-else>{{ meta.letter }}</template>

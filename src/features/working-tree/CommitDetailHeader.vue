@@ -96,7 +96,7 @@ function shortParent(sha: string): string {
           <component
             :is="STATUS_META[group.status].icon"
             v-if="STATUS_META[group.status].icon"
-            :size="11"
+            :size="STATUS_META[group.status].iconSize ?? 11"
             :style="{ color: STATUS_META[group.status].color }"
           />
           <span v-else class="font-mono" :style="{ color: STATUS_META[group.status].color }">

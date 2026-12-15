@@ -74,9 +74,10 @@
     "pathCopied": "Pad naar klembord gekopieerd",
     "viewDiff": "Diff bekijken",
     "restoreVersion": "Bestand uit deze versie herstellen",
-    "useOurs": "Huidige nemen",
-    "useTheirs": "Inkomende nemen",
+    "useOurs": "Huidige nemen ({branch})",
+    "useTheirs": "Inkomende nemen ({branch})",
     "markResolved": "Als opgelost markeren",
+    "markConflicted": "Als conflict markeren",
     "resolveConflict": "Conflict oplossen",
     "stage": "Wijzigingen stagen",
     "unstage": "Wijzigingen unstagen",
@@ -93,7 +94,12 @@
     "stageFile": "Bestand stagen",
     "unstageFile": "Bestand unstagen",
     "applyStashedFile": "Bestand uit stash toepassen",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking"
+    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "openInMergeTool": "Openen in extern samenvoegprogramma",
+    "openInDiffTool": "Openen in externe diff-tool",
+    "openInExternalEditor": "Openen in externe editor",
+    "openInDefaultProgram": "Bestand openen in standaardprogramma",
+    "editFile": "Bestand bewerken"
   },
   "view": {
     "aria": "Weergave bestandslijst",

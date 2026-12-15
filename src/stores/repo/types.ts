@@ -43,6 +43,8 @@ export interface RepositoryState {
   stashes: Stash[]
   worktrees: Worktree[]
   workingTree: WorkingTreeFile[]
+  /** Conflict files resolved during the current in-progress operation. */
+  resolvedConflictPaths: string[]
   layout: GraphLayout
   operation: string | null
   operationPhase: string | null

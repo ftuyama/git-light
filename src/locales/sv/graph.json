@@ -144,11 +144,11 @@
     "years5": "för 5 år sedan"
   },
   "conflictBanner": {
-    "merge": "En filkonflikt upptäcktes vid försök att slå samman i {target}",
-    "rebase": "En filkonflikt upptäcktes vid rebase",
-    "cherryPick": "En filkonflikt upptäcktes vid försök att cherry-picka ovanpå {target}",
-    "revert": "En filkonflikt upptäcktes vid försök att återställa ändringar på {target}",
-    "pending": "Olösta konflikter i {target}"
+    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
+    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
+    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
+    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
+    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
   },
   "viewMenu": {
     "title": "Visningsalternativ",

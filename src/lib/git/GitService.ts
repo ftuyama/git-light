@@ -101,6 +101,9 @@ export interface GitService {
   getRebaseCommits(request: RebaseCommitsRequest): Promise<RebaseCommitsResult>
   openTerminal(path?: string): Promise<boolean>
   openPath(path: string): Promise<void>
+  openInEditor(repoRoot: string, path: string): Promise<void>
+  openInMergeTool(repoRoot: string, path: string, tool?: string): Promise<boolean>
+  openInDiffTool(repoRoot: string, path: string, staged: boolean, tool?: string): Promise<void>
   revealPath(path: string): Promise<void>
   cancelActiveOperation(): Promise<void>
   readonly commitPage: CommitPageInfo

@@ -1,4 +1,6 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::process::Stdio;
+use tokio::io::AsyncWriteExt;
 
 use crate::git::{
     commit_parents, BlameResult, ConflictBlock, ConflictResult, ConflictVersions, DiffHunk,
@@ -439,42 +441,6 @@ pub fn parse_file_history(stdout: &str) -> Vec<FileHistoryEntry> {
 pub struct ConflictParse {
     pub blocks: Vec<ConflictBlock>,
     pub has_markers: bool,
-}
-
-/// Replace one conflict block with the chosen side (mirrors
-/// `applyConflictResolution` in `conflictParser.ts`).
-pub fn apply_conflict_resolution(
-    content: &str,
-    block_index: usize,
-    side: &str,
-) -> Result<String, GitError> {
-    use crate::git::GitError;
-    let parsed = parse_conflict_markers(content);
-    let block = parsed
-        .blocks
-        .get(block_index)
-        .ok_or_else(|| GitError::unknown(format!("Conflict block {block_index} not found")))?;
-    let replacement = if side == "theirs" {
-        &block.theirs
-    } else {
-        &block.ours
-    };
-    let lines: Vec<&str> = content.split('\n').collect();
-    let crlf = content.contains("\r\n");
-    let mut out: Vec<&str> = Vec::new();
-    out.extend_from_slice(&lines[..block.start_line as usize - 1]);
-    // `parse_conflict_markers` strips `\r`; put it back so a CRLF file stays CRLF.
-    let restored: Vec<String> = if crlf {
-        replacement
-            .split('\n')
-            .map(|line| format!("{line}\r"))
-            .collect()
-    } else {
-        replacement.split('\n').map(str::to_string).collect()
-    };
-    out.extend(restored.iter().map(String::as_str));
-    out.extend_from_slice(&lines[block.end_line as usize..]);
-    Ok(out.join("\n"))
 }
 
 /// Parses merge-conflict markers incl. `|||||||` base (mirrors `conflictParser`).
@@ -974,6 +940,9 @@ fn empty_conflict(path: &str, binary: bool) -> ConflictResult {
             ours: None,
             theirs: None,
         },
+        ours_commit: None,
+        theirs_commit: None,
+        worktree: None,
     }
 }
 
@@ -984,6 +953,85 @@ async fn read_stage_version(cwd: &Path, stage: u8, path: &str) -> Option<String>
         Ok((true, stdout, _)) if !stdout.is_empty() => Some(stdout),
         _ => None,
     }
+}
+
+struct BatchObject {
+    oid: String,
+    content: Vec<u8>,
+}
+
+/// One `git cat-file --batch` call feeds every request through the same stdin
+/// pipe and returns one entry per spec (None when the object is missing).
+fn parse_cat_file_batch(output: &[u8], count: usize) -> Option<Vec<Option<BatchObject>>> {
+    let mut entries = Vec::with_capacity(count);
+    let mut cursor = 0usize;
+    for _ in 0..count {
+        let line_end = output[cursor..].iter().position(|b| *b == b'\n')? + cursor;
+        let header = std::str::from_utf8(&output[cursor..line_end]).ok()?;
+        if header.ends_with(" missing") || header.ends_with(" ambiguous") {
+            cursor = line_end + 1;
+            entries.push(None);
+            continue;
+        }
+        let mut parts = header.split(' ');
+        let oid = parts.next()?.to_string();
+        let _kind = parts.next()?;
+        let size: usize = parts.next()?.parse().ok()?;
+        let start = line_end + 1;
+        let end = start.checked_add(size)?;
+        if end > output.len() {
+            return None;
+        }
+        cursor = (end + 1).min(output.len());
+        entries.push(Some(BatchObject {
+            oid,
+            content: output[start..end].to_vec(),
+        }));
+    }
+    Some(entries)
+}
+
+/// Reads the three index stages plus HEAD from a single git process instead
+/// of spawning `git show` once per stage.
+async fn read_conflict_objects(cwd: &Path, path: &str) -> Option<Vec<Option<BatchObject>>> {
+    let specs = [
+        format!(":1:{path}"),
+        format!(":2:{path}"),
+        format!(":3:{path}"),
+        "HEAD".to_string(),
+    ];
+    let mut cmd = tokio::process::Command::new("git");
+    cmd.args([
+        "-c",
+        "core.quotepath=false",
+        "-c",
+        "color.ui=false",
+        "cat-file",
+        "--batch",
+    ])
+    .current_dir(cwd)
+    .stdin(Stdio::piped())
+    .stdout(Stdio::piped())
+    .stderr(Stdio::null());
+    crate::git::child_env(&mut cmd);
+    let mut child = cmd.spawn().ok()?;
+    let mut stdin = child.stdin.take()?;
+    let input = specs.join("\n") + "\n";
+    if stdin.write_all(input.as_bytes()).await.is_err() {
+        let _ = child.wait().await;
+        return None;
+    }
+    drop(stdin);
+    let output = child.wait_with_output().await.ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    parse_cat_file_batch(&output.stdout, specs.len())
+}
+
+fn batch_text(entry: Option<BatchObject>) -> Option<String> {
+    let text = String::from_utf8_lossy(&entry?.content).into_owned();
+    (!text.is_empty()).then_some(text)
 }
 
 pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, GitError> {
@@ -1002,18 +1050,89 @@ pub async fn fetch_conflict(cwd: &Path, path: &str) -> Result<ConflictResult, Gi
         return Ok(empty_conflict(&safe_path, true));
     }
     let parsed = parse_conflict_markers(&content);
-    let (base, ours, theirs) = tokio::join!(
-        read_stage_version(cwd, 1, &safe_path),
-        read_stage_version(cwd, 2, &safe_path),
-        read_stage_version(cwd, 3, &safe_path),
-    );
+    let theirs_commit = resolve_incoming_commit(cwd).await;
+    let (base, ours, theirs, ours_commit) = if safe_path.contains(['\n', '\r']) {
+        tokio::join!(
+            read_stage_version(cwd, 1, &safe_path),
+            read_stage_version(cwd, 2, &safe_path),
+            read_stage_version(cwd, 3, &safe_path),
+            resolve_commit(cwd, &["HEAD"]),
+        )
+    } else if let Some(mut objects) = read_conflict_objects(cwd, &safe_path).await {
+        let base = batch_text(objects.get_mut(0).and_then(Option::take));
+        let ours = batch_text(objects.get_mut(1).and_then(Option::take));
+        let theirs = batch_text(objects.get_mut(2).and_then(Option::take));
+        let head = objects
+            .get_mut(3)
+            .and_then(Option::take)
+            .map(|object| object.oid);
+        (base, ours, theirs, head)
+    } else {
+        tokio::join!(
+            read_stage_version(cwd, 1, &safe_path),
+            read_stage_version(cwd, 2, &safe_path),
+            read_stage_version(cwd, 3, &safe_path),
+            resolve_commit(cwd, &["HEAD"]),
+        )
+    };
     Ok(ConflictResult {
         path: safe_path,
         binary: false,
         has_markers: parsed.has_markers,
         blocks: parsed.blocks,
         versions: ConflictVersions { base, ours, theirs },
+        ours_commit,
+        theirs_commit,
+        worktree: Some(content),
     })
+}
+
+async fn resolve_commit(cwd: &Path, refs: &[&str]) -> Option<String> {
+    use crate::git::git_text;
+    for name in refs {
+        let Ok((true, stdout, _)) =
+            git_text(cwd, &["rev-parse", "--verify", "--quiet", name]).await
+        else {
+            continue;
+        };
+        let sha = stdout.trim();
+        if !sha.is_empty() {
+            return Some(sha.to_string());
+        }
+    }
+    None
+}
+
+/// Git writes the in-progress operation's incoming commit as a plain SHA file
+/// in the git dir; reading it directly avoids one git spawn per missing ref.
+fn read_git_head_file(cwd: &Path, name: &str) -> Option<String> {
+    let dotgit = cwd.join(".git");
+    let git_dir = if dotgit.is_dir() {
+        dotgit
+    } else {
+        let line = std::fs::read_to_string(&dotgit).ok()?;
+        let raw = line.strip_prefix("gitdir:")?.trim();
+        let dir = PathBuf::from(raw);
+        if dir.is_absolute() {
+            dir
+        } else {
+            cwd.join(dir)
+        }
+    };
+    let value = std::fs::read_to_string(git_dir.join(name)).ok()?;
+    let sha = value.trim();
+    (!sha.is_empty()).then(|| sha.to_string())
+}
+
+async fn resolve_incoming_commit(cwd: &Path) -> Option<String> {
+    [
+        "MERGE_HEAD",
+        "REBASE_HEAD",
+        "CHERRY_PICK_HEAD",
+        "REVERT_HEAD",
+    ]
+    .into_iter()
+    .find_map(|name| read_git_head_file(cwd, name))
 }
 
 /// The extra parent `git stash push --include-untracked` uses to store
@@ -1777,5 +1896,48 @@ mod tests {
             .expect("must not throw");
         assert!(!result.has_markers);
         assert!(result.blocks.is_empty());
+    }
+
+    #[tokio::test]
+    async fn fetch_conflict_reads_all_stages_and_head() {
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path();
+        run_git_in(cwd, &["init", "-q"]);
+        run_git_in(cwd, &["config", "user.name", "t"]);
+        run_git_in(cwd, &["config", "user.email", "t@example.com"]);
+        std::fs::write(cwd.join("a.txt"), "base\n").unwrap();
+        run_git_in(cwd, &["add", "-A"]);
+        run_git_in(cwd, &["commit", "-q", "-m", "base"]);
+        run_git_in(cwd, &["checkout", "-q", "-b", "feature"]);
+        std::fs::write(cwd.join("a.txt"), "theirs\n").unwrap();
+        run_git_in(cwd, &["commit", "-q", "-am", "theirs"]);
+        run_git_in(cwd, &["checkout", "-q", "-"]);
+        std::fs::write(cwd.join("a.txt"), "ours\n").unwrap();
+        run_git_in(cwd, &["commit", "-q", "-am", "ours"]);
+        let merge = std::process::Command::new("git")
+            .args(["merge", "feature"])
+            .current_dir(cwd)
+            .output()
+            .expect("spawn git");
+        assert!(!merge.status.success());
+        std::fs::write(
+            cwd.join("a.txt"),
+            "<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> feature\n",
+        )
+        .unwrap();
+
+        let result = fetch_conflict(cwd, "a.txt").await.expect("conflict fetch");
+        assert_eq!(result.versions.base.as_deref(), Some("base\n"));
+        assert_eq!(result.versions.ours.as_deref(), Some("ours\n"));
+        assert_eq!(result.versions.theirs.as_deref(), Some("theirs\n"));
+        assert_eq!(result.blocks.len(), 1);
+        assert!(result
+            .ours_commit
+            .as_deref()
+            .is_some_and(|sha| sha.len() == 40));
+        assert!(result
+            .theirs_commit
+            .as_deref()
+            .is_some_and(|sha| sha.len() == 40));
     }
 }

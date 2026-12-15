@@ -294,5 +294,9 @@
     "confirmDelete": "Konfirmasi hapus",
     "deleteHint": "Menghapus pengaturan dan tab yang terbuka dari profil ini.",
     "defaultName": "Profil {n}"
+  },
+  "mergeTool": {
+    "notFound": "Alat merge yang dikonfigurasi tidak ditemukan",
+    "viewSettings": "Lihat Pengaturan Alat Merge"
   }
 }

@@ -294,5 +294,9 @@
     "confirmDelete": "Conferma eliminazione",
     "deleteHint": "Rimuove le impostazioni e le schede aperte di questo profilo.",
     "defaultName": "Profilo {n}"
+  },
+  "mergeTool": {
+    "notFound": "Lo strumento di merge configurato non è stato trovato",
+    "viewSettings": "Visualizza impostazioni strumento di merge"
   }
 }
