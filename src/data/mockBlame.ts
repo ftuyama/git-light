@@ -55,76 +55,68 @@ type MockCommitKey = keyof typeof COMMITS
 const BLOCKS: Array<{ commit: MockCommitKey; lines: string[] }> = [
   {
     commit: 'client',
-    lines: [
-      "import { createHmac } from 'node:crypto'",
-      "import { request } from '../lib/http'",
-      "import { logger } from '../lib/logger'",
-      "import { PaymentError } from './errors'",
-      '',
-      'const MAX_ATTEMPTS = 4',
-      'const TIMEOUT_MS = 15_000',
-    ],
+    lines: `import { createHmac } from 'node:crypto'
+import { request } from '../lib/http'
+import { logger } from '../lib/logger'
+import { PaymentError } from './errors'
+
+const MAX_ATTEMPTS = 4
+const TIMEOUT_MS = 15_000`.split('\n'),
   },
   {
     commit: 'types',
-    lines: [
-      '',
-      'export interface PaymentIntent {',
-      '  amount: number',
-      '  currency: string',
-      '  customerId: string',
-      '  cardToken: string',
-      '}',
-      '',
-      'export interface PaymentReceipt {',
-      '  id: string',
-      "  status: 'authorized' | 'declined'",
-      '  authorizedAt: string',
-      '}',
-    ],
+    lines: `
+export interface PaymentIntent {
+  amount: number
+  currency: string
+  customerId: string
+  cardToken: string
+}
+
+export interface PaymentReceipt {
+  id: string
+  status: 'authorized' | 'declined'
+  authorizedAt: string
+}`.split('\n'),
   },
   {
     commit: 'retry',
-    lines: [
-      '',
-      'export async function authorizePayment(',
-      '  intent: PaymentIntent,',
-      '): Promise<PaymentReceipt> {',
-      '  const response = await request(',
-      "    '/v1/payments/authorize',",
-      '    {',
-      '      body: intent,',
-      '      timeout: TIMEOUT_MS,',
-      '      attempts: MAX_ATTEMPTS,',
-      '    },',
-      '  )',
-    ],
+    lines: `
+export async function authorizePayment(
+  intent: PaymentIntent,
+): Promise<PaymentReceipt> {
+  const response = await request(
+    '/v1/payments/authorize',
+    {
+      body: intent,
+      timeout: TIMEOUT_MS,
+      attempts: MAX_ATTEMPTS,
+    },
+  )`.split('\n'),
   },
   {
     commit: 'logging',
-    lines: [
-      '',
-      '  if (!response.ok) {',
-      "    logger.error('authorize failed', { status: response.status })",
-      '    throw new PaymentError(response.status, response.message)',
-      '  }',
-    ],
+    lines: `
+  if (!response.ok) {
+    logger.error('authorize failed', { status: response.status })
+    throw new PaymentError(response.status, response.message)
+  }`.split('\n'),
   },
   {
     commit: 'receipt',
-    lines: ['', '  return response.data', '}'],
+    lines: `
+  return response.data
+}`.split('\n'),
   },
   {
     commit: 'refund',
-    lines: [
-      '',
-      'export function refundPayment(id: string, amount: number) {',
-      '  return request(',
-      '    `/v1/payments/${id}/refund`,',
-      "    { method: 'POST', body: { amount } },",
-      '  )',
-      '}',
-    ],
+    lines: `
+export function refundPayment(id: string, amount: number) {
+  return request(
+    \`/v1/payments/\${id}/refund\`,
+    { method: 'POST', body: { amount } },
+  )
+}`.split('\n'),
   },
 ]
 
