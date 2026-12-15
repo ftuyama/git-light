@@ -1,0 +1,290 @@
+{
+  "brand": {
+    "logoAlt": "Git Light alkalmazásikon"
+  },
+  "nav": {
+    "screenshots": "Képernyőképek",
+    "compare": "Összehasonlítás",
+    "download": "Letöltés",
+    "faq": "GYIK",
+    "github": "GitHub",
+    "language": "Nyelv"
+  },
+  "hint": {
+    "message": "Ez az oldal {language} nyelven is elérhető.",
+    "view": "Megnyitás {language} nyelven",
+    "close": "Nyelvi javaslat elrejtése"
+  },
+  "seo": {
+    "title": "Git Light — ingyenes, nyílt forráskódú asztali Git-kliens commit-gráffal",
+    "description": "A Git Light ingyenes, nyílt forráskódú asztali Git-kliens macOS, Windows és Linux rendszerekre, commit-gráffal, ágak oldalsávjával, munkakönyvtárral, interaktív rebase-szel és valódi helyi Git-műveletekkel. Könnyűsúlyú alternatíva a GitKraken és a Sourcetree mellett.",
+    "keywords": "Git-kliens, asztali Git GUI, commit-gráf, Git-előzmények megjelenítője, Tauri Git-alkalmazás, nyílt forráskódú Git-kliens, macOS Git-kliens, GitKraken-alternatíva, Sourcetree-alternatíva, interaktív rebase, ágkezelő",
+    "ogTitle": "Git Light — ingyenes, nyílt forráskódú asztali Git-kliens",
+    "ogDescription": "Könnyebb módja a Git-előzmények megtekintésének. Commit-gráf, ágak oldalsávja, munkakönyvtár és valódi helyi Git-műveletek — Tauri 2, Vue 3, TypeScript és Rust használatával.",
+    "twitterDescription": "Commit-gráf, ágak oldalsávja, munkakönyvtár és valódi helyi Git-műveletek. Nyílt forráskódú és ingyenes.",
+    "imageAlt": "Git Light alkalmazás az AwesomeShop repóval, repólapokkal, commit-gráffal, ágak oldalsávjával és munkakönyvtárral",
+    "pageDescription": "Ingyenes asztali Git-kliens macOS, Windows és Linux rendszerekre, commit-gráffal, ágak oldalsávjával, munkakönyvtárral és valódi helyi Git-műveletekkel.",
+    "softwareDescription": "Asztali Git-kliens commit-gráffal, ágak oldalsávjával, munkakönyvtárral, interaktív rebase-szel és valódi helyi Git-műveletekkel a natív Git CLI-n keresztül.",
+    "featureList": [
+      "Commit-gráf virtualizált SVG-sávokkal",
+      "Klónozás URL-ről, új repók inicializálása és mappák felfedezése",
+      "Repólapok több repóhoz aliasokkal, bezárt lapok újranyitása és billentyűzetes navigáció",
+      "Profilok független beállításokkal és repólapokkal",
+      "Ágak oldalsávja csoportosított mappákkal, tömeges törléssel és merge/rebase fogd és vidd támogatással",
+      "Munkakönyvtár hunkonkénti előkészítéssel",
+      "Szöveges diffek és képi előnézetek nagyítással és lightboxszal",
+      "Git-kimeneti napló a végrehajtott parancsokkal",
+      "Testreszabható billentyűparancsok",
+      "Automatikus fetch beállítható időközzel",
+      "Blame-réteg fájlelőzményekkel",
+      "Interaktív rebase",
+      "Fetch, pull, push és szinkronizálás",
+      "Beágyazott terminál a repó gyökerében (⌘J)",
+      "Alap és Haladó felületi módok",
+      "28 nyelv, köztük a jobbról balra írt arab, perzsa és héber felület"
+    ],
+    "faq": [
+      {
+        "q": "Valóban ingyenes a Git Light?",
+        "a": "Igen. MIT licenc, nincs fizetős csomag, nincs próbaidő, nincsenek hirdetések és nincsenek funkciókorlátok. Az ezen az oldalon felsorolt összes funkció elérhető az ingyenes változatban."
+      },
+      {
+        "q": "Szükségem van GitHub-, GitLab- vagy Bitbucket-fiókra?",
+        "a": "Nem. Nincs bejelentkezés, nincs licenckulcs és nincs telemetria. A Git Light bármely lemezen lévő repóval működik, és bármely olyan távoli repóval, amelyre a saját Git-beállításaid már fel vannak készítve, HTTPS vagy SSH kapcsolaton keresztül."
+      },
+      {
+        "q": "Működik offline?",
+        "a": "Igen. Az előzmények böngészése, a commit-gráf, az előkészítés, a diffek, a commitok, az ágak, a merge-ök, a rebase-ek és a stash-ek mind helyi műveletek. Csak a fetch, pull, push és klónozás igényel hálózati kapcsolatot."
+      },
+      {
+        "q": "Van saját Git-telepítése?",
+        "a": "Nem — a rendszerbeli <code>git</code> binárist futtatja, így a meglévő konfigurációd, aliasaid, hitelesítési segéded, SSH-kulcsaid, hookjaid és a <code>.gitignore</code> viselkedése változatlanul érvényesül."
+      },
+      {
+        "q": "Használhatom a meglévő repóimat?",
+        "a": "Igen. Nyiss meg bármely mappát, amely <code>.git</code> könyvtárat tartalmaz (vagy klónozz / inicializálj újat). A Git Light nem ad hozzá saját indexet, és nem ír extra fájlokat a repóba."
+      },
+      {
+        "q": "Működik Apple Silicon és Intel Mac gépeken?",
+        "a": "Az Apple Silicon (arm64) teljes mértékben támogatott. Az Intel Mac gépeket a jelenlegi buildek nem támogatják — a kiadási folyamat csak <code>aarch64</code> <code>.dmg</code> fájlt készít. Windows x64 és Linux x86_64 buildek szintén elérhetők."
+      },
+      {
+        "q": "A macOS szerint az alkalmazás sérült, vagy a Kukába helyezi.",
+        "a": "Ez a Gatekeeper reakciója egy ad-hoc aláírásra, nem hibás letöltés — lásd a <a href=\"#install\">macOS telepítési megjegyzést</a>."
+      },
+      {
+        "q": "Milyen nyelveket támogat?",
+        "a": "28 nyelv, köztük a jobbról balra írt arab, perzsa és héber is. A felület az operációs rendszer nyelvét követi, és a Beállításokban váltható. Ez a weboldal ugyanezeken a nyelveken érhető el."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Nyílt forráskód · Tauri asztali alkalmazás",
+    "title": "Git Light — könnyebb módja <span>a Git-előzményeid megtekintésének</span>",
+    "subtitle": "Ingyenes, nyílt forráskódú asztali Git-kliens macOS, Windows és Linux rendszerekre. Böngészd a commit-előzményeket egy gyors gráfon, kezeld az ágakat, készítsd elő a módosításokat, és futtass valódi Git-parancsokat helyi repókon — fiók nélkül.",
+    "download": "Letöltés",
+    "viewGithub": "Megtekintés a GitHubon",
+    "getStarted": "Kezdés",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light alkalmazás az AwesomeShop repóval, repólapokkal, commit-gráffal ág-, stash- és módosított munkakönyvtár-sávokkal, ágak oldalsávjával, munkakönyvtárral és átméretezhető hárompanelos elrendezéssel"
+  },
+  "screenshots": {
+    "eyebrow": "Képernyőképek",
+    "title": "Minden felület egy pillantásra",
+    "subtitle": "Diff-megjelenítő, konfliktuskezelő munkatér, blame, keresés, parancspaletta és megjelenés — ugyanazok a képek, mint a README-ben."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Diff-megjelenítő",
+      "body": "Egyesített vagy osztott diffek szintaxiskiemeléssel, blame-mel és hunkonkénti előkészítéssel/elvetéssel.",
+      "alt": "Diff-megjelenítő szintaxiskiemeléssel és hunkonkénti előkészítéssel"
+    },
+    "search": {
+      "title": "Keresés",
+      "body": "Commitok, fájlok és ágak keresése egyetlen felületen.",
+      "alt": "Keresőfelület a találatokat mutató fájlokkal"
+    },
+    "palette": {
+      "title": "Parancspaletta",
+      "body": "Fetch, pull, push, stash, merge, rebase és egyebek futtatása ⌘K-val.",
+      "alt": "Parancspaletta Git-parancsokkal"
+    },
+    "settings": {
+      "title": "Megjelenés és témák",
+      "body": "Beépített világos és sötét paletták, valamint egyéni paletta saját színeiddel.",
+      "alt": "Megjelenési beállítások színpaletták rácsával"
+    },
+    "lightbox": {
+      "open": "Képernyőkép nagyítása",
+      "close": "Képernyőkép bezárása",
+      "label": "Képernyőkép előnézete"
+    },
+    "conflict": {
+      "title": "Konfliktuskezelő munkatér",
+      "body": "Aktuális és beérkező módosítások egymás mellett, szerkeszthető kimenet és soronkénti feloldás.",
+      "alt": "Háromutas merge-konfliktus munkatér aktuális és beérkező panelekkel és szerkeszthető kimenettel"
+    },
+    "blame": {
+      "title": "Blame-nézet",
+      "body": "Sorról sorra szerzők megjelenítése commit-üzenetekkel, dátumokkal és fájlelőzményekkel.",
+      "alt": "Blame-nézet szerzőblokkokkal, commit-dátumokkal és fájlelőzmény-oldalsávval"
+    }
+  },
+  "compare": {
+    "eyebrow": "Miért a Git Light?",
+    "title": "Ugyanaz a munkafolyamat, felesleges teher nélkül",
+    "subtitle": "Alapvető Git-funkciók egyenlő szinten — ingyenes, nyílt forráskódú és könnyűsúlyú.",
+    "note": "* A GitHub Desktop nyílt forráskódú, de a GitHubra összpontosít. ** Nincs hivatalos Linux build.",
+    "rows": [
+      {
+        "label": "Ingyenes + nyílt forráskódú (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ ingyenes, ❌ zárt"
+      },
+      {
+        "label": "Nem igényel fiókot",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Commit-gráf + ágak + előkészítés",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "részben",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Hunkonkénti előkészítés + konfliktusszerkesztő",
+        "gitkraken": "✅",
+        "githubDesktop": "részben",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interaktív rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Visszavonás / ismétlés + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "részben",
+        "sourcetree": "részben"
+      },
+      {
+        "label": "Képi diffek + blame + fájlelőzmények",
+        "gitkraken": "✅",
+        "githubDesktop": "részben",
+        "sourcetree": "részben"
+      },
+      {
+        "label": "Több repós lapok",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Parancspaletta + egyéni billentyűparancsok",
+        "gitkraken": "részben",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Fókuszszűrők: Csak a saját munkám, szerzők elrejtése, Solo",
+        "gitkraken": "részben",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profilok független beállításokkal és nyitott repókkal",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 nyelv, beleértve a jobbról balra írtakat",
+        "gitkraken": "részben",
+        "githubDesktop": "részben",
+        "sourcetree": "részben"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Könnyűsúlyú, offline-központú",
+        "gitkraken": "❌ nehéz",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ nehéz"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "A motorháztető alatt",
+    "title": "Modern eszközökkel készült",
+    "subtitle": "Tauri 2 asztali burok, Vue 3 renderelő és típusos Git-parancsréteg."
+  },
+  "install": {
+    "eyebrow": "Szerezd meg az alkalmazást",
+    "title": "A Git Light letöltése",
+    "subtitle": "Ingyenes asztali alkalmazás macOS, Windows és Linux rendszerekre — nyílt forráskódú, fiók nélkül.",
+    "copy": "Másolás",
+    "copied": "Másolva!",
+    "copyAria": "Telepítési parancs másolása",
+    "note": "Egyszerű telepítés egyetlen paranccsal — Gatekeeper-figyelmeztetések nélkül.",
+    "guideTitle": "Telepítési útmutató",
+    "mac": {
+      "label": "Letöltés macOS-re",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Ajánlott:</strong> futtasd a fenti egysoros parancsot a Terminálban — Gatekeeper-figyelmeztetések nélkül telepíti a Programok mappába. A frissítéshez futtasd újra.",
+      "step2": "Vagy töltsd le a fenti <strong>.dmg</strong> fájlt (Apple Silicon), nyisd meg, és húzd a <strong>Git Light</strong> alkalmazást a <strong>Programok</strong> mappába.",
+      "step3": "Indítsd el az alkalmazást — majd bármikor használd a <strong>Git Light → Frissítések keresése…</strong> menüpontot, hogy naprakész maradj."
+    },
+    "windows": {
+      "label": "Letöltés Windows-ra",
+      "sub": ".exe telepítő",
+      "step1": "Töltsd le a fenti <strong>.exe telepítőt</strong>.",
+      "step2": "Futtasd, és kövesd a telepítővarázslót.",
+      "step3": "Indítsd el a Start menüből — majd bármikor használd a <strong>Git Light → Frissítések keresése…</strong> menüpontot, hogy naprakész maradj."
+    },
+    "linux": {
+      "label": "Letöltés Linuxra",
+      "sub": ".AppImage · .deb",
+      "step1": "Töltsd le a fenti <strong>.AppImage</strong> vagy <strong>.deb</strong> fájlt.",
+      "step2": "AppImage: tedd futtathatóvá a <code>chmod +x *.AppImage</code> paranccsal, és futtasd. Deb: telepítsd a <code>sudo apt install ./git-light_*.deb</code> paranccsal.",
+      "step3": "Indítsd el az alkalmazást — majd bármikor használd a <strong>Git Light → Frissítések keresése…</strong> menüpontot, hogy naprakész maradj."
+    },
+    "gatekeeper": {
+      "summary": "A macOS szerint „helyezd a Kukába”, vagy nem hajlandó megnyitni?",
+      "p1": "A böngészők karanténjelzőt tűznek a letöltött fájlokra, amelyet a macOS blokkol az Apple Developer ID nélküli alkalmazások esetében. A letöltéssel semmi baj:",
+      "p2": "<strong>Legegyszerűbb megoldás:</strong> futtasd helyette az egysoros telepítőparancsot — a letöltései teljesen megkerülik a karanténjelzőt. Ha már telepítetted a <code>.dmg</code> fájlból, futtasd egyszer a Terminálban:"
+    },
+    "allReleases": {
+      "title": "Minden kiadás",
+      "body": "A korábbi verziók, ellenőrzőösszegek és platformspecifikus telepítők (.dmg, .exe, .msi, .AppImage, .deb, .rpm) a <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases oldalon</strong></a> találhatók."
+    },
+    "source": {
+      "title": "Fordítás forrásból",
+      "comment": "Klónozás és futtatás"
+    }
+  },
+  "faq": {
+    "eyebrow": "GYIK",
+    "title": "Gyakran ismételt kérdések",
+    "subtitle": "Gyors válaszok a Git Lightról."
+  },
+  "footer": {
+    "license": "MIT licenc",
+    "builtBy": "Készítette",
+    "sponsor": "Támogatás a Ko-fi-n"
+  }
+}

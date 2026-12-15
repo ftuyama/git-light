@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "סגירת קובץ",
+    "diffView": "תצוגת דיף",
+    "blameView": "תצוגת blame",
+    "diff": "דיף",
+    "blame": "blame",
+    "hunk": "תצוגת קטעים",
+    "inline": "תצוגה משולבת",
+    "split": "דיף מפוצל",
+    "ignoreWhitespace": "התעלמות מרווחים בהתחלה/בסוף",
+    "wordWrap": "גלישת מילים",
+    "previousChange": "השינוי הקודם",
+    "nextChange": "השינוי הבא",
+    "loading": "טוען דיף…",
+    "tooLarge": "הקובץ גדול מדי להצגת דיף בממשק.",
+    "binary": "קובץ בינארי — אין דיף טקסט זמין."
+  },
+  "stage": {
+    "stage": "העמדה",
+    "unstage": "ביטול העמדה",
+    "stageHunk": "העמדת קטע",
+    "unstageHunk": "ביטול העמדת קטע",
+    "stageLine": "העמדת שורה",
+    "unstageLine": "ביטול העמדת שורה"
+  },
+  "discard": {
+    "discardHunk": "השלכת קטע",
+    "discardLine": "השלכת שורה"
+  },
+  "blame": {
+    "loading": "טוען blame…",
+    "empty": "אין מידע blame זמין עבור קובץ זה.",
+    "wordWrap": "גלישת מילים",
+    "wordWrapAria": "גלישת מילים בתצוגת blame"
+  },
+  "history": {
+    "title": "היסטוריית קובץ",
+    "loading": "טוען היסטוריה…",
+    "empty": "לא נמצאו קומיטים עבור קובץ זה."
+  },
+  "image": {
+    "loading": "טוען תצוגה מקדימה של התמונה…",
+    "failed": "לא ניתן לטעון תצוגה מקדימה של התמונה.",
+    "tooLarge": "התמונה גדולה מדי לתצוגה מקדימה בממשק.",
+    "unavailable": "תצוגה מקדימה של התמונה אינה זמינה עבור שינוי זה.",
+    "added": "נוסף",
+    "before": "לפני",
+    "after": "אחרי",
+    "deleted": "נמחק",
+    "beforeAlt": "לפני: {path}",
+    "afterAlt": "אחרי: {path}",
+    "noPrevious": "אין גרסה קודמת (הקובץ נוסף).",
+    "noCurrent": "אין גרסה נוכחית (הקובץ נמחק).",
+    "zoomIn": "הגדלה",
+    "zoomOut": "הקטנה",
+    "resetZoom": "איפוס הזום",
+    "collapse": "כיווץ",
+    "backToSideBySide": "חזרה לתצוגה זו לצד זו",
+    "expand": "לחץ להרחבה",
+    "hint": "גלול לזום · גרור להזזה · לחץ פעמיים להחלפה · Esc לכיווץ"
+  },
+  "toast": {
+    "commitFilesFailed": "לא ניתן לטעון קומיטים של הקובץ: {detail}",
+    "compareFailed": "לא ניתן להשוות קומיטים: {detail}",
+    "diffFailed": "לא ניתן לטעון דיף: {detail}",
+    "blameFailed": "לא ניתן לטעון blame: {detail}",
+    "historyFailed": "לא ניתן לטעון היסטוריית קובץ: {detail}",
+    "conflictFailed": "לא ניתן לטעון קונפליקט: {detail}"
+  }
+}

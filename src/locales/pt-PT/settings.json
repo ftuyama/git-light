@@ -1,0 +1,310 @@
+{
+  "button": "Definições",
+  "dialog": {
+    "title": "Preferências",
+    "close": "Fechar preferências"
+  },
+  "categories": {
+    "general": "Geral",
+    "appearance": "Aspeto",
+    "editor": "Editor",
+    "interface": "Interface",
+    "language": "Idioma",
+    "views": "Vistas",
+    "commitGraph": "Grafo de commits",
+    "sidebar": "Barra lateral",
+    "repository": "Repositório",
+    "changes": "Alterações",
+    "commits": "Commits",
+    "sync": "Sincronização",
+    "application": "Aplicação",
+    "privacy": "Privacidade",
+    "shortcuts": "Atalhos",
+    "credits": "Créditos"
+  },
+  "appearance": {
+    "theme": "Tema de cores",
+    "themeDescription": "Escolha uma paleta de cores para a interface da aplicação.",
+    "typography": "Tipografia",
+    "codeColors": "Cores do código",
+    "codeColorsDescription": "Escolha as cores de sintaxe utilizadas para o código nos diffs e no blame."
+  },
+  "syntaxThemes": {
+    "app": "Corresponder ao tema da aplicação",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Modo da interface",
+    "description": "O modo Básico oculta ações avançadas como stash, rebase e terminal. O modo Avançado mostra tudo.",
+    "basic": "Básico",
+    "basicDescription": "Apenas ações essenciais do Git. Oculta stash, rebase, cherry-pick, tags e mais.",
+    "advanced": "Avançado",
+    "advancedDescription": "Barra de ferramentas completa, secções da barra lateral e ações de commit."
+  },
+  "fontSize": {
+    "title": "Tamanho da letra",
+    "description": "Aumentar ou diminuir o texto e os elementos da interface em toda a aplicação."
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Idioma da interface da aplicação.",
+    "system": "Sistema",
+    "systemDescription": "Seguir o idioma do sistema operativo. Atualmente: {language}."
+  },
+  "avatars": {
+    "title": "Avatares",
+    "authorAvatars": "Avatares dos autores",
+    "authorAvatarsDescription": "Carregar imagens do GitHub e do Gravatar para os autores dos commits. Desative para mostrar apenas iniciais e não enviar pedidos de avatares.",
+    "clearCache": "Limpar cache de avatares",
+    "clearCacheDescription": "Esquecer os inícios de sessão do GitHub em cache e as procuras falhadas e, em seguida, resolver os avatares novamente.",
+    "clear": "Limpar",
+    "cleared": "Limpo"
+  },
+  "privacy": {
+    "description": "Controlar as imagens remotas e os dados em cache para os autores dos commits."
+  },
+  "layout": {
+    "panels": "Painéis",
+    "showLeftSidebar": "Mostrar barra lateral esquerda",
+    "showLeftSidebarDescription": "Apresentar a barra lateral de ramos à esquerda.",
+    "showRightPanel": "Mostrar painel direito",
+    "showRightPanelDescription": "Apresentar os painéis da árvore de trabalho e do diff à direita.",
+    "reset": "Repor",
+    "resetDescription": "Restaurar os tamanhos predefinidos dos painéis e expandir ambos os painéis laterais.",
+    "resetAction": "Repor disposição dos painéis"
+  },
+  "statusBar": {
+    "title": "Barra de estado",
+    "description": "Escolha que itens aparecem na barra de estado inferior.",
+    "version": "Versão da aplicação",
+    "versionDescription": "Mostrar a versão da aplicação no extremo esquerdo.",
+    "zoom": "Controlo de zoom",
+    "zoomDescription": "Mostrar o seletor de zoom da interface.",
+    "commits": "Contagem de commits",
+    "commitsDescription": "Mostrar quantos commits estão carregados no grafo.",
+    "output": "Alternador de saída",
+    "outputDescription": "Mostrar o botão que abre o painel de saída do Git.",
+    "stagedChanged": "Ficheiros preparados e alterados",
+    "stagedChangedDescription": "Mostrar as contagens de ficheiros preparados e alterados."
+  },
+  "changes": {
+    "description": "Controlar a forma como os ficheiros alterados são apresentados nos painéis da árvore de trabalho e dos commits.",
+    "fileList": "Lista de ficheiros",
+    "treeView": "Vista em árvore",
+    "treeViewDescription": "Agrupar os ficheiros alterados numa hierarquia de pastas que pode ser recolhida.",
+    "mergeConflicts": "Conflitos de merge",
+    "mergeTool": "Ferramenta de merge externa",
+    "mergeToolDescription": "Nome da ferramenta git mergetool a usar para conflitos (por exemplo, opendiff, meld, vscode). Deixe vazio para usar git config merge.tool.",
+    "mergeToolPlaceholder": "Usar git config merge.tool"
+  },
+  "commits": {
+    "description": "Opções predefinidas aplicadas aos novos commits.",
+    "options": "Opções de commit",
+    "signOff": "Incluir sign-off no commit",
+    "signOffDescription": "Adicionar uma linha Signed-off-by às mensagens de commit (--signoff).",
+    "sign": "Assinar commit (GPG/SSH)",
+    "signDescription": "Assinar com chave GPG/SSH (-S). Requer user.signingkey na configuração do git."
+  },
+  "commitGraph": {
+    "description": "Controlar que commits aparecem no grafo e que colunas são mostradas.",
+    "history": "Histórico",
+    "showAllBranches": "Mostrar todos os ramos",
+    "showAllBranchesDescription": "Mostrar commits de todos os ramos, não apenas do ramo com checkout.",
+    "recentCommits": "Commits recentes a carregar",
+    "recentCommitsSummary": "Número máximo de commits obtidos para o grafo.",
+    "recentCommitsDescription": "Número máximo de commits obtidos para o grafo. Mínimo {min}; {recommended} recomendado.",
+    "columns": "Colunas",
+    "columnsDescription": "Escolha que colunas opcionais são mostradas nas linhas do grafo.",
+    "indicators": "Indicadores",
+    "timeIndicators": "Indicadores temporais",
+    "timeIndicatorsDescription": "Mostrar separadores como “há uma semana” entre commits no grafo.",
+    "mergeIndicators": "Indicadores de merge",
+    "mergeIndicatorsDescription": "Marcar os commits de merge com um ícone de merge na coluna da mensagem do commit.",
+    "columnWidths": "Largura das colunas",
+    "resetWidths": "Repor larguras",
+    "columnWidthsDescription": "Larguras exatas em píxeis ou arraste as margens das colunas no cabeçalho do grafo.",
+    "filters": "Filtros",
+    "onlyMyWork": "Apenas o meu trabalho",
+    "onlyMyWorkDescription": "Mostrar todos os seus commits mais o histórico de primeiros ascendentes de main/qa para contexto. Os ramos secundários de outras pessoas ficam ocultos. Corresponde ao email em git user.email.",
+    "hiddenAuthors": "Autores ocultos",
+    "hiddenAuthorsDescription": "Os commits destes autores ficam ocultos no grafo. Oculte mais a partir do menu de clique com o botão direito de um commit.",
+    "noLoadedAuthors": "Ainda não foram carregados autores. Abra um repositório para os ver.",
+    "clearHiddenAuthors": "Mostrar todos os autores"
+  },
+  "columnDescriptions": {
+    "author": "Mostrar o avatar e o nome do autor do commit em cada linha.",
+    "sha": "Mostrar o resumo do hash do commit em cada linha.",
+    "when": "Mostrar há quanto tempo cada commit foi feito."
+  },
+  "sidebar": {
+    "description": "Escolha como cada secção da barra lateral de ramos é apresentada: expandida, recolhida no cabeçalho ou totalmente oculta.",
+    "sections": "Secções"
+  },
+  "sectionDescriptions": {
+    "favorites": "Ramos afixados mostrados no topo da barra lateral.",
+    "localBranches": "Lista de ramos locais e grupos de ramos.",
+    "remoteBranches": "Ramos de acompanhamento remoto agrupados por remoto.",
+    "tags": "Tags anotadas e leves no repositório.",
+    "stashes": "Stashes guardados com mensagem e contexto do ramo.",
+    "worktrees": "Worktrees associados e os seus caminhos de checkout."
+  },
+  "sync": {
+    "description": "Manter os ramos de acompanhamento remoto atualizados sem sair da aplicação.",
+    "backgroundFetch": "Fetch em segundo plano",
+    "autoFetchInterval": "Intervalo de fetch automático",
+    "autoFetchIntervalDescription": "Fazer fetch de todos os remotos silenciosamente de forma agendada. Sem banner nem notificação — o grafo é apenas atualizado."
+  },
+  "intervals": {
+    "disabled": "Desativado",
+    "everyMinute": "A cada minuto",
+    "every5Minutes": "A cada 5 minutos",
+    "every10Minutes": "A cada 10 minutos",
+    "every30Minutes": "A cada 30 minutos",
+    "everyHour": "A cada hora",
+    "every2Hours": "A cada 2 horas"
+  },
+  "credits": {
+    "version": "Versão {version}",
+    "description": "Cliente Git de ambiente de trabalho gratuito e de código aberto (Tauri 2, Vue 3, TypeScript, Rust) — alternativa com foco no grafo ao GitKraken, com grafo de commits, ramos, preparação e operações Git locais reais.",
+    "builtBy": "Desenvolvido por",
+    "license": "Licença {license}",
+    "website": "Site",
+    "sourceCode": "Código-fonte",
+    "sponsor": "Apoiar no Ko-fi",
+    "links": "Ligações",
+    "openSource": "Código aberto",
+    "openSourceDescription": "O Git Light é possível graças a estes projetos e aos seus contribuidores."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Quando"
+  },
+  "columnWidths": {
+    "refs": "Ramo / tag",
+    "graph": "Grafo",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Quando",
+    "ariaLabel": "Largura da coluna {name}",
+    "hidden": "{range} · oculta"
+  },
+  "sections": {
+    "favorites": "Favoritos",
+    "localBranches": "Locais",
+    "remoteBranches": "Remotos",
+    "tags": "Tags",
+    "stashes": "Stashes",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Expandido",
+    "collapsed": "Recolhido",
+    "hidden": "Ocultado"
+  },
+  "themes": {
+    "default": {
+      "label": "Predefinido",
+      "description": "Paleta escura com destaques azuis."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Tema Dracula clássico com destaques púrpura e rosa."
+    },
+    "light": {
+      "label": "Claro",
+      "description": "Paleta clara e limpa inspirada no GitHub e no VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Paleta escura de carvão quente inspirada no claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Paleta Tokyo Night azul-escura com destaques azul vivo e púrpura."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Paleta azul-acinzentada ártica e fria com destaques gelados."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Paleta retro quente com amarelo ousado e tons terrosos."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Paleta noturna suave com destaques de rosa e íris."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "A familiar paleta Atom One Dark com um destaque azul."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Paleta clara quente de baixo contraste do Solarized."
+    },
+    "custom": {
+      "label": "Personalizado",
+      "description": "Escolha as suas cores base; o resto é derivado automaticamente."
+    },
+    "system": {
+      "label": "Sistema",
+      "description": "Corresponde ao aspeto do sistema operativo."
+    }
+  },
+  "customTheme": {
+    "title": "Cores personalizadas",
+    "description": "Escolha as cores base. As margens, os estados de hover, o texto esbatido e o realce de sintaxe são derivados a partir delas.",
+    "reset": "Repor cores",
+    "app": "Fundo",
+    "panel": "Superfície",
+    "fg": "Texto",
+    "accent": "Destaque",
+    "success": "Sucesso",
+    "warning": "Aviso",
+    "danger": "Perigo"
+  },
+  "shortcuts": {
+    "disable": "Desativar atalho {name}",
+    "reset": "Repor atalho {name}",
+    "conflictsWith": "Conflitos com: {names}",
+    "description": "Clique num atalho para registar um novo. Esc cancela. Os conflitos são realçados.",
+    "restoreDefaults": "Restaurar predefinições",
+    "disableTooltip": "Desativar (limpar atalho)",
+    "resetTooltip": "Repor predefinição",
+    "recordHint": "Clique para registar um novo atalho",
+    "recordingHint": "Prima as teclas para o atalho; Esc para cancelar",
+    "recording": "Prima as teclas…"
+  },
+  "search": {
+    "title": "Pesquisar definições",
+    "open": "Pesquisar definições",
+    "openTooltip": "Pesquisar definições (/)",
+    "placeholder": "Pesquisar definições…",
+    "resultOne": "{count} resultado",
+    "resultMany": "{count} resultados",
+    "empty": "Nenhuma definição corresponde a “{query}”.",
+    "columnAuthor": "Coluna do autor",
+    "columnSha": "Coluna SHA",
+    "columnWhen": "Coluna Quando",
+    "credits": "Créditos e versão",
+    "creditsDescription": "Versão da aplicação, ligações do autor e créditos de terceiros.",
+    "shortcutDescription": "Atalho · {category}"
+  },
+  "editor": {
+    "font": "Tipo de letra",
+    "defaultFont": "Predefinido",
+    "monospaceOnly": "Mostrar apenas tipos de letra monoespaçados",
+    "fontSize": "Tamanho da letra",
+    "tabSize": "Tamanho da tabulação",
+    "display": "Apresentação",
+    "syntaxHighlighting": "Realce de sintaxe",
+    "lineNumbers": "Mostrar números de linha",
+    "wordWrap": "Quebra de linha automática"
+  }
+}

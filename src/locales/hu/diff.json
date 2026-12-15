@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Fájl bezárása",
+    "diffView": "Diff nézet",
+    "blameView": "Blame nézet",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Hunk nézet",
+    "inline": "Inline nézet",
+    "split": "Osztott diff",
+    "ignoreWhitespace": "Kezdő/záró szóközök figyelmen kívül hagyása",
+    "wordWrap": "Automatikus sortörés",
+    "previousChange": "Előző változás",
+    "nextChange": "Következő változás",
+    "loading": "Diff betöltése…",
+    "tooLarge": "A fájl túl nagy a felületi diff megjelenítéséhez.",
+    "binary": "Bináris fájl — nincs elérhető szöveges diff."
+  },
+  "stage": {
+    "stage": "Előkészít",
+    "unstage": "Előkészítésből kivesz",
+    "stageHunk": "Hunk előkészítése",
+    "unstageHunk": "Hunk kivétele az előkészítésből",
+    "stageLine": "Sor előkészítése",
+    "unstageLine": "Sor kivétele az előkészítésből"
+  },
+  "discard": {
+    "discardHunk": "Hunk elvetése",
+    "discardLine": "Sor elvetése"
+  },
+  "blame": {
+    "loading": "Blame betöltése…",
+    "empty": "Ehhez a fájlhoz nincs elérhető blame információ.",
+    "wordWrap": "Automatikus sortörés",
+    "wordWrapAria": "Automatikus sortörés a blame nézetben"
+  },
+  "history": {
+    "title": "Fájl előzményei",
+    "loading": "Előzmények betöltése…",
+    "empty": "Nem találhatók commitok ehhez a fájlhoz."
+  },
+  "image": {
+    "loading": "Képelőnézet betöltése…",
+    "failed": "Nem sikerült betölteni a képelőnézetet.",
+    "tooLarge": "A kép túl nagy a felületi előnézethez.",
+    "unavailable": "Ehhez a változáshoz nem érhető el képelőnézet.",
+    "added": "Hozzáadva",
+    "before": "Előtte",
+    "after": "Utána",
+    "deleted": "Törölt",
+    "beforeAlt": "Előtte: {path}",
+    "afterAlt": "Utána: {path}",
+    "noPrevious": "Nincs előző verzió (a fájl hozzá lett adva).",
+    "noCurrent": "Nincs aktuális verzió (a fájl törölve lett).",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "resetZoom": "Nagyítás visszaállítása",
+    "collapse": "Összecsukás",
+    "backToSideBySide": "Vissza az egymás melletti nézethez",
+    "expand": "Kattints a nagyításhoz",
+    "hint": "Görgess a nagyításhoz · húzd a mozgatáshoz · dupla kattintás a váltáshoz · Esc az összecsukáshoz"
+  },
+  "toast": {
+    "commitFilesFailed": "Nem sikerült betölteni a commit fájljait: {detail}",
+    "compareFailed": "Nem sikerült összehasonlítani a commitokat: {detail}",
+    "diffFailed": "Nem sikerült betölteni a diffet: {detail}",
+    "blameFailed": "Nem sikerült betölteni a blame információt: {detail}",
+    "historyFailed": "Nem sikerült betölteni a fájl előzményeit: {detail}",
+    "conflictFailed": "Nem sikerült betölteni a konfliktust: {detail}"
+  }
+}

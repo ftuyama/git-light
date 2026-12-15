@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Ascunde bara laterală stângă",
+    "searchPlaceholder": "Caută ramuri",
+    "noMatches": "Nicio ramură nu corespunde cu „{query}”",
+    "allHidden": "Toate panourile sunt ascunse — clic dreapta pentru a afișa panourile"
+  },
+  "row": {
+    "dragHint": "Trage peste altă ramură pentru fuziune sau rebase",
+    "actions": "Acțiuni ramură",
+    "pin": "Fixează ramura",
+    "unpin": "Anulează fixarea ramurii",
+    "hide": "Ascunde ramura din grafic",
+    "show": "Afișează ramura în grafic"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout ramură locală",
+    "deleteRemote": "Șterge ramura remote",
+    "createHere": "Creează ramură aici",
+    "setUpstream": "Setează upstream",
+    "compareWithCurrent": "Compară cu cea curentă",
+    "pin": "Fixează la favorite",
+    "unpin": "Anulează fixarea",
+    "deleteInFolder": "Șterge {count} ramură din folderul \"{folder}\" | Șterge {count} ramuri din folderul \"{folder}\" | Șterge {count} de ramuri din folderul \"{folder}\"",
+    "noneToDelete": "Nicio ramură de șters"
+  },
+  "tags": {
+    "checkout": "Checkout etichetă",
+    "deleteTag": "Șterge eticheta",
+    "create": "Creează etichetă"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "pe {branch} · {count} fișier | pe {branch} · {count} fișiere | pe {branch} · {count} de fișiere",
+    "hide": "Ascunde din grafic",
+    "show": "Afișează în grafic",
+    "hideAll": "Ascunde toate stash-urile",
+    "showAll": "Afișează toate stash-urile"
+  },
+  "worktrees": {
+    "reveal": "Arată în Finder",
+    "remove": "Elimină acest worktree",
+    "removeAndDeleteBranch": "Elimină worktree-ul și șterge ramura",
+    "add": "Adaugă worktree"
+  },
+  "favorites": {
+    "empty": "Fixează ramuri pentru a le vedea aici"
+  },
+  "integrate": {
+    "title": "Integrează ramuri",
+    "description": "Alege cum să integrezi {source} cu {target}.",
+    "mergeTitle": "Fuzionează în țintă",
+    "mergeDescription": "Fuzionează {source} în {target}",
+    "mergeStrategy": "Strategie de fuziune",
+    "merge": "Fuzionează cu strategia selectată",
+    "rebaseTitle": "Rebase pe țintă",
+    "rebaseDescription": "Rebase {source} pe {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Implicit",
+      "description": "Fast-forward când este posibil, altfel creează un commit de fuziune"
+    },
+    "ffOnly": {
+      "label": "Doar fast-forward",
+      "description": "Refuză fuziunea dacă nu este posibil fast-forward"
+    },
+    "noFf": {
+      "label": "Fără fast-forward",
+      "description": "Creează întotdeauna un commit de fuziune"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Comprimă toate commit-urile din ramura sursă într-un singur commit"
+    }
+  }
+}

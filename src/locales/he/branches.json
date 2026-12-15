@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "הסתרת סרגל הצד השמאלי",
+    "searchPlaceholder": "חיפוש ענפים",
+    "noMatches": "אין ענפים שתואמים ל-“{query}”",
+    "allHidden": "כל החלוניות מוסתרות — לחץ לחיצה ימנית כדי להציג חלוניות"
+  },
+  "row": {
+    "dragHint": "גרירה על ענף אחר למיזוג או ריבייס",
+    "actions": "פעולות ענף",
+    "pin": "הצמדת ענף",
+    "unpin": "ביטול הצמדת ענף",
+    "hide": "הסתרת הענף מהגרף",
+    "show": "הצגת הענף בגרף"
+  },
+  "menu": {
+    "checkout": "צ'ק-אאוט",
+    "checkoutLocal": "צ'ק-אאוט לענף מקומי",
+    "deleteRemote": "מחיקת ענף מרוחק",
+    "createHere": "יצירת ענף כאן",
+    "setUpstream": "הגדרת אפסטרים",
+    "compareWithCurrent": "השוואה לנוכחי",
+    "pin": "הצמדה למועדפים",
+    "unpin": "הסרה מהמועדפים",
+    "deleteInFolder": "מחיקת {count} ענף בתיקייה \"{folder}\" | מחיקת {count} ענפים בתיקייה \"{folder}\" | מחיקת {count} ענפים בתיקייה \"{folder}\"",
+    "noneToDelete": "אין ענפים למחיקה"
+  },
+  "tags": {
+    "checkout": "צ'ק-אאוט לתג",
+    "deleteTag": "מחיקת תג",
+    "create": "יצירת תג"
+  },
+  "stashes": {
+    "pop": "שליפה",
+    "drop": "השלכה",
+    "summary": "על {branch} · {count} קובץ | על {branch} · {count} קבצים | על {branch} · {count} קבצים",
+    "hide": "הסתרה מהגרף",
+    "show": "הצגה בגרף",
+    "hideAll": "הסתרת כל הסטאשים",
+    "showAll": "הצגת כל הסטאשים"
+  },
+  "worktrees": {
+    "reveal": "הצגה ב-Finder",
+    "remove": "הסרת הוורקטרי הזה",
+    "removeAndDeleteBranch": "הסרת הוורקטרי ומחיקת הענף",
+    "add": "הוספת וורקטרי"
+  },
+  "favorites": {
+    "empty": "הצמד ענפים כדי לראות אותם כאן"
+  },
+  "integrate": {
+    "title": "שילוב ענפים",
+    "description": "בחר כיצד לשלב את {source} עם {target}.",
+    "mergeTitle": "מיזוג אל היעד",
+    "mergeDescription": "מיזוג {source} אל {target}",
+    "mergeStrategy": "אסטרטגיית מיזוג",
+    "merge": "מיזוג עם האסטרטגיה הנבחרת",
+    "rebaseTitle": "ריבייס על היעד",
+    "rebaseDescription": "ריבייס {source} על {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "ברירת מחדל",
+      "description": "fast-forward כשאפשר, אחרת יצירת קומיט מיזוג"
+    },
+    "ffOnly": {
+      "label": "fast-forward בלבד",
+      "description": "סירוב למזג אלא אם fast-forward אפשרי"
+    },
+    "noFf": {
+      "label": "ללא fast-forward",
+      "description": "תמיד ליצור קומיט מיזוג"
+    },
+    "squash": {
+      "label": "סקווש",
+      "description": "סקווש של כל הקומיטים מהענף המקור לקומיט אחד"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "Ficheiros alterados",
+    "files": "Ficheiros",
+    "changes": "Alterações ({count})",
+    "staged": "Preparados ({count})",
+    "conflicts": "Conflitos ({count})"
+  },
+  "actions": {
+    "discardAll": "Descartar todas as alterações",
+    "stageAll": "Preparar tudo",
+    "unstageAll": "Retirar tudo da preparação",
+    "stageSelected": "Preparar selecionados ({count})",
+    "unstageSelected": "Retirar selecionados da preparação ({count})",
+    "discardSelected": "Descartar selecionados ({count})",
+    "stage": "Preparar",
+    "unstage": "Retirar da preparação",
+    "discard": "Descartar",
+    "clearSelection": "Limpar seleção",
+    "selectedCount": "{count} selecionados",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "A carregar ficheiros…",
+    "noFilesInCommit": "Nenhum ficheiro alterado neste commit",
+    "noChangesBetweenCommits": "Nenhuma alteração de ficheiros entre estes commits",
+    "noUnstaged": "Não há alterações não preparadas",
+    "nothingStaged": "Prepare ficheiros para fazer commit"
+  },
+  "changes": {
+    "summary": "{count} ficheiro alterado em {branch} | {count} ficheiros alterados em {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP em {branch}",
+    "wip": "WIP",
+    "close": "Fechar ficheiros do stash",
+    "nothingToStash": "Não há nada para colocar num stash."
+  },
+  "commit": {
+    "summary": "Fazer commit das alterações em {count} ficheiro | Fazer commit das alterações em {count} ficheiros",
+    "summaryAmend": "Emendar alterações em {count} ficheiro | Emendar alterações em {count} ficheiros",
+    "summaryPlaceholder": "Resumo do commit",
+    "summaryPlaceholderAmend": "Resumo do commit (vazio mantém a mensagem anterior)",
+    "summaryLimit": "Até {count} carateres",
+    "descriptionPlaceholder": "Descrição",
+    "noCommitsToAmend": "Ainda não há commits para emendar",
+    "amend": "Emendar commit anterior",
+    "commitAndPush": "Commit e push",
+    "amendAndPush": "Emendar e push",
+    "commitAndForcePush": "Commit e push forçado (with lease)",
+    "amendAndForcePush": "Emendar e push forçado (with lease)",
+    "pushOptions": "Opções de commit e push",
+    "shaCopied": "SHA copiado para a área de transferência",
+    "mergeCommit": "Commit de merge",
+    "parents": "Pais:"
+  },
+  "compare": {
+    "title": "A comparar commits",
+    "filesChanged": "{count} ficheiro alterado | {count} ficheiros alterados",
+    "hint": "Shift+clique noutro commit para comparar",
+    "exit": "Sair do modo de comparação"
+  },
+  "multiSelect": {
+    "count": "{count} commits selecionados",
+    "title": "A ver o diff de {count} commits"
+  },
+  "fileHistory": {
+    "title": "Histórico do ficheiro"
+  },
+  "fileMenu": {
+    "viewHistory": "Histórico do ficheiro",
+    "revealInFinder": "Mostrar no Finder",
+    "copyPath": "Copiar caminho do ficheiro",
+    "pathCopied": "Caminho copiado para a área de transferência",
+    "viewDiff": "Ver diff",
+    "restoreVersion": "Restaurar ficheiro a partir desta versão",
+    "useOurs": "Usar atual ({branch})",
+    "useTheirs": "Usar recebida ({branch})",
+    "markResolved": "Marcar como resolvido",
+    "markConflicted": "Marcar como em conflito",
+    "resolveConflict": "Resolver conflito",
+    "stage": "Preparar alterações",
+    "unstage": "Retirar alterações da preparação",
+    "discard": "Descartar alterações",
+    "ignore": "Ignorar",
+    "ignoreFile": "Ignorar '{name}'",
+    "ignoreFolder": "Todos os ficheiros em '{folder}/'",
+    "ignoreExtension": "Todos os ficheiros com a extensão '{extension}'",
+    "stashFile": "Colocar ficheiro em stash",
+    "fileBlame": "Blame do ficheiro",
+    "openFile": "Abrir ficheiro",
+    "createPatch": "Criar patch a partir das alterações do ficheiro",
+    "deleteFile": "Eliminar ficheiro",
+    "stageFile": "Preparar ficheiro",
+    "unstageFile": "Retirar ficheiro da preparação",
+    "applyStashedFile": "Aplicar ficheiro do stash",
+    "ignoreAndStopTracking": "Ignorar e deixar de acompanhar",
+    "openInMergeTool": "Abrir na ferramenta de merge externa",
+    "openInDiffTool": "Abrir na ferramenta de diff externa",
+    "openInExternalEditor": "Abrir no editor externo",
+    "openInDefaultProgram": "Abrir ficheiro no programa predefinido",
+    "editFile": "Editar ficheiro"
+  },
+  "view": {
+    "aria": "Vista da lista de ficheiros",
+    "path": "Caminho",
+    "tree": "Árvore"
+  },
+  "status": {
+    "modified": "Modificado",
+    "added": "Adicionado",
+    "deleted": "Eliminado",
+    "renamed": "Renomeado",
+    "conflicted": "Em conflito",
+    "copied": "Copiado",
+    "ignored": "Ignorado"
+  }
+}

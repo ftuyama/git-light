@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "הפעולה יצרה קונפליקטי מיזוג שיש לפתור.",
+  "Authentication": "האימות נכשל. בדוק את מפתחות ה-SSH או את מנהל האישורים.",
+  "RepositoryNotFound": "לא נמצא המאגר.",
+  "NotARepository": "תיקייה זו אינה מאגר Git.",
+  "BareRepository": "מאגרי bare אינם נתמכים.",
+  "DetachedHead": "HEAD מנותק.",
+  "RemoteRejected": "המרוחק דחה את הדחיפה.",
+  "NothingToCommit": "אין שינויים מועמדים לביצוע קומיט.",
+  "Network": "אירעה שגיאת רשת בעת חיבור למרוחק.",
+  "DirtyWorktree": "יש לך שינויים שלא נשמרו בקומיט ואשר יידרסו.",
+  "Cancelled": "הפעולה בוטלה.",
+  "Unknown": "אירעה שגיאת Git בלתי צפויה."
+}

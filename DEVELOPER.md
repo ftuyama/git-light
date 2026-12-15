@@ -73,14 +73,18 @@ Notes:
 
 ## Translations (i18n)
 
-The UI ships in English (`en`), Brazilian Portuguese (`pt-BR`), Simplified
-Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Spanish (`es`), French (`fr`),
-German (`de`), Japanese (`ja`), Italian (`it`), Korean (`ko`), Russian (`ru`),
-Turkish (`tr`), Polish (`pl`), Dutch (`nl`), Indonesian (`id`), Vietnamese
-(`vi`), Ukrainian (`uk`), Czech (`cs`), Swedish (`sv`), Arabic (`ar`) and Hindi
-(`hi`) through `vue-i18n` in Composition API mode. The language is a normal
-preference; when unset the app follows the OS locale (`plugin-os`), then the
-browser locale, then English.
+The UI ships in English (`en`), Brazilian Portuguese (`pt-BR`), European
+Portuguese (`pt-PT`), Simplified Chinese (`zh-CN`), Traditional Chinese
+(`zh-TW`), Spanish (`es`), French (`fr`), German (`de`), Japanese (`ja`),
+Italian (`it`), Korean (`ko`), Russian (`ru`), Turkish (`tr`), Polish (`pl`),
+Dutch (`nl`), Indonesian (`id`), Vietnamese (`vi`), Ukrainian (`uk`), Czech
+(`cs`), Swedish (`sv`), Arabic (`ar`), Hindi (`hi`), Persian (`fa`), Hebrew
+(`he`), Thai (`th`), Greek (`el`), Romanian (`ro`) and Hungarian (`hu`) through
+`vue-i18n` in Composition API mode. The language is a normal preference; when
+unset the app follows the OS locale (`plugin-os`), then the browser locale, then
+English. Bare `pt` and Brazilian variants select `pt-BR`; `pt-PT` and the
+European-standard variants (Angola, Mozambique, Cape Verde, Guinea-Bissau,
+São Tomé and Príncipe, Timor-Leste, Macau) select `pt-PT`.
 
 - Messages live in `src/locales/<locale>/<domain>.json`, one file per feature
   domain, so a feature can be translated without touching the others.
@@ -102,13 +106,14 @@ to `APP_LOCALES` in `src/lib/locales.ts`, add its native label to
 `LOCALE_LABELS`, add its BCP-47 prefixes to `normalizeLocale()` in the same file,
 add its `date-fns` locale to `DATE_FNS_LOCALES` in `src/lib/format.ts`, and add
 the language names to the `language` keywords in
-`src/features/settings/settingsSearch.ts`. Languages without plurals (ja, ko,
-zh-CN, zh-TW, tr, id, vi) use a single form instead of `singular | plural`;
-Russian and Polish use three forms (`one | few | many`), Ukrainian and Czech
-three, and Arabic six (`zero | one | two | few | many | other`). Add a
-`PLURAL_CATEGORY_ORDER` entry in `src/locales/index.ts` when the form count
-differs from English. Right-to-left locales go in `RTL_LOCALES` in
-`src/lib/locales.ts`.
+`src/features/settings/settingsSearch.ts`. Languages without plural forms (ja,
+ko, zh-CN, zh-TW, th, id, vi, hu for count phrases after numerals) use a single
+form instead of `singular | plural`; Russian and Polish use three forms
+(`one | few | many`), Ukrainian and Czech three, Hebrew three
+(`one | two | other`), Romanian three (`one | few | other`), and Arabic six
+(`zero | one | two | few | many | other`). Add a `PLURAL_CATEGORY_ORDER` entry
+in `src/locales/index.ts` when the form count differs from English.
+Right-to-left locales go in `RTL_LOCALES` in `src/lib/locales.ts`.
 
 ## Website
 
@@ -165,17 +170,19 @@ Before bumping the version:
    VITE_USE_MOCK=true npx vite --port 1421 --strictPort
    ```
 
-   Open <http://localhost:1421> at **1440×900**, expand the left sidebar, then capture:
+   Open <http://localhost:1421> at **1440×900** with a dark color scheme, expand the left sidebar, then capture:
 
    | File | View |
    |------|------|
    | [docs/screenshot.png](docs/screenshot.png) | Main repository view: sidebar, commit graph, working tree and commit box (README + landing page hero) |
    | [docs/screenshots/diff-viewer.png](docs/screenshots/diff-viewer.png) | Open `docs/elliptical.ts` from the working tree; diff with hunks and stage actions |
+   | [docs/screenshots/conflict-view.png](docs/screenshots/conflict-view.png) | Open <http://localhost:1421/?mock=conflict>, click `src/features/payment/checkout.ts` under Conflicts |
+   | [docs/screenshots/blame-view.png](docs/screenshots/blame-view.png) | Open `docs/elliptical.ts`, then click **Blame** in the diff header |
    | [docs/screenshots/search.png](docs/screenshots/search.png) | Search (`Cmd/Ctrl+Shift+F`), query `payment`, press Enter for file results |
    | [docs/screenshots/command-palette.png](docs/screenshots/command-palette.png) | Command palette (`Cmd/Ctrl+K`) over the main view |
    | [docs/screenshots/settings.png](docs/screenshots/settings.png) | Settings → Appearance (palette grid) |
 
-   Mock mode serves deterministic diffs from `src/data/mockDiff.ts`. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. If the visible UI changed, update the README captions and the `hero.screenshotTitle` / `hero.screenshotAlt` / `gallery.*` keys in every `site/locales/*.json` catalog, then run `npm run site:build`.
+   Mock mode serves deterministic diffs, conflict and blame content from `src/data/mockDiff.ts`, `src/data/mockConflict.ts` and `src/data/mockBlame.ts`; `?mock=conflict` loads AwesomeShop in a conflicted merge. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. If the visible UI changed, update the README captions and the `hero.screenshotTitle` / `hero.screenshotAlt` / `gallery.*` keys in every `site/locales/*.json` catalog, then run `npm run site:build`.
 
 3. **Verify** the tree is healthy:
 

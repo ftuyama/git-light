@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "remove": "Remover",
+    "rename": "Renomear",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "retry": "Tentar novamente",
+    "refresh": "Atualizar",
+    "open": "Abrir",
+    "apply": "Aplicar",
+    "discard": "Descartar",
+    "confirm": "Confirmar",
+    "create": "Criar",
+    "edit": "Editar",
+    "add": "Adicionar",
+    "select": "Selecionar",
+    "search": "Pesquisar",
+    "clear": "Limpar",
+    "learnMore": "Saber mais",
+    "showMore": "Mostrar mais",
+    "showLess": "Mostrar menos"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Data",
+    "message": "Mensagem",
+    "path": "Caminho",
+    "branch": "Ramo",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repositório",
+    "remote": "Remoto",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Fechar worktree",
+    "checkedOutInWorktree": "Fez checkout no worktree {path}",
+    "changes": "Alterações",
+    "conflict": "Conflito",
+    "file": "Ficheiro",
+    "yes": "Sim",
+    "no": "Não"
+  },
+  "state": {
+    "loading": "A carregar…",
+    "empty": "Não há nada para mostrar aqui",
+    "error": "Ocorreu um erro",
+    "unknown": "Desconhecido",
+    "upToDate": "Atualizado"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} ficheiro | {count} ficheiros",
+    "changes": "{count} alteração | {count} alterações",
+    "conflicts": "{count} conflito | {count} conflitos",
+    "branches": "{count} ramo | {count} ramos"
+  }
+}

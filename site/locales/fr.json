@@ -41,7 +41,7 @@
       "Fetch, pull, push et synchronisation",
       "Terminal intégré à la racine du dépôt (⌘J)",
       "Modes d'interface Basique et Avancé",
-      "Interface en anglais, portugais (Brésil), chinois simplifié, chinois traditionnel, espagnol, français, allemand, japonais, italien, coréen, russe, turc, polonais, néerlandais, indonésien, vietnamien, ukrainien, tchèque, suédois, arabe et hindi"
+      "Interface en 28 langues, dont l'arabe, le persan et l'hébreu, écrits de droite à gauche"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Quelles langues sont prises en charge ?",
-        "a": "Anglais, portugais (Brésil), chinois simplifié, chinois traditionnel, espagnol, français, allemand, japonais, italien, coréen, russe, turc, polonais, néerlandais, indonésien, vietnamien, ukrainien, tchèque, suédois, arabe et hindi. L'interface suit la langue du système et peut être changée dans les préférences. Ce site est disponible dans les mêmes 21 langues."
+        "a": "28 langues, dont l'arabe, le persan et l'hébreu, écrits de droite à gauche. L'interface suit la langue du système et peut être changée dans les préférences. Ce site est disponible dans les mêmes 28 langues."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Captures d'écran",
     "title": "Toutes les surfaces en un coup d'œil",
-    "subtitle": "Visualiseur de diffs, recherche, palette de commandes et apparence — les mêmes captures que le README."
+    "subtitle": "Visualiseur de diffs, espace de conflits, blame, recherche, palette de commandes et apparence — les mêmes captures que le README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Agrandir la capture d'écran",
       "close": "Fermer la capture d'écran",
       "label": "Aperçu de la capture d'écran"
+    },
+    "conflict": {
+      "title": "Espace de conflits",
+      "body": "Modifications actuelle et entrante côte à côte, sortie modifiable et résolution ligne par ligne.",
+      "alt": "Espace de conflit de fusion à trois voies avec panneaux actuel et entrant et sortie modifiable"
+    },
+    "blame": {
+      "title": "Vue blame",
+      "body": "Paternité ligne par ligne avec messages de commit, dates et historique du fichier.",
+      "alt": "Vue blame avec blocs d'auteur, dates de commit et historique du fichier"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filtres de focus : Uniquement mon travail, masquer des auteurs, Solo",
+        "gitkraken": "partiel",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profils avec paramètres et dépôts ouverts indépendants",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 langues, dont le RTL",
+        "gitkraken": "partiel",
+        "githubDesktop": "partiel",
+        "sourcetree": "partiel"
       },
       {
         "label": "Palette de commandes + raccourcis personnalisés",

@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Fechar ficheiro",
+    "diffView": "Vista de diff",
+    "blameView": "Vista de blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Vista de bloco",
+    "inline": "Vista em linha",
+    "split": "Diff lado a lado",
+    "ignoreWhitespace": "Ignorar espaços iniciais/finais",
+    "wordWrap": "Quebra de linha automática",
+    "previousChange": "Alteração anterior",
+    "nextChange": "Alteração seguinte",
+    "loading": "A carregar diff…",
+    "tooLarge": "O ficheiro é demasiado grande para mostrar o diff na interface.",
+    "binary": "Ficheiro binário — não há diff de texto disponível."
+  },
+  "stage": {
+    "stage": "Preparar",
+    "unstage": "Retirar da preparação",
+    "stageHunk": "Preparar bloco",
+    "unstageHunk": "Retirar bloco da preparação",
+    "stageLine": "Preparar linha",
+    "unstageLine": "Retirar linha da preparação"
+  },
+  "discard": {
+    "discardHunk": "Descartar bloco",
+    "discardLine": "Descartar linha"
+  },
+  "blame": {
+    "loading": "A carregar blame…",
+    "empty": "Não há informação de blame disponível para este ficheiro.",
+    "wordWrap": "Quebra de linha automática",
+    "wordWrapAria": "Quebra de linha automática na vista de blame"
+  },
+  "history": {
+    "title": "Histórico do ficheiro",
+    "loading": "A carregar histórico…",
+    "empty": "Nenhum commit encontrado para este ficheiro."
+  },
+  "image": {
+    "loading": "A carregar pré-visualização da imagem…",
+    "failed": "Não foi possível carregar a pré-visualização da imagem.",
+    "tooLarge": "A imagem é demasiado grande para pré-visualizar na interface.",
+    "unavailable": "A pré-visualização da imagem não está disponível para esta alteração.",
+    "added": "Adicionada",
+    "before": "Antes",
+    "after": "Depois",
+    "deleted": "Eliminada",
+    "beforeAlt": "Antes: {path}",
+    "afterAlt": "Depois: {path}",
+    "noPrevious": "Sem versão anterior (ficheiro adicionado).",
+    "noCurrent": "Sem versão atual (ficheiro eliminado).",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "resetZoom": "Repor zoom",
+    "collapse": "Recolher",
+    "backToSideBySide": "Voltar à vista lado a lado",
+    "expand": "Clique para expandir",
+    "hint": "Desloque para fazer zoom · arraste para mover · duplo clique para alternar · Esc para recolher"
+  },
+  "toast": {
+    "commitFilesFailed": "Não foi possível carregar os ficheiros do commit: {detail}",
+    "compareFailed": "Não foi possível comparar os commits: {detail}",
+    "diffFailed": "Não foi possível carregar o diff: {detail}",
+    "blameFailed": "Não foi possível carregar o blame: {detail}",
+    "historyFailed": "Não foi possível carregar o histórico do ficheiro: {detail}",
+    "conflictFailed": "Não foi possível carregar o conflito: {detail}"
+  }
+}

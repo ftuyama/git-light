@@ -41,7 +41,7 @@
       "Fetch, Pull, Push und Sync",
       "Eingebettetes Terminal im Repository-Stamm (⌘J)",
       "Grund- und Erweitert-Modus der Oberfläche",
-      "Oberfläche auf Englisch, Portugiesisch (Brasilien), vereinfachtem Chinesisch, traditionellem Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi"
+      "Oberfläche in 28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Welche Sprachen werden unterstützt?",
-        "a": "Englisch, Portugiesisch (Brasilien), vereinfachtes Chinesisch, traditionelles Chinesisch, Spanisch, Französisch, Deutsch, Japanisch, Italienisch, Koreanisch, Russisch, Türkisch, Polnisch, Niederländisch, Indonesisch, Vietnamesisch, Ukrainisch, Tschechisch, Schwedisch, Arabisch und Hindi. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 21 Sprachen verfügbar."
+        "a": "28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 28 Sprachen verfügbar."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Screenshots",
     "title": "Alle Oberflächen auf einen Blick",
-    "subtitle": "Diff-Viewer, Suche, Befehlspalette und Erscheinungsbild — dieselben Aufnahmen wie im README."
+    "subtitle": "Diff-Viewer, Konflikt-Workspace, Blame, Suche, Befehlspalette und Erscheinungsbild — dieselben Aufnahmen wie im README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Screenshot vergrößern",
       "close": "Screenshot schließen",
       "label": "Screenshot-Vorschau"
+    },
+    "conflict": {
+      "title": "Konflikt-Workspace",
+      "body": "Aktuelle und eingehende Änderungen nebeneinander, bearbeitbare Ausgabe und Auflösung pro Zeile.",
+      "alt": "Drei-Wege-Merge-Konflikt-Workspace mit aktuellen und eingehenden Bereichen und bearbeitbarer Ausgabe"
+    },
+    "blame": {
+      "title": "Blame-Ansicht",
+      "body": "Zeilenweise Urheberschaft mit Commit-Nachrichten, Daten und Dateiverlauf.",
+      "alt": "Blame-Ansicht mit Autorenblöcken, Commit-Daten und Dateiverlauf"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Fokus-Filter: Nur meine Arbeit, Autoren ausblenden, Solo",
+        "gitkraken": "teilweise",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profile mit unabhängigen Einstellungen und geöffneten Repos",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 Sprachen, inklusive RTL",
+        "gitkraken": "teilweise",
+        "githubDesktop": "teilweise",
+        "sourcetree": "teilweise"
       },
       {
         "label": "Befehlspalette + eigene Shortcuts",

@@ -18,13 +18,15 @@ If a refresh is needed, regenerate **every** asset so the set stays consistent:
    VITE_USE_MOCK=true npx vite --port 1421 --strictPort
    ```
 
-2. Open <http://localhost:1421> at **1440×900** and expand the left sidebar (`Expand left panel`). The footer shows the `package.json` version, so run Phase 2 first and restart Vite before capturing — otherwise the screenshots keep the previous release number.
-3. Capture the five views and overwrite these exact paths:
+2. Open <http://localhost:1421> at **1440×900** with a dark color scheme and expand the left sidebar (`Expand left panel`). The footer shows the `package.json` version, so run Phase 2 first and restart Vite before capturing — otherwise the screenshots keep the previous release number.
+3. Capture the seven views and overwrite these exact paths:
 
    | File | View / actions |
    |------|----------------|
    | `docs/screenshot.png` | Main repository view — sidebar, commit graph, working tree, commit box |
    | `docs/screenshots/diff-viewer.png` | Click `docs/elliptical.ts` in the working tree — diff with hunks and stage actions |
+   | `docs/screenshots/conflict-view.png` | Open <http://localhost:1421/?mock=conflict> and click `src/features/payment/checkout.ts` under Conflicts |
+   | `docs/screenshots/blame-view.png` | Click `docs/elliptical.ts`, then click **Blame** in the diff header |
    | `docs/screenshots/search.png` | Search (`Cmd/Ctrl+Shift+F`), type `payment`, press Enter, wait for file results |
    | `docs/screenshots/command-palette.png` | Command palette (`Cmd/Ctrl+K`) over the main view |
    | `docs/screenshots/settings.png` | Settings → Appearance, showing the palette grid |
@@ -32,6 +34,7 @@ If a refresh is needed, regenerate **every** asset so the set stays consistent:
    Do not add, rename or remove gallery files — `README.md` links these paths. Do not screenshot browser-only placeholders such as the terminal panel, which says it is available only in the desktop app.
 
    Capture notes:
+   - `?mock=conflict` loads AwesomeShop in a conflicted merge (payloads in `src/data/mockConflict.ts`); blame comes from `src/data/mockBlame.ts`.
    - Clicking a file to open the diff collapses the sidebar to a rail, and that state persists across reloads — re-expand with `Expand left panel` before the search and command-palette captures.
    - Settings opens directly on Appearance; select the `Default` theme so the palette grid matches the previous set.
    - Use an isolated browser context (headless Brave). Do not clear or reuse the user's Brave profile; if the shared headless MCP profile is locked, launch a separate Playwright context pointing at the Brave binary.

@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "ענף / תג",
+    "graph": "גרף",
+    "sha": "SHA",
+    "when": "מתי"
+  },
+  "showColumns": "הצגת עמודות",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "מתי",
+    "timeIndicators": "מחווני זמן",
+    "mergeIndicators": "מחווני מיזוג"
+  },
+  "empty": {
+    "title": "אין עדיין קומיטים",
+    "body": "בצע את הקומיט הראשון שלך כדי לראות את ההיסטוריה כאן."
+  },
+  "loadingMore": "טוען קומיטים נוספים…",
+  "commitRow": {
+    "hiddenRefs": "+{count} נוספים",
+    "mergeCommit": "קומיט מיזוג"
+  },
+  "branchInput": {
+    "placeholder": "הזן שם ענף"
+  },
+  "commitMenu": {
+    "checkout": "צ'ק-אאוט לקומיט",
+    "createBranch": "יצירת ענף כאן",
+    "mergeBranchIntoCurrent": "מיזוג {branch} לתוך {current}",
+    "rebaseCurrentOntoBranch": "ריבייס {current} על {branch}",
+    "deleteBranch": "מחיקת {branch}",
+    "cherryPick": "צ'רי-פיק",
+    "revert": "ביטול הקומיט",
+    "mergeIntoCurrent": "מיזוג לנוכחי",
+    "merge": "מיזוג",
+    "squashMerge": "מיזוג סקווש",
+    "rebaseFromHere": "ריבייס מכאן",
+    "interactiveRebase": "ריבייס אינטראקטיבי מכאן",
+    "resetToHere": "איפוס הענף הנוכחי לנקודה זו",
+    "resetSoft": "רך",
+    "resetMixed": "מעורב",
+    "resetHard": "קשיח",
+    "copySha": "העתקת SHA",
+    "openOnGithub": "פתיחה ב-GitHub",
+    "hideAuthor": "הסתרת קומיטים של {name}",
+    "cherryPickCount": "צ'רי-פיק של {count} קומיטים…",
+    "squashCount": "סקווש של {count} קומיטים…",
+    "rebaseSelection": "ריבייס של קומיטים נבחרים…",
+    "clearSelection": "ניקוי הבחירה",
+    "compareSelection": "השוואת הקומיטים הנבחרים",
+    "copyTagName": "העתקת שם התג"
+  },
+  "branchMenu": {
+    "checkout": "צ'ק-אאוט",
+    "checkoutLocal": "צ'ק-אאוט לענף מקומי",
+    "createBranch": "יצירת ענף כאן",
+    "createWorktree": "יצירת וורקטרי מהענף",
+    "mergeIntoCurrent": "מיזוג לנוכחי",
+    "rebaseCurrentOntoThis": "ריבייס הנוכחי על זה",
+    "interactiveRebaseOntoThis": "ריבייס אינטראקטיבי על זה…",
+    "cherryPickTip": "צ'רי-פיק של קומיט הקצה",
+    "copyBranchName": "העתקת שם הענף",
+    "copyTipSha": "העתקת SHA של קומיט הקצה",
+    "copyCommitLink": "העתקת קישור לקומיט ב-GitHub",
+    "copyBranchLink": "העתקת קישור לענף ב-GitHub",
+    "copy": "העתקה",
+    "compareWithCurrent": "השוואה לנוכחי",
+    "setUpstream": "הגדרת אפסטרים…",
+    "rename": "שינוי שם…",
+    "pin": "הצמדה למועדפים",
+    "unpin": "הסרה מהמועדפים",
+    "createTag": "יצירת תג כאן…",
+    "deleteRemote": "מחיקת ענף מרוחק",
+    "delete": "מחיקת ענף",
+    "rebaseSelectionOnto": "ריבייס של {count} קומיטים על ענף זה",
+    "solo": "סולו",
+    "stopSolo": "הפסקת סולו"
+  },
+  "stashMenu": {
+    "apply": "החלת סטאש",
+    "pop": "שליפת סטאש",
+    "delete": "מחיקת סטאש",
+    "editMessage": "עריכת הודעת הסטאש"
+  },
+  "stashRow": {
+    "wipOn": "WIP על {branch}",
+    "wip": "WIP",
+    "unknownBase": "בסיס לא ידוע",
+    "hint": "בסיס {sha} · מחוץ לתצוגה",
+    "hintWithSubject": "בסיס {sha} · {subject} · מחוץ לתצוגה",
+    "title": "הסטאש נוצר מעל {base}. קומיט זה אינו בחלון הקומיטים הטעון (טען קומיטים נוספים) או שנכתב מחדש על ידי amend/ריבייס — במקרה כזה החל את הסטאש ידנית על הקומיט הממשיך.",
+    "titleWithSubject": "הסטאש נוצר מעל {base}, “{subject}”. קומיט זה אינו בחלון הקומיטים הטעון (טען קומיטים נוספים) או שנכתב מחדש על ידי amend/ריבייס — במקרה כזה החל את הסטאש ידנית על הקומיט הממשיך.",
+    "boxTitleNoBase": "סטאש (בסיס לא ידוע)",
+    "boxTitle": "סטאש מעל {sha}",
+    "boxTitleOutsideView": "סטאש מעל {sha} — מחוץ לתצוגה הטעונה",
+    "boxTitleOutsideViewWithSubject": "סטאש מעל {sha} “{subject}” — מחוץ לתצוגה הטעונה"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "הודעת קומיט",
+    "worktreeOn": "על {branch}",
+    "status": {
+      "modified": "שונה",
+      "added": "נוסף",
+      "deleted": "נמחק",
+      "renamed": "שמו שונה",
+      "copied": "הועתק",
+      "conflicted": "בקונפליקט",
+      "ignored": "מוחרג"
+    }
+  },
+  "toast": {
+    "copiedSha": "ה-SHA הועתק ללוח",
+    "openingOnGithub": "פותח קומיט ב-GitHub",
+    "noGithubRemote": "לא הוגדר מרוחק GitHub למאגר זה",
+    "clipboardUnavailable": "הלוח אינו זמין",
+    "copyFailed": "לא ניתן להעתיק ללוח",
+    "copied": "הועתק {target}",
+    "selectionNotLoaded": "חלק מהקומיטים שנבחרו אינם טעונים.",
+    "linearRangeRequired": "יש לבחור טווח רציף ולינארי בענף הנוכחי.",
+    "rebaseFromHead": "הטווח הנבחר חייב לכלול את קצה הענף הנוכחי.",
+    "rootCommitRange": "לא ניתן לבצע ריבייס לטווח שמתחיל בקומיט השורש."
+  },
+  "copyTarget": {
+    "branchName": "שם ענף",
+    "commitSha": "SHA של קומיט",
+    "link": "קישור",
+    "tagName": "שם תג"
+  },
+  "timeMarkers": {
+    "hour1": "לפני שעה",
+    "hours2": "לפני שעתיים",
+    "hours6": "לפני 6 שעות",
+    "day1": "לפני יום",
+    "days2": "לפני יומיים",
+    "week1": "לפני שבוע",
+    "weeks2": "לפני שבועיים",
+    "month1": "לפני חודש",
+    "months2": "לפני חודשיים",
+    "months3": "לפני 3 חודשים",
+    "months6": "לפני 6 חודשים",
+    "year1": "לפני שנה",
+    "years2": "לפני שנתיים",
+    "years5": "לפני 5 שנים"
+  },
+  "conflictBanner": {
+    "merge": "{count} קונפליקט קובץ נמצא בניסיון למזג אל {target} | {count} קונפליקטים בקבצים נמצאו בניסיון למזג אל {target} | {count} קונפליקטים בקבצים נמצאו בניסיון למזג אל {target}",
+    "rebase": "{count} קונפליקט קובץ נמצא במהלך ריבייס | {count} קונפליקטים בקבצים נמצאו במהלך ריבייס | {count} קונפליקטים בקבצים נמצאו במהלך ריבייס",
+    "cherryPick": "{count} קונפליקט קובץ נמצא בניסיון לבצע צ'רי-פיק על {target} | {count} קונפליקטים בקבצים נמצאו בניסיון לבצע צ'רי-פיק על {target} | {count} קונפליקטים בקבצים נמצאו בניסיון לבצע צ'רי-פיק על {target}",
+    "revert": "{count} קונפליקט קובץ נמצא בניסיון לבטל שינויים על {target} | {count} קונפליקטים בקבצים נמצאו בניסיון לבטל שינויים על {target} | {count} קונפליקטים בקבצים נמצאו בניסיון לבטל שינויים על {target}",
+    "pending": "{count} קונפליקט לא פתור ב-{target} | {count} קונפליקטים לא פתורים ב-{target} | {count} קונפליקטים לא פתורים ב-{target}"
+  },
+  "viewMenu": {
+    "title": "אפשרויות תצוגה",
+    "heading": "תצוגת קומיטים",
+    "onlyMyWork": "רק העבודה שלי",
+    "hiddenAuthors": "הסתרת קומיטים לפי מחברים",
+    "noAuthors": "אין מחברים בתצוגה",
+    "clearHiddenAuthors": "הצגת כל המחברים",
+    "resetFilters": "איפוס מסנני התצוגה",
+    "showHiddenBranches": "הצגת ענפים מוסתרים ({count})",
+    "stopSoloing": "הפסקת סולו ({count})",
+    "showHiddenRefs": "הצגת {count} תגים/מרוחקים מוסתרים"
+  },
+  "emptyFiltered": {
+    "title": "אין קומיטים שתואמים למסנני התצוגה",
+    "body": "המסננים שלך מסתירים את כל הקומיטים הטעונים. אפס אותם כדי לראות שוב את ההיסטוריה.",
+    "reset": "איפוס מסנני התצוגה"
+  },
+  "detachedHead": {
+    "title": "HEAD מנותק",
+    "message": "קומיטים שנוצרים כאן אינם משויכים לאף ענף.",
+    "createBranch": "יצירת ענף כאן"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "על איזה ענף לבצע ריבייס של הקומיטים הנבחרים?"
+  },
+  "rebaseFromHere": "ריבייס הענף הנוכחי על הקומיט הזה"
+}

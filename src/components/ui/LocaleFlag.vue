@@ -161,6 +161,61 @@ defineProps<{ locale: AppLocale | null }>()
         <circle cx="12" cy="8" r="2.2" fill="none" stroke="#000080" stroke-width="0.7" />
         <circle cx="12" cy="8" r="0.5" fill="#000080" />
       </template>
+      <template v-else-if="locale === 'pt-PT'">
+        <rect width="9.6" height="16" fill="#046a38" />
+        <rect x="9.6" width="14.4" height="16" fill="#da291c" />
+        <circle cx="9.6" cy="8" r="3.4" fill="none" stroke="#ffd100" stroke-width="0.9" />
+        <circle cx="9.6" cy="8" r="1.7" fill="#ffd100" />
+        <path d="M8.5 7.2h2.2v1.6H8.5Z" fill="#fff" />
+        <path d="M8.9 7.6h1.4v1.2H8.9Z" fill="#da291c" />
+      </template>
+      <template v-else-if="locale === 'fa'">
+        <rect width="24" height="5.34" fill="#239f40" />
+        <rect y="5.34" width="24" height="5.33" fill="#fff" />
+        <rect y="10.67" width="24" height="5.33" fill="#da0000" />
+        <path
+          d="M12 6.2c.5.6.9 1.2.9 1.9 0 .5-.3.9-.9.9s-.9-.4-.9-.9c0-.7.4-1.3.9-1.9ZM10.5 7.6c.5.3.9.8 1 1.4.1.4-.1.8-.5.9-.4.1-.8-.2-.9-.7-.1-.5.1-1.1.4-1.6ZM13.5 7.6c-.5.3-.9.8-1 1.4-.1.4.1.8.5.9.4.1.8-.2.9-.7.1-.5-.1-1.1-.4-1.6Z"
+          fill="#da0000"
+        />
+      </template>
+      <template v-else-if="locale === 'he'">
+        <rect width="24" height="16" fill="#fff" />
+        <rect y="2.2" width="24" height="1.6" fill="#0038b8" />
+        <rect y="12.2" width="24" height="1.6" fill="#0038b8" />
+        <path
+          d="M12 4.7 15 10H9ZM12 11.3 9 6h6Z"
+          fill="none"
+          stroke="#0038b8"
+          stroke-width="0.8"
+        />
+      </template>
+      <template v-else-if="locale === 'th'">
+        <rect width="24" height="16" fill="#a51931" />
+        <rect y="2.67" width="24" height="2.66" fill="#f4f5f8" />
+        <rect y="5.33" width="24" height="5.34" fill="#2d2a4a" />
+        <rect y="10.67" width="24" height="2.66" fill="#f4f5f8" />
+      </template>
+      <template v-else-if="locale === 'el'">
+        <rect width="24" height="16" fill="#0d5eaf" />
+        <g fill="#fff">
+          <rect y="1.78" width="24" height="1.78" />
+          <rect y="5.33" width="24" height="1.78" />
+          <rect y="8.89" width="24" height="1.78" />
+          <rect y="12.44" width="24" height="1.78" />
+        </g>
+        <rect width="9.6" height="8" fill="#0d5eaf" />
+        <path d="M4.1 0h1.4v8H4.1ZM0 3.3h9.6v1.4H0Z" fill="#fff" />
+      </template>
+      <template v-else-if="locale === 'ro'">
+        <rect width="8" height="16" fill="#002b7f" />
+        <rect x="8" width="8" height="16" fill="#fcd116" />
+        <rect x="16" width="8" height="16" fill="#ce1126" />
+      </template>
+      <template v-else-if="locale === 'hu'">
+        <rect width="24" height="5.34" fill="#ce2939" />
+        <rect y="5.34" width="24" height="5.33" fill="#fff" />
+        <rect y="10.67" width="24" height="5.33" fill="#477050" />
+      </template>
     </svg>
   </span>
 </template>

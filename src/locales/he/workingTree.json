@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "קבצים ששונו",
+    "files": "קבצים",
+    "changes": "שינויים ({count})",
+    "staged": "מועמדים ({count})",
+    "conflicts": "קונפליקטים ({count})"
+  },
+  "actions": {
+    "discardAll": "השלכת כל השינויים",
+    "stageAll": "העמדת הכול",
+    "unstageAll": "ביטול העמדת הכול",
+    "stageSelected": "העמדת הנבחרים ({count})",
+    "unstageSelected": "ביטול העמדת הנבחרים ({count})",
+    "discardSelected": "השלכת הנבחרים ({count})",
+    "stage": "העמדה",
+    "unstage": "ביטול העמדה",
+    "discard": "השלכה",
+    "clearSelection": "ניקוי הבחירה",
+    "selectedCount": "{count} נבחרו",
+    "stashSelected": "סטאש"
+  },
+  "state": {
+    "loadingFiles": "טוען קבצים…",
+    "noFilesInCommit": "לא השתנו קבצים בקומיט זה",
+    "noChangesBetweenCommits": "אין שינויים בקבצים בין הקומיטים האלה",
+    "noUnstaged": "אין שינויים לא מועמדים",
+    "nothingStaged": "העמד קבצים כדי לבצע אותם בקומיט"
+  },
+  "changes": {
+    "summary": "{count} קובץ שונה ב-{branch} | {count} קבצים שונו ב-{branch} | {count} קבצים שונו ב-{branch}"
+  },
+  "stash": {
+    "wipOn": "WIP על {branch}",
+    "wip": "WIP",
+    "close": "סגירת קובצי הסטאש",
+    "nothingToStash": "אין מה להכניס לסטאש."
+  },
+  "commit": {
+    "summary": "קומיט של שינויים ב-{count} קובץ | קומיט של שינויים ב-{count} קבצים | קומיט של שינויים ב-{count} קבצים",
+    "summaryAmend": "תיקון שינויים ב-{count} קובץ | תיקון שינויים ב-{count} קבצים | תיקון שינויים ב-{count} קבצים",
+    "summaryPlaceholder": "תקציר הקומיט",
+    "summaryPlaceholderAmend": "תקציר הקומיט (ריק משאיר את ההודעה הקודמת)",
+    "summaryLimit": "עד {count} תווים",
+    "descriptionPlaceholder": "תיאור",
+    "noCommitsToAmend": "אין עדיין קומיטים לתיקון",
+    "amend": "תיקון הקומיט הקודם",
+    "commitAndPush": "קומיט ודחיפה",
+    "amendAndPush": "תיקון ודחיפה",
+    "commitAndForcePush": "קומיט ודחיפה כפויה (עם lease)",
+    "amendAndForcePush": "תיקון ודחיפה כפויה (עם lease)",
+    "pushOptions": "אפשרויות קומיט ודחיפה",
+    "shaCopied": "ה-SHA הועתק ללוח",
+    "mergeCommit": "קומיט מיזוג",
+    "parents": "הורים:"
+  },
+  "compare": {
+    "title": "השוואת קומיטים",
+    "filesChanged": "{count} קובץ שונה | {count} קבצים שונו | {count} קבצים שונו",
+    "hint": "Shift+לחיצה על קומיט נוסף כדי להשוות",
+    "exit": "יציאה ממצב השוואה"
+  },
+  "multiSelect": {
+    "count": "{count} קומיטים נבחרו",
+    "title": "מציג דיף של {count} קומיטים"
+  },
+  "fileHistory": {
+    "title": "היסטוריית קובץ"
+  },
+  "fileMenu": {
+    "viewHistory": "היסטוריית קובץ",
+    "revealInFinder": "הצגה ב-Finder",
+    "copyPath": "העתקת נתיב הקובץ",
+    "pathCopied": "הנתיב הועתק ללוח",
+    "viewDiff": "הצגת דיף",
+    "restoreVersion": "שחזור הקובץ מהגרסה הזו",
+    "useOurs": "קבלת הנוכחי ({branch})",
+    "useTheirs": "קבלת הנכנס ({branch})",
+    "markResolved": "סימון כמצב פתור",
+    "markConflicted": "סימון כמצב קונפליקט",
+    "resolveConflict": "פתרון קונפליקט",
+    "stage": "העמדת שינויים",
+    "unstage": "ביטול העמדת שינויים",
+    "discard": "השלכת שינויים",
+    "ignore": "התעלמות",
+    "ignoreFile": "התעלמות מ-'{name}'",
+    "ignoreFolder": "כל הקבצים בתיקייה '{folder}/'",
+    "ignoreExtension": "כל הקבצים עם הסיומת '{extension}'",
+    "stashFile": "סטאש לקובץ",
+    "fileBlame": "blame לקובץ",
+    "openFile": "פתיחת קובץ",
+    "createPatch": "יצירת patch משינויי הקובץ",
+    "deleteFile": "מחיקת קובץ",
+    "stageFile": "העמדת קובץ",
+    "unstageFile": "ביטול העמדת קובץ",
+    "applyStashedFile": "החלת הקובץ מהסטאש",
+    "ignoreAndStopTracking": "התעלמות והפסקת מעקב",
+    "openInMergeTool": "פתיחה בכלי מיזוג חיצוני",
+    "openInDiffTool": "פתיחה בכלי דיף חיצוני",
+    "openInExternalEditor": "פתיחה בעורך חיצוני",
+    "openInDefaultProgram": "פתיחת הקובץ בתוכנית ברירת המחדל",
+    "editFile": "עריכת קובץ"
+  },
+  "view": {
+    "aria": "תצוגת רשימת קבצים",
+    "path": "נתיב",
+    "tree": "עץ"
+  },
+  "status": {
+    "modified": "שונה",
+    "added": "נוסף",
+    "deleted": "נמחק",
+    "renamed": "שמו שונה",
+    "conflicted": "בקונפליקט",
+    "copied": "הועתק",
+    "ignored": "מוחרג"
+  }
+}

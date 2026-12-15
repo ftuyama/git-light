@@ -41,7 +41,7 @@
       "Fetch, pull, push en synchroniseren",
       "Ingebouwde terminal in de hoofdmap van de repo (⌘J)",
       "Basis- en geavanceerde UI-modus",
-      "Interface in het Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Traditioneel Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch, Vietnamees, Oekraïens, Tsjechisch, Zweeds, Arabisch en Hindi"
+      "Interface in 28 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Welke talen worden ondersteund?",
-        "a": "Engels, Portugees (Brazilië), Vereenvoudigd Chinees, Traditioneel Chinees, Spaans, Frans, Duits, Japans, Italiaans, Koreaans, Russisch, Turks, Pools, Nederlands, Indonesisch, Vietnamees, Oekraïens, Tsjechisch, Zweeds, Arabisch en Hindi. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde 21 talen."
+        "a": "28 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde 28 talen."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Schermafbeeldingen",
     "title": "Elk onderdeel in één oogopslag",
-    "subtitle": "Diffviewer, zoeken, opdrachtenpalet en uiterlijk — dezelfde opnamen als in de README."
+    "subtitle": "Diffviewer, conflictwerkruimte, blame, zoeken, opdrachtenpalet en uiterlijk — dezelfde opnamen als in de README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Schermafbeelding vergroten",
       "close": "Schermafbeelding sluiten",
       "label": "Voorbeeld van schermafbeelding"
+    },
+    "conflict": {
+      "title": "Conflictwerkruimte",
+      "body": "Huidige en inkomende wijzigingen naast elkaar, bewerkbare uitvoer en oplossen regel voor regel.",
+      "alt": "Werkruimte voor samenvoegconflicten met huidige en inkomende panelen en bewerkbare uitvoer"
+    },
+    "blame": {
+      "title": "Blameweergave",
+      "body": "Regel-voor-regel auteurschap met commitberichten, datums en bestandsgeschiedenis.",
+      "alt": "Blameweergave met auteursblokken, commitdatums en bestandsgeschiedenis"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Focusfilters: Alleen mijn werk, auteurs verbergen, Solo",
+        "gitkraken": "gedeeltelijk",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profielen met onafhankelijke instellingen en geopende repo's",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 talen, inclusief RTL",
+        "gitkraken": "gedeeltelijk",
+        "githubDesktop": "gedeeltelijk",
+        "sourcetree": "gedeeltelijk"
       },
       {
         "label": "Opdrachtenpalet + aangepaste sneltoetsen",

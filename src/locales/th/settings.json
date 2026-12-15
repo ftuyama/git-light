@@ -1,0 +1,310 @@
+{
+  "button": "การตั้งค่า",
+  "dialog": {
+    "title": "การตั้งค่า",
+    "close": "ปิดการตั้งค่า"
+  },
+  "categories": {
+    "general": "ทั่วไป",
+    "appearance": "รูปลักษณ์",
+    "editor": "เอดิเตอร์",
+    "interface": "อินเทอร์เฟซ",
+    "language": "ภาษา",
+    "views": "มุมมอง",
+    "commitGraph": "กราฟคอมมิต",
+    "sidebar": "แถบด้านข้าง",
+    "repository": "รีโพซิทอรี",
+    "changes": "การเปลี่ยนแปลง",
+    "commits": "คอมมิต",
+    "sync": "ซิงก์",
+    "application": "แอปพลิเคชัน",
+    "privacy": "ความเป็นส่วนตัว",
+    "shortcuts": "ทางลัด",
+    "credits": "เครดิต"
+  },
+  "appearance": {
+    "theme": "ธีมสี",
+    "themeDescription": "เลือกชุดสีสำหรับอินเทอร์เฟซแอปพลิเคชัน",
+    "typography": "ตัวอักษร",
+    "codeColors": "สีโค้ด",
+    "codeColorsDescription": "เลือกสีไวยากรณ์ที่ใช้กับโค้ดใน diff และ blame"
+  },
+  "syntaxThemes": {
+    "app": "ตามธีมแอป",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "โหมดอินเทอร์เฟซ",
+    "description": "โหมดพื้นฐานจะซ่อนการดำเนินการขั้นสูง เช่น แสตช์ รีเบส และเทอร์มินัล โหมดขั้นสูงจะแสดงทุกอย่าง",
+    "basic": "พื้นฐาน",
+    "basicDescription": "เฉพาะการดำเนินการ Git ที่จำเป็น ซ่อนแสตช์ รีเบส เชอร์รีพิก แท็ก และอื่นๆ",
+    "advanced": "ขั้นสูง",
+    "advancedDescription": "แถบเครื่องมือเต็มรูปแบบ ส่วนแถบด้านข้าง และการดำเนินการกับคอมมิต"
+  },
+  "fontSize": {
+    "title": "ขนาดฟอนต์",
+    "description": "เพิ่มหรือลดขนาดข้อความและองค์ประกอบอินเทอร์เฟซทั่วทั้งแอป"
+  },
+  "language": {
+    "title": "ภาษา",
+    "description": "ภาษาของอินเทอร์เฟซแอป",
+    "system": "ระบบ",
+    "systemDescription": "ตามภาษาของระบบปฏิบัติการของคุณ ปัจจุบันเป็น {language}"
+  },
+  "avatars": {
+    "title": "รูปประจำตัว",
+    "authorAvatars": "รูปประจำตัวผู้เขียน",
+    "authorAvatarsDescription": "โหลดรูปภาพจาก GitHub และ Gravatar สำหรับผู้เขียนคอมมิต ปิดเพื่อแสดงตัวอักษรย่อเท่านั้นและไม่ส่งคำขอรูปภาพ",
+    "clearCache": "ล้างแคชรูปประจำตัว",
+    "clearCacheDescription": "ลืมข้อมูลเข้าสู่ระบบ GitHub ที่แคชไว้และการค้นหาที่ล้มเหลว แล้วค้นหารูปประจำตัวอีกครั้ง",
+    "clear": "ล้าง",
+    "cleared": "ล้างแล้ว"
+  },
+  "privacy": {
+    "description": "ควบคุมรูปภาพระยะไกลและข้อมูลที่แคชไว้สำหรับผู้เขียนคอมมิต"
+  },
+  "layout": {
+    "panels": "แผง",
+    "showLeftSidebar": "แสดงแถบด้านข้างซ้าย",
+    "showLeftSidebarDescription": "แสดงแถบด้านข้างสาขาทางด้านซ้าย",
+    "showRightPanel": "แสดงแผงด้านขวา",
+    "showRightPanelDescription": "แสดงแผงทรีการทำงานและ diff ทางด้านขวา",
+    "reset": "รีเซ็ต",
+    "resetDescription": "คืนขนาดแผงเริ่มต้นและขยายแผงด้านข้างทั้งสอง",
+    "resetAction": "รีเซ็ตเค้าโครงแผง"
+  },
+  "statusBar": {
+    "title": "แถบสถานะ",
+    "description": "เลือกว่ารายการใดจะแสดงในแถบสถานะด้านล่าง",
+    "version": "เวอร์ชันแอป",
+    "versionDescription": "แสดงเวอร์ชันแอปที่ขอบด้านซ้าย",
+    "zoom": "ตัวควบคุมการซูม",
+    "zoomDescription": "แสดงตัวเลือกระดับการซูมอินเทอร์เฟซ",
+    "commits": "จำนวนคอมมิต",
+    "commitsDescription": "แสดงจำนวนคอมมิตที่โหลดในกราฟ",
+    "output": "ปุ่มสลับเอาต์พุต",
+    "outputDescription": "แสดงปุ่มที่เปิดแผงเอาต์พุต Git",
+    "stagedChanged": "ไฟล์ที่จัดเตรียมและเปลี่ยนแปลง",
+    "stagedChangedDescription": "แสดงจำนวนไฟล์ที่จัดเตรียมแล้วและที่เปลี่ยนแปลง"
+  },
+  "changes": {
+    "description": "ควบคุมวิธีแสดงรายการไฟล์ที่เปลี่ยนแปลงในแผงทรีการทำงานและคอมมิต",
+    "fileList": "รายการไฟล์",
+    "treeView": "มุมมองทรี",
+    "treeViewDescription": "จัดกลุ่มไฟล์ที่เปลี่ยนแปลงในลำดับชั้นโฟลเดอร์ที่ยุบได้",
+    "mergeConflicts": "ความขัดแย้งในการรวม",
+    "mergeTool": "เครื่องมือรวมภายนอก",
+    "mergeToolDescription": "ชื่อ mergetool ของ Git ที่จะใช้กับความขัดแย้ง (เช่น opendiff, meld, vscode) เว้นว่างเพื่อใช้ git config merge.tool",
+    "mergeToolPlaceholder": "ใช้ git config merge.tool"
+  },
+  "commits": {
+    "description": "ตัวเลือกเริ่มต้นที่ใช้กับคอมมิตใหม่",
+    "options": "ตัวเลือกคอมมิต",
+    "signOff": "ลงชื่อในคอมมิต",
+    "signOffDescription": "เพิ่มส่วนท้าย Signed-off-by ในข้อความคอมมิต (--signoff)",
+    "sign": "ลงชื่อคอมมิต (GPG/SSH)",
+    "signDescription": "ลงชื่อด้วยคีย์ GPG/SSH (-S) ต้องมี user.signingkey ในการกำหนดค่า git"
+  },
+  "commitGraph": {
+    "description": "ควบคุมว่าคอมมิตใดจะแสดงในกราฟและคอลัมน์ใดจะแสดง",
+    "history": "ประวัติ",
+    "showAllBranches": "แสดงสาขาทั้งหมด",
+    "showAllBranchesDescription": "แสดงคอมมิตจากทุกสาขา ไม่ใช่แค่สาขาที่เช็กเอาต์อยู่",
+    "recentCommits": "คอมมิตล่าสุดที่จะโหลด",
+    "recentCommitsSummary": "จำนวนคอมมิตสูงสุดที่ดึงมาเพื่อกราฟ",
+    "recentCommitsDescription": "จำนวนคอมมิตสูงสุดที่ดึงมาเพื่อกราฟ ขั้นต่ำ {min}; แนะนำ {recommended}",
+    "columns": "คอลัมน์",
+    "columnsDescription": "เลือกคอลัมน์เสริมที่จะแสดงในแถวกราฟ",
+    "indicators": "ตัวบ่งชี้",
+    "timeIndicators": "ตัวบ่งชี้เวลา",
+    "timeIndicatorsDescription": "แสดงเส้นแบ่งเช่น “1 สัปดาห์ที่แล้ว” ระหว่างคอมมิตในกราฟ",
+    "mergeIndicators": "ตัวบ่งชี้การรวม",
+    "mergeIndicatorsDescription": "ทำเครื่องหมายคอมมิตแบบรวมด้วยไอคอนการรวมในคอลัมน์ข้อความคอมมิต",
+    "columnWidths": "ความกว้างคอลัมน์",
+    "resetWidths": "รีเซ็ตความกว้าง",
+    "columnWidthsDescription": "ความกว้างเป็นพิกเซลที่แน่นอน หรือลากขอบคอลัมน์ในหัวกราฟ",
+    "filters": "ตัวกรอง",
+    "onlyMyWork": "เฉพาะงานของฉัน",
+    "onlyMyWorkDescription": "แสดงคอมมิตทั้งหมดของคุณพร้อมประวัติสายหลักของ main/qa เพื่อเป็นบริบท สาขาข้างของคนอื่นจะถูกซ่อน ตรงกับอีเมลใน git user.email",
+    "hiddenAuthors": "ผู้เขียนที่ซ่อนไว้",
+    "hiddenAuthorsDescription": "คอมมิตจากผู้เขียนเหล่านี้จะถูกซ่อนจากกราฟ ซ่อนเพิ่มเติมได้จากเมนูคลิกขวาของคอมมิต",
+    "noLoadedAuthors": "ยังไม่มีผู้เขียนที่โหลด เปิดรีโพซิทอรีเพื่อดู",
+    "clearHiddenAuthors": "แสดงผู้เขียนทั้งหมด"
+  },
+  "columnDescriptions": {
+    "author": "แสดงรูปประจำตัวและชื่อผู้เขียนคอมมิตในแต่ละแถว",
+    "sha": "แสดงแฮชคอมมิตแบบย่อในแต่ละแถว",
+    "when": "แสดงว่าคอมมิตแต่ละรายการถูกสร้างเมื่อใด"
+  },
+  "sidebar": {
+    "description": "เลือกวิธีแสดงแต่ละส่วนของแถบด้านข้างสาขา: ขยาย ยุบเหลือเฉพาะหัวข้อ หรือซ่อนทั้งหมด",
+    "sections": "ส่วน"
+  },
+  "sectionDescriptions": {
+    "favorites": "สาขาที่ปักหมุดแสดงที่ด้านบนของแถบด้านข้าง",
+    "localBranches": "รายการสาขาท้องถิ่นและกลุ่มสาขา",
+    "remoteBranches": "สาขาที่ติดตามรีโมต จัดกลุ่มตามรีโมต",
+    "tags": "แท็กแบบมีคำอธิบายและแบบน้ำหนักเบาในรีโพซิทอรี",
+    "stashes": "แสตช์ที่บันทึกไว้พร้อมข้อความและบริบทของสาขา",
+    "worktrees": "เวิร์กทรีที่เชื่อมโยงและพาธเช็กเอาต์"
+  },
+  "sync": {
+    "description": "ทำให้สาขาที่ติดตามรีโมตเป็นข้อมูลล่าสุดโดยไม่ต้องออกจากแอป",
+    "backgroundFetch": "เฟตช์เบื้องหลัง",
+    "autoFetchInterval": "ช่วงเวลาเฟตช์อัตโนมัติ",
+    "autoFetchIntervalDescription": "เฟตช์รีโมตทั้งหมดอย่างเงียบๆ ตามกำหนดเวลา ไม่มีแบนเนอร์ ไม่มีการแจ้งเตือน — กราฟอัปเดตเอง"
+  },
+  "intervals": {
+    "disabled": "ปิดใช้งาน",
+    "everyMinute": "ทุกนาที",
+    "every5Minutes": "ทุก 5 นาที",
+    "every10Minutes": "ทุก 10 นาที",
+    "every30Minutes": "ทุก 30 นาที",
+    "everyHour": "ทุกชั่วโมง",
+    "every2Hours": "ทุก 2 ชั่วโมง"
+  },
+  "credits": {
+    "version": "เวอร์ชัน {version}",
+    "description": "ไคลเอนต์ Git สำหรับเดสก์ท็อปที่ฟรีและโอเพนซอร์ส (Tauri 2, Vue 3, TypeScript, Rust) — ทางเลือกที่เน้นกราฟแทน GitKraken พร้อมกราฟคอมมิต สาขา การจัดเตรียม และการดำเนินการ Git ในเครื่องจริง",
+    "builtBy": "สร้างโดย",
+    "license": "สัญญาอนุญาต {license}",
+    "website": "เว็บไซต์",
+    "sourceCode": "ซอร์สโค้ด",
+    "sponsor": "สนับสนุนบน Ko-fi",
+    "links": "ลิงก์",
+    "openSource": "โอเพนซอร์ส",
+    "openSourceDescription": "Git Light เป็นไปได้ด้วยโปรเจกต์เหล่านี้และผู้มีส่วนร่วม"
+  },
+  "columns": {
+    "author": "ผู้เขียน",
+    "sha": "SHA",
+    "when": "เมื่อ"
+  },
+  "columnWidths": {
+    "refs": "สาขา / แท็ก",
+    "graph": "กราฟ",
+    "commit": "คอมมิต",
+    "author": "ผู้เขียน",
+    "sha": "SHA",
+    "when": "เมื่อ",
+    "ariaLabel": "ความกว้างคอลัมน์ {name}",
+    "hidden": "{range} · ซ่อนอยู่"
+  },
+  "sections": {
+    "favorites": "รายการโปรด",
+    "localBranches": "ท้องถิ่น",
+    "remoteBranches": "รีโมต",
+    "tags": "แท็ก",
+    "stashes": "แสตช์",
+    "worktrees": "เวิร์กทรี"
+  },
+  "sectionStates": {
+    "expanded": "ขยาย",
+    "collapsed": "ยุบ",
+    "hidden": "ซ่อน"
+  },
+  "themes": {
+    "default": {
+      "label": "ค่าเริ่มต้น",
+      "description": "ชุดสีเข้มพร้อมการเน้นสีน้ำเงิน"
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "ธีม Dracula คลาสสิกพร้อมการเน้นสีม่วงและชมพู"
+    },
+    "light": {
+      "label": "สว่าง",
+      "description": "ชุดสีสว่างที่สะอาดตา ได้แรงบันดาลใจจาก GitHub และ VS Code"
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "ชุดสีถ่านหินโทนอุ่นแบบเข้ม ได้แรงบันดาลใจจาก claude.ai"
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "ชุดสีน้ำเงินเข้ม Tokyo Night พร้อมการเน้นสีน้ำเงินสดใสและม่วง"
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "ชุดสีเทาอมฟ้าโทนอาร์กติกเย็นพร้อมการเน้นสีฟรอสต์"
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "ชุดสีเรโทรโทนอุ่นพร้อมสีเหลืองสดใสและโทนเอิร์ธ"
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "ชุดสีเที่ยงคืนโทนนุ่มพร้อมการเน้นสีโรสและไอริส"
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "ชุดสี Atom One Dark ที่คุ้นเคยพร้อมการเน้นสีน้ำเงิน"
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "ชุดสีสว่างโทนอุ่นคอนทราสต์ต่ำจาก Solarized"
+    },
+    "custom": {
+      "label": "กำหนดเอง",
+      "description": "เลือกสีฐานของคุณเอง สีที่เหลือจะคำนวณอัตโนมัติ"
+    },
+    "system": {
+      "label": "ระบบ",
+      "description": "ตรงกับรูปลักษณ์ของระบบปฏิบัติการของคุณ"
+    }
+  },
+  "customTheme": {
+    "title": "สีกำหนดเอง",
+    "description": "เลือกสีฐาน เส้นขอบ สถานะโฮเวอร์ ข้อความจางๆ และการไฮไลต์ไวยากรณ์จะคำนวณจากสีเหล่านี้",
+    "reset": "รีเซ็ตสี",
+    "app": "พื้นหลัง",
+    "panel": "พื้นผิว",
+    "fg": "ข้อความ",
+    "accent": "สีเน้น",
+    "success": "สำเร็จ",
+    "warning": "คำเตือน",
+    "danger": "อันตราย"
+  },
+  "shortcuts": {
+    "disable": "ปิดใช้งานทางลัด {name}",
+    "reset": "รีเซ็ตทางลัด {name}",
+    "conflictsWith": "ขัดแย้งกับ: {names}",
+    "description": "คลิกทางลัดเพื่อบันทึกทางลัดใหม่ Esc เพื่อยกเลิก ทางลัดที่ขัดแย้งจะถูกไฮไลต์",
+    "restoreDefaults": "คืนค่าเริ่มต้น",
+    "disableTooltip": "ปิดใช้งาน (ล้างทางลัด)",
+    "resetTooltip": "รีเซ็ตเป็นค่าเริ่มต้น",
+    "recordHint": "คลิกเพื่อบันทึกทางลัดใหม่",
+    "recordingHint": "กดปุ่มสำหรับทางลัด Esc เพื่อยกเลิก",
+    "recording": "กดปุ่ม…"
+  },
+  "search": {
+    "title": "ค้นหาการตั้งค่า",
+    "open": "ค้นหาการตั้งค่า",
+    "openTooltip": "ค้นหาการตั้งค่า (/)",
+    "placeholder": "ค้นหาการตั้งค่า…",
+    "resultOne": "{count} ผลลัพธ์",
+    "resultMany": "{count} ผลลัพธ์",
+    "empty": "ไม่มีการตั้งค่าที่ตรงกับ “{query}”",
+    "columnAuthor": "คอลัมน์ผู้เขียน",
+    "columnSha": "คอลัมน์ SHA",
+    "columnWhen": "คอลัมน์เมื่อ",
+    "credits": "เครดิตและเวอร์ชัน",
+    "creditsDescription": "เวอร์ชันแอป ลิงก์ผู้เขียน และเครดิตบุคคลที่สาม",
+    "shortcutDescription": "ทางลัด · {category}"
+  },
+  "editor": {
+    "font": "ฟอนต์",
+    "defaultFont": "ค่าเริ่มต้น",
+    "monospaceOnly": "แสดงเฉพาะฟอนต์โมโนสเปซ",
+    "fontSize": "ขนาดฟอนต์",
+    "tabSize": "ขนาดแท็บ",
+    "display": "การแสดงผล",
+    "syntaxHighlighting": "การไฮไลต์ไวยากรณ์",
+    "lineNumbers": "แสดงหมายเลขบรรทัด",
+    "wordWrap": "ตัดบรรทัดอัตโนมัติ"
+  }
+}

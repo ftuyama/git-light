@@ -41,7 +41,7 @@
       "Fetch, pull, push và đồng bộ",
       "Terminal tích hợp tại gốc kho lưu trữ (⌘J)",
       "Chế độ giao diện Basic và Advanced",
-      "Giao diện tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi"
+      "Giao diện 28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Những ngôn ngữ nào được hỗ trợ?",
-        "a": "Tiếng Anh, tiếng Bồ Đào Nha (Brazil), tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Tây Ban Nha, tiếng Pháp, tiếng Đức, tiếng Nhật, tiếng Ý, tiếng Hàn, tiếng Nga, tiếng Thổ Nhĩ Kỳ, tiếng Ba Lan, tiếng Hà Lan, tiếng Indonesia, tiếng Việt, tiếng Ukraina, tiếng Séc, tiếng Thụy Điển, tiếng Ả Rập và tiếng Hindi. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 21 ngôn ngữ đó."
+        "a": "28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 28 ngôn ngữ đó."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Ảnh chụp màn hình",
     "title": "Mọi góc nhìn trong nháy mắt",
-    "subtitle": "Trình xem diff, tìm kiếm, bảng lệnh và diện mạo — giống các ảnh trong README."
+    "subtitle": "Trình xem diff, không gian xung đột, blame, tìm kiếm, bảng lệnh và diện mạo — giống các ảnh trong README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Mở rộng ảnh chụp màn hình",
       "close": "Đóng ảnh chụp màn hình",
       "label": "Xem trước ảnh chụp màn hình"
+    },
+    "conflict": {
+      "title": "Không gian xung đột",
+      "body": "Thay đổi hiện tại và đến song song, kết quả có thể chỉnh sửa và giải quyết theo từng dòng.",
+      "alt": "Không gian xung đột merge ba nhánh với bảng hiện tại và đến cùng kết quả có thể chỉnh sửa"
+    },
+    "blame": {
+      "title": "Chế độ blame",
+      "body": "Tác giả từng dòng kèm thông điệp commit, ngày tháng và lịch sử tệp.",
+      "alt": "Chế độ blame với khối tác giả, ngày commit và lịch sử tệp"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Bộ lọc tập trung: Chỉ công việc của tôi, ẩn tác giả, Solo",
+        "gitkraken": "một phần",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Hồ sơ với cài đặt và kho đang mở độc lập",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 ngôn ngữ, bao gồm RTL",
+        "gitkraken": "một phần",
+        "githubDesktop": "một phần",
+        "sourcetree": "một phần"
       },
       {
         "label": "Bảng lệnh + phím tắt tùy chỉnh",

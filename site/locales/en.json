@@ -41,7 +41,7 @@
       "Fetch, pull, push, and sync",
       "Embedded terminal at the repo root (⌘J)",
       "Basic and Advanced UI modes",
-      "English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi UI"
+      "28 languages, including right-to-left Arabic, Persian and Hebrew UI"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Which languages are supported?",
-        "a": "English, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic and Hindi. The UI follows your OS language and can be switched in Settings. This website is available in the same 21 languages."
+        "a": "28 languages, including right-to-left Arabic, Persian and Hebrew. The UI follows your OS language and can be switched in Settings. This website is available in the same languages."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Screenshots",
     "title": "Every surface, at a glance",
-    "subtitle": "Diff viewer, search, command palette and appearance — the same captures as the README."
+    "subtitle": "Diff viewer, conflict workspace, blame, search, command palette and appearance — the same captures as the README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Expand screenshot",
       "close": "Close screenshot",
       "label": "Screenshot preview"
+    },
+    "conflict": {
+      "title": "Conflict workspace",
+      "body": "Current and incoming changes side by side, editable output and per-line resolution.",
+      "alt": "Three-way merge conflict workspace with current and incoming panes and editable output"
+    },
+    "blame": {
+      "title": "Blame view",
+      "body": "Line-by-line authorship with commit messages, dates and file history.",
+      "alt": "Blame view with author blocks, commit dates and file history sidebar"
     }
   },
   "compare": {
@@ -185,6 +195,24 @@
         "gitkraken": "partial",
         "githubDesktop": "❌",
         "sourcetree": "❌"
+      },
+      {
+        "label": "Focus filters: Only my work, hide authors, Solo",
+        "gitkraken": "partial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profiles with independent settings and open repos",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 languages, including RTL",
+        "gitkraken": "partial",
+        "githubDesktop": "partial",
+        "sourcetree": "partial"
       },
       {
         "label": "macOS / Windows / Linux",

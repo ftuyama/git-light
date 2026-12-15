@@ -41,7 +41,7 @@
       "Fetch, pull, push e sincronizzazione",
       "Terminale integrato nella radice del repository (⌘J)",
       "Modalità interfaccia Base e Avanzata",
-      "Interfaccia in inglese, portoghese (Brasile), cinese semplificato, cinese tradizionale, spagnolo, francese, tedesco, giapponese, italiano, coreano, russo, turco, polacco, olandese, indonesiano, vietnamita, ucraino, ceco, svedese, arabo e hindi"
+      "Interfaccia in 28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Quali lingue sono supportate?",
-        "a": "Inglese, portoghese (Brasile), cinese semplificato, cinese tradizionale, spagnolo, francese, tedesco, giapponese, italiano, coreano, russo, turco, polacco, olandese, indonesiano, vietnamita, ucraino, ceco, svedese, arabo e hindi. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 21 lingue."
+        "a": "28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 28 lingue."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Screenshot",
     "title": "Ogni superficie, a colpo d'occhio",
-    "subtitle": "Visualizzatore diff, ricerca, palette dei comandi e aspetto — le stesse catture del README."
+    "subtitle": "Visualizzatore diff, area conflitti, blame, ricerca, palette dei comandi e aspetto — le stesse catture del README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Espandi screenshot",
       "close": "Chiudi screenshot",
       "label": "Anteprima screenshot"
+    },
+    "conflict": {
+      "title": "Area conflitti",
+      "body": "Modifiche attuali e in arrivo affiancate, output modificabile e risoluzione per riga.",
+      "alt": "Area di conflitto di merge a tre vie con pannelli attuale e in arrivo e output modificabile"
+    },
+    "blame": {
+      "title": "Vista blame",
+      "body": "Paternità riga per riga con messaggi di commit, date e cronologia del file.",
+      "alt": "Vista blame con blocchi autore, date dei commit e cronologia del file"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filtri di focus: Solo il mio lavoro, nascondi autori, Solo",
+        "gitkraken": "parziale",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profili con impostazioni e repository aperti indipendenti",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 lingue, incluso RTL",
+        "gitkraken": "parziale",
+        "githubDesktop": "parziale",
+        "sourcetree": "parziale"
       },
       {
         "label": "Palette dei comandi + scorciatoie personalizzate",

@@ -41,7 +41,7 @@
       "Fetch, pull, push i synchronizacja",
       "Wbudowany terminal w katalogu głównym repozytorium (⌘J)",
       "Podstawowy i zaawansowany tryb interfejsu",
-      "Interfejs w języku angielskim, portugalskim (Brazylia), chińskim uproszczonym, chińskim tradycyjnym, hiszpańskim, francuskim, niemieckim, japońskim, włoskim, koreańskim, rosyjskim, tureckim, polskim, niderlandzkim, indonezyjskim, wietnamskim, ukraińskim, czeskim, szwedzkim, arabskim i hindi"
+      "Interfejs w 28 językach, w tym pisane od prawej do lewej arabski, perski i hebrajski"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Jakie języki są obsługiwane?",
-        "a": "Angielski, portugalski (Brazylia), chiński uproszczony, chiński tradycyjny, hiszpański, francuski, niemiecki, japoński, włoski, koreański, rosyjski, turecki, polski, niderlandzki, indonezyjski, wietnamski, ukraiński, czeski, szwedzki, arabski i hindi. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych 21 językach."
+        "a": "28 języków, w tym pisane od prawej do lewej arabski, perski i hebrajski. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych 28 językach."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Zrzuty ekranu",
     "title": "Każdy widok na pierwszy rzut oka",
-    "subtitle": "Przeglądarka diffów, wyszukiwanie, paleta poleceń i wygląd — te same zrzuty co w README."
+    "subtitle": "Przeglądarka diffów, obszar konfliktów, blame, wyszukiwanie, paleta poleceń i wygląd — te same zrzuty co w README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Powiększ zrzut ekranu",
       "close": "Zamknij zrzut ekranu",
       "label": "Podgląd zrzutu ekranu"
+    },
+    "conflict": {
+      "title": "Obszar konfliktów",
+      "body": "Bieżące i przychodzące zmiany obok siebie, edytowalne wyjście i rozwiązywanie linia po linii.",
+      "alt": "Obszar konfliktu scalania trójstronnego z panelami bieżącym i przychodzącym oraz edytowalnym wyjściem"
+    },
+    "blame": {
+      "title": "Widok blame",
+      "body": "Autorstwo linia po linii wraz z komunikatami commitów, datami i historią pliku.",
+      "alt": "Widok blame z blokami autorów, datami commitów i historią pliku"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filtry fokusu: Tylko moja praca, ukrywanie autorów, Solo",
+        "gitkraken": "częściowo",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profile z niezależnymi ustawieniami i otwartymi repozytoriami",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 języków, w tym RTL",
+        "gitkraken": "częściowo",
+        "githubDesktop": "częściowo",
+        "sourcetree": "częściowo"
       },
       {
         "label": "Paleta poleceń + własne skróty",

@@ -41,7 +41,7 @@
       "Fetch, pull, push, dan sinkronisasi",
       "Terminal bawaan di root repo (⌘J)",
       "Mode UI Basic dan Advanced",
-      "Antarmuka dalam bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi"
+      "Antarmuka dalam 28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Bahasa apa yang didukung?",
-        "a": "Bahasa Inggris, Portugis (Brasil), Mandarin Sederhana, Mandarin Tradisional, Spanyol, Prancis, Jerman, Jepang, Italia, Korea, Rusia, Turki, Polandia, Belanda, Indonesia, Vietnam, Ukraina, Ceko, Swedia, Arab, dan Hindi. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 21 bahasa yang sama."
+        "a": "28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 28 bahasa yang sama."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Tangkapan Layar",
     "title": "Setiap tampilan dalam sekilas",
-    "subtitle": "Penampil diff, pencarian, palet perintah, dan tampilan — tangkapan yang sama seperti di README."
+    "subtitle": "Penampil diff, ruang kerja konflik, blame, pencarian, palet perintah, dan tampilan — tangkapan yang sama seperti di README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Perluas tangkapan layar",
       "close": "Tutup tangkapan layar",
       "label": "Pratinjau tangkapan layar"
+    },
+    "conflict": {
+      "title": "Ruang kerja konflik",
+      "body": "Perubahan saat ini dan masuk berdampingan, keluaran yang dapat diedit, dan resolusi per baris.",
+      "alt": "Ruang kerja konflik merge tiga arah dengan panel saat ini dan masuk serta keluaran yang dapat diedit"
+    },
+    "blame": {
+      "title": "Tampilan blame",
+      "body": "Kepenulisan baris demi baris dengan pesan commit, tanggal, dan riwayat file.",
+      "alt": "Tampilan blame dengan blok penulis, tanggal commit, dan riwayat file"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Filter fokus: Hanya pekerjaan saya, sembunyikan penulis, Solo",
+        "gitkraken": "sebagian",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profil dengan pengaturan dan repositori terbuka yang independen",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 bahasa, termasuk RTL",
+        "gitkraken": "sebagian",
+        "githubDesktop": "sebagian",
+        "sourcetree": "sebagian"
       },
       {
         "label": "Palet perintah + pintasan kustom",

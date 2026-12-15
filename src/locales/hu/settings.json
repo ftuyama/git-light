@@ -1,0 +1,310 @@
+{
+  "button": "Beállítások",
+  "dialog": {
+    "title": "Beállítások",
+    "close": "Beállítások bezárása"
+  },
+  "categories": {
+    "general": "Általános",
+    "appearance": "Megjelenés",
+    "editor": "Szerkesztő",
+    "interface": "Felület",
+    "language": "Nyelv",
+    "views": "Nézetek",
+    "commitGraph": "Commit gráf",
+    "sidebar": "Oldalsáv",
+    "repository": "Tároló",
+    "changes": "Változások",
+    "commits": "Commitok",
+    "sync": "Szinkronizálás",
+    "application": "Alkalmazás",
+    "privacy": "Adatvédelem",
+    "shortcuts": "Billentyűparancsok",
+    "credits": "Készítők"
+  },
+  "appearance": {
+    "theme": "Színtéma",
+    "themeDescription": "Válassz színpalettát az alkalmazás felületéhez.",
+    "typography": "Tipográfia",
+    "codeColors": "Kódszínek",
+    "codeColorsDescription": "Válaszd ki a diff és blame nézetek kódjának színeit."
+  },
+  "syntaxThemes": {
+    "app": "Az alkalmazás témájához igazítva",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Felületi mód",
+    "description": "Az Alap elrejti a speciális műveleteket, például a stasht, a rebase-t és a terminált. A Speciális mindent megjelenít.",
+    "basic": "Alap",
+    "basicDescription": "Csak a lényeges Git-műveletek. Elrejti a stasht, a rebase-t, a cherry-picket, a címkéket és továbbiakat.",
+    "advanced": "Speciális",
+    "advancedDescription": "Teljes eszköztár, oldalsáv-szakaszok és commitműveletek."
+  },
+  "fontSize": {
+    "title": "Betűméret",
+    "description": "A szöveg és a felületi elemek méretének növelése vagy csökkentése az egész alkalmazásban."
+  },
+  "language": {
+    "title": "Nyelv",
+    "description": "Az alkalmazás felületének nyelve.",
+    "system": "Rendszer",
+    "systemDescription": "Az operációs rendszer nyelvének követése. Jelenleg: {language}."
+  },
+  "avatars": {
+    "title": "Profilképek",
+    "authorAvatars": "Szerzők profilképei",
+    "authorAvatarsDescription": "GitHub és Gravatar képek betöltése a commitok szerzőihez. Kapcsold ki, hogy csak a nevek kezdőbetűi jelenjenek meg, és ne történjen profilkép-kérés.",
+    "clearCache": "Profilkép-gyorsítótár kiürítése",
+    "clearCacheDescription": "A gyorsítótárazott GitHub-bejelentkezések és sikertelen keresések elfelejtése, majd a profilképek újra feloldása.",
+    "clear": "Kiürítés",
+    "cleared": "Kiürítve"
+  },
+  "privacy": {
+    "description": "A távoli képek és a commitok szerzőihez gyorsítótárazott adatok kezelése."
+  },
+  "layout": {
+    "panels": "Panelek",
+    "showLeftSidebar": "Bal oldalsáv megjelenítése",
+    "showLeftSidebarDescription": "Az ágak oldalsávjának megjelenítése a bal oldalon.",
+    "showRightPanel": "Jobb panel megjelenítése",
+    "showRightPanelDescription": "A munkakönyvtár és a diff panel megjelenítése a jobb oldalon.",
+    "reset": "Visszaállítás",
+    "resetDescription": "Az alapértelmezett panelméretek visszaállítása és mindkét oldalsó panel kibontása.",
+    "resetAction": "Panel elrendezésének visszaállítása"
+  },
+  "statusBar": {
+    "title": "Állapotsáv",
+    "description": "Válaszd ki, mely elemek jelenjenek meg az alsó állapotsávban.",
+    "version": "Alkalmazásverzió",
+    "versionDescription": "Az alkalmazás verziójának megjelenítése a bal szélen.",
+    "zoom": "Nagyításvezérlő",
+    "zoomDescription": "A felületi nagyításválasztó megjelenítése.",
+    "commits": "Commitszám",
+    "commitsDescription": "A gráfban betöltött commitok számának megjelenítése.",
+    "output": "Kimenet váltása",
+    "outputDescription": "A Git kimenet panelt megnyitó gomb megjelenítése.",
+    "stagedChanged": "Előkészített és módosított fájlok",
+    "stagedChangedDescription": "Az előkészített és módosított fájlok számának megjelenítése."
+  },
+  "changes": {
+    "description": "A módosított fájlok listázásának beállítása a munkakönyvtár és a commit panelekben.",
+    "fileList": "Fájllista",
+    "treeView": "Fanézet",
+    "treeViewDescription": "A módosított fájlok csoportosítása összecsukható mappahierarchiában.",
+    "mergeConflicts": "Egyesítési konfliktusok",
+    "mergeTool": "Külső egyesítő eszköz",
+    "mergeToolDescription": "A konfliktusokhoz használandó Git mergetool neve (pl. opendiff, meld, vscode). Hagyd üresen a git config merge.tool használatához.",
+    "mergeToolPlaceholder": "git config merge.tool használata"
+  },
+  "commits": {
+    "description": "Az új commitokra alkalmazott alapértelmezett beállítások.",
+    "options": "Commitbeállítások",
+    "signOff": "Sign-off a commiton",
+    "signOffDescription": "Signed-off-by trailer hozzáadása a commit üzenetekhez (--signoff).",
+    "sign": "Commit aláírása (GPG/SSH)",
+    "signDescription": "Aláírás GPG/SSH kulccsal (-S). A git config user.signingkey beállítása szükséges."
+  },
+  "commitGraph": {
+    "description": "A gráfban megjelenő commitok és az oszlopok szabályozása.",
+    "history": "Előzmények",
+    "showAllBranches": "Minden ág megjelenítése",
+    "showAllBranchesDescription": "Minden ág commitjának megjelenítése, nem csak a checkoutolt ágé.",
+    "recentCommits": "Betöltendő legutóbbi commitok",
+    "recentCommitsSummary": "A gráfhoz betöltött commitok maximális száma.",
+    "recentCommitsDescription": "A gráfhoz betöltött commitok maximális száma. Minimum {min}; ajánlott: {recommended}.",
+    "columns": "Oszlopok",
+    "columnsDescription": "Válaszd ki, mely opcionális oszlopok jelenjenek meg a gráf soraiban.",
+    "indicators": "Jelzők",
+    "timeIndicators": "Időjelzők",
+    "timeIndicatorsDescription": "Elválasztók megjelenítése, például „1 hete”, a gráf commitjai között.",
+    "mergeIndicators": "Egyesítésjelzők",
+    "mergeIndicatorsDescription": "Az egyesítési commitok jelölése egyesítésikonnal a commit üzenet oszlopában.",
+    "columnWidths": "Oszlopszélességek",
+    "resetWidths": "Szélességek visszaállítása",
+    "columnWidthsDescription": "Pontos pixelben megadott szélességek, vagy húzd az oszlopok széleit a gráf fejlécében.",
+    "filters": "Szűrők",
+    "onlyMyWork": "Csak a saját munkám",
+    "onlyMyWorkDescription": "Az összes saját commitod és a main/qa ágak első szülő menti előzményeinek megjelenítése kontextusként. Mások mellékágai rejtve maradnak. A git user.email értékével egyező e-mailt használ.",
+    "hiddenAuthors": "Rejtett szerzők",
+    "hiddenAuthorsDescription": "Ezen szerzők commitjai rejtve maradnak a gráfban. Továbbiakat rejthetsz el egy commit jobb klikkes menüjéből.",
+    "noLoadedAuthors": "Még nincsenek betöltött szerzők. Nyiss meg egy tárolót, hogy megjelenjenek.",
+    "clearHiddenAuthors": "Összes szerző megjelenítése"
+  },
+  "columnDescriptions": {
+    "author": "A commit szerzőjének profilképe és neve megjelenítése minden sorban.",
+    "sha": "A commit rövid hash-ének megjelenítése minden sorban.",
+    "when": "Annak megjelenítése, mennyi ideje készült az egyes commitok."
+  },
+  "sidebar": {
+    "description": "Válaszd ki, hogyan jelenjen meg az oldalsáv egyes ágszakaszai: kibontva, a fejlécére összecsukva vagy teljesen elrejtve.",
+    "sections": "Szakaszok"
+  },
+  "sectionDescriptions": {
+    "favorites": "Az oldalsáv tetején megjelenített rögzített ágak.",
+    "localBranches": "Helyi ágak listája és ágcsoportok.",
+    "remoteBranches": "Távoli követő ágak, távoli tároló szerint csoportosítva.",
+    "tags": "Annotált és könnyű címkék a tárolóban.",
+    "stashes": "Mentett stashok üzenettel és ágkontextussal.",
+    "worktrees": "Kapcsolt worktree-k és checkout útvonalaik."
+  },
+  "sync": {
+    "description": "A távoli követő ágak frissítése az alkalmazás elhagyása nélkül.",
+    "backgroundFetch": "Háttérbeli fetch",
+    "autoFetchInterval": "Automatikus fetch időköze",
+    "autoFetchIntervalDescription": "Az összes távoli tároló csendes fetch-elése ütemezetten. Banner és értesítés nélkül — a gráf csak frissül."
+  },
+  "intervals": {
+    "disabled": "Kikapcsolva",
+    "everyMinute": "Percenként",
+    "every5Minutes": "5 percenként",
+    "every10Minutes": "10 percenként",
+    "every30Minutes": "30 percenként",
+    "everyHour": "Óránként",
+    "every2Hours": "2 óránként"
+  },
+  "credits": {
+    "version": "{version} verzió",
+    "description": "Ingyenes, nyílt forráskódú asztali Git kliens (Tauri 2, Vue 3, TypeScript, Rust) — gráf-központú alternatíva a GitKrakenhez, commit gráffal, ágakkal, előkészítéssel és valódi helyi Git műveletekkel.",
+    "builtBy": "Készítette",
+    "license": "{license} licenc",
+    "website": "Weboldal",
+    "sourceCode": "Forráskód",
+    "sponsor": "Támogatás a Ko-fi-n",
+    "links": "Hivatkozások",
+    "openSource": "Nyílt forráskód",
+    "openSourceDescription": "A Git Light ezeknek a projekteknek és közreműködőiknek köszönhetően jöhetett létre."
+  },
+  "columns": {
+    "author": "Szerző",
+    "sha": "SHA",
+    "when": "Mikor"
+  },
+  "columnWidths": {
+    "refs": "Ág / címke",
+    "graph": "Gráf",
+    "commit": "Commit",
+    "author": "Szerző",
+    "sha": "SHA",
+    "when": "Mikor",
+    "ariaLabel": "{name} oszlopszélessége",
+    "hidden": "{range} · rejtve"
+  },
+  "sections": {
+    "favorites": "Kedvencek",
+    "localBranches": "Helyi",
+    "remoteBranches": "Távoli",
+    "tags": "Címkék",
+    "stashes": "Stashok",
+    "worktrees": "Worktree-k"
+  },
+  "sectionStates": {
+    "expanded": "Kibontva",
+    "collapsed": "Összecsukva",
+    "hidden": "Rejtve"
+  },
+  "themes": {
+    "default": {
+      "label": "Alapértelmezett",
+      "description": "Sötét paletta kék kiemelésekkel."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klasszikus Dracula téma lila és rózsaszín kiemelésekkel."
+    },
+    "light": {
+      "label": "Világos",
+      "description": "Tiszta világos paletta a GitHub és a VS Code ihlette."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Sötét, meleg szénszürke paletta a claude.ai ihlette."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Sötétkék Tokyo Night paletta élénk kék és lila kiemelésekkel."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Hűvös sarkvidéki kékesszürke paletta fagyos kiemelésekkel."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Meleg retró paletta merész sárga és földes árnyalatokkal."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Tompított éjféli paletta lágy rózsaszín és írisz kiemelésekkel."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "A jól ismert Atom One Dark paletta kék kiemeléssel."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Alacsony kontrasztú meleg világos paletta a Solarizedból."
+    },
+    "custom": {
+      "label": "Egyéni",
+      "description": "Válaszd ki a saját alap színeidet, a többit automatikusan számoljuk."
+    },
+    "system": {
+      "label": "Rendszer",
+      "description": "Az operációs rendszer megjelenéséhez igazodik."
+    }
+  },
+  "customTheme": {
+    "title": "Egyéni színek",
+    "description": "Válaszd ki az alapszíneket. A szegélyek, a hover állapotok, a tompított szöveg és a szintaxiskiemelés ezekből származnak.",
+    "reset": "Színek visszaállítása",
+    "app": "Háttér",
+    "panel": "Felület",
+    "fg": "Szöveg",
+    "accent": "Kiemelés",
+    "success": "Siker",
+    "warning": "Figyelmeztetés",
+    "danger": "Veszély"
+  },
+  "shortcuts": {
+    "disable": "{name} billentyűparancs kikapcsolása",
+    "reset": "{name} billentyűparancs visszaállítása",
+    "conflictsWith": "Ütközik ezzel: {names}",
+    "description": "Kattints egy billentyűparancsra új rögzítéséhez. Az Esc megszakítja. Az ütközések kiemelve jelennek meg.",
+    "restoreDefaults": "Alapértelmezések visszaállítása",
+    "disableTooltip": "Kikapcsolás (billentyűparancs törlése)",
+    "resetTooltip": "Visszaállítás alapértelmezésre",
+    "recordHint": "Kattints az új billentyűparancs rögzítéséhez",
+    "recordingHint": "Nyomd le a billentyűparancsot, az Esc megszakítja",
+    "recording": "Nyomd le a billentyűket…"
+  },
+  "search": {
+    "title": "Beállítások keresése",
+    "open": "Beállítások keresése",
+    "openTooltip": "Beállítások keresése (/)",
+    "placeholder": "Beállítások keresése…",
+    "resultOne": "{count} találat",
+    "resultMany": "{count} találat",
+    "empty": "Nincs a következőnek megfelelő beállítás: „{query}”.",
+    "columnAuthor": "Szerző oszlop",
+    "columnSha": "SHA oszlop",
+    "columnWhen": "Mikor oszlop",
+    "credits": "Készítők és verzió",
+    "creditsDescription": "Alkalmazásverzió, szerzői hivatkozások és külső felek kreditjei.",
+    "shortcutDescription": "Billentyűparancs · {category}"
+  },
+  "editor": {
+    "font": "Betűtípus",
+    "defaultFont": "Alapértelmezett",
+    "monospaceOnly": "Csak monospace betűtípusok megjelenítése",
+    "fontSize": "Betűméret",
+    "tabSize": "Tabulátorméret",
+    "display": "Megjelenítés",
+    "syntaxHighlighting": "Szintaxiskiemelés",
+    "lineNumbers": "Sorszámok megjelenítése",
+    "wordWrap": "Automatikus sortörés"
+  }
+}

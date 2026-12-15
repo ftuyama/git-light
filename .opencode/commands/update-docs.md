@@ -35,7 +35,7 @@ Update every doc file so it reflects the codebase **right now**. Do not invent f
 
 ### Refresh screenshots
 
-[README.md](README.md) embeds the hero `docs/screenshot.png` plus four gallery images in `docs/screenshots/`; the landing page (`site/index.html` + `site/locales/*.json`) reuses the hero and embeds the same gallery. Regenerate the full set whenever the UI has changed visually since the last release.
+[README.md](README.md) embeds the hero `docs/screenshot.png` plus six gallery images in `docs/screenshots/`; the landing page (`site/index.html` + `site/locales/*.json`) reuses the hero and embeds the same gallery. Regenerate the full set whenever the UI has changed visually since the last release.
 
 1. **Run the mock UI** with the AwesomeShop repo so every capture is reproducible:
 
@@ -43,18 +43,20 @@ Update every doc file so it reflects the codebase **right now**. Do not invent f
    VITE_USE_MOCK=true npx vite --port 1421 --strictPort
    ```
 
-2. **Open** <http://localhost:1421> at **1440×900** and expand the left sidebar (`Expand left panel`).
+2. **Open** <http://localhost:1421> at **1440×900** with a dark color scheme and expand the left sidebar (`Expand left panel`).
 3. **Capture** these exact views:
 
    | File | View / actions |
    |------|----------------|
    | `docs/screenshot.png` | Main repository view — sidebar, commit graph, working tree, commit box |
    | `docs/screenshots/diff-viewer.png` | Click `docs/elliptical.ts` in the working tree — diff with hunks and stage actions |
+   | `docs/screenshots/conflict-view.png` | Open <http://localhost:1421/?mock=conflict> and click `src/features/payment/checkout.ts` under Conflicts |
+   | `docs/screenshots/blame-view.png` | Click `docs/elliptical.ts`, then click **Blame** in the diff header |
    | `docs/screenshots/search.png` | Search (`Cmd/Ctrl+Shift+F`), type `payment`, press Enter, wait for file results |
    | `docs/screenshots/command-palette.png` | Command palette (`Cmd/Ctrl+K`) over the main view |
    | `docs/screenshots/settings.png` | Settings → Appearance, showing the palette grid |
 
-   Mock mode serves deterministic diffs from `src/data/mockDiff.ts`. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. Do not add, rename or remove gallery files — `README.md` links these paths.
+   Mock mode serves deterministic diffs, conflict and blame content from `src/data/mockDiff.ts`, `src/data/mockConflict.ts` and `src/data/mockBlame.ts`; `?mock=conflict` loads AwesomeShop in a conflicted merge. Skip browser-only placeholders such as the terminal panel, which says it is available only in the desktop app. Do not add, rename or remove gallery files — `README.md` links these paths.
 4. **Sync copy** in `site/locales/*.json` (and `site/index.html` for structure) if the visible UI changed, then run `npm run site:build`:
    - `.screenshot-title` (window title in the faux titlebar)
    - hero and gallery `<img alt="…">` (describe what is on screen)
@@ -83,6 +85,6 @@ Prefer a window screenshot over cropping browser chrome. If automated capture is
 
 - [ ] Codebase scanned; docs reflect current features and stack
 - [ ] README.md, ARCHITECTURE.md, site/locales/*.json, and docs/llms.txt updated; `npm run site:build` run
-- [ ] `docs/screenshot.png` and all four `docs/screenshots/*.png` gallery assets refreshed; README captions, landing page alt/titlebar copy and gallery captions match
+- [ ] `docs/screenshot.png` and all six `docs/screenshots/*.png` gallery assets refreshed; README captions, landing page alt/titlebar copy and gallery captions match
 - [ ] Landing page FAQ and `FAQPage` JSON-LD mirror the `README.md` FAQ
 - [ ] Summary returned: files changed (including `docs/screenshot.png` if updated), reminder to run `/release` when ready to bump version and tag

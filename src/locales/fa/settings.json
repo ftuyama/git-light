@@ -1,0 +1,310 @@
+{
+  "button": "تنظیمات",
+  "dialog": {
+    "title": "ترجیحات",
+    "close": "بستن ترجیحات"
+  },
+  "categories": {
+    "general": "عمومی",
+    "appearance": "ظاهر",
+    "editor": "ویرایشگر",
+    "interface": "رابط کاربری",
+    "language": "زبان",
+    "views": "نماها",
+    "commitGraph": "نمودار کامیت",
+    "sidebar": "نوار کناری",
+    "repository": "مخزن",
+    "changes": "تغییرات",
+    "commits": "کامیت‌ها",
+    "sync": "همگام‌سازی",
+    "application": "برنامه",
+    "privacy": "حریم خصوصی",
+    "shortcuts": "میانبرها",
+    "credits": "اعتبارها"
+  },
+  "appearance": {
+    "theme": "پوسته رنگی",
+    "themeDescription": "یک پالت رنگی برای رابط برنامه انتخاب کنید.",
+    "typography": "تایپوگرافی",
+    "codeColors": "رنگ‌های کد",
+    "codeColorsDescription": "رنگ‌های نحو مورد استفاده برای کد در دیف‌ها و بلیم را انتخاب کنید."
+  },
+  "syntaxThemes": {
+    "app": "هماهنگ با پوسته برنامه",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "حالت رابط",
+    "description": "حالت ابتدایی اقدامات پیشرفته مانند استش، ریبیس و ترمینال را پنهان می‌کند. حالت پیشرفته همه چیز را نمایش می‌دهد.",
+    "basic": "ابتدایی",
+    "basicDescription": "فقط اقدامات ضروری Git. استش، ریبیس، چری‌پیک، برچسب‌ها و موارد دیگر پنهان می‌شوند.",
+    "advanced": "پیشرفته",
+    "advancedDescription": "نوار ابزار کامل، بخش‌های نوار کناری و اقدامات کامیت."
+  },
+  "fontSize": {
+    "title": "اندازه قلم",
+    "description": "افزایش یا کاهش اندازه متن و عناصر رابط در سراسر برنامه."
+  },
+  "language": {
+    "title": "زبان",
+    "description": "زبان رابط برنامه.",
+    "system": "سیستم",
+    "systemDescription": "از زبان سیستم عامل خود پیروی کنید. در حال حاضر {language}."
+  },
+  "avatars": {
+    "title": "آواتارها",
+    "authorAvatars": "آواتارهای نویسنده",
+    "authorAvatarsDescription": "بارگذاری تصاویر GitHub و Gravatar برای نویسندگان کامیت. برای نمایش فقط حروف اول و ارسال نکردن هیچ درخواست آواتار، آن را خاموش کنید.",
+    "clearCache": "پاک کردن حافظه نهان آواتار",
+    "clearCacheDescription": "ورودهای GitHub و جستجوهای ناموفق کش‌شده را فراموش کنید، سپس آواتارها را دوباره بازیابی کنید.",
+    "clear": "پاک کردن",
+    "cleared": "پاک شد"
+  },
+  "privacy": {
+    "description": "کنترل تصاویر ریموت و داده‌های کش‌شده برای نویسندگان کامیت."
+  },
+  "layout": {
+    "panels": "پنل‌ها",
+    "showLeftSidebar": "نمایش نوار کناری چپ",
+    "showLeftSidebarDescription": "نمایش نوار کناری شاخه‌ها در سمت چپ.",
+    "showRightPanel": "نمایش پنل راست",
+    "showRightPanelDescription": "نمایش درخت کاری و پنل دیف در سمت راست.",
+    "reset": "بازنشانی",
+    "resetDescription": "بازیابی اندازه‌های پیش‌فرض پنل‌ها و باز کردن هر دو پنل کناری.",
+    "resetAction": "بازنشانی چیدمان پنل"
+  },
+  "statusBar": {
+    "title": "نوار وضعیت",
+    "description": "انتخاب کنید کدام موارد در نوار وضعیت پایین نمایش داده شوند.",
+    "version": "نسخه برنامه",
+    "versionDescription": "نمایش نسخه برنامه در لبه چپ.",
+    "zoom": "کنترل بزرگ‌نمایی",
+    "zoomDescription": "نمایش انتخابگر بزرگ‌نمایی رابط.",
+    "commits": "تعداد کامیت‌ها",
+    "commitsDescription": "نمایش تعداد کامیت‌های بارگذاری‌شده در نمودار.",
+    "output": "کلید خروجی",
+    "outputDescription": "نمایش دکمه باز کردن پنل خروجی Git.",
+    "stagedChanged": "فایل‌های استیج‌شده و تغییریافته",
+    "stagedChangedDescription": "نمایش تعداد فایل‌های استیج‌شده و تغییریافته."
+  },
+  "changes": {
+    "description": "کنترل نحوه فهرست شدن فایل‌های تغییریافته در درخت کاری و پنل‌های کامیت.",
+    "fileList": "فهرست فایل",
+    "treeView": "نمای درختی",
+    "treeViewDescription": "گروه‌بندی فایل‌های تغییریافته در سلسله‌مراتب پوشه‌های قابل جمع‌شدن.",
+    "mergeConflicts": "تعارض‌های ادغام",
+    "mergeTool": "ابزار ادغام خارجی",
+    "mergeToolDescription": "نام mergetool در Git برای استفاده در تعارض‌ها (مثلاً opendiff، meld، vscode). برای استفاده از git config merge.tool خالی بگذارید.",
+    "mergeToolPlaceholder": "استفاده از git config merge.tool"
+  },
+  "commits": {
+    "description": "گزینه‌های پیش‌فرض اعمال‌شده روی کامیت‌های جدید.",
+    "options": "گزینه‌های کامیت",
+    "signOff": "امضای تأیید کامیت",
+    "signOffDescription": "افزودن دنباله Signed-off-by به پیام‌های کامیت (--signoff).",
+    "sign": "امضای کامیت (GPG/SSH)",
+    "signDescription": "امضا با کلید GPG/SSH (-S). نیازمند user.signingkey در git config است."
+  },
+  "commitGraph": {
+    "description": "کنترل اینکه کدام کامیت‌ها در نمودار ظاهر شوند و کدام ستون‌ها نمایش داده شوند.",
+    "history": "تاریخچه",
+    "showAllBranches": "نمایش همه شاخه‌ها",
+    "showAllBranchesDescription": "نمایش کامیت‌های همه شاخه‌ها، نه فقط شاخه چک‌اوت‌شده.",
+    "recentCommits": "کامیت‌های اخیر برای بارگذاری",
+    "recentCommitsSummary": "حداکثر تعداد کامیت‌های واکشی‌شده برای نمودار.",
+    "recentCommitsDescription": "حداکثر تعداد کامیت‌های واکشی‌شده برای نمودار. حداقل {min}؛ {recommended} توصیه می‌شود.",
+    "columns": "ستون‌ها",
+    "columnsDescription": "انتخاب کنید کدام ستون‌های اختیاری در ردیف‌های نمودار نمایش داده شوند.",
+    "indicators": "نشانگرها",
+    "timeIndicators": "نشانگرهای زمان",
+    "timeIndicatorsDescription": "نمایش جداکننده‌هایی مانند «یک هفته پیش» بین کامیت‌ها در نمودار.",
+    "mergeIndicators": "نشانگرهای ادغام",
+    "mergeIndicatorsDescription": "علامت‌گذاری کامیت‌های ادغام با یک نماد ادغام در ستون پیام کامیت.",
+    "columnWidths": "عرض ستون‌ها",
+    "resetWidths": "بازنشانی عرض‌ها",
+    "columnWidthsDescription": "عرض دقیق به پیکسل، یا لبه‌های ستون را در سربرگ نمودار بکشید.",
+    "filters": "فیلترها",
+    "onlyMyWork": "فقط کارهای من",
+    "onlyMyWorkDescription": "نمایش همه کامیت‌های شما به علاوه تاریخچه والد اول main/qa برای زمینه. شاخه‌های کناری سایر افراد پنهان می‌مانند. با ایمیل موجود در git user.email مطابقت داده می‌شود.",
+    "hiddenAuthors": "نویسندگان پنهان",
+    "hiddenAuthorsDescription": "کامیت‌های این نویسندگان از نمودار پنهان می‌شوند. با منوی کلیک راست کامیت، افراد بیشتری را پنهان کنید.",
+    "noLoadedAuthors": "هنوز نویسنده‌ای بارگذاری نشده است. برای دیدن آن‌ها یک مخزن باز کنید.",
+    "clearHiddenAuthors": "نمایش همه نویسندگان"
+  },
+  "columnDescriptions": {
+    "author": "نمایش آواتار و نام نویسنده کامیت در هر ردیف.",
+    "sha": "نمایش هش خلاصه کامیت در هر ردیف.",
+    "when": "نمایش مدت زمان گذشته از هر کامیت."
+  },
+  "sidebar": {
+    "description": "انتخاب کنید هر بخش نوار کناری شاخه‌ها چگونه نمایش داده شود: باز، جمع‌شده به سربرگ، یا کاملاً پنهان.",
+    "sections": "بخش‌ها"
+  },
+  "sectionDescriptions": {
+    "favorites": "شاخه‌های سنجاق‌شده در بالای نوار کناری نمایش داده می‌شوند.",
+    "localBranches": "فهرست شاخه‌های محلی و گروه‌های شاخه.",
+    "remoteBranches": "شاخه‌های ردیابی ریموت گروه‌بندی‌شده بر اساس ریموت.",
+    "tags": "برچسب‌های حاشیه‌نویسی‌شده و سبک در مخزن.",
+    "stashes": "استش‌های ذخیره‌شده با پیام و زمینه شاخه.",
+    "worktrees": "ورک‌تری‌های پیوندی و مسیرهای چک‌اوت آن‌ها."
+  },
+  "sync": {
+    "description": "تازه نگه داشتن شاخه‌های ردیابی ریموت بدون خروج از برنامه.",
+    "backgroundFetch": "فچ پس‌زمینه",
+    "autoFetchInterval": "فاصله فچ خودکار",
+    "autoFetchIntervalDescription": "فچ بی‌صدای همه ریموت‌ها به‌صورت زمان‌بندی‌شده. بدون بنر، بدون اعلان — نمودار فقط به‌روز می‌شود."
+  },
+  "intervals": {
+    "disabled": "غیرفعال",
+    "everyMinute": "هر دقیقه",
+    "every5Minutes": "هر ۵ دقیقه",
+    "every10Minutes": "هر ۱۰ دقیقه",
+    "every30Minutes": "هر ۳۰ دقیقه",
+    "everyHour": "هر ساعت",
+    "every2Hours": "هر ۲ ساعت"
+  },
+  "credits": {
+    "version": "نسخه {version}",
+    "description": "مشتری دسکتاپ Git رایگان و متن‌باز (Tauri 2، Vue 3، TypeScript، Rust) — جایگزین نمودارمحور GitKraken با نمودار کامیت، شاخه‌ها، استیج و عملیات واقعی Git محلی.",
+    "builtBy": "ساخته‌شده توسط",
+    "license": "مجوز {license}",
+    "website": "وب‌سایت",
+    "sourceCode": "کد منبع",
+    "sponsor": "حمایت در Ko-fi",
+    "links": "پیوندها",
+    "openSource": "متن‌باز",
+    "openSourceDescription": "Git Light با این پروژه‌ها و مشارکت‌کنندگان آن‌ها ممکن شده است."
+  },
+  "columns": {
+    "author": "نویسنده",
+    "sha": "SHA",
+    "when": "زمان"
+  },
+  "columnWidths": {
+    "refs": "شاخه / برچسب",
+    "graph": "نمودار",
+    "commit": "کامیت",
+    "author": "نویسنده",
+    "sha": "SHA",
+    "when": "زمان",
+    "ariaLabel": "عرض ستون {name}",
+    "hidden": "{range} · پنهان"
+  },
+  "sections": {
+    "favorites": "برگزیده‌ها",
+    "localBranches": "محلی",
+    "remoteBranches": "ریموت",
+    "tags": "برچسب‌ها",
+    "stashes": "استش‌ها",
+    "worktrees": "ورک‌تری‌ها"
+  },
+  "sectionStates": {
+    "expanded": "باز",
+    "collapsed": "جمع‌شده",
+    "hidden": "پنهان"
+  },
+  "themes": {
+    "default": {
+      "label": "پیش‌فرض",
+      "description": "پالت تیره با جزئیات آبی."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "پوسته کلاسیک Dracula با جزئیات بنفش و صورتی."
+    },
+    "light": {
+      "label": "روشن",
+      "description": "پالت روشن تمیز با الهام از GitHub و VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "پالت زغالی گرم تیره با الهام از claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "پالت آبی تیره Tokyo Night با جزئیات آبی و بنفش زنده."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "پالت آبی-خاکستری قطبی خنک با جزئیات یخبندان."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "پالت رتروی گرم با زرد پررنگ و رنگ‌های خاکی."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "پالت نیمه‌شب ملایم با جزئیات صورتی ملایم و زنبق."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "پالت آشنای Atom One Dark با جزئیات آبی."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "پالت روشن گرم کم‌کنتراست از Solarized."
+    },
+    "custom": {
+      "label": "سفارشی",
+      "description": "رنگ‌های پایه خود را انتخاب کنید و بقیه به‌طور خودکار استخراج می‌شوند."
+    },
+    "system": {
+      "label": "سیستم",
+      "description": "با ظاهر سیستم عامل شما مطابقت دارد."
+    }
+  },
+  "customTheme": {
+    "title": "رنگ‌های سفارشی",
+    "description": "رنگ‌های پایه را انتخاب کنید. حاشیه‌ها، حالت‌های شناوری، متن کم‌رنگ و برجسته‌سازی نحو از آن‌ها استخراج می‌شوند.",
+    "reset": "بازنشانی رنگ‌ها",
+    "app": "پس‌زمینه",
+    "panel": "سطح",
+    "fg": "متن",
+    "accent": "تأکیدی",
+    "success": "موفقیت",
+    "warning": "هشدار",
+    "danger": "خطر"
+  },
+  "shortcuts": {
+    "disable": "غیرفعال کردن میانبر {name}",
+    "reset": "بازنشانی میانبر {name}",
+    "conflictsWith": "تعارض با: {names}",
+    "description": "برای ثبت میانبر جدید روی یک میانبر کلیک کنید. Esc لغو می‌کند. تعارض‌ها برجسته می‌شوند.",
+    "restoreDefaults": "بازیابی پیش‌فرض‌ها",
+    "disableTooltip": "غیرفعال کردن (پاک کردن میانبر)",
+    "resetTooltip": "بازنشانی به پیش‌فرض",
+    "recordHint": "برای ثبت میانبر جدید کلیک کنید",
+    "recordingHint": "کلیدهای میانبر را فشار دهید، Esc برای لغو",
+    "recording": "کلیدها را فشار دهید…"
+  },
+  "search": {
+    "title": "جستجوی تنظیمات",
+    "open": "جستجوی تنظیمات",
+    "openTooltip": "جستجوی تنظیمات (/)",
+    "placeholder": "جستجوی تنظیمات…",
+    "resultOne": "{count} نتیجه",
+    "resultMany": "{count} نتیجه",
+    "empty": "هیچ تنظیمی با «{query}» مطابقت ندارد.",
+    "columnAuthor": "ستون نویسنده",
+    "columnSha": "ستون SHA",
+    "columnWhen": "ستون زمان",
+    "credits": "اعتبارها و نسخه",
+    "creditsDescription": "نسخه برنامه، پیوندهای نویسنده و اعتبارهای شخص ثالث.",
+    "shortcutDescription": "میانبر · {category}"
+  },
+  "editor": {
+    "font": "قلم",
+    "defaultFont": "پیش‌فرض",
+    "monospaceOnly": "نمایش فقط قلم‌های تک‌عرض",
+    "fontSize": "اندازه قلم",
+    "tabSize": "اندازه تب",
+    "display": "نمایش",
+    "syntaxHighlighting": "برجسته‌سازی نحو",
+    "lineNumbers": "نمایش شماره خطوط",
+    "wordWrap": "شکستن خطوط"
+  }
+}

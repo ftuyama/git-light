@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { toRaw } from 'vue'
 import type { CommitPageInfo } from '@shared/git/models'
 import { normalizeRepoPath } from '@/lib/git/repoPath'
+import { currentPreferencesKey } from '@/lib/profiles'
 import type {
   Author,
   Branch,
@@ -123,6 +124,90 @@ export function applyCachedTabState(store: CacheableStore, cached: CachedTabStat
     return
   }
   Object.assign(store, patch)
+}
+
+const PERSISTED_SNAPSHOT_VERSION = 1
+const PERSISTED_SNAPSHOT_PREFIX = 'git-light:startup-snapshot:'
+// Large repositories should not turn every launch into a multi-megabyte parse.
+const MAX_PERSISTED_SNAPSHOT_BYTES = 2_000_000
+let persistTimer: ReturnType<typeof setTimeout> | undefined
+
+function hasLocalStorage(): boolean {
+  return typeof localStorage !== 'undefined' && typeof window !== 'undefined'
+}
+
+function persistedSnapshotKey(): string {
+  return `${PERSISTED_SNAPSHOT_PREFIX}${currentPreferencesKey()}`
+}
+
+function isCachedTabState(value: unknown): value is CachedTabState {
+  if (!value || typeof value !== 'object') return false
+  const cached = value as Partial<CachedTabState>
+  return (
+    typeof cached.path === 'string' &&
+    !!cached.repository &&
+    typeof cached.repository.path === 'string' &&
+    typeof cached.savedAt === 'number' &&
+    Array.isArray(cached.commits) &&
+    Array.isArray(cached.branches) &&
+    Array.isArray(cached.tags) &&
+    Array.isArray(cached.stashes) &&
+    Array.isArray(cached.worktrees) &&
+    Array.isArray(cached.workingTree) &&
+    !!cached.layout &&
+    Array.isArray(cached.layout.nodes) &&
+    Array.isArray(cached.layout.bands) &&
+    typeof cached.layout.maxLanes === 'number'
+  )
+}
+
+/**
+ * Reads the last active tab snapshot persisted by the previous session so a
+ * warm launch can paint the repository before touching git. Returns null on
+ * first launch, after an upgrade that changed the shape, or on corrupt data;
+ * callers then fall back to the regular restore path.
+ */
+export function loadPersistedTabSnapshot(): CachedTabState | null {
+  if (!hasLocalStorage()) return null
+  try {
+    const raw = localStorage.getItem(persistedSnapshotKey())
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { version?: number; snapshot?: unknown }
+    if (parsed?.version !== PERSISTED_SNAPSHOT_VERSION) return null
+    return isCachedTabState(parsed.snapshot) ? parsed.snapshot : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Saves the live tab snapshot for the next launch, debounced so the
+ * serialization never competes with the paint that triggered it. Quota or
+ * private-mode failures are ignored: the next launch simply waits for git.
+ */
+export function schedulePersistTabSnapshot(store: CacheableStore): void {
+  if (!hasLocalStorage()) return
+  if (persistTimer) clearTimeout(persistTimer)
+  persistTimer = setTimeout(() => {
+    persistTimer = undefined
+    const save = (): void => {
+      const snapshot = captureTabState(store)
+      if (!snapshot) return
+      const raw = JSON.stringify({ version: PERSISTED_SNAPSHOT_VERSION, snapshot })
+      if (raw.length > MAX_PERSISTED_SNAPSHOT_BYTES) return
+      try {
+        localStorage.setItem(persistedSnapshotKey(), raw)
+      } catch {
+        /* storage unavailable or full */
+      }
+    }
+    // Serialize in idle time so the save never competes with a fresh paint.
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(save, { timeout: 1500 })
+    } else {
+      save()
+    }
+  }, 800)
 }
 
 export const useRepoTabCacheStore = defineStore('repoTabCache', {

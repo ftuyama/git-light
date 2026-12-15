@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "شاخه / برچسب",
+    "graph": "نمودار",
+    "sha": "SHA",
+    "when": "زمان"
+  },
+  "showColumns": "نمایش ستون‌ها",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "زمان",
+    "timeIndicators": "نشانگرهای زمان",
+    "mergeIndicators": "نشانگرهای ادغام"
+  },
+  "empty": {
+    "title": "هنوز کامیتی وجود ندارد",
+    "body": "اولین کامیت خود را بسازید تا تاریخچه اینجا نمایش داده شود."
+  },
+  "loadingMore": "در حال بارگذاری کامیت‌های بیشتر…",
+  "commitRow": {
+    "hiddenRefs": "+{count} بیشتر",
+    "mergeCommit": "کامیت ادغام"
+  },
+  "branchInput": {
+    "placeholder": "نام شاخه را وارد کنید"
+  },
+  "commitMenu": {
+    "checkout": "چک‌اوت کامیت",
+    "createBranch": "ایجاد شاخه در اینجا",
+    "mergeBranchIntoCurrent": "ادغام {branch} در {current}",
+    "rebaseCurrentOntoBranch": "ریبیس {current} روی {branch}",
+    "deleteBranch": "حذف {branch}",
+    "cherryPick": "چری‌پیک",
+    "revert": "بازگرداندن کامیت",
+    "mergeIntoCurrent": "ادغام در شاخه فعلی",
+    "merge": "ادغام",
+    "squashMerge": "ادغام اسکواش",
+    "rebaseFromHere": "ریبیس از اینجا",
+    "interactiveRebase": "ریبیس تعاملی از اینجا",
+    "resetToHere": "ریست شاخه فعلی به اینجا",
+    "resetSoft": "نرم",
+    "resetMixed": "ترکیبی",
+    "resetHard": "سخت",
+    "copySha": "کپی SHA",
+    "openOnGithub": "باز کردن در GitHub",
+    "hideAuthor": "پنهان کردن کامیت‌های {name}",
+    "cherryPickCount": "چری‌پیک {count} کامیت…",
+    "squashCount": "اسکواش {count} کامیت…",
+    "rebaseSelection": "ریبیس کامیت‌های انتخاب‌شده…",
+    "clearSelection": "پاک کردن انتخاب",
+    "compareSelection": "مقایسه کامیت‌های انتخاب‌شده",
+    "copyTagName": "کپی نام برچسب"
+  },
+  "branchMenu": {
+    "checkout": "چک‌اوت",
+    "checkoutLocal": "چک‌اوت شاخه محلی",
+    "createBranch": "ایجاد شاخه در اینجا",
+    "createWorktree": "ایجاد ورک‌تری از شاخه",
+    "mergeIntoCurrent": "ادغام در شاخه فعلی",
+    "rebaseCurrentOntoThis": "ریبیس شاخه فعلی روی این",
+    "interactiveRebaseOntoThis": "ریبیس تعاملی روی این…",
+    "cherryPickTip": "چری‌پیک کامیت نوک",
+    "copyBranchName": "کپی نام شاخه",
+    "copyTipSha": "کپی SHA کامیت نوک",
+    "copyCommitLink": "کپی پیوند کامیت در GitHub",
+    "copyBranchLink": "کپی پیوند شاخه در GitHub",
+    "copy": "کپی",
+    "compareWithCurrent": "مقایسه با شاخه فعلی",
+    "setUpstream": "تنظیم آپ‌استریم…",
+    "rename": "تغییر نام…",
+    "pin": "سنجاق به برگزیده‌ها",
+    "unpin": "برداشتن سنجاق از برگزیده‌ها",
+    "createTag": "ایجاد برچسب در اینجا…",
+    "deleteRemote": "حذف شاخه ریموت",
+    "delete": "حذف شاخه",
+    "rebaseSelectionOnto": "ریبیس {count} کامیت روی این شاخه",
+    "solo": "انفرادی",
+    "stopSolo": "توقف حالت انفرادی"
+  },
+  "stashMenu": {
+    "apply": "اعمال استش",
+    "pop": "پاپ استش",
+    "delete": "حذف استش",
+    "editMessage": "ویرایش پیام استش"
+  },
+  "stashRow": {
+    "wipOn": "WIP روی {branch}",
+    "wip": "WIP",
+    "unknownBase": "پایه نامشخص",
+    "hint": "پایه {sha} · خارج از نما",
+    "hintWithSubject": "پایه {sha} · {subject} · خارج از نما",
+    "title": "استش روی {base} ایجاد شده است. این کامیت در پنجره بارگذاری‌شده نیست (کامیت‌های بیشتری بارگذاری کنید) یا با amend/rebase بازنویسی شده است — در این صورت استش را به‌صورت دستی روی کامیت جانشین اعمال کنید.",
+    "titleWithSubject": "استش روی {base}، «{subject}» ایجاد شده است. این کامیت در پنجره بارگذاری‌شده نیست (کامیت‌های بیشتری بارگذاری کنید) یا با amend/rebase بازنویسی شده است — در این صورت استش را به‌صورت دستی روی کامیت جانشین اعمال کنید.",
+    "boxTitleNoBase": "استش (پایه نامشخص)",
+    "boxTitle": "استش روی {sha}",
+    "boxTitleOutsideView": "استش روی {sha} — خارج از نمای بارگذاری‌شده",
+    "boxTitleOutsideViewWithSubject": "استش روی {sha} «{subject}» — خارج از نمای بارگذاری‌شده"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "پیام کامیت",
+    "worktreeOn": "روی {branch}",
+    "status": {
+      "modified": "تغییریافته",
+      "added": "افزوده‌شده",
+      "deleted": "حذف‌شده",
+      "renamed": "تغییرنام‌یافته",
+      "copied": "کپی‌شده",
+      "conflicted": "دارای تعارض",
+      "ignored": "نادیده‌گرفته‌شده"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA در کلیپ‌بورد کپی شد",
+    "openingOnGithub": "در حال باز کردن کامیت در GitHub",
+    "noGithubRemote": "ریموت GitHub برای این مخزن پیکربندی نشده است",
+    "clipboardUnavailable": "کلیپ‌بورد در دسترس نیست",
+    "copyFailed": "نمی‌توان در کلیپ‌بورد کپی کرد",
+    "copied": "{target} کپی شد",
+    "selectionNotLoaded": "برخی از کامیت‌های انتخاب‌شده بارگذاری نشده‌اند.",
+    "linearRangeRequired": "یک بازه پیوسته و خطی روی شاخه فعلی انتخاب کنید.",
+    "rebaseFromHead": "بازه انتخاب‌شده باید نوک شاخه فعلی را شامل شود.",
+    "rootCommitRange": "بازه‌ای که از کامیت ریشه شروع شود قابل ریبیس نیست."
+  },
+  "copyTarget": {
+    "branchName": "نام شاخه",
+    "commitSha": "SHA کامیت",
+    "link": "پیوند",
+    "tagName": "نام برچسب"
+  },
+  "timeMarkers": {
+    "hour1": "۱ ساعت پیش",
+    "hours2": "۲ ساعت پیش",
+    "hours6": "۶ ساعت پیش",
+    "day1": "یک روز پیش",
+    "days2": "۲ روز پیش",
+    "week1": "یک هفته پیش",
+    "weeks2": "۲ هفته پیش",
+    "month1": "یک ماه پیش",
+    "months2": "۲ ماه پیش",
+    "months3": "۳ ماه پیش",
+    "months6": "۶ ماه پیش",
+    "year1": "یک سال پیش",
+    "years2": "۲ سال پیش",
+    "years5": "۵ سال پیش"
+  },
+  "conflictBanner": {
+    "merge": "هنگام تلاش برای ادغام در {target}، {count} تعارض فایل یافت شد | هنگام تلاش برای ادغام در {target}، {count} تعارض فایل یافت شد",
+    "rebase": "هنگام ریبیس، {count} تعارض فایل یافت شد | هنگام ریبیس، {count} تعارض فایل یافت شد",
+    "cherryPick": "هنگام تلاش برای چری‌پیک روی {target}، {count} تعارض فایل یافت شد | هنگام تلاش برای چری‌پیک روی {target}، {count} تعارض فایل یافت شد",
+    "revert": "هنگام تلاش برای بازگرداندن تغییرات روی {target}، {count} تعارض فایل یافت شد | هنگام تلاش برای بازگرداندن تغییرات روی {target}، {count} تعارض فایل یافت شد",
+    "pending": "{count} تعارض حل‌نشده در {target} | {count} تعارض حل‌نشده در {target}"
+  },
+  "viewMenu": {
+    "title": "گزینه‌های نما",
+    "heading": "نمای کامیت",
+    "onlyMyWork": "فقط کارهای من",
+    "hiddenAuthors": "پنهان کردن کامیت‌های این نویسندگان",
+    "noAuthors": "نویسنده‌ای در نما وجود ندارد",
+    "clearHiddenAuthors": "نمایش همه نویسندگان",
+    "resetFilters": "بازنشانی فیلترهای نما",
+    "showHiddenBranches": "نمایش شاخه‌های پنهان ({count})",
+    "stopSoloing": "توقف حالت انفرادی ({count})",
+    "showHiddenRefs": "نمایش {count} برچسب/ریموت پنهان"
+  },
+  "emptyFiltered": {
+    "title": "هیچ کامیتی با فیلترهای نما مطابقت ندارد",
+    "body": "فیلترهای شما همه کامیت‌های بارگذاری‌شده را پنهان می‌کنند. برای دیدن دوباره تاریخچه آن‌ها را بازنشانی کنید.",
+    "reset": "بازنشانی فیلترهای نما"
+  },
+  "detachedHead": {
+    "title": "HEAD جداشده",
+    "message": "کامیت‌های ایجادشده در اینجا به هیچ شاخه‌ای متصل نیستند.",
+    "createBranch": "ایجاد شاخه در اینجا"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "کامیت‌های انتخاب‌شده روی کدام شاخه ریبیس شوند؟"
+  },
+  "rebaseFromHere": "ریبیس شاخه فعلی روی این کامیت"
+}

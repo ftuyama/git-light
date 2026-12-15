@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Ακύρωση",
+    "close": "Κλείσιμο",
+    "save": "Αποθήκευση",
+    "delete": "Διαγραφή",
+    "remove": "Αφαίρεση",
+    "rename": "Μετονομασία",
+    "copy": "Αντιγραφή",
+    "copied": "Αντιγράφηκε",
+    "retry": "Δοκιμή ξανά",
+    "refresh": "Ανανέωση",
+    "open": "Άνοιγμα",
+    "apply": "Εφαρμογή",
+    "discard": "Απόρριψη",
+    "confirm": "Επιβεβαίωση",
+    "create": "Δημιουργία",
+    "edit": "Επεξεργασία",
+    "add": "Προσθήκη",
+    "select": "Επιλογή",
+    "search": "Αναζήτηση",
+    "clear": "Εκκαθάριση",
+    "learnMore": "Μάθετε περισσότερα",
+    "showMore": "Εμφάνιση περισσότερων",
+    "showLess": "Εμφάνιση λιγότερων"
+  },
+  "labels": {
+    "author": "Συγγραφέας",
+    "date": "Ημερομηνία",
+    "message": "Μήνυμα",
+    "path": "Διαδρομή",
+    "branch": "Κλάδος",
+    "tag": "Ετικέτα",
+    "commit": "Commit",
+    "repository": "Αποθετήριο",
+    "remote": "Απομακρυσμένο",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Κλείσιμο worktree",
+    "checkedOutInWorktree": "Έγινε checkout στο worktree {path}",
+    "changes": "Αλλαγές",
+    "conflict": "Σύγκρουση",
+    "file": "Αρχείο",
+    "yes": "Ναι",
+    "no": "Όχι"
+  },
+  "state": {
+    "loading": "Φόρτωση…",
+    "empty": "Δεν υπάρχει τίποτα να εμφανιστεί εδώ",
+    "error": "Κάτι πήγε στραβά",
+    "unknown": "Άγνωστο",
+    "upToDate": "Ενημερωμένο"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commit",
+    "files": "{count} αρχείο | {count} αρχεία",
+    "changes": "{count} αλλαγή | {count} αλλαγές",
+    "conflicts": "{count} σύγκρουση | {count} συγκρούσεις",
+    "branches": "{count} κλάδος | {count} κλάδοι"
+  }
+}

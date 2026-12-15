@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "لغو",
+    "close": "بستن",
+    "save": "ذخیره",
+    "delete": "حذف",
+    "remove": "حذف",
+    "rename": "تغییر نام",
+    "copy": "کپی",
+    "copied": "کپی شد",
+    "retry": "تلاش مجدد",
+    "refresh": "تازه‌سازی",
+    "open": "باز کردن",
+    "apply": "اعمال",
+    "discard": "دور ریختن",
+    "confirm": "تأیید",
+    "create": "ایجاد",
+    "edit": "ویرایش",
+    "add": "افزودن",
+    "select": "انتخاب",
+    "search": "جستجو",
+    "clear": "پاک کردن",
+    "learnMore": "بیشتر بدانید",
+    "showMore": "نمایش بیشتر",
+    "showLess": "نمایش کمتر"
+  },
+  "labels": {
+    "author": "نویسنده",
+    "date": "تاریخ",
+    "message": "پیام",
+    "path": "مسیر",
+    "branch": "شاخه",
+    "tag": "برچسب",
+    "commit": "کامیت",
+    "repository": "مخزن",
+    "remote": "ریموت",
+    "stash": "استش",
+    "worktree": "ورک‌تری",
+    "closeWorktree": "بستن ورک‌تری",
+    "checkedOutInWorktree": "در ورک‌تری {path} چک‌اوت شده است",
+    "changes": "تغییرات",
+    "conflict": "تعارض",
+    "file": "فایل",
+    "yes": "بله",
+    "no": "خیر"
+  },
+  "state": {
+    "loading": "در حال بارگذاری…",
+    "empty": "چیزی برای نمایش وجود ندارد",
+    "error": "مشکلی پیش آمد",
+    "unknown": "نامشخص",
+    "upToDate": "به‌روز"
+  },
+  "count": {
+    "commits": "{count} کامیت | {count} کامیت",
+    "files": "{count} فایل | {count} فایل",
+    "changes": "{count} تغییر | {count} تغییر",
+    "conflicts": "{count} تعارض | {count} تعارض",
+    "branches": "{count} شاخه | {count} شاخه"
+  }
+}

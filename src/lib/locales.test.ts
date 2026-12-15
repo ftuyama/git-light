@@ -21,7 +21,7 @@ describe('isAppLocale', () => {
   })
 
   it('rejects unknown or non-string values', () => {
-    expect(isAppLocale('th')).toBe(false)
+    expect(isAppLocale('fi')).toBe(false)
     expect(isAppLocale('en-US')).toBe(false)
     expect(isAppLocale(null)).toBe(false)
     expect(isAppLocale(undefined)).toBe(false)
@@ -36,10 +36,14 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('en_GB')).toBe('en')
   })
 
-  it('maps every Portuguese variant to pt-BR', () => {
+  it('separates Brazilian and European Portuguese variants', () => {
     expect(normalizeLocale('pt')).toBe('pt-BR')
     expect(normalizeLocale('pt-BR')).toBe('pt-BR')
-    expect(normalizeLocale('pt-PT')).toBe('pt-BR')
+    expect(normalizeLocale('pt-PT')).toBe('pt-PT')
+    for (const tag of ['pt-AO', 'pt-MZ', 'pt-CV', 'pt-GW', 'pt-ST', 'pt-TL', 'pt-MO']) {
+      expect(normalizeLocale(tag)).toBe('pt-PT')
+    }
+    expect(normalizeLocale('pt-Latn')).toBe('pt-BR')
   })
 
   it('maps simplified and traditional Chinese', () => {
@@ -101,6 +105,12 @@ describe('normalizeLocale', () => {
       sv: ['sv-SE'],
       ar: ['ar-EG', 'ar-SA'],
       hi: ['hi-IN'],
+      fa: ['fa-IR'],
+      he: ['he-IL'],
+      th: ['th-TH'],
+      el: ['el-GR'],
+      ro: ['ro-RO'],
+      hu: ['hu-HU'],
     }
     for (const [language, regions] of Object.entries(variants)) {
       expect(normalizeLocale(language)).toBe(language)
@@ -109,8 +119,8 @@ describe('normalizeLocale', () => {
   })
 
   it('returns null for unsupported or empty input', () => {
-    expect(normalizeLocale('th-TH')).toBeNull()
-    expect(normalizeLocale('el-GR')).toBeNull()
+    expect(normalizeLocale('fi-FI')).toBeNull()
+    expect(normalizeLocale('sw-KE')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()
     expect(normalizeLocale(undefined)).toBeNull()
@@ -123,10 +133,10 @@ describe('locale applier registry', () => {
     expect(LOCALE_LABELS['pt-BR']).toContain('Português')
   })
 
-  it('flags Arabic as right-to-left', () => {
-    expect(isRtlLocale('ar')).toBe(true)
+  it('flags Arabic, Persian and Hebrew as right-to-left', () => {
+    for (const locale of ['ar', 'fa', 'he'] as const) expect(isRtlLocale(locale)).toBe(true)
     for (const locale of APP_LOCALES) {
-      if (locale !== 'ar') expect(isRtlLocale(locale)).toBe(false)
+      if (!['ar', 'fa', 'he'].includes(locale)) expect(isRtlLocale(locale)).toBe(false)
     }
   })
 

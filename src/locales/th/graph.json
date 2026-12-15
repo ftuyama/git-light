@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "สาขา / แท็ก",
+    "graph": "กราฟ",
+    "sha": "SHA",
+    "when": "เมื่อ"
+  },
+  "showColumns": "แสดงคอลัมน์",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "เมื่อ",
+    "timeIndicators": "ตัวบ่งชี้เวลา",
+    "mergeIndicators": "ตัวบ่งชี้การรวม"
+  },
+  "empty": {
+    "title": "ยังไม่มีคอมมิต",
+    "body": "สร้างคอมมิตแรกของคุณเพื่อดูประวัติปรากฏที่นี่"
+  },
+  "loadingMore": "กำลังโหลดคอมมิตเพิ่มเติม…",
+  "commitRow": {
+    "hiddenRefs": "+{count} เพิ่มเติม",
+    "mergeCommit": "คอมมิตแบบรวม"
+  },
+  "branchInput": {
+    "placeholder": "ป้อนชื่อสาขา"
+  },
+  "commitMenu": {
+    "checkout": "เช็กเอาต์คอมมิต",
+    "createBranch": "สร้างสาขาที่นี่",
+    "mergeBranchIntoCurrent": "รวม {branch} เข้ากับ {current}",
+    "rebaseCurrentOntoBranch": "รีเบส {current} ไปบน {branch}",
+    "deleteBranch": "ลบ {branch}",
+    "cherryPick": "เชอร์รีพิก",
+    "revert": "รีเวิร์ตคอมมิต",
+    "mergeIntoCurrent": "รวมเข้ากับสาขาปัจจุบัน",
+    "merge": "รวม",
+    "squashMerge": "รวมแบบสควอช",
+    "rebaseFromHere": "รีเบสจากตรงนี้",
+    "interactiveRebase": "รีเบสแบบอินเทอร์แอกทีฟจากตรงนี้",
+    "resetToHere": "รีเซ็ตสาขาปัจจุบันมาที่นี่",
+    "resetSoft": "แบบอ่อน",
+    "resetMixed": "แบบผสม",
+    "resetHard": "แบบแรง",
+    "copySha": "คัดลอก SHA",
+    "openOnGithub": "เปิดบน GitHub",
+    "hideAuthor": "ซ่อนคอมมิตจาก {name}",
+    "cherryPickCount": "เชอร์รีพิก {count} คอมมิต…",
+    "squashCount": "สควอช {count} คอมมิต…",
+    "rebaseSelection": "รีเบสคอมมิตที่เลือก…",
+    "clearSelection": "ล้างการเลือก",
+    "compareSelection": "เปรียบเทียบคอมมิตที่เลือก",
+    "copyTagName": "คัดลอกชื่อแท็ก"
+  },
+  "branchMenu": {
+    "checkout": "เช็กเอาต์",
+    "checkoutLocal": "เช็กเอาต์สาขาท้องถิ่น",
+    "createBranch": "สร้างสาขาที่นี่",
+    "createWorktree": "สร้างเวิร์กทรีจากสาขา",
+    "mergeIntoCurrent": "รวมเข้ากับสาขาปัจจุบัน",
+    "rebaseCurrentOntoThis": "รีเบสสาขาปัจจุบันไปบนสาขานี้",
+    "interactiveRebaseOntoThis": "รีเบสแบบอินเทอร์แอกทีฟไปบนสาขานี้…",
+    "cherryPickTip": "เชอร์รีพิกคอมมิตปลายสุด",
+    "copyBranchName": "คัดลอกชื่อสาขา",
+    "copyTipSha": "คัดลอก SHA ของคอมมิตปลายสุด",
+    "copyCommitLink": "คัดลอกลิงก์ไปยังคอมมิตบน GitHub",
+    "copyBranchLink": "คัดลอกลิงก์ไปยังสาขาบน GitHub",
+    "copy": "คัดลอก",
+    "compareWithCurrent": "เปรียบเทียบกับสาขาปัจจุบัน",
+    "setUpstream": "ตั้งค่าอัปสตรีม…",
+    "rename": "เปลี่ยนชื่อ…",
+    "pin": "ปักหมุดไว้ในรายการโปรด",
+    "unpin": "นำออกจากรายการโปรด",
+    "createTag": "สร้างแท็กที่นี่…",
+    "deleteRemote": "ลบสาขารีโมต",
+    "delete": "ลบสาขา",
+    "rebaseSelectionOnto": "รีเบส {count} คอมมิตไปบนสาขานี้",
+    "solo": "โซโล",
+    "stopSolo": "หยุดโซโล"
+  },
+  "stashMenu": {
+    "apply": "ใช้แสตช์",
+    "pop": "ป๊อปแสตช์",
+    "delete": "ลบแสตช์",
+    "editMessage": "แก้ไขข้อความแสตช์"
+  },
+  "stashRow": {
+    "wipOn": "WIP บน {branch}",
+    "wip": "WIP",
+    "unknownBase": "ไม่ทราบฐาน",
+    "hint": "ฐาน {sha} · อยู่นอกมุมมอง",
+    "hintWithSubject": "ฐาน {sha} · {subject} · อยู่นอกมุมมอง",
+    "title": "แสตช์ที่สร้างบน {base} คอมมิตนี้ไม่อยู่ในหน้าต่างที่โหลดไว้ (โหลดคอมมิตเพิ่มเติม) หรือถูกเขียนใหม่โดย amend/rebase — ในกรณีนั้นให้ใช้แสตช์ด้วยตนเองบนคอมมิตที่สืบทอด",
+    "titleWithSubject": "แสตช์ที่สร้างบน {base}, “{subject}” คอมมิตนี้ไม่อยู่ในหน้าต่างที่โหลดไว้ (โหลดคอมมิตเพิ่มเติม) หรือถูกเขียนใหม่โดย amend/rebase — ในกรณีนั้นให้ใช้แสตช์ด้วยตนเองบนคอมมิตที่สืบทอด",
+    "boxTitleNoBase": "แสตช์ (ไม่ทราบฐาน)",
+    "boxTitle": "แสตช์บน {sha}",
+    "boxTitleOutsideView": "แสตช์บน {sha} — อยู่นอกมุมมองที่โหลดไว้",
+    "boxTitleOutsideViewWithSubject": "แสตช์บน {sha} “{subject}” — อยู่นอกมุมมองที่โหลดไว้"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "ข้อความคอมมิต",
+    "worktreeOn": "บน {branch}",
+    "status": {
+      "modified": "แก้ไขแล้ว",
+      "added": "เพิ่มแล้ว",
+      "deleted": "ลบแล้ว",
+      "renamed": "เปลี่ยนชื่อแล้ว",
+      "copied": "คัดลอกแล้ว",
+      "conflicted": "ขัดแย้ง",
+      "ignored": "ถูกละเว้น"
+    }
+  },
+  "toast": {
+    "copiedSha": "คัดลอก SHA ไปยังคลิปบอร์ดแล้ว",
+    "openingOnGithub": "กำลังเปิดคอมมิตบน GitHub",
+    "noGithubRemote": "ไม่ได้กำหนดรีโมต GitHub สำหรับรีโพซิทอรีนี้",
+    "clipboardUnavailable": "คลิปบอร์ดไม่พร้อมใช้งาน",
+    "copyFailed": "ไม่สามารถคัดลอกไปยังคลิปบอร์ด",
+    "copied": "คัดลอก {target} แล้ว",
+    "selectionNotLoaded": "คอมมิตที่เลือกบางรายการยังไม่ได้โหลด",
+    "linearRangeRequired": "เลือกช่วงที่ต่อเนื่องและเป็นเส้นตรงบนสาขาปัจจุบัน",
+    "rebaseFromHead": "ช่วงที่เลือกต้องรวมคอมมิตปลายสุดของสาขาปัจจุบัน",
+    "rootCommitRange": "ช่วงที่เริ่มจากคอมมิตเริ่มต้น (root) ไม่สามารถรีเบสได้"
+  },
+  "copyTarget": {
+    "branchName": "ชื่อสาขา",
+    "commitSha": "SHA ของคอมมิต",
+    "link": "ลิงก์",
+    "tagName": "ชื่อแท็ก"
+  },
+  "timeMarkers": {
+    "hour1": "1 ชั่วโมงที่แล้ว",
+    "hours2": "2 ชั่วโมงที่แล้ว",
+    "hours6": "6 ชั่วโมงที่แล้ว",
+    "day1": "1 วันที่แล้ว",
+    "days2": "2 วันที่แล้ว",
+    "week1": "1 สัปดาห์ที่แล้ว",
+    "weeks2": "2 สัปดาห์ที่แล้ว",
+    "month1": "1 เดือนที่แล้ว",
+    "months2": "2 เดือนที่แล้ว",
+    "months3": "3 เดือนที่แล้ว",
+    "months6": "6 เดือนที่แล้ว",
+    "year1": "1 ปีที่แล้ว",
+    "years2": "2 ปีที่แล้ว",
+    "years5": "5 ปีที่แล้ว"
+  },
+  "conflictBanner": {
+    "merge": "พบความขัดแย้งของไฟล์ {count} รายการเมื่อพยายามรวมเข้ากับ {target}",
+    "rebase": "พบความขัดแย้งของไฟล์ {count} รายการระหว่างการรีเบส",
+    "cherryPick": "พบความขัดแย้งของไฟล์ {count} รายการเมื่อพยายามเชอร์รีพิกไปบน {target}",
+    "revert": "พบความขัดแย้งของไฟล์ {count} รายการเมื่อพยายามรีเวิร์ตการเปลี่ยนแปลงบน {target}",
+    "pending": "ความขัดแย้งที่ยังไม่แก้ไข {count} รายการใน {target}"
+  },
+  "viewMenu": {
+    "title": "ตัวเลือกมุมมอง",
+    "heading": "มุมมองคอมมิต",
+    "onlyMyWork": "เฉพาะงานของฉัน",
+    "hiddenAuthors": "ซ่อนคอมมิตจากผู้เขียน",
+    "noAuthors": "ไม่มีผู้เขียนในมุมมอง",
+    "clearHiddenAuthors": "แสดงผู้เขียนทั้งหมด",
+    "resetFilters": "รีเซ็ตตัวกรองมุมมอง",
+    "showHiddenBranches": "แสดงสาขาที่ซ่อนไว้ ({count})",
+    "stopSoloing": "หยุดโซโล ({count})",
+    "showHiddenRefs": "แสดงแท็ก/รีโมตที่ซ่อนไว้ {count} รายการ"
+  },
+  "emptyFiltered": {
+    "title": "ไม่มีคอมมิตที่ตรงกับตัวกรองมุมมอง",
+    "body": "ตัวกรองของคุณซ่อนคอมมิตที่โหลดไว้ทั้งหมด รีเซ็ตเพื่อดูประวัติอีกครั้ง",
+    "reset": "รีเซ็ตตัวกรองมุมมอง"
+  },
+  "detachedHead": {
+    "title": "HEAD แยกส่วน",
+    "message": "คอมมิตที่ทำที่นี่ไม่ผูกกับสาขาใด",
+    "createBranch": "สร้างสาขาที่นี่"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "ต้องการรีเบสคอมมิตที่เลือกไปบนสาขาใด"
+  },
+  "rebaseFromHere": "รีเบสสาขาปัจจุบันไปบนคอมมิตนี้"
+}

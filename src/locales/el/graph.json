@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "Κλάδος / ετικέτα",
+    "graph": "Γράφος",
+    "sha": "SHA",
+    "when": "Πότε"
+  },
+  "showColumns": "Εμφάνιση στηλών",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Πότε",
+    "timeIndicators": "Δείκτες χρόνου",
+    "mergeIndicators": "Δείκτες συγχώνευσης"
+  },
+  "empty": {
+    "title": "Δεν υπάρχουν commit ακόμη",
+    "body": "Κάντε το πρώτο σας commit για να εμφανιστεί εδώ το ιστορικό."
+  },
+  "loadingMore": "Φόρτωση περισσότερων commit…",
+  "commitRow": {
+    "hiddenRefs": "+{count} ακόμη",
+    "mergeCommit": "Commit συγχώνευσης"
+  },
+  "branchInput": {
+    "placeholder": "Εισαγάγετε όνομα κλάδου"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commit",
+    "createBranch": "Δημιουργία κλάδου εδώ",
+    "mergeBranchIntoCurrent": "Συγχώνευση {branch} στο {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} πάνω σε {branch}",
+    "deleteBranch": "Διαγραφή {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Αναίρεση commit",
+    "mergeIntoCurrent": "Συγχώνευση στον τρέχοντα",
+    "merge": "Συγχώνευση",
+    "squashMerge": "Συγχώνευση squash",
+    "rebaseFromHere": "Rebase από εδώ",
+    "interactiveRebase": "Διαδραστικό rebase από εδώ",
+    "resetToHere": "Reset τρέχοντος κλάδου εδώ",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Αντιγραφή SHA",
+    "openOnGithub": "Άνοιγμα στο GitHub",
+    "hideAuthor": "Απόκρυψη commit από {name}",
+    "cherryPickCount": "Cherry-pick {count} commit…",
+    "squashCount": "Squash {count} commit…",
+    "rebaseSelection": "Rebase επιλεγμένων commit…",
+    "clearSelection": "Εκκαθάριση επιλογής",
+    "compareSelection": "Σύγκριση επιλεγμένων commit",
+    "copyTagName": "Αντιγραφή ονόματος ετικέτας"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout τοπικού κλάδου",
+    "createBranch": "Δημιουργία κλάδου εδώ",
+    "createWorktree": "Δημιουργία worktree από κλάδο",
+    "mergeIntoCurrent": "Συγχώνευση στον τρέχοντα",
+    "rebaseCurrentOntoThis": "Rebase τρέχοντος πάνω σε αυτό",
+    "interactiveRebaseOntoThis": "Διαδραστικό rebase πάνω σε αυτό…",
+    "cherryPickTip": "Cherry-pick τελευταίου commit",
+    "copyBranchName": "Αντιγραφή ονόματος κλάδου",
+    "copyTipSha": "Αντιγραφή SHA τελευταίου commit",
+    "copyCommitLink": "Αντιγραφή συνδέσμου commit στο GitHub",
+    "copyBranchLink": "Αντιγραφή συνδέσμου κλάδου στο GitHub",
+    "copy": "Αντιγραφή",
+    "compareWithCurrent": "Σύγκριση με τον τρέχοντα",
+    "setUpstream": "Ορισμός upstream…",
+    "rename": "Μετονομασία…",
+    "pin": "Καρφίτσωμα στα αγαπημένα",
+    "unpin": "Ξεκαρφίτσωμα από τα αγαπημένα",
+    "createTag": "Δημιουργία ετικέτας εδώ…",
+    "deleteRemote": "Διαγραφή απομακρυσμένου κλάδου",
+    "delete": "Διαγραφή κλάδου",
+    "rebaseSelectionOnto": "Rebase {count} commit πάνω σε αυτόν τον κλάδο",
+    "solo": "Solo",
+    "stopSolo": "Διακοπή solo"
+  },
+  "stashMenu": {
+    "apply": "Εφαρμογή stash",
+    "pop": "Pop stash",
+    "delete": "Διαγραφή stash",
+    "editMessage": "Επεξεργασία μηνύματος stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP στον {branch}",
+    "wip": "WIP",
+    "unknownBase": "άγνωστη βάση",
+    "hint": "βάση {sha} · εκτός προβολής",
+    "hintWithSubject": "βάση {sha} · {subject} · εκτός προβολής",
+    "title": "Stash που δημιουργήθηκε πάνω από {base}. Αυτό το commit δεν είναι στο φορτωμένο παράθυρο (φορτώστε περισσότερα commit) ή ξαναγράφηκε από amend/rebase — σε αυτή την περίπτωση εφαρμόστε το stash χειροκίνητα στο διάδοχο commit.",
+    "titleWithSubject": "Stash που δημιουργήθηκε πάνω από {base}, «{subject}». Αυτό το commit δεν είναι στο φορτωμένο παράθυρο (φορτώστε περισσότερα commit) ή ξαναγράφηκε από amend/rebase — σε αυτή την περίπτωση εφαρμόστε το stash χειροκίνητα στο διάδοχο commit.",
+    "boxTitleNoBase": "Stash (άγνωστη βάση)",
+    "boxTitle": "Stash πάνω από {sha}",
+    "boxTitleOutsideView": "Stash πάνω από {sha} — εκτός της φορτωμένης προβολής",
+    "boxTitleOutsideViewWithSubject": "Stash πάνω από {sha} «{subject}» — εκτός της φορτωμένης προβολής"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Μήνυμα commit",
+    "worktreeOn": "στον {branch}",
+    "status": {
+      "modified": "Τροποποιημένο",
+      "added": "Προστέθηκε",
+      "deleted": "Διαγράφηκε",
+      "renamed": "Μετονομάστηκε",
+      "copied": "Αντιγράφηκε",
+      "conflicted": "Σε σύγκρουση",
+      "ignored": "Αγνοήθηκε"
+    }
+  },
+  "toast": {
+    "copiedSha": "Αντιγράφηκε το SHA στο πρόχειρο",
+    "openingOnGithub": "Άνοιγμα commit στο GitHub",
+    "noGithubRemote": "Δεν έχει ρυθμιστεί απομακρυσμένο GitHub για αυτό το αποθετήριο",
+    "clipboardUnavailable": "Το πρόχειρο δεν είναι διαθέσιμο",
+    "copyFailed": "Δεν ήταν δυνατή η αντιγραφή στο πρόχειρο",
+    "copied": "Αντιγράφηκε {target}",
+    "selectionNotLoaded": "Ορισμένα επιλεγμένα commit δεν έχουν φορτωθεί.",
+    "linearRangeRequired": "Επιλέξτε ένα συνεχές, γραμμικό εύρος στον τρέχοντα κλάδο.",
+    "rebaseFromHead": "Το επιλεγμένο εύρος πρέπει να περιλαμβάνει την κορυφή του τρέχοντος κλάδου.",
+    "rootCommitRange": "Ένα εύρος που ξεκινά από το αρχικό commit δεν μπορεί να γίνει rebase."
+  },
+  "copyTarget": {
+    "branchName": "όνομα κλάδου",
+    "commitSha": "SHA commit",
+    "link": "σύνδεσμος",
+    "tagName": "όνομα ετικέτας"
+  },
+  "timeMarkers": {
+    "hour1": "πριν 1 ώρα",
+    "hours2": "πριν 2 ώρες",
+    "hours6": "πριν 6 ώρες",
+    "day1": "πριν 1 ημέρα",
+    "days2": "πριν 2 ημέρες",
+    "week1": "πριν 1 εβδομάδα",
+    "weeks2": "πριν 2 εβδομάδες",
+    "month1": "πριν 1 μήνα",
+    "months2": "πριν 2 μήνες",
+    "months3": "πριν 3 μήνες",
+    "months6": "πριν 6 μήνες",
+    "year1": "πριν 1 χρόνο",
+    "years2": "πριν 2 χρόνια",
+    "years5": "πριν 5 χρόνια"
+  },
+  "conflictBanner": {
+    "merge": "{count} σύγκρουση αρχείου βρέθηκε κατά την προσπάθεια συγχώνευσης στο {target} | {count} συγκρούσεις αρχείων βρέθηκαν κατά την προσπάθεια συγχώνευσης στο {target}",
+    "rebase": "{count} σύγκρουση αρχείου βρέθηκε κατά το rebase | {count} συγκρούσεις αρχείων βρέθηκαν κατά το rebase",
+    "cherryPick": "{count} σύγκρουση αρχείου βρέθηκε κατά την προσπάθεια cherry-pick στο {target} | {count} συγκρούσεις αρχείων βρέθηκαν κατά την προσπάθεια cherry-pick στο {target}",
+    "revert": "{count} σύγκρουση αρχείου βρέθηκε κατά την προσπάθεια αναίρεσης αλλαγών στο {target} | {count} συγκρούσεις αρχείων βρέθηκαν κατά την προσπάθεια αναίρεσης αλλαγών στο {target}",
+    "pending": "{count} άλυτη σύγκρουση στο {target} | {count} άλυτες συγκρούσεις στο {target}"
+  },
+  "viewMenu": {
+    "title": "Επιλογές προβολής",
+    "heading": "Προβολή commit",
+    "onlyMyWork": "Μόνο η δουλειά μου",
+    "hiddenAuthors": "Απόκρυψη commit από συγγραφείς",
+    "noAuthors": "Δεν υπάρχουν συγγραφείς στην προβολή",
+    "clearHiddenAuthors": "Εμφάνιση όλων των συγγραφέων",
+    "resetFilters": "Επαναφορά φίλτρων προβολής",
+    "showHiddenBranches": "Εμφάνιση κρυφών κλάδων ({count})",
+    "stopSoloing": "Διακοπή solo ({count})",
+    "showHiddenRefs": "Εμφάνιση {count} κρυφών ετικετών/απομακρυσμένων"
+  },
+  "emptyFiltered": {
+    "title": "Δεν υπάρχουν commit που να ταιριάζουν στα φίλτρα προβολής",
+    "body": "Τα φίλτρα σας κρύβουν κάθε φορτωμένο commit. Επαναφέρετέ τα για να δείτε ξανά το ιστορικό.",
+    "reset": "Επαναφορά φίλτρων προβολής"
+  },
+  "detachedHead": {
+    "title": "Αποσυνδεδεμένο HEAD",
+    "message": "Τα commit που γίνονται εδώ δεν ανήκουν σε κανέναν κλάδο.",
+    "createBranch": "Δημιουργία κλάδου εδώ"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Σε ποιον κλάδο θα γίνει rebase των επιλεγμένων commit;"
+  },
+  "rebaseFromHere": "Rebase τρέχοντος κλάδου πάνω σε αυτό το commit"
+}

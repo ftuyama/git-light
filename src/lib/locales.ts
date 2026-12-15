@@ -10,6 +10,7 @@
 export const APP_LOCALES = [
   'en',
   'pt-BR',
+  'pt-PT',
   'zh-CN',
   'es',
   'fr',
@@ -29,6 +30,12 @@ export const APP_LOCALES = [
   'sv',
   'ar',
   'hi',
+  'fa',
+  'he',
+  'th',
+  'el',
+  'ro',
+  'hu',
 ] as const
 
 export type AppLocale = (typeof APP_LOCALES)[number]
@@ -39,6 +46,7 @@ export const DEFAULT_LOCALE: AppLocale = 'en'
 export const LOCALE_LABELS: Record<AppLocale, string> = {
   en: 'English',
   'pt-BR': 'Português (Brasil)',
+  'pt-PT': 'Português (Portugal)',
   'zh-CN': '简体中文',
   es: 'Español',
   fr: 'Français',
@@ -58,14 +66,31 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   sv: 'Svenska',
   ar: 'العربية',
   hi: 'हिन्दी',
+  fa: 'فارسی',
+  he: 'עברית',
+  th: 'ไทย',
+  el: 'Ελληνικά',
+  ro: 'Română',
+  hu: 'Magyar',
 }
 
 /** Locales written right-to-left; the app sets `<html dir>` from this. */
-const RTL_LOCALES: ReadonlySet<AppLocale> = new Set<AppLocale>(['ar'])
+const RTL_LOCALES: ReadonlySet<AppLocale> = new Set<AppLocale>(['ar', 'fa', 'he'])
 
 export function isRtlLocale(locale: AppLocale): boolean {
   return RTL_LOCALES.has(locale)
 }
+
+const PT_PT_VARIANTS: ReadonlySet<string> = new Set([
+  'pt-pt',
+  'pt-ao',
+  'pt-mz',
+  'pt-cv',
+  'pt-gw',
+  'pt-st',
+  'pt-tl',
+  'pt-mo',
+])
 
 export function isAppLocale(value: unknown): value is AppLocale {
   return typeof value === 'string' && (APP_LOCALES as readonly string[]).includes(value)
@@ -80,8 +105,12 @@ export function normalizeLocale(raw: string | null | undefined): AppLocale | nul
   const tag = raw.trim().replace(/_/g, '-').toLowerCase()
   if (!tag) return null
   if (tag === 'en' || tag.startsWith('en-')) return 'en'
-  // Any Portuguese variant (pt, pt-BR, pt-PT) reads fine in pt-BR today.
-  if (tag === 'pt' || tag.startsWith('pt-')) return 'pt-BR'
+  // Bare `pt` and Brazilian variants use pt-BR; European-standard variants
+  // (Portugal, PALOP countries, Timor-Leste, Macau) use the pt-PT catalog.
+  if (tag === 'pt' || tag === 'pt-br') return 'pt-BR'
+  if (PT_PT_VARIANTS.has(tag)) return 'pt-PT'
+  // Other Portuguese variants keep the historical pt-BR fallback.
+  if (tag.startsWith('pt-')) return 'pt-BR'
   // Simplified Chinese: zh, zh-CN, zh-Hans, zh-SG. Traditional (zh-TW/HK/Hant)
   // is a different catalog we do not ship yet, so it falls through.
   if (tag === 'zh' || tag === 'zh-cn' || tag === 'zh-hans' || tag === 'zh-sg') return 'zh-CN'
@@ -115,6 +144,12 @@ export function normalizeLocale(raw: string | null | undefined): AppLocale | nul
   if (tag === 'sv' || tag.startsWith('sv-')) return 'sv'
   if (tag === 'ar' || tag.startsWith('ar-')) return 'ar'
   if (tag === 'hi' || tag.startsWith('hi-')) return 'hi'
+  if (tag === 'fa' || tag.startsWith('fa-')) return 'fa'
+  if (tag === 'he' || tag.startsWith('he-')) return 'he'
+  if (tag === 'th' || tag.startsWith('th-')) return 'th'
+  if (tag === 'el' || tag.startsWith('el-')) return 'el'
+  if (tag === 'ro' || tag.startsWith('ro-')) return 'ro'
+  if (tag === 'hu' || tag.startsWith('hu-')) return 'hu'
   return null
 }
 

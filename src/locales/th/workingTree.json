@@ -1,0 +1,118 @@
+{
+  "headers": {
+    "changedFiles": "ไฟล์ที่เปลี่ยนแปลง",
+    "files": "ไฟล์",
+    "changes": "การเปลี่ยนแปลง ({count})",
+    "staged": "จัดเตรียมแล้ว ({count})",
+    "conflicts": "ความขัดแย้ง ({count})"
+  },
+  "actions": {
+    "discardAll": "ทิ้งการเปลี่ยนแปลงทั้งหมด",
+    "stageAll": "จัดเตรียมทั้งหมด",
+    "unstageAll": "ยกเลิกการจัดเตรียมทั้งหมด",
+    "stageSelected": "จัดเตรียมที่เลือก ({count})",
+    "unstageSelected": "ยกเลิกการจัดเตรียมที่เลือก ({count})",
+    "discardSelected": "ทิ้งที่เลือก ({count})",
+    "stage": "จัดเตรียม",
+    "unstage": "ยกเลิกการจัดเตรียม",
+    "discard": "ทิ้ง",
+    "clearSelection": "ล้างการเลือก",
+    "selectedCount": "เลือก {count} รายการ",
+    "stashSelected": "แสตช์"
+  },
+  "state": {
+    "loadingFiles": "กำลังโหลดไฟล์…",
+    "noFilesInCommit": "ไม่มีไฟล์เปลี่ยนแปลงในคอมมิตนี้",
+    "noChangesBetweenCommits": "ไม่มีไฟล์เปลี่ยนแปลงระหว่างคอมมิตเหล่านี้",
+    "noUnstaged": "ไม่มีการเปลี่ยนแปลงที่ยังไม่ได้จัดเตรียม",
+    "nothingStaged": "จัดเตรียมไฟล์เพื่อคอมมิต"
+  },
+  "changes": {
+    "summary": "{count} ไฟล์เปลี่ยนแปลงบน {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP บน {branch}",
+    "wip": "WIP",
+    "close": "ปิดไฟล์แสตช์",
+    "nothingToStash": "ไม่มีอะไรให้แสตช์"
+  },
+  "commit": {
+    "summary": "คอมมิตการเปลี่ยนแปลง {count} ไฟล์",
+    "summaryAmend": "แก้ไขคอมมิตการเปลี่ยนแปลง {count} ไฟล์",
+    "summaryPlaceholder": "สรุปคอมมิต",
+    "summaryPlaceholderAmend": "สรุปคอมมิต (เว้นว่างเพื่อใช้ข้อความเดิม)",
+    "summaryLimit": "ไม่เกิน {count} ตัวอักษร",
+    "descriptionPlaceholder": "คำอธิบาย",
+    "noCommitsToAmend": "ยังไม่มีคอมมิตให้แก้ไข",
+    "amend": "แก้ไขคอมมิตก่อนหน้า",
+    "commitAndPush": "คอมมิตและพุช",
+    "amendAndPush": "แก้ไขและพุช",
+    "commitAndForcePush": "คอมมิตและพุชแบบบังคับ (with lease)",
+    "amendAndForcePush": "แก้ไขและพุชแบบบังคับ (with lease)",
+    "pushOptions": "ตัวเลือกคอมมิตและพุช",
+    "shaCopied": "คัดลอก SHA ไปยังคลิปบอร์ดแล้ว",
+    "mergeCommit": "คอมมิตแบบรวม",
+    "parents": "คอมมิตหลัก:"
+  },
+  "compare": {
+    "title": "กำลังเปรียบเทียบคอมมิต",
+    "filesChanged": "{count} ไฟล์เปลี่ยนแปลง",
+    "hint": "Shift+คลิกคอมมิตอื่นเพื่อเปรียบเทียบ",
+    "exit": "ออกจากโหมดเปรียบเทียบ"
+  },
+  "multiSelect": {
+    "count": "เลือก {count} คอมมิต",
+    "title": "กำลังดู diff ของ {count} คอมมิต"
+  },
+  "fileHistory": {
+    "title": "ประวัติไฟล์"
+  },
+  "fileMenu": {
+    "viewHistory": "ประวัติไฟล์",
+    "revealInFinder": "แสดงใน Finder",
+    "copyPath": "คัดลอกพาธไฟล์",
+    "pathCopied": "คัดลอกพาธไปยังคลิปบอร์ดแล้ว",
+    "viewDiff": "ดู diff",
+    "restoreVersion": "กู้คืนไฟล์จากเวอร์ชันนี้",
+    "useOurs": "ใช้เวอร์ชันปัจจุบัน ({branch})",
+    "useTheirs": "ใช้เวอร์ชันที่เข้ามา ({branch})",
+    "markResolved": "ทำเครื่องหมายว่าแก้ไขแล้ว",
+    "markConflicted": "ทำเครื่องหมายว่าขัดแย้ง",
+    "resolveConflict": "แก้ไขความขัดแย้ง",
+    "stage": "จัดเตรียมการเปลี่ยนแปลง",
+    "unstage": "ยกเลิกการจัดเตรียมการเปลี่ยนแปลง",
+    "discard": "ทิ้งการเปลี่ยนแปลง",
+    "ignore": "ละเว้น",
+    "ignoreFile": "ละเว้น '{name}'",
+    "ignoreFolder": "ไฟล์ทั้งหมดใน '{folder}/'",
+    "ignoreExtension": "ไฟล์ทั้งหมดที่มีนามสกุล '{extension}'",
+    "stashFile": "แสตช์ไฟล์",
+    "fileBlame": "blame ไฟล์",
+    "openFile": "เปิดไฟล์",
+    "createPatch": "สร้างแพตช์จากการเปลี่ยนแปลงของไฟล์",
+    "deleteFile": "ลบไฟล์",
+    "stageFile": "จัดเตรียมไฟล์",
+    "unstageFile": "ยกเลิกการจัดเตรียมไฟล์",
+    "applyStashedFile": "ใช้ไฟล์ที่แสตช์ไว้",
+    "ignoreAndStopTracking": "ละเว้นและหยุดติดตาม",
+    "openInMergeTool": "เปิดในเครื่องมือรวมภายนอก",
+    "openInDiffTool": "เปิดในเครื่องมือ diff ภายนอก",
+    "openInExternalEditor": "เปิดในเอดิเตอร์ภายนอก",
+    "openInDefaultProgram": "เปิดไฟล์ในโปรแกรมเริ่มต้น",
+    "editFile": "แก้ไขไฟล์"
+  },
+  "view": {
+    "aria": "มุมมองรายการไฟล์",
+    "path": "พาธ",
+    "tree": "ทรี"
+  },
+  "status": {
+    "modified": "แก้ไขแล้ว",
+    "added": "เพิ่มแล้ว",
+    "deleted": "ลบแล้ว",
+    "renamed": "เปลี่ยนชื่อแล้ว",
+    "conflicted": "ขัดแย้ง",
+    "copied": "คัดลอกแล้ว",
+    "ignored": "ถูกละเว้น"
+  }
+}

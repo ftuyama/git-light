@@ -3,6 +3,8 @@ import type { RebaseCommitsRequest, RebaseCommitsResult } from '@shared/git/reba
 import { isJournalableAction, journalLabel } from '@shared/git/undoPolicy'
 import type { ActionResult, GitAction, GitActionKind, RepositoryData } from '@/types/git'
 import { DEFAULT_COMMIT_GRAPH_LIMIT } from '@/lib/preferences'
+import { applyMockConflict, MOCK_CONFLICT_PATH, mockConflictResult } from '@/data/mockConflict'
+import { buildMockBlame } from '@/data/mockBlame'
 import { generateAwesomeShop } from '@/data/generateAwesomeShop'
 import { mockDiff } from '@/data/mockDiff'
 import type { GitService, SnapshotRefreshOptions } from './GitService'
@@ -187,39 +189,26 @@ export class MockGitService implements GitService {
 
   async getBlame(request: BlameRequest): Promise<BlameResult> {
     const data = await this.load()
-    const commit = data.commits[0]
-    return {
-      path: request.path,
-      language: 'plaintext',
-      lines: [
-        {
-          lineNumber: 1,
-          commitSha: commit?.sha ?? '0000000',
-          shortSha: commit?.shortSha ?? '0000000',
-          author: commit?.author.name ?? 'Unknown',
-          authorEmail: commit?.author.email ?? '',
-          authorTime: Math.floor((commit?.date.getTime() ?? Date.now()) / 1000),
-          content: '// mock blame line',
-        },
-      ],
-    }
+    return buildMockBlame(request.path, data.authors).blame
   }
 
   async getFileHistory(request: FileHistoryRequest): Promise<FileHistoryResult> {
     const data = await this.load()
+    const limit = request.limit ?? 10
     return {
       path: request.path,
-      entries: data.commits.slice(0, request.limit ?? 10).map((c) => ({
-        sha: c.sha,
-        shortSha: c.shortSha,
-        subject: c.subject,
-        author: c.author.name,
-        date: c.date.toISOString(),
-      })),
+      entries: buildMockBlame(request.path, data.authors).history.slice(0, limit),
     }
   }
 
   async getConflict(request: ConflictRequest): Promise<ConflictResult> {
+    const data = await this.load()
+    const conflicted = data.workingTree.some(
+      (file) => file.path === request.path && file.status === 'conflicted',
+    )
+    if (conflicted && request.path === MOCK_CONFLICT_PATH) {
+      return mockConflictResult(request.path)
+    }
     return {
       path: request.path,
       binary: false,
@@ -322,7 +311,10 @@ export class MockGitService implements GitService {
 
   async load(options?: SnapshotRefreshOptions): Promise<RepositoryData> {
     await delay(280)
-    if (!this.data) this.data = generateAwesomeShop(400)
+    if (!this.data) {
+      const data = generateAwesomeShop(400)
+      this.data = mockScenario() === 'conflict' ? applyMockConflict(data) : data
+    }
     const limit = options?.commitLimit ?? DEFAULT_COMMIT_GRAPH_LIMIT
     const commits = this.data.commits.slice(0, limit)
     const page: CommitPageInfo = {
@@ -408,4 +400,9 @@ function latencyFor(kind: GitActionKind): number {
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+function mockScenario(): string | null {
+  if (typeof window === 'undefined') return null
+  return new URLSearchParams(window.location.search).get('mock')
 }

@@ -12,7 +12,12 @@ import { scheduleDiffReload } from './diffReloadScheduler'
 import { resetPerRepoUiState } from './resetPerRepoUi'
 import { isAutoFetchInFlight } from './gitActions'
 import { useRepoTabsStore } from '@/stores/repoTabs'
-import { applyCachedTabState, useRepoTabCacheStore, type CachedTabState } from '@/stores/repoTabCache'
+import {
+  applyCachedTabState,
+  schedulePersistTabSnapshot,
+  useRepoTabCacheStore,
+  type CachedTabState,
+} from '@/stores/repoTabCache'
 import { loadResolvedConflictFiles } from '@/lib/conflicts/resolvedStore'
 import { markBackendRepoPending, whenBackendRepoReady } from '@/lib/tauri/backendGate'
 import { onWindowFocus } from '@/lib/tauri/windowFocus'
@@ -179,7 +184,8 @@ function releaseSkeletonAfterPaint(
 
 export const lifecycleActions = {
   async init(this: LifecycleStore): Promise<void> {
-    this.recentRepos = await gitService.recentRepos()
+    // Register watchers before any await so startup can open the last
+    // repository without waiting for the recents round-trip.
     changeUnsub?.()
     progressUnsub?.()
     focusUnsub?.()
@@ -204,6 +210,7 @@ export const lifecycleActions = {
       )
     })
     progressUnsub = gitService.onProgress((progress) => this.onProgress(progress))
+    this.recentRepos = await gitService.recentRepos()
   },
 
   onProgress(this: LifecycleStore, progress: OperationProgress): void {
@@ -251,6 +258,7 @@ export const lifecycleActions = {
 
     // Best-effort: resolve commit-author emails to GitHub avatars in the background.
     void syncGithubAuthors(data.repository?.remoteUrl)
+    schedulePersistTabSnapshot(this)
   },
 
   resetCommitBox(this: LifecycleStore): void {
@@ -382,6 +390,7 @@ export const lifecycleActions = {
         repositoryTabPath(activePath, cached.worktrees),
       )
       useUiStore().setLastRepositoryPath(activePath)
+      schedulePersistTabSnapshot(this)
       this.restartAutoFetch()
 
       const activation = markBackendRepoPending(this.activateBackend(activePath))
@@ -742,6 +751,7 @@ export const lifecycleActions = {
         if (scopes.includes('status')) this.workingTree = data.workingTree
       }
       scheduleDiffReload(this.workingTree, scopes)
+      schedulePersistTabSnapshot(this)
     } catch {
       /* no repo open */
     }

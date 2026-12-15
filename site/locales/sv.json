@@ -41,7 +41,7 @@
       "Fetch, pull, push och synkronisering",
       "Inbäddad terminal i repositoriets rot (⌘J)",
       "Enkelt och avancerat gränssnittsläge",
-      "Gränssnitt på engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi"
+      "Gränssnitt på 28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Vilka språk stöds?",
-        "a": "Engelska, portugisiska (Brasilien), förenklad kinesiska, traditionell kinesiska, spanska, franska, tyska, japanska, italienska, koreanska, ryska, turkiska, polska, nederländska, indonesiska, vietnamesiska, ukrainska, tjeckiska, svenska, arabiska och hindi. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 21 språk."
+        "a": "28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 28 språk."
       }
     ]
   },
@@ -91,7 +91,7 @@
   "screenshots": {
     "eyebrow": "Skärmbilder",
     "title": "Alla ytor i en överblick",
-    "subtitle": "Diffvisare, sökning, kommandopalett och utseende — samma bilder som i README."
+    "subtitle": "Diffvisare, konfliktarbetsyta, blame, sökning, kommandopalett och utseende — samma bilder som i README."
   },
   "gallery": {
     "diff": {
@@ -118,6 +118,16 @@
       "open": "Expandera skärmbild",
       "close": "Stäng skärmbild",
       "label": "Förhandsvisning av skärmbild"
+    },
+    "conflict": {
+      "title": "Konfliktarbetsyta",
+      "body": "Aktuella och inkommande ändringar sida vid sida, redigerbar utdata och lösning rad för rad.",
+      "alt": "Arbetsyta för trevägssammanslagningskonflikt med aktuella och inkommande paneler och redigerbar utdata"
+    },
+    "blame": {
+      "title": "Blamevy",
+      "body": "Rad-för-rad-författarskap med commitmeddelanden, datum och filhistorik.",
+      "alt": "Blamevy med författarblock, commitdatum och filhistorik"
     }
   },
   "compare": {
@@ -179,6 +189,24 @@
         "gitkraken": "✅",
         "githubDesktop": "❌",
         "sourcetree": "✅"
+      },
+      {
+        "label": "Fokusfilter: Endast mitt arbete, dölj författare, Solo",
+        "gitkraken": "delvis",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profiler med oberoende inställningar och öppna repon",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "28 språk, inklusive RTL",
+        "gitkraken": "delvis",
+        "githubDesktop": "delvis",
+        "sourcetree": "delvis"
       },
       {
         "label": "Kommandopalett + egna kortkommandon",

@@ -1,0 +1,179 @@
+{
+  "columns": {
+    "refs": "Ág / címke",
+    "graph": "Gráf",
+    "sha": "SHA",
+    "when": "Mikor"
+  },
+  "showColumns": "Oszlopok megjelenítése",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Mikor",
+    "timeIndicators": "Időjelzők",
+    "mergeIndicators": "Egyesítésjelzők"
+  },
+  "empty": {
+    "title": "Még nincsenek commitok",
+    "body": "Készítsd el az első commitodat, hogy itt megjelenjen az előzmény."
+  },
+  "loadingMore": "További commitok betöltése…",
+  "commitRow": {
+    "hiddenRefs": "+{count} további",
+    "mergeCommit": "Egyesítési commit"
+  },
+  "branchInput": {
+    "placeholder": "Adj meg ágnevet"
+  },
+  "commitMenu": {
+    "checkout": "Commit checkoutja",
+    "createBranch": "Ág létrehozása itt",
+    "mergeBranchIntoCurrent": "{branch} egyesítése ebbe: {current}",
+    "rebaseCurrentOntoBranch": "{current} rebase-e erre: {branch}",
+    "deleteBranch": "{branch} törlése",
+    "cherryPick": "Cherry-pick",
+    "revert": "Commit visszafordítása",
+    "mergeIntoCurrent": "Egyesítés az aktuális ágba",
+    "merge": "Egyesítés",
+    "squashMerge": "Squash egyesítés",
+    "rebaseFromHere": "Rebase innentől",
+    "interactiveRebase": "Interaktív rebase innentől",
+    "resetToHere": "Aktuális ág resetelése ide",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "SHA másolása",
+    "openOnGithub": "Megnyitás a GitHubon",
+    "hideAuthor": "Commitok elrejtése a következő szerzőtől: {name}",
+    "cherryPickCount": "{count} commit cherry-pickelése…",
+    "squashCount": "{count} commit squasholása…",
+    "rebaseSelection": "Kijelölt commitok rebase-e…",
+    "clearSelection": "Kijelölés törlése",
+    "compareSelection": "Kijelölt commitok összehasonlítása",
+    "copyTagName": "Címke nevének másolása"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Helyi ág checkoutja",
+    "createBranch": "Ág létrehozása itt",
+    "createWorktree": "Worktree létrehozása az ágból",
+    "mergeIntoCurrent": "Egyesítés az aktuális ágba",
+    "rebaseCurrentOntoThis": "Aktuális ág rebase-e erre",
+    "interactiveRebaseOntoThis": "Interaktív rebase erre…",
+    "cherryPickTip": "Csúcscommit cherry-pickelése",
+    "copyBranchName": "Ág nevének másolása",
+    "copyTipSha": "Csúcscommit SHA-jának másolása",
+    "copyCommitLink": "Commit GitHub-hivatkozásának másolása",
+    "copyBranchLink": "Ág GitHub-hivatkozásának másolása",
+    "copy": "Másolás",
+    "compareWithCurrent": "Összehasonlítás az aktuálissal",
+    "setUpstream": "Upstream beállítása…",
+    "rename": "Átnevezés…",
+    "pin": "Rögzítés a kedvencekhez",
+    "unpin": "Eltávolítás a kedvencekből",
+    "createTag": "Címke létrehozása itt…",
+    "deleteRemote": "Távoli ág törlése",
+    "delete": "Ág törlése",
+    "rebaseSelectionOnto": "{count} commit rebase-e erre az ágra",
+    "solo": "Solo",
+    "stopSolo": "Solo mód kikapcsolása"
+  },
+  "stashMenu": {
+    "apply": "Stash alkalmazása",
+    "pop": "Stash pop",
+    "delete": "Stash törlése",
+    "editMessage": "Stash üzenetének szerkesztése"
+  },
+  "stashRow": {
+    "wipOn": "WIP ezen az ágon: {branch}",
+    "wip": "WIP",
+    "unknownBase": "ismeretlen alap",
+    "hint": "alap: {sha} · a nézetben kívül",
+    "hintWithSubject": "alap: {sha} · {subject} · a nézetben kívül",
+    "title": "A stash a következő commit fölött készült: {base}. Ez a commit nincs a betöltött ablakban (tölts be több commitot), vagy amend/rebase írta át — ebben az esetben alkalmazd a stasht manuálisan az utódcommiton.",
+    "titleWithSubject": "A stash a következő commit fölött készült: {base}, „{subject}”. Ez a commit nincs a betöltött ablakban (tölts be több commitot), vagy amend/rebase írta át — ebben az esetben alkalmazd a stasht manuálisan az utódcommiton.",
+    "boxTitleNoBase": "Stash (ismeretlen alap)",
+    "boxTitle": "Stash e fölött: {sha}",
+    "boxTitleOutsideView": "Stash e fölött: {sha} — a betöltött nézeten kívül",
+    "boxTitleOutsideViewWithSubject": "Stash e fölött: {sha} „{subject}” — a betöltött nézeten kívül"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Commit üzenete",
+    "worktreeOn": "ágon: {branch}",
+    "status": {
+      "modified": "Módosított",
+      "added": "Hozzáadva",
+      "deleted": "Törölt",
+      "renamed": "Átnevezve",
+      "copied": "Másolt",
+      "conflicted": "Konfliktusos",
+      "ignored": "Figyelmen kívül hagyva"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA a vágólapra másolva",
+    "openingOnGithub": "Commit megnyitása a GitHubon",
+    "noGithubRemote": "Ehhez a tárolóhoz nincs beállítva GitHub távoli",
+    "clipboardUnavailable": "A vágólap nem érhető el",
+    "copyFailed": "Nem sikerült másolni a vágólapra",
+    "copied": "{target} másolva",
+    "selectionNotLoaded": "Néhány kijelölt commit nincs betöltve.",
+    "linearRangeRequired": "Válassz összefüggő, lineáris tartományt az aktuális ágon.",
+    "rebaseFromHead": "A kijelölt tartománynak tartalmaznia kell az aktuális ág csúcsát.",
+    "rootCommitRange": "A gyökércommittól induló tartomány nem rebase-elhető."
+  },
+  "copyTarget": {
+    "branchName": "ág neve",
+    "commitSha": "commit SHA",
+    "link": "hivatkozás",
+    "tagName": "címke neve"
+  },
+  "timeMarkers": {
+    "hour1": "1 órája",
+    "hours2": "2 órája",
+    "hours6": "6 órája",
+    "day1": "1 napja",
+    "days2": "2 napja",
+    "week1": "1 hete",
+    "weeks2": "2 hete",
+    "month1": "1 hónapja",
+    "months2": "2 hónapja",
+    "months3": "3 hónapja",
+    "months6": "6 hónapja",
+    "year1": "1 éve",
+    "years2": "2 éve",
+    "years5": "5 éve"
+  },
+  "conflictBanner": {
+    "merge": "{count} fájlkonfliktus keletkezett a(z) {target} ágba egyesítés közben",
+    "rebase": "{count} fájlkonfliktus keletkezett a rebase közben",
+    "cherryPick": "{count} fájlkonfliktus keletkezett a(z) {target} ágra cherry-pickelés közben",
+    "revert": "{count} fájlkonfliktus keletkezett a(z) {target} módosításainak visszafordításakor",
+    "pending": "{count} megoldatlan konfliktus itt: {target}"
+  },
+  "viewMenu": {
+    "title": "Nézetbeállítások",
+    "heading": "Commit nézet",
+    "onlyMyWork": "Csak a saját munkám",
+    "hiddenAuthors": "Commitok elrejtése szerzők alapján",
+    "noAuthors": "Nincsenek szerzők a nézetben",
+    "clearHiddenAuthors": "Összes szerző megjelenítése",
+    "resetFilters": "Nézet szűrőinek visszaállítása",
+    "showHiddenBranches": "Rejtett ágak megjelenítése ({count})",
+    "stopSoloing": "Solo mód kikapcsolása ({count})",
+    "showHiddenRefs": "{count} rejtett címke/távoli megjelenítése"
+  },
+  "emptyFiltered": {
+    "title": "Egyetlen commit sem felel meg a nézet szűrőinek",
+    "body": "A szűrők minden betöltött commitot elrejtenek. Állítsd vissza őket, hogy újra lásd az előzményeket.",
+    "reset": "Nézet szűrőinek visszaállítása"
+  },
+  "detachedHead": {
+    "title": "Leválasztott HEAD",
+    "message": "Az itt készített commitok egyetlen ághoz sem tartoznak.",
+    "createBranch": "Ág létrehozása itt"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Melyik ágra rebase-eljük a kijelölt commitokat?"
+  },
+  "rebaseFromHere": "Aktuális ág rebase-e erre a commitra"
+}

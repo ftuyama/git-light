@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Închide fișierul",
+    "diffView": "Vizualizare diff",
+    "blameView": "Vizualizare blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Vizualizare fragment",
+    "inline": "Vizualizare inline",
+    "split": "Diff în două coloane",
+    "ignoreWhitespace": "Ignoră spațiile de la început/sfârșit",
+    "wordWrap": "Împărțire pe linii",
+    "previousChange": "Modificarea anterioară",
+    "nextChange": "Modificarea următoare",
+    "loading": "Se încarcă diff-ul…",
+    "tooLarge": "Fișierul este prea mare pentru a fi afișat ca diff în interfață.",
+    "binary": "Fișier binar — nu există diff text disponibil."
+  },
+  "stage": {
+    "stage": "Pregătește",
+    "unstage": "Scoate din pregătire",
+    "stageHunk": "Pregătește fragmentul",
+    "unstageHunk": "Scoate fragmentul din pregătire",
+    "stageLine": "Pregătește linia",
+    "unstageLine": "Scoate linia din pregătire"
+  },
+  "discard": {
+    "discardHunk": "Renunță la fragment",
+    "discardLine": "Renunță la linie"
+  },
+  "blame": {
+    "loading": "Se încarcă blame…",
+    "empty": "Nu există informații blame pentru acest fișier.",
+    "wordWrap": "Împărțire pe linii",
+    "wordWrapAria": "Împărțire pe linii în vizualizarea blame"
+  },
+  "history": {
+    "title": "Istoricul fișierului",
+    "loading": "Se încarcă istoricul…",
+    "empty": "Niciun commit găsit pentru acest fișier."
+  },
+  "image": {
+    "loading": "Se încarcă previzualizarea imaginii…",
+    "failed": "Nu s-a putut încărca previzualizarea imaginii.",
+    "tooLarge": "Imaginea este prea mare pentru previzualizare în interfață.",
+    "unavailable": "Previzualizarea imaginii nu este disponibilă pentru această modificare.",
+    "added": "Adăugat",
+    "before": "Înainte",
+    "after": "După",
+    "deleted": "Șters",
+    "beforeAlt": "Înainte: {path}",
+    "afterAlt": "După: {path}",
+    "noPrevious": "Nicio versiune anterioară (fișier adăugat).",
+    "noCurrent": "Nicio versiune curentă (fișier șters).",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
+    "resetZoom": "Resetează zoomul",
+    "collapse": "Restrânge",
+    "backToSideBySide": "Înapoi la vedere alăturată",
+    "expand": "Clic pentru a extinde",
+    "hint": "Derulează pentru zoom · trage pentru deplasare · dublu clic pentru comutare · Esc pentru restrângere"
+  },
+  "toast": {
+    "commitFilesFailed": "Nu s-au putut încărca fișierele commitului: {detail}",
+    "compareFailed": "Nu s-au putut compara commit-urile: {detail}",
+    "diffFailed": "Nu s-a putut încărca diff-ul: {detail}",
+    "blameFailed": "Nu s-a putut încărca blame: {detail}",
+    "historyFailed": "Nu s-a putut încărca istoricul fișierului: {detail}",
+    "conflictFailed": "Nu s-a putut încărca conflictul: {detail}"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Bal oldalsáv elrejtése",
+    "searchPlaceholder": "Ágak keresése",
+    "noMatches": "Nincs a következőnek megfelelő ág: „{query}”",
+    "allHidden": "Minden panel el van rejtve — kattints jobb gombbal a panelek megjelenítéséhez"
+  },
+  "row": {
+    "dragHint": "Húzd egy másik ágra az egyesítéshez vagy rebase-hez",
+    "actions": "Ágműveletek",
+    "pin": "Ág rögzítése",
+    "unpin": "Ág rögzítésének feloldása",
+    "hide": "Ág elrejtése a gráfból",
+    "show": "Ág megjelenítése a gráfban"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Helyi ág checkoutja",
+    "deleteRemote": "Távoli ág törlése",
+    "createHere": "Ág létrehozása itt",
+    "setUpstream": "Upstream beállítása",
+    "compareWithCurrent": "Összehasonlítás az aktuálissal",
+    "pin": "Rögzítés a kedvencekhez",
+    "unpin": "Rögzítés feloldása",
+    "deleteInFolder": "{count} ág törlése a(z) „{folder}” mappában",
+    "noneToDelete": "Nincs törölhető ág"
+  },
+  "tags": {
+    "checkout": "Címke checkoutja",
+    "deleteTag": "Címke törlése",
+    "create": "Címke létrehozása"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Eldobás",
+    "summary": "{branch} ágon · {count} fájl",
+    "hide": "Elrejtés a gráfból",
+    "show": "Megjelenítés a gráfban",
+    "hideAll": "Minden stash elrejtése",
+    "showAll": "Minden stash megjelenítése"
+  },
+  "worktrees": {
+    "reveal": "Megjelenítés a Finderben",
+    "remove": "Worktree eltávolítása",
+    "removeAndDeleteBranch": "Worktree eltávolítása és ág törlése",
+    "add": "Worktree hozzáadása"
+  },
+  "favorites": {
+    "empty": "Rögzíts ágakat, hogy itt megjelenjenek"
+  },
+  "integrate": {
+    "title": "Ágak integrálása",
+    "description": "Válaszd ki, hogyan integráld a(z) {source} ágat a(z) {target} ággal.",
+    "mergeTitle": "Egyesítés a célágba",
+    "mergeDescription": "{source} egyesítése ebbe: {target}",
+    "mergeStrategy": "Egyesítési stratégia",
+    "merge": "Egyesítés a kiválasztott stratégiával",
+    "rebaseTitle": "Rebase a célágra",
+    "rebaseDescription": "{source} rebase-e erre: {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Alapértelmezett",
+      "description": "Fast-forward, ha lehetséges, egyébként egyesítési commit létrehozása"
+    },
+    "ffOnly": {
+      "label": "Csak fast-forward",
+      "description": "Megtagadja az egyesítést, ha a fast-forward nem lehetséges"
+    },
+    "noFf": {
+      "label": "Nincs fast-forward",
+      "description": "Mindig egyesítési commitot hoz létre"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "A forráság összes commitjának squasholása egy commitba"
+    }
+  }
+}
