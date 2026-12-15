@@ -20,6 +20,10 @@ export function scheduleDiffReload(
   const path = diffStore.selectedFilePath
   if (!path) return
 
+  // Only working-tree changes affect the open diff/blame/conflict view. Graph,
+  // branch, tag and stash refreshes must not reload the file panel.
+  if (scopes !== undefined && !scopes.includes('status')) return
+
   const statusOnly = scopes?.length === 1 && scopes[0] === 'status'
   const key = fileKey(workingTree, path, diffStore.selectedFileStaged)
   if (statusOnly && key === lastSelectedFileKey) return
