@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { Splitpanes, Pane, type SplitpanesResizedPayload } from 'splitpanes'
-import { Archive, CheckCheck, ChevronRight, Loader2, Minus, Plus, Trash2, X } from '@lucide/vue'
+import { CheckCheck, ChevronRight, Loader2, Minus, Plus, Trash2, X } from '@lucide/vue'
 import IconButton from '@/components/ui/IconButton.vue'
 import { useProcessingLock } from '@/composables/useProcessingLock'
 import FileList from './FileList.vue'
@@ -108,7 +108,6 @@ const unstageableSelectedCount = computed(
 const discardableSelectedCount = computed(
   () => selectedFiles.value.filter((f) => f.status !== 'conflicted').length,
 )
-const stashableSelectedCount = discardableSelectedCount
 
 function discardAllChanges(): void {
   void repo.discardAllChanges()
@@ -377,39 +376,34 @@ watch(
       <div
         v-if="selectedFileCount > 1"
         v-bind="lock"
-        class="flex shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
+        class="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
       >
         <span class="shrink-0 text-[11px] font-medium text-[var(--color-fg)]">
           {{ $t('workingTree.actions.selectedCount', { count: selectedFileCount }) }}
         </span>
-        <button
-          v-if="stageableSelectedCount"
-          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/10"
-          @click="repo.stageSelectedFiles()"
-        >
-          <Plus :size="13" /> {{ $t('workingTree.actions.stage') }}
-        </button>
-        <button
-          v-if="unstageableSelectedCount"
-          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
-          @click="repo.unstageSelectedFiles()"
-        >
-          <Minus :size="13" /> {{ $t('workingTree.actions.unstage') }}
-        </button>
-        <button
-          v-if="discardableSelectedCount"
-          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10"
-          @click="repo.discardSelectedFiles()"
-        >
-          <Trash2 :size="13" /> {{ $t('workingTree.actions.discard') }}
-        </button>
-        <button
-          v-if="stashableSelectedCount"
-          class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-info)] hover:bg-[var(--color-info)]/10"
-          @click="repo.stashSelectedFiles()"
-        >
-          <Archive :size="13" /> {{ $t('workingTree.actions.stashSelected') }}
-        </button>
+        <div class="flex items-center justify-center gap-1">
+          <button
+            v-if="stageableSelectedCount"
+            class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/10"
+            @click="repo.stageSelectedFiles()"
+          >
+            <Plus :size="13" /> {{ $t('workingTree.actions.stage') }}
+          </button>
+          <button
+            v-if="unstageableSelectedCount"
+            class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+            @click="repo.unstageSelectedFiles()"
+          >
+            <Minus :size="13" /> {{ $t('workingTree.actions.unstage') }}
+          </button>
+          <button
+            v-if="discardableSelectedCount"
+            class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-danger)] hover:bg-[var(--color-danger)]/10"
+            @click="repo.discardSelectedFiles()"
+          >
+            <Trash2 :size="13" /> {{ $t('workingTree.actions.discard') }}
+          </button>
+        </div>
         <button
           class="focus-ring ms-auto flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
           :title="$t('workingTree.actions.clearSelection')"
