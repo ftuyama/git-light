@@ -11,7 +11,7 @@ export function lineBgClass(type: DiffLineKind): string {
     case 'hunk':
       return 'bg-[var(--color-info)]/10'
     case 'empty':
-      return 'bg-[var(--color-panel)]/40'
+      return 'diff-empty-hatch'
     default:
       return ''
   }

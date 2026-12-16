@@ -913,6 +913,16 @@
   tab-size: var(--editor-tab-size, 4);
 }
 
+/* Filler side of an add/del row: diagonal hatch, GitKraken-style. */
+.diff-empty-hatch {
+  background-color: color-mix(in srgb, var(--color-panel) 40%, transparent);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--color-fg-subtle) 22%, transparent) 5px 6px
+  );
+}
+
 .diff-view .diff-code.hljs .hljs-keyword,
 .diff-view .diff-code.hljs .hljs-selector-tag,
 .diff-view .diff-code.hljs .hljs-built_in,
