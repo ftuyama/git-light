@@ -38,6 +38,8 @@ const charWidth = computed(() => editorCharWidth(ui.editorFontSize))
 const codeColumnWidth = ref(400)
 /** Width of one side's visible panel (half the scroller viewport). */
 const paneWidth = ref(400)
+/** Outer width of the scroller, used to size the shared horizontal scrollbar. */
+const viewportWidth = ref(400)
 
 /** One shared grid row renders both sides, so vertical pairing is fixed by construction. */
 const SIDES = ['left', 'right'] as const
@@ -58,7 +60,8 @@ const widest = computed(() => {
     if (row.left.type !== 'empty') left.push(row.left.content)
     if (row.right.type !== 'empty') right.push(row.right.content)
   }
-  return { left: widestLine(left), right: widestLine(right) }
+  const tabWidth = ui.editorTabSize
+  return { left: widestLine(left, tabWidth), right: widestLine(right, tabWidth) }
 })
 const rowCount = computed(() => rows.value.length)
 
@@ -119,7 +122,12 @@ const columnContentStyle = computed(() =>
     : { width: `${columnWidth.value}px`, transform: 'translateX(var(--diff-h-scroll, 0px))' },
 )
 
-const horizontalSpacerWidth = computed(() => `${Math.max(columnWidth.value, paneWidth.value) * 2}px`)
+const horizontalSpacerWidth = computed(() => {
+  // scrollLeft maps to a content offset of half its value, so the track needs
+  // twice the hidden width plus the scrollbar's own viewport.
+  const hidden = Math.max(0, columnWidth.value - paneWidth.value)
+  return `${viewportWidth.value + hidden * 2}px`
+})
 
 function applyHorizontalScroll(): void {
   const scrollerEl = hScroll.value
@@ -275,6 +283,7 @@ let resizeObserver: ResizeObserver | undefined
 function updateCodeColumnWidth(): void {
   const el = scroller.value
   if (!el) return
+  viewportWidth.value = el.offsetWidth
   const half = Math.floor(el.clientWidth / 2)
   paneWidth.value = half
   codeColumnWidth.value = Math.max(1, half - 60)
@@ -388,12 +397,12 @@ defineExpose({ navigateChange })
              columns get the same width and add/del backgrounds form a block. -->
         <div
           v-if="!wordWrap"
-          class="pointer-events-none invisible absolute top-0 left-0 flex"
+          class="diff-row pointer-events-none invisible absolute top-0 left-0 flex"
           aria-hidden="true"
         >
           <div ref="leftSizer" class="flex shrink-0">
             <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
-            <span class="whitespace-pre px-1">{{ widest.left }}</span>
+            <span class="whitespace-pre ps-1 pe-12">{{ widest.left }}</span>
             <DiffStageButton
               v-if="canPartialStage"
               :mode="canStage ? 'stage' : 'unstage'"
@@ -402,7 +411,7 @@ defineExpose({ navigateChange })
           </div>
           <div ref="rightSizer" class="flex shrink-0">
             <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
-            <span class="whitespace-pre px-1">{{ widest.right }}</span>
+            <span class="whitespace-pre ps-1 pe-12">{{ widest.right }}</span>
             <DiffStageButton
               v-if="canPartialStage"
               :mode="canStage ? 'stage' : 'unstage'"
@@ -493,7 +502,7 @@ defineExpose({ navigateChange })
       <div
         v-show="hasHorizontalOverflow"
         ref="hScroll"
-        class="diff-hscroll shrink-0 overflow-x-auto overflow-y-hidden"
+        class="diff-hscroll h-3 shrink-0 overflow-x-auto overflow-y-hidden"
         @scroll="onHorizontalScroll"
       >
         <div class="h-px" :style="{ width: horizontalSpacerWidth }" />

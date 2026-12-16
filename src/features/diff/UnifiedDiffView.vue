@@ -39,7 +39,9 @@ const lines = computed(() => {
   return buildUnifiedLines(props.diff.hunks)
 })
 /** Content width used to give every row the same background block. */
-const widest = computed(() => widestLine(lines.value.map((line) => line.content)))
+const widest = computed(() =>
+  widestLine(lines.value.map((line) => line.content), ui.editorTabSize),
+)
 const lineCount = computed(() => lines.value.length)
 
 const rowHeightForIndex = computed(() => {
