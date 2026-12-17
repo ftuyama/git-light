@@ -115,6 +115,7 @@ export function branchChipMenuItems(
   const fullName = branchRefName(branch)
   const sha = options.commitSha || branch.tipSha
   const currentName = repo.currentBranch?.name
+  const currentLabel = currentName ?? 'HEAD'
   const remoteUrl = repo.repository?.remoteUrl ?? ''
   const isRemote = branch.kind === 'remote'
   const isCurrent = branch.isCurrent
@@ -193,12 +194,18 @@ export function branchChipMenuItems(
     items.push(
       { separator: true },
       {
-        label: translate('graph.branchMenu.mergeIntoCurrent'),
+        label: translate('graph.commitMenu.mergeBranchIntoCurrent', {
+          branch: fullName,
+          current: currentLabel,
+        }),
         icon: GitMerge,
         onSelect: () => void repo.runAction({ kind: 'merge', target: fullName }),
       },
       {
-        label: translate('graph.branchMenu.rebaseCurrentOntoThis'),
+        label: translate('graph.commitMenu.rebaseCurrentOntoBranch', {
+          current: currentLabel,
+          branch: fullName,
+        }),
         icon: Spline,
         onSelect: () => void repo.runAction({ kind: 'rebase', target: fullName }),
       },
@@ -251,7 +258,10 @@ export function branchChipMenuItems(
 
   if (options.advanced) {
     items.push({
-      label: translate('graph.branchMenu.interactiveRebaseOntoThis'),
+      label: translate('graph.branchMenu.interactiveRebaseCurrentOntoBranch', {
+        current: currentLabel,
+        branch: fullName,
+      }),
       icon: ListTree,
       onSelect: () => useInteractiveRebaseStore().openAtBase(fullName),
     })

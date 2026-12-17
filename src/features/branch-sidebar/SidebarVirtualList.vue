@@ -19,7 +19,10 @@ const props = defineProps<{ count: number; rowHeight: number }>()
 
 defineSlots<{ default: (props: { start: number; end: number }) => unknown }>()
 
-const scroller = inject<Ref<HTMLElement | null> | undefined>('branchSidebarScroller', undefined)
+const scroller = inject<{ readonly value: HTMLElement | null } | undefined>(
+  'branchSidebarScroller',
+  undefined,
+)
 /** Bumped by the sidebar whenever sections above change height. */
 const layoutTick = inject<Ref<number> | undefined>('branchSidebarLayoutTick', undefined)
 
@@ -56,28 +59,42 @@ const range = computed(() =>
 const offset = computed(() => range.value.start * props.rowHeight)
 
 let cleanup: (() => void) | null = null
+let boundScroller: HTMLElement | null = null
+
+function bindScroller(): void {
+  const sc = scroller?.value ?? null
+  if (sc === boundScroller) return
+  cleanup?.()
+  cleanup = null
+  boundScroller = sc
+  if (!sc) return
+  const onScroll = (): void => measure()
+  const onResize = (): void => measure()
+  sc.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onResize)
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(onResize) : null
+  observer?.observe(sc)
+  cleanup = () => {
+    sc.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onResize)
+    observer?.disconnect()
+  }
+  measure()
+}
 
 onMounted(() => {
   // The provider's ref is assigned after this component mounts, hence a tick.
-  void nextTick(() => {
-    const sc = scroller?.value
-    if (!sc) return
-    const onScroll = (): void => measure()
-    const onResize = (): void => measure()
-    sc.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(onResize) : null
-    observer?.observe(sc)
-    cleanup = () => {
-      sc.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-      observer?.disconnect()
-    }
-    measure()
-  })
+  void nextTick(bindScroller)
 })
 
 onBeforeUnmount(() => cleanup?.())
+
+// Resizing a section swaps its list between the outer sidebar scroller and
+// the section's own bounded body.
+watch(
+  () => scroller?.value ?? null,
+  () => void nextTick(bindScroller),
+)
 
 watch(
   () => [props.count, props.rowHeight],

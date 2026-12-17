@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Συγχώνευση στον τρέχοντα",
     "rebaseCurrentOntoThis": "Rebase τρέχοντος πάνω σε αυτό",
     "interactiveRebaseOntoThis": "Διαδραστικό rebase πάνω σε αυτό…",
+    "interactiveRebaseCurrentOntoBranch": "Διαδραστικό rebase {current} πάνω σε {branch}…",
     "cherryPickTip": "Cherry-pick τελευταίου commit",
     "copyBranchName": "Αντιγραφή ονόματος κλάδου",
     "copyTipSha": "Αντιγραφή SHA τελευταίου commit",

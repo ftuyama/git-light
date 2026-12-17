@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "現在のブランチにマージ",
     "rebaseCurrentOntoThis": "現在のブランチをここにリベース",
     "interactiveRebaseOntoThis": "これを基準にインタラクティブリベース…",
+    "interactiveRebaseCurrentOntoBranch": "{current} を {branch} にインタラクティブリベース…",
     "cherryPickTip": "末端のコミットをチェリーピック",
     "copyBranchName": "ブランチ名をコピー",
     "copyTipSha": "末端コミットの SHA をコピー",

@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Mevcut Dala Birleştir",
     "rebaseCurrentOntoThis": "Mevcut Dalı Bunun Üzerine Rebase Yap",
     "interactiveRebaseOntoThis": "Bunun Üzerine Etkileşimli Rebase…",
+    "interactiveRebaseCurrentOntoBranch": "{current} dalını {branch} üzerine etkileşimli rebase yap…",
     "cherryPickTip": "Tip Commit'ini Cherry Pick Yap",
     "copyBranchName": "Dal Adını Kopyala",
     "copyTipSha": "Tip Commit SHA'sını Kopyala",

@@ -71,6 +71,41 @@ describe('branchChipMenuItems worktree deletion options', () => {
   })
 })
 
+describe('branchChipMenuItems branch integration labels', () => {
+  it('names the clicked and current branches in merge and rebase actions', () => {
+    const target = branch({ id: 'main', name: 'main' })
+    const repo = {
+      branches: [target],
+      worktrees: [],
+      currentBranch: branch({ id: 'feature', name: 'feature', isCurrent: true }),
+      repository: { path: '/repo', remoteUrl: '' },
+      runAction: () => {},
+    } as unknown as Parameters<typeof branchChipMenuItems>[0]
+    const labels = branchChipMenuItems(repo, target, { advanced: true })
+      .map((item) => item.label)
+      .filter((label): label is string => Boolean(label))
+
+    expect(labels).toContain(
+      translate('graph.commitMenu.mergeBranchIntoCurrent', {
+        branch: 'main',
+        current: 'feature',
+      }),
+    )
+    expect(labels).toContain(
+      translate('graph.commitMenu.rebaseCurrentOntoBranch', {
+        current: 'feature',
+        branch: 'main',
+      }),
+    )
+    expect(labels).toContain(
+      translate('graph.branchMenu.interactiveRebaseCurrentOntoBranch', {
+        current: 'feature',
+        branch: 'main',
+      }),
+    )
+  })
+})
+
 function pushedAction(target: Branch): unknown {
   const calls: unknown[] = []
   const repo = {

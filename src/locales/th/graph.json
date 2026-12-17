@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "รวมเข้ากับสาขาปัจจุบัน",
     "rebaseCurrentOntoThis": "รีเบสสาขาปัจจุบันไปบนสาขานี้",
     "interactiveRebaseOntoThis": "รีเบสแบบอินเทอร์แอกทีฟไปบนสาขานี้…",
+    "interactiveRebaseCurrentOntoBranch": "รีเบสแบบอินเทอร์แอกทีฟ {current} ไปบน {branch}…",
     "cherryPickTip": "เชอร์รีพิกคอมมิตปลายสุด",
     "copyBranchName": "คัดลอกชื่อสาขา",
     "copyTipSha": "คัดลอก SHA ของคอมมิตปลายสุด",

@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Scal do bieżącej",
     "rebaseCurrentOntoThis": "Rebase bieżącej na tę",
     "interactiveRebaseOntoThis": "Interaktywny rebase na tę…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktywny rebase {current} na {branch}…",
     "cherryPickTip": "Cherry-pick ostatniego commita",
     "copyBranchName": "Kopiuj nazwę gałęzi",
     "copyTipSha": "Kopiuj SHA ostatniego commita",

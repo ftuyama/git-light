@@ -17,6 +17,16 @@ export default defineConfig({
   server: {
     port: 1420,
     strictPort: true,
+    // Transform the boot graph at server start instead of on the window's
+    // first requests, so `tauri dev` / the splash wait less for Vite.
+    warmup: {
+      clientFiles: [
+        './index.html',
+        './src/main.ts',
+        './src/App.vue',
+        './src/lib/diff/highlight.ts',
+      ],
+    },
   },
   envPrefix: ['VITE_', 'TAURI_ENV_'],
   build: {

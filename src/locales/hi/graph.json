@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "वर्तमान में मर्ज करें",
     "rebaseCurrentOntoThis": "वर्तमान को इस पर रीबेस करें",
     "interactiveRebaseOntoThis": "इस पर इंटरैक्टिव रीबेस…",
+    "interactiveRebaseCurrentOntoBranch": "{current} को {branch} पर इंटरैक्टिव रीबेस करें…",
     "cherryPickTip": "टिप कमिट चेरी पिक करें",
     "copyBranchName": "ब्रांच का नाम कॉपी करें",
     "copyTipSha": "टिप कमिट SHA कॉपी करें",

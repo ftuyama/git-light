@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Merge ke Saat Ini",
     "rebaseCurrentOntoThis": "Rebase Saat Ini ke Ini",
     "interactiveRebaseOntoThis": "Rebase Interaktif ke Ini…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase Interaktif {current} ke {branch}…",
     "cherryPickTip": "Cherry Pick Commit Tip",
     "copyBranchName": "Salin Nama Branch",
     "copyTipSha": "Salin SHA Commit Tip",

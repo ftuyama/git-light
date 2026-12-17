@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Egyesítés az aktuális ágba",
     "rebaseCurrentOntoThis": "Aktuális ág rebase-e erre",
     "interactiveRebaseOntoThis": "Interaktív rebase erre…",
+    "interactiveRebaseCurrentOntoBranch": "{current} interaktív rebase-e erre: {branch}…",
     "cherryPickTip": "Csúcscommit cherry-pickelése",
     "copyBranchName": "Ág nevének másolása",
     "copyTipSha": "Csúcscommit SHA-jának másolása",

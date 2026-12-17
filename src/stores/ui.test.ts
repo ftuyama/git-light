@@ -75,6 +75,31 @@ describe('sidebar section visibility', () => {
   })
 })
 
+describe('sidebar section order', () => {
+  it('appends a newly opened section and removes it when closed', () => {
+    const ui = useUiStore()
+    ui.toggleSection('tags')
+    expect(ui.sectionOrder).toEqual(['tags'])
+    ui.setSectionOpen('stashes', true)
+    expect(ui.sectionOrder).toEqual(['tags', 'stashes'])
+    ui.toggleSection('tags')
+    expect(ui.sectionOrder).toEqual(['stashes'])
+  })
+})
+
+describe('sidebar section heights', () => {
+  it('stores a resizable section height and clears it back to auto', () => {
+    const ui = useUiStore()
+    expect(ui.sectionHeight('localBranches')).toBeNull()
+
+    ui.setSectionHeight('localBranches', 200)
+    expect(ui.sectionHeight('localBranches')).toBe(200)
+
+    ui.setSectionHeight('localBranches', null)
+    expect(ui.sectionHeight('localBranches')).toBeNull()
+  })
+})
+
 describe('commit graph column widths', () => {
   it('clamps and resets widths', () => {
     const ui = useUiStore()

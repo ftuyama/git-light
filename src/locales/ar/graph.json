@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "الدمج في الحالي",
     "rebaseCurrentOntoThis": "إعادة أساس الحالي على هذا",
     "interactiveRebaseOntoThis": "إعادة أساس تفاعلية على هذا…",
+    "interactiveRebaseCurrentOntoBranch": "إعادة أساس تفاعلية لـ {current} على {branch}…",
     "cherryPickTip": "Cherry-pick لالتزام الطرف",
     "copyBranchName": "نسخ اسم الفرع",
     "copyTipSha": "نسخ SHA لالتزام الطرف",

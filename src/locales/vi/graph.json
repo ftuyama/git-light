@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Merge vào nhánh hiện tại",
     "rebaseCurrentOntoThis": "Rebase nhánh hiện tại lên nhánh này",
     "interactiveRebaseOntoThis": "Rebase tương tác lên nhánh này…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase tương tác {current} lên {branch}…",
     "cherryPickTip": "Cherry-pick commit đầu nhánh",
     "copyBranchName": "Sao chép tên nhánh",
     "copyTipSha": "Sao chép SHA commit đầu nhánh",

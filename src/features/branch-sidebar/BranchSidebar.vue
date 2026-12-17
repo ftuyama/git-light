@@ -57,9 +57,18 @@ const visibleSectionKeys = computed(() =>
   }),
 )
 
-const openSectionKeys = computed(() =>
-  visibleSectionKeys.value.filter((key) => ui.isSectionOpen(key)),
-)
+const openSectionKeys = computed(() => {
+  const open = visibleSectionKeys.value.filter((key) => ui.isSectionOpen(key))
+  const order = ui.sectionOrder
+  return open.sort((a, b) => {
+    const ia = order.indexOf(a)
+    const ib = order.indexOf(b)
+    if (ia === -1 && ib === -1) return SECTION_KEYS.indexOf(a) - SECTION_KEYS.indexOf(b)
+    if (ia === -1) return -1
+    if (ib === -1) return 1
+    return ia - ib
+  })
+})
 
 const collapsedSectionKeys = computed(() =>
   visibleSectionKeys.value.filter((key) => !ui.isSectionOpen(key)),
@@ -122,13 +131,14 @@ function sectionCount(key: SectionKey): number {
       </ContextMenu>
     </div>
 
-    <div v-else ref="scroller" class="min-h-0 flex-1 overflow-y-auto py-1">
+    <div v-else ref="scroller" class="flex min-h-0 flex-1 flex-col overflow-y-auto py-1">
       <SidebarSection
-        v-for="sectionKey in openSectionKeys"
+        v-for="(sectionKey, index) in openSectionKeys"
         :key="sectionKey"
         :section-key="sectionKey"
         :title="$t(SECTION_LABEL_KEYS[sectionKey])"
         :count="sectionCount(sectionKey)"
+        :next-key="openSectionKeys[index + 1]"
       >
         <BranchSidebarSectionContent :section="sectionKey" />
       </SidebarSection>
@@ -136,7 +146,7 @@ function sectionCount(key: SectionKey): number {
 
     <div
       v-if="collapsedSectionKeys.length > 0"
-      class="shrink-0 border-t border-[var(--color-border)] py-1"
+      class="mt-auto flex shrink-0 flex-col border-t border-[var(--color-border)] py-1"
     >
       <SidebarSection
         v-for="sectionKey in collapsedSectionKeys"

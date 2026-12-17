@@ -2814,8 +2814,20 @@ async fn route_action(
                 args.push(s_arg("--force"));
             }
             args.push(s_arg(t));
-            run(args).await?;
-            Ok(format!("Removed worktree at {t}"))
+            match run(args).await {
+                Ok(_) => Ok(format!("Removed worktree at {t}")),
+                // A stale entry whose checkout `.git` link is gone fails git's
+                // worktree validation. `worktree prune` clears that metadata.
+                Err(err)
+                    if err
+                        .message
+                        .contains("validation failed, cannot remove working tree") =>
+                {
+                    run(vec![s_arg("worktree"), s_arg("prune")]).await?;
+                    Ok(format!("Removed stale worktree at {t}"))
+                }
+                Err(err) => Err(err),
+            }
         }
 
         "lfs-track" => {
@@ -3675,6 +3687,31 @@ mod tests {
             .await;
         assert!(env.ok, "{}", env.message);
         assert!(!path.exists());
+    }
+
+    #[tokio::test]
+    async fn removes_a_stale_worktree_whose_git_link_is_missing() {
+        let h = Harness::new().await;
+        let worktrees = tempfile::tempdir().expect("worktree tempdir");
+        let path = worktrees.path().join("wt");
+        let path_str = path.to_string_lossy().to_string();
+        let env = h
+            .exec(
+                "worktree-add",
+                None,
+                &serde_json::json!({ "path": path_str }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        std::fs::remove_file(path.join(".git")).unwrap();
+
+        let env = h
+            .exec("worktree-remove", Some(&path_str), &null_meta())
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (ok, list) = probe(&h.cwd, &["worktree", "list", "--porcelain"]).await;
+        assert!(ok);
+        assert!(!list.contains(&path_str));
     }
 
     #[tokio::test]

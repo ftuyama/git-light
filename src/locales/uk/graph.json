@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Злити в поточну",
     "rebaseCurrentOntoThis": "Перебазувати поточну на цю",
     "interactiveRebaseOntoThis": "Інтерактивний rebase на цю…",
+    "interactiveRebaseCurrentOntoBranch": "Інтерактивний rebase {current} на {branch}…",
     "cherryPickTip": "Cherry-pick останнього коміту",
     "copyBranchName": "Копіювати назву гілки",
     "copyTipSha": "Копіювати SHA останнього коміту",

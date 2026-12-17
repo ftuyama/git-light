@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "ادغام در شاخه فعلی",
     "rebaseCurrentOntoThis": "ریبیس شاخه فعلی روی این",
     "interactiveRebaseOntoThis": "ریبیس تعاملی روی این…",
+    "interactiveRebaseCurrentOntoBranch": "ریبیس تعاملی {current} روی {branch}…",
     "cherryPickTip": "چری‌پیک کامیت نوک",
     "copyBranchName": "کپی نام شاخه",
     "copyTipSha": "کپی SHA کامیت نوک",

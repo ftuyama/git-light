@@ -35,6 +35,41 @@ export const SECTION_KEYS = [
 
 export type SectionKey = (typeof SECTION_KEYS)[number]
 
+/** Bounds for a manually resized sidebar section body (pixels). */
+export const SECTION_HEIGHT_MIN = 64
+export const SECTION_HEIGHT_MAX = 4000
+
+export function clampSectionHeight(value: number): number {
+  return clamp(value, SECTION_HEIGHT_MIN, SECTION_HEIGHT_MAX)
+}
+
+/** Keeps the order sections were opened in; unknown/duplicate keys are dropped. */
+export function sanitizeSectionOrder(value: unknown): SectionKey[] {
+  if (!Array.isArray(value)) return []
+  const seen = new Set<SectionKey>()
+  const order: SectionKey[] = []
+  for (const key of value) {
+    if (SECTION_KEYS.includes(key as SectionKey) && !seen.has(key as SectionKey)) {
+      seen.add(key as SectionKey)
+      order.push(key as SectionKey)
+    }
+  }
+  return order
+}
+
+/** Keeps valid per-section heights; missing keys mean auto-height. */
+export function sanitizeSectionHeights(value: unknown): Record<string, number> {
+  if (value == null || typeof value !== 'object') return {}
+  const heights: Record<string, number> = {}
+  for (const key of SECTION_KEYS) {
+    const raw = (value as Record<string, unknown>)[key]
+    if (typeof raw === 'number' && Number.isFinite(raw)) {
+      heights[key] = clampSectionHeight(raw)
+    }
+  }
+  return heights
+}
+
 /** Catalog keys (`settings.sections.*`); translate at render time. */
 export const SECTION_LABEL_KEYS: Record<SectionKey, string> = {
   favorites: 'settings.sections.favorites',
@@ -411,6 +446,10 @@ export interface UserPreferences {
   leftCollapsed: boolean
   rightCollapsed: boolean
   sections: Record<string, boolean>
+  /** Order expanded sections were opened in; new sections append to the end. */
+  sectionOrder: SectionKey[]
+  /** Manually resized section body heights in pixels; missing = auto. */
+  sectionHeights: Record<string, number>
   visibleSections: Record<string, boolean>
   statusBarItems: Record<string, boolean>
   columns: CommitColumnPrefs
@@ -537,6 +576,8 @@ export function defaultPreferences(): UserPreferences {
     leftCollapsed: false,
     rightCollapsed: false,
     sections: { ...DEFAULT_SECTIONS },
+    sectionOrder: [],
+    sectionHeights: {},
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS },
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS },
     columns: { ...DEFAULT_COLUMNS },
@@ -594,6 +635,8 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     leftCollapsed: saved.leftCollapsed ?? defaults.leftCollapsed,
     rightCollapsed: saved.rightCollapsed ?? defaults.rightCollapsed,
     sections: { ...DEFAULT_SECTIONS, ...(saved.sections ?? {}) },
+    sectionOrder: sanitizeSectionOrder(saved.sectionOrder),
+    sectionHeights: sanitizeSectionHeights(saved.sectionHeights),
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS, ...(saved.visibleSections ?? {}) },
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS, ...(saved.statusBarItems ?? {}) },
     columns: { ...DEFAULT_COLUMNS, ...(saved.columns ?? {}) },

@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "현재 브랜치에 병합",
     "rebaseCurrentOntoThis": "현재 브랜치를 여기에 리베이스",
     "interactiveRebaseOntoThis": "여기에 대화형 리베이스…",
+    "interactiveRebaseCurrentOntoBranch": "{current}을(를) {branch}로 대화형 리베이스…",
     "cherryPickTip": "팁 커밋 체리픽",
     "copyBranchName": "브랜치 이름 복사",
     "copyTipSha": "팁 커밋 SHA 복사",

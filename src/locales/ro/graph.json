@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Fuzionează în cea curentă",
     "rebaseCurrentOntoThis": "Rebase ramura curentă pe aceasta",
     "interactiveRebaseOntoThis": "Rebase interactiv pe aceasta…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase interactiv {current} pe {branch}…",
     "cherryPickTip": "Cherry-pick ultimul commit",
     "copyBranchName": "Copiază numele ramurii",
     "copyTipSha": "Copiază SHA-ul ultimului commit",

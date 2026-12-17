@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "合并到当前分支",
     "rebaseCurrentOntoThis": "将当前分支变基到此分支",
     "interactiveRebaseOntoThis": "以此为基础交互式变基…",
+    "interactiveRebaseCurrentOntoBranch": "将 {current} 交互式变基到 {branch}…",
     "cherryPickTip": "拣选末端提交",
     "copyBranchName": "复制分支名",
     "copyTipSha": "复制末端提交的 SHA",

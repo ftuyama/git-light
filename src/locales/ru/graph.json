@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Слить с текущей",
     "rebaseCurrentOntoThis": "Перебазировать текущую на эту",
     "interactiveRebaseOntoThis": "Интерактивный rebase на эту…",
+    "interactiveRebaseCurrentOntoBranch": "Интерактивный rebase {current} на {branch}…",
     "cherryPickTip": "Cherry-pick последнего коммита",
     "copyBranchName": "Копировать имя ветки",
     "copyTipSha": "Копировать SHA последнего коммита",

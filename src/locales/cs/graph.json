@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Sloučit do aktuální",
     "rebaseCurrentOntoThis": "Rebase aktuální na tuto",
     "interactiveRebaseOntoThis": "Interaktivní rebase na tuto…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktivní rebase {current} na {branch}…",
     "cherryPickTip": "Cherry-pick špičkového commitu",
     "copyBranchName": "Kopírovat název větve",
     "copyTipSha": "Kopírovat SHA špičkového commitu",

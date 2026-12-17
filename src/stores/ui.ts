@@ -14,10 +14,12 @@ import {
   clampFontScale,
   clampLeftSidebarSize,
   clampRightSidebarSize,
+  clampSectionHeight,
   clampWorkingTreeChangesSize,
   shouldCollapseLeftSidebar,
   shouldCollapseRightSidebar,
   DEFAULT_COLUMNS,
+  SECTION_KEYS,
   DEFAULT_COLUMN_WIDTHS,
   DEFAULT_FONT_SCALE,
   DEFAULT_PULL_DEFAULT,
@@ -86,6 +88,8 @@ function snapshot(state: {
   leftCollapsed: boolean
   rightCollapsed: boolean
   sections: Record<string, boolean>
+  sectionOrder: SectionKey[]
+  sectionHeights: Record<string, number>
   visibleSections: Record<string, boolean>
   statusBarItems: Record<string, boolean>
   columns: UserPreferences['columns']
@@ -134,6 +138,8 @@ function snapshot(state: {
     leftCollapsed: state.leftCollapsed,
     rightCollapsed: state.rightCollapsed,
     sections: state.sections,
+    sectionOrder: state.sectionOrder,
+    sectionHeights: state.sectionHeights,
     visibleSections: state.visibleSections,
     statusBarItems: state.statusBarItems,
     columns: state.columns,
@@ -187,6 +193,8 @@ export const useUiStore = defineStore('ui', {
     /** Right panel closed by a double-clicked commit; shows no collapse rail. */
     rightHidden: false,
     sections: { ...DEFAULT_SECTIONS } as Record<string, boolean>,
+    sectionOrder: [] as SectionKey[],
+    sectionHeights: {} as Record<string, number>,
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS } as Record<string, boolean>,
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS } as Record<string, boolean>,
     columns: { ...DEFAULT_COLUMNS },
@@ -289,6 +297,8 @@ export const useUiStore = defineStore('ui', {
       this.rightCollapsed = saved.rightCollapsed
       this.rightHidden = false
       this.sections = { ...saved.sections }
+      this.sectionOrder = [...saved.sectionOrder]
+      this.sectionHeights = { ...saved.sectionHeights }
       this.visibleSections = { ...saved.visibleSections }
       this.statusBarItems = { ...saved.statusBarItems }
       this.columns = saved.columns
@@ -367,6 +377,8 @@ export const useUiStore = defineStore('ui', {
           leftCollapsed: this.leftCollapsed,
           rightCollapsed: this.rightCollapsed,
           sections: this.sections,
+          sectionOrder: this.sectionOrder,
+          sectionHeights: this.sectionHeights,
           visibleSections: this.visibleSections,
           statusBarItems: this.statusBarItems,
           columns: this.columns,
@@ -483,7 +495,9 @@ export const useUiStore = defineStore('ui', {
       }
     },
     toggleSection(key: string): void {
-      this.sections = { ...this.sections, [key]: !this.isSectionOpen(key) }
+      const opening = !this.isSectionOpen(key)
+      this.sections = { ...this.sections, [key]: opening }
+      this.recordSectionToggle(key, opening)
     },
     isSectionOpen(key: string): boolean {
       if (key in this.sections) return this.sections[key]!
@@ -540,6 +554,24 @@ export const useUiStore = defineStore('ui', {
     },
     setSectionOpen(key: string, open: boolean): void {
       this.sections = { ...this.sections, [key]: open }
+      this.recordSectionToggle(key, open)
+    },
+    /** Opening appends to the tab order; closing removes it so reopening appends again. */
+    recordSectionToggle(key: string, open: boolean): void {
+      const order = this.sectionOrder.filter((entry) => entry !== key)
+      if (open && (SECTION_KEYS as readonly string[]).includes(key)) {
+        order.push(key as SectionKey)
+      }
+      this.sectionOrder = order
+    },
+    sectionHeight(key: string): number | null {
+      return this.sectionHeights[key] ?? null
+    },
+    setSectionHeight(key: string, height: number | null): void {
+      const next = { ...this.sectionHeights }
+      if (height == null) delete next[key]
+      else next[key] = clampSectionHeight(height)
+      this.sectionHeights = next
     },
     sectionState(key: string): SidebarSectionState {
       if (!this.isSectionVisible(key)) return 'hidden'
@@ -846,6 +878,8 @@ export const useUiStore = defineStore('ui', {
       this.workingTreeChangesSize = d.workingTreeChangesSize
       this.leftCollapsed = d.leftCollapsed
       this.rightCollapsed = d.rightCollapsed
+      this.sectionOrder = []
+      this.sectionHeights = {}
     },
     setBinding(command: CommandId, binding: KeyBinding | null): void {
       this.keybindings = { ...this.keybindings, [command]: binding ? [{ ...binding }] : [] }

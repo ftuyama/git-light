@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "מיזוג לנוכחי",
     "rebaseCurrentOntoThis": "ריבייס הנוכחי על זה",
     "interactiveRebaseOntoThis": "ריבייס אינטראקטיבי על זה…",
+    "interactiveRebaseCurrentOntoBranch": "ריבייס אינטראקטיבי {current} על {branch}…",
     "cherryPickTip": "צ'רי-פיק של קומיט הקצה",
     "copyBranchName": "העתקת שם הענף",
     "copyTipSha": "העתקת SHA של קומיט הקצה",

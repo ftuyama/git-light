@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Merge nel corrente",
     "rebaseCurrentOntoThis": "Esegui rebase del corrente su questo",
     "interactiveRebaseOntoThis": "Rebase interattivo su questo…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase interattivo di {current} su {branch}…",
     "cherryPickTip": "Cherry-pick del commit di punta",
     "copyBranchName": "Copia nome del branch",
     "copyTipSha": "Copia SHA del commit di punta",

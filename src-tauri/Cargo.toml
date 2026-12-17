@@ -28,3 +28,12 @@ tempfile = "3"
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
+
+# Dev builds: line tables only for the app, no debug info for dependencies.
+# Full debug info is what makes Tauri dev builds slow and the target dir huge.
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+debug = 0

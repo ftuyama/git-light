@@ -59,6 +59,7 @@
     "mergeIntoCurrent": "Slå samman i aktuell",
     "rebaseCurrentOntoThis": "Rebasa aktuell ovanpå denna",
     "interactiveRebaseOntoThis": "Interaktiv rebase ovanpå denna…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktiv rebase av {current} ovanpå {branch}…",
     "cherryPickTip": "Cherry-picka senaste commit",
     "copyBranchName": "Kopiera grennamn",
     "copyTipSha": "Kopiera senaste commitens SHA",
