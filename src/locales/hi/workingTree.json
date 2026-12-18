@@ -39,6 +39,7 @@
   "commit": {
     "summary": "{count} फ़ाइल में परिवर्तन कमिट करें | {count} फ़ाइलों में परिवर्तन कमिट करें",
     "summaryAmend": "{count} फ़ाइल में परिवर्तन संशोधित करें | {count} फ़ाइलों में परिवर्तन संशोधित करें",
+    "summaryRequired": "कमिट के लिए संदेश टाइप करें",
     "summaryPlaceholder": "कमिट सारांश",
     "summaryPlaceholderAmend": "कमिट सारांश (खाली छोड़ने पर पिछला संदेश बना रहता है)",
     "summaryLimit": "{count} अक्षर तक",
@@ -49,7 +50,7 @@
     "amendAndPush": "संशोधित करें और पुश करें",
     "commitAndForcePush": "कमिट और फ़ोर्स पुश (लीज़ के साथ)",
     "amendAndForcePush": "संशोधित करें और फ़ोर्स पुश करें (लीज़ के साथ)",
-    "pushOptions": "कमिट और पुश विकल्प",
+    "commitOptions": "कमिट विकल्प",
     "shaCopied": "SHA क्लिपबोर्ड पर कॉपी हो गया",
     "mergeCommit": "मर्ज कमिट",
     "parents": "पैरेंट:"

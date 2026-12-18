@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Uzak görselleri ve commit yazarları için önbelleğe alınan verileri denetleyin."
   },
+  "toolbar": {
+    "title": "Araç çubuğu",
+    "compact": "Kompakt araç çubuğu",
+    "compactDescription": "Daha kısa bir araç çubuğu, daha küçük düğmeler ve daha dar aralıklar kullanır."
+  },
   "layout": {
     "panels": "Paneller",
     "showLeftSidebar": "Sol kenar çubuğunu göster",

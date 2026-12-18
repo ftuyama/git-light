@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Kiểm soát ảnh từ xa và dữ liệu được lưu cho tác giả commit."
   },
+  "toolbar": {
+    "title": "Thanh công cụ",
+    "compact": "Thanh công cụ gọn",
+    "compactDescription": "Dùng thanh công cụ ngắn hơn với nút nhỏ hơn và khoảng cách hẹp hơn."
+  },
   "layout": {
     "panels": "Bảng",
     "showLeftSidebar": "Hiện thanh bên trái",

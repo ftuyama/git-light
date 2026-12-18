@@ -39,6 +39,7 @@
   "commit": {
     "summary": "کامیت تغییرات {count} فایل | کامیت تغییرات {count} فایل",
     "summaryAmend": "اصلاح تغییرات {count} فایل | اصلاح تغییرات {count} فایل",
+    "summaryRequired": "پیامی برای کامیت وارد کنید",
     "summaryPlaceholder": "خلاصه کامیت",
     "summaryPlaceholderAmend": "خلاصه کامیت (خالی = حفظ پیام قبلی)",
     "summaryLimit": "حداکثر {count} نویسه",
@@ -49,7 +50,7 @@
     "amendAndPush": "اصلاح و پوش",
     "commitAndForcePush": "کامیت و پوش اجباری (با lease)",
     "amendAndForcePush": "اصلاح و پوش اجباری (با lease)",
-    "pushOptions": "گزینه‌های کامیت و پوش",
+    "commitOptions": "گزینه‌های کامیت",
     "shaCopied": "SHA در کلیپ‌بورد کپی شد",
     "mergeCommit": "کامیت ادغام",
     "parents": "والدها:"

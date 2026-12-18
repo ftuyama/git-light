@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commit Changes to {count} File | Commit Changes to {count} Files",
     "summaryAmend": "Amend Changes to {count} File | Amend Changes to {count} Files",
+    "summaryRequired": "Type a Message to Commit",
     "summaryPlaceholder": "Commit Summary",
     "summaryPlaceholderAmend": "Commit Summary (empty keeps previous message)",
     "summaryLimit": "Up to {count} characters",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend & Push",
     "commitAndForcePush": "Commit & Force Push (with lease)",
     "amendAndForcePush": "Amend & Force Push (with lease)",
-    "pushOptions": "Commit and push options",
+    "commitOptions": "Commit options",
     "shaCopied": "Copied SHA to clipboard",
     "mergeCommit": "Merge commit",
     "parents": "Parents:"

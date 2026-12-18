@@ -92,6 +92,7 @@ function snapshot(state: {
   sectionHeights: Record<string, number>
   visibleSections: Record<string, boolean>
   statusBarItems: Record<string, boolean>
+  compactToolbar: boolean
   columns: UserPreferences['columns']
   columnWidths: UserPreferences['columnWidths']
   graphScopeAll: boolean
@@ -142,6 +143,7 @@ function snapshot(state: {
     sectionHeights: state.sectionHeights,
     visibleSections: state.visibleSections,
     statusBarItems: state.statusBarItems,
+    compactToolbar: state.compactToolbar,
     columns: state.columns,
     columnWidths: state.columnWidths,
     graphScopeAll: state.graphScopeAll,
@@ -197,6 +199,7 @@ export const useUiStore = defineStore('ui', {
     sectionHeights: {} as Record<string, number>,
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS } as Record<string, boolean>,
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS } as Record<string, boolean>,
+    compactToolbar: defaultPreferences().compactToolbar,
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
@@ -301,6 +304,7 @@ export const useUiStore = defineStore('ui', {
       this.sectionHeights = { ...saved.sectionHeights }
       this.visibleSections = { ...saved.visibleSections }
       this.statusBarItems = { ...saved.statusBarItems }
+      this.compactToolbar = saved.compactToolbar
       this.columns = saved.columns
       this.columnWidths = saved.columnWidths
       this.graphScopeAll = saved.graphScopeAll
@@ -381,6 +385,7 @@ export const useUiStore = defineStore('ui', {
           sectionHeights: this.sectionHeights,
           visibleSections: this.visibleSections,
           statusBarItems: this.statusBarItems,
+          compactToolbar: this.compactToolbar,
           columns: this.columns,
           columnWidths: this.columnWidths,
           graphScopeAll: this.graphScopeAll,
@@ -524,6 +529,9 @@ export const useUiStore = defineStore('ui', {
     },
     setStatusBarItemVisible(key: StatusBarItemKey, visible: boolean): void {
       this.statusBarItems = { ...this.statusBarItems, [key]: visible }
+    },
+    setCompactToolbar(value: boolean): void {
+      this.compactToolbar = value
     },
     isColumnVisible(key: CommitColumnKey): boolean {
       return this.columns[key] ?? DEFAULT_COLUMNS[key]

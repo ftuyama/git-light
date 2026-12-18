@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Kontroluj zdalne obrazy i dane buforowane dla autorów commitów."
   },
+  "toolbar": {
+    "title": "Pasek narzędzi",
+    "compact": "Kompaktowy pasek narzędzi",
+    "compactDescription": "Używa krótszego paska narzędzi z mniejszymi przyciskami i mniejszymi odstępami."
+  },
   "layout": {
     "panels": "Panele",
     "showLeftSidebar": "Pokaż lewy panel boczny",

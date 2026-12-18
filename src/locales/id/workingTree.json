@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commit Perubahan ke {count} File",
     "summaryAmend": "Amend Perubahan ke {count} File",
+    "summaryRequired": "Ketik pesan commit",
     "summaryPlaceholder": "Ringkasan Commit",
     "summaryPlaceholderAmend": "Ringkasan Commit (kosong mempertahankan pesan sebelumnya)",
     "summaryLimit": "Maksimal {count} karakter",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend & Push",
     "commitAndForcePush": "Commit & Force Push (dengan lease)",
     "amendAndForcePush": "Amend & Force Push (dengan lease)",
-    "pushOptions": "Opsi commit dan push",
+    "commitOptions": "Opsi commit",
     "shaCopied": "SHA disalin ke clipboard",
     "mergeCommit": "Commit merge",
     "parents": "Induk:"

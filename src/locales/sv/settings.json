@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Styr fjärrbilder och data som cachas för commitförfattare."
   },
+  "toolbar": {
+    "title": "Verktygsfält",
+    "compact": "Kompakt verktygsfält",
+    "compactDescription": "Använder ett kortare verktygsfält med mindre knappar och tightare avstånd."
+  },
   "layout": {
     "panels": "Paneler",
     "showLeftSidebar": "Visa vänster sidopanel",

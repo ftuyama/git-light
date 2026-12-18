@@ -21,12 +21,12 @@
     "unstage": "Unstage",
     "stageHunk": "Stage hunk",
     "unstageHunk": "Unstage hunk",
-    "stageLine": "Stage line",
-    "unstageLine": "Unstage line"
+    "stageLine": "Stage this line",
+    "unstageLine": "Unstage this line"
   },
   "discard": {
     "discardHunk": "Discard hunk",
-    "discardLine": "Discard line"
+    "discardLine": "Discard this line"
   },
   "blame": {
     "loading": "Loading blame…",

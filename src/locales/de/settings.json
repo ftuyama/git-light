@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Remote-Bilder und die für Commit-Autoren zwischengespeicherten Daten steuern."
   },
+  "toolbar": {
+    "title": "Symbolleiste",
+    "compact": "Kompakte Symbolleiste",
+    "compactDescription": "Verwendet eine kürzere Symbolleiste mit kleineren Schaltflächen und engerem Abstand."
+  },
   "layout": {
     "panels": "Bereiche",
     "showLeftSidebar": "Linke Seitenleiste anzeigen",

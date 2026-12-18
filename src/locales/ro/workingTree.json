@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Fă commit cu modificările din {count} fișier | Fă commit cu modificările din {count} fișiere | Fă commit cu modificările din {count} de fișiere",
     "summaryAmend": "Modifică ultimul commit cu modificările din {count} fișier | Modifică ultimul commit cu modificările din {count} fișiere | Modifică ultimul commit cu modificările din {count} de fișiere",
+    "summaryRequired": "Tastați un mesaj pentru commit",
     "summaryPlaceholder": "Rezumatul commitului",
     "summaryPlaceholderAmend": "Rezumatul commitului (gol păstrează mesajul anterior)",
     "summaryLimit": "Până la {count} caractere",
@@ -49,7 +50,7 @@
     "amendAndPush": "Modifică și Push",
     "commitAndForcePush": "Commit și Force Push (cu lease)",
     "amendAndForcePush": "Modifică și Force Push (cu lease)",
-    "pushOptions": "Opțiuni commit și push",
+    "commitOptions": "Opțiuni commit",
     "shaCopied": "SHA copiat în clipboard",
     "mergeCommit": "Commit de fuziune",
     "parents": "Părinți:"

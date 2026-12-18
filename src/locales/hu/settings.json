@@ -67,6 +67,11 @@
   "privacy": {
     "description": "A távoli képek és a commitok szerzőihez gyorsítótárazott adatok kezelése."
   },
+  "toolbar": {
+    "title": "Eszköztár",
+    "compact": "Kompakt eszköztár",
+    "compactDescription": "Rövidebb eszköztárat használ kisebb gombokkal és szorosabb térközökkel."
+  },
   "layout": {
     "panels": "Panelek",
     "showLeftSidebar": "Bal oldalsáv megjelenítése",

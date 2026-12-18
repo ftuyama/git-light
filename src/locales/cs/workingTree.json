@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commit změn v {count} souboru | Commit změn ve {count} souborech | Commit změn v {count} souborech",
     "summaryAmend": "Amendovat změny v {count} souboru | Amendovat změny ve {count} souborech | Amendovat změny v {count} souborech",
+    "summaryRequired": "Zadejte zprávu commitu",
     "summaryPlaceholder": "Shrnutí commitu",
     "summaryPlaceholderAmend": "Shrnutí commitu (prázdné ponechá předchozí zprávu)",
     "summaryLimit": "Maximálně {count} znaků",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amendovat a pushnout",
     "commitAndForcePush": "Commitnout a force-pushnout (s lease)",
     "amendAndForcePush": "Amendovat a force-pushnout (s lease)",
-    "pushOptions": "Možnosti commitu a push",
+    "commitOptions": "Možnosti commitu",
     "shaCopied": "SHA zkopírováno do schránky",
     "mergeCommit": "Merge commit",
     "parents": "Rodiče:"

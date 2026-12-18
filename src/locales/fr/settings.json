@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Contrôlez les images distantes et les données mises en cache pour les auteurs de commit."
   },
+  "toolbar": {
+    "title": "Barre d'outils",
+    "compact": "Barre d'outils compacte",
+    "compactDescription": "Utilise une barre d'outils plus courte, avec des boutons plus petits et un espacement réduit."
+  },
   "layout": {
     "panels": "Panneaux",
     "showLeftSidebar": "Afficher la barre latérale gauche",

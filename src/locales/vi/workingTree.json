@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commit thay đổi cho {count} tệp",
     "summaryAmend": "Amend thay đổi cho {count} tệp",
+    "summaryRequired": "Nhập thông điệp commit",
     "summaryPlaceholder": "Tóm tắt commit",
     "summaryPlaceholderAmend": "Tóm tắt commit (để trống sẽ giữ thông điệp trước)",
     "summaryLimit": "Tối đa {count} ký tự",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend & Push",
     "commitAndForcePush": "Commit & Force Push (với lease)",
     "amendAndForcePush": "Amend & Force Push (với lease)",
-    "pushOptions": "Tùy chọn commit và push",
+    "commitOptions": "Tùy chọn commit",
     "shaCopied": "Đã sao chép SHA vào clipboard",
     "mergeCommit": "Commit merge",
     "parents": "Commit cha:"

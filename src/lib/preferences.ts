@@ -452,6 +452,8 @@ export interface UserPreferences {
   sectionHeights: Record<string, number>
   visibleSections: Record<string, boolean>
   statusBarItems: Record<string, boolean>
+  /** Shorter toolbar with smaller buttons and tighter spacing. */
+  compactToolbar: boolean
   columns: CommitColumnPrefs
   columnWidths: CommitColumnWidths
   graphScopeAll: boolean
@@ -580,6 +582,7 @@ export function defaultPreferences(): UserPreferences {
     sectionHeights: {},
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS },
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS },
+    compactToolbar: false,
     columns: { ...DEFAULT_COLUMNS },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS },
     graphScopeAll: true,
@@ -639,6 +642,7 @@ export function mergePreferences(saved: Partial<UserPreferences> | null): UserPr
     sectionHeights: sanitizeSectionHeights(saved.sectionHeights),
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS, ...(saved.visibleSections ?? {}) },
     statusBarItems: { ...DEFAULT_STATUS_BAR_ITEMS, ...(saved.statusBarItems ?? {}) },
+    compactToolbar: saved.compactToolbar ?? defaults.compactToolbar,
     columns: { ...DEFAULT_COLUMNS, ...(saved.columns ?? {}) },
     columnWidths: { ...DEFAULT_COLUMN_WIDTHS, ...(saved.columnWidths ?? {}) },
     graphScopeAll: saved.graphScopeAll ?? defaults.graphScopeAll,

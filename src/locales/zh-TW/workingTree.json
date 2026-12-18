@@ -39,6 +39,7 @@
   "commit": {
     "summary": "提交 {count} 個檔案的變更",
     "summaryAmend": "修補 {count} 個檔案的變更",
+    "summaryRequired": "輸入提交訊息",
     "summaryPlaceholder": "提交摘要",
     "summaryPlaceholderAmend": "提交摘要（留空則保留先前的訊息）",
     "summaryLimit": "最多 {count} 個字元",
@@ -49,7 +50,7 @@
     "amendAndPush": "修補並推送",
     "commitAndForcePush": "提交並強制推送（帶 lease）",
     "amendAndForcePush": "修補並強制推送（帶 lease）",
-    "pushOptions": "提交與推送選項",
+    "commitOptions": "提交選項",
     "shaCopied": "已將 SHA 複製到剪貼簿",
     "mergeCommit": "合併提交",
     "parents": "父提交："

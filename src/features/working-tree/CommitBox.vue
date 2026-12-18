@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { computed, useId, watch } from 'vue'
-import { ChevronDown, GitCommitHorizontal } from '@lucide/vue'
+import { computed, ref, useId, watch } from 'vue'
+import { ChevronRight, GitCommitHorizontal } from '@lucide/vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import Button from '@/components/ui/Button.vue'
-import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import Checkbox from '@/components/ui/Checkbox.vue'
-import type { MenuItem } from '@/components/ui/menu'
 import { useRepositoryStore } from '@/stores/repository'
 
 const repo = useRepositoryStore()
@@ -15,6 +13,10 @@ const { commitMessage, commitDescription, amend } = storeToRefs(repo)
 const summaryId = useId()
 const descriptionId = useId()
 const amendId = useId()
+const optionsId = useId()
+const optionsOpen = ref(false)
+const pushAfterCommit = ref(false)
+const forcePush = ref(false)
 
 const commitBusy = computed(
   () =>
@@ -27,9 +29,11 @@ const commitBusy = computed(
 const stagedCount = computed(() => repo.stagedFiles.length)
 
 const commitButtonLabel = computed(() =>
-  t(amend.value ? 'workingTree.commit.summaryAmend' : 'workingTree.commit.summary', {
-    count: stagedCount.value,
-  }),
+  commitMessage.value.trim()
+    ? t(amend.value ? 'workingTree.commit.summaryAmend' : 'workingTree.commit.summary', {
+        count: stagedCount.value,
+      })
+    : t('workingTree.commit.summaryRequired'),
 )
 
 const summaryPlaceholder = computed(() =>
@@ -60,29 +64,36 @@ watch(
   { immediate: true },
 )
 
-const pushMenu = computed<MenuItem[]>(() => {
-  const amendNow = amend.value
-  return [
-    {
-      label: t(amendNow ? 'workingTree.commit.amendAndPush' : 'workingTree.commit.commitAndPush'),
-      onSelect: () => repo.commit({ thenPush: true }),
-    },
-    {
-      label: t(
-        amendNow
-          ? 'workingTree.commit.amendAndForcePush'
-          : 'workingTree.commit.commitAndForcePush',
-      ),
-      shortcut: '--force-with-lease',
-      danger: true,
-      onSelect: () => repo.commit({ thenPush: true, forcePush: true }),
-    },
-  ]
-})
+async function runCommit(): Promise<void> {
+  const force = forcePush.value
+  const push = pushAfterCommit.value || force
+  await repo.commit({ thenPush: push, forcePush: force })
+  // A successful commit clears the draft; drop one-shot push flags so the next
+  // commit doesn't inherit a force push by accident.
+  if (!repo.commitMessage.trim()) {
+    pushAfterCommit.value = false
+    forcePush.value = false
+  }
+}
 </script>
 
 <template>
   <div class="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-panel)] p-3">
+    <label
+      :for="amendId"
+      class="mb-2 flex items-center gap-2 text-[12px] text-[var(--color-fg-muted)]"
+      :title="repo.canAmend ? undefined : $t('workingTree.commit.noCommitsToAmend')"
+    >
+      <Checkbox
+        :id="amendId"
+        :model-value="amend"
+        :disabled="!repo.canAmend && !amend"
+        :aria-label="$t('workingTree.commit.amend')"
+        @update:model-value="(value) => repo.setAmend(value)"
+      />
+      {{ $t('workingTree.commit.amend') }}
+    </label>
+
     <div
       class="rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-app)] focus-within:border-[var(--color-accent-strong)]"
     >
@@ -115,41 +126,51 @@ const pushMenu = computed<MenuItem[]>(() => {
       />
     </div>
 
-    <label
-      :for="amendId"
-      class="mt-2 flex items-center gap-2 text-[12px] text-[var(--color-fg-muted)]"
-      :title="repo.canAmend ? undefined : $t('workingTree.commit.noCommitsToAmend')"
-    >
-      <Checkbox
-        :id="amendId"
-        :model-value="amend"
-        :disabled="!repo.canAmend && !amend"
-        :aria-label="$t('workingTree.commit.amend')"
-        @update:model-value="(value) => repo.setAmend(value)"
-      />
-      {{ $t('workingTree.commit.amend') }}
-    </label>
-
-    <div class="mt-2.5 flex gap-1.5">
+    <div class="mt-2.5">
+      <button
+        type="button"
+        class="focus-ring mb-1.5 flex items-center gap-1 rounded text-[11px] font-medium text-[var(--color-fg-subtle)] transition-colors hover:text-[var(--color-fg-muted)]"
+        :aria-expanded="optionsOpen"
+        :aria-controls="optionsId"
+        @click="optionsOpen = !optionsOpen"
+      >
+        <ChevronRight
+          :size="12"
+          class="shrink-0 transition-transform duration-150"
+          :class="optionsOpen ? 'rotate-90' : ''"
+        />
+        {{ $t('workingTree.commit.commitOptions') }}
+      </button>
+      <div v-if="optionsOpen" :id="optionsId" class="mb-2 flex flex-col gap-1">
+        <label class="flex items-center gap-2 text-[12px] text-[var(--color-fg-muted)]">
+          <Checkbox
+            :model-value="pushAfterCommit"
+            :aria-label="
+              $t(amend ? 'workingTree.commit.amendAndPush' : 'workingTree.commit.commitAndPush')
+            "
+            @update:model-value="(value) => (pushAfterCommit = value)"
+          />
+          {{ $t(amend ? 'workingTree.commit.amendAndPush' : 'workingTree.commit.commitAndPush') }}
+        </label>
+        <label class="flex items-center gap-2 text-[12px] text-[var(--color-danger)]">
+          <Checkbox
+            :model-value="forcePush"
+            :aria-label="$t('workingTree.commit.commitAndForcePush')"
+            @update:model-value="(value) => (forcePush = value)"
+          />
+          {{ $t('workingTree.commit.commitAndForcePush') }}
+        </label>
+      </div>
       <Button
         variant="primary"
         block
         :icon="GitCommitHorizontal"
         :disabled="!repo.canCommit"
         :busy="commitBusy"
-        @click="repo.commit()"
+        @click="runCommit"
       >
         {{ commitButtonLabel }}
       </Button>
-      <DropdownMenu :items="pushMenu" align="end" side="top">
-        <button
-          class="focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--color-accent-strong)] text-white transition-colors hover:bg-[var(--color-accent)] disabled:opacity-40"
-          :disabled="!repo.canCommit"
-          :aria-label="$t('workingTree.commit.pushOptions')"
-        >
-          <ChevronDown :size="16" />
-        </button>
-      </DropdownMenu>
     </div>
   </div>
 </template>

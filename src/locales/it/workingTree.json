@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Committa modifiche a {count} file | Committa modifiche a {count} file",
     "summaryAmend": "Amend delle modifiche a {count} file | Amend delle modifiche a {count} file",
+    "summaryRequired": "Scrivi un messaggio per committare",
     "summaryPlaceholder": "Riepilogo del commit",
     "summaryPlaceholderAmend": "Riepilogo del commit (vuoto mantiene il messaggio precedente)",
     "summaryLimit": "Fino a {count} caratteri",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend e push",
     "commitAndForcePush": "Committa e force push (con lease)",
     "amendAndForcePush": "Amend e force push (con lease)",
-    "pushOptions": "Opzioni di commit e push",
+    "commitOptions": "Opzioni dei commit",
     "shaCopied": "SHA copiato negli appunti",
     "mergeCommit": "Commit di merge",
     "parents": "Genitori:"

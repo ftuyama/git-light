@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Beheer externe afbeeldingen en de gegevens die voor commitauteurs worden gecacht."
   },
+  "toolbar": {
+    "title": "Werkbalk",
+    "compact": "Compacte werkbalk",
+    "compactDescription": "Gebruikt een kortere werkbalk met kleinere knoppen en strakkere tussenruimte."
+  },
   "layout": {
     "panels": "Panelen",
     "showLeftSidebar": "Linkerzijbalk tonen",

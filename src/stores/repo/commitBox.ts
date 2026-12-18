@@ -1,4 +1,5 @@
 import type { Commit, GitAction, WorkingTreeFile } from '@/types/git'
+import { sortFilesForDisplay } from '@/features/working-tree/fileStatus'
 import { useRepoDiffStore } from '@/stores/repoDiff'
 import { useUiStore } from '@/stores/ui'
 import type { RepositoryState } from './types'
@@ -8,6 +9,7 @@ type CommitBoxStore = RepositoryState & {
   headCommit: Commit | undefined
   repository: RepositoryState['repository']
   stagedFiles: { length: number }
+  unstagedFiles: RepositoryState['workingTree']
   workingTree: RepositoryState['workingTree']
   runAction(action: GitAction, options?: { skipConfirm?: boolean }): Promise<boolean>
 }
@@ -25,10 +27,34 @@ function pathsAction(
 }
 
 export const commitBoxActions = {
-  toggleStaged(this: CommitBoxStore, fileId: string): void {
+  async toggleStaged(this: CommitBoxStore, fileId: string): Promise<void> {
     const file = this.workingTree.find((f) => f.id === fileId)
     if (!file) return
-    void this.runAction({ kind: file.staged ? 'unstage' : 'stage', target: file.path })
+    const diffStore = useRepoDiffStore()
+    const followsSelection =
+      !file.staged &&
+      diffStore.selectedFilePath === file.path &&
+      diffStore.selectedFileStaged === false
+    const unstagedIndex = followsSelection
+      ? sortFilesForDisplay(this.unstagedFiles).findIndex((f) => f.path === file.path)
+      : -1
+    const ok = await this.runAction({
+      kind: file.staged ? 'unstage' : 'stage',
+      target: file.path,
+    })
+    if (!ok || !followsSelection) return
+
+    // Staging the open file advances to the next pending unstaged file so the
+    // user can keep working through the list without reselecting.
+    const remaining = sortFilesForDisplay(this.unstagedFiles)
+    if (remaining.length === 0) {
+      const staged = this.workingTree.find((f) => f.path === file.path && f.staged)
+      if (staged) diffStore.selectFile(staged.path, { staged: true })
+      else diffStore.selectFile(null)
+      return
+    }
+    const next = remaining[Math.min(Math.max(unstagedIndex, 0), remaining.length - 1)]
+    diffStore.selectFile(next.path, { staged: next.staged })
   },
 
   async resolveConflictOurs(this: CommitBoxStore, path: string): Promise<void> {

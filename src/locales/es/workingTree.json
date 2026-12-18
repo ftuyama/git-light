@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Hacer commit de los cambios en {count} archivo | Hacer commit de los cambios en {count} archivos",
     "summaryAmend": "Enmendar los cambios en {count} archivo | Enmendar los cambios en {count} archivos",
+    "summaryRequired": "Escribe un mensaje para hacer commit",
     "summaryPlaceholder": "Resumen del commit",
     "summaryPlaceholderAmend": "Resumen del commit (vacío conserva el mensaje anterior)",
     "summaryLimit": "Hasta {count} caracteres",
@@ -49,7 +50,7 @@
     "amendAndPush": "Enmendar y hacer push",
     "commitAndForcePush": "Hacer commit y push forzado (con lease)",
     "amendAndForcePush": "Enmendar y hacer push forzado (con lease)",
-    "pushOptions": "Opciones de commit y push",
+    "commitOptions": "Opciones de commit",
     "shaCopied": "SHA copiado en el portapapeles",
     "mergeCommit": "Commit de fusión",
     "parents": "Padres:"

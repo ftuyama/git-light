@@ -39,6 +39,7 @@
   "commit": {
     "summary": "파일 {count}개 변경 사항 커밋",
     "summaryAmend": "파일 {count}개 변경 사항 수정",
+    "summaryRequired": "커밋 메시지를 입력하세요",
     "summaryPlaceholder": "커밋 요약",
     "summaryPlaceholderAmend": "커밋 요약(비워 두면 이전 메시지 유지)",
     "summaryLimit": "최대 {count}자",
@@ -49,7 +50,7 @@
     "amendAndPush": "수정 및 푸시",
     "commitAndForcePush": "커밋 및 강제 푸시(with lease)",
     "amendAndForcePush": "수정 및 강제 푸시(with lease)",
-    "pushOptions": "커밋 및 푸시 옵션",
+    "commitOptions": "커밋 옵션",
     "shaCopied": "SHA를 클립보드에 복사했습니다",
     "mergeCommit": "병합 커밋",
     "parents": "부모:"

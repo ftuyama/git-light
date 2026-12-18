@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Änderungen in {count} Datei committen | Änderungen in {count} Dateien committen",
     "summaryAmend": "Änderungen in {count} Datei amenden | Änderungen in {count} Dateien amenden",
+    "summaryRequired": "Commit-Nachricht eingeben",
     "summaryPlaceholder": "Commit-Zusammenfassung",
     "summaryPlaceholderAmend": "Commit-Zusammenfassung (leer behält die vorherige Nachricht)",
     "summaryLimit": "Bis zu {count} Zeichen",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amenden & Pushen",
     "commitAndForcePush": "Committen & Force-Push (mit Lease)",
     "amendAndForcePush": "Amenden & Force-Push (mit Lease)",
-    "pushOptions": "Optionen für Commit und Push",
+    "commitOptions": "Commit-Optionen",
     "shaCopied": "SHA in die Zwischenablage kopiert",
     "mergeCommit": "Merge-Commit",
     "parents": "Eltern:"

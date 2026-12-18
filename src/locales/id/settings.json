@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Kendalikan gambar remote dan data yang di-cache untuk penulis commit."
   },
+  "toolbar": {
+    "title": "Bilah alat",
+    "compact": "Bilah alat ringkas",
+    "compactDescription": "Menggunakan bilah alat yang lebih pendek dengan tombol lebih kecil dan jarak lebih rapat."
+  },
   "layout": {
     "panels": "Panel",
     "showLeftSidebar": "Tampilkan sidebar kiri",

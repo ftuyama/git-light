@@ -39,6 +39,7 @@
   "commit": {
     "summary": "קומיט של שינויים ב-{count} קובץ | קומיט של שינויים ב-{count} קבצים | קומיט של שינויים ב-{count} קבצים",
     "summaryAmend": "תיקון שינויים ב-{count} קובץ | תיקון שינויים ב-{count} קבצים | תיקון שינויים ב-{count} קבצים",
+    "summaryRequired": "הקלד הודעה לקומיט",
     "summaryPlaceholder": "תקציר הקומיט",
     "summaryPlaceholderAmend": "תקציר הקומיט (ריק משאיר את ההודעה הקודמת)",
     "summaryLimit": "עד {count} תווים",
@@ -49,7 +50,7 @@
     "amendAndPush": "תיקון ודחיפה",
     "commitAndForcePush": "קומיט ודחיפה כפויה (עם lease)",
     "amendAndForcePush": "תיקון ודחיפה כפויה (עם lease)",
-    "pushOptions": "אפשרויות קומיט ודחיפה",
+    "commitOptions": "אפשרויות קומיט",
     "shaCopied": "ה-SHA הועתק ללוח",
     "mergeCommit": "קומיט מיזוג",
     "parents": "הורים:"

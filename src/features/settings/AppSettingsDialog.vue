@@ -70,7 +70,7 @@ const { t } = useI18n()
 const ui = useUiStore()
 const trafficLights = useTrafficLights()
 const repo = useRepositoryStore()
-const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, mergeTool, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
+const { leftCollapsed, rightCollapsed, settingsOpen, graphScopeAll, graphOnlyMyWork, commitGraphLimit, fileListView, theme, syntaxTheme, fontScale, uiMode, compactToolbar, signOffCommit, signCommit, remoteAvatars, autoFetchIntervalSec, mergeTool, editorFontFamily, editorFontSize, editorTabSize, editorShowMonospaceFonts, editorSyntaxHighlighting, editorShowLineNumbers, editorWordWrap } =
   storeToRefs(ui)
 
 const activeCategory = ref<SettingsCategory>('appearance')
@@ -808,6 +808,20 @@ onUnmounted(() => clearTimeout(avatarCacheClearedTimer))
                         :description="$t('settings.layout.showRightPanelDescription')"
                         :model-value="!rightCollapsed"
                         @update:model-value="ui.setRightVisible($event)"
+                      />
+                    </section>
+                    <section class="mt-6 space-y-0.5">
+                      <h3
+                        class="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--color-fg-subtle)] uppercase"
+                      >
+                        {{ $t('settings.toolbar.title') }}
+                      </h3>
+                      <SettingsRow
+                        anchor="settings-compact-toolbar"
+                        :label="$t('settings.toolbar.compact')"
+                        :description="$t('settings.toolbar.compactDescription')"
+                        :model-value="compactToolbar"
+                        @update:model-value="ui.setCompactToolbar($event)"
                       />
                     </section>
                     <section class="mt-6 space-y-0.5">

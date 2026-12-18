@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Закоммитить изменения в {count} файл | Закоммитить изменения в {count} файла | Закоммитить изменения в {count} файлов",
     "summaryAmend": "Исправить изменения в {count} файл | Исправить изменения в {count} файла | Исправить изменения в {count} файлов",
+    "summaryRequired": "Введите сообщение для коммита",
     "summaryPlaceholder": "Сводка коммита",
     "summaryPlaceholderAmend": "Сводка коммита (пусто — сохраняется предыдущее сообщение)",
     "summaryLimit": "До {count} символов",
@@ -49,7 +50,7 @@
     "amendAndPush": "Исправить и push",
     "commitAndForcePush": "Коммит и force-push (с lease)",
     "amendAndForcePush": "Исправить и force-push (с lease)",
-    "pushOptions": "Параметры коммита и push",
+    "commitOptions": "Параметры коммита",
     "shaCopied": "SHA скопирован в буфер обмена",
     "mergeCommit": "Коммит слияния",
     "parents": "Родители:"

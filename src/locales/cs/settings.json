@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Ovládejte vzdálené obrázky a data ukládaná do mezipaměti pro autory commitů."
   },
+  "toolbar": {
+    "title": "Panel nástrojů",
+    "compact": "Kompaktní panel nástrojů",
+    "compactDescription": "Používá kratší panel nástrojů s menšími tlačítky a těsnějším rozmístěním."
+  },
   "layout": {
     "panels": "Panely",
     "showLeftSidebar": "Zobrazit levý postranní panel",

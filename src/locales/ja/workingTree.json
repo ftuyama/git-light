@@ -39,6 +39,7 @@
   "commit": {
     "summary": "{count}件のファイルへの変更をコミット",
     "summaryAmend": "{count}件のファイルへの変更を修正",
+    "summaryRequired": "コミットメッセージを入力",
     "summaryPlaceholder": "コミットの概要",
     "summaryPlaceholderAmend": "コミットの概要（空欄の場合は前回のメッセージを保持）",
     "summaryLimit": "最大{count}文字",
@@ -49,7 +50,7 @@
     "amendAndPush": "修正してプッシュ",
     "commitAndForcePush": "コミットして強制プッシュ（lease 付き）",
     "amendAndForcePush": "修正して強制プッシュ（lease 付き）",
-    "pushOptions": "コミットとプッシュのオプション",
+    "commitOptions": "コミットオプション",
     "shaCopied": "SHA をクリップボードにコピーしました",
     "mergeCommit": "マージコミット",
     "parents": "親:"

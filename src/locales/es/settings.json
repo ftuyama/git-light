@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Controla las imágenes remotas y los datos en caché de los autores de los commits."
   },
+  "toolbar": {
+    "title": "Barra de herramientas",
+    "compact": "Barra de herramientas compacta",
+    "compactDescription": "Usa una barra de herramientas más corta, con botones más pequeños y menos espacio."
+  },
   "layout": {
     "panels": "Paneles",
     "showLeftSidebar": "Mostrar la barra lateral izquierda",

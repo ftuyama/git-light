@@ -126,6 +126,23 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
     )
   }
 
+  async function discardLines(hunkIndex: number, lineIndices: number[]): Promise<void> {
+    const path = diffStore.selectedFilePath
+    const hunk = hunkAt(hunkIndex)
+    if (!path || !hunk || lineIndices.length === 0) return
+    const file = repo.workingTree.find(
+      (f) => f.path === path && f.staged === viewingStaged.value,
+    )
+    await repo.runAction({
+      kind: 'discard-patch',
+      target: path,
+      meta: {
+        patch: buildPatchFromHunkLines(path, hunk, lineIndices, patchInfo()),
+        intentToAdd: file?.status === 'untracked',
+      },
+    })
+  }
+
   async function discardHunk(hunkIndex: number): Promise<void> {
     const path = diffStore.selectedFilePath
     const hunk = hunkAt(hunkIndex)
@@ -151,6 +168,7 @@ export function useDiffStaging(diff: Ref<DiffResult>) {
     stageHunk,
     unstageHunk,
     discardHunk,
+    discardLines,
     stageLines,
     unstageLines,
   }

@@ -67,6 +67,11 @@
   "privacy": {
     "description": "リモート画像と、コミット作成者についてキャッシュされるデータを管理します。"
   },
+  "toolbar": {
+    "title": "ツールバー",
+    "compact": "コンパクトなツールバー",
+    "compactDescription": "より短いツールバーを使用し、ボタンを小さく、間隔を詰めます。"
+  },
   "layout": {
     "panels": "パネル",
     "showLeftSidebar": "左サイドバーを表示",

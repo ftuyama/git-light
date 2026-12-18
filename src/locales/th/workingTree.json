@@ -39,6 +39,7 @@
   "commit": {
     "summary": "คอมมิตการเปลี่ยนแปลง {count} ไฟล์",
     "summaryAmend": "แก้ไขคอมมิตการเปลี่ยนแปลง {count} ไฟล์",
+    "summaryRequired": "พิมพ์ข้อความสำหรับคอมมิต",
     "summaryPlaceholder": "สรุปคอมมิต",
     "summaryPlaceholderAmend": "สรุปคอมมิต (เว้นว่างเพื่อใช้ข้อความเดิม)",
     "summaryLimit": "ไม่เกิน {count} ตัวอักษร",
@@ -49,7 +50,7 @@
     "amendAndPush": "แก้ไขและพุช",
     "commitAndForcePush": "คอมมิตและพุชแบบบังคับ (with lease)",
     "amendAndForcePush": "แก้ไขและพุชแบบบังคับ (with lease)",
-    "pushOptions": "ตัวเลือกคอมมิตและพุช",
+    "commitOptions": "ตัวเลือกคอมมิต",
     "shaCopied": "คัดลอก SHA ไปยังคลิปบอร์ดแล้ว",
     "mergeCommit": "คอมมิตแบบรวม",
     "parents": "คอมมิตหลัก:"

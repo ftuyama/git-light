@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Controlează imaginile remote și datele memorate pentru autorii commit-urilor."
   },
+  "toolbar": {
+    "title": "Bară de instrumente",
+    "compact": "Bară de instrumente compactă",
+    "compactDescription": "Folosește o bară de instrumente mai scurtă, cu butoane mai mici și spațiere mai strânsă."
+  },
   "layout": {
     "panels": "Panouri",
     "showLeftSidebar": "Arată bara laterală stângă",

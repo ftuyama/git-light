@@ -67,6 +67,11 @@
   "privacy": {
     "description": "管理远程图片和提交作者的缓存数据。"
   },
+  "toolbar": {
+    "title": "工具栏",
+    "compact": "紧凑工具栏",
+    "compactDescription": "使用更短的工具栏，按钮更小，间距更紧凑。"
+  },
   "layout": {
     "panels": "面板",
     "showLeftSidebar": "显示左侧边栏",

@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Закомітити зміни у {count} файлі | Закомітити зміни у {count} файлах | Закомітити зміни у {count} файлах",
     "summaryAmend": "Виправити зміни у {count} файлі | Виправити зміни у {count} файлах | Виправити зміни у {count} файлах",
+    "summaryRequired": "Введіть повідомлення для коміту",
     "summaryPlaceholder": "Заголовок коміту",
     "summaryPlaceholderAmend": "Заголовок коміту (порожній збереже попереднє повідомлення)",
     "summaryLimit": "До {count} символів",
@@ -49,7 +50,7 @@
     "amendAndPush": "Виправити й надіслати",
     "commitAndForcePush": "Закомітити й надіслати примусово (with lease)",
     "amendAndForcePush": "Виправити й надіслати примусово (with lease)",
-    "pushOptions": "Параметри коміту й надсилання",
+    "commitOptions": "Параметри комітів",
     "shaCopied": "SHA скопійовано в буфер обміну",
     "mergeCommit": "Merge-коміт",
     "parents": "Батьки:"

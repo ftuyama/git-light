@@ -34,7 +34,8 @@ function barWidth(seed: number, min: number, span: number): string {
   >
     <!-- Toolbar -->
     <div
-      class="flex h-14 shrink-0 items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] px-3"
+      class="flex shrink-0 items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel)] px-3"
+      :class="ui.compactToolbar ? 'h-12' : 'h-14'"
     >
       <div class="h-7 w-28 animate-pulse rounded bg-[var(--color-hover)]" />
       <div class="h-7 w-20 animate-pulse rounded bg-[var(--color-hover)]" />
@@ -51,7 +52,7 @@ function barWidth(seed: number, min: number, span: number): string {
       <div
         role="status"
         aria-live="polite"
-        class="pointer-events-none absolute top-10 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-1 text-[11px] text-[var(--color-fg-muted)] shadow-sm"
+        class="pointer-events-none absolute top-10 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-xs border border-[var(--color-border)] bg-[var(--color-panel)] px-3 py-1 text-[11px] text-[var(--color-fg-muted)] shadow-sm"
       >
         <Loader2 :size="13" class="animate-spin" />
         <span>{{ $t('shell.skeleton.opening', { name: repoName ?? $t('shell.skeleton.fallbackName') }) }}</span>

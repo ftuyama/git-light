@@ -39,6 +39,7 @@
   "commit": {
     "summary": "{count} dosyadaki değişiklikleri commit et",
     "summaryAmend": "{count} dosyadaki değişiklikleri düzelt",
+    "summaryRequired": "Commit için bir mesaj yazın",
     "summaryPlaceholder": "Commit özeti",
     "summaryPlaceholderAmend": "Commit özeti (boş bırakılırsa önceki mesaj korunur)",
     "summaryLimit": "En fazla {count} karakter",
@@ -49,7 +50,7 @@
     "amendAndPush": "Düzelt ve Push'la",
     "commitAndForcePush": "Commit Et ve Zorla Push'la (lease ile)",
     "amendAndForcePush": "Düzelt ve Zorla Push'la (lease ile)",
-    "pushOptions": "Commit ve push seçenekleri",
+    "commitOptions": "Commit seçenekleri",
     "shaCopied": "SHA panoya kopyalandı",
     "mergeCommit": "Birleştirme commit'i",
     "parents": "Ebeveynler:"

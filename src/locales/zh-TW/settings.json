@@ -67,6 +67,11 @@
   "privacy": {
     "description": "控管遠端圖片以及為提交作者快取的資料。"
   },
+  "toolbar": {
+    "title": "工具列",
+    "compact": "精簡工具列",
+    "compactDescription": "使用較短的工具列，按鈕更小，間距更緊密。"
+  },
   "layout": {
     "panels": "面板",
     "showLeftSidebar": "顯示左側邊欄",

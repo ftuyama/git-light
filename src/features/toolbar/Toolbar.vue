@@ -218,7 +218,8 @@ const moreMenu = computed<MenuItem[]>(() => {
 <template>
   <header
     data-tauri-drag-region
-    class="app-drag flex h-14 shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-panel)] ps-2 pe-2 select-none"
+    class="app-drag flex shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-panel)] select-none"
+    :class="ui.compactToolbar ? 'h-12 px-1.5' : 'h-14 px-2'"
   >
     <div class="app-no-drag flex shrink-0 items-center gap-2">
       <SearchablePicker
@@ -244,7 +245,8 @@ const moreMenu = computed<MenuItem[]>(() => {
           </div>
         </template>
         <button
-          class="app-no-drag focus-ring flex h-8 max-w-[200px] items-center gap-1.5 rounded-md px-2 text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          class="app-no-drag focus-ring flex h-8 items-center gap-1.5 rounded-md text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          :class="ui.compactToolbar ? 'max-w-[190px] px-1.5' : 'max-w-[200px] px-2'"
           :title="repo.repository?.path"
         >
           <FolderGit2 :size="15" class="shrink-0 text-[var(--color-accent)]" />
@@ -271,7 +273,8 @@ const moreMenu = computed<MenuItem[]>(() => {
         @select="repo.checkoutBranch"
       >
         <button
-          class="app-no-drag focus-ring flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          class="app-no-drag focus-ring flex h-8 items-center rounded-md text-[13px] text-[var(--color-fg-muted)] transition-colors hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          :class="ui.compactToolbar ? 'gap-1.5 px-1.5' : 'gap-2 px-2'"
           :disabled="branchSwitching"
         >
           <Loader2 v-if="branchSwitching" :size="15" class="animate-spin" />
@@ -309,6 +312,7 @@ const moreMenu = computed<MenuItem[]>(() => {
     <div v-bind="lock" class="app-no-drag flex shrink-0 items-center gap-0.5">
       <IconButton
         :caption="$t('shell.toolbar.undo')"
+        :compact="ui.compactToolbar"
         :icon="Undo2"
         :label="repo.undoTooltip"
         :shortcut="undoShortcut"
@@ -318,6 +322,7 @@ const moreMenu = computed<MenuItem[]>(() => {
       />
       <IconButton
         :caption="$t('shell.toolbar.redo')"
+        :compact="ui.compactToolbar"
         :icon="Redo2"
         :label="repo.redoTooltip"
         :shortcut="redoShortcut"
@@ -326,13 +331,17 @@ const moreMenu = computed<MenuItem[]>(() => {
         @click="run('redo')"
       />
 
-      <div class="mx-1 h-6 w-px bg-[var(--color-border)]" />
+      <div
+        class="w-px bg-[var(--color-border)]"
+        :class="ui.compactToolbar ? 'mx-0.5 h-5' : 'mx-1 h-6'"
+      />
 
       <div
         class="flex items-center [&:hover>button]:rounded-none [&:hover>button]:bg-[var(--color-hover)] [&:hover>button]:text-[var(--color-fg)]"
       >
         <IconButton
           :caption="$t('shell.toolbar.pull')"
+          :compact="ui.compactToolbar"
           :icon="ArrowDown"
           :label="pullLabel"
           :shortcut="pullShortcut"
@@ -342,7 +351,8 @@ const moreMenu = computed<MenuItem[]>(() => {
         <DropdownMenu :items="pullMenu" align="start" :align-offset="-36">
           <button
             type="button"
-            class="app-no-drag focus-ring flex h-10 w-4 items-center justify-center text-[var(--color-fg-subtle)] transition-colors"
+            class="app-no-drag focus-ring flex w-4 items-center justify-center text-[var(--color-fg-subtle)] transition-colors"
+            :class="ui.compactToolbar ? 'h-9' : 'h-10'"
             :aria-label="$t('shell.toolbar.pullOptions')"
             :title="$t('shell.toolbar.pullOptions')"
           >
@@ -350,39 +360,46 @@ const moreMenu = computed<MenuItem[]>(() => {
           </button>
         </DropdownMenu>
       </div>
-      <IconButton :caption="$t('shell.toolbar.push')" :icon="ArrowUp" :label="$t('shell.toolbar.push')" :shortcut="pushShortcut" :busy="isBusy('push')" @click="run('push')" />
-      <IconButton :caption="$t('shell.toolbar.fetch')" :icon="CloudDownload" :label="$t('shell.toolbar.fetch')" :busy="isBusy('fetch')" @click="run('fetch')" />
+      <IconButton :caption="$t('shell.toolbar.push')" :compact="ui.compactToolbar" :icon="ArrowUp" :label="$t('shell.toolbar.push')" :shortcut="pushShortcut" :busy="isBusy('push')" @click="run('push')" />
+      <IconButton :caption="$t('shell.toolbar.fetch')" :compact="ui.compactToolbar" :icon="CloudDownload" :label="$t('shell.toolbar.fetch')" :busy="isBusy('fetch')" @click="run('fetch')" />
       <DropdownMenu :items="remoteMenu" align="start">
-        <IconButton :caption="$t('shell.toolbar.captionRemote')" :icon="MoreHorizontal" :label="$t('shell.toolbar.moreRemote')" />
+        <IconButton :caption="$t('shell.toolbar.captionRemote')" :compact="ui.compactToolbar" :icon="MoreHorizontal" :label="$t('shell.toolbar.moreRemote')" />
       </DropdownMenu>
 
-      <div class="mx-1 h-6 w-px bg-[var(--color-border)]" />
+      <div
+        class="w-px bg-[var(--color-border)]"
+        :class="ui.compactToolbar ? 'mx-0.5 h-5' : 'mx-1 h-6'"
+      />
 
       <template v-if="ui.isAdvanced">
-        <IconButton :caption="$t('shell.toolbar.stash')" :icon="Inbox" :label="$t('shell.toolbar.stash')" @click="repo.stashChanges()" />
-        <IconButton :caption="$t('shell.toolbar.captionPopStash')" :icon="ArchiveRestore" :label="$t('shell.toolbar.popStash')" @click="run('pop-stash')" />
-        <div class="mx-1 h-6 w-px bg-[var(--color-border)]" />
+        <IconButton :caption="$t('shell.toolbar.stash')" :compact="ui.compactToolbar" :icon="Inbox" :label="$t('shell.toolbar.stash')" @click="repo.stashChanges()" />
+        <IconButton :caption="$t('shell.toolbar.captionPopStash')" :compact="ui.compactToolbar" :icon="ArchiveRestore" :label="$t('shell.toolbar.popStash')" @click="run('pop-stash')" />
+        <div
+          class="w-px bg-[var(--color-border)]"
+          :class="ui.compactToolbar ? 'mx-0.5 h-5' : 'mx-1 h-6'"
+        />
       </template>
 
       <DropdownMenu :items="moreMenu" align="end">
-        <IconButton :caption="$t('shell.toolbar.captionMore')" :icon="MoreHorizontal" :label="$t('shell.toolbar.more')" />
+        <IconButton :caption="$t('shell.toolbar.captionMore')" :compact="ui.compactToolbar" :icon="MoreHorizontal" :label="$t('shell.toolbar.more')" />
       </DropdownMenu>
     </div>
 
     <div data-tauri-drag-region class="app-drag min-w-2 flex-1 self-stretch" />
 
     <div v-bind="lock" class="app-no-drag flex shrink-0 items-center gap-0.5">
-      <IconButton :caption="$t('shell.toolbar.captionCommand')" :icon="Command" :label="$t('shell.toolbar.commandPalette')" :shortcut="paletteShortcut" @click="ui.toggleCommandPalette()" />
-      <IconButton :caption="$t('shell.toolbar.search')" :icon="Search" :label="$t('shell.toolbar.search')" :shortcut="searchShortcut" @click="repo.openSearch()" />
+      <IconButton :caption="$t('shell.toolbar.captionCommand')" :compact="ui.compactToolbar" :icon="Command" :label="$t('shell.toolbar.commandPalette')" :shortcut="paletteShortcut" @click="ui.toggleCommandPalette()" />
+      <IconButton :caption="$t('shell.toolbar.search')" :compact="ui.compactToolbar" :icon="Search" :label="$t('shell.toolbar.search')" :shortcut="searchShortcut" @click="repo.openSearch()" />
       <IconButton
         v-if="ui.isAdvanced"
         :caption="$t('shell.toolbar.captionTerminal')"
+        :compact="ui.compactToolbar"
         :icon="Terminal"
         :label="$t('shell.toolbar.openTerminal')"
         :shortcut="terminalShortcut"
         @click="terminalStore.toggle()"
       />
-      <IconButton :caption="$t('shell.toolbar.refresh')" :icon="RotateCw" :label="$t('shell.toolbar.refresh')" :shortcut="refreshShortcut" :busy="isBusy('refresh')" @click="run('refresh')" />
+      <IconButton :caption="$t('shell.toolbar.refresh')" :compact="ui.compactToolbar" :icon="RotateCw" :label="$t('shell.toolbar.refresh')" :shortcut="refreshShortcut" :busy="isBusy('refresh')" @click="run('refresh')" />
     </div>
   </header>
 </template>

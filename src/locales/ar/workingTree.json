@@ -39,6 +39,7 @@
   "commit": {
     "summary": "التزام تغييرات {count} ملف | الالتزام بتغييرات {count} ملف واحد | الالتزام بتغييرات {count} ملفان | الالتزام بتغييرات {count} ملفات | الالتزام بتغييرات {count} ملفًا | الالتزام بتغييرات {count} ملف",
     "summaryAmend": "تعديل تغييرات {count} ملف | تعديل تغييرات {count} ملف واحد | تعديل تغييرات {count} ملفان | تعديل تغييرات {count} ملفات | تعديل تغييرات {count} ملفًا | تعديل تغييرات {count} ملف",
+    "summaryRequired": "اكتب رسالة للالتزام",
     "summaryPlaceholder": "ملخص الالتزام",
     "summaryPlaceholderAmend": "ملخص الالتزام (اتركه فارغًا للإبقاء على الرسالة السابقة)",
     "summaryLimit": "حتى {count} حرف",
@@ -49,7 +50,7 @@
     "amendAndPush": "التعديل والدفع",
     "commitAndForcePush": "الالتزام والدفع القسري (مع lease)",
     "amendAndForcePush": "التعديل والدفع القسري (مع lease)",
-    "pushOptions": "خيارات الالتزام والدفع",
+    "commitOptions": "خيارات الالتزام",
     "shaCopied": "تم نسخ SHA إلى الحافظة",
     "mergeCommit": "التزام دمج",
     "parents": "الآباء:"

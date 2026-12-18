@@ -67,6 +67,11 @@
   "privacy": {
     "description": "Control remote images and the data cached for commit authors."
   },
+  "toolbar": {
+    "title": "Toolbar",
+    "compact": "Compact toolbar",
+    "compactDescription": "Use a shorter toolbar with smaller buttons and tighter spacing."
+  },
   "layout": {
     "panels": "Panels",
     "showLeftSidebar": "Show left sidebar",

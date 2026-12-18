@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commit αλλαγών σε {count} αρχείο | Commit αλλαγών σε {count} αρχεία",
     "summaryAmend": "Amend αλλαγών σε {count} αρχείο | Amend αλλαγών σε {count} αρχεία",
+    "summaryRequired": "Πληκτρολογήστε μήνυμα commit",
     "summaryPlaceholder": "Σύνοψη commit",
     "summaryPlaceholderAmend": "Σύνοψη commit (κενό διατηρεί το προηγούμενο μήνυμα)",
     "summaryLimit": "Έως {count} χαρακτήρες",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend και push",
     "commitAndForcePush": "Commit και force push (με lease)",
     "amendAndForcePush": "Amend και force push (με lease)",
-    "pushOptions": "Επιλογές commit και push",
+    "commitOptions": "Επιλογές commit",
     "shaCopied": "Αντιγράφηκε το SHA στο πρόχειρο",
     "mergeCommit": "Commit συγχώνευσης",
     "parents": "Γονείς:"

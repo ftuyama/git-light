@@ -206,6 +206,13 @@ const BASE_ENTRIES: SearchEntrySource[] = [
     ],
   },
   {
+    id: 'compact-toolbar',
+    category: 'interface',
+    labelKey: 'settings.toolbar.compact',
+    descriptionKey: 'settings.toolbar.compactDescription',
+    keywords: ['toolbar', 'navbar', 'header', 'density', 'buttons', 'smaller'],
+  },
+  {
     id: 'left-sidebar',
     category: 'interface',
     labelKey: 'settings.layout.showLeftSidebar',

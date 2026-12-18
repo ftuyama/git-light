@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
 import type { DiffResult } from '@shared/git/models'
+import ContextMenu from '@/components/ui/ContextMenu.vue'
 import { useDiffStaging } from '@/composables/useDiffStaging'
-import { buildUnifiedLines } from '@/lib/diff/buildUnifiedLines'
+import { buildUnifiedLines, type UnifiedLine } from '@/lib/diff/buildUnifiedLines'
 import { changeBlockStarts } from '@/lib/diff/changeBlockStarts'
 import { buildFullUnifiedLines } from '@/lib/diff/buildFileRows'
 import { widestLine } from '@/lib/diff/widestLine'
@@ -18,6 +19,7 @@ import { useUiStore } from '@/stores/ui'
 import { useDiffLineVirtualizer } from './composables/useDiffLineVirtualizer'
 import DiffStageButton from './DiffStageButton.vue'
 import DiffDiscardButton from './DiffDiscardButton.vue'
+import { useDiffLineMenu, type DiffLineMenuTarget } from './useDiffLineMenu'
 
 const props = defineProps<{
   diff: DiffResult
@@ -60,8 +62,47 @@ const getRowHeightRef = computed(() => rowHeightForIndex.value)
 const diffVirtualizer = useDiffLineVirtualizer(lineCount, { getRowHeight: getRowHeightRef })
 const { virtualItems, totalSize, scrollEl } = diffVirtualizer
 const diffRef = toRef(props, 'diff')
-const { canStage, canPartialStage, canDiscard, stageHunk, unstageHunk, discardHunk, stageLines, unstageLines } =
-  useDiffStaging(diffRef)
+const {
+  canStage,
+  canPartialStage,
+  canDiscard,
+  stageHunk,
+  unstageHunk,
+  discardHunk,
+  stageLines,
+  unstageLines,
+  discardLines,
+} = useDiffStaging(diffRef)
+const lineMenu = useDiffLineMenu({
+  canStage,
+  canPartialStage,
+  canDiscard,
+  stageLines,
+  unstageLines,
+  discardLines,
+})
+
+const lineNumberDigits = computed(() => {
+  let max = 1
+  for (const line of lines.value) {
+    if (line.oldLine != null) max = Math.max(max, String(line.oldLine).length)
+    if (line.newLine != null) max = Math.max(max, String(line.newLine).length)
+  }
+  return max
+})
+const lineNumberWidth = computed(() => `calc(${lineNumberDigits.value}ch + 8px)`)
+const oldLineGutterWidth = computed(() => {
+  if (!ui.editorShowLineNumbers) return canPartialStage.value ? '18px' : '0px'
+  return canPartialStage.value
+    ? `calc(${lineNumberDigits.value}ch + 8px + 18px)`
+    : lineNumberWidth.value
+})
+
+function gutterWidthPx(): number {
+  if (!ui.editorShowLineNumbers) return canPartialStage.value ? 18 : 0
+  const numberColumns = 2 * (lineNumberDigits.value * charWidth.value + 8)
+  return (canPartialStage.value ? 18 : 0) + numberColumns
+}
 
 /** Rows of context shown above the first change after auto-scrolling to it. */
 const FIRST_CHANGE_CONTEXT_ROWS = 3
@@ -180,7 +221,7 @@ let resizeObserver: ResizeObserver | undefined
 function updateCodeColumnWidth(): void {
   const el = scrollEl.value
   if (!el) return
-  codeColumnWidth.value = Math.max(1, el.clientWidth - 112)
+  codeColumnWidth.value = Math.max(1, el.clientWidth - 32 - gutterWidthPx())
 }
 
 onMounted(() => {
@@ -196,7 +237,7 @@ onUnmounted(() => {
   if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame)
 })
 
-watch(wordWrap, () => updateCodeColumnWidth())
+watch([wordWrap, lineNumberDigits], () => updateCodeColumnWidth())
 
 watch([wordWrap, codeColumnWidth, rowHeightPx], () => {
   diffVirtualizer.virtualizer.value.measure()
@@ -245,6 +286,29 @@ function onLineAction(hunkIndex: number, lineIndex: number): void {
   void (canStage.value ? stageLines(hunkIndex, indices) : unstageLines(hunkIndex, indices))
 }
 
+function showLineButton(line: UnifiedLine): boolean {
+  return (
+    canPartialStage.value &&
+    line.hunkIndex >= 0 &&
+    line.lineIndex != null &&
+    (line.type === 'add' || line.type === 'del')
+  )
+}
+
+function lineMenuTarget(line: UnifiedLine): DiffLineMenuTarget {
+  const hunk = line.hunkIndex >= 0 ? props.diff.hunks[line.hunkIndex] : undefined
+  const lineIndices =
+    hunk && line.lineIndex != null && (line.type === 'add' || line.type === 'del')
+      ? pairedLineIndices(hunk, line.lineIndex)
+      : []
+  return {
+    type: line.type,
+    content: line.content,
+    hunkIndex: line.hunkIndex,
+    lineIndices,
+  }
+}
+
 /** Start row of every change block, used by the panel's change navigator. */
 const changeStarts = computed(() =>
   changeBlockStarts(lines.value.map((line) => line.type === 'add' || line.type === 'del')),
@@ -284,70 +348,84 @@ defineExpose({ navigateChange })
         class="diff-row invisible flex"
         aria-hidden="true"
       >
-        <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
-        <span v-if="ui.editorShowLineNumbers" class="w-10 shrink-0 pe-2" />
+        <span
+          v-if="canPartialStage || ui.editorShowLineNumbers"
+          class="shrink-0"
+          :style="{ width: oldLineGutterWidth }"
+        />
+        <span
+          v-if="ui.editorShowLineNumbers"
+          class="shrink-0"
+          :style="{ width: lineNumberWidth }"
+        />
         <span class="w-4 shrink-0" />
         <span class="whitespace-pre px-1">{{ widest }}</span>
-        <!-- Stage buttons stay in flow (hidden until hover), so the sizer must
-             reserve their width too or changed rows end up wider than the rest. -->
-        <DiffStageButton
-          v-if="canPartialStage"
-          :mode="canStage ? 'stage' : 'unstage'"
-          scope="line"
-        />
       </div>
-      <div
+      <ContextMenu
         v-for="item in virtualItems"
         :key="lines[item.index].key"
-        class="diff-row group/diff-row absolute left-0 flex"
-        :class="[lineClass(lines[item.index].type), wordWrap ? 'right-0' : 'w-full']"
-        :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
+        :items="lineMenu(lineMenuTarget(lines[item.index]))"
       >
-        <span
-          v-if="ui.editorShowLineNumbers"
-          class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
-          :class="gutterClass(lines[item.index].type)"
-        >{{ lines[item.index].oldLine ?? '' }}</span>
-        <span
-          v-if="ui.editorShowLineNumbers"
-          class="diff-gutter w-10 shrink-0 pe-2 text-end tabular-nums select-none"
-          :class="gutterClass(lines[item.index].type)"
-        >{{ lines[item.index].newLine ?? '' }}</span>
-        <span class="diff-prefix w-4 shrink-0 select-none opacity-70" :class="prefixClass(lines[item.index].type)">{{ prefix(lines[item.index].type) }}</span>
-        <code
-          v-if="lines[item.index].type === 'hunk'"
-          class="diff-code min-w-0 flex-1 px-1"
-          :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
-        >{{ lines[item.index].content }}</code>
-        <code
-          v-else
-          class="diff-code hljs min-w-0 flex-1 px-1"
-          :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
-          v-html="lineHtml(lines[item.index].hunkIndex, lines[item.index].lineIndex, lines[item.index].type, lines[item.index].content)"
-        />
         <div
-          v-if="lines[item.index].type === 'hunk' && (canPartialStage || canDiscard)"
-          class="flex shrink-0 items-center gap-1"
+          class="diff-row group/diff-row absolute left-0 flex"
+          :class="[lineClass(lines[item.index].type), wordWrap ? 'right-0' : 'w-full']"
+          :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
         >
-          <DiffDiscardButton
-            v-if="canDiscard"
-            scope="hunk"
-            @action="onDiscardHunk(lines[item.index].hunkIndex)"
+          <span
+            v-if="canPartialStage || ui.editorShowLineNumbers"
+            class="flex shrink-0 items-center justify-end"
+            :style="{ width: oldLineGutterWidth }"
+          >
+            <span v-if="canPartialStage" class="flex w-[18px] shrink-0 items-center justify-center">
+              <DiffStageButton
+                v-if="showLineButton(lines[item.index])"
+                :mode="canStage ? 'stage' : 'unstage'"
+                scope="line"
+                @action="onLineAction(lines[item.index].hunkIndex, lines[item.index].lineIndex!)"
+              />
+            </span>
+            <span
+              v-if="ui.editorShowLineNumbers"
+              class="diff-gutter pe-2 text-end tabular-nums select-none"
+              :class="gutterClass(lines[item.index].type)"
+            >{{ lines[item.index].oldLine ?? '' }}</span>
+          </span>
+          <span
+            v-if="ui.editorShowLineNumbers"
+            class="diff-gutter shrink-0 pe-2 text-end tabular-nums select-none"
+            :class="gutterClass(lines[item.index].type)"
+            :style="{ width: lineNumberWidth }"
+          >{{ lines[item.index].newLine ?? '' }}</span>
+          <span class="diff-prefix w-4 shrink-0 select-none opacity-70" :class="prefixClass(lines[item.index].type)">{{ prefix(lines[item.index].type) }}</span>
+          <code
+            v-if="lines[item.index].type === 'hunk'"
+            class="diff-code min-w-0 flex-1 px-1"
+            :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
+          >{{ lines[item.index].content }}</code>
+          <code
+            v-else
+            class="diff-code hljs min-w-0 flex-1 px-1"
+            :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
+            v-html="lineHtml(lines[item.index].hunkIndex, lines[item.index].lineIndex, lines[item.index].type, lines[item.index].content)"
           />
-          <DiffStageButton
-            v-if="canPartialStage"
-            :mode="canStage ? 'stage' : 'unstage'"
-            scope="hunk"
-            @action="onHunkAction(lines[item.index].hunkIndex)"
-          />
+          <div
+            v-if="lines[item.index].type === 'hunk' && (canPartialStage || canDiscard)"
+            class="flex shrink-0 items-center gap-1"
+          >
+            <DiffDiscardButton
+              v-if="canDiscard"
+              scope="hunk"
+              @action="onDiscardHunk(lines[item.index].hunkIndex)"
+            />
+            <DiffStageButton
+              v-if="canPartialStage"
+              :mode="canStage ? 'stage' : 'unstage'"
+              scope="hunk"
+              @action="onHunkAction(lines[item.index].hunkIndex)"
+            />
+          </div>
         </div>
-        <DiffStageButton
-          v-else-if="(lines[item.index].type === 'add' || lines[item.index].type === 'del') && lines[item.index].lineIndex != null && canPartialStage"
-          :mode="canStage ? 'stage' : 'unstage'"
-          scope="line"
-          @action="onLineAction(lines[item.index].hunkIndex, lines[item.index].lineIndex!)"
-        />
-      </div>
+      </ContextMenu>
     </div>
   </div>
 </template>

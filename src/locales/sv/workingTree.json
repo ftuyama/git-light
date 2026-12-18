@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Commita ändringar i {count} fil | Committa ändringar i {count} filer",
     "summaryAmend": "Amendera ändringar i {count} fil | Amendera ändringar i {count} filer",
+    "summaryRequired": "Skriv ett commit-meddelande",
     "summaryPlaceholder": "Commit-sammanfattning",
     "summaryPlaceholderAmend": "Commit-sammanfattning (tom behåller föregående meddelande)",
     "summaryLimit": "Upp till {count} tecken",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amendera och skicka",
     "commitAndForcePush": "Commita och tvinga skicka (med lease)",
     "amendAndForcePush": "Amendera och tvinga skicka (med lease)",
-    "pushOptions": "Alternativ för att committa och skicka",
+    "commitOptions": "Commit-alternativ",
     "shaCopied": "SHA kopierades till urklipp",
     "mergeCommit": "Sammanslagningscommit",
     "parents": "Föräldrar:"

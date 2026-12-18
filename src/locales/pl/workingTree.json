@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Zacommituj zmiany w {count} pliku | Zacommituj zmiany w {count} plikach | Zacommituj zmiany w {count} plikach",
     "summaryAmend": "Popraw zmiany w {count} pliku | Popraw zmiany w {count} plikach | Popraw zmiany w {count} plikach",
+    "summaryRequired": "Wpisz wiadomość commita",
     "summaryPlaceholder": "Podsumowanie commita",
     "summaryPlaceholderAmend": "Podsumowanie commita (puste zachowa poprzednią wiadomość)",
     "summaryLimit": "Do {count} znaków",
@@ -49,7 +50,7 @@
     "amendAndPush": "Popraw i push",
     "commitAndForcePush": "Zacommituj i wymuś push (z lease)",
     "amendAndForcePush": "Popraw i wymuś push (z lease)",
-    "pushOptions": "Opcje commitowania i push",
+    "commitOptions": "Opcje commita",
     "shaCopied": "Skopiowano SHA do schowka",
     "mergeCommit": "Commit scalania",
     "parents": "Rodzice:"

@@ -67,6 +67,11 @@
   "privacy": {
     "description": "원격 이미지와 커밋 작성자에 대해 캐시되는 데이터를 제어합니다."
   },
+  "toolbar": {
+    "title": "도구 모음",
+    "compact": "컴팩트 도구 모음",
+    "compactDescription": "버튼과 간격이 더 작은 짧은 도구 모음을 사용합니다."
+  },
   "layout": {
     "panels": "패널",
     "showLeftSidebar": "왼쪽 사이드바 표시",

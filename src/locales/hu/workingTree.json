@@ -39,6 +39,7 @@
   "commit": {
     "summary": "Változások commitolása ({count} fájl)",
     "summaryAmend": "Változások amendelése ({count} fájl)",
+    "summaryRequired": "Írjon be üzenetet a commitoláshoz",
     "summaryPlaceholder": "Commit összefoglalója",
     "summaryPlaceholderAmend": "Commit összefoglalója (üresen hagyva az előző üzenet marad)",
     "summaryLimit": "Legfeljebb {count} karakter",
@@ -49,7 +50,7 @@
     "amendAndPush": "Amend és push",
     "commitAndForcePush": "Commit és force push (with lease)",
     "amendAndForcePush": "Amend és force push (with lease)",
-    "pushOptions": "Commit és push beállításai",
+    "commitOptions": "Commitbeállítások",
     "shaCopied": "SHA a vágólapra másolva",
     "mergeCommit": "Egyesítési commit",
     "parents": "Szülők:"

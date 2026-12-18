@@ -121,7 +121,7 @@ export function defaultKeymap(): Keymap {
   return {
     focusSidebarSearch: [b('f', M)],
     globalSearch: [b('f', { ...M, shift: true })],
-    commandPalette: [b('k', M)],
+    commandPalette: [b('k', M), b('f1')],
     refresh: [b('r', M)],
     pull: [b('l', { ...M, shift: true })],
     push: [b('p', { ...M, shift: true })],

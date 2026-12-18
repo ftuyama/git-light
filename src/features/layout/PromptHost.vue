@@ -3,8 +3,10 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'v
 import { storeToRefs } from 'pinia'
 import Button from '@/components/ui/Button.vue'
 import { usePromptStore } from '@/stores/prompt'
+import { useUiStore } from '@/stores/ui'
 
 const prompt = usePromptStore()
+const ui = useUiStore()
 const inputId = useId()
 const barRef = ref<HTMLFormElement>()
 const {
@@ -61,7 +63,10 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 <template>
   <!-- The clip wrapper keeps the bar from overflowing the window while it
        slides in from the right. -->
-  <div class="pointer-events-none absolute inset-x-0 top-0 z-40 h-14 overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 z-40 overflow-hidden"
+    :class="ui.compactToolbar ? 'h-12' : 'h-14'"
+  >
     <Transition
       enter-active-class="transition-transform duration-150 ease-out"
       enter-from-class="translate-x-full"
@@ -72,7 +77,8 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
         ref="barRef"
         role="region"
         :aria-label="title"
-        class="app-no-drag pointer-events-auto flex h-14 items-center justify-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel-raised)] px-3 shadow-md shadow-black/20"
+        class="app-no-drag pointer-events-auto flex items-center justify-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-panel-raised)] px-3 shadow-md shadow-black/20"
+        :class="ui.compactToolbar ? 'h-12' : 'h-14'"
         @submit.prevent="prompt.submit()"
       >
         <p
