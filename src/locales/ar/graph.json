@@ -145,11 +145,11 @@
     "years5": "قبل 5 سنوات"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} تعارض ملفات عند محاولة الدمج في {target} | {count} تعارض ملف واحد عند محاولة الدمج في {target} | {count} تعارضا ملفين عند محاولة الدمج في {target} | {count} تعارضات ملفات عند محاولة الدمج في {target} | {count} تعارضًا في الملفات عند محاولة الدمج في {target} | {count} تعارض ملفات عند محاولة الدمج في {target}",
+    "rebase": "{count} تعارض ملفات أثناء إعادة الأساس | {count} تعارض ملف واحد أثناء إعادة الأساس | {count} تعارضا ملفين أثناء إعادة الأساس | {count} تعارضات ملفات أثناء إعادة الأساس | {count} تعارضًا في الملفات أثناء إعادة الأساس | {count} تعارض ملفات أثناء إعادة الأساس",
+    "cherryPick": "{count} تعارض ملفات عند محاولة cherry-pick على {target} | {count} تعارض ملف واحد عند محاولة cherry-pick على {target} | {count} تعارضا ملفين عند محاولة cherry-pick على {target} | {count} تعارضات ملفات عند محاولة cherry-pick على {target} | {count} تعارضًا في الملفات عند محاولة cherry-pick على {target} | {count} تعارض ملفات عند محاولة cherry-pick على {target}",
+    "revert": "{count} تعارض ملفات عند محاولة التراجع عن التغييرات على {target} | {count} تعارض ملف واحد عند محاولة التراجع عن التغييرات على {target} | {count} تعارضا ملفين عند محاولة التراجع عن التغييرات على {target} | {count} تعارضات ملفات عند محاولة التراجع عن التغييرات على {target} | {count} تعارضًا في الملفات عند محاولة التراجع عن التغييرات على {target} | {count} تعارض ملفات عند محاولة التراجع عن التغييرات على {target}",
+    "pending": "{count} تعارض غير محلول في {target} | {count} تعارض واحد غير محلول في {target} | {count} تعارضان غير محلولين في {target} | {count} تعارضات غير محلولة في {target} | {count} تعارضًا غير محلول في {target} | {count} تعارض غير محلول في {target}"
   },
   "viewMenu": {
     "title": "خيارات العرض",

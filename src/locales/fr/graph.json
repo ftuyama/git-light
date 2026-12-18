@@ -145,11 +145,11 @@
     "years5": "il y a 5 ans"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} conflit de fichier trouvé lors de la tentative de fusion dans {target} | {count} conflits de fichier trouvés lors de la tentative de fusion dans {target}",
+    "rebase": "{count} conflit de fichier trouvé pendant le rebase | {count} conflits de fichier trouvés pendant le rebase",
+    "cherryPick": "{count} conflit de fichier trouvé lors de la tentative de cherry-pick sur {target} | {count} conflits de fichier trouvés lors de la tentative de cherry-pick sur {target}",
+    "revert": "{count} conflit de fichier trouvé lors de la tentative d’annulation des modifications sur {target} | {count} conflits de fichier trouvés lors de la tentative d’annulation des modifications sur {target}",
+    "pending": "{count} conflit non résolu dans {target} | {count} conflits non résolus dans {target}"
   },
   "viewMenu": {
     "title": "Options d'affichage",

@@ -145,11 +145,11 @@
     "years5": "5 năm trước"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "Đã tìm thấy {count} xung đột tệp khi thử merge vào {target}",
+    "rebase": "Đã tìm thấy {count} xung đột tệp trong khi rebase",
+    "cherryPick": "Đã tìm thấy {count} xung đột tệp khi thử cherry-pick lên {target}",
+    "revert": "Đã tìm thấy {count} xung đột tệp khi thử revert thay đổi trên {target}",
+    "pending": "{count} xung đột chưa được giải quyết trong {target}"
   },
   "viewMenu": {
     "title": "Tùy chọn hiển thị",

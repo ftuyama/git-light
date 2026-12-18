@@ -145,11 +145,11 @@
     "years5": "5 年前"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "尝试合并到 {target} 时发现 {count} 个文件冲突",
+    "rebase": "变基期间发现 {count} 个文件冲突",
+    "cherryPick": "尝试拣选到 {target} 时发现 {count} 个文件冲突",
+    "revert": "尝试还原 {target} 上的更改时发现 {count} 个文件冲突",
+    "pending": "{target} 中有 {count} 个未解决的冲突"
   },
   "viewMenu": {
     "title": "视图选项",

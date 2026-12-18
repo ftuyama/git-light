@@ -36,7 +36,7 @@
     "remote": "Remoto",
     "stash": "Stash",
     "worktree": "Worktree",
-    "closeWorktree": "Fechar Worktree",
+    "closeWorktree": "Fechar worktree",
     "checkedOutInWorktree": "Checkout no worktree {path}",
     "changes": "Alterações",
     "conflict": "Conflito",

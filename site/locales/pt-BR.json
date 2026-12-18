@@ -26,7 +26,7 @@
     "pageDescription": "Cliente Git de desktop gratuito para macOS, Windows e Linux, com grafo de commits, barra lateral de branches, árvore de trabalho e operações Git locais de verdade.",
     "softwareDescription": "Cliente Git de desktop com grafo de commits, barra lateral de branches, árvore de trabalho, rebase interativo e operações Git locais de verdade via CLI nativa do Git.",
     "featureList": [
-      "Grafo de commits com lanes SVG virtualizadas",
+      "Grafo de commits com raias SVG virtualizadas",
       "Clone por URL, criação de repositórios e descoberta de pastas",
       "Abas de múltiplos repositórios com apelidos, reabrir fechadas e navegação por teclado",
       "Perfis com configurações e abas de repositório independentes",
@@ -66,10 +66,10 @@
       },
       {
         "q": "Funciona em Macs Apple Silicon e Intel?",
-        "a": "Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas builds atuais — o pipeline de release só gera um <code>.dmg</code> <code>aarch64</code>. Também há builds para Windows x64 e Linux x86_64."
+        "a": "Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas versões atuais — o processo de release só gera um <code>.dmg</code> <code>aarch64</code>. Também há versões para Windows x64 e Linux x86_64."
       },
       {
-        "q": "O macOS diz que o app está danificado ou o move para o Lixo.",
+        "q": "O macOS diz que o app está danificado ou o move para a Lixeira.",
         "a": "Isso é o Gatekeeper reagindo a uma assinatura ad-hoc, não um download corrompido — veja a <a href=\"#install\">nota de instalação para macOS</a>."
       },
       {
@@ -264,7 +264,7 @@
       "step3": "Abra o app — e use <strong>Git Light → Verificar atualizações…</strong> quando quiser para ficar em dia."
     },
     "gatekeeper": {
-      "summary": "O macOS diz \"mover para o Lixo\" ou se recusa a abrir?",
+      "summary": "O macOS diz \"mover para a Lixeira\" ou se recusa a abrir?",
       "p1": "Navegadores adicionam uma marca de quarentena aos arquivos baixados, e o macOS bloqueia apps sem um Apple Developer ID. Não há nada errado com o seu download:",
       "p2": "<strong>Correção mais fácil:</strong> use o comando de instalação de uma linha — os downloads dele pulam a quarentena. Se você já instalou pelo <code>.dmg</code>, execute uma vez no Terminal:"
     },

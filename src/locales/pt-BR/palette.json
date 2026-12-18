@@ -5,7 +5,7 @@
   "checkoutBranch": "Fazer checkout de {branch}",
   "commands": {
     "fetch": "Fetch",
-    "fetchAll": "Fetch all (prune)",
+    "fetchAll": "Fetch em todos (com prune)",
     "pull": "Pull",
     "push": "Push",
     "pushTags": "Push de tags",

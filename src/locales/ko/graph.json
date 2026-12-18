@@ -145,11 +145,11 @@
     "years5": "5년 전"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{target}에 병합하는 중 파일 충돌 {count}개가 발견되었습니다",
+    "rebase": "리베이스 중 파일 충돌 {count}개가 발견되었습니다",
+    "cherryPick": "{target}에 체리픽하는 중 파일 충돌 {count}개가 발견되었습니다",
+    "revert": "{target}의 변경 사항을 되돌리는 중 파일 충돌 {count}개가 발견되었습니다",
+    "pending": "{target}에 해결되지 않은 충돌 {count}개가 있습니다"
   },
   "viewMenu": {
     "title": "보기 옵션",

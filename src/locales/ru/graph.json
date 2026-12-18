@@ -145,11 +145,11 @@
     "years5": "5 лет назад"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} конфликт файла при попытке слияния в {target} | {count} конфликта файлов при попытке слияния в {target} | {count} конфликтов файлов при попытке слияния в {target}",
+    "rebase": "{count} конфликт файла во время rebase | {count} конфликта файлов во время rebase | {count} конфликтов файлов во время rebase",
+    "cherryPick": "{count} конфликт файла при попытке cherry-pick в {target} | {count} конфликта файлов при попытке cherry-pick в {target} | {count} конфликтов файлов при попытке cherry-pick в {target}",
+    "revert": "{count} конфликт файла при попытке отката изменений в {target} | {count} конфликта файлов при попытке отката изменений в {target} | {count} конфликтов файлов при попытке отката изменений в {target}",
+    "pending": "{count} неразрешённый конфликт в {target} | {count} неразрешённых конфликта в {target} | {count} неразрешённых конфликтов в {target}"
   },
   "viewMenu": {
     "title": "Параметры просмотра",

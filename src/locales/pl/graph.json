@@ -145,11 +145,11 @@
     "years5": "5 lat temu"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} konflikt pliku podczas próby scalenia do {target} | {count} konflikty plików podczas próby scalenia do {target} | {count} konfliktów plików podczas próby scalenia do {target}",
+    "rebase": "{count} konflikt pliku podczas rebase | {count} konflikty plików podczas rebase | {count} konfliktów plików podczas rebase",
+    "cherryPick": "{count} konflikt pliku podczas próby zastosowania cherry-pick na {target} | {count} konflikty plików podczas próby zastosowania cherry-pick na {target} | {count} konfliktów plików podczas próby zastosowania cherry-pick na {target}",
+    "revert": "{count} konflikt pliku podczas próby wycofania zmian na {target} | {count} konflikty plików podczas próby wycofania zmian na {target} | {count} konfliktów plików podczas próby wycofania zmian na {target}",
+    "pending": "{count} nierozwiązany konflikt w {target} | {count} nierozwiązane konflikty w {target} | {count} nierozwiązanych konfliktów w {target}"
   },
   "viewMenu": {
     "title": "Opcje widoku",

@@ -1198,7 +1198,7 @@
             "mainEntityOfPage": { "@id": "https://ftuyama.github.io/git-light/#webpage" },
             "codeRepository": "https://github.com/ftuyama/git-light",
             "programmingLanguage": ["TypeScript", "JavaScript"],
-            "featureList": ["Grafo de commits com lanes SVG virtualizadas","Clone por URL, criação de repositórios e descoberta de pastas","Abas de múltiplos repositórios com apelidos, reabrir fechadas e navegação por teclado","Perfis com configurações e abas de repositório independentes","Barra lateral de branches com pastas agrupadas, exclusão em massa e merge/rebase por arrastar e soltar","Árvore de trabalho com staging por trecho","Diffs de texto e pré-visualizações de imagem com zoom e lightbox","Log de saída do Git com os comandos executados","Atalhos de teclado personalizáveis","Fetch automático em intervalo configurável","Sobreposição de blame com histórico de arquivo","Rebase interativo","Fetch, pull, push e sincronização","Terminal integrado na raiz do repositório (⌘J)","Modos de interface Básico e Avançado","Interface em 28 idiomas, incluindo os idiomas escritos da direita para a esquerda: árabe, persa e hebraico"]
+            "featureList": ["Grafo de commits com raias SVG virtualizadas","Clone por URL, criação de repositórios e descoberta de pastas","Abas de múltiplos repositórios com apelidos, reabrir fechadas e navegação por teclado","Perfis com configurações e abas de repositório independentes","Barra lateral de branches com pastas agrupadas, exclusão em massa e merge/rebase por arrastar e soltar","Árvore de trabalho com staging por trecho","Diffs de texto e pré-visualizações de imagem com zoom e lightbox","Log de saída do Git com os comandos executados","Atalhos de teclado personalizáveis","Fetch automático em intervalo configurável","Sobreposição de blame com histórico de arquivo","Rebase interativo","Fetch, pull, push e sincronização","Terminal integrado na raiz do repositório (⌘J)","Modos de interface Básico e Avançado","Interface em 28 idiomas, incluindo os idiomas escritos da direita para a esquerda: árabe, persa e hebraico"]
           },
           {
             "@type": "FAQPage",
@@ -1250,12 +1250,12 @@
     "name": "Funciona em Macs Apple Silicon e Intel?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas builds atuais — o pipeline de release só gera um .dmg aarch64. Também há builds para Windows x64 e Linux x86_64."
+      "text": "Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas versões atuais — o processo de release só gera um .dmg aarch64. Também há versões para Windows x64 e Linux x86_64."
     }
   },
   {
     "@type": "Question",
-    "name": "O macOS diz que o app está danificado ou o move para o Lixo.",
+    "name": "O macOS diz que o app está danificado ou o move para a Lixeira.",
     "acceptedAnswer": {
       "@type": "Answer",
       "text": "Isso é o Gatekeeper reagindo a uma assinatura ad-hoc, não um download corrompido — veja a nota de instalação para macOS."
@@ -1753,7 +1753,7 @@
                     <li>Abra o app — e use <strong>Git Light → Verificar atualizações…</strong> quando quiser para ficar em dia.</li>
                   </ol>
                   <details id="gatekeeper">
-                    <summary>O macOS diz "mover para o Lixo" ou se recusa a abrir?</summary>
+                    <summary>O macOS diz "mover para a Lixeira" ou se recusa a abrir?</summary>
                     <div class="guide-body">
                       <p>Navegadores adicionam uma marca de quarentena aos arquivos baixados, e o macOS bloqueia apps sem um Apple Developer ID. Não há nada errado com o seu download:</p>
                       <p><strong>Correção mais fácil:</strong> use o comando de instalação de uma linha — os downloads dele pulam a quarentena. Se você já instalou pelo <code>.dmg</code>, execute uma vez no Terminal:</p>
@@ -1835,10 +1835,10 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
             </article>
             <article class="faq-item">
               <h3>Funciona em Macs Apple Silicon e Intel?</h3>
-              <p>Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas builds atuais — o pipeline de release só gera um <code>.dmg</code> <code>aarch64</code>. Também há builds para Windows x64 e Linux x86_64.</p>
+              <p>Apple Silicon (arm64) é totalmente suportado. Macs Intel não são suportados pelas versões atuais — o processo de release só gera um <code>.dmg</code> <code>aarch64</code>. Também há versões para Windows x64 e Linux x86_64.</p>
             </article>
             <article class="faq-item">
-              <h3>O macOS diz que o app está danificado ou o move para o Lixo.</h3>
+              <h3>O macOS diz que o app está danificado ou o move para a Lixeira.</h3>
               <p>Isso é o Gatekeeper reagindo a uma assinatura ad-hoc, não um download corrompido — veja a <a href="#install">nota de instalação para macOS</a>.</p>
             </article>
             <article class="faq-item">

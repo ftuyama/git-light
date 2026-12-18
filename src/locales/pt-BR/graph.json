@@ -74,7 +74,7 @@
     "createTag": "Criar tag aqui…",
     "deleteRemote": "Excluir branch remoto",
     "delete": "Excluir branch",
-    "rebaseSelectionOnto": "Rebase de {count} commits sobre esta branch",
+    "rebaseSelectionOnto": "Rebase de {count} commits sobre este branch",
     "solo": "Solo",
     "stopSolo": "Parar solo"
   },
@@ -145,11 +145,11 @@
     "years5": "há 5 anos"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} conflito de arquivo encontrado ao tentar fazer merge em {target} | {count} conflitos de arquivo encontrados ao tentar fazer merge em {target}",
+    "rebase": "{count} conflito de arquivo encontrado ao fazer rebase | {count} conflitos de arquivo encontrados ao fazer rebase",
+    "cherryPick": "{count} conflito de arquivo encontrado ao tentar aplicar cherry-pick em {target} | {count} conflitos de arquivo encontrados ao tentar aplicar cherry-pick em {target}",
+    "revert": "{count} conflito de arquivo encontrado ao tentar reverter alterações em {target} | {count} conflitos de arquivo encontrados ao tentar reverter alterações em {target}",
+    "pending": "{count} conflito não resolvido em {target} | {count} conflitos não resolvidos em {target}"
   },
   "viewMenu": {
     "title": "Opções de visualização",
@@ -159,9 +159,9 @@
     "noAuthors": "Nenhum autor na visualização",
     "clearHiddenAuthors": "Mostrar todos os autores",
     "resetFilters": "Redefinir filtros de visualização",
-    "showHiddenBranches": "Mostrar branches ocultas ({count})",
+    "showHiddenBranches": "Mostrar branches ocultos ({count})",
     "stopSoloing": "Parar solo ({count})",
-    "showHiddenRefs": "Mostrar {count} tags/remotes ocultos"
+    "showHiddenRefs": "Mostrar {count} tags/remotos ocultos"
   },
   "emptyFiltered": {
     "title": "Nenhum commit corresponde aos filtros",

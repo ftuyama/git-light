@@ -145,11 +145,11 @@
     "years5": "5 tahun lalu"
   },
   "conflictBanner": {
-    "merge": "{count} file conflict was found when attempting to merge into {target} | {count} file conflicts were found when attempting to merge into {target}",
-    "rebase": "{count} file conflict was found while rebasing | {count} file conflicts were found while rebasing",
-    "cherryPick": "{count} file conflict was found when attempting to cherry-pick onto {target} | {count} file conflicts were found when attempting to cherry-pick onto {target}",
-    "revert": "{count} file conflict was found when attempting to revert changes on {target} | {count} file conflicts were found when attempting to revert changes on {target}",
-    "pending": "{count} unresolved conflict in {target} | {count} unresolved conflicts in {target}"
+    "merge": "{count} konflik file ditemukan saat mencoba menggabungkan ke {target}",
+    "rebase": "{count} konflik file ditemukan selama rebase",
+    "cherryPick": "{count} konflik file ditemukan saat mencoba cherry-pick ke {target}",
+    "revert": "{count} konflik file ditemukan saat mencoba merevert perubahan di {target}",
+    "pending": "{count} konflik belum diselesaikan di {target}"
   },
   "viewMenu": {
     "title": "Opsi tampilan",
