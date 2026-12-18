@@ -33,12 +33,12 @@ function shortParent(sha: string): string {
 
 <template>
   <div class="shrink-0 border-b border-[var(--color-border)] px-3 py-2.5">
-    <p class="text-[15px] font-semibold leading-snug text-[var(--color-fg)]">
+    <p class="text-[15px] font-semibold leading-snug break-words text-[var(--color-fg)]">
       {{ commit.subject }}
     </p>
     <p
       v-if="commit.body?.trim()"
-      class="mt-2 max-h-20 overflow-y-auto border-t border-[var(--color-border)] pt-2 whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--color-fg-muted)]"
+      class="mt-2 max-h-20 overflow-x-hidden overflow-y-auto border-t border-[var(--color-border)] pt-2 whitespace-pre-wrap break-words text-[12px] leading-relaxed text-[var(--color-fg-muted)]"
     >
       {{ commit.body.trim() }}
     </p>

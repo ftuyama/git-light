@@ -267,8 +267,8 @@ function stashFile(): void {
 <template>
   <ContextMenu :items="menu">
     <div
-      class="group/file flex h-7 cursor-pointer items-center gap-2 rounded-md px-2 transition-colors outline-none hover:bg-[var(--color-hover)]"
-      :class="cn(isSelected && 'bg-[var(--color-accent-soft)]')"
+      class="group/file relative flex h-7 cursor-pointer items-center gap-2 px-2 transition-colors outline-none hover:bg-[var(--color-hover)]"
+      :class="cn(isSelected ? 'rounded-none bg-[var(--color-accent-soft)]' : 'rounded-md')"
       tabindex="-1"
       :data-file-row-id="file.id"
       :data-file-selected="selected ? 'true' : undefined"
@@ -318,18 +318,17 @@ function stashFile(): void {
       <button
         v-if="!readonly && file.status !== 'conflicted'"
         type="button"
-        class="focus-ring ms-auto shrink-0 rounded p-1 opacity-0 transition-opacity group-hover/file:opacity-100"
-        :class="cn(
-          isSelected && 'opacity-100',
+        class="focus-ring absolute end-1 top-1/2 z-10 shrink-0 -translate-y-1/2 rounded px-1.5 py-0.5 text-[11px] font-medium opacity-0 transition-opacity group-hover/file:opacity-100 focus-visible:opacity-100"
+        :class="
           file.staged
-            ? 'text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]'
-            : 'text-[var(--color-success)] hover:bg-[var(--color-success)]/10',
-        )"
+            ? 'bg-[var(--color-hover)] text-[var(--color-fg-muted)] hover:bg-[var(--color-active)]'
+            : 'bg-[var(--color-success)] text-[var(--color-app)] hover:bg-[var(--color-success)]/90'
+        "
         :title="file.staged ? $t('workingTree.fileMenu.unstageFile') : $t('workingTree.fileMenu.stageFile')"
         :aria-label="file.staged ? $t('workingTree.fileMenu.unstageFile') : $t('workingTree.fileMenu.stageFile')"
         @click.stop="repo.toggleStaged(file.id)"
       >
-        <component :is="file.staged ? Minus : Plus" :size="13" />
+        {{ file.staged ? $t('workingTree.actions.unstage') : $t('workingTree.actions.stage') }}
       </button>
     </div>
   </ContextMenu>

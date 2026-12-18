@@ -111,7 +111,7 @@ const pushMenu = computed<MenuItem[]>(() => {
         :placeholder="$t('workingTree.commit.descriptionPlaceholder')"
         rows="2"
         spellcheck="false"
-        class="w-full resize-none border-t border-[var(--color-border)] bg-transparent px-3 pt-1 pb-3 text-[13px] text-[var(--color-fg-muted)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
+        class="w-full resize-none overflow-x-hidden border-t border-[var(--color-border)] bg-transparent px-3 pt-1 pb-3 text-[13px] break-words text-[var(--color-fg-muted)] placeholder:text-[var(--color-fg-subtle)] focus:outline-none"
       />
     </div>
 
