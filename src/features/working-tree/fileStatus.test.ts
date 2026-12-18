@@ -46,7 +46,7 @@ describe('groupFileStatuses', () => {
 })
 
 describe('sortFilesForDisplay', () => {
-  it('orders by status, then by path', () => {
+  it('orders alphabetically by path regardless of status', () => {
     const sorted = sortFilesForDisplay([
       file('src/z.ts', 'deleted'),
       file('src/b.ts', 'modified'),
@@ -54,9 +54,9 @@ describe('sortFilesForDisplay', () => {
       file('docs/new.md', 'added'),
     ])
     expect(sorted.map((f) => f.path)).toEqual([
+      'docs/new.md',
       'src/a.ts',
       'src/b.ts',
-      'docs/new.md',
       'src/z.ts',
     ])
   })
