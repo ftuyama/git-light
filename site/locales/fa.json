@@ -143,6 +143,12 @@
         "sourcetree": "✅ رایگان، ❌ بسته"
       },
       {
+        "label": "بدون تله‌متری",
+        "gitkraken": "❌",
+        "githubDesktop": "تا حدی",
+        "sourcetree": "❌"
+      },
+      {
         "label": "بدون نیاز به حساب",
         "gitkraken": "❌",
         "githubDesktop": "✅",

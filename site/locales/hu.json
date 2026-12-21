@@ -143,6 +143,12 @@
         "sourcetree": "✅ ingyenes, ❌ zárt"
       },
       {
+        "label": "Nincs telemetria",
+        "gitkraken": "❌",
+        "githubDesktop": "részben",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Nem igényel fiókot",
         "gitkraken": "❌",
         "githubDesktop": "✅",

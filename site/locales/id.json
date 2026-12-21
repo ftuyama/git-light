@@ -143,6 +143,12 @@
         "sourcetree": "✅ gratis, ❌ tertutup"
       },
       {
+        "label": "Tanpa telemetri",
+        "gitkraken": "❌",
+        "githubDesktop": "sebagian",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Tanpa akun",
         "gitkraken": "❌",
         "githubDesktop": "✅",

@@ -143,6 +143,12 @@
         "sourcetree": "✅ δωρεάν, ❌ κλειστού κώδικα"
       },
       {
+        "label": "Χωρίς τηλεμετρία",
+        "gitkraken": "❌",
+        "githubDesktop": "μερικώς",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Δεν απαιτείται λογαριασμός",
         "gitkraken": "❌",
         "githubDesktop": "✅",

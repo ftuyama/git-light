@@ -143,6 +143,12 @@
         "sourcetree": "✅ 免费，❌ 闭源"
       },
       {
+        "label": "无遥测",
+        "gitkraken": "❌",
+        "githubDesktop": "部分支持",
+        "sourcetree": "❌"
+      },
+      {
         "label": "无需账号",
         "gitkraken": "❌",
         "githubDesktop": "✅",

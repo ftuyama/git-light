@@ -143,6 +143,12 @@
         "sourcetree": "✅ free, ❌ closed"
       },
       {
+        "label": "No telemetry",
+        "gitkraken": "❌",
+        "githubDesktop": "partial",
+        "sourcetree": "❌"
+      },
+      {
         "label": "No account required",
         "gitkraken": "❌",
         "githubDesktop": "✅",

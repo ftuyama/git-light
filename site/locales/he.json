@@ -143,6 +143,12 @@
         "sourcetree": "✅ חינמי, ❌ סגור"
       },
       {
+        "label": "ללא טלמטריה",
+        "gitkraken": "❌",
+        "githubDesktop": "חלקי",
+        "sourcetree": "❌"
+      },
+      {
         "label": "ללא צורך בחשבון",
         "gitkraken": "❌",
         "githubDesktop": "✅",

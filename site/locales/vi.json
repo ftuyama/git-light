@@ -143,6 +143,12 @@
         "sourcetree": "✅ miễn phí, ❌ đóng"
       },
       {
+        "label": "Không có telemetry",
+        "gitkraken": "❌",
+        "githubDesktop": "một phần",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Không cần tài khoản",
         "gitkraken": "❌",
         "githubDesktop": "✅",

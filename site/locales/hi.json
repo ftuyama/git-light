@@ -143,6 +143,12 @@
         "sourcetree": "✅ मुफ़्त, ❌ क्लोज़्ड"
       },
       {
+        "label": "कोई टेलीमेट्री नहीं",
+        "gitkraken": "❌",
+        "githubDesktop": "आंशिक",
+        "sourcetree": "❌"
+      },
+      {
         "label": "कोई खाता ज़रूरी नहीं",
         "gitkraken": "❌",
         "githubDesktop": "✅",

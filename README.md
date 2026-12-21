@@ -52,6 +52,7 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 |---|---|---|---|---|
 | Free + open-source (MIT) | ✅ | ❌ | ✅* | ✅ free, ❌ closed |
 | No account required | ✅ | ❌ | ✅ | ❌ |
+| No telemetry | ✅ | ❌ | partial | ❌ |
 | Hunk staging + conflict editor | ✅ | ✅ | partial | ✅ |
 | Interactive rebase | ✅ | ✅ | ❌ | ✅ |
 | Undo / redo + stash | ✅ | ✅ | partial | partial |

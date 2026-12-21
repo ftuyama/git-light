@@ -143,6 +143,12 @@
         "sourcetree": "✅ zdarma, ❌ uzavřený"
       },
       {
+        "label": "Žádná telemetrie",
+        "gitkraken": "❌",
+        "githubDesktop": "částečně",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Bez nutnosti účtu",
         "gitkraken": "❌",
         "githubDesktop": "✅",

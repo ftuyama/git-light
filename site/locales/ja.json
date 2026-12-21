@@ -143,6 +143,12 @@
         "sourcetree": "✅ 無料、❌ クローズド"
       },
       {
+        "label": "テレメトリなし",
+        "gitkraken": "❌",
+        "githubDesktop": "一部対応",
+        "sourcetree": "❌"
+      },
+      {
         "label": "アカウント不要",
         "gitkraken": "❌",
         "githubDesktop": "✅",

@@ -143,6 +143,12 @@
         "sourcetree": "✅ ücretsiz, ❌ kapalı"
       },
       {
+        "label": "Telemetri yok",
+        "gitkraken": "❌",
+        "githubDesktop": "kısmi",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Hesap gerekmez",
         "gitkraken": "❌",
         "githubDesktop": "✅",

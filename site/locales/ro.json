@@ -143,6 +143,12 @@
         "sourcetree": "✅ gratuit, ❌ închis"
       },
       {
+        "label": "Fără telemetrie",
+        "gitkraken": "❌",
+        "githubDesktop": "parțial",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Fără cont obligatoriu",
         "gitkraken": "❌",
         "githubDesktop": "✅",

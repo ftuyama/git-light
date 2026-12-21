@@ -143,6 +143,12 @@
         "sourcetree": "✅ gratis, ❌ sluten"
       },
       {
+        "label": "Ingen telemetri",
+        "gitkraken": "❌",
+        "githubDesktop": "delvis",
+        "sourcetree": "❌"
+      },
+      {
         "label": "Inget konto krävs",
         "gitkraken": "❌",
         "githubDesktop": "✅",
