@@ -74,7 +74,7 @@
     "authHint": "Kimlik doğrulama SSH anahtarlarınızı veya sistem kimlik bilgisi yöneticinizi kullanır — Git Light içinde oturum açma yok.",
     "urlRequired": "Bir depo URL'si girin.",
     "destinationRequired": "Bir hedef klasör seçin.",
-    "promptMessage": "Depo URL'si (https:// veya git@host:). Kimlik doğrulama SSH anahtarlarınızı veya kimlik bilgisi yöneticinizi kullanır.",
+    "promptMessage": "Depo URL'si (https:// veya git{'@'}host:). Kimlik doğrulama SSH anahtarlarınızı veya kimlik bilgisi yöneticinizi kullanır.",
     "next": "İleri",
     "busy": "Klonlanıyor…",
     "submit": "Klonla"

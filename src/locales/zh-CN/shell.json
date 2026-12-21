@@ -74,7 +74,7 @@
     "authHint": "身份验证使用你的 SSH 密钥或系统凭据管理器 — 无需在 Git Light 中登录。",
     "urlRequired": "请输入仓库 URL。",
     "destinationRequired": "请选择目标文件夹。",
-    "promptMessage": "仓库 URL（https:// 或 git@host:）。身份验证使用你的 SSH 密钥或凭据管理器。",
+    "promptMessage": "仓库 URL（https:// 或 git{'@'}host:）。身份验证使用你的 SSH 密钥或凭据管理器。",
     "next": "下一步",
     "busy": "正在克隆…",
     "submit": "克隆"

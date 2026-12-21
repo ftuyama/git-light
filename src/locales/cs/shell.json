@@ -74,7 +74,7 @@
     "authHint": "Ověřování používá vaše SSH klíče nebo systémového správce přihlašovacích údajů — v Git Light se nikam nepřihlašujete.",
     "urlRequired": "Zadejte URL repozitáře.",
     "destinationRequired": "Zvolte cílovou složku.",
-    "promptMessage": "URL repozitáře (https:// nebo git@host:). Ověřování používá vaše SSH klíče nebo správce přihlašovacích údajů.",
+    "promptMessage": "URL repozitáře (https:// nebo git{'@'}host:). Ověřování používá vaše SSH klíče nebo správce přihlašovacích údajů.",
     "next": "Další",
     "busy": "Klonování…",
     "submit": "Klonovat"

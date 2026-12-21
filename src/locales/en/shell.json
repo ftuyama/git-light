@@ -74,7 +74,7 @@
     "authHint": "Authentication uses your SSH keys or system credential manager — no sign-in inside Git Light.",
     "urlRequired": "Enter a repository URL.",
     "destinationRequired": "Choose a destination folder.",
-    "promptMessage": "Repository URL (https:// or git@host:). Auth uses your SSH keys or credential manager.",
+    "promptMessage": "Repository URL (https:// or git{'@'}host:). Auth uses your SSH keys or credential manager.",
     "next": "Next",
     "busy": "Cloning…",
     "submit": "Clone"

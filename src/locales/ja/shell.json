@@ -74,7 +74,7 @@
     "authHint": "認証には SSH キーまたはシステムの資格情報マネージャーを使用します — Git Light 内でのサインインは不要です。",
     "urlRequired": "リポジトリの URL を入力してください。",
     "destinationRequired": "保存先フォルダを選択してください。",
-    "promptMessage": "リポジトリの URL（https:// または git@host:）。認証には SSH キーまたは資格情報マネージャーを使用します。",
+    "promptMessage": "リポジトリの URL（https:// または git{'@'}host:）。認証には SSH キーまたは資格情報マネージャーを使用します。",
     "next": "次へ",
     "busy": "クローン中…",
     "submit": "クローン"

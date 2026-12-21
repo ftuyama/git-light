@@ -74,7 +74,7 @@
     "authHint": "L’authentification utilise vos clés SSH ou le gestionnaire d’identifiants du système — aucune connexion dans Git Light.",
     "urlRequired": "Saisissez une URL de dépôt.",
     "destinationRequired": "Choisissez un dossier de destination.",
-    "promptMessage": "URL du dépôt (https:// ou git@host:). L’authentification utilise vos clés SSH ou votre gestionnaire d’identifiants.",
+    "promptMessage": "URL du dépôt (https:// ou git{'@'}host:). L’authentification utilise vos clés SSH ou votre gestionnaire d’identifiants.",
     "next": "Suivant",
     "busy": "Clonage…",
     "submit": "Cloner"

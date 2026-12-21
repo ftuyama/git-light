@@ -74,7 +74,7 @@
     "authHint": "האימות משתמש במפתחות SSH או במנהל האישורים של המערכת — אין התחברות בתוך Git Light.",
     "urlRequired": "יש להזין כתובת URL של מאגר.",
     "destinationRequired": "יש לבחור תיקיית יעד.",
-    "promptMessage": "כתובת URL של המאגר (https:// או git@host:). האימות משתמש במפתחות SSH או במנהל אישורים.",
+    "promptMessage": "כתובת URL של המאגר (https:// או git{'@'}host:). האימות משתמש במפתחות SSH או במנהל אישורים.",
     "next": "הבא",
     "busy": "משכפל…",
     "submit": "שכפול"

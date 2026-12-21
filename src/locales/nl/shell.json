@@ -74,7 +74,7 @@
     "authHint": "Authenticatie gebruikt je SSH-sleutels of het referentiebeheer van je systeem — geen inloggen in Git Light.",
     "urlRequired": "Voer een repository-URL in.",
     "destinationRequired": "Kies een doelmap.",
-    "promptMessage": "Repository-URL (https:// of git@host:). Authenticatie gebruikt je SSH-sleutels of referentiebeheer.",
+    "promptMessage": "Repository-URL (https:// of git{'@'}host:). Authenticatie gebruikt je SSH-sleutels of referentiebeheer.",
     "next": "Volgende",
     "busy": "Klonen…",
     "submit": "Klonen"

@@ -530,17 +530,44 @@ pub async fn git_bytes(cwd: &Path, args: &[&str]) -> Result<(bool, Vec<u8>), Git
     Ok((output.status.success(), output.stdout))
 }
 
+/// Strip the Windows verbatim prefix (`\\?\`) that `canonicalize` adds.
+/// Verbatim paths work for OS file APIs but git and other child processes
+/// parse argv themselves and reject them.
+pub fn normalize_canonical(path: PathBuf) -> PathBuf {
+    let Some(s) = path.to_str() else { return path };
+    match strip_windows_verbatim(s) {
+        Some(normalized) => PathBuf::from(normalized),
+        None => path,
+    }
+}
+
+fn strip_windows_verbatim(s: &str) -> Option<String> {
+    let rest = s.strip_prefix(r"\\?\")?;
+    if let Some(unc) = rest.strip_prefix(r"UNC\") {
+        return Some(format!(r"\\{unc}"));
+    }
+    let bytes = rest.as_bytes();
+    if bytes.len() >= 3
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && (bytes[2] == b'\\' || bytes[2] == b'/')
+    {
+        return Some(rest.to_string());
+    }
+    None
+}
+
 /// Resolve + validate that `path` is a non-bare git working tree.
 /// Subfolders of a working tree resolve to the top level
 /// (`rev-parse --show-toplevel`) so opening a nested folder lands on the repo
 /// root instead of the subfolder.
 pub async fn validate_repo(path: &Path) -> Result<RepoInfo, GitError> {
-    let canonical = tokio::fs::canonicalize(path).await.map_err(|_| {
+    let canonical = normalize_canonical(tokio::fs::canonicalize(path).await.map_err(|_| {
         GitError::new(
             "RepositoryNotFound",
             "The repository could not be found.".to_string(),
         )
-    })?;
+    })?);
     // One spawn answers both "is this a repo?" and "is it bare?". The two
     // values are printed in argument order, one per line.
     let (ok, stdout, _) = git_text(
@@ -573,6 +600,7 @@ pub async fn validate_repo(path: &Path) -> Result<RepoInfo, GitError> {
             } else {
                 tokio::fs::canonicalize(trimmed)
                     .await
+                    .map(normalize_canonical)
                     .unwrap_or_else(|_| PathBuf::from(trimmed))
             }
         }
@@ -1106,5 +1134,28 @@ mod tests {
         assert!(v.get("commitAuthor").is_some(), "missing commitAuthor");
         assert!(v.get("workingTree").is_some(), "missing workingTree");
         assert!(v.get("oldestSha").is_none(), "leaked snake_case page key");
+    }
+
+    #[test]
+    fn strips_windows_verbatim_drive_prefix() {
+        assert_eq!(
+            strip_windows_verbatim(r"\\?\C:\Users\me\repo"),
+            Some(r"C:\Users\me\repo".to_string())
+        );
+    }
+
+    #[test]
+    fn strips_windows_verbatim_unc_prefix() {
+        assert_eq!(
+            strip_windows_verbatim(r"\\?\UNC\server\share\repo"),
+            Some(r"\\server\share\repo".to_string())
+        );
+    }
+
+    #[test]
+    fn leaves_regular_and_device_paths_unchanged() {
+        assert_eq!(strip_windows_verbatim(r"C:\repo"), None);
+        assert_eq!(strip_windows_verbatim(r"\\?\Volume{abc}\repo"), None);
+        assert_eq!(strip_windows_verbatim("/Users/me/repo"), None);
     }
 }
