@@ -20,6 +20,7 @@
   <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
   <a href="https://sonarcloud.io/project/overview?id=ftuyama_git-light"><img alt="SonarCloud quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=ftuyama_git-light&metric=alert_status"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/ftuyama/git-light"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/ftuyama/git-light/badge"></a>
+  <a href="https://www.bestpractices.dev/en/projects/18486"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/18486/badge"></a>
   <a href="https://github.com/ftuyama/git-light/actions/workflows/zizmor.yml"><img alt="zizmor" src="https://img.shields.io/github/actions/workflow/status/ftuyama/git-light/zizmor.yml?style=flat-square&label=zizmor"></a>
 </p>
 
