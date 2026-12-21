@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "L'operació ha produït conflictes de fusió que cal resoldre.",
+  "Authentication": "L'autenticació ha fallat. Comprova les claus SSH o el gestor de credencials.",
+  "RepositoryNotFound": "No s'ha pogut trobar el repositori.",
+  "NotARepository": "Aquesta carpeta no és un repositori Git.",
+  "BareRepository": "Els repositoris bare no són compatibles.",
+  "DetachedHead": "HEAD està separat.",
+  "RemoteRejected": "El remot ha rebutjat el push.",
+  "NothingToCommit": "No hi ha canvis preparats per fer commit.",
+  "Network": "S'ha produït un error de xarxa en contactar amb el remot.",
+  "DirtyWorktree": "Tens canvis sense commit que es sobreescriurien.",
+  "Cancelled": "L'operació s'ha cancel·lat.",
+  "Unknown": "S'ha produït un error inesperat de Git."
+}

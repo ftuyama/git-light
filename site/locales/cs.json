@@ -41,7 +41,7 @@
       "Fetch, pull, push a synchronizace",
       "Vestavěný terminál v kořeni repozitáře (⌘J)",
       "Základní a pokročilý režim rozhraní",
-      "Rozhraní ve 28 jazycích, včetně jazyků psaných zprava doleva: arabštiny, perštiny a hebrejštiny"
+      "Rozhraní ve 38 jazycích, včetně jazyků psaných zprava doleva: arabštiny, perštiny a hebrejštiny"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Které jazyky jsou podporované?",
-        "a": "28 jazyků, včetně jazyků psaných zprava doleva: arabštiny, perštiny a hebrejštiny. Rozhraní se řídí jazykem vašeho operačního systému a lze jej přepnout v nastavení. Tento web je k dispozici ve stejných 28 jazycích."
+        "a": "38 jazyků, včetně jazyků psaných zprava doleva: arabštiny, perštiny a hebrejštiny. Rozhraní se řídí jazykem vašeho operačního systému a lze jej přepnout v nastavení. Tento web je k dispozici ve stejných 38 jazycích."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 jazyků, včetně RTL",
+        "label": "38 jazyků, včetně RTL",
         "gitkraken": "částečně",
         "githubDesktop": "částečně",
         "sourcetree": "částečně"

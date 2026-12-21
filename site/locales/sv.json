@@ -41,7 +41,7 @@
       "Fetch, pull, push och synkronisering",
       "Inbäddad terminal i repositoriets rot (⌘J)",
       "Enkelt och avancerat gränssnittsläge",
-      "Gränssnitt på 28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster"
+      "Gränssnitt på 38 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Vilka språk stöds?",
-        "a": "28 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 28 språk."
+        "a": "38 språk, inklusive arabiska, persiska och hebreiska som skrivs från höger till vänster. Gränssnittet följer operativsystemets språk och kan bytas i Inställningar. Den här webbplatsen finns på samma 38 språk."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 språk, inklusive RTL",
+        "label": "38 språk, inklusive RTL",
         "gitkraken": "delvis",
         "githubDesktop": "delvis",
         "sourcetree": "delvis"

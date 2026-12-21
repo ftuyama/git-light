@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Tutup fail",
+    "diffView": "Paparan diff",
+    "blameView": "Paparan blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Paparan hunk",
+    "inline": "Paparan sebaris",
+    "split": "Diff berpecah",
+    "ignoreWhitespace": "Abaikan ruang di awal/akhir",
+    "wordWrap": "Balut perkataan",
+    "previousChange": "Perubahan sebelumnya",
+    "nextChange": "Perubahan seterusnya",
+    "loading": "Memuatkan diff…",
+    "tooLarge": "Fail terlalu besar untuk di-diff dalam UI.",
+    "binary": "Fail binari — tiada diff teks tersedia."
+  },
+  "stage": {
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "stageHunk": "Stage hunk",
+    "unstageHunk": "Unstage hunk",
+    "stageLine": "Stage baris ini",
+    "unstageLine": "Unstage baris ini"
+  },
+  "discard": {
+    "discardHunk": "Buang hunk",
+    "discardLine": "Buang baris ini"
+  },
+  "blame": {
+    "loading": "Memuatkan blame…",
+    "empty": "Tiada maklumat blame tersedia untuk fail ini.",
+    "wordWrap": "Balut perkataan",
+    "wordWrapAria": "Balut perkataan dalam paparan blame"
+  },
+  "history": {
+    "title": "Sejarah Fail",
+    "loading": "Memuatkan sejarah…",
+    "empty": "Tiada commit ditemui untuk fail ini."
+  },
+  "image": {
+    "loading": "Memuatkan pratonton imej…",
+    "failed": "Tidak dapat memuatkan pratonton imej.",
+    "tooLarge": "Imej terlalu besar untuk dipratonton dalam UI.",
+    "unavailable": "Pratonton imej tidak tersedia untuk perubahan ini.",
+    "added": "Ditambah",
+    "before": "Sebelum",
+    "after": "Selepas",
+    "deleted": "Dipadam",
+    "beforeAlt": "Sebelum: {path}",
+    "afterAlt": "Selepas: {path}",
+    "noPrevious": "Tiada versi sebelumnya (fail ditambah).",
+    "noCurrent": "Tiada versi semasa (fail dipadam).",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "resetZoom": "Set semula zum",
+    "collapse": "Ciutkan",
+    "backToSideBySide": "Kembali ke bersebelahan",
+    "expand": "Klik untuk mengembangkan",
+    "hint": "Tatal untuk zum · seret untuk mengalih · klik dua kali untuk menogol · Esc untuk menciutkan"
+  },
+  "toast": {
+    "commitFilesFailed": "Tidak dapat memuatkan fail commit: {detail}",
+    "compareFailed": "Tidak dapat membandingkan commit: {detail}",
+    "diffFailed": "Tidak dapat memuatkan diff: {detail}",
+    "blameFailed": "Tidak dapat memuatkan blame: {detail}",
+    "historyFailed": "Tidak dapat memuatkan sejarah fail: {detail}",
+    "conflictFailed": "Tidak dapat memuatkan konflik: {detail}"
+  }
+}

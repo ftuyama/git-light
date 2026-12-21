@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Branch / tag",
+    "graph": "Graafi",
+    "sha": "SHA",
+    "when": "Milloin"
+  },
+  "showColumns": "Näytä sarakkeet",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Milloin",
+    "timeIndicators": "Aikamerkit",
+    "mergeIndicators": "Merge-merkit"
+  },
+  "empty": {
+    "title": "Ei vielä committeja",
+    "body": "Tee ensimmäinen commit, niin historia ilmestyy tähän."
+  },
+  "loadingMore": "Ladataan lisää committeja…",
+  "commitRow": {
+    "hiddenRefs": "+{count} lisää",
+    "mergeCommit": "Merge-commit"
+  },
+  "branchInput": {
+    "placeholder": "Anna branchin nimi"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commit",
+    "createBranch": "Luo branch tähän",
+    "mergeBranchIntoCurrent": "Merge {branch} branchiin {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} branchin {branch} päälle",
+    "deleteBranch": "Poista {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Revert commit",
+    "mergeIntoCurrent": "Merge nykyiseen",
+    "merge": "Merge",
+    "squashMerge": "Squash-merge",
+    "rebaseFromHere": "Rebase tästä",
+    "interactiveRebase": "Interaktiivinen rebase tästä",
+    "resetToHere": "Resetoi nykyinen branch tähän",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopioi SHA",
+    "openOnGithub": "Avaa GitHubissa",
+    "hideAuthor": "Piilota käyttäjän {name} commitit",
+    "cherryPickCount": "Cherry-pickaa {count} committia…",
+    "squashCount": "Squashaa {count} committia…",
+    "rebaseSelection": "Rebase valitut commitit…",
+    "clearSelection": "Tyhjennä valinta",
+    "compareSelection": "Vertaa valittuja committeja",
+    "copyTagName": "Kopioi tagin nimi"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout paikallinen branch",
+    "createBranch": "Luo branch tähän",
+    "createWorktree": "Luo worktree branchista",
+    "mergeIntoCurrent": "Merge nykyiseen",
+    "rebaseCurrentOntoThis": "Rebase nykyinen tähän",
+    "interactiveRebaseOntoThis": "Interaktiivinen rebase tähän…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase {current} interaktiivisesti branchin {branch} päälle…",
+    "cherryPickTip": "Cherry-pickaa kärkicommit",
+    "copyBranchName": "Kopioi branchin nimi",
+    "copyTipSha": "Kopioi kärkicommitin SHA",
+    "copyCommitLink": "Kopioi linkki committiin GitHubissa",
+    "copyBranchLink": "Kopioi linkki branchiin GitHubissa",
+    "copy": "Kopioi",
+    "compareWithCurrent": "Vertaa nykyiseen",
+    "setUpstream": "Aseta upstream…",
+    "rename": "Nimeä uudelleen…",
+    "pin": "Kiinnitä suosikkeihin",
+    "unpin": "Poista suosikeista",
+    "createTag": "Luo tag tähän…",
+    "deleteRemote": "Poista remote-branch",
+    "delete": "Poista branch",
+    "rebaseSelectionOnto": "Rebase {count} committia tähän branchiin",
+    "solo": "Solo",
+    "stopSolo": "Lopeta solo"
+  },
+  "stashMenu": {
+    "apply": "Käytä stash",
+    "pop": "Pop stash",
+    "delete": "Poista stash",
+    "editMessage": "Muokkaa stash-viestiä"
+  },
+  "stashRow": {
+    "wipOn": "WIP on {branch}",
+    "wip": "WIP",
+    "unknownBase": "tuntematon kanta",
+    "hint": "kanta {sha} · näkymän ulkopuolella",
+    "hintWithSubject": "kanta {sha} · {subject} · näkymän ulkopuolella",
+    "title": "Stash luotu kannan {base} päälle. Tämä commit ei ole ladatussa ikkunassa (lataa lisää committeja) tai se on kirjoitettu uudelleen amendin/rebasen yhteydessä — siinä tapauksessa käytä stash manuaalisesti seuraajacommitiin.",
+    "titleWithSubject": "Stash luotu kannan {base} päälle, “{subject}”. Tämä commit ei ole ladatussa ikkunassa (lataa lisää committeja) tai se on kirjoitettu uudelleen amendin/rebasen yhteydessä — siinä tapauksessa käytä stash manuaalisesti seuraajacommitiin.",
+    "boxTitleNoBase": "Stash (tuntematon kanta)",
+    "boxTitle": "Stash kannan {sha} päälle",
+    "boxTitleOutsideView": "Stash kannan {sha} päälle — ladatun näkymän ulkopuolella",
+    "boxTitleOutsideViewWithSubject": "Stash kannan {sha} päälle “{subject}” — ladatun näkymän ulkopuolella"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Commit-viesti",
+    "worktreeOn": "branchissa {branch}",
+    "status": {
+      "modified": "Muokattu",
+      "added": "Lisätty",
+      "deleted": "Poistettu",
+      "renamed": "Nimetty uudelleen",
+      "copied": "Kopioitu",
+      "conflicted": "Konfliktissa",
+      "ignored": "Ohitettu"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA kopioitu leikepöydälle",
+    "openingOnGithub": "Avataan committia GitHubissa",
+    "noGithubRemote": "Tälle repolle ei ole määritetty GitHub-remotea",
+    "clipboardUnavailable": "Leikepöytä ei ole käytettävissä",
+    "copyFailed": "Kopiointi leikepöydälle epäonnistui",
+    "copied": "Kopioitu: {target}",
+    "selectionNotLoaded": "Osaa valituista committeista ei ole ladattu.",
+    "linearRangeRequired": "Valitse yhtenäinen, lineaarinen alue nykyiseltä branchilta.",
+    "rebaseFromHead": "Valitun alueen on sisällettävä nykyisen branchin kärki.",
+    "rootCommitRange": "Juuricommitista alkavaa aluetta ei voi rebasea."
+  },
+  "copyTarget": {
+    "branchName": "branchin nimi",
+    "commitSha": "commitin SHA",
+    "link": "linkki",
+    "tagName": "tagin nimi"
+  },
+  "timeMarkers": {
+    "hour1": "1 tunti sitten",
+    "hours2": "2 tuntia sitten",
+    "hours6": "6 tuntia sitten",
+    "day1": "päivä sitten",
+    "days2": "2 päivää sitten",
+    "week1": "viikko sitten",
+    "weeks2": "2 viikkoa sitten",
+    "month1": "kuukausi sitten",
+    "months2": "2 kuukautta sitten",
+    "months3": "3 kuukautta sitten",
+    "months6": "6 kuukautta sitten",
+    "year1": "vuosi sitten",
+    "years2": "2 vuotta sitten",
+    "years5": "5 vuotta sitten"
+  },
+  "conflictBanner": {
+    "merge": "{count} tiedostokonflikti löytyi yritettäessä mergeä branchiin {target} | {count} tiedostokonfliktia löytyi yritettäessä mergeä branchiin {target}",
+    "rebase": "{count} tiedostokonflikti löytyi rebasen aikana | {count} tiedostokonfliktia löytyi rebasen aikana",
+    "cherryPick": "{count} tiedostokonflikti löytyi yritettäessä cherry-pickata branchiin {target} | {count} tiedostokonfliktia löytyi yritettäessä cherry-pickata branchiin {target}",
+    "revert": "{count} tiedostokonflikti löytyi yritettäessä revertata muutoksia branchissa {target} | {count} tiedostokonfliktia löytyi yritettäessä revertata muutoksia branchissa {target}",
+    "pending": "{count} ratkaisematon konflikti kohteessa {target} | {count} ratkaisematonta konfliktia kohteessa {target}"
+  },
+  "viewMenu": {
+    "title": "Näkymävalinnat",
+    "heading": "Commit-näkymä",
+    "onlyMyWork": "Vain oma työ",
+    "hiddenAuthors": "Piilota tekijöiden commitit",
+    "noAuthors": "Näkymässä ei ole tekijöitä",
+    "clearHiddenAuthors": "Näytä kaikki tekijät",
+    "resetFilters": "Nollaa näkymän suodattimet",
+    "showHiddenBranches": "Näytä piilotetut branchit ({count})",
+    "stopSoloing": "Lopeta solo ({count})",
+    "showHiddenRefs": "Näytä {count} piilotettua tagia/remotea"
+  },
+  "emptyFiltered": {
+    "title": "Yksikään commit ei vastaa näkymän suodattimia",
+    "body": "Suodattimesi piilottavat kaikki ladatut commitit. Nollaa ne nähdäksesi historian uudelleen.",
+    "reset": "Nollaa näkymän suodattimet"
+  },
+  "detachedHead": {
+    "title": "Irrallinen HEAD",
+    "message": "Täällä tehdyt commitit eivät kuulu mihinkään branchiin.",
+    "createBranch": "Luo branch tähän"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Minkä branchin päälle valitut commitit rebasetaan?"
+  },
+  "rebaseFromHere": "Rebase nykyinen branch tähän committiin"
+}

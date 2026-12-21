@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Endrede filer",
+    "files": "Filer",
+    "changes": "Endringer ({count})",
+    "staged": "Staget ({count})",
+    "conflicts": "Konflikter ({count})"
+  },
+  "actions": {
+    "discardAll": "Forkast alle endringer",
+    "stageAll": "Stage alle",
+    "unstageAll": "Avstage alle",
+    "stageSelected": "Stage valgte ({count})",
+    "unstageSelected": "Avstage valgte ({count})",
+    "discardSelected": "Forkast valgte ({count})",
+    "stage": "Stage",
+    "unstage": "Avstage",
+    "discard": "Forkast",
+    "clearSelection": "Tøm utvalg",
+    "selectedCount": "{count} valgt",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Laster inn filer…",
+    "noFilesInCommit": "Ingen filer endret i denne committen",
+    "noChangesBetweenCommits": "Ingen filendringer mellom disse committene",
+    "noUnstaged": "Ingen endringer som ikke er staget",
+    "nothingStaged": "Stage filer for å committe dem"
+  },
+  "changes": {
+    "summary": "{count} fil endret på {branch} | {count} filer endret på {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "close": "Lukk stash-filer",
+    "nothingToStash": "Ingenting å stashe."
+  },
+  "commit": {
+    "summary": "Commit endringer i {count} fil | Commit endringer i {count} filer",
+    "summaryAmend": "Amend endringer i {count} fil | Amend endringer i {count} filer",
+    "summaryRequired": "Skriv en melding for å committe",
+    "summaryPlaceholder": "Commit-sammendrag",
+    "summaryPlaceholderAmend": "Commit-sammendrag (tomt beholder forrige melding)",
+    "summaryLimit": "Opptil {count} tegn",
+    "descriptionPlaceholder": "Beskrivelse",
+    "noCommitsToAmend": "Ingen commits å amende ennå",
+    "amend": "Amend forrige commit",
+    "commitAndPush": "Commit og push",
+    "amendAndPush": "Amend og push",
+    "commitAndForcePush": "Commit og force push (med lease)",
+    "amendAndForcePush": "Amend og force push (med lease)",
+    "commitOptions": "Commit-alternativer",
+    "shaCopied": "Kopierte SHA til utklippstavlen",
+    "mergeCommit": "Sammenslåingscommit",
+    "parents": "Foreldre:"
+  },
+  "compare": {
+    "title": "Sammenligner commits",
+    "filesChanged": "{count} fil endret | {count} filer endret",
+    "hint": "Skift-klikk på en annen commit for å sammenligne",
+    "exit": "Avslutt sammenligningsmodus"
+  },
+  "multiSelect": {
+    "count": "{count} commits valgt",
+    "title": "Viser diff for {count} commits"
+  },
+  "fileHistory": {
+    "title": "Filhistorikk"
+  },
+  "fileMenu": {
+    "viewHistory": "Filhistorikk",
+    "revealInFinder": "Vis i Finder",
+    "copyPath": "Kopier filsti",
+    "pathCopied": "Kopierte stien til utklippstavlen",
+    "viewDiff": "Vis diff",
+    "restoreVersion": "Gjenopprett filen fra denne versjonen",
+    "useOurs": "Bruk gjeldende ({branch})",
+    "useTheirs": "Bruk innkommende ({branch})",
+    "markResolved": "Merk som løst",
+    "markConflicted": "Merk som konflikt",
+    "resolveConflict": "Løs konflikt",
+    "stage": "Stage endringer",
+    "unstage": "Avstage endringer",
+    "discard": "Forkast endringer",
+    "ignore": "Ignorer",
+    "ignoreFile": "Ignorer '{name}'",
+    "ignoreFolder": "Alle filer i '{folder}/'",
+    "ignoreExtension": "Alle filer med filtypen '{extension}'",
+    "stashFile": "Stash fil",
+    "fileBlame": "Fil-blame",
+    "openFile": "Åpne fil",
+    "createPatch": "Opprett patch fra filendringer",
+    "deleteFile": "Slett fil",
+    "stageFile": "Stage fil",
+    "unstageFile": "Avstage fil",
+    "applyStashedFile": "Bruk fil fra stash",
+    "ignoreAndStopTracking": "Ignorer og slutt å spore",
+    "openInMergeTool": "Åpne i eksternt sammenslåingsverktøy",
+    "openInDiffTool": "Åpne i eksternt diff-verktøy",
+    "openInExternalEditor": "Åpne i ekstern redigerer",
+    "openInDefaultProgram": "Åpne fil i standardprogram",
+    "editFile": "Rediger fil"
+  },
+  "view": {
+    "aria": "Fillistevisning",
+    "path": "Sti",
+    "tree": "Tre"
+  },
+  "status": {
+    "modified": "Endret",
+    "added": "Lagt til",
+    "deleted": "Slettet",
+    "renamed": "Omdøpt",
+    "conflicted": "Konflikt",
+    "copied": "Kopiert",
+    "ignored": "Ignorert"
+  }
+}

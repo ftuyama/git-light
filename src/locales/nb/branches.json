@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Skjul venstre sidepanel",
+    "searchPlaceholder": "Søk etter grener",
+    "noMatches": "Ingen grener samsvarer med “{query}”",
+    "allHidden": "Alle paneler er skjult – høyreklikk for å vise paneler"
+  },
+  "row": {
+    "dragHint": "Dra til en annen gren for å slå sammen eller rebase",
+    "actions": "Grenhandlinger",
+    "pin": "Fest gren",
+    "unpin": "Løsne gren",
+    "hide": "Skjul gren i grafen",
+    "show": "Vis gren i grafen"
+  },
+  "menu": {
+    "checkout": "Sjekk ut",
+    "checkoutLocal": "Sjekk ut lokal gren",
+    "deleteRemote": "Slett remote-gren",
+    "createHere": "Opprett gren her",
+    "setUpstream": "Angi upstream",
+    "compareWithCurrent": "Sammenlign med gjeldende",
+    "pin": "Fest til favoritter",
+    "unpin": "Løsne",
+    "deleteInFolder": "Slett {count} gren i mappen \"{folder}\" | Slett {count} grener i mappen \"{folder}\"",
+    "noneToDelete": "Ingen grener å slette"
+  },
+  "tags": {
+    "checkout": "Sjekk ut tagg",
+    "deleteTag": "Slett tagg",
+    "create": "Opprett tagg"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Dropp",
+    "summary": "på {branch} · {count} fil | på {branch} · {count} filer",
+    "hide": "Skjul i grafen",
+    "show": "Vis i grafen",
+    "hideAll": "Skjul alle stasher",
+    "showAll": "Vis alle stasher"
+  },
+  "worktrees": {
+    "reveal": "Vis i Finder",
+    "remove": "Fjern denne worktreen",
+    "removeAndDeleteBranch": "Fjern worktree og slett gren",
+    "add": "Legg til worktree"
+  },
+  "favorites": {
+    "empty": "Fest grener for å se dem her"
+  },
+  "integrate": {
+    "title": "Integrer grener",
+    "description": "Velg hvordan {source} skal integreres med {target}.",
+    "mergeTitle": "Slå sammen inn i målet",
+    "mergeDescription": "Slå sammen {source} inn i {target}",
+    "mergeStrategy": "Sammenslåingsstrategi",
+    "merge": "Slå sammen med valgt strategi",
+    "rebaseTitle": "Rebase på målet",
+    "rebaseDescription": "Rebase {source} på {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Standard",
+      "description": "Fast-forward når mulig, ellers opprett en sammenslåingscommit"
+    },
+    "ffOnly": {
+      "label": "Kun fast-forward",
+      "description": "Nekt å slå sammen med mindre fast-forward er mulig"
+    },
+    "noFf": {
+      "label": "Ingen fast-forward",
+      "description": "Opprett alltid en sammenslåingscommit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash alle commits fra kildegrenen til én commit"
+    }
+  }
+}

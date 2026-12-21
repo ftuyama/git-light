@@ -41,7 +41,7 @@
       "Fetch, pull, push và đồng bộ",
       "Terminal tích hợp tại gốc kho lưu trữ (⌘J)",
       "Chế độ giao diện Basic và Advanced",
-      "Giao diện 28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái"
+      "Giao diện 38 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Những ngôn ngữ nào được hỗ trợ?",
-        "a": "28 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 28 ngôn ngữ đó."
+        "a": "38 ngôn ngữ, bao gồm các ngôn ngữ viết từ phải sang trái: tiếng Ả Rập, tiếng Ba Tư và tiếng Do Thái. Giao diện theo ngôn ngữ hệ điều hành và có thể chuyển trong Cài đặt. Trang web này cũng có sẵn trong cùng 38 ngôn ngữ đó."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 ngôn ngữ, bao gồm RTL",
+        "label": "38 ngôn ngữ, bao gồm RTL",
         "gitkraken": "một phần",
         "githubDesktop": "một phần",
         "sourcetree": "một phần"

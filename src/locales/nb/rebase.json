@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktiv rebase",
+    "ariaLabel": "Interaktiv rebase",
+    "onto": "Rebase på",
+    "basePlaceholder": "HEAD~5, main eller commit-SHA",
+    "load": "Last inn",
+    "commitsAfter": "{count} commit etter {sha} | {count} commits etter {sha}",
+    "warning": "Dette skriver om commit-historikken. Endre rekkefølgen ved å dra, velg en handling for hver rad, og start deretter rebasen.",
+    "loading": "Laster inn commits…",
+    "empty": "Skriv inn en basereferanse og last inn commits for å bygge rebase-planen din.",
+    "start": "Start rebase",
+    "cherryPickTitle": "Cherry-pick commits",
+    "cherryPickCount": "{count} commits valgt",
+    "cherryPickWarning": "Dette skriver om gjeldende gren ved å bruke de valgte committene i rekkefølge. Konflikter kan oppstå.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Dra for å endre rekkefølge",
+    "messagePlaceholder": "Ny commit-melding"
+  },
+  "toast": {
+    "baseRequired": "Skriv inn en basereferanse (f.eks. HEAD~5 eller en gren)",
+    "rootCommit": "Kan ikke squashe et område som starter ved rotcommitten."
+  }
+}

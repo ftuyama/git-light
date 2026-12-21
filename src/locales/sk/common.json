@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Zrušiť",
+    "close": "Zavrieť",
+    "save": "Uložiť",
+    "delete": "Zmazať",
+    "remove": "Odstrániť",
+    "rename": "Premenovať",
+    "copy": "Kopírovať",
+    "copied": "Skopírované",
+    "retry": "Skúsiť znova",
+    "refresh": "Obnoviť",
+    "open": "Otvoriť",
+    "apply": "Použiť",
+    "discard": "Zahodiť",
+    "confirm": "Potvrdiť",
+    "create": "Vytvoriť",
+    "edit": "Upraviť",
+    "add": "Pridať",
+    "select": "Vybrať",
+    "search": "Hľadať",
+    "clear": "Vymazať",
+    "learnMore": "Zistiť viac",
+    "showMore": "Zobraziť viac",
+    "showLess": "Zobraziť menej"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Dátum",
+    "message": "Správa",
+    "path": "Cesta",
+    "branch": "Vetva",
+    "tag": "Značka",
+    "commit": "Commit",
+    "repository": "Repozitár",
+    "remote": "Vzdialený",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Zavrieť worktree",
+    "checkedOutInWorktree": "Checkout vo worktree {path}",
+    "changes": "Zmeny",
+    "conflict": "Konflikt",
+    "file": "Súbor",
+    "yes": "Áno",
+    "no": "Nie"
+  },
+  "state": {
+    "loading": "Načítavanie…",
+    "empty": "Nie je tu čo zobraziť",
+    "error": "Niečo sa pokazilo",
+    "unknown": "Neznáme",
+    "upToDate": "Aktuálne"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commity | {count} commitov | {count} commitov",
+    "files": "{count} súbor | {count} súbory | {count} súborov | {count} súborov",
+    "changes": "{count} zmena | {count} zmeny | {count} zmien | {count} zmien",
+    "conflicts": "{count} konflikt | {count} konflikty | {count} konfliktov | {count} konfliktov",
+    "branches": "{count} vetva | {count} vetvy | {count} vetiev | {count} vetiev"
+  }
+}

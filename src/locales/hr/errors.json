@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operacija je proizvela sukobe spajanja koje treba riješiti.",
+  "Authentication": "Autentifikacija nije uspjela. Provjerite SSH ključeve ili upravitelj vjerodajnica.",
+  "RepositoryNotFound": "Repozitorij nije pronađen.",
+  "NotARepository": "Ova mapa nije Git repozitorij.",
+  "BareRepository": "Goli repozitoriji nisu podržani.",
+  "DetachedHead": "HEAD je odvojen.",
+  "RemoteRejected": "Udaljeni repozitorij odbio je push.",
+  "NothingToCommit": "Nema pripremljenih promjena za commit.",
+  "Network": "Došlo je do mrežne pogreške pri povezivanju s udaljenim repozitorijem.",
+  "DirtyWorktree": "Imate nespremljene promjene koje bi bile prebrisane.",
+  "Cancelled": "Operacija je otkazana.",
+  "Unknown": "Došlo je do neočekivane Git pogreške."
+}

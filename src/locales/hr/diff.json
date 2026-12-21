@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Zatvori datoteku",
+    "diffView": "Prikaz diffa",
+    "blameView": "Prikaz blamea",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Prikaz hunkova",
+    "inline": "Prikaz u jednom stupcu",
+    "split": "Podijeljeni diff",
+    "ignoreWhitespace": "Zanemari početne/završne razmake",
+    "wordWrap": "Prelamanje redaka",
+    "previousChange": "Prethodna promjena",
+    "nextChange": "Sljedeća promjena",
+    "loading": "Učitavanje diffa…",
+    "tooLarge": "Datoteka je prevelika za prikaz diffa u sučelju.",
+    "binary": "Binarna datoteka — nema tekstualnog diffa."
+  },
+  "stage": {
+    "stage": "Pripremi",
+    "unstage": "Ukloni iz pripreme",
+    "stageHunk": "Pripremi hunk",
+    "unstageHunk": "Ukloni hunk iz pripreme",
+    "stageLine": "Pripremi ovaj redak",
+    "unstageLine": "Ukloni ovaj redak iz pripreme"
+  },
+  "discard": {
+    "discardHunk": "Odbaci hunk",
+    "discardLine": "Odbaci ovaj redak"
+  },
+  "blame": {
+    "loading": "Učitavanje blamea…",
+    "empty": "Nema dostupnih podataka blamea za ovu datoteku.",
+    "wordWrap": "Prelamanje redaka",
+    "wordWrapAria": "Prelamanje redaka u prikazu blamea"
+  },
+  "history": {
+    "title": "Povijest datoteke",
+    "loading": "Učitavanje povijesti…",
+    "empty": "Za ovu datoteku nisu pronađeni commitovi."
+  },
+  "image": {
+    "loading": "Učitavanje pretpregleda slike…",
+    "failed": "Nije moguće učitati pretpregled slike.",
+    "tooLarge": "Slika je prevelika za pretpregled u sučelju.",
+    "unavailable": "Pretpregled slike nije dostupan za ovu promjenu.",
+    "added": "Dodano",
+    "before": "Prije",
+    "after": "Poslije",
+    "deleted": "Izbrisano",
+    "beforeAlt": "Prije: {path}",
+    "afterAlt": "Poslije: {path}",
+    "noPrevious": "Nema prethodne verzije (datoteka je dodana).",
+    "noCurrent": "Nema trenutne verzije (datoteka je izbrisana).",
+    "zoomIn": "Povećaj",
+    "zoomOut": "Smanji",
+    "resetZoom": "Poništi povećanje",
+    "collapse": "Sažmi",
+    "backToSideBySide": "Natrag na prikaz jedan uz drugi",
+    "expand": "Kliknite za proširenje",
+    "hint": "Pomaknite za povećanje · povucite za pomicanje · dvoklik za prebacivanje · Esc za sažimanje"
+  },
+  "toast": {
+    "commitFilesFailed": "Nije moguće učitati datoteke commita: {detail}",
+    "compareFailed": "Nije moguće usporediti commitove: {detail}",
+    "diffFailed": "Nije moguće učitati diff: {detail}",
+    "blameFailed": "Nije moguće učitati blame: {detail}",
+    "historyFailed": "Nije moguće učitati povijest datoteke: {detail}",
+    "conflictFailed": "Nije moguće učitati sukob: {detail}"
+  }
+}

@@ -36,6 +36,16 @@ Use this file as a curated index. For complete landing-page content in one fetch
 - [Website — Ελληνικά](https://ftuyama.github.io/git-light/el/): Landing page in Greek.
 - [Website — Română](https://ftuyama.github.io/git-light/ro/): Landing page in Romanian.
 - [Website — Magyar](https://ftuyama.github.io/git-light/hu/): Landing page in Hungarian.
+- [Website — Dansk](https://ftuyama.github.io/git-light/da/): Landing page in Danish.
+- [Website — Suomi](https://ftuyama.github.io/git-light/fi/): Landing page in Finnish.
+- [Website — Norsk bokmål](https://ftuyama.github.io/git-light/nb/): Landing page in Norwegian Bokmål.
+- [Website — Български](https://ftuyama.github.io/git-light/bg/): Landing page in Bulgarian.
+- [Website — Català](https://ftuyama.github.io/git-light/ca/): Landing page in Catalan.
+- [Website — Hrvatski](https://ftuyama.github.io/git-light/hr/): Landing page in Croatian.
+- [Website — Српски](https://ftuyama.github.io/git-light/sr/): Landing page in Serbian.
+- [Website — Slovenčina](https://ftuyama.github.io/git-light/sk/): Landing page in Slovak.
+- [Website — বাংলা](https://ftuyama.github.io/git-light/bn/): Landing page in Bengali.
+- [Website — Bahasa Melayu](https://ftuyama.github.io/git-light/ms/): Landing page in Malay.
 - [Download latest release](https://github.com/ftuyama/git-light/releases/latest): macOS `.dmg`, Windows `.exe`, Linux `.AppImage` and `.deb` installers.
 - [All releases](https://github.com/ftuyama/git-light/releases): Version history and release notes on GitHub.
 

@@ -79,8 +79,10 @@ Portuguese (`pt-PT`), Simplified Chinese (`zh-CN`), Traditional Chinese
 Italian (`it`), Korean (`ko`), Russian (`ru`), Turkish (`tr`), Polish (`pl`),
 Dutch (`nl`), Indonesian (`id`), Vietnamese (`vi`), Ukrainian (`uk`), Czech
 (`cs`), Swedish (`sv`), Arabic (`ar`), Hindi (`hi`), Persian (`fa`), Hebrew
-(`he`), Thai (`th`), Greek (`el`), Romanian (`ro`) and Hungarian (`hu`) through
-`vue-i18n` in Composition API mode. The language is a normal preference; when
+(`he`), Thai (`th`), Greek (`el`), Romanian (`ro`), Hungarian (`hu`), Danish
+(`da`), Finnish (`fi`), Norwegian Bokmål (`nb`), Bulgarian (`bg`), Catalan
+(`ca`), Croatian (`hr`), Serbian (`sr`), Slovak (`sk`), Bengali (`bn`) and Malay
+(`ms`) through `vue-i18n` in Composition API mode. The language is a normal preference; when
 unset the app follows the OS locale (`plugin-os`), then the browser locale, then
 English. Bare `pt` and Brazilian variants select `pt-BR`; `pt-PT` and the
 European-standard variants (Angola, Mozambique, Cape Verde, Guinea-Bissau,
@@ -107,13 +109,18 @@ to `APP_LOCALES` in `src/lib/locales.ts`, add its native label to
 add its `date-fns` locale to `DATE_FNS_LOCALES` in `src/lib/format.ts`, and add
 the language names to the `language` keywords in
 `src/features/settings/settingsSearch.ts`. Languages without plural forms (ja,
-ko, zh-CN, zh-TW, th, id, vi, hu for count phrases after numerals) use a single
-form instead of `singular | plural`; Russian and Polish use three forms
-(`one | few | many`), Ukrainian and Czech three, Hebrew three
-(`one | two | other`), Romanian three (`one | few | other`), and Arabic six
+ko, zh-CN, zh-TW, th, id, vi, ms, hu for count phrases after numerals) use a
+single form instead of `singular | plural`. Russian, Polish, Ukrainian and Czech
+use three (`one | few | many`); Croatian and Serbian use three
+(`one | few | other`); Slovak uses four (`one | few | many | other`); Hebrew
+uses three (`one | two | other`); Romanian uses three (`one | few | other`);
+Bengali uses two (`one | other`, with “one” for 0 and 1); Arabic uses six
 (`zero | one | two | few | many | other`). Add a `PLURAL_CATEGORY_ORDER` entry
 in `src/locales/index.ts` when the form count differs from English.
-Right-to-left locales go in `RTL_LOCALES` in `src/lib/locales.ts`.
+Right-to-left locales go in `RTL_LOCALES` in `src/lib/locales.ts`. Norwegian
+ships Bokmål (`nb`) and also matches the bare `no` macrolanguage; `nn` (Nynorsk)
+is not covered. Serbian ships in Cyrillic and matches `sr-*` tags including
+`sr-Latn`.
 
 ## Website
 

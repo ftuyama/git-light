@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "save": "Desa",
+    "delete": "Elimina",
+    "remove": "Treu",
+    "rename": "Reanomena",
+    "copy": "Copia",
+    "copied": "Copiat",
+    "retry": "Reintenta",
+    "refresh": "Actualitza",
+    "open": "Obre",
+    "apply": "Aplica",
+    "discard": "Descarta",
+    "confirm": "Confirma",
+    "create": "Crea",
+    "edit": "Edita",
+    "add": "Afegeix",
+    "select": "Selecciona",
+    "search": "Cerca",
+    "clear": "Esborra",
+    "learnMore": "Més informació",
+    "showMore": "Mostra'n més",
+    "showLess": "Mostra'n menys"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Data",
+    "message": "Missatge",
+    "path": "Ruta",
+    "branch": "Branca",
+    "tag": "Etiqueta",
+    "commit": "Commit",
+    "repository": "Repositori",
+    "remote": "Remot",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Tanca el worktree",
+    "checkedOutInWorktree": "Fet checkout al worktree {path}",
+    "changes": "Canvis",
+    "conflict": "Conflicte",
+    "file": "Fitxer",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "state": {
+    "loading": "Carregant…",
+    "empty": "No hi ha res a mostrar aquí",
+    "error": "Alguna cosa ha anat malament",
+    "unknown": "Desconegut",
+    "upToDate": "Al dia"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} fitxer | {count} fitxers",
+    "changes": "{count} canvi | {count} canvis",
+    "conflicts": "{count} conflicte | {count} conflictes",
+    "branches": "{count} branca | {count} branques"
+  }
+}

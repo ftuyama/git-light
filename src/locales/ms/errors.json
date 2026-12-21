@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operasi menghasilkan konflik merge yang perlu diselesaikan.",
+  "Authentication": "Pengesahan gagal. Semak kunci SSH atau pengurus kelayakan anda.",
+  "RepositoryNotFound": "Repositori tidak dapat ditemui.",
+  "NotARepository": "Folder ini bukan repositori Git.",
+  "BareRepository": "Repositori bare tidak disokong.",
+  "DetachedHead": "HEAD terlepas.",
+  "RemoteRejected": "Remote menolak push.",
+  "NothingToCommit": "Tiada perubahan yang di-stage untuk di-commit.",
+  "Network": "Ralat rangkaian berlaku semasa menghubungi remote.",
+  "DirtyWorktree": "Anda mempunyai perubahan yang belum di-commit yang akan ditimpa.",
+  "Cancelled": "Operasi telah dibatalkan.",
+  "Unknown": "Ralat Git tidak dijangka berlaku."
+}

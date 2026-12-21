@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Skryť ľavý postranný panel",
+    "searchPlaceholder": "Hľadať vetvy",
+    "noMatches": "Žiadna vetva zodpovedá „{query}“",
+    "allHidden": "Všetky panely sú skryté — kliknutím pravým tlačidlom ich zobrazíte"
+  },
+  "row": {
+    "dragHint": "Potiahnutím na inú vetvu vykonáte zlúčenie alebo rebase",
+    "actions": "Akcie vetvy",
+    "pin": "Pripnúť vetvu",
+    "unpin": "Odopnúť vetvu",
+    "hide": "Skryť vetvu z grafu",
+    "show": "Zobraziť vetvu v grafe"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout lokálnej vetvy",
+    "deleteRemote": "Zmazať vzdialenú vetvu",
+    "createHere": "Vytvoriť vetvu tu",
+    "setUpstream": "Nastaviť upstream",
+    "compareWithCurrent": "Porovnať s aktuálnou",
+    "pin": "Pripnúť k obľúbeným",
+    "unpin": "Odopnúť",
+    "deleteInFolder": "Zmazať {count} vetvu v priečinku \"{folder}\" | Zmazať {count} vetvy v priečinku \"{folder}\" | Zmazať {count} vetiev v priečinku \"{folder}\" | Zmazať {count} vetiev v priečinku \"{folder}\"",
+    "noneToDelete": "Žiadne vetvy na zmazanie"
+  },
+  "tags": {
+    "checkout": "Checkout značky",
+    "deleteTag": "Zmazať značku",
+    "create": "Vytvoriť značku"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Zahodiť",
+    "summary": "na {branch} · {count} súbor | na {branch} · {count} súbory | na {branch} · {count} súborov | na {branch} · {count} súborov",
+    "hide": "Skryť z grafu",
+    "show": "Zobraziť v grafe",
+    "hideAll": "Skryť všetky stashe",
+    "showAll": "Zobraziť všetky stashe"
+  },
+  "worktrees": {
+    "reveal": "Zobraziť vo Finderi",
+    "remove": "Odstrániť tento worktree",
+    "removeAndDeleteBranch": "Odstrániť worktree a zmazať vetvu",
+    "add": "Pridať worktree"
+  },
+  "favorites": {
+    "empty": "Pripnite vetvy, aby sa zobrazili tu"
+  },
+  "integrate": {
+    "title": "Integrácia vetiev",
+    "description": "Zvoľte, ako integrovať {source} s {target}.",
+    "mergeTitle": "Zlúčiť do cieľovej vetvy",
+    "mergeDescription": "Zlúčiť {source} do {target}",
+    "mergeStrategy": "Stratégia zlúčenia",
+    "merge": "Zlúčiť zvolenou stratégiou",
+    "rebaseTitle": "Rebase na cieľovú vetvu",
+    "rebaseDescription": "Rebase {source} na {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Predvolené",
+      "description": "Fast-forward, ak je to možné, inak vytvoriť merge commit"
+    },
+    "ffOnly": {
+      "label": "Iba fast-forward",
+      "description": "Odmietnuť zlúčenie, ak nie je možný fast-forward"
+    },
+    "noFf": {
+      "label": "Bez fast-forward",
+      "description": "Vždy vytvoriť merge commit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Zlúčiť všetky commity zo zdrojovej vetvy do jedného commitu"
+    }
+  }
+}

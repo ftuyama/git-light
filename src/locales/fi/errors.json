@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Toiminto aiheutti merge-konflikteja, jotka on ratkaistava.",
+  "Authentication": "Todennus epäonnistui. Tarkista SSH-avaimet tai tunnustenhallinta.",
+  "RepositoryNotFound": "Repoa ei löytynyt.",
+  "NotARepository": "Tämä kansio ei ole Git-repo.",
+  "BareRepository": "Bare-repoja ei tueta.",
+  "DetachedHead": "HEAD on irrallinen.",
+  "RemoteRejected": "Remote hylkäsi pushin.",
+  "NothingToCommit": "Stageattuja muutoksia ei ole commitoitavaksi.",
+  "Network": "Verkkovirhe remoteen yhdistettäessä.",
+  "DirtyWorktree": "Sinulla on commitoimattomia muutoksia, jotka ylikirjoitettaisiin.",
+  "Cancelled": "Toiminto peruutettiin.",
+  "Unknown": "Odottamaton Git-virhe."
+}

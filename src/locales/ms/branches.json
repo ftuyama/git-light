@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Sembunyikan bar sisi kiri",
+    "searchPlaceholder": "Cari cabang",
+    "noMatches": "Tiada cabang sepadan dengan “{query}”",
+    "allHidden": "Semua panel disembunyikan — klik kanan untuk menunjukkan panel"
+  },
+  "row": {
+    "dragHint": "Seret ke cabang lain untuk merge atau rebase",
+    "actions": "Tindakan cabang",
+    "pin": "Sematkan cabang",
+    "unpin": "Lepas sematan cabang",
+    "hide": "Sembunyikan cabang dari graf",
+    "show": "Tunjukkan cabang dalam graf"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout Cabang Tempatan",
+    "deleteRemote": "Padam Cabang Remote",
+    "createHere": "Cipta Cabang di Sini",
+    "setUpstream": "Tetapkan Upstream",
+    "compareWithCurrent": "Bandingkan dengan Semasa",
+    "pin": "Sematkan ke Kegemaran",
+    "unpin": "Lepas Sematan",
+    "deleteInFolder": "Padam {count} cabang dalam folder \"{folder}\"",
+    "noneToDelete": "Tiada cabang untuk dipadam"
+  },
+  "tags": {
+    "checkout": "Checkout Tag",
+    "deleteTag": "Padam Tag",
+    "create": "Cipta tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "pada {branch} · {count} fail",
+    "hide": "Sembunyikan dari graf",
+    "show": "Tunjukkan dalam graf",
+    "hideAll": "Sembunyikan semua stash",
+    "showAll": "Tunjukkan semua stash"
+  },
+  "worktrees": {
+    "reveal": "Papar dalam Finder",
+    "remove": "Buang worktree ini",
+    "removeAndDeleteBranch": "Buang worktree dan padam cabang",
+    "add": "Tambah worktree"
+  },
+  "favorites": {
+    "empty": "Sematkan cabang untuk melihatnya di sini"
+  },
+  "integrate": {
+    "title": "Sepadukan cabang",
+    "description": "Pilih cara menyepadukan {source} dengan {target}.",
+    "mergeTitle": "Merge ke sasaran",
+    "mergeDescription": "Merge {source} ke {target}",
+    "mergeStrategy": "Strategi merge",
+    "merge": "Merge dengan strategi dipilih",
+    "rebaseTitle": "Rebase ke sasaran",
+    "rebaseDescription": "Rebase {source} ke {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Lalai",
+      "description": "Fast-forward jika boleh, jika tidak cipta commit merge"
+    },
+    "ffOnly": {
+      "label": "Hanya fast-forward",
+      "description": "Tolak merge melainkan fast-forward boleh dilakukan"
+    },
+    "noFf": {
+      "label": "Tiada fast-forward",
+      "description": "Sentiasa cipta commit merge"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash semua commit dari cabang sumber menjadi satu commit"
+    }
+  }
+}

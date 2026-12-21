@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Rebase interactiu",
+    "ariaLabel": "Rebase interactiu",
+    "onto": "Fes rebase sobre",
+    "basePlaceholder": "HEAD~5, main o SHA del commit",
+    "load": "Carrega",
+    "commitsAfter": "{count} commit després de {sha} | {count} commits després de {sha}",
+    "warning": "Això reescriu l'historial de commits. Reordena els commits arrossegant-los, tria una acció per a cada fila i després inicia el rebase.",
+    "loading": "Carregant commits…",
+    "empty": "Introdueix una referència base i carrega commits per construir el pla de rebase.",
+    "start": "Inicia el rebase",
+    "cherryPickTitle": "Cherry-pick de commits",
+    "cherryPickCount": "{count} commits seleccionats",
+    "cherryPickWarning": "Això reescriu la branca actual aplicant els commits seleccionats en ordre. Poden aparèixer conflictes.",
+    "startCherryPick": "Fes cherry-pick"
+  },
+  "actions": {
+    "pick": "Agafa",
+    "reword": "Reescriu",
+    "edit": "Edita",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Descarta"
+  },
+  "row": {
+    "dragToReorder": "Arrossega per reordenar",
+    "messagePlaceholder": "Missatge nou del commit"
+  },
+  "toast": {
+    "baseRequired": "Introdueix una referència base (p. ex. HEAD~5 o una branca)",
+    "rootCommit": "No es pot fer squash d'un interval que comença al commit arrel."
+  }
+}

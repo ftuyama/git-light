@@ -41,7 +41,7 @@
       "Fetch, pull, push e sincronizzazione",
       "Terminale integrato nella radice del repository (⌘J)",
       "Modalità interfaccia Base e Avanzata",
-      "Interfaccia in 28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra"
+      "Interfaccia in 38 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Quali lingue sono supportate?",
-        "a": "28 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 28 lingue."
+        "a": "38 lingue, tra cui l'arabo, il persiano e l'ebraico, scritti da destra a sinistra. L'interfaccia segue la lingua del sistema e può essere cambiata nelle Impostazioni. Questo sito è disponibile nelle stesse 38 lingue."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 lingue, incluso RTL",
+        "label": "38 lingue, incluso RTL",
         "gitkraken": "parziale",
         "githubDesktop": "parziale",
         "sourcetree": "parziale"

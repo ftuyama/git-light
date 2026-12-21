@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Клон / етикет",
+    "graph": "Граф",
+    "sha": "SHA",
+    "when": "Кога"
+  },
+  "showColumns": "Покажи колони",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Кога",
+    "timeIndicators": "Времеви маркери",
+    "mergeIndicators": "Маркери за сливане"
+  },
+  "empty": {
+    "title": "Още няма комити",
+    "body": "Направете първия си комит, за да видите историята тук."
+  },
+  "loadingMore": "Зареждане на още комити…",
+  "commitRow": {
+    "hiddenRefs": "+{count} още",
+    "mergeCommit": "Merge комит"
+  },
+  "branchInput": {
+    "placeholder": "Въведете име на клон"
+  },
+  "commitMenu": {
+    "checkout": "Превключи на комита",
+    "createBranch": "Създай клон тук",
+    "mergeBranchIntoCurrent": "Слей {branch} в {current}",
+    "rebaseCurrentOntoBranch": "Направи rebase на {current} върху {branch}",
+    "deleteBranch": "Изтрий {branch}",
+    "cherryPick": "Cherry Pick",
+    "revert": "Върни комита",
+    "mergeIntoCurrent": "Слей в текущия",
+    "merge": "Слей",
+    "squashMerge": "Squash сливане",
+    "rebaseFromHere": "Rebase оттук",
+    "interactiveRebase": "Интерактивен rebase оттук",
+    "resetToHere": "Нулирай текущия клон дотук",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Копирай SHA",
+    "openOnGithub": "Отвори в GitHub",
+    "hideAuthor": "Скрий комитите от {name}",
+    "cherryPickCount": "Cherry Pick {count} комита…",
+    "squashCount": "Squash {count} комита…",
+    "rebaseSelection": "Rebase на избраните комити…",
+    "clearSelection": "Изчисти избора",
+    "compareSelection": "Сравни избраните комити",
+    "copyTagName": "Копирай името на етикета"
+  },
+  "branchMenu": {
+    "checkout": "Превключи",
+    "checkoutLocal": "Превключи на локален клон",
+    "createBranch": "Създай клон тук",
+    "createWorktree": "Създай worktree от клон",
+    "mergeIntoCurrent": "Слей в текущия",
+    "rebaseCurrentOntoThis": "Rebase на текущия върху този",
+    "interactiveRebaseOntoThis": "Интерактивен rebase върху този…",
+    "interactiveRebaseCurrentOntoBranch": "Интерактивен rebase на {current} върху {branch}…",
+    "cherryPickTip": "Cherry-pick на последния комит",
+    "copyBranchName": "Копирай името на клона",
+    "copyTipSha": "Копирай SHA на последния комит",
+    "copyCommitLink": "Копирай връзка към комита в GitHub",
+    "copyBranchLink": "Копирай връзка към клона в GitHub",
+    "copy": "Копирай",
+    "compareWithCurrent": "Сравни с текущия",
+    "setUpstream": "Задай upstream…",
+    "rename": "Преименувай…",
+    "pin": "Добави в любими",
+    "unpin": "Премахни от любими",
+    "createTag": "Създай етикет тук…",
+    "deleteRemote": "Изтрий отдалечения клон",
+    "delete": "Изтрий клона",
+    "rebaseSelectionOnto": "Rebase на {count} комита върху този клон",
+    "solo": "Solo",
+    "stopSolo": "Спри solo"
+  },
+  "stashMenu": {
+    "apply": "Приложи stash",
+    "pop": "Pop stash",
+    "delete": "Изтрий stash",
+    "editMessage": "Редактирай съобщението на stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP върху {branch}",
+    "wip": "WIP",
+    "unknownBase": "неизвестна база",
+    "hint": "база {sha} · извън изгледа",
+    "hintWithSubject": "база {sha} · {subject} · извън изгледа",
+    "title": "Stash, създаден върху {base}. Този комит не е в заредения прозорец (заредете още комити) или е бил презаписан от amend/rebase — в такъв случай приложете stash ръчно върху наследника.",
+    "titleWithSubject": "Stash, създаден върху {base}, „{subject}“. Този комит не е в заредения прозорец (заредете още комити) или е бил презаписан от amend/rebase — в такъв случай приложете stash ръчно върху наследника.",
+    "boxTitleNoBase": "Stash (неизвестна база)",
+    "boxTitle": "Stash върху {sha}",
+    "boxTitleOutsideView": "Stash върху {sha} — извън заредения изглед",
+    "boxTitleOutsideViewWithSubject": "Stash върху {sha} „{subject}“ — извън заредения изглед"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Съобщение на комита",
+    "worktreeOn": "върху {branch}",
+    "status": {
+      "modified": "Променен",
+      "added": "Добавен",
+      "deleted": "Изтрит",
+      "renamed": "Преименуван",
+      "copied": "Копиран",
+      "conflicted": "С конфликт",
+      "ignored": "Игнориран"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA е копиран в клипборда",
+    "openingOnGithub": "Отваряне на комита в GitHub",
+    "noGithubRemote": "Няма конфигуриран GitHub remote за този репозиторий",
+    "clipboardUnavailable": "Клипбордът не е наличен",
+    "copyFailed": "Неуспешно копиране в клипборда",
+    "copied": "Копирано {target}",
+    "selectionNotLoaded": "Някои избрани комити не са заредени.",
+    "linearRangeRequired": "Изберете непрекъснат линеен диапазон в текущия клон.",
+    "rebaseFromHead": "Диапазонът трябва да включва върха на текущия клон.",
+    "rootCommitRange": "Диапазон, започващ от кореновия комит, не може да бъде пребазиран (rebase)."
+  },
+  "copyTarget": {
+    "branchName": "име на клон",
+    "commitSha": "SHA на комит",
+    "link": "връзка",
+    "tagName": "име на етикет"
+  },
+  "timeMarkers": {
+    "hour1": "преди 1 час",
+    "hours2": "преди 2 часа",
+    "hours6": "преди 6 часа",
+    "day1": "преди ден",
+    "days2": "преди 2 дни",
+    "week1": "преди седмица",
+    "weeks2": "преди 2 седмици",
+    "month1": "преди месец",
+    "months2": "преди 2 месеца",
+    "months3": "преди 3 месеца",
+    "months6": "преди 6 месеца",
+    "year1": "преди година",
+    "years2": "преди 2 години",
+    "years5": "преди 5 години"
+  },
+  "conflictBanner": {
+    "merge": "{count} конфликт във файл беше открит при опит за сливане в {target} | {count} конфликта във файл бяха открити при опит за сливане в {target}",
+    "rebase": "{count} конфликт във файл беше открит при rebase | {count} конфликта във файл бяха открити при rebase",
+    "cherryPick": "{count} конфликт във файл беше открит при опит за cherry-pick върху {target} | {count} конфликта във файл бяха открити при опит за cherry-pick върху {target}",
+    "revert": "{count} конфликт във файл беше открит при опит за връщане на промени върху {target} | {count} конфликта във файл бяха открити при опит за връщане на промени върху {target}",
+    "pending": "{count} неразрешен конфликт в {target} | {count} неразрешени конфликта в {target}"
+  },
+  "viewMenu": {
+    "title": "Опции за изгледа",
+    "heading": "Изглед на комитите",
+    "onlyMyWork": "Само моята работа",
+    "hiddenAuthors": "Скрий комитите от автори",
+    "noAuthors": "Няма автори в изгледа",
+    "clearHiddenAuthors": "Покажи всички автори",
+    "resetFilters": "Нулирай филтрите на изгледа",
+    "showHiddenBranches": "Покажи скритите клони ({count})",
+    "stopSoloing": "Спри solo ({count})",
+    "showHiddenRefs": "Покажи скрити етикети/отдалечени ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Никой комит не отговаря на филтрите на изгледа",
+    "body": "Филтрите ви скриват всички заредени комити. Нулирайте ги, за да видите историята отново.",
+    "reset": "Нулирай филтрите на изгледа"
+  },
+  "detachedHead": {
+    "title": "Отделен HEAD",
+    "message": "Комитите, направени тук, не принадлежат на нито един клон.",
+    "createBranch": "Създай клон тук"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Върху кой клон да се направи rebase на избраните комити?"
+  },
+  "rebaseFromHere": "Rebase на текущия клон върху този комит"
+}

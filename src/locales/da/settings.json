@@ -1,0 +1,315 @@
+{
+  "button": "Indstillinger",
+  "dialog": {
+    "title": "Præferencer",
+    "close": "Luk præferencer"
+  },
+  "categories": {
+    "general": "Generelt",
+    "appearance": "Udseende",
+    "editor": "Editor",
+    "interface": "Grænseflade",
+    "language": "Sprog",
+    "views": "Visninger",
+    "commitGraph": "Commit-graf",
+    "sidebar": "Sidepanel",
+    "repository": "Repository",
+    "changes": "Ændringer",
+    "commits": "Commits",
+    "sync": "Synkronisering",
+    "application": "Program",
+    "privacy": "Privatliv",
+    "shortcuts": "Genveje",
+    "credits": "Credits"
+  },
+  "appearance": {
+    "theme": "Farvetema",
+    "themeDescription": "Vælg en farvepalet til programmets grænseflade.",
+    "typography": "Typografi",
+    "codeColors": "Kodefarver",
+    "codeColorsDescription": "Vælg de syntaksfarver, der bruges til kode i diff og blame."
+  },
+  "syntaxThemes": {
+    "app": "Følg app-temaet",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Grænsefladetilstand",
+    "description": "Basis skjuler avancerede handlinger som stash, rebase og terminal. Avanceret viser alt.",
+    "basic": "Basis",
+    "basicDescription": "Kun de vigtigste Git-handlinger. Skjuler stash, rebase, cherry-pick, tags og mere.",
+    "advanced": "Avanceret",
+    "advancedDescription": "Fuld værktøjslinje, sidepanelssektioner og commit-handlinger."
+  },
+  "fontSize": {
+    "title": "Skriftstørrelse",
+    "description": "Øg eller reducer tekst og grænsefladeelementer i hele appen."
+  },
+  "language": {
+    "title": "Sprog",
+    "description": "Sprog for appens grænseflade.",
+    "system": "System",
+    "systemDescription": "Følg dit operativsystems sprog. I øjeblikket {language}."
+  },
+  "avatars": {
+    "title": "Avatarer",
+    "authorAvatars": "Forfatteravatarer",
+    "authorAvatarsDescription": "Indlæs GitHub- og Gravatar-billeder til commit-forfattere. Slå fra for kun at vise initialer og sende ingen avatar-anmodninger.",
+    "clearCache": "Ryd avatarcache",
+    "clearCacheDescription": "Glem cachelagrede GitHub-logins og mislykkede opslag, og find derefter avatarer igen.",
+    "clear": "Ryd",
+    "cleared": "Ryddet"
+  },
+  "privacy": {
+    "description": "Styr fjernbilleder og de data, der cachelagres for commit-forfattere."
+  },
+  "toolbar": {
+    "title": "Værktøjslinje",
+    "compact": "Kompakt værktøjslinje",
+    "compactDescription": "Brug en kortere værktøjslinje med mindre knapper og strammere afstand."
+  },
+  "layout": {
+    "panels": "Paneler",
+    "showLeftSidebar": "Vis venstre sidepanel",
+    "showLeftSidebarDescription": "Vis branch-sidepanelet til venstre.",
+    "showRightPanel": "Vis højre panel",
+    "showRightPanelDescription": "Vis arbejdstræet og diff-panelet til højre.",
+    "reset": "Nulstil",
+    "resetDescription": "Gendan standardpanelstørrelser og udvid begge sidepaneler.",
+    "resetAction": "Nulstil panellayout"
+  },
+  "statusBar": {
+    "title": "Statuslinje",
+    "description": "Vælg, hvilke elementer der vises i statuslinjen nederst.",
+    "version": "App-version",
+    "versionDescription": "Vis app-versionen yderst til venstre.",
+    "zoom": "Zoom-kontrol",
+    "zoomDescription": "Vis vælgeren for grænsefladens zoom.",
+    "commits": "Antal commits",
+    "commitsDescription": "Vis, hvor mange commits der er indlæst i grafen.",
+    "output": "Output-knap",
+    "outputDescription": "Vis knappen, der åbner Git-outputpanelet.",
+    "stagedChanged": "Stagede og ændrede filer",
+    "stagedChangedDescription": "Vis antallet af stagede og ændrede filer."
+  },
+  "changes": {
+    "description": "Styr, hvordan ændrede filer vises i arbejdstræet og commit-paneler.",
+    "fileList": "Filliste",
+    "treeView": "Trævisning",
+    "treeViewDescription": "Gruppér ændrede filer i et sammenklappeligt mappehierarki.",
+    "mergeConflicts": "Merge-konflikter",
+    "mergeTool": "Eksternt merge-værktøj",
+    "mergeToolDescription": "Navn på Git-mergetool, der skal bruges til konflikter (f.eks. opendiff, meld, vscode). Lad være tom for at bruge git config merge.tool.",
+    "mergeToolPlaceholder": "Brug git config merge.tool"
+  },
+  "commits": {
+    "description": "Standardindstillinger for nye commits.",
+    "options": "Commit-indstillinger",
+    "signOff": "Signér commit med sign-off",
+    "signOffDescription": "Tilføj en Signed-off-by-linje til commit-meddelelser (--signoff).",
+    "sign": "Signér commit (GPG/SSH)",
+    "signDescription": "Signér med GPG/SSH-nøgle (-S). Kræver user.signingkey i git config."
+  },
+  "commitGraph": {
+    "description": "Styr, hvilke commits der vises i grafen, og hvilke kolonner der vises.",
+    "history": "Historik",
+    "showAllBranches": "Vis alle branches",
+    "showAllBranchesDescription": "Vis commits fra alle branches, ikke kun den udtjekkede branch.",
+    "recentCommits": "Nyeste commits, der skal indlæses",
+    "recentCommitsSummary": "Maksimalt antal commits, der hentes til grafen.",
+    "recentCommitsDescription": "Maksimalt antal commits, der hentes til grafen. Minimum {min}; {recommended} anbefales.",
+    "columns": "Kolonner",
+    "columnsDescription": "Vælg, hvilke valgfrie kolonner der vises i graf-rækkerne.",
+    "indicators": "Indikatorer",
+    "timeIndicators": "Tidsindikatorer",
+    "timeIndicatorsDescription": "Vis skillelinjer som “for en uge siden” mellem commits i grafen.",
+    "mergeIndicators": "Merge-indikatorer",
+    "mergeIndicatorsDescription": "Markér merge-commits med et merge-ikon i commit-meddelelseskolonnen.",
+    "columnWidths": "Kolonnebredder",
+    "resetWidths": "Nulstil bredder",
+    "columnWidthsDescription": "Præcise pixelbredder, eller træk i kolonnekanterne i graf-headeren.",
+    "filters": "Filtre",
+    "onlyMyWork": "Kun mit arbejde",
+    "onlyMyWorkDescription": "Vis alle dine commits plus main/qa first-parent-historikken for kontekst. Andres sidebranches forbliver skjulte. Matcher e-mailen i git user.email.",
+    "hiddenAuthors": "Skjulte forfattere",
+    "hiddenAuthorsDescription": "Commits fra disse forfattere skjules i grafen. Skjul flere via højreklik-menuen på et commit.",
+    "noLoadedAuthors": "Ingen forfattere indlæst endnu. Åbn et repository for at se dem.",
+    "clearHiddenAuthors": "Vis alle forfattere"
+  },
+  "columnDescriptions": {
+    "author": "Vis commit-forfatterens avatar og navn i hver række.",
+    "sha": "Vis den forkortede commit-hash i hver række.",
+    "when": "Vis, hvor længe siden hvert commit blev lavet."
+  },
+  "sidebar": {
+    "description": "Vælg, hvordan hver sektion i branch-sidepanelet vises: udvidet, sammenklappet til sin overskrift eller helt skjult.",
+    "sections": "Sektioner"
+  },
+  "sectionDescriptions": {
+    "favorites": "Fastgjorte branches øverst i sidepanelet.",
+    "localBranches": "Liste over lokale branches og branch-grupper.",
+    "remoteBranches": "Remote-tracking branches grupperet efter remote.",
+    "tags": "Annoterede og lette tags i repositoryet.",
+    "stashes": "Gemte stashes med meddelelse og branch-kontekst.",
+    "worktrees": "Tilknyttede worktrees og deres udtjekningsstier."
+  },
+  "sync": {
+    "description": "Hold remote-tracking branches opdaterede uden at forlade appen.",
+    "backgroundFetch": "Baggrunds-fetch",
+    "autoFetchInterval": "Interval for automatisk fetch",
+    "autoFetchIntervalDescription": "Fetcher stille fra alle remotes efter en tidsplan. Ingen banner, ingen toast — grafen opdateres bare."
+  },
+  "intervals": {
+    "disabled": "Deaktiveret",
+    "everyMinute": "Hvert minut",
+    "every5Minutes": "Hvert 5. minut",
+    "every10Minutes": "Hvert 10. minut",
+    "every30Minutes": "Hvert 30. minut",
+    "everyHour": "Hver time",
+    "every2Hours": "Hver 2. time"
+  },
+  "credits": {
+    "version": "Version {version}",
+    "description": "Gratis open source-Git-klient til skrivebordet (Tauri 2, Vue 3, TypeScript, Rust) — grafførst-alternativ til GitKraken med commit-graf, branches, staging og rigtige lokale Git-handlinger.",
+    "builtBy": "Bygget af",
+    "license": "{license}-licens",
+    "website": "Websted",
+    "sourceCode": "Kildekode",
+    "sponsor": "Sponsorér på Ko-fi",
+    "links": "Links",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light er gjort muligt af disse projekter og deres bidragydere."
+  },
+  "columns": {
+    "author": "Forfatter",
+    "sha": "SHA",
+    "when": "Hvornår"
+  },
+  "columnWidths": {
+    "refs": "Branch / tag",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Forfatter",
+    "sha": "SHA",
+    "when": "Hvornår",
+    "ariaLabel": "Bredde for kolonnen {name}",
+    "hidden": "{range} · skjult"
+  },
+  "sections": {
+    "favorites": "Favoritter",
+    "localBranches": "Lokale",
+    "remoteBranches": "Remote",
+    "tags": "Tags",
+    "stashes": "Stashes",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Udvidet",
+    "collapsed": "Sammenklappet",
+    "hidden": "Skjult"
+  },
+  "themes": {
+    "default": {
+      "label": "Standard",
+      "description": "Mørk palet med blå accenter."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klassisk Dracula-tema med lilla og lyserøde accenter."
+    },
+    "light": {
+      "label": "Lys",
+      "description": "Ren lys palet inspireret af GitHub og VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Mørk, varm trækulspalet inspireret af claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Mørkeblå Tokyo Night-palet med livlige blå og lilla accenter."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Kølig arktisk blågrå palet med frostaccenter."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Varm retro-palet med modig gul og jordnære toner."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Dæmpet midnatspalet med bløde rosen- og irisaccenter."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Den velkendte Atom One Dark-palet med blå accent."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Lavkontrast, varm lys palet fra Solarized."
+    },
+    "custom": {
+      "label": "Tilpasset",
+      "description": "Vælg dine egne basisfarver, så udledes resten automatisk."
+    },
+    "system": {
+      "label": "System",
+      "description": "Matcher dit operativsystems udseende."
+    }
+  },
+  "customTheme": {
+    "title": "Tilpassede farver",
+    "description": "Vælg basisfarverne. Kanter, hover-tilstande, dæmpet tekst og syntaksfremhævning udledes fra dem.",
+    "reset": "Nulstil farver",
+    "app": "Baggrund",
+    "panel": "Flade",
+    "fg": "Tekst",
+    "accent": "Accent",
+    "success": "Succes",
+    "warning": "Advarsel",
+    "danger": "Fare"
+  },
+  "shortcuts": {
+    "disable": "Deaktivér genvejen {name}",
+    "reset": "Nulstil genvejen {name}",
+    "conflictsWith": "Konflikter med: {names}",
+    "description": "Klik på en genvej for at optage en ny. Esc annullerer. Konflikter fremhæves.",
+    "restoreDefaults": "Gendan standarder",
+    "disableTooltip": "Deaktivér (ryd genvej)",
+    "resetTooltip": "Nulstil til standard",
+    "recordHint": "Klik for at optage en ny genvej",
+    "recordingHint": "Tryk på taster til genvejen, Esc for at annullere",
+    "recording": "Tryk på taster…"
+  },
+  "search": {
+    "title": "Søg i indstillinger",
+    "open": "Søg i indstillinger",
+    "openTooltip": "Søg i indstillinger (/)",
+    "placeholder": "Søg i indstillinger…",
+    "resultOne": "{count} resultat",
+    "resultMany": "{count} resultater",
+    "empty": "Ingen indstillinger matcher “{query}”.",
+    "columnAuthor": "Kolonnen Forfatter",
+    "columnSha": "Kolonnen SHA",
+    "columnWhen": "Kolonnen Hvornår",
+    "credits": "Credits og version",
+    "creditsDescription": "App-version, forfatterlinks og tredjeparts-credits.",
+    "shortcutDescription": "Genvej · {category}"
+  },
+  "editor": {
+    "font": "Skrifttype",
+    "defaultFont": "Standard",
+    "monospaceOnly": "Vis kun monospaced skrifttyper",
+    "fontSize": "Skriftstørrelse",
+    "tabSize": "Tabulatorstørrelse",
+    "display": "Visning",
+    "syntaxHighlighting": "Syntaksfremhævning",
+    "lineNumbers": "Vis linjenumre",
+    "wordWrap": "Tekstombrydning"
+  }
+}

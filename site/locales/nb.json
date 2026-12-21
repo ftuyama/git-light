@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Git Light-appikon"
+  },
+  "nav": {
+    "screenshots": "Skjermbilder",
+    "compare": "Sammenlign",
+    "download": "Last ned",
+    "faq": "Ofte stilte spørsmål",
+    "github": "GitHub",
+    "language": "Språk"
+  },
+  "hint": {
+    "message": "Denne siden er også tilgjengelig på {language}.",
+    "view": "Vis på {language}",
+    "close": "Lukk språkforslaget"
+  },
+  "seo": {
+    "title": "Git Light – gratis Git-skrivebordsklient med åpen kildekode og commit-graf",
+    "description": "Git Light er en gratis Git-skrivebordsklient med åpen kildekode for macOS, Windows og Linux, med commit-graf, grensidepanel, arbeidstre, interaktiv rebase og ekte lokale Git-operasjoner. Et lettvektsalternativ til GitKraken og Sourcetree.",
+    "keywords": "Git-klient, Git-GUI for skrivebordet, commit-graf, Git-historikkviser, Tauri Git-app, Git-klient med åpen kildekode, Git-klient for macOS, GitKraken-alternativ, Sourcetree-alternativ, interaktiv rebase, grenbehandler",
+    "ogTitle": "Git Light – gratis Git-skrivebordsklient med åpen kildekode",
+    "ogDescription": "En lettere måte å se Git-historikken din. Commit-graf, grensidepanel, arbeidstre og ekte lokale Git-operasjoner – bygget med Tauri 2, Vue 3, TypeScript og Rust.",
+    "twitterDescription": "Commit-graf, grensidepanel, arbeidstre og ekte lokale Git-operasjoner. Åpen kildekode og gratis.",
+    "imageAlt": "Git Light som viser AwesomeShop-repositoriet med repositoriefaner, commit-graf, grensidepanel og arbeidstre",
+    "pageDescription": "Gratis Git-skrivebordsklient for macOS, Windows og Linux med commit-graf, grensidepanel, arbeidstre og ekte lokale Git-operasjoner.",
+    "softwareDescription": "Git-skrivebordsklient med commit-graf, grensidepanel, arbeidstre, interaktiv rebase og ekte lokale Git-operasjoner via Git-CLI-en på systemet.",
+    "featureList": [
+      "Commit-graf med virtualiserte SVG-baner",
+      "Klon fra URL, initialiser nye repoer og finn mapper",
+      "Faner for flere repositorier med alias, gjenåpning av lukkede faner og tastaturnavigasjon",
+      "Profiler med uavhengige innstillinger og repositoriefaner",
+      "Grensidepanel med grupperte mapper, massesletting og dra-og-slipp for merge/rebase",
+      "Arbeidstre med staging per hunk",
+      "Tekstdiff pluss bildeforhåndsvisninger med zoom og lightbox",
+      "Git-utdatalogg med kjørte kommandoer",
+      "Tilpassbare hurtigtaster",
+      "Automatisk fetch med valgbart intervall",
+      "Blame-overlegg med filhistorikk",
+      "Interaktiv rebase",
+      "Fetch, pull, push og synkronisering",
+      "Innebygd terminal i repoot (⌘J)",
+      "Enkelt og avansert grensesnittmodus",
+      "38 språk, inkludert arabisk, persisk og hebraisk grensesnitt med høyre-til-venstre"
+    ],
+    "faq": [
+      {
+        "q": "Er Git Light virkelig gratis?",
+        "a": "Ja. MIT-lisens, ingen betalt nivå, ingen prøveperiode, ingen annonser og ingen funksjonslåser. Alle funksjonene som er oppført på denne siden, er tilgjengelige i den gratis versjonen."
+      },
+      {
+        "q": "Trenger jeg en GitHub-, GitLab- eller Bitbucket-konto?",
+        "a": "Nei. Det finnes ingen pålogging, ingen lisensnøkkel og ingen telemetri. Git Light fungerer med ethvert repositorium på disken og med enhver remote som ditt eget Git allerede er konfigurert for, over HTTPS eller SSH."
+      },
+      {
+        "q": "Fungerer det offline?",
+        "a": "Ja. Bla gjennom historikk, commit-grafen, staging, differ, commits, grener, sammenslåinger, rebaser og stasher – alt er lokale operasjoner. Bare fetch, pull, push og kloning trenger nettverkstilgang."
+      },
+      {
+        "q": "Kommer det med sin egen Git-installasjon?",
+        "a": "Nei – det kjører systemets <code>git</code>-binær, så din eksisterende konfigurasjon, dine aliaser, din legitimasjonsbehandler, dine SSH-nøkler, dine hooks og oppførselen til <code>.gitignore</code> gjelder uendret."
+      },
+      {
+        "q": "Kan jeg bruke mine eksisterende repositorier?",
+        "a": "Ja. Åpne hvilken som helst mappe som inneholder en <code>.git</code>-katalog (eller klon/initialiser en ny). Git Light legger ikke til noen proprietær indeks og skriver ingen ekstra filer i repositoriet ditt."
+      },
+      {
+        "q": "Fungerer det på Apple Silicon- og Intel-Macer?",
+        "a": "Apple Silicon (arm64) støttes fullt ut. Intel-Macer støttes ikke av gjeldende bygg – utgivelsespipelinen produserer bare en <code>aarch64</code> <code>.dmg</code>. Bygg for Windows x64 og Linux x86_64 er også tilgjengelige."
+      },
+      {
+        "q": "macOS sier at appen er skadet eller flytter den til papirkurven.",
+        "a": "Det er Gatekeeper som reagerer på en ad-hoc-signatur, ikke en ødelagt nedlasting – se <a href=\"#install\">merknaden om macOS-installasjon</a>."
+      },
+      {
+        "q": "Hvilke språk støttes?",
+        "a": "38 språk, inkludert arabisk, persisk og hebraisk med høyre-til-venstre. Grensesnittet følger operativsystemets språk og kan byttes i Innstillinger. Dette nettstedet er tilgjengelig på de samme språkene."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Åpen kildekode · Tauri-skrivebordsapp",
+    "title": "Git Light – en lettere måte å <span>se Git-historikken din</span>",
+    "subtitle": "Gratis Git-skrivebordsklient med åpen kildekode for macOS, Windows og Linux. Bla gjennom commit-historikken i en rask graf, administrer grener, stage endringer og kjør ekte Git-kommandoer mot lokale repositorier – ingen konto nødvendig.",
+    "download": "Last ned",
+    "viewGithub": "Vis på GitHub",
+    "getStarted": "Kom i gang",
+    "screenshotTitle": "Git Light – AwesomeShop",
+    "screenshotAlt": "Git Light som viser AwesomeShop-repositoriet med repositoriefaner, en commit-graf med baner for grener, stash og endrede worktrees, grensidepanel, arbeidstre og et trepanels oppsett som kan endres størrelse"
+  },
+  "screenshots": {
+    "eyebrow": "Skjermbilder",
+    "title": "Hver flate, i et overblikk",
+    "subtitle": "Diffviser, konfliktarbeidsområde, blame, søk, kommandopalett og utseende – samme bilder som i README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Diffviser",
+      "body": "Enhetlige eller delte differ med syntaksutheving, blame og stage/forkast per hunk.",
+      "alt": "Diffviser med syntaksutheving og staging per hunk"
+    },
+    "search": {
+      "title": "Søk",
+      "body": "Søk i commits, filer og grener fra ett overlegg.",
+      "alt": "Søkeoverlegg som viser samsvarende filer"
+    },
+    "palette": {
+      "title": "Kommandopalett",
+      "body": "Kjør fetch, pull, push, stash, merge, rebase og mer fra ⌘K.",
+      "alt": "Kommandopalett som viser Git-kommandoer"
+    },
+    "settings": {
+      "title": "Utseende og temaer",
+      "body": "Innebygde lyse og mørke paletter, pluss en tilpasset palett med dine egne farger.",
+      "alt": "Utseendeinnstillinger med et rutenett av fargepaletter"
+    },
+    "lightbox": {
+      "open": "Utvid skjermbilde",
+      "close": "Lukk skjermbilde",
+      "label": "Forhåndsvisning av skjermbilde"
+    },
+    "conflict": {
+      "title": "Konfliktarbeidsområde",
+      "body": "Gjeldende og innkommende endringer side ved side, redigerbare utdata og løsning per linje.",
+      "alt": "Arbeidsområde for treveis sammenslåingskonflikt med gjeldende og innkommende paneler og redigerbare utdata"
+    },
+    "blame": {
+      "title": "Blame-visning",
+      "body": "Forfatterskap linje for linje med commit-meldinger, datoer og filhistorikk.",
+      "alt": "Blame-visning med forfatterblokker, commit-datoer og filhistorikk i sidepanelet"
+    }
+  },
+  "compare": {
+    "eyebrow": "Hvorfor Git Light?",
+    "title": "Samme arbeidsflyt, uten bagasjen",
+    "subtitle": "Git-kjernefunksjoner på samme nivå – gratis, åpen kildekode og lettvekts.",
+    "note": "* GitHub Desktop har åpen kildekode, men er GitHub-sentrert. ** Ingen offisielt Linux-bygg.",
+    "rows": [
+      {
+        "label": "Gratis + åpen kildekode (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ gratis, ❌ lukket"
+      },
+      {
+        "label": "Ingen telemetri",
+        "gitkraken": "❌",
+        "githubDesktop": "delvis",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Ingen konto nødvendig",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Commit-graf + grener + staging",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "delvis",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Hunk-staging + konflikteditor",
+        "gitkraken": "✅",
+        "githubDesktop": "delvis",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interaktiv rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Angre / gjør om + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "delvis",
+        "sourcetree": "delvis"
+      },
+      {
+        "label": "Bildediffer + blame + filhistorikk",
+        "gitkraken": "✅",
+        "githubDesktop": "delvis",
+        "sourcetree": "delvis"
+      },
+      {
+        "label": "Faner for flere repoer",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Kommandopalett + egne hurtigtaster",
+        "gitkraken": "delvis",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Fokusfiltre: Bare mitt arbeid, skjul forfattere, Solo",
+        "gitkraken": "delvis",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profiler med uavhengige innstillinger og åpne repoer",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 språk, inkludert RTL",
+        "gitkraken": "delvis",
+        "githubDesktop": "delvis",
+        "sourcetree": "delvis"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Lettvekts, offline-først",
+        "gitkraken": "❌ tungt",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ tungt"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Under panseret",
+    "title": "Bygget med moderne verktøy",
+    "subtitle": "Tauri 2 som skrivebordsskall, Vue 3 som renderer og et typet Git-kommandolag."
+  },
+  "install": {
+    "eyebrow": "Hent appen",
+    "title": "Last ned Git Light",
+    "subtitle": "Gratis skrivebordsapp for macOS, Windows og Linux – åpen kildekode, ingen konto nødvendig.",
+    "copy": "Kopier",
+    "copied": "Kopiert!",
+    "copyAria": "Kopier installasjonskommando",
+    "note": "Enkel installasjon med én kommando – ingen Gatekeeper-meldinger.",
+    "guideTitle": "Installasjonsveiledning",
+    "mac": {
+      "label": "Last ned for macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Anbefalt:</strong> kjør énlinjekommandoen ovenfor i Terminal – installerer i Programmer uten Gatekeeper-meldinger. Kjør den på nytt for å oppdatere.",
+      "step2": "Eller last ned <strong>.dmg</strong> ovenfor (Apple Silicon), åpne den og dra <strong>Git Light</strong> inn i <strong>Programmer</strong>.",
+      "step3": "Start appen – bruk deretter <strong>Git Light → Se etter oppdateringer…</strong> når som helst for å holde deg oppdatert."
+    },
+    "windows": {
+      "label": "Last ned for Windows",
+      "sub": ".exe-installasjon",
+      "step1": "Last ned <strong>.exe-installasjonsprogrammet</strong> ovenfor.",
+      "step2": "Kjør det og følg veiviseren for oppsett.",
+      "step3": "Start fra Start-menyen – bruk deretter <strong>Git Light → Se etter oppdateringer…</strong> når som helst for å holde deg oppdatert."
+    },
+    "linux": {
+      "label": "Last ned for Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Last ned <strong>.AppImage</strong> eller <strong>.deb</strong> ovenfor.",
+      "step2": "AppImage: gjør den kjørbar med <code>chmod +x *.AppImage</code> og kjør den. Deb: installer med <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Start appen – bruk deretter <strong>Git Light → Se etter oppdateringer…</strong> når som helst for å holde deg oppdatert."
+    },
+    "gatekeeper": {
+      "summary": "macOS sier «flytt til papirkurven» eller nekter å åpne?",
+      "p1": "Nettlesere fester et karanteneflagg til nedlastede filer, som macOS blokkerer for apper uten Apple Developer ID. Det er ingenting galt med nedlastingen din:",
+      "p2": "<strong>Enkleste løsning:</strong> kjør énlinjekommandoen for installasjon i stedet – nedlastingene hopper helt over karanteneflagget. Hvis du allerede har installert fra <code>.dmg</code>, kjør én gang i Terminal:"
+    },
+    "allReleases": {
+      "title": "Alle utgivelser",
+      "body": "Tidligere versjoner, kontrollsummer og plattformspesifikke installasjonsprogrammer (.dmg, .exe, .msi, .AppImage, .deb, .rpm) finnes på <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases-siden</strong></a>."
+    },
+    "source": {
+      "title": "Bygg fra kildekode",
+      "comment": "Klon og kjør"
+    }
+  },
+  "faq": {
+    "eyebrow": "Ofte stilte spørsmål",
+    "title": "Ofte stilte spørsmål",
+    "subtitle": "Hurtige svar om Git Light."
+  },
+  "footer": {
+    "license": "MIT-lisens",
+    "builtBy": "Laget av",
+    "sponsor": "Støtt på Ko-fi"
+  }
+}

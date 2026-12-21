@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Muuttuneet tiedostot",
+    "files": "Tiedostot",
+    "changes": "Muutokset ({count})",
+    "staged": "Stagatut ({count})",
+    "conflicts": "Konfliktit ({count})"
+  },
+  "actions": {
+    "discardAll": "Hylkää kaikki muutokset",
+    "stageAll": "Stagea kaikki",
+    "unstageAll": "Poista kaikki stagesta",
+    "stageSelected": "Stagea valitut ({count})",
+    "unstageSelected": "Poista valitut stagesta ({count})",
+    "discardSelected": "Hylkää valitut ({count})",
+    "stage": "Stagea",
+    "unstage": "Poista stagesta",
+    "discard": "Hylkää",
+    "clearSelection": "Tyhjennä valinta",
+    "selectedCount": "{count} valittu",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Ladataan tiedostoja…",
+    "noFilesInCommit": "Tässä commitissa ei muuttunut tiedostoja",
+    "noChangesBetweenCommits": "Näiden committien välillä ei ole tiedostomuutoksia",
+    "noUnstaged": "Ei stageaamattomia muutoksia",
+    "nothingStaged": "Stagea tiedostoja committaaksesi ne"
+  },
+  "changes": {
+    "summary": "{count} tiedosto muuttui branchissa {branch} | {count} tiedostoa muuttui branchissa {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP on {branch}",
+    "wip": "WIP",
+    "close": "Sulje stash-tiedostot",
+    "nothingToStash": "Ei stashattavaa."
+  },
+  "commit": {
+    "summary": "Committaa muutokset {count} tiedostoon | Committaa muutokset {count} tiedostoon",
+    "summaryAmend": "Amendaa muutokset {count} tiedostoon | Amendaa muutokset {count} tiedostoon",
+    "summaryRequired": "Kirjoita commit-viesti",
+    "summaryPlaceholder": "Commit-viesti",
+    "summaryPlaceholderAmend": "Commit-viesti (tyhjä säilyttää edellisen viestin)",
+    "summaryLimit": "Enintään {count} merkkiä",
+    "descriptionPlaceholder": "Kuvaus",
+    "noCommitsToAmend": "Ei amendattavia committeja",
+    "amend": "Amendaa edellinen commit",
+    "commitAndPush": "Commit & push",
+    "amendAndPush": "Amend & push",
+    "commitAndForcePush": "Commit & force push (with lease)",
+    "amendAndForcePush": "Amend & force push (with lease)",
+    "commitOptions": "Commit-valinnat",
+    "shaCopied": "SHA kopioitu leikepöydälle",
+    "mergeCommit": "Merge-commit",
+    "parents": "Vanhemmat:"
+  },
+  "compare": {
+    "title": "Verrataan committeja",
+    "filesChanged": "{count} tiedosto muuttui | {count} tiedostoa muuttui",
+    "hint": "Vertaa Shift+napsauttamalla toista committia",
+    "exit": "Poistu vertailutilasta"
+  },
+  "multiSelect": {
+    "count": "{count} committia valittu",
+    "title": "Näytetään {count} commitin diff"
+  },
+  "fileHistory": {
+    "title": "Tiedostohistoria"
+  },
+  "fileMenu": {
+    "viewHistory": "Tiedostohistoria",
+    "revealInFinder": "Näytä Finderissa",
+    "copyPath": "Kopioi tiedostopolku",
+    "pathCopied": "Polku kopioitu leikepöydälle",
+    "viewDiff": "Näytä diff",
+    "restoreVersion": "Palauta tiedosto tästä versiosta",
+    "useOurs": "Ota nykyinen ({branch})",
+    "useTheirs": "Ota tuleva ({branch})",
+    "markResolved": "Merkitse ratkaistuksi",
+    "markConflicted": "Merkitse konfliktiksi",
+    "resolveConflict": "Ratkaise konflikti",
+    "stage": "Stagea muutokset",
+    "unstage": "Poista muutokset stagesta",
+    "discard": "Hylkää muutokset",
+    "ignore": "Ohita",
+    "ignoreFile": "Ohita '{name}'",
+    "ignoreFolder": "Kaikki tiedostot kansiossa '{folder}/'",
+    "ignoreExtension": "Kaikki tiedostot, joiden pääte on '{extension}'",
+    "stashFile": "Stashaa tiedosto",
+    "fileBlame": "Tiedoston blame",
+    "openFile": "Avaa tiedosto",
+    "createPatch": "Luo patch tiedostomuutoksista",
+    "deleteFile": "Poista tiedosto",
+    "stageFile": "Stagea tiedosto",
+    "unstageFile": "Poista tiedosto stagesta",
+    "applyStashedFile": "Käytä stashattu tiedosto",
+    "ignoreAndStopTracking": "Ohita ja lopeta seuranta",
+    "openInMergeTool": "Avaa ulkoisessa merge-työkalussa",
+    "openInDiffTool": "Avaa ulkoisessa diff-työkalussa",
+    "openInExternalEditor": "Avaa ulkoisessa editorissa",
+    "openInDefaultProgram": "Avaa tiedosto oletusohjelmalla",
+    "editFile": "Muokkaa tiedostoa"
+  },
+  "view": {
+    "aria": "Tiedostolistanäkymä",
+    "path": "Polku",
+    "tree": "Puu"
+  },
+  "status": {
+    "modified": "Muokattu",
+    "added": "Lisätty",
+    "deleted": "Poistettu",
+    "renamed": "Nimetty uudelleen",
+    "conflicted": "Konfliktissa",
+    "copied": "Kopioitu",
+    "ignored": "Ohitettu"
+  }
+}

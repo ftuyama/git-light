@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Ændrede filer",
+    "files": "Filer",
+    "changes": "Ændringer ({count})",
+    "staged": "Stagede ({count})",
+    "conflicts": "Konflikter ({count})"
+  },
+  "actions": {
+    "discardAll": "Kassér alle ændringer",
+    "stageAll": "Stage alle",
+    "unstageAll": "Unstage alle",
+    "stageSelected": "Stage valgte ({count})",
+    "unstageSelected": "Unstage valgte ({count})",
+    "discardSelected": "Kassér valgte ({count})",
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "discard": "Kassér",
+    "clearSelection": "Ryd markering",
+    "selectedCount": "{count} valgt",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Indlæser filer…",
+    "noFilesInCommit": "Ingen filer ændret i dette commit",
+    "noChangesBetweenCommits": "Ingen filændringer mellem disse commits",
+    "noUnstaged": "Ingen ikke-stagede ændringer",
+    "nothingStaged": "Stage filer for at committe dem"
+  },
+  "changes": {
+    "summary": "{count} fil ændret på {branch} | {count} filer ændret på {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "close": "Luk stash-filer",
+    "nothingToStash": "Der er intet at stashe."
+  },
+  "commit": {
+    "summary": "Commit ændringer i {count} fil | Commit ændringer i {count} filer",
+    "summaryAmend": "Amend ændringer i {count} fil | Amend ændringer i {count} filer",
+    "summaryRequired": "Skriv en meddelelse for at committe",
+    "summaryPlaceholder": "Commit-overskrift",
+    "summaryPlaceholderAmend": "Commit-overskrift (tom beholder forrige meddelelse)",
+    "summaryLimit": "Op til {count} tegn",
+    "descriptionPlaceholder": "Beskrivelse",
+    "noCommitsToAmend": "Ingen commits at amende endnu",
+    "amend": "Amend forrige commit",
+    "commitAndPush": "Commit og push",
+    "amendAndPush": "Amend og push",
+    "commitAndForcePush": "Commit og force push (med lease)",
+    "amendAndForcePush": "Amend og force push (med lease)",
+    "commitOptions": "Commit-indstillinger",
+    "shaCopied": "Kopierede SHA til udklipsholderen",
+    "mergeCommit": "Merge-commit",
+    "parents": "Forældre:"
+  },
+  "compare": {
+    "title": "Sammenligner commits",
+    "filesChanged": "{count} fil ændret | {count} filer ændret",
+    "hint": "Skift-klik på et andet commit for at sammenligne",
+    "exit": "Afslut sammenligningstilstand"
+  },
+  "multiSelect": {
+    "count": "{count} commits valgt",
+    "title": "Viser diff for {count} commits"
+  },
+  "fileHistory": {
+    "title": "Filhistorik"
+  },
+  "fileMenu": {
+    "viewHistory": "Filhistorik",
+    "revealInFinder": "Vis i Finder",
+    "copyPath": "Kopier filsti",
+    "pathCopied": "Kopierede sti til udklipsholderen",
+    "viewDiff": "Vis diff",
+    "restoreVersion": "Gendan fil fra denne version",
+    "useOurs": "Tag aktuel ({branch})",
+    "useTheirs": "Tag indkommende ({branch})",
+    "markResolved": "Markér som løst",
+    "markConflicted": "Markér som konflikt",
+    "resolveConflict": "Løs konflikt",
+    "stage": "Stage ændringer",
+    "unstage": "Unstage ændringer",
+    "discard": "Kassér ændringer",
+    "ignore": "Ignorer",
+    "ignoreFile": "Ignorer '{name}'",
+    "ignoreFolder": "Alle filer i '{folder}/'",
+    "ignoreExtension": "Alle filer med filtypen '{extension}'",
+    "stashFile": "Stash fil",
+    "fileBlame": "Fil-blame",
+    "openFile": "Åbn fil",
+    "createPatch": "Opret patch fra filændringer",
+    "deleteFile": "Slet fil",
+    "stageFile": "Stage fil",
+    "unstageFile": "Unstage fil",
+    "applyStashedFile": "Anvend stashet fil",
+    "ignoreAndStopTracking": "Ignorer og stop sporing",
+    "openInMergeTool": "Åbn i eksternt merge-værktøj",
+    "openInDiffTool": "Åbn i eksternt diff-værktøj",
+    "openInExternalEditor": "Åbn i ekstern editor",
+    "openInDefaultProgram": "Åbn fil i standardprogram",
+    "editFile": "Rediger fil"
+  },
+  "view": {
+    "aria": "Fillistevisning",
+    "path": "Sti",
+    "tree": "Træ"
+  },
+  "status": {
+    "modified": "Ændret",
+    "added": "Tilføjet",
+    "deleted": "Slettet",
+    "renamed": "Omdøbt",
+    "conflicted": "Konflikt",
+    "copied": "Kopieret",
+    "ignored": "Ignoreret"
+  }
+}

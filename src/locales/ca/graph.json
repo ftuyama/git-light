@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Branca / etiqueta",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Quan"
+  },
+  "showColumns": "Mostra columnes",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Quan",
+    "timeIndicators": "Indicadors de temps",
+    "mergeIndicators": "Indicadors de fusió"
+  },
+  "empty": {
+    "title": "Encara no hi ha commits",
+    "body": "Fes el teu primer commit per veure l'historial aquí."
+  },
+  "loadingMore": "Carregant més commits…",
+  "commitRow": {
+    "hiddenRefs": "+{count} més",
+    "mergeCommit": "Commit de fusió"
+  },
+  "branchInput": {
+    "placeholder": "Introdueix el nom de la branca"
+  },
+  "commitMenu": {
+    "checkout": "Fes checkout del commit",
+    "createBranch": "Crea una branca aquí",
+    "mergeBranchIntoCurrent": "Fusiona {branch} a {current}",
+    "rebaseCurrentOntoBranch": "Fes rebase de {current} sobre {branch}",
+    "deleteBranch": "Elimina {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Reverteix el commit",
+    "mergeIntoCurrent": "Fusiona a l'actual",
+    "merge": "Fusió",
+    "squashMerge": "Fusió amb squash",
+    "rebaseFromHere": "Fes rebase des d'aquí",
+    "interactiveRebase": "Rebase interactiu des d'aquí",
+    "resetToHere": "Fes reset de la branca actual fins aquí",
+    "resetSoft": "Tou",
+    "resetMixed": "Mixt",
+    "resetHard": "Dur",
+    "copySha": "Copia el SHA",
+    "openOnGithub": "Obre a GitHub",
+    "hideAuthor": "Amaga els commits de {name}",
+    "cherryPickCount": "Fes cherry-pick de {count} commits…",
+    "squashCount": "Fes squash de {count} commits…",
+    "rebaseSelection": "Fes rebase dels commits seleccionats…",
+    "clearSelection": "Esborra la selecció",
+    "compareSelection": "Compara els commits seleccionats",
+    "copyTagName": "Copia el nom de l'etiqueta"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Fes checkout de la branca local",
+    "createBranch": "Crea una branca aquí",
+    "createWorktree": "Crea un worktree a partir de la branca",
+    "mergeIntoCurrent": "Fusiona a l'actual",
+    "rebaseCurrentOntoThis": "Fes rebase de l'actual sobre aquesta",
+    "interactiveRebaseOntoThis": "Rebase interactiu sobre aquesta…",
+    "interactiveRebaseCurrentOntoBranch": "Rebase interactiu de {current} sobre {branch}…",
+    "cherryPickTip": "Fes cherry-pick del commit de punta",
+    "copyBranchName": "Copia el nom de la branca",
+    "copyTipSha": "Copia el SHA del commit de punta",
+    "copyCommitLink": "Copia l'enllaç al commit a GitHub",
+    "copyBranchLink": "Copia l'enllaç a la branca a GitHub",
+    "copy": "Copia",
+    "compareWithCurrent": "Compara amb l'actual",
+    "setUpstream": "Defineix l'upstream…",
+    "rename": "Reanomena…",
+    "pin": "Fixa als preferits",
+    "unpin": "Treu dels preferits",
+    "createTag": "Crea una etiqueta aquí…",
+    "deleteRemote": "Elimina la branca remota",
+    "delete": "Elimina la branca",
+    "rebaseSelectionOnto": "Fes rebase de {count} commits sobre aquesta branca",
+    "solo": "Solo",
+    "stopSolo": "Atura el mode solo"
+  },
+  "stashMenu": {
+    "apply": "Aplica l'stash",
+    "pop": "Pop de l'stash",
+    "delete": "Elimina l'stash",
+    "editMessage": "Edita el missatge de l'stash"
+  },
+  "stashRow": {
+    "wipOn": "WIP a {branch}",
+    "wip": "WIP",
+    "unknownBase": "base desconeguda",
+    "hint": "base {sha} · fora de la vista",
+    "hintWithSubject": "base {sha} · {subject} · fora de la vista",
+    "title": "Stash creat sobre {base}. Aquest commit no és a la finestra carregada (carrega més commits) o es va reescriure amb amend/rebase — en aquest cas, aplica l'stash manualment al commit successor.",
+    "titleWithSubject": "Stash creat sobre {base}, «{subject}». Aquest commit no és a la finestra carregada (carrega més commits) o es va reescriure amb amend/rebase — en aquest cas, aplica l'stash manualment al commit successor.",
+    "boxTitleNoBase": "Stash (base desconeguda)",
+    "boxTitle": "Stash sobre {sha}",
+    "boxTitleOutsideView": "Stash sobre {sha} — fora de la vista carregada",
+    "boxTitleOutsideViewWithSubject": "Stash sobre {sha} «{subject}» — fora de la vista carregada"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Missatge del commit",
+    "worktreeOn": "a {branch}",
+    "status": {
+      "modified": "Modificat",
+      "added": "Afegit",
+      "deleted": "Eliminat",
+      "renamed": "Reanomenat",
+      "copied": "Copiat",
+      "conflicted": "En conflicte",
+      "ignored": "Ignorat"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA copiat al porta-retalls",
+    "openingOnGithub": "Obrint el commit a GitHub",
+    "noGithubRemote": "No hi ha cap remot de GitHub configurat per a aquest repositori",
+    "clipboardUnavailable": "El porta-retalls no està disponible",
+    "copyFailed": "No s'ha pogut copiar al porta-retalls",
+    "copied": "S'ha copiat {target}",
+    "selectionNotLoaded": "Alguns dels commits seleccionats no estan carregats.",
+    "linearRangeRequired": "Selecciona un interval contigu i lineal a la branca actual.",
+    "rebaseFromHead": "L'interval seleccionat ha d'incloure la punta de la branca actual.",
+    "rootCommitRange": "No es pot fer rebase d'un interval que comença al commit arrel."
+  },
+  "copyTarget": {
+    "branchName": "nom de la branca",
+    "commitSha": "SHA del commit",
+    "link": "enllaç",
+    "tagName": "nom de l'etiqueta"
+  },
+  "timeMarkers": {
+    "hour1": "fa 1 hora",
+    "hours2": "fa 2 hores",
+    "hours6": "fa 6 hores",
+    "day1": "fa un dia",
+    "days2": "fa 2 dies",
+    "week1": "fa una setmana",
+    "weeks2": "fa 2 setmanes",
+    "month1": "fa un mes",
+    "months2": "fa 2 mesos",
+    "months3": "fa 3 mesos",
+    "months6": "fa 6 mesos",
+    "year1": "fa un any",
+    "years2": "fa 2 anys",
+    "years5": "fa 5 anys"
+  },
+  "conflictBanner": {
+    "merge": "{count} conflicte de fitxer trobat en intentar fusionar a {target} | {count} conflictes de fitxer trobats en intentar fusionar a {target}",
+    "rebase": "{count} conflicte de fitxer trobat durant el rebase | {count} conflictes de fitxer trobats durant el rebase",
+    "cherryPick": "{count} conflicte de fitxer trobat en intentar fer cherry-pick sobre {target} | {count} conflictes de fitxer trobats en intentar fer cherry-pick sobre {target}",
+    "revert": "{count} conflicte de fitxer trobat en intentar revertir canvis a {target} | {count} conflictes de fitxer trobats en intentar revertir canvis a {target}",
+    "pending": "{count} conflicte sense resoldre a {target} | {count} conflictes sense resoldre a {target}"
+  },
+  "viewMenu": {
+    "title": "Opcions de vista",
+    "heading": "Vista de commits",
+    "onlyMyWork": "Només la meva feina",
+    "hiddenAuthors": "Amaga els commits d'autors",
+    "noAuthors": "Cap autor a la vista",
+    "clearHiddenAuthors": "Mostra tots els autors",
+    "resetFilters": "Restableix els filtres de vista",
+    "showHiddenBranches": "Mostra les branques amagades ({count})",
+    "stopSoloing": "Atura el mode solo ({count})",
+    "showHiddenRefs": "Mostra {count} etiquetes/remots amagats"
+  },
+  "emptyFiltered": {
+    "title": "Cap commit coincideix amb els filtres de vista",
+    "body": "Els teus filtres amaguen tots els commits carregats. Restableix-los per tornar a veure l'historial.",
+    "reset": "Restableix els filtres de vista"
+  },
+  "detachedHead": {
+    "title": "HEAD separat",
+    "message": "Els commits fets aquí no estan lligats a cap branca.",
+    "createBranch": "Crea una branca aquí"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Sobre quina branca vols fer rebase dels commits seleccionats?"
+  },
+  "rebaseFromHere": "Fes rebase de la branca actual sobre aquest commit"
+}

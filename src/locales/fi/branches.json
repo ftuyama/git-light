@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Piilota vasen sivupalkki",
+    "searchPlaceholder": "Hae brancheja",
+    "noMatches": "Yksikään branch ei vastaa hakua “{query}”",
+    "allHidden": "Kaikki paneelit piilotettu — näytä paneelit hiiren oikealla painikkeella"
+  },
+  "row": {
+    "dragHint": "Vedä toisen branchin päälle mergataksesi tai rebasataksesi",
+    "actions": "Branchin toiminnot",
+    "pin": "Kiinnitä branch",
+    "unpin": "Poista branchin kiinnitys",
+    "hide": "Piilota branch graafista",
+    "show": "Näytä branch graafissa"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout paikallinen branch",
+    "deleteRemote": "Poista remote-branch",
+    "createHere": "Luo branch tähän",
+    "setUpstream": "Aseta upstream",
+    "compareWithCurrent": "Vertaa nykyiseen",
+    "pin": "Kiinnitä suosikkeihin",
+    "unpin": "Poista kiinnitys",
+    "deleteInFolder": "Poista {count} branch kansiossa \"{folder}\" | Poista {count} branchia kansiossa \"{folder}\"",
+    "noneToDelete": "Poistettavia brancheja ei ole"
+  },
+  "tags": {
+    "checkout": "Checkout tag",
+    "deleteTag": "Poista tag",
+    "create": "Luo tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Poista",
+    "summary": "branchissa {branch} · {count} tiedosto | branchissa {branch} · {count} tiedostoa",
+    "hide": "Piilota graafista",
+    "show": "Näytä graafissa",
+    "hideAll": "Piilota kaikki stashit",
+    "showAll": "Näytä kaikki stashit"
+  },
+  "worktrees": {
+    "reveal": "Näytä Finderissa",
+    "remove": "Poista tämä worktree",
+    "removeAndDeleteBranch": "Poista worktree ja poista branch",
+    "add": "Lisää worktree"
+  },
+  "favorites": {
+    "empty": "Kiinnitä brancheja nähdäksesi ne täällä"
+  },
+  "integrate": {
+    "title": "Yhdistä brancheja",
+    "description": "Valitse, miten {source} yhdistetään kohteeseen {target}.",
+    "mergeTitle": "Merge kohteeseen",
+    "mergeDescription": "Merge {source} kohteeseen {target}",
+    "mergeStrategy": "Merge-strategia",
+    "merge": "Merge valitulla strategialla",
+    "rebaseTitle": "Rebase kohteen päälle",
+    "rebaseDescription": "Rebase {source} kohteen {target} päälle"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Oletus",
+      "description": "Fast-forward kun mahdollista, muuten luo merge-commit"
+    },
+    "ffOnly": {
+      "label": "Vain fast-forward",
+      "description": "Kiellä merge, ellei fast-forward ole mahdollinen"
+    },
+    "noFf": {
+      "label": "Ei fast-forwardia",
+      "description": "Luo aina merge-commit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squashaa kaikki lähdebranchin commitit yhdeksi commitiksi"
+    }
+  }
+}

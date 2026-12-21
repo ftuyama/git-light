@@ -1,0 +1,315 @@
+{
+  "button": "Tetapan",
+  "dialog": {
+    "title": "Keutamaan",
+    "close": "Tutup keutamaan"
+  },
+  "categories": {
+    "general": "Umum",
+    "appearance": "Penampilan",
+    "editor": "Editor",
+    "interface": "Antara muka",
+    "language": "Bahasa",
+    "views": "Paparan",
+    "commitGraph": "Graf Commit",
+    "sidebar": "Bar sisi",
+    "repository": "Repositori",
+    "changes": "Perubahan",
+    "commits": "Commit",
+    "sync": "Segerak",
+    "application": "Aplikasi",
+    "privacy": "Privasi",
+    "shortcuts": "Pintasan",
+    "credits": "Kredit"
+  },
+  "appearance": {
+    "theme": "Tema warna",
+    "themeDescription": "Pilih palet warna untuk antara muka aplikasi.",
+    "typography": "Tipografi",
+    "codeColors": "Warna kod",
+    "codeColorsDescription": "Pilih warna sintaks yang digunakan untuk kod dalam diff dan blame."
+  },
+  "syntaxThemes": {
+    "app": "Ikut tema aplikasi",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Mod antara muka",
+    "description": "Basic menyembunyikan tindakan lanjutan seperti stash, rebase dan terminal. Advanced memaparkan semuanya.",
+    "basic": "Basic",
+    "basicDescription": "Tindakan Git penting sahaja. Menyembunyikan stash, rebase, cherry-pick, tag dan banyak lagi.",
+    "advanced": "Advanced",
+    "advancedDescription": "Bar alat penuh, bahagian bar sisi dan tindakan commit."
+  },
+  "fontSize": {
+    "title": "Saiz fon",
+    "description": "Tambah atau kurangkan saiz teks dan elemen antara muka di seluruh aplikasi."
+  },
+  "language": {
+    "title": "Bahasa",
+    "description": "Bahasa antara muka aplikasi.",
+    "system": "Sistem",
+    "systemDescription": "Ikut bahasa sistem pengendalian anda. Semasa {language}."
+  },
+  "avatars": {
+    "title": "Avatar",
+    "authorAvatars": "Avatar pengarang",
+    "authorAvatarsDescription": "Muatkan imej GitHub dan Gravatar untuk pengarang commit. Matikan untuk memaparkan inisial sahaja dan tidak menghantar permintaan avatar.",
+    "clearCache": "Kosongkan cache avatar",
+    "clearCacheDescription": "Lupakan log masuk GitHub yang dicache dan carian yang gagal, kemudian selesaikan avatar sekali lagi.",
+    "clear": "Kosongkan",
+    "cleared": "Dikosongkan"
+  },
+  "privacy": {
+    "description": "Kawal imej remote dan data yang dicache untuk pengarang commit."
+  },
+  "toolbar": {
+    "title": "Bar alat",
+    "compact": "Bar alat padat",
+    "compactDescription": "Gunakan bar alat lebih pendek dengan butang lebih kecil dan jarak lebih rapat."
+  },
+  "layout": {
+    "panels": "Panel",
+    "showLeftSidebar": "Tunjukkan bar sisi kiri",
+    "showLeftSidebarDescription": "Paparkan bar sisi cabang di sebelah kiri.",
+    "showRightPanel": "Tunjukkan panel kanan",
+    "showRightPanelDescription": "Paparkan working tree dan panel diff di sebelah kanan.",
+    "reset": "Set semula",
+    "resetDescription": "Pulihkan saiz panel lalai dan kembangkan kedua-dua panel sisi.",
+    "resetAction": "Set semula susun atur panel"
+  },
+  "statusBar": {
+    "title": "Bar status",
+    "description": "Pilih item yang muncul dalam bar status bawah.",
+    "version": "Versi aplikasi",
+    "versionDescription": "Tunjukkan versi aplikasi di tepi kiri.",
+    "zoom": "Kawalan zum",
+    "zoomDescription": "Tunjukkan pemilih zum antara muka.",
+    "commits": "Bilangan commit",
+    "commitsDescription": "Tunjukkan berapa banyak commit yang dimuatkan dalam graf.",
+    "output": "Togol output",
+    "outputDescription": "Tunjukkan butang yang membuka panel output Git.",
+    "stagedChanged": "Fail di-stage dan berubah",
+    "stagedChangedDescription": "Tunjukkan bilangan fail di-stage dan berubah."
+  },
+  "changes": {
+    "description": "Kawal cara fail yang berubah disenaraikan dalam working tree dan panel commit.",
+    "fileList": "Senarai fail",
+    "treeView": "Paparan pokok",
+    "treeViewDescription": "Kumpulkan fail yang berubah dalam hierarki folder yang boleh diciutkan.",
+    "mergeConflicts": "Konflik merge",
+    "mergeTool": "Alat merge luaran",
+    "mergeToolDescription": "Nama git mergetool untuk digunakan bagi konflik (cth. opendiff, meld, vscode). Biarkan kosong untuk menggunakan git config merge.tool.",
+    "mergeToolPlaceholder": "Guna git config merge.tool"
+  },
+  "commits": {
+    "description": "Pilihan lalai yang digunakan pada commit baharu.",
+    "options": "Pilihan commit",
+    "signOff": "Sign off commit",
+    "signOffDescription": "Tambah trailer Signed-off-by pada mesej commit (--signoff).",
+    "sign": "Tandatangan commit (GPG/SSH)",
+    "signDescription": "Tandatangan dengan kunci GPG/SSH (-S). Memerlukan user.signingkey dalam konfigurasi git."
+  },
+  "commitGraph": {
+    "description": "Kawal commit mana yang muncul dalam graf dan lajur mana yang ditunjukkan.",
+    "history": "Sejarah",
+    "showAllBranches": "Tunjukkan semua cabang",
+    "showAllBranchesDescription": "Paparkan commit daripada setiap cabang, bukan hanya cabang yang di-checkout.",
+    "recentCommits": "Commit terkini untuk dimuatkan",
+    "recentCommitsSummary": "Bilangan maksimum commit yang diambil untuk graf.",
+    "recentCommitsDescription": "Bilangan maksimum commit yang diambil untuk graf. Minimum {min}; {recommended} disyorkan.",
+    "columns": "Lajur",
+    "columnsDescription": "Pilih lajur pilihan yang ditunjukkan dalam baris graf.",
+    "indicators": "Penunjuk",
+    "timeIndicators": "Penunjuk masa",
+    "timeIndicatorsDescription": "Tunjukkan pemisah seperti “seminggu lalu” antara commit dalam graf.",
+    "mergeIndicators": "Penunjuk merge",
+    "mergeIndicatorsDescription": "Tandai commit merge dengan ikon merge dalam lajur mesej commit.",
+    "columnWidths": "Lebar lajur",
+    "resetWidths": "Set semula lebar",
+    "columnWidthsDescription": "Lebar piksel tepat, atau seret tepi lajur dalam pengepala graf.",
+    "filters": "Penapis",
+    "onlyMyWork": "Hanya kerja saya",
+    "onlyMyWorkDescription": "Tunjukkan semua commit anda serta sejarah first-parent main/qa untuk konteks. Cabang sampingan orang lain kekal tersembunyi. Sepadan dengan e-mel dalam git user.email.",
+    "hiddenAuthors": "Pengarang tersembunyi",
+    "hiddenAuthorsDescription": "Commit daripada pengarang ini disembunyikan daripada graf. Sembunyikan lebih banyak daripada menu klik kanan commit.",
+    "noLoadedAuthors": "Belum ada pengarang dimuatkan. Buka repositori untuk melihatnya.",
+    "clearHiddenAuthors": "Tunjukkan semua pengarang"
+  },
+  "columnDescriptions": {
+    "author": "Tunjukkan avatar dan nama pengarang commit dalam setiap baris.",
+    "sha": "Tunjukkan hash commit singkatan dalam setiap baris.",
+    "when": "Tunjukkan berapa lama sejak setiap commit dibuat."
+  },
+  "sidebar": {
+    "description": "Pilih cara setiap bahagian bar sisi cabang ditunjukkan: dikembangkan, diciutkan ke pengepalanya atau disembunyikan sepenuhnya.",
+    "sections": "Bahagian"
+  },
+  "sectionDescriptions": {
+    "favorites": "Cabang yang disematkan ditunjukkan di bahagian atas bar sisi.",
+    "localBranches": "Senarai cabang tempatan dan kumpulan cabang.",
+    "remoteBranches": "Cabang penjejak remote dikumpulkan mengikut remote.",
+    "tags": "Tag beranotasi dan ringan dalam repositori.",
+    "stashes": "Stash tersimpan dengan mesej dan konteks cabang.",
+    "worktrees": "Worktree terpaut dan laluan checkoutnya."
+  },
+  "sync": {
+    "description": "Kekalkan cabang penjejak remote supaya segar tanpa meninggalkan aplikasi.",
+    "backgroundFetch": "Fetch latar belakang",
+    "autoFetchInterval": "Selang auto-fetch",
+    "autoFetchIntervalDescription": "Fetch semua remote secara senyap mengikut jadual. Tiada sepanduk, tiada toast — graf terus dikemas kini."
+  },
+  "intervals": {
+    "disabled": "Dimatikan",
+    "everyMinute": "Setiap minit",
+    "every5Minutes": "Setiap 5 minit",
+    "every10Minutes": "Setiap 10 minit",
+    "every30Minutes": "Setiap 30 minit",
+    "everyHour": "Setiap jam",
+    "every2Hours": "Setiap 2 jam"
+  },
+  "credits": {
+    "version": "Versi {version}",
+    "description": "Klien Git desktop percuma dan sumber terbuka (Tauri 2, Vue 3, TypeScript, Rust) — alternatif berorientasikan graf kepada GitKraken dengan graf commit, cabang, staging dan operasi Git setempat sebenar.",
+    "builtBy": "Dibina oleh",
+    "license": "Lesen {license}",
+    "website": "Laman web",
+    "sourceCode": "Kod sumber",
+    "sponsor": "Taja di Ko-fi",
+    "links": "Pautan",
+    "openSource": "Sumber terbuka",
+    "openSourceDescription": "Git Light dapat diwujudkan berkat projek-projek ini dan penyumbangnya."
+  },
+  "columns": {
+    "author": "Pengarang",
+    "sha": "SHA",
+    "when": "Bila"
+  },
+  "columnWidths": {
+    "refs": "Cabang / tag",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Pengarang",
+    "sha": "SHA",
+    "when": "Bila",
+    "ariaLabel": "Lebar lajur {name}",
+    "hidden": "{range} · tersembunyi"
+  },
+  "sections": {
+    "favorites": "Kegemaran",
+    "localBranches": "Tempatan",
+    "remoteBranches": "Remote",
+    "tags": "Tag",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Dikembangkan",
+    "collapsed": "Diciutkan",
+    "hidden": "Tersembunyi"
+  },
+  "themes": {
+    "default": {
+      "label": "Lalai",
+      "description": "Palet gelap dengan aksen biru."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Tema Dracula klasik dengan aksen ungu dan merah jambu."
+    },
+    "light": {
+      "label": "Cerah",
+      "description": "Palet cerah bersih yang diilhamkan oleh GitHub dan VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Palet arang hangat gelap yang diilhamkan oleh claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Palet Tokyo Night biru gelap dengan aksen biru dan ungu cerah."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Palet biru-kelabu artik sejuk dengan aksen fros."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Palet retro hangat dengan kuning tebal dan nada bumi."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Palet tengah malam yang malap dengan aksen merah jambu dan iris lembut."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Palet Atom One Dark yang biasa dengan aksen biru."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Palet cerah hangat berkontras rendah daripada Solarized."
+    },
+    "custom": {
+      "label": "Tersuai",
+      "description": "Pilih warna asas anda sendiri dan selebihnya diterbitkan secara automatik."
+    },
+    "system": {
+      "label": "Sistem",
+      "description": "Sepadan dengan penampilan sistem pengendalian anda."
+    }
+  },
+  "customTheme": {
+    "title": "Warna tersuai",
+    "description": "Pilih warna asas. Sempadan, keadaan hover, teks malap dan penonjolan sintaks diterbitkan daripadanya.",
+    "reset": "Set semula warna",
+    "app": "Latar belakang",
+    "panel": "Permukaan",
+    "fg": "Teks",
+    "accent": "Aksen",
+    "success": "Berjaya",
+    "warning": "Amaran",
+    "danger": "Bahaya"
+  },
+  "shortcuts": {
+    "disable": "Matikan pintasan {name}",
+    "reset": "Set semula pintasan {name}",
+    "conflictsWith": "Bercanggah dengan: {names}",
+    "description": "Klik pintasan untuk merekod yang baharu. Esc membatalkan. Konflik diserlahkan.",
+    "restoreDefaults": "Pulihkan lalai",
+    "disableTooltip": "Matikan (kosongkan pintasan)",
+    "resetTooltip": "Set semula kepada lalai",
+    "recordHint": "Klik untuk merekod pintasan baharu",
+    "recordingHint": "Tekan kekunci untuk pintasan, Esc untuk membatalkan",
+    "recording": "Tekan kekunci…"
+  },
+  "search": {
+    "title": "Cari tetapan",
+    "open": "Cari tetapan",
+    "openTooltip": "Cari tetapan (/)",
+    "placeholder": "Cari tetapan…",
+    "resultOne": "{count} hasil",
+    "resultMany": "{count} hasil",
+    "empty": "Tiada tetapan sepadan dengan “{query}”.",
+    "columnAuthor": "Lajur pengarang",
+    "columnSha": "Lajur SHA",
+    "columnWhen": "Lajur bila",
+    "credits": "Kredit dan versi",
+    "creditsDescription": "Versi aplikasi, pautan pengarang dan kredit pihak ketiga.",
+    "shortcutDescription": "Pintasan · {category}"
+  },
+  "editor": {
+    "font": "Fon",
+    "defaultFont": "Lalai",
+    "monospaceOnly": "Tunjukkan fon monospace sahaja",
+    "fontSize": "Saiz fon",
+    "tabSize": "Saiz tab",
+    "display": "Paparan",
+    "syntaxHighlighting": "Penonjolan sintaks",
+    "lineNumbers": "Tunjukkan nombor baris",
+    "wordWrap": "Balut perkataan"
+  }
+}

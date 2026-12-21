@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "ব্রাঞ্চ / ট্যাগ",
+    "graph": "গ্রাফ",
+    "sha": "SHA",
+    "when": "কখন"
+  },
+  "showColumns": "কলাম দেখান",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "কখন",
+    "timeIndicators": "সময় সূচক",
+    "mergeIndicators": "মার্জ সূচক"
+  },
+  "empty": {
+    "title": "এখনও কোনো কমিট নেই",
+    "body": "ইতিহাস এখানে দেখাতে আপনার প্রথম কমিট করুন।"
+  },
+  "loadingMore": "আরও কমিট লোড হচ্ছে…",
+  "commitRow": {
+    "hiddenRefs": "+{count}টি আরও",
+    "mergeCommit": "মার্জ কমিট"
+  },
+  "branchInput": {
+    "placeholder": "ব্রাঞ্চের নাম লিখুন"
+  },
+  "commitMenu": {
+    "checkout": "কমিট চেকআউট করুন",
+    "createBranch": "এখানে ব্রাঞ্চ তৈরি করুন",
+    "mergeBranchIntoCurrent": "{branch}-কে {current}-এ মার্জ করুন",
+    "rebaseCurrentOntoBranch": "{current}-কে {branch}-এর ওপর রিবেস করুন",
+    "deleteBranch": "{branch} মুছুন",
+    "cherryPick": "চেরি-পিক",
+    "revert": "কমিট রিভার্ট করুন",
+    "mergeIntoCurrent": "বর্তমানে মার্জ করুন",
+    "merge": "মার্জ",
+    "squashMerge": "স্কোয়াশ মার্জ",
+    "rebaseFromHere": "এখান থেকে রিবেস করুন",
+    "interactiveRebase": "এখান থেকে ইন্টারঅ্যাকটিভ রিবেস",
+    "resetToHere": "বর্তমান ব্রাঞ্চ এখানে রিসেট করুন",
+    "resetSoft": "সফট",
+    "resetMixed": "মিক্সড",
+    "resetHard": "হার্ড",
+    "copySha": "SHA কপি করুন",
+    "openOnGithub": "GitHub-এ খুলুন",
+    "hideAuthor": "{name}-এর কমিট লুকান",
+    "cherryPickCount": "{count}টি কমিট চেরি-পিক করুন…",
+    "squashCount": "{count}টি কমিট স্কোয়াশ করুন…",
+    "rebaseSelection": "নির্বাচিত কমিট রিবেস করুন…",
+    "clearSelection": "নির্বাচন মুছুন",
+    "compareSelection": "নির্বাচিত কমিট তুলনা করুন",
+    "copyTagName": "ট্যাগের নাম কপি করুন"
+  },
+  "branchMenu": {
+    "checkout": "চেকআউট",
+    "checkoutLocal": "লোকাল ব্রাঞ্চ চেকআউট করুন",
+    "createBranch": "এখানে ব্রাঞ্চ তৈরি করুন",
+    "createWorktree": "ব্রাঞ্চ থেকে ওয়ার্কট্রি তৈরি করুন",
+    "mergeIntoCurrent": "বর্তমানে মার্জ করুন",
+    "rebaseCurrentOntoThis": "বর্তমানকে এটির ওপর রিবেস করুন",
+    "interactiveRebaseOntoThis": "এটির ওপর ইন্টারঅ্যাকটিভ রিবেস…",
+    "interactiveRebaseCurrentOntoBranch": "{current}-কে {branch}-এর ওপর ইন্টারঅ্যাকটিভ রিবেস…",
+    "cherryPickTip": "টিপ কমিট চেরি-পিক করুন",
+    "copyBranchName": "ব্রাঞ্চের নাম কপি করুন",
+    "copyTipSha": "টিপ কমিটের SHA কপি করুন",
+    "copyCommitLink": "GitHub-এ কমিটের লিঙ্ক কপি করুন",
+    "copyBranchLink": "GitHub-এ ব্রাঞ্চের লিঙ্ক কপি করুন",
+    "copy": "কপি করুন",
+    "compareWithCurrent": "বর্তমানের সাথে তুলনা করুন",
+    "setUpstream": "আপস্ট্রিম সেট করুন…",
+    "rename": "নাম বদলান…",
+    "pin": "ফেভারিটে পিন করুন",
+    "unpin": "ফেভারিট থেকে আনপিন করুন",
+    "createTag": "এখানে ট্যাগ তৈরি করুন…",
+    "deleteRemote": "রিমোট ব্রাঞ্চ মুছুন",
+    "delete": "ব্রাঞ্চ মুছুন",
+    "rebaseSelectionOnto": "নির্বাচিত {count}টি কমিট এই ব্রাঞ্চের ওপর রিবেস করুন",
+    "solo": "সোলো",
+    "stopSolo": "সোলো বন্ধ করুন"
+  },
+  "stashMenu": {
+    "apply": "স্ট্যাশ প্রয়োগ করুন",
+    "pop": "স্ট্যাশ পপ করুন",
+    "delete": "স্ট্যাশ মুছুন",
+    "editMessage": "স্ট্যাশের বার্তা সম্পাদনা করুন"
+  },
+  "stashRow": {
+    "wipOn": "{branch}-এ WIP",
+    "wip": "WIP",
+    "unknownBase": "অজানা বেস",
+    "hint": "বেস {sha} · ভিউয়ের বাইরে",
+    "hintWithSubject": "বেস {sha} · {subject} · ভিউয়ের বাইরে",
+    "title": "{base}-এর ওপর তৈরি স্ট্যাশ। এই কমিটটি লোড করা উইন্ডোতে নেই (আরও কমিট লোড করুন) অথবা amend/rebase দ্বারা পুনর্লিখিত হয়েছে — সেক্ষেত্রে পরবর্তী কমিটে স্ট্যাশটি ম্যানুয়ালি প্রয়োগ করুন।",
+    "titleWithSubject": "{base}-এর ওপর তৈরি স্ট্যাশ, “{subject}”। এই কমিটটি লোড করা উইন্ডোতে নেই (আরও কমিট লোড করুন) অথবা amend/rebase দ্বারা পুনর্লিখিত হয়েছে — সেক্ষেত্রে পরবর্তী কমিটে স্ট্যাশটি ম্যানুয়ালি প্রয়োগ করুন।",
+    "boxTitleNoBase": "স্ট্যাশ (অজানা বেস)",
+    "boxTitle": "{sha}-এর ওপর স্ট্যাশ",
+    "boxTitleOutsideView": "{sha}-এর ওপর স্ট্যাশ — লোড করা ভিউয়ের বাইরে",
+    "boxTitleOutsideViewWithSubject": "{sha}-এর ওপর স্ট্যাশ “{subject}” — লোড করা ভিউয়ের বাইরে"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "কমিট বার্তা",
+    "worktreeOn": "{branch}-এ",
+    "status": {
+      "modified": "পরিবর্তিত",
+      "added": "যোগ করা হয়েছে",
+      "deleted": "মুছে ফেলা হয়েছে",
+      "renamed": "নাম বদলানো হয়েছে",
+      "copied": "কপি করা হয়েছে",
+      "conflicted": "কনফ্লিক্টযুক্ত",
+      "ignored": "উপেক্ষিত"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA ক্লিপবোর্ডে কপি হয়েছে",
+    "openingOnGithub": "GitHub-এ কমিট খোলা হচ্ছে",
+    "noGithubRemote": "এই রিপোজিটরির জন্য কোনো GitHub রিমোট কনফিগার করা নেই",
+    "clipboardUnavailable": "ক্লিপবোর্ড উপলব্ধ নেই",
+    "copyFailed": "ক্লিপবোর্ডে কপি করা যায়নি",
+    "copied": "{target} কপি হয়েছে",
+    "selectionNotLoaded": "নির্বাচিত কিছু কমিট লোড করা হয়নি।",
+    "linearRangeRequired": "বর্তমান ব্রাঞ্চে একটি ধারাবাহিক, রৈখিক রেঞ্জ নির্বাচন করুন।",
+    "rebaseFromHead": "নির্বাচিত রেঞ্জে বর্তমান ব্রাঞ্চের টিপ অন্তর্ভুক্ত থাকতে হবে।",
+    "rootCommitRange": "রুট কমিট থেকে শুরু হওয়া রেঞ্জ রিবেস করা যায় না।"
+  },
+  "copyTarget": {
+    "branchName": "ব্রাঞ্চের নাম",
+    "commitSha": "কমিট SHA",
+    "link": "লিঙ্ক",
+    "tagName": "ট্যাগের নাম"
+  },
+  "timeMarkers": {
+    "hour1": "১ ঘণ্টা আগে",
+    "hours2": "২ ঘণ্টা আগে",
+    "hours6": "৬ ঘণ্টা আগে",
+    "day1": "এক দিন আগে",
+    "days2": "২ দিন আগে",
+    "week1": "এক সপ্তাহ আগে",
+    "weeks2": "২ সপ্তাহ আগে",
+    "month1": "এক মাস আগে",
+    "months2": "২ মাস আগে",
+    "months3": "৩ মাস আগে",
+    "months6": "৬ মাস আগে",
+    "year1": "এক বছর আগে",
+    "years2": "২ বছর আগে",
+    "years5": "৫ বছর আগে"
+  },
+  "conflictBanner": {
+    "merge": "{target}-এ মার্জ করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে | {target}-এ মার্জ করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে",
+    "rebase": "রিবেস করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে | রিবেস করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে",
+    "cherryPick": "{target}-এ চেরি-পিক করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে | {target}-এ চেরি-পিক করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে",
+    "revert": "{target}-এ পরিবর্তন রিভার্ট করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে | {target}-এ পরিবর্তন রিভার্ট করার চেষ্টা করার সময় {count}টি ফাইল কনফ্লিক্ট পাওয়া গেছে",
+    "pending": "{target}-এ {count}টি অমীমাংসিত কনফ্লিক্ট | {target}-এ {count}টি অমীমাংসিত কনফ্লিক্ট"
+  },
+  "viewMenu": {
+    "title": "ভিউ অপশন",
+    "heading": "কমিট ভিউ",
+    "onlyMyWork": "শুধু আমার কাজ",
+    "hiddenAuthors": "লেখকদের কমিট লুকান",
+    "noAuthors": "ভিউতে কোনো লেখক নেই",
+    "clearHiddenAuthors": "সব লেখক দেখান",
+    "resetFilters": "ভিউ ফিল্টার রিসেট করুন",
+    "showHiddenBranches": "লুকানো ব্রাঞ্চ দেখান ({count})",
+    "stopSoloing": "সোলো বন্ধ করুন ({count})",
+    "showHiddenRefs": "{count}টি লুকানো ট্যাগ/রিমোট দেখান"
+  },
+  "emptyFiltered": {
+    "title": "ভিউ ফিল্টারের সাথে কোনো কমিট মেলে না",
+    "body": "আপনার ফিল্টার সব লোড করা কমিট লুকিয়ে রেখেছে। আবার ইতিহাস দেখতে ফিল্টার রিসেট করুন।",
+    "reset": "ভিউ ফিল্টার রিসেট করুন"
+  },
+  "detachedHead": {
+    "title": "ডিটাচড HEAD",
+    "message": "এখানে করা কমিট কোনো ব্রাঞ্চের সাথে যুক্ত নয়।",
+    "createBranch": "এখানে ব্রাঞ্চ তৈরি করুন"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "নির্বাচিত কমিটগুলো কোন ব্রাঞ্চের ওপর রিবেস করবেন?"
+  },
+  "rebaseFromHere": "বর্তমান ব্রাঞ্চ এই কমিটের ওপর রিবেস করুন"
+}

@@ -1,0 +1,315 @@
+{
+  "button": "Nastavenia",
+  "dialog": {
+    "title": "Predvoľby",
+    "close": "Zavrieť predvoľby"
+  },
+  "categories": {
+    "general": "Všeobecné",
+    "appearance": "Vzhľad",
+    "editor": "Editor",
+    "interface": "Rozhranie",
+    "language": "Jazyk",
+    "views": "Zobrazenia",
+    "commitGraph": "Graf commitov",
+    "sidebar": "Postranný panel",
+    "repository": "Repozitár",
+    "changes": "Zmeny",
+    "commits": "Commity",
+    "sync": "Synchronizácia",
+    "application": "Aplikácia",
+    "privacy": "Súkromie",
+    "shortcuts": "Klávesové skratky",
+    "credits": "Poďakovanie"
+  },
+  "appearance": {
+    "theme": "Farebná téma",
+    "themeDescription": "Zvoľte farebnú paletu pre rozhranie aplikácie.",
+    "typography": "Typografia",
+    "codeColors": "Farby kódu",
+    "codeColorsDescription": "Vyberte farby zvýrazňovania syntaxe pre kód v diffoch a blame."
+  },
+  "syntaxThemes": {
+    "app": "Podľa témy aplikácie",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Režim rozhrania",
+    "description": "Základný režim skrýva pokročilé akcie, ako sú stash, rebase a terminál. Pokročilý režim zobrazuje všetko.",
+    "basic": "Základný",
+    "basicDescription": "Iba základné akcie Gitu. Skrýva stash, rebase, cherry-pick, značky a ďalšie.",
+    "advanced": "Pokročilý",
+    "advancedDescription": "Plný panel nástrojov, sekcie postranného panela a akcie s commitmi."
+  },
+  "fontSize": {
+    "title": "Veľkosť písma",
+    "description": "Zväčšite alebo zmenšite text a prvky rozhrania v celej aplikácii."
+  },
+  "language": {
+    "title": "Jazyk",
+    "description": "Jazyk rozhrania aplikácie.",
+    "system": "Systémový",
+    "systemDescription": "Podľa jazyka operačného systému. Aktuálne {language}."
+  },
+  "avatars": {
+    "title": "Avatary",
+    "authorAvatars": "Avatary autorov",
+    "authorAvatarsDescription": "Načítavať obrázky z GitHubu a Gravataru pre autorov commitov. Vypnite, ak chcete zobrazovať iba iniciály a neposielať žiadne požiadavky na avatary.",
+    "clearCache": "Vymazať vyrovnávaciu pamäť avatarov",
+    "clearCacheDescription": "Zabudnúť uložené prihlásenia GitHubu a neúspešné vyhľadávania a potom avatary znova vyhľadať.",
+    "clear": "Vymazať",
+    "cleared": "Vymazané"
+  },
+  "privacy": {
+    "description": "Ovládajte vzdialené obrázky a údaje uložené vo vyrovnávacej pamäti pre autorov commitov."
+  },
+  "toolbar": {
+    "title": "Panel nástrojov",
+    "compact": "Kompaktný panel nástrojov",
+    "compactDescription": "Použiť kratší panel nástrojov s menšími tlačidlami a tesnejším rozložením."
+  },
+  "layout": {
+    "panels": "Panely",
+    "showLeftSidebar": "Zobraziť ľavý postranný panel",
+    "showLeftSidebarDescription": "Zobraziť postranný panel vetiev vľavo.",
+    "showRightPanel": "Zobraziť pravý panel",
+    "showRightPanelDescription": "Zobraziť pracovný strom a panel diffu vpravo.",
+    "reset": "Obnoviť",
+    "resetDescription": "Obnoviť predvolené veľkosti panelov a rozbaliť oba postranné panely.",
+    "resetAction": "Obnoviť rozloženie panelov"
+  },
+  "statusBar": {
+    "title": "Stavový riadok",
+    "description": "Zvoľte, ktoré položky sa zobrazia v stavovom riadku dole.",
+    "version": "Verzia aplikácie",
+    "versionDescription": "Zobraziť verziu aplikácie na ľavom okraji.",
+    "zoom": "Ovládanie priblíženia",
+    "zoomDescription": "Zobraziť prepínač priblíženia rozhrania.",
+    "commits": "Počet commitov",
+    "commitsDescription": "Zobraziť, koľko commitov je načítaných v grafe.",
+    "output": "Prepínač výstupu",
+    "outputDescription": "Zobraziť tlačidlo, ktoré otvorí panel výstupu Gitu.",
+    "stagedChanged": "Pripravené a zmenené súbory",
+    "stagedChangedDescription": "Zobraziť počty pripravených a zmenených súborov."
+  },
+  "changes": {
+    "description": "Ovládajte, ako sú zmenené súbory uvedené v pracovnom strome a v paneli commitov.",
+    "fileList": "Zoznam súborov",
+    "treeView": "Stromové zobrazenie",
+    "treeViewDescription": "Zoskupiť zmenené súbory do rozbaľovacej hierarchie priečinkov.",
+    "mergeConflicts": "Konflikty zlúčenia",
+    "mergeTool": "Externý nástroj na zlučovanie",
+    "mergeToolDescription": "Názov nástroja git mergetool pre konflikty (napr. opendiff, meld, vscode). Ponechajte prázdne na použitie git config merge.tool.",
+    "mergeToolPlaceholder": "Použiť git config merge.tool"
+  },
+  "commits": {
+    "description": "Predvolené možnosti použité pri nových commitoch.",
+    "options": "Možnosti commitu",
+    "signOff": "Podpísať commit (sign-off)",
+    "signOffDescription": "Pridať do správ commitov riadok Signed-off-by (--signoff).",
+    "sign": "Podpísať commit (GPG/SSH)",
+    "signDescription": "Podpísať kľúčom GPG/SSH (-S). Vyžaduje user.signingkey v konfigurácii gitu."
+  },
+  "commitGraph": {
+    "description": "Ovládajte, ktoré commity sa zobrazia v grafe a ktoré stĺpce sú viditeľné.",
+    "history": "História",
+    "showAllBranches": "Zobraziť všetky vetvy",
+    "showAllBranchesDescription": "Zobraziť commity zo všetkých vetiev, nielen z aktuálne vybranej.",
+    "recentCommits": "Počet načítavaných posledných commitov",
+    "recentCommitsSummary": "Maximálny počet commitov načítavaných pre graf.",
+    "recentCommitsDescription": "Maximálny počet commitov načítavaných pre graf. Minimum {min}; odporúčané {recommended}.",
+    "columns": "Stĺpce",
+    "columnsDescription": "Zvoľte, ktoré voliteľné stĺpce sa zobrazia v riadkoch grafu.",
+    "indicators": "Ukazovatele",
+    "timeIndicators": "Časové ukazovatele",
+    "timeIndicatorsDescription": "Zobrazovať medzi commitmi v grafe oddeľovače ako „pred týždňom“.",
+    "mergeIndicators": "Ukazovatele zlúčenia",
+    "mergeIndicatorsDescription": "Označiť merge commity ikonou zlúčenia v stĺpci správy commitu.",
+    "columnWidths": "Šírky stĺpcov",
+    "resetWidths": "Obnoviť šírky",
+    "columnWidthsDescription": "Presné šírky v pixeloch, alebo potiahnite okraje stĺpcov v hlavičke grafu.",
+    "filters": "Filtre",
+    "onlyMyWork": "Iba moja práca",
+    "onlyMyWorkDescription": "Zobraziť všetky vaše commity plus prvú líniu histórie main/qa pre kontext. Vedľajšie vetvy ostatných zostanú skryté. Porovnáva sa s e-mailom v git user.email.",
+    "hiddenAuthors": "Skrytí autori",
+    "hiddenAuthorsDescription": "Commity od týchto autorov sú v grafe skryté. Ďalších autorov skryjete v kontextovej ponuke commitu.",
+    "noLoadedAuthors": "Zatiaľ nie sú načítaní žiadni autori. Otvorte repozitár, aby ste ich videli.",
+    "clearHiddenAuthors": "Zobraziť všetkých autorov"
+  },
+  "columnDescriptions": {
+    "author": "Zobraziť v každom riadku avatara a meno autora commitu.",
+    "sha": "Zobraziť v každom riadku skrátený hash commitu.",
+    "when": "Zobraziť, ako dávno bol každý commit vytvorený."
+  },
+  "sidebar": {
+    "description": "Zvoľte, ako sa každá sekcia postranného panela vetiev zobrazí: rozbalená, zbalená do hlavičky alebo úplne skrytá.",
+    "sections": "Sekcie"
+  },
+  "sectionDescriptions": {
+    "favorites": "Pripnuté vetvy zobrazené hore v postrannom paneli.",
+    "localBranches": "Zoznam lokálnych vetiev a skupiny vetiev.",
+    "remoteBranches": "Vzdialene sledované vetvy zoskupené podľa vzdialeného repozitára.",
+    "tags": "Anotované a ľahké značky v repozitári.",
+    "stashes": "Uložené stashe so správou a kontextom vetvy.",
+    "worktrees": "Prepojené worktrees a ich cesty k checkoutu."
+  },
+  "sync": {
+    "description": "Udržiavajte vzdialene sledované vetvy aktuálne bez opustenia aplikácie.",
+    "backgroundFetch": "Fetch na pozadí",
+    "autoFetchInterval": "Interval automatického fetch",
+    "autoFetchIntervalDescription": "Potichu načítať všetky vzdialené repozitáre podľa plánu. Bez bannerov a notifikácií — graf sa jednoducho aktualizuje."
+  },
+  "intervals": {
+    "disabled": "Vypnuté",
+    "everyMinute": "Každú minútu",
+    "every5Minutes": "Každých 5 minút",
+    "every10Minutes": "Každých 10 minút",
+    "every30Minutes": "Každých 30 minút",
+    "everyHour": "Každú hodinu",
+    "every2Hours": "Každé 2 hodiny"
+  },
+  "credits": {
+    "version": "Verzia {version}",
+    "description": "Bezplatný open-source desktopový Git klient (Tauri 2, Vue 3, TypeScript, Rust) — alternatíva ku GitKraken zameraná na graf, s grafom commitov, vetvami, prípravou zmien a skutočnými lokálnymi operáciami Gitu.",
+    "builtBy": "Vytvoril",
+    "license": "Licencia {license}",
+    "website": "Web",
+    "sourceCode": "Zdrojový kód",
+    "sponsor": "Podporte na Ko-fi",
+    "links": "Odkazy",
+    "openSource": "Open source",
+    "openSourceDescription": "Git Light vzniká vďaka týmto projektom a ich prispievateľom."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kedy"
+  },
+  "columnWidths": {
+    "refs": "Vetva / značka",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Kedy",
+    "ariaLabel": "Šírka stĺpca {name}",
+    "hidden": "{range} · skryté"
+  },
+  "sections": {
+    "favorites": "Obľúbené",
+    "localBranches": "Lokálne",
+    "remoteBranches": "Vzdialené",
+    "tags": "Značky",
+    "stashes": "Stashe",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Rozbalené",
+    "collapsed": "Zbalené",
+    "hidden": "Skryté"
+  },
+  "themes": {
+    "default": {
+      "label": "Predvolená",
+      "description": "Tmavá paleta s modrými akcentmi."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klasická téma Dracula s fialovými a ružovými akcentmi."
+    },
+    "light": {
+      "label": "Svetlá",
+      "description": "Čistá svetlá paleta inšpirovaná GitHubom a VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Tmavá teplá uhoľná paleta inšpirovaná claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Tmavomodrá paleta Tokyo Night so žiarivými modrými a fialovými akcentmi."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Chladná arktická modrosivá paleta so mrazivými akcentmi."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Teplá retro paleta s výraznou žltou a zemitými tónmi."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Tlmená polnočná paleta s jemnými ružovými a kosatcovými akcentmi."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Známa paleta Atom One Dark s modrým akcentom."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Nízkokontrastná teplá svetlá paleta zo Solarized."
+    },
+    "custom": {
+      "label": "Vlastná",
+      "description": "Zvoľte si vlastné základné farby, zvyšok sa odvodí automaticky."
+    },
+    "system": {
+      "label": "Systémová",
+      "description": "Zodpovedá vzhľadu operačného systému."
+    }
+  },
+  "customTheme": {
+    "title": "Vlastné farby",
+    "description": "Zvoľte základné farby. Okraje, stavy pri prejdení myšou, tlmený text a zvýrazňovanie syntaxe sa z nich odvodia.",
+    "reset": "Obnoviť farby",
+    "app": "Pozadie",
+    "panel": "Povrch",
+    "fg": "Text",
+    "accent": "Akcent",
+    "success": "Úspech",
+    "warning": "Upozornenie",
+    "danger": "Nebezpečenstvo"
+  },
+  "shortcuts": {
+    "disable": "Zakázať skratku {name}",
+    "reset": "Obnoviť skratku {name}",
+    "conflictsWith": "Koliduje s: {names}",
+    "description": "Kliknutím na skratku nahrajte novú. Esc zruší. Kolízie sú zvýraznené.",
+    "restoreDefaults": "Obnoviť predvolené",
+    "disableTooltip": "Zakázať (vymazať skratku)",
+    "resetTooltip": "Obnoviť predvolené",
+    "recordHint": "Kliknutím nahrajte novú skratku",
+    "recordingHint": "Stlačte klávesy pre skratku, Esc pre zrušenie",
+    "recording": "Stlačte klávesy…"
+  },
+  "search": {
+    "title": "Hľadať v nastaveniach",
+    "open": "Hľadať v nastaveniach",
+    "openTooltip": "Hľadať v nastaveniach (/)",
+    "placeholder": "Hľadať v nastaveniach…",
+    "resultOne": "{count} výsledok",
+    "resultMany": "{count} výsledkov",
+    "empty": "Žiadne nastavenie nezodpovedá „{query}“.",
+    "columnAuthor": "Stĺpec Autor",
+    "columnSha": "Stĺpec SHA",
+    "columnWhen": "Stĺpec Kedy",
+    "credits": "Poďakovanie a verzia",
+    "creditsDescription": "Verzia aplikácie, odkazy na autora a poďakovanie tretím stranám.",
+    "shortcutDescription": "Skratka · {category}"
+  },
+  "editor": {
+    "font": "Písmo",
+    "defaultFont": "Predvolené",
+    "monospaceOnly": "Zobraziť iba neproporcionálne písma",
+    "fontSize": "Veľkosť písma",
+    "tabSize": "Veľkosť tabulátora",
+    "display": "Zobrazenie",
+    "syntaxHighlighting": "Zvýrazňovanie syntaxe",
+    "lineNumbers": "Zobraziť čísla riadkov",
+    "wordWrap": "Zalamovanie riadkov"
+  }
+}

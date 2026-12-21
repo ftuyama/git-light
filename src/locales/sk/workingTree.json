@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Zmenené súbory",
+    "files": "Súbory",
+    "changes": "Zmeny ({count})",
+    "staged": "Pripravené ({count})",
+    "conflicts": "Konflikty ({count})"
+  },
+  "actions": {
+    "discardAll": "Zahodiť všetky zmeny",
+    "stageAll": "Pripraviť všetko",
+    "unstageAll": "Zrušiť prípravu všetkého",
+    "stageSelected": "Pripraviť vybrané ({count})",
+    "unstageSelected": "Zrušiť prípravu vybraných ({count})",
+    "discardSelected": "Zahodiť vybrané ({count})",
+    "stage": "Pripraviť",
+    "unstage": "Zrušiť prípravu",
+    "discard": "Zahodiť",
+    "clearSelection": "Zrušiť výber",
+    "selectedCount": "vybrané: {count}",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Načítavanie súborov…",
+    "noFilesInCommit": "V tomto commite neboli zmenené žiadne súbory",
+    "noChangesBetweenCommits": "Medzi týmito commitmi nie sú žiadne zmeny súborov",
+    "noUnstaged": "Žiadne nepripravené zmeny",
+    "nothingStaged": "Pripravte súbory na commit"
+  },
+  "changes": {
+    "summary": "{count} súbor zmenený na {branch} | {count} súbory zmenené na {branch} | {count} súborov zmenených na {branch} | {count} súborov zmenených na {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "close": "Zavrieť súbory stashe",
+    "nothingToStash": "Nie je čo uložiť do stashe."
+  },
+  "commit": {
+    "summary": "Commit zmien v {count} súbore | Commit zmien v {count} súboroch | Commit zmien v {count} súboroch | Commit zmien v {count} súboroch",
+    "summaryAmend": "Amendovať zmeny v {count} súbore | Amendovať zmeny v {count} súboroch | Amendovať zmeny v {count} súboroch | Amendovať zmeny v {count} súboroch",
+    "summaryRequired": "Zadajte správu commitu",
+    "summaryPlaceholder": "Zhrnutie commitu",
+    "summaryPlaceholderAmend": "Zhrnutie commitu (prázdne ponechá predchádzajúcu správu)",
+    "summaryLimit": "Maximálne {count} znakov",
+    "descriptionPlaceholder": "Popis",
+    "noCommitsToAmend": "Zatiaľ nie sú žiadne commity na amend",
+    "amend": "Amendovať predchádzajúci commit",
+    "commitAndPush": "Commitnúť a pushnúť",
+    "amendAndPush": "Amendovať a pushnúť",
+    "commitAndForcePush": "Commitnúť a force-pushnúť (s lease)",
+    "amendAndForcePush": "Amendovať a force-pushnúť (s lease)",
+    "commitOptions": "Možnosti commitu",
+    "shaCopied": "SHA skopírované do schránky",
+    "mergeCommit": "Merge commit",
+    "parents": "Rodičia:"
+  },
+  "compare": {
+    "title": "Porovnávanie commitov",
+    "filesChanged": "{count} súbor zmenený | {count} súbory zmenené | {count} súborov zmenených | {count} súborov zmenených",
+    "hint": "Porovnanie spustíte Shift+kliknutím na iný commit",
+    "exit": "Ukončiť režim porovnávania"
+  },
+  "multiSelect": {
+    "count": "Vybraných {count} commitov",
+    "title": "Zobrazenie diffu {count} commitov"
+  },
+  "fileHistory": {
+    "title": "História súboru"
+  },
+  "fileMenu": {
+    "viewHistory": "História súboru",
+    "revealInFinder": "Zobraziť vo Finderi",
+    "copyPath": "Kopírovať cestu k súboru",
+    "pathCopied": "Cesta skopírovaná do schránky",
+    "viewDiff": "Zobraziť diff",
+    "restoreVersion": "Obnoviť súbor z tejto verzie",
+    "useOurs": "Prevziať aktuálne ({branch})",
+    "useTheirs": "Prevziať prichádzajúce ({branch})",
+    "markResolved": "Označiť ako vyriešené",
+    "markConflicted": "Označiť ako konflikt",
+    "resolveConflict": "Vyriešiť konflikt",
+    "stage": "Pripraviť zmeny",
+    "unstage": "Zrušiť prípravu zmien",
+    "discard": "Zahodiť zmeny",
+    "ignore": "Ignorovať",
+    "ignoreFile": "Ignorovať '{name}'",
+    "ignoreFolder": "Všetky súbory v priečinku '{folder}/'",
+    "ignoreExtension": "Všetky súbory s príponou '{extension}'",
+    "stashFile": "Uložiť súbor do stashe",
+    "fileBlame": "Blame súboru",
+    "openFile": "Otvoriť súbor",
+    "createPatch": "Vytvoriť patch zo zmien v súbore",
+    "deleteFile": "Zmazať súbor",
+    "stageFile": "Pripraviť súbor",
+    "unstageFile": "Zrušiť prípravu súboru",
+    "applyStashedFile": "Použiť súbor zo stashe",
+    "ignoreAndStopTracking": "Ignorovať a prestať sledovať",
+    "openInMergeTool": "Otvoriť v externom nástroji na zlučovanie",
+    "openInDiffTool": "Otvoriť v externom nástroji na diff",
+    "openInExternalEditor": "Otvoriť v externom editore",
+    "openInDefaultProgram": "Otvoriť súbor v predvolenom programe",
+    "editFile": "Upraviť súbor"
+  },
+  "view": {
+    "aria": "Zobrazenie zoznamu súborov",
+    "path": "Cesta",
+    "tree": "Strom"
+  },
+  "status": {
+    "modified": "Zmenené",
+    "added": "Pridané",
+    "deleted": "Vymazané",
+    "renamed": "Premenované",
+    "conflicted": "V konflikte",
+    "copied": "Skopírované",
+    "ignored": "Ignorované"
+  }
+}

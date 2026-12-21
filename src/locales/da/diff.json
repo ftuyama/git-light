@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Luk fil",
+    "diffView": "Diff-visning",
+    "blameView": "Blame-visning",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Hunk-visning",
+    "inline": "Inline-visning",
+    "split": "Delt diff",
+    "ignoreWhitespace": "Ignorer mellemrum før/efter",
+    "wordWrap": "Tekstombrydning",
+    "previousChange": "Forrige ændring",
+    "nextChange": "Næste ændring",
+    "loading": "Indlæser diff…",
+    "tooLarge": "Filen er for stor til at vise diff i brugergrænsefladen.",
+    "binary": "Binær fil — ingen tekstdiff tilgængelig."
+  },
+  "stage": {
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "stageHunk": "Stage hunk",
+    "unstageHunk": "Unstage hunk",
+    "stageLine": "Stage denne linje",
+    "unstageLine": "Unstage denne linje"
+  },
+  "discard": {
+    "discardHunk": "Kassér hunk",
+    "discardLine": "Kassér denne linje"
+  },
+  "blame": {
+    "loading": "Indlæser blame…",
+    "empty": "Ingen blame-information tilgængelig for denne fil.",
+    "wordWrap": "Tekstombrydning",
+    "wordWrapAria": "Tekstombrydning i blame-visning"
+  },
+  "history": {
+    "title": "Filhistorik",
+    "loading": "Indlæser historik…",
+    "empty": "Ingen commits fundet for denne fil."
+  },
+  "image": {
+    "loading": "Indlæser billedforhåndsvisning…",
+    "failed": "Kunne ikke indlæse billedforhåndsvisning.",
+    "tooLarge": "Billedet er for stort til forhåndsvisning i brugergrænsefladen.",
+    "unavailable": "Billedforhåndsvisning er ikke tilgængelig for denne ændring.",
+    "added": "Tilføjet",
+    "before": "Før",
+    "after": "Efter",
+    "deleted": "Slettet",
+    "beforeAlt": "Før: {path}",
+    "afterAlt": "Efter: {path}",
+    "noPrevious": "Ingen tidligere version (fil tilføjet).",
+    "noCurrent": "Ingen aktuel version (fil slettet).",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
+    "resetZoom": "Nulstil zoom",
+    "collapse": "Skjul",
+    "backToSideBySide": "Tilbage til side om side",
+    "expand": "Klik for at udvide",
+    "hint": "Rul for at zoome · træk for at panorere · dobbeltklik for at skifte · Esc for at skjule"
+  },
+  "toast": {
+    "commitFilesFailed": "Kunne ikke indlæse commit-filer: {detail}",
+    "compareFailed": "Kunne ikke sammenligne commits: {detail}",
+    "diffFailed": "Kunne ikke indlæse diff: {detail}",
+    "blameFailed": "Kunne ikke indlæse blame: {detail}",
+    "historyFailed": "Kunne ikke indlæse filhistorik: {detail}",
+    "conflictFailed": "Kunne ikke indlæse konflikt: {detail}"
+  }
+}

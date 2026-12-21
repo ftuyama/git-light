@@ -41,7 +41,7 @@
       "Fetch, pull, push, dan sinkronisasi",
       "Terminal bawaan di root repo (⌘J)",
       "Mode UI Basic dan Advanced",
-      "Antarmuka dalam 28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani"
+      "Antarmuka dalam 38 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Bahasa apa yang didukung?",
-        "a": "28 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 28 bahasa yang sama."
+        "a": "38 bahasa, termasuk bahasa kanan-ke-kiri Arab, Persia, dan Ibrani. UI mengikuti bahasa OS Anda dan dapat diganti di Pengaturan. Situs web ini tersedia dalam 38 bahasa yang sama."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 bahasa, termasuk RTL",
+        "label": "38 bahasa, termasuk RTL",
         "gitkraken": "sebagian",
         "githubDesktop": "sebagian",
         "sourcetree": "sebagian"

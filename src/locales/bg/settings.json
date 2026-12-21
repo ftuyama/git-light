@@ -1,0 +1,315 @@
+{
+  "button": "Настройки",
+  "dialog": {
+    "title": "Предпочитания",
+    "close": "Затвори предпочитанията"
+  },
+  "categories": {
+    "general": "Общи",
+    "appearance": "Външен вид",
+    "editor": "Редактор",
+    "interface": "Интерфейс",
+    "language": "Език",
+    "views": "Изгледи",
+    "commitGraph": "Граф на комитите",
+    "sidebar": "Странична лента",
+    "repository": "Репозиторий",
+    "changes": "Промени",
+    "commits": "Комити",
+    "sync": "Синхронизиране",
+    "application": "Приложение",
+    "privacy": "Поверителност",
+    "shortcuts": "Бързи клавиши",
+    "credits": "Благодарности"
+  },
+  "appearance": {
+    "theme": "Цветова тема",
+    "themeDescription": "Изберете цветова палитра за интерфейса на приложението.",
+    "typography": "Типография",
+    "codeColors": "Цветове на кода",
+    "codeColorsDescription": "Изберете цветовете за синтаксис на кода в diff и blame."
+  },
+  "syntaxThemes": {
+    "app": "Следвай темата на приложението",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Режим на интерфейса",
+    "description": "„Основен“ скрива разширените действия като stash, rebase и терминал. „Разширен“ показва всичко.",
+    "basic": "Основен",
+    "basicDescription": "Само основните Git действия. Скрива stash, rebase, cherry-pick, етикети и други.",
+    "advanced": "Разширен",
+    "advancedDescription": "Пълна лента с инструменти, секции в страничната лента и действия с комити."
+  },
+  "fontSize": {
+    "title": "Размер на шрифта",
+    "description": "Увеличете или намалете текста и елементите на интерфейса в цялото приложение."
+  },
+  "language": {
+    "title": "Език",
+    "description": "Език на интерфейса на приложението.",
+    "system": "Системен",
+    "systemDescription": "Следва езика на операционната система. В момента: {language}."
+  },
+  "avatars": {
+    "title": "Аватари",
+    "authorAvatars": "Аватари на авторите",
+    "authorAvatarsDescription": "Зарежда изображения от GitHub и Gravatar за авторите на комитите. Изключете, за да показвате само инициали и да не изпращате заявки за аватари.",
+    "clearCache": "Изчисти кеша на аватарите",
+    "clearCacheDescription": "Забравя кешираните GitHub входове и неуспешни търсения, после отново зарежда аватарите.",
+    "clear": "Изчисти",
+    "cleared": "Изчистено"
+  },
+  "privacy": {
+    "description": "Управлявайте отдалечените изображения и данните, кеширани за авторите на комити."
+  },
+  "toolbar": {
+    "title": "Лента с инструменти",
+    "compact": "Компактна лента с инструменти",
+    "compactDescription": "Използва по-къса лента с инструменти с по-малки бутони и по-плътни отстояния."
+  },
+  "layout": {
+    "panels": "Панели",
+    "showLeftSidebar": "Показвай лявата странична лента",
+    "showLeftSidebarDescription": "Показва лентата с клони отляво.",
+    "showRightPanel": "Показвай десния панел",
+    "showRightPanelDescription": "Показва панела с работното дърво и diff отдясно.",
+    "reset": "Нулирай",
+    "resetDescription": "Възстановява размерите на панелите по подразбиране и разгъва двата странични панела.",
+    "resetAction": "Нулирай подредбата на панелите"
+  },
+  "statusBar": {
+    "title": "Лента за състояние",
+    "description": "Изберете кои елементи да се показват в долната лента за състояние.",
+    "version": "Версия на приложението",
+    "versionDescription": "Показва версията на приложението в левия край.",
+    "zoom": "Управление на мащаба",
+    "zoomDescription": "Показва избора на мащаб на интерфейса.",
+    "commits": "Брой комити",
+    "commitsDescription": "Показва колко комити са заредени в графа.",
+    "output": "Превключвател за изхода",
+    "outputDescription": "Показва бутона, който отваря панела с Git изход.",
+    "stagedChanged": "Подготвени и променени файлове",
+    "stagedChangedDescription": "Показва броя на подготвените и променените файлове."
+  },
+  "changes": {
+    "description": "Управлявайте как се изброяват променените файлове в панелите на работното дърво и комитите.",
+    "fileList": "Списък с файлове",
+    "treeView": "Дървовиден изглед",
+    "treeViewDescription": "Групира променените файлове в сгъваема йерархия от папки.",
+    "mergeConflicts": "Конфликти при сливане",
+    "mergeTool": "Външен инструмент за сливане",
+    "mergeToolDescription": "Име на git mergetool за конфликти (напр. opendiff, meld, vscode). Оставете празно, за да използвате git config merge.tool.",
+    "mergeToolPlaceholder": "Използвай git config merge.tool"
+  },
+  "commits": {
+    "description": "Настройки по подразбиране за нови комити.",
+    "options": "Опции за комита",
+    "signOff": "Подписвай комита (sign-off)",
+    "signOffDescription": "Добавя ред Signed-off-by в съобщенията на комитите (--signoff).",
+    "sign": "Подписвай комита (GPG/SSH)",
+    "signDescription": "Подписва с GPG/SSH ключ (-S). Изисква user.signingkey в git config."
+  },
+  "commitGraph": {
+    "description": "Управлявайте кои комити се показват в графа и кои колони са видими.",
+    "history": "История",
+    "showAllBranches": "Показвай всички клони",
+    "showAllBranchesDescription": "Показва комитите от всички клони, не само от текущия.",
+    "recentCommits": "Скорошни комити за зареждане",
+    "recentCommitsSummary": "Максимален брой комити, извлечени за графа.",
+    "recentCommitsDescription": "Максимален брой комити, извлечени за графа. Минимум {min}; препоръчително {recommended}.",
+    "columns": "Колони",
+    "columnsDescription": "Изберете кои незадължителни колони да се показват в редовете на графа.",
+    "indicators": "Индикатори",
+    "timeIndicators": "Времеви индикатори",
+    "timeIndicatorsDescription": "Показва разделители като „преди седмица“ между комитите в графа.",
+    "mergeIndicators": "Индикатори за сливане",
+    "mergeIndicatorsDescription": "Отбелязва комитите за сливане с икона за сливане в колоната за съобщение.",
+    "columnWidths": "Ширини на колоните",
+    "resetWidths": "Нулирай ширините",
+    "columnWidthsDescription": "Точни ширини в пиксели или плъзнете ръбовете на колоните в заглавната част на графа.",
+    "filters": "Филтри",
+    "onlyMyWork": "Само моята работа",
+    "onlyMyWorkDescription": "Показва всички ваши комити плюс историята по първи родител на main/qa за контекст. Страничните клони на други хора остават скрити. Съвпада с имейла в git user.email.",
+    "hiddenAuthors": "Скрити автори",
+    "hiddenAuthorsDescription": "Комитите от тези автори са скрити от графа. Скрийте още от контекстното меню на комита.",
+    "noLoadedAuthors": "Още няма заредени автори. Отворете репозиторий, за да ги видите.",
+    "clearHiddenAuthors": "Покажи всички автори"
+  },
+  "columnDescriptions": {
+    "author": "Показва аватара и името на автора на комита във всеки ред.",
+    "sha": "Показва съкратения хеш на комита във всеки ред.",
+    "when": "Показва преди колко време е направен комитът."
+  },
+  "sidebar": {
+    "description": "Изберете как се показва всяка секция в страничната лента с клони: разгъната, сгъната до заглавието си или напълно скрита.",
+    "sections": "Секции"
+  },
+  "sectionDescriptions": {
+    "favorites": "Закачените клони се показват в горната част на страничната лента.",
+    "localBranches": "Списък с локални клони и групи клони.",
+    "remoteBranches": "Отдалечени проследяващи клони, групирани по отдалечен репозиторий.",
+    "tags": "Анотирани и леки етикети в репозитория.",
+    "stashes": "Запазени stash със съобщение и контекст на клона.",
+    "worktrees": "Свързани worktree и пътищата им за превключване."
+  },
+  "sync": {
+    "description": "Поддържайте отдалечените проследяващи клони актуални, без да напускате приложението.",
+    "backgroundFetch": "Фонов fetch",
+    "autoFetchInterval": "Интервал за автоматичен fetch",
+    "autoFetchIntervalDescription": "Тихо извлича всички отдалечени репозитории по график. Без банер и известия — графът просто се обновява."
+  },
+  "intervals": {
+    "disabled": "Изключено",
+    "everyMinute": "Всяка минута",
+    "every5Minutes": "На всеки 5 минути",
+    "every10Minutes": "На всеки 10 минути",
+    "every30Minutes": "На всеки 30 минути",
+    "everyHour": "Всеки час",
+    "every2Hours": "На всеки 2 часа"
+  },
+  "credits": {
+    "version": "Версия {version}",
+    "description": "Безплатен десктоп Git клиент с отворен код (Tauri 2, Vue 3, TypeScript, Rust) — алтернатива на GitKraken с фокус върху графа, с граф на комитите, клони, подготовка и реални локални Git операции.",
+    "builtBy": "Създадено от",
+    "license": "Лиценз {license}",
+    "website": "Уебсайт",
+    "sourceCode": "Изходен код",
+    "sponsor": "Подкрепи в Ko-fi",
+    "links": "Връзки",
+    "openSource": "С отворен код",
+    "openSourceDescription": "Git Light е възможен благодарение на тези проекти и техните сътрудници."
+  },
+  "columns": {
+    "author": "Автор",
+    "sha": "SHA",
+    "when": "Кога"
+  },
+  "columnWidths": {
+    "refs": "Клон / етикет",
+    "graph": "Граф",
+    "commit": "Комит",
+    "author": "Автор",
+    "sha": "SHA",
+    "when": "Кога",
+    "ariaLabel": "Ширина на колона {name}",
+    "hidden": "{range} · скрита"
+  },
+  "sections": {
+    "favorites": "Любими",
+    "localBranches": "Локални",
+    "remoteBranches": "Отдалечени",
+    "tags": "Етикети",
+    "stashes": "Stash",
+    "worktrees": "Worktree"
+  },
+  "sectionStates": {
+    "expanded": "Разгъната",
+    "collapsed": "Сгъната",
+    "hidden": "Скрита"
+  },
+  "themes": {
+    "default": {
+      "label": "По подразбиране",
+      "description": "Тъмна палитра със сини акценти."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Класическа тема Dracula с лилави и розови акценти."
+    },
+    "light": {
+      "label": "Светла",
+      "description": "Чиста светла палитра, вдъхновена от GitHub и VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Тъмна топла въглена палитра, вдъхновена от claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Тъмносиня палитра Tokyo Night с яркосини и лилави акценти."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Хладна арктическа синьо-сива палитра с мразовити акценти."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Топла ретро палитра с яркожълто и земни тонове."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Приглушена полунощна палитра с меки розови и ирисови акценти."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Познатата палитра Atom One Dark със син акцент."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Нискоконтрастна топла светла палитра от Solarized."
+    },
+    "custom": {
+      "label": "Персонализирана",
+      "description": "Изберете свои базови цветове, а останалите се изчисляват автоматично."
+    },
+    "system": {
+      "label": "Системна",
+      "description": "Съответства на оформлението на операционната ви система."
+    }
+  },
+  "customTheme": {
+    "title": "Персонализирани цветове",
+    "description": "Изберете базовите цветове. Рамките, състоянията при посочване, приглушеният текст и оцветяването на синтаксиса се извличат от тях.",
+    "reset": "Нулирай цветовете",
+    "app": "Фон",
+    "panel": "Повърхност",
+    "fg": "Текст",
+    "accent": "Акцент",
+    "success": "Успех",
+    "warning": "Предупреждение",
+    "danger": "Опасност"
+  },
+  "shortcuts": {
+    "disable": "Изключи бързия клавиш {name}",
+    "reset": "Нулирай бързия клавиш {name}",
+    "conflictsWith": "Конфликт с: {names}",
+    "description": "Щракнете върху бърз клавиш, за да запишете нов. Esc отменя. Конфликтите са откроени.",
+    "restoreDefaults": "Възстанови по подразбиране",
+    "disableTooltip": "Изключи (изчисти клавиша)",
+    "resetTooltip": "Нулирай по подразбиране",
+    "recordHint": "Щракнете, за да запишете нов клавиш",
+    "recordingHint": "Натиснете клавиши за бърз клавиш, Esc за отказ",
+    "recording": "Натиснете клавиши…"
+  },
+  "search": {
+    "title": "Търсене в настройките",
+    "open": "Търси в настройките",
+    "openTooltip": "Търси в настройките (/)",
+    "placeholder": "Търси настройки…",
+    "resultOne": "{count} резултат",
+    "resultMany": "{count} резултата",
+    "empty": "Няма настройки, съвпадащи с „{query}“.",
+    "columnAuthor": "Колона „Автор“",
+    "columnSha": "Колона „SHA“",
+    "columnWhen": "Колона „Кога“",
+    "credits": "Благодарности и версия",
+    "creditsDescription": "Версия на приложението, връзки на автора и благодарности към трети страни.",
+    "shortcutDescription": "Бърз клавиш · {category}"
+  },
+  "editor": {
+    "font": "Шрифт",
+    "defaultFont": "По подразбиране",
+    "monospaceOnly": "Показвай само моноширинни шрифтове",
+    "fontSize": "Размер на шрифта",
+    "tabSize": "Размер на табулацията",
+    "display": "Показване",
+    "syntaxHighlighting": "Оцветяване на синтаксиса",
+    "lineNumbers": "Показвай номерата на редовете",
+    "wordWrap": "Пренасяне на редовете"
+  }
+}

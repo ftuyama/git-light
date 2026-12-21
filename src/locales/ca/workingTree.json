@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Fitxers modificats",
+    "files": "Fitxers",
+    "changes": "Canvis ({count})",
+    "staged": "Preparats ({count})",
+    "conflicts": "Conflictes ({count})"
+  },
+  "actions": {
+    "discardAll": "Descarta tots els canvis",
+    "stageAll": "Prepara-ho tot",
+    "unstageAll": "Treu-ho tot de preparació",
+    "stageSelected": "Prepara els seleccionats ({count})",
+    "unstageSelected": "Treu els seleccionats de preparació ({count})",
+    "discardSelected": "Descarta els seleccionats ({count})",
+    "stage": "Prepara",
+    "unstage": "Treu de preparació",
+    "discard": "Descarta",
+    "clearSelection": "Esborra la selecció",
+    "selectedCount": "{count} seleccionats",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Carregant fitxers…",
+    "noFilesInCommit": "Cap fitxer modificat en aquest commit",
+    "noChangesBetweenCommits": "No hi ha canvis de fitxers entre aquests commits",
+    "noUnstaged": "No hi ha canvis sense preparar",
+    "nothingStaged": "Prepara fitxers per fer commit"
+  },
+  "changes": {
+    "summary": "{count} fitxer modificat a {branch} | {count} fitxers modificats a {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP a {branch}",
+    "wip": "WIP",
+    "close": "Tanca els fitxers de l'stash",
+    "nothingToStash": "No hi ha res per posar a l'stash."
+  },
+  "commit": {
+    "summary": "Fes commit dels canvis a {count} fitxer | Fes commit dels canvis a {count} fitxers",
+    "summaryAmend": "Esmena els canvis a {count} fitxer | Esmena els canvis a {count} fitxers",
+    "summaryRequired": "Escriu un missatge per fer commit",
+    "summaryPlaceholder": "Resum del commit",
+    "summaryPlaceholderAmend": "Resum del commit (buit manté el missatge anterior)",
+    "summaryLimit": "Fins a {count} caràcters",
+    "descriptionPlaceholder": "Descripció",
+    "noCommitsToAmend": "Encara no hi ha cap commit per esmenar",
+    "amend": "Esmena el commit anterior",
+    "commitAndPush": "Fes commit i push",
+    "amendAndPush": "Esmena i fes push",
+    "commitAndForcePush": "Fes commit i push forçat (amb lease)",
+    "amendAndForcePush": "Esmena i fes push forçat (amb lease)",
+    "commitOptions": "Opcions del commit",
+    "shaCopied": "SHA copiat al porta-retalls",
+    "mergeCommit": "Commit de fusió",
+    "parents": "Pares:"
+  },
+  "compare": {
+    "title": "Comparant commits",
+    "filesChanged": "{count} fitxer modificat | {count} fitxers modificats",
+    "hint": "Maj+clic en un altre commit per comparar",
+    "exit": "Surt del mode de comparació"
+  },
+  "multiSelect": {
+    "count": "{count} commits seleccionats",
+    "title": "Veient el diff de {count} commits"
+  },
+  "fileHistory": {
+    "title": "Historial del fitxer"
+  },
+  "fileMenu": {
+    "viewHistory": "Historial del fitxer",
+    "revealInFinder": "Mostra al Finder",
+    "copyPath": "Copia la ruta del fitxer",
+    "pathCopied": "Ruta copiada al porta-retalls",
+    "viewDiff": "Mostra el diff",
+    "restoreVersion": "Restaura el fitxer des d'aquesta versió",
+    "useOurs": "Pren l'actual ({branch})",
+    "useTheirs": "Pren l'entrant ({branch})",
+    "markResolved": "Marca com a resolt",
+    "markConflicted": "Marca com a conflicte",
+    "resolveConflict": "Resol el conflicte",
+    "stage": "Prepara els canvis",
+    "unstage": "Treu els canvis de preparació",
+    "discard": "Descarta els canvis",
+    "ignore": "Ignora",
+    "ignoreFile": "Ignora '{name}'",
+    "ignoreFolder": "Tots els fitxers de '{folder}/'",
+    "ignoreExtension": "Tots els fitxers amb l'extensió '{extension}'",
+    "stashFile": "Posa el fitxer a l'stash",
+    "fileBlame": "Blame del fitxer",
+    "openFile": "Obre el fitxer",
+    "createPatch": "Crea un pedaç a partir dels canvis del fitxer",
+    "deleteFile": "Elimina el fitxer",
+    "stageFile": "Prepara el fitxer",
+    "unstageFile": "Treu el fitxer de preparació",
+    "applyStashedFile": "Aplica el fitxer de l'stash",
+    "ignoreAndStopTracking": "Ignora i deixa de rastrejar",
+    "openInMergeTool": "Obre amb una eina de fusió externa",
+    "openInDiffTool": "Obre amb una eina de diff externa",
+    "openInExternalEditor": "Obre amb un editor extern",
+    "openInDefaultProgram": "Obre el fitxer amb el programa predeterminat",
+    "editFile": "Edita el fitxer"
+  },
+  "view": {
+    "aria": "Vista de llista de fitxers",
+    "path": "Ruta",
+    "tree": "Arbre"
+  },
+  "status": {
+    "modified": "Modificat",
+    "added": "Afegit",
+    "deleted": "Eliminat",
+    "renamed": "Reanomenat",
+    "conflicted": "En conflicte",
+    "copied": "Copiat",
+    "ignored": "Ignorat"
+  }
+}

@@ -36,6 +36,16 @@ matters more than a "nicer" individual translation.
 | `el` | Ελληνικά (Greek) | Also used for `el-*`. Two plural forms. |
 | `ro` | Română (Romanian) | Also used for `ro-*`. **Three** plural forms (one / few / other). |
 | `hu` | Magyar (Hungarian) | Also used for `hu-*`. Count phrases use a **single** form after numerals. |
+| `da` | Dansk (Danish) | Also used for `da-*`. Two plural forms. |
+| `fi` | Suomi (Finnish) | Also used for `fi-*`. Two plural forms. |
+| `nb` | Norsk bokmål (Norwegian Bokmål) | Also used for `nb-*` and the bare `no` macrolanguage. `nn` (Nynorsk) is not covered. Two plural forms. |
+| `bg` | Български (Bulgarian) | Also used for `bg-*`. Two plural forms. |
+| `ca` | Català (Catalan) | Also used for `ca-*` (ca-ES, ca-AD). Two plural forms. |
+| `hr` | Hrvatski (Croatian) | Also used for `hr-*`. **Three** plural forms (one / few / other). |
+| `sr` | Српски (Serbian) | Cyrillic script. Also used for `sr-*` including `sr-Latn`. **Three** plural forms (one / few / other). |
+| `sk` | Slovenčina (Slovak) | Also used for `sk-*`. **Four** plural forms (one / few / many / other); `many` only applies to fractional counts. |
+| `bn` | বাংলা (Bengali) | Also used for `bn-*` (bn-BD, bn-IN). Two plural forms (one / other); “one” applies to 0 and 1. |
+| `ms` | Bahasa Melayu (Malay) | Also used for `ms-*`. No plural forms: **single** form. |
 
 Adding a locale: create `src/locales/<code>/` with the same 13 domain files,
 add the code to `APP_LOCALES` in `src/lib/locales.ts`, add the native label to
@@ -82,10 +92,11 @@ file, never in `common.json` as a one-off.
 - Interpolation is named: `{count}`, `{name}`, `{path}` — never concatenate
   translated fragments.
 - Plurals use vue-i18n pipe syntax: `{count} commit | {count} commits`.
-  pt-BR, pt-PT, el and it also have two forms; fa has two; zh-CN, zh-TW, ja,
-  ko, th, id, vi and hu (after numerals) use a **single** form. ru, pl, uk and
-  cs use three; he uses three (`one | two | other`); ro uses three
-  (`one | few | other`); ar uses six and must follow
+  pt-BR, pt-PT, el and it also have two forms; fa, da, fi, nb, bg, ca and bn
+  have two; zh-CN, zh-TW, ja, ko, th, id, vi, ms and hu (after numerals) use a
+  **single** form. ru, pl, uk, cs, hr and sr use three; he uses three
+  (`one | two | other`); ro uses three (`one | few | other`); sk uses four
+  (`one | few | many | other`); ar uses six and must follow
   `zero | one | two | few | many | other`.
 - Sentence case for sentences, no trailing period for labels and buttons.
 - Never put HTML in messages; build markup around the string.

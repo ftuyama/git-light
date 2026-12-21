@@ -216,6 +216,102 @@ defineProps<{ locale: AppLocale | null }>()
         <rect y="5.34" width="24" height="5.33" fill="#fff" />
         <rect y="10.67" width="24" height="5.33" fill="#477050" />
       </template>
+      <template v-else-if="locale === 'da'">
+        <rect width="24" height="16" fill="#c8102e" />
+        <rect x="7" width="3" height="16" fill="#fff" />
+        <rect y="6.5" width="24" height="3" fill="#fff" />
+      </template>
+      <template v-else-if="locale === 'fi'">
+        <rect width="24" height="16" fill="#fff" />
+        <rect x="7" width="3" height="16" fill="#003580" />
+        <rect y="6.5" width="24" height="3" fill="#003580" />
+      </template>
+      <template v-else-if="locale === 'nb'">
+        <rect width="24" height="16" fill="#ba0c2f" />
+        <rect x="6.5" width="5" height="16" fill="#fff" />
+        <rect y="5.5" width="24" height="5" fill="#fff" />
+        <rect x="7.7" width="2.6" height="16" fill="#00205b" />
+        <rect y="6.7" width="24" height="2.6" fill="#00205b" />
+      </template>
+      <template v-else-if="locale === 'bg'">
+        <rect width="24" height="5.34" fill="#fff" />
+        <rect y="5.34" width="24" height="5.33" fill="#00966e" />
+        <rect y="10.67" width="24" height="5.33" fill="#d62612" />
+      </template>
+      <template v-else-if="locale === 'ca'">
+        <rect width="24" height="16" fill="#fcdd09" />
+        <g fill="#da121a">
+          <rect y="1.78" width="24" height="1.78" />
+          <rect y="5.33" width="24" height="1.78" />
+          <rect y="8.89" width="24" height="1.78" />
+          <rect y="12.44" width="24" height="1.78" />
+        </g>
+      </template>
+      <template v-else-if="locale === 'hr'">
+        <rect width="24" height="5.34" fill="#ff0000" />
+        <rect y="5.34" width="24" height="5.33" fill="#fff" />
+        <rect y="10.67" width="24" height="5.33" fill="#171796" />
+        <rect x="9" y="3.6" width="6" height="7.2" fill="#fff" />
+        <g fill="#ff0000">
+          <rect x="9" y="3.6" width="1.5" height="1.8" />
+          <rect x="12" y="3.6" width="1.5" height="1.8" />
+          <rect x="10.5" y="5.4" width="1.5" height="1.8" />
+          <rect x="13.5" y="5.4" width="1.5" height="1.8" />
+          <rect x="9" y="7.2" width="1.5" height="1.8" />
+          <rect x="12" y="7.2" width="1.5" height="1.8" />
+          <rect x="10.5" y="9" width="1.5" height="1.8" />
+          <rect x="13.5" y="9" width="1.5" height="1.8" />
+        </g>
+      </template>
+      <template v-else-if="locale === 'sr'">
+        <rect width="24" height="5.34" fill="#c6363c" />
+        <rect y="5.34" width="24" height="5.33" fill="#0c4076" />
+        <rect y="10.67" width="24" height="5.33" fill="#fff" />
+        <path d="M8.2 4.2h3.6v3.6c0 1.6-1.8 2.6-1.8 2.6s-1.8-1-1.8-2.6Z" fill="#c6363c" />
+        <path d="M10 5v3.2M8.8 6.4h2.4" stroke="#fff" stroke-width="0.7" />
+        <path d="M8.2 4.2 10 3l1.8 1.2Z" fill="#edb92e" />
+      </template>
+      <template v-else-if="locale === 'sk'">
+        <rect width="24" height="5.34" fill="#fff" />
+        <rect y="5.34" width="24" height="5.33" fill="#0b4ea2" />
+        <rect y="10.67" width="24" height="5.33" fill="#ee1c25" />
+        <path
+          d="M7 4.4h6v4.8c0 1.9-3 3.2-3 3.2s-3-1.3-3-3.2Z"
+          fill="#ee1c25"
+          stroke="#fff"
+          stroke-width="0.5"
+        />
+        <path
+          d="M10 5.4v5.6M10 6.6c-.8-.8-1.6-.4-1.6.2M10 6.6c.8-.8 1.6-.4 1.6.2M10 8.4c-.8-.8-1.6-.4-1.6.2M10 8.4c.8-.8 1.6-.4 1.6.2"
+          fill="none"
+          stroke="#fff"
+          stroke-width="0.6"
+        />
+      </template>
+      <template v-else-if="locale === 'bn'">
+        <rect width="24" height="16" fill="#006a4e" />
+        <circle cx="10" cy="8" r="4.4" fill="#f42a41" />
+      </template>
+      <template v-else-if="locale === 'ms'">
+        <rect width="24" height="16" fill="#fff" />
+        <g fill="#cc0001">
+          <rect width="24" height="1.15" />
+          <rect y="2.29" width="24" height="1.15" />
+          <rect y="4.57" width="24" height="1.15" />
+          <rect y="6.86" width="24" height="1.15" />
+          <rect y="9.14" width="24" height="1.15" />
+          <rect y="11.43" width="24" height="1.15" />
+          <rect y="13.71" width="24" height="1.15" />
+        </g>
+        <rect width="12" height="8.6" fill="#010066" />
+        <circle cx="5.4" cy="4.3" r="2.6" fill="#ffcc00" />
+        <circle cx="6.4" cy="4.3" r="2.2" fill="#010066" />
+        <polygon
+          points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"
+          fill="#ffcc00"
+          transform="translate(8.6 4.3) scale(1.5)"
+        />
+      </template>
     </svg>
   </span>
 </template>

@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Grana / oznaka",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Vrijeme"
+  },
+  "showColumns": "Prikaži stupce",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Vrijeme",
+    "timeIndicators": "Vremenski pokazatelji",
+    "mergeIndicators": "Pokazatelji spajanja"
+  },
+  "empty": {
+    "title": "Još nema commitova",
+    "body": "Napravite prvi commit da bi se povijest pojavila ovdje."
+  },
+  "loadingMore": "Učitavanje više commitova…",
+  "commitRow": {
+    "hiddenRefs": "+{count} više",
+    "mergeCommit": "Merge commit"
+  },
+  "branchInput": {
+    "placeholder": "Unesite naziv grane"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commita",
+    "createBranch": "Stvori granu ovdje",
+    "mergeBranchIntoCurrent": "Spoji {branch} u {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} na {branch}",
+    "deleteBranch": "Izbriši {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Poništi commit",
+    "mergeIntoCurrent": "Spoji u trenutnu granu",
+    "merge": "Spoji",
+    "squashMerge": "Squash spajanje",
+    "rebaseFromHere": "Rebase odavde",
+    "interactiveRebase": "Interaktivni rebase odavde",
+    "resetToHere": "Vrati trenutnu granu na ovo mjesto",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopiraj SHA",
+    "openOnGithub": "Otvori na GitHubu",
+    "hideAuthor": "Sakrij commitove autora {name}",
+    "cherryPickCount": "Cherry-pick odabranih commitova ({count})…",
+    "squashCount": "Squash odabranih commitova ({count})…",
+    "rebaseSelection": "Rebase odabranih commitova…",
+    "clearSelection": "Očisti odabir",
+    "compareSelection": "Usporedi odabrane commitove",
+    "copyTagName": "Kopiraj naziv oznake"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout lokalne grane",
+    "createBranch": "Stvori granu ovdje",
+    "createWorktree": "Stvori worktree iz grane",
+    "mergeIntoCurrent": "Spoji u trenutnu granu",
+    "rebaseCurrentOntoThis": "Rebase trenutne grane na ovu",
+    "interactiveRebaseOntoThis": "Interaktivni rebase na ovu…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktivni rebase {current} na {branch}…",
+    "cherryPickTip": "Cherry-pick vršnog commita",
+    "copyBranchName": "Kopiraj naziv grane",
+    "copyTipSha": "Kopiraj SHA vršnog commita",
+    "copyCommitLink": "Kopiraj poveznicu na commit na GitHubu",
+    "copyBranchLink": "Kopiraj poveznicu na granu na GitHubu",
+    "copy": "Kopiraj",
+    "compareWithCurrent": "Usporedi s trenutnom",
+    "setUpstream": "Postavi upstream…",
+    "rename": "Preimenuj…",
+    "pin": "Prikvači u favorite",
+    "unpin": "Otkvači iz favorita",
+    "createTag": "Stvori oznaku ovdje…",
+    "deleteRemote": "Izbriši udaljenu granu",
+    "delete": "Izbriši granu",
+    "rebaseSelectionOnto": "Rebase odabranih commitova ({count}) na ovu granu",
+    "solo": "Solo",
+    "stopSolo": "Prekini Solo"
+  },
+  "stashMenu": {
+    "apply": "Primijeni stash",
+    "pop": "Pop stash",
+    "delete": "Izbriši stash",
+    "editMessage": "Uredi poruku stasha"
+  },
+  "stashRow": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "unknownBase": "nepoznata baza",
+    "hint": "baza {sha} · izvan prikaza",
+    "hintWithSubject": "baza {sha} · {subject} · izvan prikaza",
+    "title": "Stash stvoren na {base}. Ovaj commit nije u učitanom prozoru (učitajte više commitova) ili je prepisan ispravkom/rebaseom — u tom slučaju primijenite stash ručno na sljedeći commit.",
+    "titleWithSubject": "Stash stvoren na {base}, „{subject}“. Ovaj commit nije u učitanom prozoru (učitajte više commitova) ili je prepisan ispravkom/rebaseom — u tom slučaju primijenite stash ručno na sljedeći commit.",
+    "boxTitleNoBase": "Stash (nepoznata baza)",
+    "boxTitle": "Stash na {sha}",
+    "boxTitleOutsideView": "Stash na {sha} — izvan učitanog prikaza",
+    "boxTitleOutsideViewWithSubject": "Stash na {sha} „{subject}“ — izvan učitanog prikaza"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Poruka commita",
+    "worktreeOn": "na {branch}",
+    "status": {
+      "modified": "Promijenjeno",
+      "added": "Dodano",
+      "deleted": "Izbrisano",
+      "renamed": "Preimenovano",
+      "copied": "Kopirano",
+      "conflicted": "U sukobu",
+      "ignored": "Zanemareno"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA kopiran u međuspremnik",
+    "openingOnGithub": "Otvaranje commita na GitHubu",
+    "noGithubRemote": "Za ovaj repozitorij nije konfiguriran GitHub udaljeni repozitorij",
+    "clipboardUnavailable": "Međuspremnik nije dostupan",
+    "copyFailed": "Kopiranje u međuspremnik nije uspjelo",
+    "copied": "Kopirano: {target}",
+    "selectionNotLoaded": "Neki odabrani commitovi nisu učitani.",
+    "linearRangeRequired": "Odaberite neprekinuti, linearni raspon na trenutnoj grani.",
+    "rebaseFromHead": "Odabrani raspon mora uključivati vrh trenutne grane.",
+    "rootCommitRange": "Raspon koji počinje korijenskim commitom ne može se rebasati."
+  },
+  "copyTarget": {
+    "branchName": "naziv grane",
+    "commitSha": "SHA commita",
+    "link": "poveznica",
+    "tagName": "naziv oznake"
+  },
+  "timeMarkers": {
+    "hour1": "prije 1 sat",
+    "hours2": "prije 2 sata",
+    "hours6": "prije 6 sati",
+    "day1": "prije 1 dan",
+    "days2": "prije 2 dana",
+    "week1": "prije 1 tjedan",
+    "weeks2": "prije 2 tjedna",
+    "month1": "prije 1 mjesec",
+    "months2": "prije 2 mjeseca",
+    "months3": "prije 3 mjeseca",
+    "months6": "prije 6 mjeseci",
+    "year1": "prije 1 godinu",
+    "years2": "prije 2 godine",
+    "years5": "prije 5 godina"
+  },
+  "conflictBanner": {
+    "merge": "Pri pokušaju spajanja u {target} pronađen je {count} sukob datoteke | Pri pokušaju spajanja u {target} pronađena su {count} sukoba datoteke | Pri pokušaju spajanja u {target} pronađeno je {count} sukoba datoteke",
+    "rebase": "Pri rebaseu je pronađen {count} sukob datoteke | Pri rebaseu su pronađena {count} sukoba datoteke | Pri rebaseu je pronađeno {count} sukoba datoteke",
+    "cherryPick": "Pri pokušaju cherry-picka na {target} pronađen je {count} sukob datoteke | Pri pokušaju cherry-picka na {target} pronađena su {count} sukoba datoteke | Pri pokušaju cherry-picka na {target} pronađeno je {count} sukoba datoteke",
+    "revert": "Pri pokušaju poništavanja promjena na {target} pronađen je {count} sukob datoteke | Pri pokušaju poništavanja promjena na {target} pronađena su {count} sukoba datoteke | Pri pokušaju poništavanja promjena na {target} pronađeno je {count} sukoba datoteke",
+    "pending": "U {target} je {count} neriješen sukob | U {target} su {count} neriješena sukoba | U {target} je {count} neriješenih sukoba"
+  },
+  "viewMenu": {
+    "title": "Opcije prikaza",
+    "heading": "Prikaz commitova",
+    "onlyMyWork": "Samo moj rad",
+    "hiddenAuthors": "Sakrij commitove autora",
+    "noAuthors": "Nema autora u prikazu",
+    "clearHiddenAuthors": "Prikaži sve autore",
+    "resetFilters": "Poništi filtre prikaza",
+    "showHiddenBranches": "Prikaži skrivene grane ({count})",
+    "stopSoloing": "Prekini Solo ({count})",
+    "showHiddenRefs": "Prikaži skrivene oznake/udaljene ({count})"
+  },
+  "emptyFiltered": {
+    "title": "Nijedan commit ne odgovara filtrima prikaza",
+    "body": "Vaši filtri skrivaju sve učitane commitove. Poništite ih da biste ponovno vidjeli povijest.",
+    "reset": "Poništi filtre prikaza"
+  },
+  "detachedHead": {
+    "title": "Odvojeni HEAD",
+    "message": "Commitovi napravljeni ovdje nisu povezani ni s jednom granom.",
+    "createBranch": "Stvori granu ovdje"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Na koju granu rebasati odabrane commitove?"
+  },
+  "rebaseFromHere": "Rebase trenutne grane na ovaj commit"
+}

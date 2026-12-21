@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Измењене датотеке",
+    "files": "Датотеке",
+    "changes": "Измене ({count})",
+    "staged": "Припремљено ({count})",
+    "conflicts": "Конфликти ({count})"
+  },
+  "actions": {
+    "discardAll": "Одбаци све измене",
+    "stageAll": "Припреми све",
+    "unstageAll": "Уклони све из припреме",
+    "stageSelected": "Припреми изабрано ({count})",
+    "unstageSelected": "Уклони изабрано из припреме ({count})",
+    "discardSelected": "Одбаци изабрано ({count})",
+    "stage": "Припреми",
+    "unstage": "Уклони из припреме",
+    "discard": "Одбаци",
+    "clearSelection": "Очисти избор",
+    "selectedCount": "Изабрано {count}",
+    "stashSelected": "Стешуј"
+  },
+  "state": {
+    "loadingFiles": "Учитавање датотека…",
+    "noFilesInCommit": "Нема измењених датотека у овом комиту",
+    "noChangesBetweenCommits": "Нема измена датотека између ових комита",
+    "noUnstaged": "Нема неприпремљених измена",
+    "nothingStaged": "Припремите датотеке да бисте их комитовали"
+  },
+  "changes": {
+    "summary": "{count} измењена датотека на грани {branch} | {count} измењене датотеке на грани {branch} | {count} измењених датотека на грани {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP на грани {branch}",
+    "wip": "WIP",
+    "close": "Затвори датотеке стеша",
+    "nothingToStash": "Нема шта да се стешује."
+  },
+  "commit": {
+    "summary": "Комитуј измене у {count} датотеци | Комитуј измене у {count} датотеке | Комитуј измене у {count} датотека",
+    "summaryAmend": "Допуни измене у {count} датотеци | Допуни измене у {count} датотеке | Допуни измене у {count} датотека",
+    "summaryRequired": "Унесите поруку за комит",
+    "summaryPlaceholder": "Наслов комита",
+    "summaryPlaceholderAmend": "Наслов комита (празно задржава претходну поруку)",
+    "summaryLimit": "До {count} знакова",
+    "descriptionPlaceholder": "Опис",
+    "noCommitsToAmend": "Још нема комита за допуну",
+    "amend": "Допуни претходни комит",
+    "commitAndPush": "Комитуј и пошаљи",
+    "amendAndPush": "Допуни и пошаљи",
+    "commitAndForcePush": "Комитуј и присилно пошаљи (са закупом)",
+    "amendAndForcePush": "Допуни и присилно пошаљи (са закупом)",
+    "commitOptions": "Опције комита",
+    "shaCopied": "SHA је копиран у међуспремник",
+    "mergeCommit": "Комит спајања",
+    "parents": "Родитељи:"
+  },
+  "compare": {
+    "title": "Упоређивање комита",
+    "filesChanged": "{count} датотека измењена | {count} датотеке измењене | {count} датотека измењено",
+    "hint": "Shift+клик на други комит за упоређивање",
+    "exit": "Изађи из режима упоређивања"
+  },
+  "multiSelect": {
+    "count": "Изабрано {count} комита",
+    "title": "Приказ разлика за {count} комита"
+  },
+  "fileHistory": {
+    "title": "Историја датотеке"
+  },
+  "fileMenu": {
+    "viewHistory": "Историја датотеке",
+    "revealInFinder": "Прикажи у Finder-у",
+    "copyPath": "Копирај путању датотеке",
+    "pathCopied": "Путања је копирана у међуспремник",
+    "viewDiff": "Прикажи разлике",
+    "restoreVersion": "Врати датотеку из ове верзије",
+    "useOurs": "Узми тренутну ({branch})",
+    "useTheirs": "Узми долазећу ({branch})",
+    "markResolved": "Означи као решено",
+    "markConflicted": "Означи као конфликт",
+    "resolveConflict": "Реши конфликт",
+    "stage": "Припреми измене",
+    "unstage": "Уклони измене из припреме",
+    "discard": "Одбаци измене",
+    "ignore": "Занемари",
+    "ignoreFile": "Занемари '{name}'",
+    "ignoreFolder": "Све датотеке у '{folder}/'",
+    "ignoreExtension": "Све датотеке са наставком '{extension}'",
+    "stashFile": "Стешуј датотеку",
+    "fileBlame": "Блејм датотеке",
+    "openFile": "Отвори датотеку",
+    "createPatch": "Направи закрпу од измена датотеке",
+    "deleteFile": "Обриши датотеку",
+    "stageFile": "Припреми датотеку",
+    "unstageFile": "Уклони датотеку из припреме",
+    "applyStashedFile": "Примени стешовану датотеку",
+    "ignoreAndStopTracking": "Занемари и престани да пратиш",
+    "openInMergeTool": "Отвори у спољном алату за спајање",
+    "openInDiffTool": "Отвори у спољном алату за разлике",
+    "openInExternalEditor": "Отвори у спољном уређивачу",
+    "openInDefaultProgram": "Отвори датотеку у подразумеваном програму",
+    "editFile": "Уреди датотеку"
+  },
+  "view": {
+    "aria": "Приказ листе датотека",
+    "path": "Путања",
+    "tree": "Стабло"
+  },
+  "status": {
+    "modified": "Измењено",
+    "added": "Додато",
+    "deleted": "Обрисано",
+    "renamed": "Преименовано",
+    "conflicted": "У конфликту",
+    "copied": "Копирано",
+    "ignored": "Занемарено"
+  }
+}

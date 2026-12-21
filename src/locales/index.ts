@@ -407,6 +407,146 @@ import huWorkingTree from './hu/workingTree.json'
  * They are imported statically: the whole catalog is a few tens of KB, and
  * non-component code (`appMenu`, `format`, toasts) needs `t()` synchronously.
  */
+import daBranches from './da/branches.json'
+import daCommon from './da/common.json'
+import daConflicts from './da/conflicts.json'
+import daDiff from './da/diff.json'
+import daErrors from './da/errors.json'
+import daGraph from './da/graph.json'
+import daMenu from './da/menu.json'
+import daPalette from './da/palette.json'
+import daRebase from './da/rebase.json'
+import daSettings from './da/settings.json'
+import daShell from './da/shell.json'
+import daShortcuts from './da/shortcuts.json'
+import daWorkingTree from './da/workingTree.json'
+
+import fiBranches from './fi/branches.json'
+import fiCommon from './fi/common.json'
+import fiConflicts from './fi/conflicts.json'
+import fiDiff from './fi/diff.json'
+import fiErrors from './fi/errors.json'
+import fiGraph from './fi/graph.json'
+import fiMenu from './fi/menu.json'
+import fiPalette from './fi/palette.json'
+import fiRebase from './fi/rebase.json'
+import fiSettings from './fi/settings.json'
+import fiShell from './fi/shell.json'
+import fiShortcuts from './fi/shortcuts.json'
+import fiWorkingTree from './fi/workingTree.json'
+
+import nbBranches from './nb/branches.json'
+import nbCommon from './nb/common.json'
+import nbConflicts from './nb/conflicts.json'
+import nbDiff from './nb/diff.json'
+import nbErrors from './nb/errors.json'
+import nbGraph from './nb/graph.json'
+import nbMenu from './nb/menu.json'
+import nbPalette from './nb/palette.json'
+import nbRebase from './nb/rebase.json'
+import nbSettings from './nb/settings.json'
+import nbShell from './nb/shell.json'
+import nbShortcuts from './nb/shortcuts.json'
+import nbWorkingTree from './nb/workingTree.json'
+
+import bgBranches from './bg/branches.json'
+import bgCommon from './bg/common.json'
+import bgConflicts from './bg/conflicts.json'
+import bgDiff from './bg/diff.json'
+import bgErrors from './bg/errors.json'
+import bgGraph from './bg/graph.json'
+import bgMenu from './bg/menu.json'
+import bgPalette from './bg/palette.json'
+import bgRebase from './bg/rebase.json'
+import bgSettings from './bg/settings.json'
+import bgShell from './bg/shell.json'
+import bgShortcuts from './bg/shortcuts.json'
+import bgWorkingTree from './bg/workingTree.json'
+
+import caBranches from './ca/branches.json'
+import caCommon from './ca/common.json'
+import caConflicts from './ca/conflicts.json'
+import caDiff from './ca/diff.json'
+import caErrors from './ca/errors.json'
+import caGraph from './ca/graph.json'
+import caMenu from './ca/menu.json'
+import caPalette from './ca/palette.json'
+import caRebase from './ca/rebase.json'
+import caSettings from './ca/settings.json'
+import caShell from './ca/shell.json'
+import caShortcuts from './ca/shortcuts.json'
+import caWorkingTree from './ca/workingTree.json'
+
+import hrBranches from './hr/branches.json'
+import hrCommon from './hr/common.json'
+import hrConflicts from './hr/conflicts.json'
+import hrDiff from './hr/diff.json'
+import hrErrors from './hr/errors.json'
+import hrGraph from './hr/graph.json'
+import hrMenu from './hr/menu.json'
+import hrPalette from './hr/palette.json'
+import hrRebase from './hr/rebase.json'
+import hrSettings from './hr/settings.json'
+import hrShell from './hr/shell.json'
+import hrShortcuts from './hr/shortcuts.json'
+import hrWorkingTree from './hr/workingTree.json'
+
+import srBranches from './sr/branches.json'
+import srCommon from './sr/common.json'
+import srConflicts from './sr/conflicts.json'
+import srDiff from './sr/diff.json'
+import srErrors from './sr/errors.json'
+import srGraph from './sr/graph.json'
+import srMenu from './sr/menu.json'
+import srPalette from './sr/palette.json'
+import srRebase from './sr/rebase.json'
+import srSettings from './sr/settings.json'
+import srShell from './sr/shell.json'
+import srShortcuts from './sr/shortcuts.json'
+import srWorkingTree from './sr/workingTree.json'
+
+import skBranches from './sk/branches.json'
+import skCommon from './sk/common.json'
+import skConflicts from './sk/conflicts.json'
+import skDiff from './sk/diff.json'
+import skErrors from './sk/errors.json'
+import skGraph from './sk/graph.json'
+import skMenu from './sk/menu.json'
+import skPalette from './sk/palette.json'
+import skRebase from './sk/rebase.json'
+import skSettings from './sk/settings.json'
+import skShell from './sk/shell.json'
+import skShortcuts from './sk/shortcuts.json'
+import skWorkingTree from './sk/workingTree.json'
+
+import bnBranches from './bn/branches.json'
+import bnCommon from './bn/common.json'
+import bnConflicts from './bn/conflicts.json'
+import bnDiff from './bn/diff.json'
+import bnErrors from './bn/errors.json'
+import bnGraph from './bn/graph.json'
+import bnMenu from './bn/menu.json'
+import bnPalette from './bn/palette.json'
+import bnRebase from './bn/rebase.json'
+import bnSettings from './bn/settings.json'
+import bnShell from './bn/shell.json'
+import bnShortcuts from './bn/shortcuts.json'
+import bnWorkingTree from './bn/workingTree.json'
+
+import msBranches from './ms/branches.json'
+import msCommon from './ms/common.json'
+import msConflicts from './ms/conflicts.json'
+import msDiff from './ms/diff.json'
+import msErrors from './ms/errors.json'
+import msGraph from './ms/graph.json'
+import msMenu from './ms/menu.json'
+import msPalette from './ms/palette.json'
+import msRebase from './ms/rebase.json'
+import msSettings from './ms/settings.json'
+import msShell from './ms/shell.json'
+import msShortcuts from './ms/shortcuts.json'
+import msWorkingTree from './ms/workingTree.json'
+
 const messages = {
   en: {
     common: enCommon,
@@ -829,6 +969,156 @@ const messages = {
     shortcuts: huShortcuts,
     workingTree: huWorkingTree,
   },
+  'da': {
+    branches: daBranches,
+    common: daCommon,
+    conflicts: daConflicts,
+    diff: daDiff,
+    errors: daErrors,
+    graph: daGraph,
+    menu: daMenu,
+    palette: daPalette,
+    rebase: daRebase,
+    settings: daSettings,
+    shell: daShell,
+    shortcuts: daShortcuts,
+    workingTree: daWorkingTree,
+  },
+  'fi': {
+    branches: fiBranches,
+    common: fiCommon,
+    conflicts: fiConflicts,
+    diff: fiDiff,
+    errors: fiErrors,
+    graph: fiGraph,
+    menu: fiMenu,
+    palette: fiPalette,
+    rebase: fiRebase,
+    settings: fiSettings,
+    shell: fiShell,
+    shortcuts: fiShortcuts,
+    workingTree: fiWorkingTree,
+  },
+  'nb': {
+    branches: nbBranches,
+    common: nbCommon,
+    conflicts: nbConflicts,
+    diff: nbDiff,
+    errors: nbErrors,
+    graph: nbGraph,
+    menu: nbMenu,
+    palette: nbPalette,
+    rebase: nbRebase,
+    settings: nbSettings,
+    shell: nbShell,
+    shortcuts: nbShortcuts,
+    workingTree: nbWorkingTree,
+  },
+  'bg': {
+    branches: bgBranches,
+    common: bgCommon,
+    conflicts: bgConflicts,
+    diff: bgDiff,
+    errors: bgErrors,
+    graph: bgGraph,
+    menu: bgMenu,
+    palette: bgPalette,
+    rebase: bgRebase,
+    settings: bgSettings,
+    shell: bgShell,
+    shortcuts: bgShortcuts,
+    workingTree: bgWorkingTree,
+  },
+  'ca': {
+    branches: caBranches,
+    common: caCommon,
+    conflicts: caConflicts,
+    diff: caDiff,
+    errors: caErrors,
+    graph: caGraph,
+    menu: caMenu,
+    palette: caPalette,
+    rebase: caRebase,
+    settings: caSettings,
+    shell: caShell,
+    shortcuts: caShortcuts,
+    workingTree: caWorkingTree,
+  },
+  'hr': {
+    branches: hrBranches,
+    common: hrCommon,
+    conflicts: hrConflicts,
+    diff: hrDiff,
+    errors: hrErrors,
+    graph: hrGraph,
+    menu: hrMenu,
+    palette: hrPalette,
+    rebase: hrRebase,
+    settings: hrSettings,
+    shell: hrShell,
+    shortcuts: hrShortcuts,
+    workingTree: hrWorkingTree,
+  },
+  'sr': {
+    branches: srBranches,
+    common: srCommon,
+    conflicts: srConflicts,
+    diff: srDiff,
+    errors: srErrors,
+    graph: srGraph,
+    menu: srMenu,
+    palette: srPalette,
+    rebase: srRebase,
+    settings: srSettings,
+    shell: srShell,
+    shortcuts: srShortcuts,
+    workingTree: srWorkingTree,
+  },
+  'sk': {
+    branches: skBranches,
+    common: skCommon,
+    conflicts: skConflicts,
+    diff: skDiff,
+    errors: skErrors,
+    graph: skGraph,
+    menu: skMenu,
+    palette: skPalette,
+    rebase: skRebase,
+    settings: skSettings,
+    shell: skShell,
+    shortcuts: skShortcuts,
+    workingTree: skWorkingTree,
+  },
+  'bn': {
+    branches: bnBranches,
+    common: bnCommon,
+    conflicts: bnConflicts,
+    diff: bnDiff,
+    errors: bnErrors,
+    graph: bnGraph,
+    menu: bnMenu,
+    palette: bnPalette,
+    rebase: bnRebase,
+    settings: bnSettings,
+    shell: bnShell,
+    shortcuts: bnShortcuts,
+    workingTree: bnWorkingTree,
+  },
+  'ms': {
+    branches: msBranches,
+    common: msCommon,
+    conflicts: msConflicts,
+    diff: msDiff,
+    errors: msErrors,
+    graph: msGraph,
+    menu: msMenu,
+    palette: msPalette,
+    rebase: msRebase,
+    settings: msSettings,
+    shell: msShell,
+    shortcuts: msShortcuts,
+    workingTree: msWorkingTree,
+  },
 }
 
 /**
@@ -845,6 +1135,10 @@ const PLURAL_CATEGORY_ORDER: Record<string, string[]> = {
   fa: ['one', 'other'],
   he: ['one', 'two', 'other'],
   ro: ['one', 'few', 'other'],
+  hr: ['one', 'few', 'other'],
+  sr: ['one', 'few', 'other'],
+  sk: ['one', 'few', 'many', 'other'],
+  bn: ['one', 'other'],
 }
 
 const pluralRules: Record<string, (choice: number, choicesLength: number) => number> =

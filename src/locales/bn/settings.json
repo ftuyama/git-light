@@ -1,0 +1,315 @@
+{
+  "button": "সেটিংস",
+  "dialog": {
+    "title": "পছন্দসমূহ",
+    "close": "পছন্দসমূহ বন্ধ করুন"
+  },
+  "categories": {
+    "general": "সাধারণ",
+    "appearance": "চেহারা",
+    "editor": "এডিটর",
+    "interface": "ইন্টারফেস",
+    "language": "ভাষা",
+    "views": "ভিউ",
+    "commitGraph": "কমিট গ্রাফ",
+    "sidebar": "সাইডবার",
+    "repository": "রিপোজিটরি",
+    "changes": "পরিবর্তন",
+    "commits": "কমিট",
+    "sync": "সিঙ্ক",
+    "application": "অ্যাপ্লিকেশন",
+    "privacy": "গোপনীয়তা",
+    "shortcuts": "শর্টকাট",
+    "credits": "ক্রেডিট"
+  },
+  "appearance": {
+    "theme": "কালার থিম",
+    "themeDescription": "অ্যাপ ইন্টারফেসের জন্য একটি কালার প্যালেট বেছে নিন।",
+    "typography": "টাইপোগ্রাফি",
+    "codeColors": "কোডের রঙ",
+    "codeColorsDescription": "ডিফ ও ব্লেইমে কোডের জন্য ব্যবহৃত সিনট্যাক্স রঙ বেছে নিন।"
+  },
+  "syntaxThemes": {
+    "app": "অ্যাপ থিমের সাথে মেলান",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "ইন্টারফেস মোড",
+    "description": "বেসিক মোড স্ট্যাশ, রিবেস ও টার্মিনালের মতো উন্নত অ্যাকশন লুকায়। অ্যাডভান্সড মোড সবকিছু দেখায়।",
+    "basic": "বেসিক",
+    "basicDescription": "শুধু প্রয়োজনীয় Git অ্যাকশন। স্ট্যাশ, রিবেস, চেরি-পিক, ট্যাগ ইত্যাদি লুকায়।",
+    "advanced": "অ্যাডভান্সড",
+    "advancedDescription": "পূর্ণ টুলবার, সাইডবার সেকশন ও কমিট অ্যাকশন।"
+  },
+  "fontSize": {
+    "title": "ফন্টের আকার",
+    "description": "সারা অ্যাপে টেক্সট ও ইন্টারফেস উপাদানের আকার বাড়ান বা কমান।"
+  },
+  "language": {
+    "title": "ভাষা",
+    "description": "অ্যাপ ইন্টারফেসের ভাষা।",
+    "system": "সিস্টেম",
+    "systemDescription": "আপনার অপারেটিং সিস্টেমের ভাষা অনুসরণ করে। বর্তমানে {language}।"
+  },
+  "avatars": {
+    "title": "অ্যাভাটার",
+    "authorAvatars": "লেখকের অ্যাভাটার",
+    "authorAvatarsDescription": "কমিট লেখকদের জন্য GitHub ও Gravatar ইমেজ লোড করে। শুধু আদ্যক্ষর দেখাতে বন্ধ করুন এবং কোনো অ্যাভাটার রিকোয়েস্ট পাঠানো হবে না।",
+    "clearCache": "অ্যাভাটার ক্যাশ মুছুন",
+    "clearCacheDescription": "ক্যাশ করা GitHub লগইন ও ব্যর্থ লুকআপ ভুলে যান, তারপর আবার অ্যাভাটার সমাধান করুন।",
+    "clear": "মুছুন",
+    "cleared": "মুছে ফেলা হয়েছে"
+  },
+  "privacy": {
+    "description": "রিমোট ইমেজ ও কমিট লেখকদের জন্য ক্যাশ করা ডেটা নিয়ন্ত্রণ করুন।"
+  },
+  "toolbar": {
+    "title": "টুলবার",
+    "compact": "কমপ্যাক্ট টুলবার",
+    "compactDescription": "ছোট বাটন ও কম ফাঁকা জায়গাসহ আরও ছোট টুলবার ব্যবহার করুন।"
+  },
+  "layout": {
+    "panels": "প্যানেল",
+    "showLeftSidebar": "বাম সাইডবার দেখান",
+    "showLeftSidebarDescription": "বাম দিকে ব্রাঞ্চ সাইডবার দেখান।",
+    "showRightPanel": "ডান প্যানেল দেখান",
+    "showRightPanelDescription": "ডান দিকে ওয়ার্কিং ট্রি ও ডিফ প্যানেল দেখান।",
+    "reset": "রিসেট",
+    "resetDescription": "ডিফল্ট প্যানেল আকার পুনরুদ্ধার করুন এবং উভয় সাইড প্যানেল প্রসারিত করুন।",
+    "resetAction": "প্যানেল লেআউট রিসেট করুন"
+  },
+  "statusBar": {
+    "title": "স্ট্যাটাস বার",
+    "description": "নিচের স্ট্যাটাস বারে কোন আইটেম দেখাবে তা বেছে নিন।",
+    "version": "অ্যাপ সংস্করণ",
+    "versionDescription": "বাম প্রান্তে অ্যাপের সংস্করণ দেখান।",
+    "zoom": "জুম নিয়ন্ত্রণ",
+    "zoomDescription": "ইন্টারফেস জুম সিলেক্টর দেখান।",
+    "commits": "কমিট গণনা",
+    "commitsDescription": "গ্রাফে কতগুলো কমিট লোড হয়েছে তা দেখান।",
+    "output": "আউটপুট টগল",
+    "outputDescription": "Git আউটপুট প্যানেল খোলার বোতাম দেখান।",
+    "stagedChanged": "স্টেজ ও পরিবর্তিত ফাইল",
+    "stagedChangedDescription": "স্টেজ করা ও পরিবর্তিত ফাইলের সংখ্যা দেখান।"
+  },
+  "changes": {
+    "description": "ওয়ার্কিং ট্রি ও কমিট প্যানেলে পরিবর্তিত ফাইলগুলো কীভাবে তালিকাভুক্ত হবে তা নিয়ন্ত্রণ করুন।",
+    "fileList": "ফাইল তালিকা",
+    "treeView": "ট্রি ভিউ",
+    "treeViewDescription": "পরিবর্তিত ফাইলগুলোকে সংকুচিতযোগ্য ফোল্ডার অনুক্রমে দলবদ্ধ করুন।",
+    "mergeConflicts": "মার্জ কনফ্লিক্ট",
+    "mergeTool": "বাহ্যিক মার্জ টুল",
+    "mergeToolDescription": "কনফ্লিক্টের জন্য ব্যবহারযোগ্য Git mergetool-এর নাম (যেমন opendiff, meld, vscode)। git config merge.tool ব্যবহার করতে খালি রাখুন।",
+    "mergeToolPlaceholder": "git config merge.tool ব্যবহার করুন"
+  },
+  "commits": {
+    "description": "নতুন কমিটে প্রয়োগ হওয়া ডিফল্ট অপশন।",
+    "options": "কমিট অপশন",
+    "signOff": "কমিটে সাইন-অফ দিন",
+    "signOffDescription": "কমিট বার্তায় Signed-off-by ট্রেইলার যোগ করুন (--signoff)।",
+    "sign": "কমিট সাইন করুন (GPG/SSH)",
+    "signDescription": "GPG/SSH কী দিয়ে সাইন করুন (-S)। git config-এ user.signingkey থাকা প্রয়োজন।"
+  },
+  "commitGraph": {
+    "description": "গ্রাফে কোন কমিট দেখাবে এবং কোন কলাম দেখানো হবে তা নিয়ন্ত্রণ করুন।",
+    "history": "ইতিহাস",
+    "showAllBranches": "সব ব্রাঞ্চ দেখান",
+    "showAllBranchesDescription": "শুধু চেকআউট করা ব্রাঞ্চ নয়, প্রতিটি ব্রাঞ্চের কমিট দেখান।",
+    "recentCommits": "লোড করতে হবে সাম্প্রতিক কমিট",
+    "recentCommitsSummary": "গ্রাফের জন্য ফেচ করা সর্বোচ্চ কমিট সংখ্যা।",
+    "recentCommitsDescription": "গ্রাফের জন্য ফেচ করা সর্বোচ্চ কমিট সংখ্যা। সর্বনিম্ন {min}; {recommended} প্রস্তাবিত।",
+    "columns": "কলাম",
+    "columnsDescription": "গ্রাফের সারিতে কোন ঐচ্ছিক কলাম দেখাবে তা বেছে নিন।",
+    "indicators": "সূচক",
+    "timeIndicators": "সময় সূচক",
+    "timeIndicatorsDescription": "গ্রাফের কমিটগুলোর মধ্যে “এক সপ্তাহ আগে”-র মতো বিভাজক দেখান।",
+    "mergeIndicators": "মার্জ সূচক",
+    "mergeIndicatorsDescription": "কমিট বার্তা কলামে মার্জ আইকন দিয়ে মার্জ কমিট চিহ্নিত করুন।",
+    "columnWidths": "কলামের প্রস্থ",
+    "resetWidths": "প্রস্থ রিসেট করুন",
+    "columnWidthsDescription": "সঠিক পিক্সেল প্রস্থ, অথবা গ্রাফ হেডারে কলামের কিনারা টেনে আনুন।",
+    "filters": "ফিল্টার",
+    "onlyMyWork": "শুধু আমার কাজ",
+    "onlyMyWorkDescription": "প্রসঙ্গের জন্য আপনার সব কমিটের সাথে main/qa-র ফার্স্ট-প্যারেন্ট ইতিহাস দেখান। অন্যদের সাইড ব্রাঞ্চ লুকানো থাকবে। git user.email-এর ইমেইলের সাথে মেলানো হয়।",
+    "hiddenAuthors": "লুকানো লেখক",
+    "hiddenAuthorsDescription": "এই লেখকদের কমিট গ্রাফ থেকে লুকানো হয়। আরও লুকাতে কমিটের রাইট-ক্লিক মেনু ব্যবহার করুন।",
+    "noLoadedAuthors": "এখনও কোনো লেখক লোড হয়নি। দেখতে একটি রিপোজিটরি খুলুন।",
+    "clearHiddenAuthors": "সব লেখক দেখান"
+  },
+  "columnDescriptions": {
+    "author": "প্রতিটি সারিতে কমিট লেখকের অ্যাভাটার ও নাম দেখান।",
+    "sha": "প্রতিটি সারিতে সংক্ষিপ্ত কমিট হ্যাশ দেখান।",
+    "when": "প্রতিটি কমিট কত সময় আগে করা হয়েছে তা দেখান।"
+  },
+  "sidebar": {
+    "description": "ব্রাঞ্চ সাইডবারের প্রতিটি সেকশন কীভাবে দেখাবে তা বেছে নিন: প্রসারিত, হেডারে সংকুচিত, বা সম্পূর্ণ লুকানো।",
+    "sections": "সেকশন"
+  },
+  "sectionDescriptions": {
+    "favorites": "সাইডবারের উপরে পিন করা ব্রাঞ্চ দেখানো হয়।",
+    "localBranches": "লোকাল ব্রাঞ্চ তালিকা ও ব্রাঞ্চ গ্রুপ।",
+    "remoteBranches": "রিমোট অনুযায়ী দলবদ্ধ রিমোট-ট্র্যাকিং ব্রাঞ্চ।",
+    "tags": "রিপোজিটরিতে অ্যানোটেটেড ও লাইটওয়েট ট্যাগ।",
+    "stashes": "বার্তা ও ব্রাঞ্চ প্রসঙ্গসহ সংরক্ষিত স্ট্যাশ।",
+    "worktrees": "লিঙ্কড ওয়ার্কট্রি ও তাদের চেকআউট পাথ।"
+  },
+  "sync": {
+    "description": "অ্যাপ না ছেড়েই রিমোট-ট্র্যাকিং ব্রাঞ্চ হালনাগাদ রাখুন।",
+    "backgroundFetch": "ব্যাকগ্রাউন্ড ফেচ",
+    "autoFetchInterval": "অটো-ফেচের বিরতি",
+    "autoFetchIntervalDescription": "নির্ধারিত সময়ে নীরবে সব রিমোট ফেচ করুন। কোনো ব্যানার নেই, টোস্ট নেই — গ্রাফ নিজেই আপডেট হয়।"
+  },
+  "intervals": {
+    "disabled": "নিষ্ক্রিয়",
+    "everyMinute": "প্রতি মিনিটে",
+    "every5Minutes": "প্রতি 5 মিনিটে",
+    "every10Minutes": "প্রতি 10 মিনিটে",
+    "every30Minutes": "প্রতি 30 মিনিটে",
+    "everyHour": "প্রতি ঘণ্টায়",
+    "every2Hours": "প্রতি 2 ঘণ্টায়"
+  },
+  "credits": {
+    "version": "সংস্করণ {version}",
+    "description": "বিনামূল্যের ওপেন-সোর্স ডেস্কটপ Git ক্লায়েন্ট (Tauri 2, Vue 3, TypeScript, Rust) — কমিট গ্রাফ, ব্রাঞ্চ, স্টেজিং ও প্রকৃত লোকাল Git অপারেশনসহ GitKraken-এর গ্রাফ-প্রথম বিকল্প।",
+    "builtBy": "তৈরি করেছে",
+    "license": "{license} লাইসেন্স",
+    "website": "ওয়েবসাইট",
+    "sourceCode": "সোর্স কোড",
+    "sponsor": "Ko-fi-তে স্পনসর করুন",
+    "links": "লিঙ্ক",
+    "openSource": "ওপেন সোর্স",
+    "openSourceDescription": "এই প্রকল্প ও তাদের অবদানকারীদের জন্য Git Light সম্ভব হয়েছে।"
+  },
+  "columns": {
+    "author": "লেখক",
+    "sha": "SHA",
+    "when": "কখন"
+  },
+  "columnWidths": {
+    "refs": "ব্রাঞ্চ / ট্যাগ",
+    "graph": "গ্রাফ",
+    "commit": "কমিট",
+    "author": "লেখক",
+    "sha": "SHA",
+    "when": "কখন",
+    "ariaLabel": "{name} কলামের প্রস্থ",
+    "hidden": "{range} · লুকানো"
+  },
+  "sections": {
+    "favorites": "ফেভারিট",
+    "localBranches": "লোকাল",
+    "remoteBranches": "রিমোট",
+    "tags": "ট্যাগ",
+    "stashes": "স্ট্যাশ",
+    "worktrees": "ওয়ার্কট্রি"
+  },
+  "sectionStates": {
+    "expanded": "প্রসারিত",
+    "collapsed": "সংকুচিত",
+    "hidden": "লুকানো"
+  },
+  "themes": {
+    "default": {
+      "label": "ডিফল্ট",
+      "description": "নীল অ্যাকসেন্টসহ ডার্ক প্যালেট।"
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "বেগুনি ও গোলাপি অ্যাকসেন্টসহ ক্লাসিক Dracula থিম।"
+    },
+    "light": {
+      "label": "লাইট",
+      "description": "GitHub ও VS Code থেকে অনুপ্রাণিত পরিচ্ছন্ন হালকা প্যালেট।"
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "claude.ai থেকে অনুপ্রাণিত উষ্ণ গাঢ় কয়লা-রঙের ডার্ক প্যালেট।"
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "উজ্জ্বল নীল ও বেগুনি অ্যাকসেন্টসহ গাঢ় নীল Tokyo Night প্যালেট।"
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "ফ্রস্ট অ্যাকসেন্টসহ শীতল আর্কটিক নীল-ধূসর প্যালেট।"
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "জোরালো হলুদ ও মাটির রঙের উষ্ণ রেট্রো প্যালেট।"
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "কোমল গোলাপি ও আইরিস অ্যাকসেন্টসহ মৃদু মিডনাইট প্যালেট।"
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "নীল অ্যাকসেন্টসহ পরিচিত Atom One Dark প্যালেট।"
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Solarized থেকে কম কনট্রাস্টের উষ্ণ হালকা প্যালেট।"
+    },
+    "custom": {
+      "label": "কাস্টম",
+      "description": "নিজের বেস রঙ বেছে নিন, বাকিটা স্বয়ংক্রিয়ভাবে তৈরি হবে।"
+    },
+    "system": {
+      "label": "সিস্টেম",
+      "description": "আপনার অপারেটিং সিস্টেমের চেহারার সাথে মেলে।"
+    }
+  },
+  "customTheme": {
+    "title": "কাস্টম রঙ",
+    "description": "বেস রঙগুলো বেছে নিন। বর্ডার, হোভার অবস্থা, মৃদু টেক্সট ও সিনট্যাক্স হাইলাইটিং এগুলো থেকে তৈরি হয়।",
+    "reset": "রঙ রিসেট করুন",
+    "app": "পটভূমি",
+    "panel": "সারফেস",
+    "fg": "টেক্সট",
+    "accent": "অ্যাকসেন্ট",
+    "success": "সফলতা",
+    "warning": "সতর্কতা",
+    "danger": "বিপদ"
+  },
+  "shortcuts": {
+    "disable": "{name} শর্টকাট নিষ্ক্রিয় করুন",
+    "reset": "{name} শর্টকাট রিসেট করুন",
+    "conflictsWith": "সাথে সংঘর্ষ: {names}",
+    "description": "নতুন শর্টকাট রেকর্ড করতে একটি শর্টকাটে ক্লিক করুন। Esc বাতিল করে। সংঘর্ষগুলো হাইলাইট করা হয়।",
+    "restoreDefaults": "ডিফল্ট পুনরুদ্ধার করুন",
+    "disableTooltip": "নিষ্ক্রিয় করুন (শর্টকাট মুছুন)",
+    "resetTooltip": "ডিফল্টে রিসেট করুন",
+    "recordHint": "নতুন শর্টকাট রেকর্ড করতে ক্লিক করুন",
+    "recordingHint": "শর্টকাটের জন্য কী চাপুন, বাতিল করতে Esc",
+    "recording": "কী চাপুন…"
+  },
+  "search": {
+    "title": "সেটিংস খুঁজুন",
+    "open": "সেটিংস খুঁজুন",
+    "openTooltip": "সেটিংস খুঁজুন (/)",
+    "placeholder": "সেটিংস খুঁজুন…",
+    "resultOne": "{count}টি ফলাফল",
+    "resultMany": "{count}টি ফলাফল",
+    "empty": "“{query}”-এর সাথে মিলে এমন কোনো সেটিং নেই।",
+    "columnAuthor": "লেখক কলাম",
+    "columnSha": "SHA কলাম",
+    "columnWhen": "কখন কলাম",
+    "credits": "ক্রেডিট ও সংস্করণ",
+    "creditsDescription": "অ্যাপ সংস্করণ, লেখকের লিঙ্ক ও তৃতীয় পক্ষের ক্রেডিট।",
+    "shortcutDescription": "শর্টকাট · {category}"
+  },
+  "editor": {
+    "font": "ফন্ট",
+    "defaultFont": "ডিফল্ট",
+    "monospaceOnly": "শুধু মনোস্পেস ফন্ট দেখান",
+    "fontSize": "ফন্টের আকার",
+    "tabSize": "ট্যাবের আকার",
+    "display": "প্রদর্শন",
+    "syntaxHighlighting": "সিনট্যাক্স হাইলাইটিং",
+    "lineNumbers": "লাইন নম্বর দেখান",
+    "wordWrap": "ওয়ার্ড র‍্যাপ"
+  }
+}

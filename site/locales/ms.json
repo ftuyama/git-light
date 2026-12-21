@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Ikon aplikasi Git Light"
+  },
+  "nav": {
+    "screenshots": "Tangkapan Skrin",
+    "compare": "Bandingkan",
+    "download": "Muat turun",
+    "faq": "FAQ",
+    "github": "GitHub",
+    "language": "Bahasa"
+  },
+  "hint": {
+    "message": "Halaman ini juga tersedia dalam {language}.",
+    "view": "Lihat dalam {language}",
+    "close": "Tutup cadangan bahasa"
+  },
+  "seo": {
+    "title": "Git Light — Klien Git desktop sumber terbuka percuma dengan graf commit",
+    "description": "Git Light ialah klien Git desktop percuma dan sumber terbuka untuk macOS, Windows dan Linux dengan graf commit, bar sisi cabang, working tree, rebase interaktif dan operasi Git setempat sebenar. Alternatif ringan kepada GitKraken dan Sourcetree.",
+    "keywords": "klien Git, GUI Git desktop, graf commit, pelihat sejarah Git, aplikasi Git Tauri, klien Git sumber terbuka, klien Git macOS, alternatif GitKraken, alternatif Sourcetree, rebase interaktif, pengurus cabang",
+    "ogTitle": "Git Light — Klien Git desktop sumber terbuka percuma",
+    "ogDescription": "Cara yang lebih ringan untuk melihat sejarah Git anda. Graf commit, bar sisi cabang, working tree dan operasi Git setempat sebenar — dibina dengan Tauri 2, Vue 3, TypeScript dan Rust.",
+    "twitterDescription": "Graf commit, bar sisi cabang, working tree dan operasi Git setempat sebenar. Sumber terbuka dan percuma.",
+    "imageAlt": "Git Light memaparkan repositori AwesomeShop dengan tab repo, graf commit, bar sisi cabang dan working tree",
+    "pageDescription": "Klien Git desktop percuma untuk macOS, Windows dan Linux dengan graf commit, bar sisi cabang, working tree dan operasi Git setempat sebenar.",
+    "softwareDescription": "Klien Git desktop dengan graf commit, bar sisi cabang, working tree, rebase interaktif dan operasi Git setempat sebenar melalui Git CLI asli.",
+    "featureList": [
+      "Graf commit dengan lorong SVG yang divirtualkan",
+      "Clone daripada URL, init repo baharu dan penemuan folder",
+      "Tab berbilang repositori dengan alias, buka semula tab tertutup dan navigasi papan kekunci",
+      "Profil dengan tetapan dan tab repositori berasingan",
+      "Bar sisi cabang dengan folder berkumpulan, padam pukal dan seret-dan-lepas merge/rebase",
+      "Working tree dengan staging setiap hunk",
+      "Diff teks serta pratonton imej dengan zum dan lightbox",
+      "Log output Git dengan arahan yang dijalankan",
+      "Pintasan papan kekunci boleh tersuai",
+      "Auto-fetch pada selang yang boleh dikonfigurasikan",
+      "Lapisan blame dengan sejarah fail",
+      "Rebase interaktif",
+      "Fetch, pull, push dan segerak",
+      "Terminal terbenam di akar repo (⌘J)",
+      "Mod UI Basic dan Advanced",
+      "38 bahasa, termasuk antara muka kanan-ke-kiri Arab, Parsi dan Ibrani"
+    ],
+    "faq": [
+      {
+        "q": "Adakah Git Light benar-benar percuma?",
+        "a": "Ya. Dilesenkan MIT, tiada pelan berbayar, tiada percubaan, tiada iklan, tiada sekatan ciri. Setiap ciri yang disenaraikan di halaman ini tersedia dalam binaan percuma."
+      },
+      {
+        "q": "Adakah saya memerlukan akaun GitHub, GitLab atau Bitbucket?",
+        "a": "Tidak. Tiada log masuk, tiada kunci lesen dan tiada telemetri. Git Light berfungsi dengan mana-mana repositori pada cakera dan dengan mana-mana remote yang telah dikonfigurasikan oleh Git anda sendiri, melalui HTTPS atau SSH."
+      },
+      {
+        "q": "Adakah ia berfungsi luar talian?",
+        "a": "Ya. Melayari sejarah, graf commit, staging, diff, commit, cabang, merge, rebase dan stash semuanya operasi setempat. Hanya fetch, pull, push dan clone memerlukan akses rangkaian."
+      },
+      {
+        "q": "Adakah ia disertakan dengan pemasangan Git sendiri?",
+        "a": "Tidak — ia menjalankan binari <code>git</code> sistem anda, jadi konfigurasi, alias, pembantu kelayakan, kunci SSH, hook dan tingkah laku <code>.gitignore</code> sedia ada anda kekal tanpa perubahan."
+      },
+      {
+        "q": "Bolehkah saya menggunakan repositori sedia ada saya?",
+        "a": "Ya. Buka mana-mana folder yang mengandungi direktori <code>.git</code> (atau clone / init yang baharu). Git Light tidak menambah indeks proprietari dan tidak menulis fail tambahan ke dalam repositori anda."
+      },
+      {
+        "q": "Adakah ia berfungsi pada Mac Apple Silicon dan Intel?",
+        "a": "Apple Silicon (arm64) disokong sepenuhnya. Mac Intel tidak disokong oleh binaan semasa — saluran keluaran hanya menghasilkan <code>.dmg</code> <code>aarch64</code>. Binaan Windows x64 dan Linux x86_64 juga tersedia."
+      },
+      {
+        "q": "macOS mengatakan aplikasi rosak atau memindahkannya ke Trash.",
+        "a": "Itu ialah Gatekeeper yang bertindak balas terhadap tandatangan ad-hoc, bukan muat turun yang rosak — lihat <a href=\"#install\">nota pemasangan macOS</a>."
+      },
+      {
+        "q": "Bahasa apa yang disokong?",
+        "a": "38 bahasa, termasuk bahasa kanan-ke-kiri Arab, Parsi dan Ibrani. Antara muka mengikut bahasa OS anda dan boleh ditukar dalam Tetapan. Laman web ini tersedia dalam bahasa yang sama."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Sumber terbuka · Aplikasi desktop Tauri",
+    "title": "Git Light — cara yang lebih ringan untuk <span>melihat sejarah Git anda</span>",
+    "subtitle": "Klien Git desktop percuma dan sumber terbuka untuk macOS, Windows dan Linux. Layari sejarah commit pada graf yang pantas, urus cabang, stage perubahan dan jalankan arahan Git sebenar terhadap repositori setempat — tanpa akaun diperlukan.",
+    "download": "Muat turun",
+    "viewGithub": "Lihat di GitHub",
+    "getStarted": "Mula",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light memaparkan repositori AwesomeShop dengan tab repo, graf commit dengan lorong cabang, stash dan worktree berubah, bar sisi cabang, working tree dan susun atur tiga panel yang boleh diubah saiz"
+  },
+  "screenshots": {
+    "eyebrow": "Tangkapan Skrin",
+    "title": "Setiap paparan, sekilas pandang",
+    "subtitle": "Pelihat diff, ruang kerja konflik, blame, carian, palet arahan dan penampilan — tangkapan yang sama seperti dalam README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Pelihat diff",
+      "body": "Diff bersatu atau berpecah dengan penonjolan sintaks, blame dan stage/buang setiap hunk.",
+      "alt": "Pelihat diff dengan penonjolan sintaks dan staging setiap hunk"
+    },
+    "search": {
+      "title": "Carian",
+      "body": "Cari commit, fail dan cabang dari satu tindanan.",
+      "alt": "Lapisan carian menyenaraikan fail yang sepadan"
+    },
+    "palette": {
+      "title": "Palet arahan",
+      "body": "Jalankan fetch, pull, push, stash, merge, rebase dan banyak lagi dari ⌘K.",
+      "alt": "Palet arahan menyenaraikan arahan Git"
+    },
+    "settings": {
+      "title": "Penampilan dan tema",
+      "body": "Palet cerah dan gelap terbina dalam, serta palet tersuai dengan warna anda sendiri.",
+      "alt": "Keutamaan penampilan dengan grid palet warna"
+    },
+    "lightbox": {
+      "open": "Kembangkan tangkapan skrin",
+      "close": "Tutup tangkapan skrin",
+      "label": "Pratonton tangkapan skrin"
+    },
+    "conflict": {
+      "title": "Ruang kerja konflik",
+      "body": "Perubahan semasa dan masuk bersebelahan, output boleh diedit dan peleraian setiap baris.",
+      "alt": "Ruang kerja konflik merge tiga hala dengan panel semasa dan masuk serta output boleh diedit"
+    },
+    "blame": {
+      "title": "Paparan blame",
+      "body": "Kepengarangan baris demi baris dengan mesej commit, tarikh dan sejarah fail.",
+      "alt": "Paparan blame dengan blok pengarang, tarikh commit dan bar sisi sejarah fail"
+    }
+  },
+  "compare": {
+    "eyebrow": "Mengapa Git Light?",
+    "title": "Aliran kerja sama, tanpa beban",
+    "subtitle": "Ciri Git teras setaraf — percuma, sumber terbuka dan ringan.",
+    "note": "* GitHub Desktop ialah sumber terbuka tetapi berpusatkan GitHub. ** Tiada binaan Linux rasmi.",
+    "rows": [
+      {
+        "label": "Percuma + sumber terbuka (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ percuma, ❌ tertutup"
+      },
+      {
+        "label": "Tiada telemetri",
+        "gitkraken": "❌",
+        "githubDesktop": "separa",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Tiada akaun diperlukan",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Graf commit + cabang + staging",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "separa",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Staging hunk + editor konflik",
+        "gitkraken": "✅",
+        "githubDesktop": "separa",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Rebase interaktif",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Buat asal / buat semula + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "separa",
+        "sourcetree": "separa"
+      },
+      {
+        "label": "Diff imej + blame + sejarah fail",
+        "gitkraken": "✅",
+        "githubDesktop": "separa",
+        "sourcetree": "separa"
+      },
+      {
+        "label": "Tab berbilang repo",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Palet arahan + pintasan tersuai",
+        "gitkraken": "separa",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Penapis fokus: Hanya kerja saya, sembunyikan pengarang, Solo",
+        "gitkraken": "separa",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profil dengan tetapan dan repo dibuka berasingan",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 bahasa, termasuk RTL",
+        "gitkraken": "separa",
+        "githubDesktop": "separa",
+        "sourcetree": "separa"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Ringan, mengutamakan luar talian",
+        "gitkraken": "❌ berat",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ berat"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Di sebalik tabir",
+    "title": "Dibina dengan alatan moden",
+    "subtitle": "Shell desktop Tauri 2, pemapar Vue 3 dan lapisan arahan Git bertaip."
+  },
+  "install": {
+    "eyebrow": "Dapatkan aplikasi",
+    "title": "Muat turun Git Light",
+    "subtitle": "Aplikasi desktop percuma untuk macOS, Windows dan Linux — sumber terbuka, tanpa akaun diperlukan.",
+    "copy": "Salin",
+    "copied": "Disalin!",
+    "copyAria": "Salin arahan pemasangan",
+    "note": "Pemasangan mudah dengan satu arahan — tiada gesaan Gatekeeper.",
+    "guideTitle": "Panduan pemasangan",
+    "mac": {
+      "label": "Muat turun untuk macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Disyorkan:</strong> jalankan arahan satu baris di atas dalam Terminal — memasang ke Applications tanpa gesaan Gatekeeper. Jalankan semula untuk mengemas kini.",
+      "step2": "Atau muat turun <strong>.dmg</strong> di atas (Apple Silicon), buka dan seret <strong>Git Light</strong> ke <strong>Applications</strong>.",
+      "step3": "Lancarkan aplikasi — kemudian gunakan <strong>Git Light → Semak Kemas Kini…</strong> pada bila-bila masa untuk kekal terkini."
+    },
+    "windows": {
+      "label": "Muat turun untuk Windows",
+      "sub": "pemasang .exe",
+      "step1": "Muat turun <strong>pemasang .exe</strong> di atas.",
+      "step2": "Jalankan dan ikut wizard persediaan.",
+      "step3": "Lancarkan daripada menu Start — kemudian gunakan <strong>Git Light → Semak Kemas Kini…</strong> pada bila-bila masa untuk kekal terkini."
+    },
+    "linux": {
+      "label": "Muat turun untuk Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Muat turun <strong>.AppImage</strong> atau <strong>.deb</strong> di atas.",
+      "step2": "AppImage: jadikan boleh laku dengan <code>chmod +x *.AppImage</code> dan jalankan. Deb: pasang dengan <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Lancarkan aplikasi — kemudian gunakan <strong>Git Light → Semak Kemas Kini…</strong> pada bila-bila masa untuk kekal terkini."
+    },
+    "gatekeeper": {
+      "summary": "macOS mengatakan \"pindahkannya ke Trash\" atau enggan membukanya?",
+      "p1": "Pelayar melampirkan bendera kuarantin pada fail yang dimuat turun, yang disekat oleh macOS untuk aplikasi tanpa Apple Developer ID. Muat turun anda tidak rosak:",
+      "p2": "<strong>Pembaikan paling mudah:</strong> jalankan arahan pemasangan satu baris sebaliknya — muat turunnya melangkau bendera kuarantin sepenuhnya. Jika anda sudah memasang daripada <code>.dmg</code>, jalankan sekali dalam Terminal:"
+    },
+    "allReleases": {
+      "title": "Semua keluaran",
+      "body": "Versi terdahulu, jumlah semak dan pemasang khusus platform (.dmg, .exe, .msi, .AppImage, .deb, .rpm) tersedia di <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>halaman GitHub Releases</strong></a>."
+    },
+    "source": {
+      "title": "Bina daripada sumber",
+      "comment": "Clone dan jalankan"
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Soalan lazim",
+    "subtitle": "Jawapan pantas tentang Git Light."
+  },
+  "footer": {
+    "license": "Lesen MIT",
+    "builtBy": "Dibina oleh",
+    "sponsor": "Taja di Ko-fi"
+  }
+}

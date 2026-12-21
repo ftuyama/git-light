@@ -41,7 +41,7 @@
       "Fetch, Pull, Push und Sync",
       "Eingebettetes Terminal im Repository-Stamm (⌘J)",
       "Grund- und Erweitert-Modus der Oberfläche",
-      "Oberfläche in 28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch"
+      "Oberfläche in 38 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Welche Sprachen werden unterstützt?",
-        "a": "28 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 28 Sprachen verfügbar."
+        "a": "38 Sprachen, darunter die von rechts nach links geschriebenen Sprachen Arabisch, Persisch und Hebräisch. Die Oberfläche folgt der Systemsprache und lässt sich in den Einstellungen ändern. Diese Website ist in denselben 38 Sprachen verfügbar."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 Sprachen, inklusive RTL",
+        "label": "38 Sprachen, inklusive RTL",
         "gitkraken": "teilweise",
         "githubDesktop": "teilweise",
         "sourcetree": "teilweise"

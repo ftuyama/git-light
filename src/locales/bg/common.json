@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Отказ",
+    "close": "Затвори",
+    "save": "Запази",
+    "delete": "Изтрий",
+    "remove": "Премахни",
+    "rename": "Преименувай",
+    "copy": "Копирай",
+    "copied": "Копирано",
+    "retry": "Опитай отново",
+    "refresh": "Обнови",
+    "open": "Отвори",
+    "apply": "Приложи",
+    "discard": "Отхвърли",
+    "confirm": "Потвърди",
+    "create": "Създай",
+    "edit": "Редактирай",
+    "add": "Добави",
+    "select": "Избери",
+    "search": "Търси",
+    "clear": "Изчисти",
+    "learnMore": "Научи повече",
+    "showMore": "Покажи повече",
+    "showLess": "Покажи по-малко"
+  },
+  "labels": {
+    "author": "Автор",
+    "date": "Дата",
+    "message": "Съобщение",
+    "path": "Път",
+    "branch": "Клон",
+    "tag": "Етикет",
+    "commit": "Комит",
+    "repository": "Репозиторий",
+    "remote": "Отдалечен",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Затвори worktree",
+    "checkedOutInWorktree": "Превключено в worktree {path}",
+    "changes": "Промени",
+    "conflict": "Конфликт",
+    "file": "Файл",
+    "yes": "Да",
+    "no": "Не"
+  },
+  "state": {
+    "loading": "Зареждане…",
+    "empty": "Тук няма какво да се покаже",
+    "error": "Нещо се обърка",
+    "unknown": "Неизвестно",
+    "upToDate": "Актуално"
+  },
+  "count": {
+    "commits": "{count} комит | {count} комита",
+    "files": "{count} файл | {count} файла",
+    "changes": "{count} промяна | {count} промени",
+    "conflicts": "{count} конфликт | {count} конфликта",
+    "branches": "{count} клон | {count} клона"
+  }
+}

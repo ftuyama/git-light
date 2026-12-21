@@ -1,0 +1,315 @@
+{
+  "button": "Asetukset",
+  "dialog": {
+    "title": "Asetukset",
+    "close": "Sulje asetukset"
+  },
+  "categories": {
+    "general": "Yleiset",
+    "appearance": "Ulkoasu",
+    "editor": "Editori",
+    "interface": "Käyttöliittymä",
+    "language": "Kieli",
+    "views": "Näkymät",
+    "commitGraph": "Commit-graafi",
+    "sidebar": "Sivupalkki",
+    "repository": "Repo",
+    "changes": "Muutokset",
+    "commits": "Commitit",
+    "sync": "Synkronointi",
+    "application": "Sovellus",
+    "privacy": "Tietosuoja",
+    "shortcuts": "Pikanäppäimet",
+    "credits": "Kiitokset"
+  },
+  "appearance": {
+    "theme": "Väriteema",
+    "themeDescription": "Valitse sovellusliittymän väripaletti.",
+    "typography": "Typografia",
+    "codeColors": "Koodin värit",
+    "codeColorsDescription": "Valitse syntaksin värit, joita käytetään koodissa diffeissä ja blamessa."
+  },
+  "syntaxThemes": {
+    "app": "Sovelluksen teeman mukainen",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Käyttöliittymätila",
+    "description": "Perus piilottaa edistyneet toiminnot, kuten stashit, rebasen ja päätteen. Edistynyt näyttää kaiken.",
+    "basic": "Perus",
+    "basicDescription": "Vain olennaiset Git-toiminnot. Piilottaa stashit, rebasen, cherry-pickin, tagit ja paljon muuta.",
+    "advanced": "Edistynyt",
+    "advancedDescription": "Koko työkalurivi, sivupalkin osiot ja commit-toiminnot."
+  },
+  "fontSize": {
+    "title": "Fonttikoko",
+    "description": "Suurenna tai pienennä tekstiä ja käyttöliittymäelementtejä koko sovelluksessa."
+  },
+  "language": {
+    "title": "Kieli",
+    "description": "Sovellusliittymän kieli.",
+    "system": "Järjestelmä",
+    "systemDescription": "Noudata käyttöjärjestelmän kieltä. Tällä hetkellä {language}."
+  },
+  "avatars": {
+    "title": "Avatarit",
+    "authorAvatars": "Tekijöiden avatarit",
+    "authorAvatarsDescription": "Lataa GitHub- ja Gravatar-kuvat commit-tekijöille. Poista käytöstä näyttääksesi vain nimikirjaimet ja välttääksesi avatar-pyynnöt.",
+    "clearCache": "Tyhjennä avatar-välimuisti",
+    "clearCacheDescription": "Unohda välimuistiin tallennetut GitHub-kirjautumiset ja epäonnistuneet haut ja hae avatarit uudelleen.",
+    "clear": "Tyhjennä",
+    "cleared": "Tyhjennetty"
+  },
+  "privacy": {
+    "description": "Hallitse etäkuvia ja commit-tekijöistä välimuistiin tallennettuja tietoja."
+  },
+  "toolbar": {
+    "title": "Työkalurivi",
+    "compact": "Kompakti työkalurivi",
+    "compactDescription": "Käytä lyhyempää työkaluriviä pienemmillä painikkeilla ja tiiviimmällä välityksellä."
+  },
+  "layout": {
+    "panels": "Paneelit",
+    "showLeftSidebar": "Näytä vasen sivupalkki",
+    "showLeftSidebarDescription": "Näytä branch-sivupalkki vasemmalla.",
+    "showRightPanel": "Näytä oikea paneeli",
+    "showRightPanelDescription": "Näytä työpuu ja diff-paneeli oikealla.",
+    "reset": "Palauta",
+    "resetDescription": "Palauta paneelien oletuskoot ja laajenna molemmat sivupaneelit.",
+    "resetAction": "Palauta paneelien asettelu"
+  },
+  "statusBar": {
+    "title": "Tilarivi",
+    "description": "Valitse, mitkä kohteet näkyvät alareunan tilarivillä.",
+    "version": "Sovelluksen versio",
+    "versionDescription": "Näytä sovelluksen versio vasemmassa reunassa.",
+    "zoom": "Zoom-säädin",
+    "zoomDescription": "Näytä käyttöliittymän zoom-valitsin.",
+    "commits": "Commit-määrä",
+    "commitsDescription": "Näytä, kuinka monta committia graafiin on ladattu.",
+    "output": "Tulosteen vaihtopainike",
+    "outputDescription": "Näytä painike, joka avaa Git-tulostepaneelin.",
+    "stagedChanged": "Stagatut ja muuttuneet tiedostot",
+    "stagedChangedDescription": "Näytä stagattujen ja muuttuneiden tiedostojen määrät."
+  },
+  "changes": {
+    "description": "Hallitse, miten muuttuneet tiedostot listataan työpuussa ja commit-paneeleissa.",
+    "fileList": "Tiedostolista",
+    "treeView": "Puunäkymä",
+    "treeViewDescription": "Ryhmittele muuttuneet tiedostot avattavaan kansiohierarkiaan.",
+    "mergeConflicts": "Merge-konfliktit",
+    "mergeTool": "Ulkoinen merge-työkalu",
+    "mergeToolDescription": "Git-merge-työkalun nimi (esim. opendiff, meld, vscode), jota käytetään konflikteihin. Jätä tyhjäksi käyttääksesi git config merge.tool -asetusta.",
+    "mergeToolPlaceholder": "Käytä git config merge.tool -asetusta"
+  },
+  "commits": {
+    "description": "Uusiin committeihin sovellettavat oletusvalinnat.",
+    "options": "Commit-valinnat",
+    "signOff": "Sign off -commit",
+    "signOffDescription": "Lisää Signed-off-by-trailer commit-viesteihin (--signoff).",
+    "sign": "Allekirjoita commit (GPG/SSH)",
+    "signDescription": "Allekirjoita GPG/SSH-avaimella (-S). Vaatii user.signingkey-asetuksen git configissa."
+  },
+  "commitGraph": {
+    "description": "Hallitse, mitkä commitit näkyvät graafissa ja mitkä sarakkeet näytetään.",
+    "history": "Historia",
+    "showAllBranches": "Näytä kaikki branchit",
+    "showAllBranchesDescription": "Näytä kaikkien branchien commitit, ei vain checkoutatun branchin.",
+    "recentCommits": "Ladattavien viimeisimpien committien määrä",
+    "recentCommitsSummary": "Graafiin haettavien committien enimmäismäärä.",
+    "recentCommitsDescription": "Graafiin haettavien committien enimmäismäärä. Vähintään {min}; suositeltu {recommended}.",
+    "columns": "Sarakkeet",
+    "columnsDescription": "Valitse, mitkä valinnaiset sarakkeet näytetään graafin riveillä.",
+    "indicators": "Merkit",
+    "timeIndicators": "Aikamerkit",
+    "timeIndicatorsDescription": "Näytä erottimet, kuten “viikko sitten”, committien välissä graafissa.",
+    "mergeIndicators": "Merge-merkit",
+    "mergeIndicatorsDescription": "Merkitse merge-commitit merge-kuvakkeella commit-viestisarakkeessa.",
+    "columnWidths": "Sarakkeiden leveydet",
+    "resetWidths": "Palauta leveydet",
+    "columnWidthsDescription": "Tarkat pikselileveydet tai vedä sarakkeiden reunoja graafin otsikossa.",
+    "filters": "Suodattimet",
+    "onlyMyWork": "Vain oma työ",
+    "onlyMyWorkDescription": "Näytä kaikki omat committisi sekä main/qa-historian ensimmäiset vanhemmat kontekstiksi. Muiden sivubranchit pysyvät piilossa. Vastaa git user.email -osoitetta.",
+    "hiddenAuthors": "Piilotetut tekijät",
+    "hiddenAuthorsDescription": "Näiden tekijöiden commitit piilotetaan graafista. Piilota lisää commitin hiiren oikean painikkeen valikosta.",
+    "noLoadedAuthors": "Tekijöitä ei ole vielä ladattu. Avaa repo nähdäksesi ne.",
+    "clearHiddenAuthors": "Näytä kaikki tekijät"
+  },
+  "columnDescriptions": {
+    "author": "Näytä commitin tekijän avatar ja nimi jokaisella rivillä.",
+    "sha": "Näytä lyhennetty commit-tiiviste jokaisella rivillä.",
+    "when": "Näytä, kuinka kauan sitten kukin commit tehtiin."
+  },
+  "sidebar": {
+    "description": "Valitse, miten kukin branch-sivupalkin osio näytetään: laajennettuna, otsikkoon tiivistettynä vai kokonaan piilotettuna.",
+    "sections": "Osiot"
+  },
+  "sectionDescriptions": {
+    "favorites": "Kiinnitetyt branchit sivupalkin yläosassa.",
+    "localBranches": "Paikalliset branchit ja branch-ryhmät.",
+    "remoteBranches": "Remoten mukaan ryhmitellyt remote-tracking-branchit.",
+    "tags": "Repon annotoidut ja kevyet tagit.",
+    "stashes": "Tallennetut stashit viesteineen ja branch-tietoineen.",
+    "worktrees": "Linkitetyt worktreet ja niiden checkout-polut."
+  },
+  "sync": {
+    "description": "Pidä remote-tracking-branchit ajan tasalla poistumatta sovelluksesta.",
+    "backgroundFetch": "Taustafetch",
+    "autoFetchInterval": "Automaattisen fetchin väli",
+    "autoFetchIntervalDescription": "Fetchaa kaikki remotet hiljaisesti ajastetusti. Ei banneria, ei ilmoitusta — graafi vain päivittyy."
+  },
+  "intervals": {
+    "disabled": "Poissa käytöstä",
+    "everyMinute": "Joka minuutti",
+    "every5Minutes": "5 minuutin välein",
+    "every10Minutes": "10 minuutin välein",
+    "every30Minutes": "30 minuutin välein",
+    "everyHour": "Tunnin välein",
+    "every2Hours": "2 tunnin välein"
+  },
+  "credits": {
+    "version": "Versio {version}",
+    "description": "Ilmainen, avoimen lähdekoodin työpöytäinen Git-asiakasohjelma (Tauri 2, Vue 3, TypeScript, Rust) — graafilähtöinen vaihtoehto GitKrakenille, jossa on commit-graafi, branchit, staging ja oikeat paikalliset Git-toiminnot.",
+    "builtBy": "Tekijä",
+    "license": "{license}-lisenssi",
+    "website": "Verkkosivusto",
+    "sourceCode": "Lähdekoodi",
+    "sponsor": "Tue Ko-fissa",
+    "links": "Linkit",
+    "openSource": "Avoin lähdekoodi",
+    "openSourceDescription": "Git Lightin mahdollistavat nämä projektit ja niiden tekijät."
+  },
+  "columns": {
+    "author": "Tekijä",
+    "sha": "SHA",
+    "when": "Milloin"
+  },
+  "columnWidths": {
+    "refs": "Branch / tag",
+    "graph": "Graafi",
+    "commit": "Commit",
+    "author": "Tekijä",
+    "sha": "SHA",
+    "when": "Milloin",
+    "ariaLabel": "{name}-sarakkeen leveys",
+    "hidden": "{range} · piilotettu"
+  },
+  "sections": {
+    "favorites": "Suosikit",
+    "localBranches": "Paikalliset",
+    "remoteBranches": "Remotet",
+    "tags": "Tagit",
+    "stashes": "Stashit",
+    "worktrees": "Worktreet"
+  },
+  "sectionStates": {
+    "expanded": "Laajennettu",
+    "collapsed": "Tiivistetty",
+    "hidden": "Piilotettu"
+  },
+  "themes": {
+    "default": {
+      "label": "Oletus",
+      "description": "Tumma paletti sinisillä korostuksilla."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klassinen Dracula-teema purppura- ja pinkkikorostuksilla."
+    },
+    "light": {
+      "label": "Vaalea",
+      "description": "Puhdas vaalea paletti GitHubin ja VS Coden inspiroimana."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Tumma, lämmin hiilenharmaa paletti claude.ai:n inspiroimana."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Tumma sininen Tokyo Night -paletti elävillä sinisillä ja purppuroilla korostuksilla."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Viileä arktinen siniharmaa paletti huurrekorostuksilla."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Lämmin retro-paletti vahvalla keltaisella ja maanläheisillä sävyillä."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Hilliitty keskiyön paletti pehmeillä ruusu- ja iiriskorostuksilla."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Tuttu Atom One Dark -paletti sinisellä korostuksella."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Matalakontrastinen lämmin vaalea paletti Solarizedista."
+    },
+    "custom": {
+      "label": "Mukautettu",
+      "description": "Valitse pohjavärit itse, muut johdetaan automaattisesti."
+    },
+    "system": {
+      "label": "Järjestelmä",
+      "description": "Mukautuu käyttöjärjestelmän ulkoasuun."
+    }
+  },
+  "customTheme": {
+    "title": "Mukautetut värit",
+    "description": "Valitse pohjavärit. Reunat, hover-tilat, himmeä teksti ja syntaksikorostus johdetaan niistä.",
+    "reset": "Palauta värit",
+    "app": "Tausta",
+    "panel": "Pinta",
+    "fg": "Teksti",
+    "accent": "Korostus",
+    "success": "Onnistuminen",
+    "warning": "Varoitus",
+    "danger": "Vaara"
+  },
+  "shortcuts": {
+    "disable": "Poista {name}-pikanäppäin käytöstä",
+    "reset": "Palauta {name}-pikanäppäin",
+    "conflictsWith": "Ristiriidassa: {names}",
+    "description": "Napsauta pikanäppäintä tallentaaksesi uuden. Esc peruu. Ristiriidat on korostettu.",
+    "restoreDefaults": "Palauta oletukset",
+    "disableTooltip": "Poista käytöstä (tyhjennä pikanäppäin)",
+    "resetTooltip": "Palauta oletukseen",
+    "recordHint": "Napsauta tallentaaksesi uuden pikanäppäimen",
+    "recordingHint": "Paina näppäimiä tallentaaksesi pikanäppäimen, Esc peruu",
+    "recording": "Paina näppäimiä…"
+  },
+  "search": {
+    "title": "Hae asetuksista",
+    "open": "Hae asetuksista",
+    "openTooltip": "Hae asetuksista (/)",
+    "placeholder": "Hae asetuksista…",
+    "resultOne": "{count} tulos",
+    "resultMany": "{count} tulosta",
+    "empty": "Yksikään asetus ei vastaa hakua “{query}”.",
+    "columnAuthor": "Tekijäsarake",
+    "columnSha": "SHA-sarake",
+    "columnWhen": "Milloin-sarake",
+    "credits": "Kiitokset ja versio",
+    "creditsDescription": "Sovelluksen versio, tekijälinkit ja kolmannen osapuolen tekijänoikeudet.",
+    "shortcutDescription": "Pikanäppäin · {category}"
+  },
+  "editor": {
+    "font": "Fontti",
+    "defaultFont": "Oletus",
+    "monospaceOnly": "Näytä vain monospace-fontit",
+    "fontSize": "Fonttikoko",
+    "tabSize": "Sarkaimen koko",
+    "display": "Näyttö",
+    "syntaxHighlighting": "Syntaksikorostus",
+    "lineNumbers": "Näytä rivinumerot",
+    "wordWrap": "Rivitys"
+  }
+}

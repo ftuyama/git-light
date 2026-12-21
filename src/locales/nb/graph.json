@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Gren / tagg",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Når"
+  },
+  "showColumns": "Vis kolonner",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Når",
+    "timeIndicators": "Tidsindikatorer",
+    "mergeIndicators": "Sammenslåingsindikatorer"
+  },
+  "empty": {
+    "title": "Ingen commits ennå",
+    "body": "Lag din første commit for å se historikken her."
+  },
+  "loadingMore": "Laster inn flere commits…",
+  "commitRow": {
+    "hiddenRefs": "+{count} til",
+    "mergeCommit": "Sammenslåingscommit"
+  },
+  "branchInput": {
+    "placeholder": "Skriv inn grennavn"
+  },
+  "commitMenu": {
+    "checkout": "Sjekk ut commit",
+    "createBranch": "Opprett gren her",
+    "mergeBranchIntoCurrent": "Slå sammen {branch} inn i {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} på {branch}",
+    "deleteBranch": "Slett {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Tilbakefør commit",
+    "mergeIntoCurrent": "Slå sammen inn i gjeldende",
+    "merge": "Slå sammen",
+    "squashMerge": "Squash-sammenslåing",
+    "rebaseFromHere": "Rebase herfra",
+    "interactiveRebase": "Interaktiv rebase herfra",
+    "resetToHere": "Tilbakestill gjeldende gren hit",
+    "resetSoft": "Myk",
+    "resetMixed": "Blandet",
+    "resetHard": "Hard",
+    "copySha": "Kopier SHA",
+    "openOnGithub": "Åpne på GitHub",
+    "hideAuthor": "Skjul commits fra {name}",
+    "cherryPickCount": "Cherry-pick {count} commits…",
+    "squashCount": "Squash {count} commits…",
+    "rebaseSelection": "Rebase valgte commits…",
+    "clearSelection": "Tøm utvalg",
+    "compareSelection": "Sammenlign valgte commits",
+    "copyTagName": "Kopier taggnavn"
+  },
+  "branchMenu": {
+    "checkout": "Sjekk ut",
+    "checkoutLocal": "Sjekk ut lokal gren",
+    "createBranch": "Opprett gren her",
+    "createWorktree": "Opprett worktree fra gren",
+    "mergeIntoCurrent": "Slå sammen inn i gjeldende",
+    "rebaseCurrentOntoThis": "Rebase gjeldende på denne",
+    "interactiveRebaseOntoThis": "Interaktiv rebase på denne…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktiv rebase av {current} på {branch}…",
+    "cherryPickTip": "Cherry-pick nyeste commit",
+    "copyBranchName": "Kopier grennavn",
+    "copyTipSha": "Kopier SHA for nyeste commit",
+    "copyCommitLink": "Kopier lenke til commit på GitHub",
+    "copyBranchLink": "Kopier lenke til gren på GitHub",
+    "copy": "Kopier",
+    "compareWithCurrent": "Sammenlign med gjeldende",
+    "setUpstream": "Angi upstream…",
+    "rename": "Gi nytt navn…",
+    "pin": "Fest til favoritter",
+    "unpin": "Løsne fra favoritter",
+    "createTag": "Opprett tagg her…",
+    "deleteRemote": "Slett remote-gren",
+    "delete": "Slett gren",
+    "rebaseSelectionOnto": "Rebase {count} commits på denne grenen",
+    "solo": "Solo",
+    "stopSolo": "Stopp solo"
+  },
+  "stashMenu": {
+    "apply": "Bruk stash",
+    "pop": "Pop stash",
+    "delete": "Slett stash",
+    "editMessage": "Rediger stash-melding"
+  },
+  "stashRow": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "unknownBase": "ukjent base",
+    "hint": "base {sha} · utenfor visningen",
+    "hintWithSubject": "base {sha} · {subject} · utenfor visningen",
+    "title": "Stash opprettet over {base}. Denne committen er ikke i det innlastede vinduet (last inn flere commits) eller ble skrevet om av amend/rebase – i så fall kan du bruke stashen manuelt på etterfølgercommitten.",
+    "titleWithSubject": "Stash opprettet over {base}, “{subject}”. Denne committen er ikke i det innlastede vinduet (last inn flere commits) eller ble skrevet om av amend/rebase – i så fall kan du bruke stashen manuelt på etterfølgercommitten.",
+    "boxTitleNoBase": "Stash (ukjent base)",
+    "boxTitle": "Stash over {sha}",
+    "boxTitleOutsideView": "Stash over {sha} – utenfor den innlastede visningen",
+    "boxTitleOutsideViewWithSubject": "Stash over {sha} “{subject}” – utenfor den innlastede visningen"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Commit-melding",
+    "worktreeOn": "på {branch}",
+    "status": {
+      "modified": "Endret",
+      "added": "Lagt til",
+      "deleted": "Slettet",
+      "renamed": "Omdøpt",
+      "copied": "Kopiert",
+      "conflicted": "Konflikt",
+      "ignored": "Ignorert"
+    }
+  },
+  "toast": {
+    "copiedSha": "Kopierte SHA til utklippstavlen",
+    "openingOnGithub": "Åpner commit på GitHub",
+    "noGithubRemote": "Ingen GitHub-remote er konfigurert for dette repositoriet",
+    "clipboardUnavailable": "Utklippstavlen er ikke tilgjengelig",
+    "copyFailed": "Kunne ikke kopiere til utklippstavlen",
+    "copied": "Kopierte {target}",
+    "selectionNotLoaded": "Noen av de valgte committene er ikke lastet inn.",
+    "linearRangeRequired": "Velg et sammenhengende, lineært område på gjeldende gren.",
+    "rebaseFromHead": "Det valgte området må inkludere gjeldende grens endecommit.",
+    "rootCommitRange": "Et område som starter ved rotcommitten, kan ikke rebases."
+  },
+  "copyTarget": {
+    "branchName": "grennavn",
+    "commitSha": "commit-SHA",
+    "link": "lenke",
+    "tagName": "taggnavn"
+  },
+  "timeMarkers": {
+    "hour1": "for 1 time siden",
+    "hours2": "for 2 timer siden",
+    "hours6": "for 6 timer siden",
+    "day1": "for en dag siden",
+    "days2": "for 2 dager siden",
+    "week1": "for en uke siden",
+    "weeks2": "for 2 uker siden",
+    "month1": "for en måned siden",
+    "months2": "for 2 måneder siden",
+    "months3": "for 3 måneder siden",
+    "months6": "for 6 måneder siden",
+    "year1": "for et år siden",
+    "years2": "for 2 år siden",
+    "years5": "for 5 år siden"
+  },
+  "conflictBanner": {
+    "merge": "{count} filkonflikt ble funnet ved forsøk på å slå sammen inn i {target} | {count} filkonflikter ble funnet ved forsøk på å slå sammen inn i {target}",
+    "rebase": "{count} filkonflikt ble funnet under rebase | {count} filkonflikter ble funnet under rebase",
+    "cherryPick": "{count} filkonflikt ble funnet ved forsøk på cherry-pick på {target} | {count} filkonflikter ble funnet ved forsøk på cherry-pick på {target}",
+    "revert": "{count} filkonflikt ble funnet ved forsøk på å tilbakeføre endringer på {target} | {count} filkonflikter ble funnet ved forsøk på å tilbakeføre endringer på {target}",
+    "pending": "{count} uløst konflikt i {target} | {count} uløste konflikter i {target}"
+  },
+  "viewMenu": {
+    "title": "Visningsalternativer",
+    "heading": "Commit-visning",
+    "onlyMyWork": "Bare mitt arbeid",
+    "hiddenAuthors": "Skjul commits fra forfattere",
+    "noAuthors": "Ingen forfattere i visningen",
+    "clearHiddenAuthors": "Vis alle forfattere",
+    "resetFilters": "Tilbakestill visningsfiltre",
+    "showHiddenBranches": "Vis skjulte grener ({count})",
+    "stopSoloing": "Stopp solo ({count})",
+    "showHiddenRefs": "Vis {count} skjulte tagger/remotes"
+  },
+  "emptyFiltered": {
+    "title": "Ingen commits samsvarer med visningsfiltrene",
+    "body": "Filtrene dine skjuler alle innlastede commits. Tilbakestill dem for å se historikken igjen.",
+    "reset": "Tilbakestill visningsfiltre"
+  },
+  "detachedHead": {
+    "title": "Frakoblet HEAD",
+    "message": "Commits som lages her, er ikke knyttet til noen gren.",
+    "createBranch": "Opprett gren her"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Rebase de valgte committene på hvilken gren?"
+  },
+  "rebaseFromHere": "Rebase gjeldende gren på denne commiten"
+}

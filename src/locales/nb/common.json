@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Avbryt",
+    "close": "Lukk",
+    "save": "Lagre",
+    "delete": "Slett",
+    "remove": "Fjern",
+    "rename": "Gi nytt navn",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "retry": "Prøv igjen",
+    "refresh": "Oppdater",
+    "open": "Åpne",
+    "apply": "Bruk",
+    "discard": "Forkast",
+    "confirm": "Bekreft",
+    "create": "Opprett",
+    "edit": "Rediger",
+    "add": "Legg til",
+    "select": "Velg",
+    "search": "Søk",
+    "clear": "Tøm",
+    "learnMore": "Les mer",
+    "showMore": "Vis mer",
+    "showLess": "Vis mindre"
+  },
+  "labels": {
+    "author": "Forfatter",
+    "date": "Dato",
+    "message": "Melding",
+    "path": "Sti",
+    "branch": "Gren",
+    "tag": "Tagg",
+    "commit": "Commit",
+    "repository": "Repositorium",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Lukk worktree",
+    "checkedOutInWorktree": "Sjekket ut i worktree {path}",
+    "changes": "Endringer",
+    "conflict": "Konflikt",
+    "file": "Fil",
+    "yes": "Ja",
+    "no": "Nei"
+  },
+  "state": {
+    "loading": "Laster inn…",
+    "empty": "Ingenting å vise her",
+    "error": "Noe gikk galt",
+    "unknown": "Ukjent",
+    "upToDate": "Oppdatert"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} fil | {count} filer",
+    "changes": "{count} endring | {count} endringer",
+    "conflicts": "{count} konflikt | {count} konflikter",
+    "branches": "{count} gren | {count} grener"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Skjul venstre sidepanel",
+    "searchPlaceholder": "Søg branches",
+    "noMatches": "Ingen branches matcher “{query}”",
+    "allHidden": "Alle paneler er skjulte — højreklik for at vise dem"
+  },
+  "row": {
+    "dragHint": "Træk til en anden branch for at merge eller rebase",
+    "actions": "Branch-handlinger",
+    "pin": "Fastgør branch",
+    "unpin": "Fjern fastgørelse af branch",
+    "hide": "Skjul branch i grafen",
+    "show": "Vis branch i grafen"
+  },
+  "menu": {
+    "checkout": "Tjek ud",
+    "checkoutLocal": "Tjek lokal branch ud",
+    "deleteRemote": "Slet remote-branch",
+    "createHere": "Opret branch her",
+    "setUpstream": "Angiv upstream",
+    "compareWithCurrent": "Sammenlign med aktuel",
+    "pin": "Fastgør til favoritter",
+    "unpin": "Fjern fastgørelse",
+    "deleteInFolder": "Slet {count} branch i mappen \"{folder}\" | Slet {count} branches i mappen \"{folder}\"",
+    "noneToDelete": "Ingen branches at slette"
+  },
+  "tags": {
+    "checkout": "Tjek tag ud",
+    "deleteTag": "Slet tag",
+    "create": "Opret tag"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Drop",
+    "summary": "på {branch} · {count} fil | på {branch} · {count} filer",
+    "hide": "Skjul i grafen",
+    "show": "Vis i grafen",
+    "hideAll": "Skjul alle stashes",
+    "showAll": "Vis alle stashes"
+  },
+  "worktrees": {
+    "reveal": "Vis i Finder",
+    "remove": "Fjern denne worktree",
+    "removeAndDeleteBranch": "Fjern worktree og slet branch",
+    "add": "Tilføj worktree"
+  },
+  "favorites": {
+    "empty": "Fastgør branches for at se dem her"
+  },
+  "integrate": {
+    "title": "Integrer branches",
+    "description": "Vælg, hvordan {source} skal integreres med {target}.",
+    "mergeTitle": "Merge ind i mål",
+    "mergeDescription": "Merge {source} ind i {target}",
+    "mergeStrategy": "Merge-strategi",
+    "merge": "Merge med valgt strategi",
+    "rebaseTitle": "Rebase oven på mål",
+    "rebaseDescription": "Rebase {source} oven på {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Standard",
+      "description": "Fast-forward når muligt, ellers opret et merge-commit"
+    },
+    "ffOnly": {
+      "label": "Kun fast-forward",
+      "description": "Afvis merge, medmindre fast-forward er muligt"
+    },
+    "noFf": {
+      "label": "Ingen fast-forward",
+      "description": "Opret altid et merge-commit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Squash alle commits fra kildebranchen til ét commit"
+    }
+  }
+}

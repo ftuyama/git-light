@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Sakrij lijevu bočnu traku",
+    "searchPlaceholder": "Pretraži grane",
+    "noMatches": "Nijedna grana ne odgovara upitu „{query}“",
+    "allHidden": "Svi paneli su skriveni — desnim klikom ih možete prikazati"
+  },
+  "row": {
+    "dragHint": "Povucite na drugu granu za spajanje ili rebase",
+    "actions": "Radnje s granom",
+    "pin": "Prikvači granu",
+    "unpin": "Otkvači granu",
+    "hide": "Sakrij granu u grafu",
+    "show": "Prikaži granu u grafu"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout lokalne grane",
+    "deleteRemote": "Izbriši udaljenu granu",
+    "createHere": "Stvori granu ovdje",
+    "setUpstream": "Postavi upstream",
+    "compareWithCurrent": "Usporedi s trenutnom",
+    "pin": "Prikvači u favorite",
+    "unpin": "Otkvači",
+    "deleteInFolder": "Izbriši {count} granu u mapi „{folder}“ | Izbriši {count} grane u mapi „{folder}“ | Izbriši {count} grana u mapi „{folder}“",
+    "noneToDelete": "Nema grana za brisanje"
+  },
+  "tags": {
+    "checkout": "Checkout oznake",
+    "deleteTag": "Izbriši oznaku",
+    "create": "Stvori oznaku"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Izbriši",
+    "summary": "na {branch} · {count} datoteka | na {branch} · {count} datoteke | na {branch} · {count} datoteka",
+    "hide": "Sakrij iz grafa",
+    "show": "Prikaži u grafu",
+    "hideAll": "Sakrij sve stasheve",
+    "showAll": "Prikaži sve stasheve"
+  },
+  "worktrees": {
+    "reveal": "Prikaži u Finderu",
+    "remove": "Ukloni ovaj worktree",
+    "removeAndDeleteBranch": "Ukloni worktree i izbriši granu",
+    "add": "Dodaj worktree"
+  },
+  "favorites": {
+    "empty": "Prikvači grane da ih vidite ovdje"
+  },
+  "integrate": {
+    "title": "Integriraj grane",
+    "description": "Odaberite kako integrirati {source} u {target}.",
+    "mergeTitle": "Spoji u odredišnu granu",
+    "mergeDescription": "Spoji {source} u {target}",
+    "mergeStrategy": "Strategija spajanja",
+    "merge": "Spoji odabranom strategijom",
+    "rebaseTitle": "Rebase na odredišnu granu",
+    "rebaseDescription": "Rebase {source} na {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Zadano",
+      "description": "Fast-forward kad je moguće, inače stvori merge commit"
+    },
+    "ffOnly": {
+      "label": "Samo fast-forward",
+      "description": "Odbij spajanje osim ako je fast-forward moguć"
+    },
+    "noFf": {
+      "label": "Bez fast-forwarda",
+      "description": "Uvijek stvori merge commit"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Spoji sve commitove iz izvorne grane u jedan commit"
+    }
+  }
+}

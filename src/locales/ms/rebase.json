@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Rebase Interaktif",
+    "ariaLabel": "Rebase interaktif",
+    "onto": "Rebase ke",
+    "basePlaceholder": "HEAD~5, main atau SHA commit",
+    "load": "Muat",
+    "commitsAfter": "{count} commit selepas {sha}",
+    "warning": "Ini menulis semula sejarah commit. Susun semula commit dengan menyeret, pilih tindakan untuk setiap baris, kemudian mulakan rebase.",
+    "loading": "Memuatkan commit…",
+    "empty": "Masukkan ref asas dan muat commit untuk membina pelan rebase anda.",
+    "start": "Mulakan Rebase",
+    "cherryPickTitle": "Cherry Pick Commit",
+    "cherryPickCount": "{count} commit dipilih",
+    "cherryPickWarning": "Ini menulis semula cabang semasa dengan menggunakan commit yang dipilih mengikut urutan. Konflik mungkin berlaku.",
+    "startCherryPick": "Cherry Pick"
+  },
+  "actions": {
+    "pick": "Pilih",
+    "reword": "Ubah mesej",
+    "edit": "Sunting",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Buang"
+  },
+  "row": {
+    "dragToReorder": "Seret untuk menyusun semula",
+    "messagePlaceholder": "Mesej commit baharu"
+  },
+  "toast": {
+    "baseRequired": "Masukkan ref asas (cth. HEAD~5 atau cabang)",
+    "rootCommit": "Tidak boleh squash julat yang bermula pada commit akar."
+  }
+}

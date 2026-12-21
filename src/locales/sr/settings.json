@@ -1,0 +1,315 @@
+{
+  "button": "Подешавања",
+  "dialog": {
+    "title": "Подешавања",
+    "close": "Затвори подешавања"
+  },
+  "categories": {
+    "general": "Опште",
+    "appearance": "Изглед",
+    "editor": "Уређивач",
+    "interface": "Интерфејс",
+    "language": "Језик",
+    "views": "Прикази",
+    "commitGraph": "Граф комита",
+    "sidebar": "Бочна трака",
+    "repository": "Репозиторијум",
+    "changes": "Измене",
+    "commits": "Комити",
+    "sync": "Синхронизација",
+    "application": "Апликација",
+    "privacy": "Приватност",
+    "shortcuts": "Пречице",
+    "credits": "Заслуге"
+  },
+  "appearance": {
+    "theme": "Тема боја",
+    "themeDescription": "Изаберите палету боја за интерфејс апликације.",
+    "typography": "Типографија",
+    "codeColors": "Боје кода",
+    "codeColorsDescription": "Изаберите боје синтаксе које се користе за код у разликама и блејму."
+  },
+  "syntaxThemes": {
+    "app": "Усклади са темом апликације",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Режим интерфејса",
+    "description": "Основни скрива напредне радње попут стеша, ребејза и терминала. Напредни приказује све.",
+    "basic": "Основни",
+    "basicDescription": "Само основне Git радње. Скрива стеш, ребејз, чери-пик, ознаке и још много тога.",
+    "advanced": "Напредни",
+    "advancedDescription": "Пуна трака са алаткама, одељци бочне траке и радње са комитима."
+  },
+  "fontSize": {
+    "title": "Величина фонта",
+    "description": "Повећајте или смањите текст и елементе интерфејса у целој апликацији."
+  },
+  "language": {
+    "title": "Језик",
+    "description": "Језик интерфејса апликације.",
+    "system": "Системски",
+    "systemDescription": "Прати језик оперативног система. Тренутно {language}."
+  },
+  "avatars": {
+    "title": "Аватари",
+    "authorAvatars": "Аватари аутора",
+    "authorAvatarsDescription": "Учитајте GitHub и Gravatar слике за ауторе комита. Искључите да бисте приказивали само иницијале и не слали захтеве за аватаре.",
+    "clearCache": "Очисти кеш аватара",
+    "clearCacheDescription": "Заборави кеширане GitHub пријаве и неуспеле претраге, затим поново разреши аватаре.",
+    "clear": "Очисти",
+    "cleared": "Очишћено"
+  },
+  "privacy": {
+    "description": "Контролишите удаљене слике и податке кеширане за ауторе комита."
+  },
+  "toolbar": {
+    "title": "Трака са алаткама",
+    "compact": "Компактна трака са алаткама",
+    "compactDescription": "Користите краћу траку са мањим дугмадима и тешњим размацима."
+  },
+  "layout": {
+    "panels": "Панели",
+    "showLeftSidebar": "Прикажи леву бочну траку",
+    "showLeftSidebarDescription": "Прикажи бочну траку грана са леве стране.",
+    "showRightPanel": "Прикажи десни панел",
+    "showRightPanelDescription": "Прикажи радни директоријум и панел разлика са десне стране.",
+    "reset": "Ресетуј",
+    "resetDescription": "Врати подразумеване величине панела и прошири оба бочна панела.",
+    "resetAction": "Ресетуј распоред панела"
+  },
+  "statusBar": {
+    "title": "Статусна трака",
+    "description": "Изаберите које ставке се приказују у доњој статусној траци.",
+    "version": "Верзија апликације",
+    "versionDescription": "Прикажи верзију апликације на левој ивици.",
+    "zoom": "Контрола зума",
+    "zoomDescription": "Прикажи бирач зума интерфејса.",
+    "commits": "Број комита",
+    "commitsDescription": "Прикажи колико је комита учитано на графу.",
+    "output": "Прекидач излаза",
+    "outputDescription": "Прикажи дугме које отвара Git панел излаза.",
+    "stagedChanged": "Припремљене и измењене датотеке",
+    "stagedChangedDescription": "Прикажи бројеве припремљених и измењених датотека."
+  },
+  "changes": {
+    "description": "Контролишите како се измењене датотеке приказују у радном директоријуму и панелима комита.",
+    "fileList": "Листа датотека",
+    "treeView": "Приказ стабла",
+    "treeViewDescription": "Групиши измењене датотеке у хијерархију фасцикли која се може скупити.",
+    "mergeConflicts": "Конфликти спајања",
+    "mergeTool": "Спољни алат за спајање",
+    "mergeToolDescription": "Назив Git mergetool алата за конфликте (нпр. opendiff, meld, vscode). Оставите празно да бисте користили git config merge.tool.",
+    "mergeToolPlaceholder": "Користи git config merge.tool"
+  },
+  "commits": {
+    "description": "Подразумеване опције које се примењују на нове комите.",
+    "options": "Опције комита",
+    "signOff": "Потпиши комит",
+    "signOffDescription": "Додајте Signed-off-by ред у поруке комита (--signoff).",
+    "sign": "Потпиши комит (GPG/SSH)",
+    "signDescription": "Потпишите GPG/SSH кључем (-S). Захтева user.signingkey у git config."
+  },
+  "commitGraph": {
+    "description": "Контролишите који се комити приказују на графу и које колоне су видљиве.",
+    "history": "Историја",
+    "showAllBranches": "Прикажи све гране",
+    "showAllBranchesDescription": "Прикажи комите из сваке гране, не само из одјављене гране.",
+    "recentCommits": "Скорашњи комити за учитавање",
+    "recentCommitsSummary": "Највећи број комита који се преузима за граф.",
+    "recentCommitsDescription": "Највећи број комита који се преузима за граф. Минимум {min}; препоручено {recommended}.",
+    "columns": "Колоне",
+    "columnsDescription": "Изаберите које се опционе колоне приказују у редовима графа.",
+    "indicators": "Показатељи",
+    "timeIndicators": "Временски показатељи",
+    "timeIndicatorsDescription": "Прикажи разделнике попут „пре једну недељу” између комита на графу.",
+    "mergeIndicators": "Показатељи спајања",
+    "mergeIndicatorsDescription": "Означи комите спајања иконом спајања у колони поруке комита.",
+    "columnWidths": "Ширине колона",
+    "resetWidths": "Ресетуј ширине",
+    "columnWidthsDescription": "Тачне ширине у пикселима или превуците ивице колона у заглављу графа.",
+    "filters": "Филтери",
+    "onlyMyWork": "Само мој рад",
+    "onlyMyWorkDescription": "Прикажи све ваше комите плус историју првог родитеља гране main/qa ради контекста. Споредне гране других људи остају сакривене. Одговара е-пошти у git user.email.",
+    "hiddenAuthors": "Сакривени аутори",
+    "hiddenAuthorsDescription": "Комити ових аутора су сакривени на графу. Сакријте још аутора из менија десног клика на комиту.",
+    "noLoadedAuthors": "Још нема учитаних аутора. Отворите репозиторијум да бисте их видели.",
+    "clearHiddenAuthors": "Прикажи све ауторе"
+  },
+  "columnDescriptions": {
+    "author": "Прикажи аватар и име аутора комита у сваком реду.",
+    "sha": "Прикажи скраћени хеш комита у сваком реду.",
+    "when": "Прикажи колико је времена прошло од сваког комита."
+  },
+  "sidebar": {
+    "description": "Изаберите како се приказује сваки одељак бочне траке грана: проширено, скупљено на заглавље или потпуно сакривено.",
+    "sections": "Одељци"
+  },
+  "sectionDescriptions": {
+    "favorites": "Закачене гране приказане на врху бочне траке.",
+    "localBranches": "Листа локалних грана и групе грана.",
+    "remoteBranches": "Удаљене пратеће гране груписане по удаљеном репозиторијуму.",
+    "tags": "Анотиране и лаке ознаке у репозиторијуму.",
+    "stashes": "Сачувани стешови са поруком и контекстом гране.",
+    "worktrees": "Повезана радна стабла и њихове путање одјављивања."
+  },
+  "sync": {
+    "description": "Одржавајте удаљене пратеће гране свежим без напуштања апликације.",
+    "backgroundFetch": "Преузимање у позадини",
+    "autoFetchInterval": "Интервал аутоматског преузимања",
+    "autoFetchIntervalDescription": "Тихо преузимајте све удаљене репозиторијуме по распореду. Без банера и обавештења — граф се једноставно ажурира."
+  },
+  "intervals": {
+    "disabled": "Искључено",
+    "everyMinute": "Сваки минут",
+    "every5Minutes": "Сваких 5 минута",
+    "every10Minutes": "Сваких 10 минута",
+    "every30Minutes": "Сваких 30 минута",
+    "everyHour": "Сваког сата",
+    "every2Hours": "Свака 2 сата"
+  },
+  "credits": {
+    "version": "Верзија {version}",
+    "description": "Бесплатан Git клијент за десктоп са отвореним кодом (Tauri 2, Vue 3, TypeScript, Rust) — алтернатива GitKraken-у усмерена на граф, са графом комита, гранама, припремом и правим локалним Git операцијама.",
+    "builtBy": "Направио",
+    "license": "{license} лиценца",
+    "website": "Веб-сајт",
+    "sourceCode": "Изворни код",
+    "sponsor": "Спонзориши на Ko-fi",
+    "links": "Везе",
+    "openSource": "Отворени код",
+    "openSourceDescription": "Git Light омогућавају ови пројекти и њихови сарадници."
+  },
+  "columns": {
+    "author": "Аутор",
+    "sha": "SHA",
+    "when": "Када"
+  },
+  "columnWidths": {
+    "refs": "Грана / ознака",
+    "graph": "Граф",
+    "commit": "Комит",
+    "author": "Аутор",
+    "sha": "SHA",
+    "when": "Када",
+    "ariaLabel": "Ширина колоне {name}",
+    "hidden": "{range} · сакривено"
+  },
+  "sections": {
+    "favorites": "Омиљено",
+    "localBranches": "Локалне",
+    "remoteBranches": "Удаљене",
+    "tags": "Ознаке",
+    "stashes": "Стешови",
+    "worktrees": "Радна стабла"
+  },
+  "sectionStates": {
+    "expanded": "Проширено",
+    "collapsed": "Скупљено",
+    "hidden": "Сакривено"
+  },
+  "themes": {
+    "default": {
+      "label": "Подразумевано",
+      "description": "Тамна палета са плавим акцентима."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Класична Dracula тема са љубичастим и розе акцентима."
+    },
+    "light": {
+      "label": "Светла",
+      "description": "Чиста светла палета инспирисана GitHub-ом и VS Code-ом."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Тамна топла палета угља инспирисана claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Тамноплава Tokyo Night палета са живим плавим и љубичастим акцентима."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Хладна арктичка плаво-сива палета са мразним акцентима."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Топла ретро палета са смелим жутим и зељастим тоновима."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Пригушена поноћна палета са нежним розе и ирис акцентима."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Позната Atom One Dark палета са плавим акцентом."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Нискоконтрастна топла светла палета из Solarized-а."
+    },
+    "custom": {
+      "label": "Прилагођено",
+      "description": "Изаберите своје основне боје, а остатак се аутоматски изводи."
+    },
+    "system": {
+      "label": "Системска",
+      "description": "Усклађује се са изгледом оперативног система."
+    }
+  },
+  "customTheme": {
+    "title": "Прилагођене боје",
+    "description": "Изаберите основне боје. Ивице, стања преласка мишем, пригушени текст и истицање синтаксе изводе се из њих.",
+    "reset": "Ресетуј боје",
+    "app": "Позадина",
+    "panel": "Површина",
+    "fg": "Текст",
+    "accent": "Акценат",
+    "success": "Успех",
+    "warning": "Упозорење",
+    "danger": "Опасност"
+  },
+  "shortcuts": {
+    "disable": "Онемогући пречицу {name}",
+    "reset": "Ресетуј пречицу {name}",
+    "conflictsWith": "У конфликту са: {names}",
+    "description": "Кликните на пречицу да бисте снимили нову. Esc отказује. Конфликти су истакнути.",
+    "restoreDefaults": "Врати подразумевано",
+    "disableTooltip": "Онемогући (очисти пречицу)",
+    "resetTooltip": "Врати на подразумевано",
+    "recordHint": "Кликните да снимите нову пречицу",
+    "recordingHint": "Притисните тастере за пречицу, Esc за отказивање",
+    "recording": "Притисните тастере…"
+  },
+  "search": {
+    "title": "Претражи подешавања",
+    "open": "Претражи подешавања",
+    "openTooltip": "Претражи подешавања (/)",
+    "placeholder": "Претражи подешавања…",
+    "resultOne": "{count} резултат",
+    "resultMany": "{count} резултата",
+    "empty": "Ниједно подешавање не одговара „{query}”.",
+    "columnAuthor": "Колона Аутор",
+    "columnSha": "Колона SHA",
+    "columnWhen": "Колона Када",
+    "credits": "Заслуге и верзија",
+    "creditsDescription": "Верзија апликације, везе аутора и заслуге трећих страна.",
+    "shortcutDescription": "Пречица · {category}"
+  },
+  "editor": {
+    "font": "Фонт",
+    "defaultFont": "Подразумевани",
+    "monospaceOnly": "Прикажи само фонтове фиксне ширине",
+    "fontSize": "Величина фонта",
+    "tabSize": "Ширина табулатора",
+    "display": "Приказ",
+    "syntaxHighlighting": "Истицање синтаксе",
+    "lineNumbers": "Прикажи бројеве редова",
+    "wordWrap": "Преламање редова"
+  }
+}

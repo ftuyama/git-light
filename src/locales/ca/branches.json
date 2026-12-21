@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Amaga la barra lateral esquerra",
+    "searchPlaceholder": "Cerca branques",
+    "noMatches": "Cap branca coincideix amb «{query}»",
+    "allHidden": "Tots els panells estan amagats — fes clic dret per mostrar-los"
+  },
+  "row": {
+    "dragHint": "Arrossega sobre una altra branca per fusionar-la o fer-ne rebase",
+    "actions": "Accions de la branca",
+    "pin": "Fixa la branca",
+    "unpin": "Deixa de fixar la branca",
+    "hide": "Amaga la branca del graf",
+    "show": "Mostra la branca al graf"
+  },
+  "menu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Fes checkout de la branca local",
+    "deleteRemote": "Elimina la branca remota",
+    "createHere": "Crea una branca aquí",
+    "setUpstream": "Defineix l'upstream",
+    "compareWithCurrent": "Compara amb l'actual",
+    "pin": "Fixa als preferits",
+    "unpin": "Deixa de fixar",
+    "deleteInFolder": "Elimina {count} branca de la carpeta \"{folder}\" | Elimina {count} branques de la carpeta \"{folder}\"",
+    "noneToDelete": "No hi ha cap branca per eliminar"
+  },
+  "tags": {
+    "checkout": "Fes checkout de l'etiqueta",
+    "deleteTag": "Elimina l'etiqueta",
+    "create": "Crea una etiqueta"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Descarta",
+    "summary": "a {branch} · {count} fitxer | a {branch} · {count} fitxers",
+    "hide": "Amaga del graf",
+    "show": "Mostra al graf",
+    "hideAll": "Amaga tots els stashes",
+    "showAll": "Mostra tots els stashes"
+  },
+  "worktrees": {
+    "reveal": "Mostra al Finder",
+    "remove": "Elimina aquest worktree",
+    "removeAndDeleteBranch": "Elimina el worktree i esborra la branca",
+    "add": "Afegeix un worktree"
+  },
+  "favorites": {
+    "empty": "Fixa branques per veure-les aquí"
+  },
+  "integrate": {
+    "title": "Integra branques",
+    "description": "Tria com integrar {source} amb {target}.",
+    "mergeTitle": "Fusiona a la destinació",
+    "mergeDescription": "Fusiona {source} a {target}",
+    "mergeStrategy": "Estratègia de fusió",
+    "merge": "Fusiona amb l'estratègia seleccionada",
+    "rebaseTitle": "Fes rebase sobre la destinació",
+    "rebaseDescription": "Fes rebase de {source} sobre {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "Per defecte",
+      "description": "Fast-forward quan sigui possible; si no, crea un commit de fusió"
+    },
+    "ffOnly": {
+      "label": "Només fast-forward",
+      "description": "Rebutja la fusió tret que sigui possible un fast-forward"
+    },
+    "noFf": {
+      "label": "Sense fast-forward",
+      "description": "Crea sempre un commit de fusió"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Combina tots els commits de la branca d'origen en un sol commit"
+    }
+  }
+}

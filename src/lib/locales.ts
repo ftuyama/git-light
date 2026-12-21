@@ -36,6 +36,16 @@ export const APP_LOCALES = [
   'el',
   'ro',
   'hu',
+  'da',
+  'fi',
+  'nb',
+  'bg',
+  'ca',
+  'hr',
+  'sr',
+  'sk',
+  'bn',
+  'ms',
 ] as const
 
 export type AppLocale = (typeof APP_LOCALES)[number]
@@ -72,6 +82,16 @@ export const LOCALE_LABELS: Record<AppLocale, string> = {
   el: 'Ελληνικά',
   ro: 'Română',
   hu: 'Magyar',
+  da: 'Dansk',
+  fi: 'Suomi',
+  nb: 'Norsk bokmål',
+  bg: 'Български',
+  ca: 'Català',
+  hr: 'Hrvatski',
+  sr: 'Српски',
+  sk: 'Slovenčina',
+  bn: 'বাংলা',
+  ms: 'Bahasa Melayu',
 }
 
 /** Locales written right-to-left; the app sets `<html dir>` from this. */
@@ -150,6 +170,20 @@ export function normalizeLocale(raw: string | null | undefined): AppLocale | nul
   if (tag === 'el' || tag.startsWith('el-')) return 'el'
   if (tag === 'ro' || tag.startsWith('ro-')) return 'ro'
   if (tag === 'hu' || tag.startsWith('hu-')) return 'hu'
+  if (tag === 'da' || tag.startsWith('da-')) return 'da'
+  if (tag === 'fi' || tag.startsWith('fi-')) return 'fi'
+  // Norwegian: ship Bokmål for `nb` and the macrolanguage `no`. Nynorsk (`nn`)
+  // is a separate written standard and stays unsupported.
+  if (tag === 'nb' || tag.startsWith('nb-') || tag === 'no' || tag.startsWith('no-')) return 'nb'
+  if (tag === 'bg' || tag.startsWith('bg-')) return 'bg'
+  if (tag === 'ca' || tag.startsWith('ca-')) return 'ca'
+  if (tag === 'hr' || tag.startsWith('hr-')) return 'hr'
+  // Serbian ships in Cyrillic; Latin-script tags still select it because the
+  // UI language, not the script tag, is what users are choosing.
+  if (tag === 'sr' || tag.startsWith('sr-')) return 'sr'
+  if (tag === 'sk' || tag.startsWith('sk-')) return 'sk'
+  if (tag === 'bn' || tag.startsWith('bn-')) return 'bn'
+  if (tag === 'ms' || tag.startsWith('ms-')) return 'ms'
   return null
 }
 

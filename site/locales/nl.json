@@ -41,7 +41,7 @@
       "Fetch, pull, push en synchroniseren",
       "Ingebouwde terminal in de hoofdmap van de repo (⌘J)",
       "Basis- en geavanceerde UI-modus",
-      "Interface in 28 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws"
+      "Interface in 38 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Welke talen worden ondersteund?",
-        "a": "28 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde 28 talen."
+        "a": "38 talen, waaronder de van rechts naar links geschreven talen Arabisch, Perzisch en Hebreeuws. De interface volgt de taal van je besturingssysteem en kan in de instellingen worden gewijzigd. Deze website is beschikbaar in dezelfde 38 talen."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 talen, inclusief RTL",
+        "label": "38 talen, inclusief RTL",
         "gitkraken": "gedeeltelijk",
         "githubDesktop": "gedeeltelijk",
         "sourcetree": "gedeeltelijk"

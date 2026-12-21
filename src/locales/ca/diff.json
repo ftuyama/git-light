@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Tanca el fitxer",
+    "diffView": "Vista de diff",
+    "blameView": "Vista de blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Vista per fragments",
+    "inline": "Vista en línia",
+    "split": "Diff dividit",
+    "ignoreWhitespace": "Ignora els espais inicials i finals",
+    "wordWrap": "Ajust de línia",
+    "previousChange": "Canvi anterior",
+    "nextChange": "Canvi següent",
+    "loading": "Carregant el diff…",
+    "tooLarge": "El fitxer és massa gran per mostrar-ne el diff a la interfície.",
+    "binary": "Fitxer binari — no hi ha cap diff de text disponible."
+  },
+  "stage": {
+    "stage": "Prepara",
+    "unstage": "Treu de preparació",
+    "stageHunk": "Prepara el fragment",
+    "unstageHunk": "Treu el fragment de preparació",
+    "stageLine": "Prepara la línia",
+    "unstageLine": "Treu la línia de preparació"
+  },
+  "discard": {
+    "discardHunk": "Descarta el fragment",
+    "discardLine": "Descarta la línia"
+  },
+  "blame": {
+    "loading": "Carregant el blame…",
+    "empty": "No hi ha informació de blame disponible per a aquest fitxer.",
+    "wordWrap": "Ajust de línia",
+    "wordWrapAria": "Ajust de línia a la vista de blame"
+  },
+  "history": {
+    "title": "Historial del fitxer",
+    "loading": "Carregant l'historial…",
+    "empty": "No s'han trobat commits per a aquest fitxer."
+  },
+  "image": {
+    "loading": "Carregant la previsualització de la imatge…",
+    "failed": "No s'ha pogut carregar la previsualització de la imatge.",
+    "tooLarge": "La imatge és massa gran per previsualitzar-la a la interfície.",
+    "unavailable": "La previsualització de la imatge no està disponible per a aquest canvi.",
+    "added": "Afegida",
+    "before": "Abans",
+    "after": "Després",
+    "deleted": "Eliminada",
+    "beforeAlt": "Abans: {path}",
+    "afterAlt": "Després: {path}",
+    "noPrevious": "No hi ha cap versió anterior (fitxer afegit).",
+    "noCurrent": "No hi ha cap versió actual (fitxer eliminat).",
+    "zoomIn": "Amplia",
+    "zoomOut": "Redueix",
+    "resetZoom": "Restableix el zoom",
+    "collapse": "Replega",
+    "backToSideBySide": "Torna a la vista costat a costat",
+    "expand": "Fes clic per ampliar",
+    "hint": "Desplaça't per ampliar · arrossega per moure · doble clic per alternar · Esc per replegar"
+  },
+  "toast": {
+    "commitFilesFailed": "No s'han pogut carregar els fitxers del commit: {detail}",
+    "compareFailed": "No s'han pogut comparar els commits: {detail}",
+    "diffFailed": "No s'ha pogut carregar el diff: {detail}",
+    "blameFailed": "No s'ha pogut carregar el blame: {detail}",
+    "historyFailed": "No s'ha pogut carregar l'historial del fitxer: {detail}",
+    "conflictFailed": "No s'ha pogut carregar el conflicte: {detail}"
+  }
+}

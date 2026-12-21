@@ -1,0 +1,315 @@
+{
+  "button": "Postavke",
+  "dialog": {
+    "title": "Postavke",
+    "close": "Zatvori postavke"
+  },
+  "categories": {
+    "general": "Općenito",
+    "appearance": "Izgled",
+    "editor": "Uređivač",
+    "interface": "Sučelje",
+    "language": "Jezik",
+    "views": "Prikazi",
+    "commitGraph": "Graf commitova",
+    "sidebar": "Bočna traka",
+    "repository": "Repozitorij",
+    "changes": "Promjene",
+    "commits": "Commitovi",
+    "sync": "Sinkronizacija",
+    "application": "Aplikacija",
+    "privacy": "Privatnost",
+    "shortcuts": "Prečaci",
+    "credits": "Zasluge"
+  },
+  "appearance": {
+    "theme": "Tema boja",
+    "themeDescription": "Odaberite paletu boja za sučelje aplikacije.",
+    "typography": "Tipografija",
+    "codeColors": "Boje koda",
+    "codeColorsDescription": "Odaberite boje sintakse za kod u diffovima i blameu."
+  },
+  "syntaxThemes": {
+    "app": "Uskladi s temom aplikacije",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Način sučelja",
+    "description": "Osnovni skriva napredne radnje poput stasha, rebasea i terminala. Napredni prikazuje sve.",
+    "basic": "Osnovni",
+    "basicDescription": "Samo osnovne Git radnje. Skriva stash, rebase, cherry-pick, oznake i više.",
+    "advanced": "Napredni",
+    "advancedDescription": "Puna alatna traka, odjeljci bočne trake i radnje s commitovima."
+  },
+  "fontSize": {
+    "title": "Veličina fonta",
+    "description": "Povećajte ili smanjite tekst i elemente sučelja u cijeloj aplikaciji."
+  },
+  "language": {
+    "title": "Jezik",
+    "description": "Jezik sučelja aplikacije.",
+    "system": "Sustav",
+    "systemDescription": "Prati jezik operacijskog sustava. Trenutno: {language}."
+  },
+  "avatars": {
+    "title": "Avatari",
+    "authorAvatars": "Avatari autora",
+    "authorAvatarsDescription": "Učitaj slike s GitHuba i Gravatara za autore commitova. Isključite za prikaz samo inicijala i bez slanja zahtjeva za avatare.",
+    "clearCache": "Očisti predmemoriju avatara",
+    "clearCacheDescription": "Zaboravi predmemorirane GitHub prijave i neuspjele dohvate, zatim ponovno razriješi avatare.",
+    "clear": "Očisti",
+    "cleared": "Očišćeno"
+  },
+  "privacy": {
+    "description": "Upravljajte udaljenim slikama i podacima predmemoriranim za autore commitova."
+  },
+  "toolbar": {
+    "title": "Alatna traka",
+    "compact": "Kompaktna alatna traka",
+    "compactDescription": "Koristi kraću alatnu traku s manjim gumbima i užim razmacima."
+  },
+  "layout": {
+    "panels": "Paneli",
+    "showLeftSidebar": "Prikaži lijevu bočnu traku",
+    "showLeftSidebarDescription": "Prikaži bočnu traku grana s lijeve strane.",
+    "showRightPanel": "Prikaži desni panel",
+    "showRightPanelDescription": "Prikaži radno stablo i panel diffa s desne strane.",
+    "reset": "Vrati zadano",
+    "resetDescription": "Vrati zadane veličine panela i proširi obje bočne ploče.",
+    "resetAction": "Vrati zadani raspored panela"
+  },
+  "statusBar": {
+    "title": "Statusna traka",
+    "description": "Odaberite koje se stavke prikazuju u donjoj statusnoj traci.",
+    "version": "Verzija aplikacije",
+    "versionDescription": "Prikaži verziju aplikacije na lijevom rubu.",
+    "zoom": "Kontrola povećanja",
+    "zoomDescription": "Prikaži birač povećanja sučelja.",
+    "commits": "Broj commitova",
+    "commitsDescription": "Prikaži koliko je commitova učitano u grafu.",
+    "output": "Prekidač izlaza",
+    "outputDescription": "Prikaži gumb koji otvara panel Git izlaza.",
+    "stagedChanged": "Pripremljene i promijenjene datoteke",
+    "stagedChangedDescription": "Prikaži brojeve pripremljenih i promijenjenih datoteka."
+  },
+  "changes": {
+    "description": "Upravljajte načinom prikaza promijenjenih datoteka u radnom stablu i panelima commita.",
+    "fileList": "Popis datoteka",
+    "treeView": "Prikaz stabla",
+    "treeViewDescription": "Grupiraj promijenjene datoteke u sklopivu hijerarhiju mapa.",
+    "mergeConflicts": "Sukobi spajanja",
+    "mergeTool": "Vanjski alat za spajanje",
+    "mergeToolDescription": "Naziv Git mergetool alata za sukobe (npr. opendiff, meld, vscode). Ostavite prazno za git config merge.tool.",
+    "mergeToolPlaceholder": "Koristi git config merge.tool"
+  },
+  "commits": {
+    "description": "Zadane opcije koje se primjenjuju na nove commitove.",
+    "options": "Opcije commita",
+    "signOff": "Dodaj sign-off",
+    "signOffDescription": "Dodaj sign-off redak (Signed-off-by) u poruke commitova (--signoff).",
+    "sign": "Potpiši commit (GPG/SSH)",
+    "signDescription": "Potpiši GPG/SSH ključem (-S). Zahtijeva user.signingkey u git konfiguraciji."
+  },
+  "commitGraph": {
+    "description": "Upravljajte koji commitovi se prikazuju u grafu i koji stupci su vidljivi.",
+    "history": "Povijest",
+    "showAllBranches": "Prikaži sve grane",
+    "showAllBranchesDescription": "Prikaži commitove svih grana, ne samo checkoutane grane.",
+    "recentCommits": "Nedavni commitovi za učitavanje",
+    "recentCommitsSummary": "Najveći broj commitova dohvaćenih za graf.",
+    "recentCommitsDescription": "Najveći broj commitova dohvaćenih za graf. Najmanje {min}; preporučeno {recommended}.",
+    "columns": "Stupci",
+    "columnsDescription": "Odaberite koji neobavezni stupci se prikazuju u redovima grafa.",
+    "indicators": "Pokazatelji",
+    "timeIndicators": "Vremenski pokazatelji",
+    "timeIndicatorsDescription": "Prikaži razdjelnike poput „prije tjedan dana“ između commitova u grafu.",
+    "mergeIndicators": "Pokazatelji spajanja",
+    "mergeIndicatorsDescription": "Označi merge commitove ikonom spajanja u stupcu poruke commita.",
+    "columnWidths": "Širine stupaca",
+    "resetWidths": "Vrati širine",
+    "columnWidthsDescription": "Točne širine u pikselima ili povucite rubove stupaca u zaglavlju grafa.",
+    "filters": "Filtri",
+    "onlyMyWork": "Samo moj rad",
+    "onlyMyWorkDescription": "Prikaži sve vaše commitove plus glavnu/qa povijest prvih roditelja za kontekst. Bočne grane drugih ljudi ostaju skrivene. Uspoređuje email u git user.email.",
+    "hiddenAuthors": "Skriveni autori",
+    "hiddenAuthorsDescription": "Commitovi ovih autora skriveni su u grafu. Više autora možete sakriti iz izbornika desnog klika na commitu.",
+    "noLoadedAuthors": "Još nema učitanih autora. Otvorite repozitorij da biste ih vidjeli.",
+    "clearHiddenAuthors": "Prikaži sve autore"
+  },
+  "columnDescriptions": {
+    "author": "Prikaži avatar i naziv autora commita u svakom redu.",
+    "sha": "Prikaži skraćeni hash commita u svakom redu.",
+    "when": "Prikaži koliko je davno napravljen svaki commit."
+  },
+  "sidebar": {
+    "description": "Odaberite kako se prikazuje svaki odjeljak bočne trake grana: proširen, sažet na zaglavlje ili potpuno skriven.",
+    "sections": "Odjeljci"
+  },
+  "sectionDescriptions": {
+    "favorites": "Prikvačene grane prikazane na vrhu bočne trake.",
+    "localBranches": "Popis lokalnih grana i grupe grana.",
+    "remoteBranches": "Grane za praćenje udaljenih repozitorija grupirane po udaljenom repozitoriju.",
+    "tags": "Anotirane i lagane oznake u repozitoriju.",
+    "stashes": "Spremljeni stashevi s porukom i kontekstom grane.",
+    "worktrees": "Povezani worktreeji i njihove putanje checkouta."
+  },
+  "sync": {
+    "description": "Držite grane za praćenje udaljenih repozitorija ažurnima bez napuštanja aplikacije.",
+    "backgroundFetch": "Fetch u pozadini",
+    "autoFetchInterval": "Interval automatskog fetcha",
+    "autoFetchIntervalDescription": "Tiho dohvaćaj sve udaljene repozitorije prema rasporedu. Bez obavijesti i toastova — graf se samo ažurira."
+  },
+  "intervals": {
+    "disabled": "Onemogućeno",
+    "everyMinute": "Svake minute",
+    "every5Minutes": "Svakih 5 minuta",
+    "every10Minutes": "Svakih 10 minuta",
+    "every30Minutes": "Svakih 30 minuta",
+    "everyHour": "Svakih sat vremena",
+    "every2Hours": "Svaka 2 sata"
+  },
+  "credits": {
+    "version": "Verzija {version}",
+    "description": "Besplatan, open-source desktop Git klijent (Tauri 2, Vue 3, TypeScript, Rust) — alternativa GitKrakenu orijentirana na graf, s grafom commitova, granama, pripremom i stvarnim lokalnim Git operacijama.",
+    "builtBy": "Izradio",
+    "license": "Licenca {license}",
+    "website": "Web stranica",
+    "sourceCode": "Izvorni kod",
+    "sponsor": "Podrži na Ko-fi",
+    "links": "Poveznice",
+    "openSource": "Otvoreni kod",
+    "openSourceDescription": "Git Light je moguć zahvaljujući ovim projektima i njihovim suradnicima."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Vrijeme"
+  },
+  "columnWidths": {
+    "refs": "Grana / oznaka",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Vrijeme",
+    "ariaLabel": "Širina stupca {name}",
+    "hidden": "{range} · skriveno"
+  },
+  "sections": {
+    "favorites": "Favoriti",
+    "localBranches": "Lokalne",
+    "remoteBranches": "Udaljene",
+    "tags": "Oznake",
+    "stashes": "Stashevi",
+    "worktrees": "Worktreeji"
+  },
+  "sectionStates": {
+    "expanded": "Prošireno",
+    "collapsed": "Sažeto",
+    "hidden": "Skriveno"
+  },
+  "themes": {
+    "default": {
+      "label": "Zadana",
+      "description": "Tamna paleta s plavim naglascima."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klasična Dracula tema s ljubičastim i ružičastim naglascima."
+    },
+    "light": {
+      "label": "Svijetla",
+      "description": "Čista svijetla paleta inspirirana GitHubom i VS Codeom."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Tamna topla paleta ugljena inspirirana claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Tamna plava Tokyo Night paleta sa živim plavim i ljubičastim naglascima."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Hladna arktički plavosiva paleta s ledenim naglascima."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Topla retro paleta s podebljanim žutim i zemljanim tonovima."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Prigušena ponoćna paleta s nježnim ružičastim i iris naglascima."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Poznata Atom One Dark paleta s plavim naglaskom."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Svijetla paleta niskog kontrasta iz Solarizeda."
+    },
+    "custom": {
+      "label": "Prilagođena",
+      "description": "Odaberite vlastite osnovne boje, a ostalo se izvodi automatski."
+    },
+    "system": {
+      "label": "Sustav",
+      "description": "Usklađuje se s izgledom vašeg operacijskog sustava."
+    }
+  },
+  "customTheme": {
+    "title": "Prilagođene boje",
+    "description": "Odaberite osnovne boje. Obrisi, stanja prelaska mišem, prigušeni tekst i isticanje sintakse izvode se iz njih.",
+    "reset": "Vrati boje",
+    "app": "Pozadina",
+    "panel": "Površina",
+    "fg": "Tekst",
+    "accent": "Naglasak",
+    "success": "Uspjeh",
+    "warning": "Upozorenje",
+    "danger": "Opasnost"
+  },
+  "shortcuts": {
+    "disable": "Onemogući prečac {name}",
+    "reset": "Vrati zadani prečac {name}",
+    "conflictsWith": "Sukobljava se s: {names}",
+    "description": "Kliknite prečac za snimanje novog. Esc otkazuje. Sukobi su istaknuti.",
+    "restoreDefaults": "Vrati zadane vrijednosti",
+    "disableTooltip": "Onemogući (obriši prečac)",
+    "resetTooltip": "Vrati na zadano",
+    "recordHint": "Kliknite za snimanje novog prečaca",
+    "recordingHint": "Pritisnite tipke za prečac, Esc za otkazivanje",
+    "recording": "Pritisnite tipke…"
+  },
+  "search": {
+    "title": "Pretraži postavke",
+    "open": "Pretraži postavke",
+    "openTooltip": "Pretraži postavke (/)",
+    "placeholder": "Pretraži postavke…",
+    "resultOne": "{count} rezultat",
+    "resultMany": "{count} rezultata",
+    "empty": "Nijedna postavka ne odgovara upitu „{query}“.",
+    "columnAuthor": "Stupac autora",
+    "columnSha": "Stupac SHA",
+    "columnWhen": "Stupac vremena",
+    "credits": "Zasluge i verzija",
+    "creditsDescription": "Verzija aplikacije, poveznice autora i zasluge trećih strana.",
+    "shortcutDescription": "Prečac · {category}"
+  },
+  "editor": {
+    "font": "Font",
+    "defaultFont": "Zadani",
+    "monospaceOnly": "Prikaži samo monospace fontove",
+    "fontSize": "Veličina fonta",
+    "tabSize": "Veličina tabulatora",
+    "display": "Prikaz",
+    "syntaxHighlighting": "Isticanje sintakse",
+    "lineNumbers": "Prikaži brojeve redaka",
+    "wordWrap": "Prelamanje redaka"
+  }
+}

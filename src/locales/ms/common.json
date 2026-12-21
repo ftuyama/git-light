@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Batal",
+    "close": "Tutup",
+    "save": "Simpan",
+    "delete": "Padam",
+    "remove": "Buang",
+    "rename": "Namakan semula",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "retry": "Cuba lagi",
+    "refresh": "Muat semula",
+    "open": "Buka",
+    "apply": "Guna",
+    "discard": "Buang",
+    "confirm": "Sahkan",
+    "create": "Cipta",
+    "edit": "Sunting",
+    "add": "Tambah",
+    "select": "Pilih",
+    "search": "Cari",
+    "clear": "Kosongkan",
+    "learnMore": "Ketahui lebih lanjut",
+    "showMore": "Tunjukkan lebih banyak",
+    "showLess": "Tunjukkan lebih sedikit"
+  },
+  "labels": {
+    "author": "Pengarang",
+    "date": "Tarikh",
+    "message": "Mesej",
+    "path": "Laluan",
+    "branch": "Cabang",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repositori",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Tutup Worktree",
+    "checkedOutInWorktree": "Di-checkout dalam worktree {path}",
+    "changes": "Perubahan",
+    "conflict": "Konflik",
+    "file": "Fail",
+    "yes": "Ya",
+    "no": "Tidak"
+  },
+  "state": {
+    "loading": "Memuatkan…",
+    "empty": "Tiada apa untuk dipaparkan di sini",
+    "error": "Ralat berlaku",
+    "unknown": "Tidak diketahui",
+    "upToDate": "Terkini"
+  },
+  "count": {
+    "commits": "{count} commit",
+    "files": "{count} fail",
+    "changes": "{count} perubahan",
+    "conflicts": "{count} konflik",
+    "branches": "{count} cabang"
+  }
+}

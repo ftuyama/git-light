@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Handlingen gav merge-konflikter, som skal løses.",
+  "Authentication": "Godkendelse mislykkedes. Tjek dine SSH-nøgler eller din legitimationshåndtering.",
+  "RepositoryNotFound": "Repositoryet blev ikke fundet.",
+  "NotARepository": "Denne mappe er ikke et Git-repository.",
+  "BareRepository": "Bare repositories understøttes ikke.",
+  "DetachedHead": "HEAD er frakoblet.",
+  "RemoteRejected": "Remote afviste push.",
+  "NothingToCommit": "Der er ingen stagede ændringer at committe.",
+  "Network": "Der opstod en netværksfejl under forbindelsen til remote.",
+  "DirtyWorktree": "Du har ucommittede ændringer, som ville blive overskrevet.",
+  "Cancelled": "Handlingen blev annulleret.",
+  "Unknown": "Der opstod en uventet Git-fejl."
+}

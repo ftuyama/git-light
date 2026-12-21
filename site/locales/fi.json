@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Git Light -sovelluskuvake"
+  },
+  "nav": {
+    "screenshots": "Kuvakaappaukset",
+    "compare": "Vertailu",
+    "download": "Lataa",
+    "faq": "UKK",
+    "github": "GitHub",
+    "language": "Kieli"
+  },
+  "hint": {
+    "message": "Tämä sivu on saatavilla myös kielellä {language}.",
+    "view": "Näytä kielellä {language}",
+    "close": "Sulje kieliehdotus"
+  },
+  "seo": {
+    "title": "Git Light — Ilmainen avoimen lähdekoodin työpöytäinen Git-asiakasohjelma ja commit-graafi",
+    "description": "Git Light on ilmainen, avoimen lähdekoodin työpöytäinen Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille: commit-graafi, branch-sivupalkki, työpuu, interaktiivinen rebase ja oikeat paikalliset Git-toiminnot. Kevyt vaihtoehto GitKrakenille ja Sourcetreelle.",
+    "keywords": "Git-asiakasohjelma, työpöytäinen Git-GUI, commit-graafi, Git-historian katselin, Tauri Git -sovellus, avoimen lähdekoodin Git-asiakasohjelma, macOS Git -asiakasohjelma, GitKraken-vaihtoehto, Sourcetree-vaihtoehto, interaktiivinen rebase, branch-hallinta",
+    "ogTitle": "Git Light — Ilmainen avoimen lähdekoodin työpöytäinen Git-asiakasohjelma",
+    "ogDescription": "Kevyempi tapa katsoa Git-historiaasi. Commit-graafi, branch-sivupalkki, työpuu ja oikeat paikalliset Git-toiminnot — rakennettu Tauri 2:lla, Vue 3:lla, TypeScriptillä ja Rustilla.",
+    "twitterDescription": "Commit-graafi, branch-sivupalkki, työpuu ja oikeat paikalliset Git-toiminnot. Avoin lähdekoodi ja ilmainen.",
+    "imageAlt": "Git Light näyttää AwesomeShop-repon, jossa on repo-välilehdet, commit-graafi, branch-sivupalkki ja työpuu",
+    "pageDescription": "Ilmainen työpöytäinen Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille: commit-graafi, branch-sivupalkki, työpuu ja oikeat paikalliset Git-toiminnot.",
+    "softwareDescription": "Työpöytäinen Git-asiakasohjelma, jossa on commit-graafi, branch-sivupalkki, työpuu, interaktiivinen rebase ja oikeat paikalliset Git-toiminnot natiivin Git CLI:n kautta.",
+    "featureList": [
+      "Commit-graafi virtualisoiduilla SVG-radoilla",
+      "Kloonaa URL:sta, alusta uusia repoja ja etsi kansioista",
+      "Monen repon välilehdet aliaksilla, suljettujen uudelleenavaus ja näppäimistönavigaatio",
+      "Profiilit, joilla on erilliset asetukset ja repo-välilehdet",
+      "Branch-sivupalkki ryhmitellyillä kansioilla, joukkopoistolla ja merge/rebase-vedä ja pudota -toiminnoilla",
+      "Työpuu hunk-kohtaisella stageauksella",
+      "Tekstidiffit sekä kuvaesikatselut zoomilla ja lightboxilla",
+      "Git-tulosteloki suoritetuilla komennoilla",
+      "Muokattavat pikanäppäimet",
+      "Automaattinen fetch määritettävällä aikavälillä",
+      "Blame-peittokuva ja tiedostohistoria",
+      "Interaktiivinen rebase",
+      "Fetch, pull, push ja synkronointi",
+      "Sulautettu pääte repon juuressa (⌘J)",
+      "Perus- ja edistynyt käyttöliittymätila",
+      "38 kieltä, mukaan lukien oikealta vasemmalle kirjoitettavat arabian, persian ja heprean käyttöliittymät"
+    ],
+    "faq": [
+      {
+        "q": "Onko Git Light todella ilmainen?",
+        "a": "Kyllä. MIT-lisenssi, ei maksullista tasoa, ei kokeilujaksoa, ei mainoksia, ei ominaisuuksien rajoituksia. Kaikki tällä sivulla luetellut ominaisuudet ovat saatavilla ilmaisessa versiossa."
+      },
+      {
+        "q": "Tarvitsenko GitHub-, GitLab- tai Bitbucket-tilin?",
+        "a": "Et. Kirjautumista, lisenssiavainta tai telemetriaa ei ole. Git Light toimii minkä tahansa levyllä olevan repon ja minkä tahansa remoten kanssa, johon oma Gitisi on jo määritetty, HTTPS:n tai SSH:n kautta."
+      },
+      {
+        "q": "Toimiiko se offline-tilassa?",
+        "a": "Kyllä. Historian selaus, commit-graafi, stageaus, diffit, commitit, branchit, mergit, rebaset ja stashit ovat kaikki paikallisia toimintoja. Vain fetch, pull, push ja kloonaus tarvitsevat verkkoyhteyden."
+      },
+      {
+        "q": "Tuleeko sen mukana oma Git-asennus?",
+        "a": "Ei — se käyttää järjestelmäsi <code>git</code>-binääriä, joten olemassa oleva konfiguraatiosi, aliakset, tunnusten hallinta, SSH-avaimet, hookit ja <code>.gitignore</code>-käyttäytyminen toimivat sellaisenaan."
+      },
+      {
+        "q": "Voinko käyttää olemassa olevia repoja?",
+        "a": "Kyllä. Avaa mikä tahansa kansio, joka sisältää <code>.git</code>-hakemiston (tai kloonaa / alusta uusi). Git Light ei lisää omaa indeksiä eikä kirjoita ylimääräisiä tiedostoja repoon."
+      },
+      {
+        "q": "Toimiiko se Apple Silicon- ja Intel-Maceilla?",
+        "a": "Apple Silicon (arm64) on täysin tuettu. Nykyiset buildit eivät tue Intel-Maceja — julkaisuputki tuottaa vain <code>aarch64</code> <code>.dmg</code>-tiedoston. Windows x64- ja Linux x86_64 -buildit ovat myös saatavilla."
+      },
+      {
+        "q": "macOS sanoo, että sovellus on vaurioitunut tai siirtää sen roskakoriin.",
+        "a": "Se on Gatekeeperin reaktio ad-hoc-allekirjoitukseen, ei rikkinäinen lataus — katso <a href=\"#install\">macOS-asennusohje</a>."
+      },
+      {
+        "q": "Mitä kieliä tuetaan?",
+        "a": "38 kieltä, mukaan lukien oikealta vasemmalle kirjoitettavat arabia, persia ja heprea. Käyttöliittymä seuraa käyttöjärjestelmän kieltä ja sen voi vaihtaa asetuksissa. Tämä verkkosivusto on saatavilla samoilla kielillä."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Avoin lähdekoodi · Tauri-työpöytäsovellus",
+    "title": "Git Light — kevyempi tapa <span>katsoa Git-historiaasi</span>",
+    "subtitle": "Ilmainen, avoimen lähdekoodin työpöytäinen Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille. Selaa commit-historiaa nopeassa graafissa, hallitse brancheja, stagea muutoksia ja suorita oikeita Git-komentoja paikallisiin repoihin — tiliä ei tarvita.",
+    "download": "Lataa",
+    "viewGithub": "Näytä GitHubissa",
+    "getStarted": "Aloita",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light näyttää AwesomeShop-repon, jossa on repo-välilehdet, commit-graafi branch-, stash- ja dirty-worktree-radoilla, branch-sivupalkki, työpuu ja muokattava kolmipaneelinen asettelu"
+  },
+  "screenshots": {
+    "eyebrow": "Kuvakaappaukset",
+    "title": "Kaikki näkymät yhdellä silmäyksellä",
+    "subtitle": "Diff-katselin, konfliktityötila, blame, haku, komentopaletti ja ulkoasu — samat kuvat kuin README:ssä."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Diff-katselin",
+      "body": "Yhtenäiset tai jaetut diffit syntaksikorostuksella, blamella ja hunk-kohtaisella stageauksella/hylkäämisellä.",
+      "alt": "Diff-katselin syntaksikorostuksella ja hunk-kohtaisella stageauksella"
+    },
+    "search": {
+      "title": "Haku",
+      "body": "Hae committeja, tiedostoja ja brancheja yhdestä peittokuvasta.",
+      "alt": "Hakupeittokuva, jossa listataan vastaavat tiedostot"
+    },
+    "palette": {
+      "title": "Komentopaletti",
+      "body": "Suorita fetch, pull, push, stash, merge, rebase ja paljon muuta näppäinyhdistelmällä ⌘K.",
+      "alt": "Komentopaletti, jossa listataan Git-komentoja"
+    },
+    "settings": {
+      "title": "Ulkoasu ja teemat",
+      "body": "Sisäänrakennetut vaaleat ja tummat paletit sekä mukautettu paletti omilla väreilläsi.",
+      "alt": "Ulkoasuasetukset ja väripalettien ruudukko"
+    },
+    "lightbox": {
+      "open": "Laajenna kuvakaappaus",
+      "close": "Sulje kuvakaappaus",
+      "label": "Kuvakaappauksen esikatselu"
+    },
+    "conflict": {
+      "title": "Konfliktityötila",
+      "body": "Nykyiset ja tulevat muutokset rinnakkain, muokattava tuloste ja rivikohtainen ratkaisu.",
+      "alt": "Kolmitieinen merge-konfliktityötila nykyisillä ja tulevilla paneeleilla ja muokattavalla tulosteella"
+    },
+    "blame": {
+      "title": "Blame-näkymä",
+      "body": "Rivikohtainen tekijyys commit-viesteineen, päivämäärineen ja tiedostohistoriineen.",
+      "alt": "Blame-näkymä tekijälohkoilla, commit-päivämäärillä ja tiedostohistoria-sivupalkilla"
+    }
+  },
+  "compare": {
+    "eyebrow": "Miksi Git Light?",
+    "title": "Sama työnkulku ilman turhaa painolastia",
+    "subtitle": "Ydintoiminnot samalla tasolla — ilmainen, avoimen lähdekoodin ja kevyt.",
+    "note": "* GitHub Desktop on avointa lähdekoodia mutta GitHub-keskeinen. ** Ei virallista Linux-buildia.",
+    "rows": [
+      {
+        "label": "Ilmainen + avoin lähdekoodi (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ ilmainen, ❌ suljettu"
+      },
+      {
+        "label": "Ei telemetriaa",
+        "gitkraken": "❌",
+        "githubDesktop": "osittain",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Tiliä ei tarvita",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Commit-graafi + branchit + staging",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "osittain",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Hunk-stageaus + konfliktieditori",
+        "gitkraken": "✅",
+        "githubDesktop": "osittain",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interaktiivinen rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Kumoa / tee uudelleen + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "osittain",
+        "sourcetree": "osittain"
+      },
+      {
+        "label": "Kuvadiffit + blame + tiedostohistoria",
+        "gitkraken": "✅",
+        "githubDesktop": "osittain",
+        "sourcetree": "osittain"
+      },
+      {
+        "label": "Monen repon välilehdet",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Komentopaletti + mukautetut pikanäppäimet",
+        "gitkraken": "osittain",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Kohdistussuodattimet: Vain oma työ, piilota tekijät, Solo",
+        "gitkraken": "osittain",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profiilit erillisillä asetuksilla ja avoimilla repoilla",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 kieltä, mukaan lukien oikealta vasemmalle",
+        "gitkraken": "osittain",
+        "githubDesktop": "osittain",
+        "sourcetree": "osittain"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Kevyt, offline-ensijainen",
+        "gitkraken": "❌ raskas",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ raskas"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Konepellin alla",
+    "title": "Rakennettu nykyaikaisilla työkaluilla",
+    "subtitle": "Tauri 2 -työpöytäkuori, Vue 3 -renderöijä ja tyypitetty Git-komentokerros."
+  },
+  "install": {
+    "eyebrow": "Hanki sovellus",
+    "title": "Lataa Git Light",
+    "subtitle": "Ilmainen työpöytäsovellus macOS:lle, Windowsille ja Linuxille — avointa lähdekoodia, tiliä ei tarvita.",
+    "copy": "Kopioi",
+    "copied": "Kopioitu!",
+    "copyAria": "Kopioi asennuskomento",
+    "note": "Helppo asennus yhdellä komennolla — ei Gatekeeper-kehoituksia.",
+    "guideTitle": "Asennusohje",
+    "mac": {
+      "label": "Lataa macOS:lle",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Suositus:</strong> suorita yllä oleva yhden rivin komento päätteessä — asentaa Sovellukset-kansioon ilman Gatekeeper-kehoituksia. Suorita uudelleen päivittääksesi.",
+      "step2": "Tai lataa yllä oleva <strong>.dmg</strong> (Apple Silicon), avaa se ja vedä <strong>Git Light</strong> <strong>Sovellukset</strong>-kansioon.",
+      "step3": "Käynnistä sovellus — ja käytä sitten <strong>Git Light → Tarkista päivitykset…</strong> milloin tahansa pysyäksesi ajan tasalla."
+    },
+    "windows": {
+      "label": "Lataa Windowsille",
+      "sub": ".exe-asentaja",
+      "step1": "Lataa yllä oleva <strong>.exe-asentaja</strong>.",
+      "step2": "Suorita se ja seuraa asennustoimittoa.",
+      "step3": "Käynnistä Käynnistä-valikosta — ja käytä sitten <strong>Git Light → Tarkista päivitykset…</strong> milloin tahansa pysyäksesi ajan tasalla."
+    },
+    "linux": {
+      "label": "Lataa Linuxille",
+      "sub": ".AppImage · .deb",
+      "step1": "Lataa yllä oleva <strong>.AppImage</strong> tai <strong>.deb</strong>.",
+      "step2": "AppImage: tee siitä suoritettava komennolla <code>chmod +x *.AppImage</code> ja suorita se. Deb: asenna komennolla <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Käynnistä sovellus — ja käytä sitten <strong>Git Light → Tarkista päivitykset…</strong> milloin tahansa pysyäksesi ajan tasalla."
+    },
+    "gatekeeper": {
+      "summary": "macOS sanoo \"siirrä se roskakoriin\" tai kieltäytyy avaamasta?",
+      "p1": "Selaimet lisäävät ladattuihin tiedostoihin karanteenilipun, jonka macOS estää sovelluksilta, joilla ei ole Apple Developer ID -tunnistetta. Latauksessasi ei ole mitään vikaa:",
+      "p2": "<strong>Helpoin korjaus:</strong> suorita sen sijaan yhden rivin asennuskomento — sen lataukset ohittavat karanteenilipun kokonaan. Jos olet jo asentanut <code>.dmg</code>-tiedostosta, suorita kerran päätteessä:"
+    },
+    "allReleases": {
+      "title": "Kaikki julkaisut",
+      "body": "Aiemmat versiot, tarkistussummat ja alustakohtaiset asentajat (.dmg, .exe, .msi, .AppImage, .deb, .rpm) löytyvät <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub Releases -sivulta</strong></a>."
+    },
+    "source": {
+      "title": "Rakenna lähteestä",
+      "comment": "Kloonaa ja suorita"
+    }
+  },
+  "faq": {
+    "eyebrow": "UKK",
+    "title": "Usein kysytyt kysymykset",
+    "subtitle": "Nopeat vastaukset Git Lightista."
+  },
+  "footer": {
+    "license": "MIT-lisenssi",
+    "builtBy": "Tekijä",
+    "sponsor": "Tue Ko-fissa"
+  }
+}

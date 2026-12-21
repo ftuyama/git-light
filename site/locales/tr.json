@@ -41,7 +41,7 @@
       "Fetch, pull, push ve senkronizasyon",
       "Depo kökünde gömülü terminal (⌘J)",
       "Temel ve Gelişmiş arayüz modları",
-      "Sağdan sola yazılan Arapça, Farsça ve İbranice dahil 28 dilde arayüz"
+      "Sağdan sola yazılan Arapça, Farsça ve İbranice dahil 38 dilde arayüz"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Hangi diller destekleniyor?",
-        "a": "Sağdan sola yazılan Arapça, Farsça ve İbranice dahil olmak üzere 28 dil. Arayüz işletim sistemi dilinizi takip eder ve Ayarlar'dan değiştirilebilir. Bu web sitesi de aynı 28 dilde kullanılabilir."
+        "a": "Sağdan sola yazılan Arapça, Farsça ve İbranice dahil olmak üzere 38 dil. Arayüz işletim sistemi dilinizi takip eder ve Ayarlar'dan değiştirilebilir. Bu web sitesi de aynı 38 dilde kullanılabilir."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "RTL dahil 28 dil",
+        "label": "RTL dahil 38 dil",
         "gitkraken": "kısmi",
         "githubDesktop": "kısmi",
         "sourcetree": "kısmi"

@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Откажи",
+    "close": "Затвори",
+    "save": "Сачувај",
+    "delete": "Обриши",
+    "remove": "Уклони",
+    "rename": "Преименуј",
+    "copy": "Копирај",
+    "copied": "Копирано",
+    "retry": "Покушај поново",
+    "refresh": "Освежи",
+    "open": "Отвори",
+    "apply": "Примени",
+    "discard": "Одбаци",
+    "confirm": "Потврди",
+    "create": "Направи",
+    "edit": "Уреди",
+    "add": "Додај",
+    "select": "Изабери",
+    "search": "Претражи",
+    "clear": "Очисти",
+    "learnMore": "Сазнај више",
+    "showMore": "Прикажи више",
+    "showLess": "Прикажи мање"
+  },
+  "labels": {
+    "author": "Аутор",
+    "date": "Датум",
+    "message": "Порука",
+    "path": "Путања",
+    "branch": "Грана",
+    "tag": "Ознака",
+    "commit": "Комит",
+    "repository": "Репозиторијум",
+    "remote": "Удаљени",
+    "stash": "Стеш",
+    "worktree": "Радно стабло",
+    "closeWorktree": "Затвори радно стабло",
+    "checkedOutInWorktree": "Одјављено у радном стаблу {path}",
+    "changes": "Измене",
+    "conflict": "Конфликт",
+    "file": "Датотека",
+    "yes": "Да",
+    "no": "Не"
+  },
+  "state": {
+    "loading": "Учитавање…",
+    "empty": "Овде нема ничега за приказ",
+    "error": "Нешто је пошло наопако",
+    "unknown": "Непознато",
+    "upToDate": "Ажурно"
+  },
+  "count": {
+    "commits": "{count} комит | {count} комита | {count} комита",
+    "files": "{count} датотека | {count} датотеке | {count} датотека",
+    "changes": "{count} измена | {count} измене | {count} измена",
+    "conflicts": "{count} конфликт | {count} конфликта | {count} конфликта",
+    "branches": "{count} грана | {count} гране | {count} грана"
+  }
+}

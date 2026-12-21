@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "save": "Spremi",
+    "delete": "Izbriši",
+    "remove": "Ukloni",
+    "rename": "Preimenuj",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "retry": "Pokušaj ponovno",
+    "refresh": "Osvježi",
+    "open": "Otvori",
+    "apply": "Primijeni",
+    "discard": "Odbaci",
+    "confirm": "Potvrdi",
+    "create": "Stvori",
+    "edit": "Uredi",
+    "add": "Dodaj",
+    "select": "Odaberi",
+    "search": "Pretraži",
+    "clear": "Očisti",
+    "learnMore": "Saznaj više",
+    "showMore": "Prikaži više",
+    "showLess": "Prikaži manje"
+  },
+  "labels": {
+    "author": "Autor",
+    "date": "Datum",
+    "message": "Poruka",
+    "path": "Putanja",
+    "branch": "Grana",
+    "tag": "Oznaka",
+    "commit": "Commit",
+    "repository": "Repozitorij",
+    "remote": "Udaljeni",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Zatvori worktree",
+    "checkedOutInWorktree": "Checkout u worktreeu {path}",
+    "changes": "Promjene",
+    "conflict": "Sukob",
+    "file": "Datoteka",
+    "yes": "Da",
+    "no": "Ne"
+  },
+  "state": {
+    "loading": "Učitavanje…",
+    "empty": "Ovdje nema ničega za prikaz",
+    "error": "Nešto je pošlo po zlu",
+    "unknown": "Nepoznato",
+    "upToDate": "Ažurno"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commita | {count} commitova",
+    "files": "{count} datoteka | {count} datoteke | {count} datoteka",
+    "changes": "{count} promjena | {count} promjene | {count} promjena",
+    "conflicts": "{count} sukob | {count} sukoba | {count} sukoba",
+    "branches": "{count} grana | {count} grane | {count} grana"
+  }
+}

@@ -41,7 +41,7 @@
       "Fetch, pull, push és szinkronizálás",
       "Beágyazott terminál a repó gyökerében (⌘J)",
       "Alap és Haladó felületi módok",
-      "28 nyelv, köztük a jobbról balra írt arab, perzsa és héber felület"
+      "38 nyelv, köztük a jobbról balra írt arab, perzsa és héber felület"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Milyen nyelveket támogat?",
-        "a": "28 nyelv, köztük a jobbról balra írt arab, perzsa és héber is. A felület az operációs rendszer nyelvét követi, és a Beállításokban váltható. Ez a weboldal ugyanezeken a nyelveken érhető el."
+        "a": "38 nyelv, köztük a jobbról balra írt arab, perzsa és héber is. A felület az operációs rendszer nyelvét követi, és a Beállításokban váltható. Ez a weboldal ugyanezeken a nyelveken érhető el."
       }
     ]
   },
@@ -215,7 +215,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 nyelv, beleértve a jobbról balra írtakat",
+        "label": "38 nyelv, beleértve a jobbról balra írtakat",
         "gitkraken": "részben",
         "githubDesktop": "részben",
         "sourcetree": "részben"

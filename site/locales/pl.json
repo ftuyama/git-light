@@ -41,7 +41,7 @@
       "Fetch, pull, push i synchronizacja",
       "Wbudowany terminal w katalogu głównym repozytorium (⌘J)",
       "Podstawowy i zaawansowany tryb interfejsu",
-      "Interfejs w 28 językach, w tym pisane od prawej do lewej arabski, perski i hebrajski"
+      "Interfejs w 38 językach, w tym pisane od prawej do lewej arabski, perski i hebrajski"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Jakie języki są obsługiwane?",
-        "a": "28 języków, w tym pisane od prawej do lewej arabski, perski i hebrajski. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych 28 językach."
+        "a": "38 języków, w tym pisane od prawej do lewej arabski, perski i hebrajski. Interfejs podąża za językiem systemu i można go zmienić w Ustawieniach. Ta strona jest dostępna w tych samych 38 językach."
       }
     ]
   },
@@ -209,7 +209,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 języków, w tym RTL",
+        "label": "38 języków, w tym RTL",
         "gitkraken": "częściowo",
         "githubDesktop": "częściowo",
         "sourcetree": "częściowo"

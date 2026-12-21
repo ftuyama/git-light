@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Fail berubah",
+    "files": "Fail",
+    "changes": "Perubahan ({count})",
+    "staged": "Di-stage ({count})",
+    "conflicts": "Konflik ({count})"
+  },
+  "actions": {
+    "discardAll": "Buang semua perubahan",
+    "stageAll": "Stage Semua",
+    "unstageAll": "Unstage Semua",
+    "stageSelected": "Stage Dipilih ({count})",
+    "unstageSelected": "Unstage Dipilih ({count})",
+    "discardSelected": "Buang Dipilih ({count})",
+    "stage": "Stage",
+    "unstage": "Unstage",
+    "discard": "Buang",
+    "clearSelection": "Kosongkan pilihan",
+    "selectedCount": "{count} dipilih",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Memuatkan fail…",
+    "noFilesInCommit": "Tiada fail berubah dalam commit ini",
+    "noChangesBetweenCommits": "Tiada perubahan fail antara commit ini",
+    "noUnstaged": "Tiada perubahan belum di-stage",
+    "nothingStaged": "Stage fail untuk commit"
+  },
+  "changes": {
+    "summary": "{count} fail berubah pada {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP pada {branch}",
+    "wip": "WIP",
+    "close": "Tutup fail stash",
+    "nothingToStash": "Tiada apa untuk di-stash."
+  },
+  "commit": {
+    "summary": "Commit Perubahan pada {count} Fail",
+    "summaryAmend": "Amend Perubahan pada {count} Fail",
+    "summaryRequired": "Taip Mesej untuk Commit",
+    "summaryPlaceholder": "Ringkasan Commit",
+    "summaryPlaceholderAmend": "Ringkasan Commit (kosong mengekalkan mesej sebelumnya)",
+    "summaryLimit": "Sehingga {count} aksara",
+    "descriptionPlaceholder": "Keterangan",
+    "noCommitsToAmend": "Belum ada commit untuk di-amend",
+    "amend": "Amend commit sebelumnya",
+    "commitAndPush": "Commit & Push",
+    "amendAndPush": "Amend & Push",
+    "commitAndForcePush": "Commit & Force Push (dengan lease)",
+    "amendAndForcePush": "Amend & Force Push (dengan lease)",
+    "commitOptions": "Pilihan commit",
+    "shaCopied": "SHA disalin ke papan keratan",
+    "mergeCommit": "Commit merge",
+    "parents": "Induk:"
+  },
+  "compare": {
+    "title": "Membandingkan commit",
+    "filesChanged": "{count} fail berubah",
+    "hint": "Shift+klik commit lain untuk membandingkan",
+    "exit": "Keluar mod banding"
+  },
+  "multiSelect": {
+    "count": "{count} commit dipilih",
+    "title": "Melihat diff {count} commit"
+  },
+  "fileHistory": {
+    "title": "Sejarah Fail"
+  },
+  "fileMenu": {
+    "viewHistory": "Sejarah Fail",
+    "revealInFinder": "Tunjukkan dalam Finder",
+    "copyPath": "Salin laluan fail",
+    "pathCopied": "Laluan disalin ke papan keratan",
+    "viewDiff": "Lihat Diff",
+    "restoreVersion": "Pulihkan Fail daripada Versi Ini",
+    "useOurs": "Ambil semasa ({branch})",
+    "useTheirs": "Ambil masuk ({branch})",
+    "markResolved": "Tandai selesai",
+    "markConflicted": "Tandai konflik",
+    "resolveConflict": "Selesaikan Konflik",
+    "stage": "Stage Perubahan",
+    "unstage": "Unstage Perubahan",
+    "discard": "Buang Perubahan",
+    "ignore": "Abaikan",
+    "ignoreFile": "Abaikan '{name}'",
+    "ignoreFolder": "Semua fail dalam '{folder}/'",
+    "ignoreExtension": "Semua fail dengan sambungan '{extension}'",
+    "stashFile": "Stash Fail",
+    "fileBlame": "Blame Fail",
+    "openFile": "Buka Fail",
+    "createPatch": "Cipta tampalan daripada perubahan fail",
+    "deleteFile": "Padam fail",
+    "stageFile": "Stage fail",
+    "unstageFile": "Unstage fail",
+    "applyStashedFile": "Guna Fail daripada Stash",
+    "ignoreAndStopTracking": "Abaikan dan Berhenti Menjejak",
+    "openInMergeTool": "Buka dalam alat merge luaran",
+    "openInDiffTool": "Buka dalam alat diff luaran",
+    "openInExternalEditor": "Buka dalam editor luaran",
+    "openInDefaultProgram": "Buka fail dalam program lalai",
+    "editFile": "Sunting fail"
+  },
+  "view": {
+    "aria": "Paparan senarai fail",
+    "path": "Laluan",
+    "tree": "Pokok"
+  },
+  "status": {
+    "modified": "Diubah suai",
+    "added": "Ditambah",
+    "deleted": "Dipadam",
+    "renamed": "Dinamakan semula",
+    "conflicted": "Berkonflik",
+    "copied": "Disalin",
+    "ignored": "Diabaikan"
+  }
+}

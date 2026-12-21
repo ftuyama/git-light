@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Icona de l'aplicació Git Light"
+  },
+  "nav": {
+    "screenshots": "Captures",
+    "compare": "Compara",
+    "download": "Descarrega",
+    "faq": "PMF",
+    "github": "GitHub",
+    "language": "Idioma"
+  },
+  "hint": {
+    "message": "Aquesta pàgina també està disponible en {language}.",
+    "view": "Veure en {language}",
+    "close": "Descarta el suggeriment d'idioma"
+  },
+  "seo": {
+    "title": "Git Light — client Git d'escriptori gratuït i de codi obert amb graf de commits",
+    "description": "Git Light és un client Git d'escriptori gratuït i de codi obert per a macOS, Windows i Linux amb graf de commits, barra lateral de branques, arbre de treball, rebase interactiu i operacions reals de Git local. Alternativa lleugera a GitKraken i Sourcetree.",
+    "keywords": "client Git, interfície Git d'escriptori, graf de commits, visor de l'historial de Git, aplicació Git amb Tauri, client Git de codi obert, client Git per a macOS, alternativa a GitKraken, alternativa a Sourcetree, rebase interactiu, gestor de branques",
+    "ogTitle": "Git Light — client Git d'escriptori gratuït i de codi obert",
+    "ogDescription": "Una manera més lleugera de veure el teu historial de Git. Graf de commits, barra lateral de branques, arbre de treball i operacions reals de Git local — fet amb Tauri 2, Vue 3, TypeScript i Rust.",
+    "twitterDescription": "Graf de commits, barra lateral de branques, arbre de treball i operacions reals de Git local. De codi obert i gratuït.",
+    "imageAlt": "Git Light mostrant el repositori AwesomeShop amb pestanyes de repositoris, graf de commits, barra lateral de branques i arbre de treball",
+    "pageDescription": "Client Git d'escriptori gratuït per a macOS, Windows i Linux amb graf de commits, barra lateral de branques, arbre de treball i operacions reals de Git local.",
+    "softwareDescription": "Client Git d'escriptori amb graf de commits, barra lateral de branques, arbre de treball, rebase interactiu i operacions reals de Git local mitjançant la CLI nativa de Git.",
+    "featureList": [
+      "Graf de commits amb carrils SVG virtualitzats",
+      "Clona des d'una URL, inicialitza repositoris nous i descobreix carpetes",
+      "Pestanyes de diversos repositoris amb àlies, reobertura i navegació per teclat",
+      "Perfils amb configuració i pestanyes de repositori independents",
+      "Barra lateral de branques amb carpetes agrupades, esborrat massiu i fusió/rebase arrossegant",
+      "Arbre de treball amb preparació per fragment",
+      "Diffs de text i previsualitzacions d'imatges amb zoom i lightbox",
+      "Registre de sortida de Git amb les ordres executades",
+      "Dreceres de teclat personalitzables",
+      "Fetch automàtic amb un interval configurable",
+      "Superposició de blame amb historial del fitxer",
+      "Rebase interactiu",
+      "Fetch, pull, push i sincronització",
+      "Terminal integrada a l'arrel del repositori (⌘J)",
+      "Modes d'interfície Bàsic i Avançat",
+      "38 idiomes, incloent-hi l'àrab, el persa i l'hebreu, que s'escriuen de dreta a esquerra"
+    ],
+    "faq": [
+      {
+        "q": "Git Light és realment gratuït?",
+        "a": "Sí. Llicència MIT, sense pla de pagament, sense prova, sense anuncis i sense funcions bloquejades. Totes les funcions d'aquesta pàgina estan disponibles a la versió gratuïta."
+      },
+      {
+        "q": "Necessito un compte de GitHub, GitLab o Bitbucket?",
+        "a": "No. No hi ha inici de sessió, clau de llicència ni telemetria. Git Light funciona amb qualsevol repositori del disc i amb qualsevol remot que el teu Git ja tingui configurat, per HTTPS o SSH."
+      },
+      {
+        "q": "Funciona sense connexió?",
+        "a": "Sí. Navegar per l'historial, el graf de commits, la preparació, els diffs, els commits, les branques, les fusions, els rebases i els stashes són operacions locals. Només fetch, pull, push i clone necessiten xarxa."
+      },
+      {
+        "q": "Inclou la seva pròpia instal·lació de Git?",
+        "a": "No — fa servir el binari <code>git</code> del teu sistema, així que la configuració, els àlies, el credential helper, les claus SSH, els hooks i el comportament de <code>.gitignore</code> s'apliquen sense canvis."
+      },
+      {
+        "q": "Puc fer servir els meus repositoris existents?",
+        "a": "Sí. Obre qualsevol carpeta que contingui un directori <code>.git</code> (o clona'n o inicialitza'n un de nou). Git Light no afegeix cap índex propietari ni escriu fitxers extra al teu repositori."
+      },
+      {
+        "q": "Funciona en Macs amb Apple Silicon i Intel?",
+        "a": "Apple Silicon (arm64) és totalment compatible. Els Macs Intel no són compatibles amb les compilacions actuals — el pipeline de versions només produeix un <code>.dmg</code> <code>aarch64</code>. També hi ha compilacions per a Windows x64 i Linux x86_64."
+      },
+      {
+        "q": "macOS diu que l'aplicació està malmesa o la mou a la Paperera.",
+        "a": "És el Gatekeeper reaccionant a una signatura ad-hoc, no una descàrrega defectuosa — consulta la <a href=\"#install\">nota d'instal·lació per a macOS</a>."
+      },
+      {
+        "q": "Quins idiomes són compatibles?",
+        "a": "38 idiomes, incloent-hi l'àrab, el persa i l'hebreu, que s'escriuen de dreta a esquerra. La interfície segueix l'idioma del sistema i es pot canviar a Configuració. Aquest lloc web està disponible en els mateixos 38 idiomes."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Codi obert · Aplicació d'escriptori Tauri",
+    "title": "Git Light — una manera més lleugera de <span>veure el teu historial de Git</span>",
+    "subtitle": "Client Git d'escriptori gratuït i de codi obert per a macOS, Windows i Linux. Navega per l'historial de commits en un graf ràpid, gestiona branques, prepara canvis i executa ordres reals de Git contra repositoris locals — sense compte.",
+    "download": "Descarrega",
+    "viewGithub": "Veure a GitHub",
+    "getStarted": "Comença",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light mostrant el repositori AwesomeShop amb pestanyes de repositoris, un graf de commits amb carrils de branques, stashes i worktrees amb canvis, barra lateral de branques, arbre de treball i una disposició de tres panells redimensionables"
+  },
+  "screenshots": {
+    "eyebrow": "Captures",
+    "title": "Totes les pantalles d'un cop d'ull",
+    "subtitle": "Visor de diffs, espai de conflictes, blame, cerca, paleta d'ordres i aparença — les mateixes captures que el README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Visor de diffs",
+      "body": "Diffs unificats o dividits amb ressaltat de sintaxi, blame i preparació/descarte per fragment.",
+      "alt": "Visor de diffs amb ressaltat de sintaxi i preparació per fragment"
+    },
+    "search": {
+      "title": "Cerca",
+      "body": "Cerca commits, fitxers i branques des d'una sola superposició.",
+      "alt": "Superposició de cerca amb fitxers coincidents"
+    },
+    "palette": {
+      "title": "Paleta d'ordres",
+      "body": "Executa fetch, pull, push, stash, fusió, rebase i més amb ⌘K.",
+      "alt": "Paleta d'ordres amb ordres de Git"
+    },
+    "settings": {
+      "title": "Aparença i temes",
+      "body": "Paletes clares i fosques integrades, i una paleta personalitzada amb els teus propis colors.",
+      "alt": "Preferències d'aparença amb una graella de paletes de colors"
+    },
+    "lightbox": {
+      "open": "Amplia la captura",
+      "close": "Tanca la captura",
+      "label": "Previsualització de la captura"
+    },
+    "conflict": {
+      "title": "Espai de conflictes",
+      "body": "Canvis actuals i entrants costat a costat, sortida editable i resolució línia per línia.",
+      "alt": "Espai de conflictes de fusió a tres bandes amb panells actual i entrant i sortida editable"
+    },
+    "blame": {
+      "title": "Vista de blame",
+      "body": "Autoria línia per línia amb missatges de commit, dates i historial del fitxer.",
+      "alt": "Vista de blame amb blocs d'autor, dates de commit i historial del fitxer a la barra lateral"
+    }
+  },
+  "compare": {
+    "eyebrow": "Per què Git Light?",
+    "title": "El mateix flux de treball, sense el llast",
+    "subtitle": "Funcions essencials de Git al mateix nivell — gratuït, de codi obert i lleuger.",
+    "note": "* GitHub Desktop és de codi obert però centrat en GitHub. ** No hi ha cap compilació oficial per a Linux.",
+    "rows": [
+      {
+        "label": "Gratuït + codi obert (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ gratuït, ❌ tancat"
+      },
+      {
+        "label": "Sense telemetria",
+        "gitkraken": "❌",
+        "githubDesktop": "parcial",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Sense compte",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Graf de commits + branques + preparació",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Fusió / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "parcial",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Preparació per fragment + editor de conflictes",
+        "gitkraken": "✅",
+        "githubDesktop": "parcial",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Rebase interactiu",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Desfés / refés + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "parcial",
+        "sourcetree": "parcial"
+      },
+      {
+        "label": "Diffs d'imatge + blame + historial del fitxer",
+        "gitkraken": "✅",
+        "githubDesktop": "parcial",
+        "sourcetree": "parcial"
+      },
+      {
+        "label": "Pestanyes de diversos repositoris",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Paleta d'ordres + dreceres personalitzades",
+        "gitkraken": "parcial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Filtres d'enfocament: Només la meva feina, amaga autors, Solo",
+        "gitkraken": "parcial",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Perfils amb configuració i repositoris oberts independents",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 idiomes, incloent-hi RTL",
+        "gitkraken": "parcial",
+        "githubDesktop": "parcial",
+        "sourcetree": "parcial"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Lleuger, primer sense connexió",
+        "gitkraken": "❌ pesat",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ pesat"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Per dins",
+    "title": "Fet amb eines modernes",
+    "subtitle": "Shell d'escriptori Tauri 2, renderitzador Vue 3 i una capa d'ordres Git amb tipus."
+  },
+  "install": {
+    "eyebrow": "Obtén l'aplicació",
+    "title": "Descarrega Git Light",
+    "subtitle": "Aplicació d'escriptori gratuïta per a macOS, Windows i Linux — de codi obert, sense compte.",
+    "copy": "Copia",
+    "copied": "Copiat!",
+    "copyAria": "Copia l'ordre d'instal·lació",
+    "note": "Instal·lació fàcil amb una sola ordre — sense avisos del Gatekeeper.",
+    "guideTitle": "Guia d'instal·lació",
+    "mac": {
+      "label": "Descarrega per a macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Recomanat:</strong> executa l'ordre d'una línia de dalt a Terminal — instal·la a Aplicacions sense avisos del Gatekeeper. Torna-la a executar per actualitzar.",
+      "step2": "O descarrega el <strong>.dmg</strong> de dalt (Apple Silicon), obre'l i arrossega <strong>Git Light</strong> a <strong>Aplicacions</strong>.",
+      "step3": "Inicia l'aplicació — i fes servir <strong>Git Light → Cerca actualitzacions…</strong> quan vulguis per estar al dia."
+    },
+    "windows": {
+      "label": "Descarrega per a Windows",
+      "sub": "instal·lador .exe",
+      "step1": "Descarrega l'<strong>instal·lador .exe</strong> de dalt.",
+      "step2": "Executa'l i segueix l'assistent d'instal·lació.",
+      "step3": "Inicia-la des del menú Inici — i fes servir <strong>Git Light → Cerca actualitzacions…</strong> quan vulguis per estar al dia."
+    },
+    "linux": {
+      "label": "Descarrega per a Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Descarrega l'<strong>.AppImage</strong> o el <strong>.deb</strong> de dalt.",
+      "step2": "AppImage: fes-lo executable amb <code>chmod +x *.AppImage</code> i executa'l. Deb: instal·la'l amb <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Inicia l'aplicació — i fes servir <strong>Git Light → Cerca actualitzacions…</strong> quan vulguis per estar al dia."
+    },
+    "gatekeeper": {
+      "summary": "macOS diu \"mou a la Paperera\" o es nega a obrir-lo?",
+      "p1": "Els navegadors afegeixen una marca de quarantena als fitxers descarregats, i macOS bloqueja les aplicacions sense un Apple Developer ID. No hi ha res dolent en la teva descàrrega:",
+      "p2": "<strong>La solució més fàcil:</strong> fes servir l'ordre d'instal·lació d'una línia — les seves descàrregues ometen la marca de quarantena del tot. Si ja has instal·lat des del <code>.dmg</code>, executa una vegada a Terminal:"
+    },
+    "allReleases": {
+      "title": "Totes les versions",
+      "body": "Les versions anteriors, les sumes de comprovació i els instal·ladors per plataforma (.dmg, .exe, .msi, .AppImage, .deb, .rpm) són a la <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>pàgina de Releases de GitHub</strong></a>."
+    },
+    "source": {
+      "title": "Compila des del codi font",
+      "comment": "Clona i executa"
+    }
+  },
+  "faq": {
+    "eyebrow": "PMF",
+    "title": "Preguntes freqüents",
+    "subtitle": "Respostes ràpides sobre Git Light."
+  },
+  "footer": {
+    "license": "Llicència MIT",
+    "builtBy": "Creat per",
+    "sponsor": "Patrocina a Ko-fi"
+  }
+}

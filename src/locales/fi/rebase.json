@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktiivinen rebase",
+    "ariaLabel": "Interaktiivinen rebase",
+    "onto": "Rebase päälle",
+    "basePlaceholder": "HEAD~5, main tai commitin SHA",
+    "load": "Lataa",
+    "commitsAfter": "{count} commit kohteen {sha} jälkeen | {count} committia kohteen {sha} jälkeen",
+    "warning": "Tämä kirjoittaa commit-historian uudelleen. Järjestä commitit vetämällä, valitse toiminto jokaiselle riville ja aloita sitten rebase.",
+    "loading": "Ladataan committeja…",
+    "empty": "Anna kantaviite ja lataa commitit rakentaaksesi rebase-suunnitelmasi.",
+    "start": "Aloita rebase",
+    "cherryPickTitle": "Cherry-pickaa commitit",
+    "cherryPickCount": "{count} committia valittu",
+    "cherryPickWarning": "Tämä kirjoittaa nykyisen branchin uudelleen soveltamalla valitut commitit järjestyksessä. Konflikteja voi esiintyä.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Vedä järjestääksesi uudelleen",
+    "messagePlaceholder": "Uusi commit-viesti"
+  },
+  "toast": {
+    "baseRequired": "Anna kantaviite (esim. HEAD~5 tai branch)",
+    "rootCommit": "Juuricommitista alkavaa aluetta ei voi squashata."
+  }
+}

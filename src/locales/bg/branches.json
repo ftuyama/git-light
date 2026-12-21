@@ -1,0 +1,79 @@
+{
+  "sidebar": {
+    "hide": "Скрий лявата странична лента",
+    "searchPlaceholder": "Търси клони",
+    "noMatches": "Няма клони, съвпадащи с „{query}“",
+    "allHidden": "Всички панели са скрити — щракнете с десния бутон, за да ги покажете"
+  },
+  "row": {
+    "dragHint": "Плъзнете върху друг клон, за да го слеете или да направите rebase",
+    "actions": "Действия с клона",
+    "pin": "Закачи клона",
+    "unpin": "Откачи клона",
+    "hide": "Скрий клона от графа",
+    "show": "Покажи клона в графа"
+  },
+  "menu": {
+    "checkout": "Превключи",
+    "checkoutLocal": "Превключи на локален клон",
+    "deleteRemote": "Изтрий отдалечения клон",
+    "createHere": "Създай клон тук",
+    "setUpstream": "Задай upstream",
+    "compareWithCurrent": "Сравни с текущия",
+    "pin": "Добави в любими",
+    "unpin": "Премахни от любими",
+    "deleteInFolder": "Изтрий {count} клон в папка „{folder}“ | Изтрий {count} клона в папка „{folder}“",
+    "noneToDelete": "Няма клони за изтриване"
+  },
+  "tags": {
+    "checkout": "Превключи на етикет",
+    "deleteTag": "Изтрий етикета",
+    "create": "Създай етикет"
+  },
+  "stashes": {
+    "pop": "Pop",
+    "drop": "Премахни",
+    "summary": "върху {branch} · {count} файл | върху {branch} · {count} файла",
+    "hide": "Скрий от графа",
+    "show": "Покажи в графа",
+    "hideAll": "Скрий всички stash",
+    "showAll": "Покажи всички stash"
+  },
+  "worktrees": {
+    "reveal": "Покажи в Finder",
+    "remove": "Премахни този worktree",
+    "removeAndDeleteBranch": "Премахни worktree и изтрий клона",
+    "add": "Добави worktree"
+  },
+  "favorites": {
+    "empty": "Закачете клони, за да ги видите тук"
+  },
+  "integrate": {
+    "title": "Интегриране на клони",
+    "description": "Изберете как да интегрирате {source} с {target}.",
+    "mergeTitle": "Сливане в целевия клон",
+    "mergeDescription": "Слей {source} в {target}",
+    "mergeStrategy": "Стратегия на сливане",
+    "merge": "Слей с избраната стратегия",
+    "rebaseTitle": "Rebase върху целевия клон",
+    "rebaseDescription": "Направи rebase на {source} върху {target}"
+  },
+  "mergeModes": {
+    "default": {
+      "label": "По подразбиране",
+      "description": "Fast-forward, ако е възможно, иначе създава merge комит"
+    },
+    "ffOnly": {
+      "label": "Само fast-forward",
+      "description": "Отказва сливане, освен ако не е възможен fast-forward"
+    },
+    "noFf": {
+      "label": "Без fast-forward",
+      "description": "Винаги създава merge комит"
+    },
+    "squash": {
+      "label": "Squash",
+      "description": "Свива всички комити от изходния клон в един комит"
+    }
+  }
+}

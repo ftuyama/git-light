@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Promijenjene datoteke",
+    "files": "Datoteke",
+    "changes": "Promjene ({count})",
+    "staged": "Pripremljeno ({count})",
+    "conflicts": "Sukobi ({count})"
+  },
+  "actions": {
+    "discardAll": "Odbaci sve promjene",
+    "stageAll": "Pripremi sve",
+    "unstageAll": "Ukloni sve iz pripreme",
+    "stageSelected": "Pripremi odabrano ({count})",
+    "unstageSelected": "Ukloni odabrano iz pripreme ({count})",
+    "discardSelected": "Odbaci odabrano ({count})",
+    "stage": "Pripremi",
+    "unstage": "Ukloni iz pripreme",
+    "discard": "Odbaci",
+    "clearSelection": "Očisti odabir",
+    "selectedCount": "Odabrano: {count}",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Učitavanje datoteka…",
+    "noFilesInCommit": "Nijedna datoteka nije promijenjena u ovom commitu",
+    "noChangesBetweenCommits": "Nema promjena datoteka između ovih commitova",
+    "noUnstaged": "Nema nepripremljenih promjena",
+    "nothingStaged": "Pripremite datoteke za commit"
+  },
+  "changes": {
+    "summary": "{count} datoteka promijenjena na {branch} | {count} datoteke promijenjene na {branch} | {count} datoteka promijenjeno na {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "close": "Zatvori datoteke stasha",
+    "nothingToStash": "Nema što spremiti u stash."
+  },
+  "commit": {
+    "summary": "Commituj promjene u {count} datoteku | Commituj promjene u {count} datoteke | Commituj promjene u {count} datoteka",
+    "summaryAmend": "Ispravi promjene u {count} datoteku | Ispravi promjene u {count} datoteke | Ispravi promjene u {count} datoteka",
+    "summaryRequired": "Upišite poruku za commit",
+    "summaryPlaceholder": "Sažetak commita",
+    "summaryPlaceholderAmend": "Sažetak commita (prazno zadržava prethodnu poruku)",
+    "summaryLimit": "Najviše {count} znakova",
+    "descriptionPlaceholder": "Opis",
+    "noCommitsToAmend": "Još nema commitova za ispravak",
+    "amend": "Ispravi prethodni commit",
+    "commitAndPush": "Commituj i pošalji (push)",
+    "amendAndPush": "Ispravi i pošalji (push)",
+    "commitAndForcePush": "Commituj i prisilno pošalji (force-with-lease)",
+    "amendAndForcePush": "Ispravi i prisilno pošalji (force-with-lease)",
+    "commitOptions": "Opcije commita",
+    "shaCopied": "SHA kopiran u međuspremnik",
+    "mergeCommit": "Merge commit",
+    "parents": "Roditelji:"
+  },
+  "compare": {
+    "title": "Usporedba commitova",
+    "filesChanged": "{count} datoteka promijenjena | {count} datoteke promijenjene | {count} datoteka promijenjeno",
+    "hint": "Shift+klik na drugi commit za usporedbu",
+    "exit": "Izađi iz načina usporedbe"
+  },
+  "multiSelect": {
+    "count": "Odabrano commitova: {count}",
+    "title": "Prikaz diffa za {count} commitova"
+  },
+  "fileHistory": {
+    "title": "Povijest datoteke"
+  },
+  "fileMenu": {
+    "viewHistory": "Povijest datoteke",
+    "revealInFinder": "Prikaži u Finderu",
+    "copyPath": "Kopiraj putanju datoteke",
+    "pathCopied": "Putanja kopirana u međuspremnik",
+    "viewDiff": "Prikaži diff",
+    "restoreVersion": "Vrati datoteku iz ove verzije",
+    "useOurs": "Preuzmi trenutno ({branch})",
+    "useTheirs": "Preuzmi dolazno ({branch})",
+    "markResolved": "Označi kao riješeno",
+    "markConflicted": "Označi kao u sukobu",
+    "resolveConflict": "Riješi sukob",
+    "stage": "Pripremi promjene",
+    "unstage": "Ukloni promjene iz pripreme",
+    "discard": "Odbaci promjene",
+    "ignore": "Zanemari",
+    "ignoreFile": "Zanemari '{name}'",
+    "ignoreFolder": "Sve datoteke u '{folder}/'",
+    "ignoreExtension": "Sve datoteke s nastavkom '{extension}'",
+    "stashFile": "Spremi datoteku u stash",
+    "fileBlame": "Blame datoteke",
+    "openFile": "Otvori datoteku",
+    "createPatch": "Stvori patch iz promjena datoteke",
+    "deleteFile": "Izbriši datoteku",
+    "stageFile": "Pripremi datoteku",
+    "unstageFile": "Ukloni datoteku iz pripreme",
+    "applyStashedFile": "Primijeni datoteku iz stasha",
+    "ignoreAndStopTracking": "Zanemari i prekini praćenje",
+    "openInMergeTool": "Otvori u vanjskom alatu za spajanje",
+    "openInDiffTool": "Otvori u vanjskom alatu za diff",
+    "openInExternalEditor": "Otvori u vanjskom uređivaču",
+    "openInDefaultProgram": "Otvori datoteku u zadanom programu",
+    "editFile": "Uredi datoteku"
+  },
+  "view": {
+    "aria": "Prikaz popisa datoteka",
+    "path": "Putanja",
+    "tree": "Stablo"
+  },
+  "status": {
+    "modified": "Promijenjeno",
+    "added": "Dodano",
+    "deleted": "Izbrisano",
+    "renamed": "Preimenovano",
+    "conflicted": "U sukobu",
+    "copied": "Kopirano",
+    "ignored": "Zanemareno"
+  }
+}

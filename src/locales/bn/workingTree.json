@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "পরিবর্তিত ফাইল",
+    "files": "ফাইল",
+    "changes": "পরিবর্তন ({count})",
+    "staged": "স্টেজ করা ({count})",
+    "conflicts": "কনফ্লিক্ট ({count})"
+  },
+  "actions": {
+    "discardAll": "সব পরিবর্তন ডিসকার্ড করুন",
+    "stageAll": "সব স্টেজ করুন",
+    "unstageAll": "সব আনস্টেজ করুন",
+    "stageSelected": "নির্বাচিত স্টেজ করুন ({count})",
+    "unstageSelected": "নির্বাচিত আনস্টেজ করুন ({count})",
+    "discardSelected": "নির্বাচিত ডিসকার্ড করুন ({count})",
+    "stage": "স্টেজ করুন",
+    "unstage": "আনস্টেজ করুন",
+    "discard": "ডিসকার্ড করুন",
+    "clearSelection": "নির্বাচন মুছুন",
+    "selectedCount": "{count}টি নির্বাচিত",
+    "stashSelected": "স্ট্যাশ"
+  },
+  "state": {
+    "loadingFiles": "ফাইল লোড হচ্ছে…",
+    "noFilesInCommit": "এই কমিটে কোনো ফাইল পরিবর্তিত হয়নি",
+    "noChangesBetweenCommits": "এই কমিটগুলোর মধ্যে কোনো ফাইল পরিবর্তন নেই",
+    "noUnstaged": "কোনো আনস্টেজ করা পরিবর্তন নেই",
+    "nothingStaged": "কমিট করতে ফাইল স্টেজ করুন"
+  },
+  "changes": {
+    "summary": "{branch}-এ {count}টি ফাইল পরিবর্তিত হয়েছে | {branch}-এ {count}টি ফাইল পরিবর্তিত হয়েছে"
+  },
+  "stash": {
+    "wipOn": "{branch}-এ WIP",
+    "wip": "WIP",
+    "close": "স্ট্যাশ ফাইল বন্ধ করুন",
+    "nothingToStash": "স্ট্যাশ করার মতো কিছু নেই।"
+  },
+  "commit": {
+    "summary": "{count}টি ফাইলে পরিবর্তন কমিট করুন | {count}টি ফাইলে পরিবর্তন কমিট করুন",
+    "summaryAmend": "{count}টি ফাইলে পরিবর্তন অ্যামেন্ড করুন | {count}টি ফাইলে পরিবর্তন অ্যামেন্ড করুন",
+    "summaryRequired": "কমিট করতে একটি বার্তা লিখুন",
+    "summaryPlaceholder": "কমিট সারাংশ",
+    "summaryPlaceholderAmend": "কমিট সারাংশ (খালি রাখলে আগের বার্তা থাকবে)",
+    "summaryLimit": "সর্বোচ্চ {count} অক্ষর",
+    "descriptionPlaceholder": "বিবরণ",
+    "noCommitsToAmend": "এখনও অ্যামেন্ড করার মতো কোনো কমিট নেই",
+    "amend": "আগের কমিট অ্যামেন্ড করুন",
+    "commitAndPush": "কমিট ও পুশ",
+    "amendAndPush": "অ্যামেন্ড ও পুশ",
+    "commitAndForcePush": "কমিট ও ফোর্স পুশ (লিজসহ)",
+    "amendAndForcePush": "অ্যামেন্ড ও ফোর্স পুশ (লিজসহ)",
+    "commitOptions": "কমিট অপশন",
+    "shaCopied": "SHA ক্লিপবোর্ডে কপি হয়েছে",
+    "mergeCommit": "মার্জ কমিট",
+    "parents": "প্যারেন্ট:"
+  },
+  "compare": {
+    "title": "কমিট তুলনা করা হচ্ছে",
+    "filesChanged": "{count}টি ফাইল পরিবর্তিত হয়েছে | {count}টি ফাইল পরিবর্তিত হয়েছে",
+    "hint": "তুলনা করতে অন্য কমিটে Shift+ক্লিক করুন",
+    "exit": "তুলনা মোড থেকে বের হন"
+  },
+  "multiSelect": {
+    "count": "{count}টি কমিট নির্বাচিত",
+    "title": "{count}টি কমিটের ডিফ দেখা হচ্ছে"
+  },
+  "fileHistory": {
+    "title": "ফাইল ইতিহাস"
+  },
+  "fileMenu": {
+    "viewHistory": "ফাইল ইতিহাস",
+    "revealInFinder": "ফাইন্ডারে দেখান",
+    "copyPath": "ফাইলের পাথ কপি করুন",
+    "pathCopied": "পাথ ক্লিপবোর্ডে কপি হয়েছে",
+    "viewDiff": "ডিফ দেখুন",
+    "restoreVersion": "এই সংস্করণ থেকে ফাইল পুনরুদ্ধার করুন",
+    "useOurs": "বর্তমান নিন ({branch})",
+    "useTheirs": "ইনকামিং নিন ({branch})",
+    "markResolved": "সমাধান হিসেবে চিহ্নিত করুন",
+    "markConflicted": "কনফ্লিক্ট হিসেবে চিহ্নিত করুন",
+    "resolveConflict": "কনফ্লিক্ট সমাধান করুন",
+    "stage": "পরিবর্তন স্টেজ করুন",
+    "unstage": "পরিবর্তন আনস্টেজ করুন",
+    "discard": "পরিবর্তন ডিসকার্ড করুন",
+    "ignore": "উপেক্ষা করুন",
+    "ignoreFile": "'{name}' উপেক্ষা করুন",
+    "ignoreFolder": "'{folder}/'-এর সব ফাইল",
+    "ignoreExtension": "'{extension}' এক্সটেনশনসহ সব ফাইল",
+    "stashFile": "ফাইল স্ট্যাশ করুন",
+    "fileBlame": "ফাইল ব্লেইম",
+    "openFile": "ফাইল খুলুন",
+    "createPatch": "ফাইল পরিবর্তন থেকে প্যাচ তৈরি করুন",
+    "deleteFile": "ফাইল মুছুন",
+    "stageFile": "ফাইল স্টেজ করুন",
+    "unstageFile": "ফাইল আনস্টেজ করুন",
+    "applyStashedFile": "স্ট্যাশ করা ফাইল প্রয়োগ করুন",
+    "ignoreAndStopTracking": "উপেক্ষা করুন ও ট্র্যাকিং বন্ধ করুন",
+    "openInMergeTool": "বাহ্যিক মার্জ টুলে খুলুন",
+    "openInDiffTool": "বাহ্যিক ডিফ টুলে খুলুন",
+    "openInExternalEditor": "বাহ্যিক এডিটরে খুলুন",
+    "openInDefaultProgram": "ডিফল্ট প্রোগ্রামে ফাইল খুলুন",
+    "editFile": "ফাইল সম্পাদনা করুন"
+  },
+  "view": {
+    "aria": "ফাইল তালিকা ভিউ",
+    "path": "পাথ",
+    "tree": "ট্রি"
+  },
+  "status": {
+    "modified": "পরিবর্তিত",
+    "added": "যোগ করা হয়েছে",
+    "deleted": "মুছে ফেলা হয়েছে",
+    "renamed": "নাম বদলানো হয়েছে",
+    "conflicted": "কনফ্লিক্টযুক্ত",
+    "copied": "কপি করা হয়েছে",
+    "ignored": "উপেক্ষিত"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Sulje tiedosto",
+    "diffView": "Diff-näkymä",
+    "blameView": "Blame-näkymä",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Hunk-näkymä",
+    "inline": "Yhtenäinen näkymä",
+    "split": "Jaettu diff",
+    "ignoreWhitespace": "Ohita alku- ja loppuvälilyönnit",
+    "wordWrap": "Rivitys",
+    "previousChange": "Edellinen muutos",
+    "nextChange": "Seuraava muutos",
+    "loading": "Ladataan diffiä…",
+    "tooLarge": "Tiedosto on liian suuri diffattavaksi käyttöliittymässä.",
+    "binary": "Binääritiedosto — tekstidiffiä ei ole saatavilla."
+  },
+  "stage": {
+    "stage": "Stagea",
+    "unstage": "Poista stagesta",
+    "stageHunk": "Stagea hunk",
+    "unstageHunk": "Poista hunk stagesta",
+    "stageLine": "Stagea tämä rivi",
+    "unstageLine": "Poista tämä rivi stagesta"
+  },
+  "discard": {
+    "discardHunk": "Hylkää hunk",
+    "discardLine": "Hylkää tämä rivi"
+  },
+  "blame": {
+    "loading": "Ladataan blamea…",
+    "empty": "Tälle tiedostolle ei ole blame-tietoja.",
+    "wordWrap": "Rivitys",
+    "wordWrapAria": "Rivitys blame-näkymässä"
+  },
+  "history": {
+    "title": "Tiedostohistoria",
+    "loading": "Ladataan historiaa…",
+    "empty": "Tälle tiedostolle ei löytynyt committeja."
+  },
+  "image": {
+    "loading": "Ladataan kuvaesikatselua…",
+    "failed": "Kuvaesikatselun lataus epäonnistui.",
+    "tooLarge": "Kuva on liian suuri esikatseltavaksi käyttöliittymässä.",
+    "unavailable": "Kuvaesikatselua ei ole saatavilla tälle muutokselle.",
+    "added": "Lisätty",
+    "before": "Ennen",
+    "after": "Jälkeen",
+    "deleted": "Poistettu",
+    "beforeAlt": "Ennen: {path}",
+    "afterAlt": "Jälkeen: {path}",
+    "noPrevious": "Ei edellistä versiota (tiedosto lisätty).",
+    "noCurrent": "Ei nykyistä versiota (tiedosto poistettu).",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "resetZoom": "Palauta zoom",
+    "collapse": "Pienennä",
+    "backToSideBySide": "Takaisin rinnakkainäkymään",
+    "expand": "Laajenna napsauttamalla",
+    "hint": "Vieritä zoomataksesi · vedä siirtääksesi · kaksoisnapsauta vaihtaaksesi · Esc pienentää"
+  },
+  "toast": {
+    "commitFilesFailed": "Commitin tiedostoja ei voitu ladata: {detail}",
+    "compareFailed": "Committeja ei voitu verrata: {detail}",
+    "diffFailed": "Diffiä ei voitu ladata: {detail}",
+    "blameFailed": "Blamea ei voitu ladata: {detail}",
+    "historyFailed": "Tiedostohistoriaa ei voitu ladata: {detail}",
+    "conflictFailed": "Konfliktia ei voitu ladata: {detail}"
+  }
+}

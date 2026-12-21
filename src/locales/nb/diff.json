@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Lukk fil",
+    "diffView": "Diff-visning",
+    "blameView": "Blame-visning",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Hunk-visning",
+    "inline": "Inline-visning",
+    "split": "Delt diff",
+    "ignoreWhitespace": "Ignorer innledende/avsluttende mellomrom",
+    "wordWrap": "Tekstbryting",
+    "previousChange": "Forrige endring",
+    "nextChange": "Neste endring",
+    "loading": "Laster inn diff…",
+    "tooLarge": "Filen er for stor til å vise diff for i grensesnittet.",
+    "binary": "Binærfil – ingen tekstdiff tilgjengelig."
+  },
+  "stage": {
+    "stage": "Stage",
+    "unstage": "Avstage",
+    "stageHunk": "Stage hunk",
+    "unstageHunk": "Avstage hunk",
+    "stageLine": "Stage denne linjen",
+    "unstageLine": "Avstage denne linjen"
+  },
+  "discard": {
+    "discardHunk": "Forkast hunk",
+    "discardLine": "Forkast denne linjen"
+  },
+  "blame": {
+    "loading": "Laster inn blame…",
+    "empty": "Ingen blame-informasjon tilgjengelig for denne filen.",
+    "wordWrap": "Tekstbryting",
+    "wordWrapAria": "Tekstbryting i blame-visning"
+  },
+  "history": {
+    "title": "Filhistorikk",
+    "loading": "Laster inn historikk…",
+    "empty": "Ingen commits funnet for denne filen."
+  },
+  "image": {
+    "loading": "Laster inn bildeforhåndsvisning…",
+    "failed": "Kunne ikke laste inn bildeforhåndsvisning.",
+    "tooLarge": "Bildet er for stort til å forhåndsvise i grensesnittet.",
+    "unavailable": "Bildeforhåndsvisning er ikke tilgjengelig for denne endringen.",
+    "added": "Lagt til",
+    "before": "Før",
+    "after": "Etter",
+    "deleted": "Slettet",
+    "beforeAlt": "Før: {path}",
+    "afterAlt": "Etter: {path}",
+    "noPrevious": "Ingen tidligere versjon (filen ble lagt til).",
+    "noCurrent": "Ingen gjeldende versjon (filen ble slettet).",
+    "zoomIn": "Zoom inn",
+    "zoomOut": "Zoom ut",
+    "resetZoom": "Tilbakestill zoom",
+    "collapse": "Skjul",
+    "backToSideBySide": "Tilbake til side ved side",
+    "expand": "Klikk for å utvide",
+    "hint": "Rull for å zoome · dra for å panorere · dobbeltklikk for å veksle · Esc for å skjule"
+  },
+  "toast": {
+    "commitFilesFailed": "Kunne ikke laste inn filene i committen: {detail}",
+    "compareFailed": "Kunne ikke sammenligne commits: {detail}",
+    "diffFailed": "Kunne ikke laste inn diff: {detail}",
+    "blameFailed": "Kunne ikke laste inn blame: {detail}",
+    "historyFailed": "Kunne ikke laste inn filhistorikk: {detail}",
+    "conflictFailed": "Kunne ikke laste inn konflikt: {detail}"
+  }
+}

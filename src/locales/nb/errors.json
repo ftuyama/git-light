@@ -1,0 +1,14 @@
+{
+  "MergeConflict": "Operasjonen ga sammenslåingskonflikter som må løses.",
+  "Authentication": "Autentisering mislyktes. Kontroller SSH-nøklene dine eller systemets legitimasjonsbehandler.",
+  "RepositoryNotFound": "Repositoriet ble ikke funnet.",
+  "NotARepository": "Denne mappen er ikke et Git-repositorium.",
+  "BareRepository": "Bare-repositorier støttes ikke.",
+  "DetachedHead": "HEAD er frakoblet.",
+  "RemoteRejected": "Remote-repositoriet avviste push.",
+  "NothingToCommit": "Det er ingen stagete endringer å committe.",
+  "Network": "Det oppstod en nettverksfeil under kontakt med remote-repositoriet.",
+  "DirtyWorktree": "Du har endringer som ikke er committet, og som ville blitt overskrevet.",
+  "Cancelled": "Operasjonen ble avbrutt.",
+  "Unknown": "Det oppstod en uventet Git-feil."
+}

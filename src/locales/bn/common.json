@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "বাতিল করুন",
+    "close": "বন্ধ করুন",
+    "save": "সংরক্ষণ করুন",
+    "delete": "মুছুন",
+    "remove": "সরান",
+    "rename": "নাম বদলান",
+    "copy": "কপি করুন",
+    "copied": "কপি হয়েছে",
+    "retry": "আবার চেষ্টা করুন",
+    "refresh": "রিফ্রেশ করুন",
+    "open": "খুলুন",
+    "apply": "প্রয়োগ করুন",
+    "discard": "ডিসকার্ড করুন",
+    "confirm": "নিশ্চিত করুন",
+    "create": "তৈরি করুন",
+    "edit": "সম্পাদনা করুন",
+    "add": "যোগ করুন",
+    "select": "নির্বাচন করুন",
+    "search": "খুঁজুন",
+    "clear": "মুছুন",
+    "learnMore": "আরও জানুন",
+    "showMore": "আরও দেখান",
+    "showLess": "কম দেখান"
+  },
+  "labels": {
+    "author": "লেখক",
+    "date": "তারিখ",
+    "message": "বার্তা",
+    "path": "পাথ",
+    "branch": "ব্রাঞ্চ",
+    "tag": "ট্যাগ",
+    "commit": "কমিট",
+    "repository": "রিপোজিটরি",
+    "remote": "রিমোট",
+    "stash": "স্ট্যাশ",
+    "worktree": "ওয়ার্কট্রি",
+    "closeWorktree": "ওয়ার্কট্রি বন্ধ করুন",
+    "checkedOutInWorktree": "ওয়ার্কট্রি {path}-এ চেকআউট করা আছে",
+    "changes": "পরিবর্তন",
+    "conflict": "কনফ্লিক্ট",
+    "file": "ফাইল",
+    "yes": "হ্যাঁ",
+    "no": "না"
+  },
+  "state": {
+    "loading": "লোড হচ্ছে…",
+    "empty": "এখানে দেখানোর মতো কিছু নেই",
+    "error": "কিছু ভুল হয়েছে",
+    "unknown": "অজানা",
+    "upToDate": "হালনাগাদ আছে"
+  },
+  "count": {
+    "commits": "{count}টি কমিট | {count}টি কমিট",
+    "files": "{count}টি ফাইল | {count}টি ফাইল",
+    "changes": "{count}টি পরিবর্তন | {count}টি পরিবর্তন",
+    "conflicts": "{count}টি কনফ্লিক্ট | {count}টি কনফ্লিক্ট",
+    "branches": "{count}টি ব্রাঞ্চ | {count}টি ব্রাঞ্চ"
+  }
+}

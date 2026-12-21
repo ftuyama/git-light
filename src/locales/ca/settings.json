@@ -1,0 +1,315 @@
+{
+  "button": "Configuració",
+  "dialog": {
+    "title": "Preferències",
+    "close": "Tanca les preferències"
+  },
+  "categories": {
+    "general": "General",
+    "appearance": "Aparença",
+    "editor": "Editor",
+    "interface": "Interfície",
+    "language": "Idioma",
+    "views": "Vistes",
+    "commitGraph": "Graf de commits",
+    "sidebar": "Barra lateral",
+    "repository": "Repositori",
+    "changes": "Canvis",
+    "commits": "Commits",
+    "sync": "Sincronització",
+    "application": "Aplicació",
+    "privacy": "Privadesa",
+    "shortcuts": "Dreceres",
+    "credits": "Crèdits"
+  },
+  "appearance": {
+    "theme": "Tema de color",
+    "themeDescription": "Tria una paleta de colors per a la interfície de l'aplicació.",
+    "typography": "Tipografia",
+    "codeColors": "Colors del codi",
+    "codeColorsDescription": "Tria els colors de sintaxi per al codi dels diffs i del blame."
+  },
+  "syntaxThemes": {
+    "app": "Igual que el tema de l'aplicació",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Mode d'interfície",
+    "description": "Bàsic amaga accions avançades com l'stash, el rebase i la terminal. Avançat ho mostra tot.",
+    "basic": "Bàsic",
+    "basicDescription": "Només accions essencials de Git. Amaga l'stash, el rebase, el cherry-pick, les etiquetes i més.",
+    "advanced": "Avançat",
+    "advancedDescription": "Barra d'eines completa, seccions de la barra lateral i accions de commit."
+  },
+  "fontSize": {
+    "title": "Mida de la lletra",
+    "description": "Augmenta o redueix el text i els elements de la interfície a tota l'aplicació."
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Idioma de la interfície de l'aplicació.",
+    "system": "Sistema",
+    "systemDescription": "Segueix l'idioma del sistema operatiu. Actualment: {language}."
+  },
+  "avatars": {
+    "title": "Avatars",
+    "authorAvatars": "Avatars dels autors",
+    "authorAvatarsDescription": "Carrega imatges de GitHub i Gravatar per als autors dels commits. Desactiva-ho per mostrar només les inicials i no enviar cap sol·licitud d'avatar.",
+    "clearCache": "Esborra la memòria cau d'avatars",
+    "clearCacheDescription": "Oblida els inicis de sessió de GitHub i les cerques fallides desats a la memòria cau i torna a resoldre els avatars.",
+    "clear": "Esborra",
+    "cleared": "Esborrat"
+  },
+  "privacy": {
+    "description": "Controla les imatges remotes i les dades desades a la memòria cau dels autors dels commits."
+  },
+  "toolbar": {
+    "title": "Barra d'eines",
+    "compact": "Barra d'eines compacta",
+    "compactDescription": "Fes servir una barra d'eines més curta amb botons més petits i menys espai."
+  },
+  "layout": {
+    "panels": "Panells",
+    "showLeftSidebar": "Mostra la barra lateral esquerra",
+    "showLeftSidebarDescription": "Mostra la barra lateral de branques a l'esquerra.",
+    "showRightPanel": "Mostra el panell dret",
+    "showRightPanelDescription": "Mostra l'arbre de treball i el panell de diff a la dreta.",
+    "reset": "Restableix",
+    "resetDescription": "Restaura les mides de panell predeterminades i amplia els dos panells laterals.",
+    "resetAction": "Restableix la disposició dels panells"
+  },
+  "statusBar": {
+    "title": "Barra d'estat",
+    "description": "Tria quins elements apareixen a la barra d'estat inferior.",
+    "version": "Versió de l'aplicació",
+    "versionDescription": "Mostra la versió de l'aplicació a la vora esquerra.",
+    "zoom": "Control de zoom",
+    "zoomDescription": "Mostra el selector de zoom de la interfície.",
+    "commits": "Nombre de commits",
+    "commitsDescription": "Mostra quants commits hi ha carregats al graf.",
+    "output": "Commuta la sortida",
+    "outputDescription": "Mostra el botó que obre el panell de sortida de Git.",
+    "stagedChanged": "Fitxers preparats i canviats",
+    "stagedChangedDescription": "Mostra els recomptes de fitxers preparats i canviats."
+  },
+  "changes": {
+    "description": "Controla com es llisten els fitxers modificats a l'arbre de treball i als panells de commit.",
+    "fileList": "Llista de fitxers",
+    "treeView": "Vista d'arbre",
+    "treeViewDescription": "Agrupa els fitxers modificats en una jerarquia de carpetes plegable.",
+    "mergeConflicts": "Conflictes de fusió",
+    "mergeTool": "Eina de fusió externa",
+    "mergeToolDescription": "Nom de git mergetool per als conflictes (p. ex. opendiff, meld, vscode). Deixa-ho buit per fer servir git config merge.tool.",
+    "mergeToolPlaceholder": "Fes servir git config merge.tool"
+  },
+  "commits": {
+    "description": "Opcions predeterminades aplicades als commits nous.",
+    "options": "Opcions del commit",
+    "signOff": "Signatura del commit (sign-off)",
+    "signOffDescription": "Afegeix una línia Signed-off-by als missatges de commit (--signoff).",
+    "sign": "Signa el commit (GPG/SSH)",
+    "signDescription": "Signa amb una clau GPG/SSH (-S). Requereix user.signingkey a la configuració de git."
+  },
+  "commitGraph": {
+    "description": "Controla quins commits apareixen al graf i quines columnes es mostren.",
+    "history": "Historial",
+    "showAllBranches": "Mostra totes les branques",
+    "showAllBranchesDescription": "Mostra els commits de totes les branques, no només de la branca activa.",
+    "recentCommits": "Commits recents a carregar",
+    "recentCommitsSummary": "Nombre màxim de commits que es descarreguen per al graf.",
+    "recentCommitsDescription": "Nombre màxim de commits que es descarreguen per al graf. Mínim {min}; es recomana {recommended}.",
+    "columns": "Columnes",
+    "columnsDescription": "Tria quines columnes opcionals es mostren a les files del graf.",
+    "indicators": "Indicadors",
+    "timeIndicators": "Indicadors de temps",
+    "timeIndicatorsDescription": "Mostra separadors com «fa una setmana» entre els commits del graf.",
+    "mergeIndicators": "Indicadors de fusió",
+    "mergeIndicatorsDescription": "Marca els commits de fusió amb una icona de fusió a la columna del missatge.",
+    "columnWidths": "Amplades de columna",
+    "resetWidths": "Restableix les amplades",
+    "columnWidthsDescription": "Amplades exactes en píxels, o arrossega les vores de les columnes a la capçalera del graf.",
+    "filters": "Filtres",
+    "onlyMyWork": "Només la meva feina",
+    "onlyMyWorkDescription": "Mostra tots els teus commits i, primer, l'historial main/qa per donar context. Les branques laterals d'altres persones queden amagades. Es compara amb el correu de git user.email.",
+    "hiddenAuthors": "Autors amagats",
+    "hiddenAuthorsDescription": "Els commits d'aquests autors s'amaguen del graf. Amaga'n més des del menú contextual d'un commit.",
+    "noLoadedAuthors": "Encara no hi ha autors carregats. Obre un repositori per veure'ls.",
+    "clearHiddenAuthors": "Mostra tots els autors"
+  },
+  "columnDescriptions": {
+    "author": "Mostra l'avatar i el nom de l'autor del commit a cada fila.",
+    "sha": "Mostra el hash abreujat del commit a cada fila.",
+    "when": "Mostra fa quant temps es va fer cada commit."
+  },
+  "sidebar": {
+    "description": "Tria com es mostra cada secció de la barra lateral de branques: desplegada, replegada a la seva capçalera o amagada del tot.",
+    "sections": "Seccions"
+  },
+  "sectionDescriptions": {
+    "favorites": "Branques fixades que es mostren a la part superior de la barra lateral.",
+    "localBranches": "Llista de branques locals i grups de branques.",
+    "remoteBranches": "Branques de seguiment remot agrupades per remot.",
+    "tags": "Etiquetes anotades i lleugeres del repositori.",
+    "stashes": "Stashes desats amb el missatge i el context de la branca.",
+    "worktrees": "Worktrees enllaçats i les seves rutes de checkout."
+  },
+  "sync": {
+    "description": "Mantén al dia les branques de seguiment remot sense sortir de l'aplicació.",
+    "backgroundFetch": "Fetch en segon pla",
+    "autoFetchInterval": "Interval de fetch automàtic",
+    "autoFetchIntervalDescription": "Fes fetch de tots els remots de manera silenciosa segons una programació. Sense bàners ni notificacions — el graf simplement s'actualitza."
+  },
+  "intervals": {
+    "disabled": "Desactivat",
+    "everyMinute": "Cada minut",
+    "every5Minutes": "Cada 5 minuts",
+    "every10Minutes": "Cada 10 minuts",
+    "every30Minutes": "Cada 30 minuts",
+    "everyHour": "Cada hora",
+    "every2Hours": "Cada 2 hores"
+  },
+  "credits": {
+    "version": "Versió {version}",
+    "description": "Client de Git d'escriptori gratuït i de codi obert (Tauri 2, Vue 3, TypeScript, Rust) — alternativa a GitKraken centrada en el graf, amb graf de commits, branques, preparació i operacions reals de Git local.",
+    "builtBy": "Creat per",
+    "license": "Llicència {license}",
+    "website": "Lloc web",
+    "sourceCode": "Codi font",
+    "sponsor": "Patrocina a Ko-fi",
+    "links": "Enllaços",
+    "openSource": "Codi obert",
+    "openSourceDescription": "Git Light és possible gràcies a aquests projectes i als seus col·laboradors."
+  },
+  "columns": {
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Quan"
+  },
+  "columnWidths": {
+    "refs": "Branca / etiqueta",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Autor",
+    "sha": "SHA",
+    "when": "Quan",
+    "ariaLabel": "Amplada de la columna {name}",
+    "hidden": "{range} · amagada"
+  },
+  "sections": {
+    "favorites": "Preferits",
+    "localBranches": "Locals",
+    "remoteBranches": "Remots",
+    "tags": "Etiquetes",
+    "stashes": "Stashes",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Desplegada",
+    "collapsed": "Replagada",
+    "hidden": "Amagada"
+  },
+  "themes": {
+    "default": {
+      "label": "Per defecte",
+      "description": "Paleta fosca amb accents blaus."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "El clàssic tema Dracula amb accents liles i rosats."
+    },
+    "light": {
+      "label": "Clar",
+      "description": "Paleta clara i neta inspirada en GitHub i VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Paleta fosca de carbó càlid inspirada en claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Paleta blava fosca de Tokyo Night amb vius accents blaus i liles."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Paleta freda de blau grisós àrtic amb accents de gebre."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Paleta retro càlida amb grocs intensos i tons terrosos."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Paleta nocturna apagada amb suaus accents de rosa i iris."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "La coneguda paleta Atom One Dark amb un accent blau."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Paleta clara i càlida de baix contrast de Solarized."
+    },
+    "custom": {
+      "label": "Personalitzat",
+      "description": "Tria els teus propis colors base i la resta es deriva automàticament."
+    },
+    "system": {
+      "label": "Sistema",
+      "description": "Coincideix amb l'aparença del sistema operatiu."
+    }
+  },
+  "customTheme": {
+    "title": "Colors personalitzats",
+    "description": "Tria els colors base. Les vores, els estats de passar-hi per sobre, el text atenuat i el ressaltat de sintaxi es deriven d'ells.",
+    "reset": "Restableix els colors",
+    "app": "Fons",
+    "panel": "Superfície",
+    "fg": "Text",
+    "accent": "Accent",
+    "success": "Èxit",
+    "warning": "Advertiment",
+    "danger": "Perill"
+  },
+  "shortcuts": {
+    "disable": "Desactiva la drecera {name}",
+    "reset": "Restableix la drecera {name}",
+    "conflictsWith": "Conflicte amb: {names}",
+    "description": "Fes clic en una drecera per enregistrar-ne una de nova. Esc cancel·la. Els conflictes es ressalten.",
+    "restoreDefaults": "Restaura els valors predeterminats",
+    "disableTooltip": "Desactiva (esborra la drecera)",
+    "resetTooltip": "Restableix al valor predeterminat",
+    "recordHint": "Fes clic per enregistrar una drecera nova",
+    "recordingHint": "Prem les tecles de la drecera, Esc per cancel·lar",
+    "recording": "Prem les tecles…"
+  },
+  "search": {
+    "title": "Cerca a la configuració",
+    "open": "Cerca a la configuració",
+    "openTooltip": "Cerca a la configuració (/)",
+    "placeholder": "Cerca a la configuració…",
+    "resultOne": "{count} resultat",
+    "resultMany": "{count} resultats",
+    "empty": "Cap opció de configuració coincideix amb «{query}».",
+    "columnAuthor": "Columna Autor",
+    "columnSha": "Columna SHA",
+    "columnWhen": "Columna Quan",
+    "credits": "Crèdits i versió",
+    "creditsDescription": "Versió de l'aplicació, enllaços de l'autor i crèdits de tercers.",
+    "shortcutDescription": "Drecera · {category}"
+  },
+  "editor": {
+    "font": "Tipus de lletra",
+    "defaultFont": "Predeterminada",
+    "monospaceOnly": "Mostra només tipus de lletra monoespaiats",
+    "fontSize": "Mida de la lletra",
+    "tabSize": "Mida de tabulació",
+    "display": "Visualització",
+    "syntaxHighlighting": "Ressaltat de sintaxi",
+    "lineNumbers": "Mostra els números de línia",
+    "wordWrap": "Ajust de línia"
+  }
+}

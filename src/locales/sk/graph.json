@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Vetva / značka",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Kedy"
+  },
+  "showColumns": "Zobraziť stĺpce",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Kedy",
+    "timeIndicators": "Časové ukazovatele",
+    "mergeIndicators": "Ukazovatele zlúčenia"
+  },
+  "empty": {
+    "title": "Zatiaľ žiadne commity",
+    "body": "Vytvorte prvý commit a história sa tu objaví."
+  },
+  "loadingMore": "Načítavanie ďalších commitov…",
+  "commitRow": {
+    "hiddenRefs": "+{count} ďalších",
+    "mergeCommit": "Merge commit"
+  },
+  "branchInput": {
+    "placeholder": "Zadajte názov vetvy"
+  },
+  "commitMenu": {
+    "checkout": "Checkout commitu",
+    "createBranch": "Vytvoriť vetvu tu",
+    "mergeBranchIntoCurrent": "Zlúčiť {branch} do {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} na {branch}",
+    "deleteBranch": "Zmazať {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Vrátiť commit",
+    "mergeIntoCurrent": "Zlúčiť do aktuálnej",
+    "merge": "Zlúčiť",
+    "squashMerge": "Squash merge",
+    "rebaseFromHere": "Rebase odtiaľto",
+    "interactiveRebase": "Interaktívny rebase odtiaľto",
+    "resetToHere": "Resetovať aktuálnu vetvu sem",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopírovať SHA",
+    "openOnGithub": "Otvoriť na GitHube",
+    "hideAuthor": "Skryť commity od {name}",
+    "cherryPickCount": "Cherry-pick {count} commitov…",
+    "squashCount": "Squash {count} commitov…",
+    "rebaseSelection": "Rebase vybraných commitov…",
+    "clearSelection": "Zrušiť výber",
+    "compareSelection": "Porovnať vybrané commity",
+    "copyTagName": "Kopírovať názov značky"
+  },
+  "branchMenu": {
+    "checkout": "Checkout",
+    "checkoutLocal": "Checkout lokálnej vetvy",
+    "createBranch": "Vytvoriť vetvu tu",
+    "createWorktree": "Vytvoriť worktree z vetvy",
+    "mergeIntoCurrent": "Zlúčiť do aktuálnej",
+    "rebaseCurrentOntoThis": "Rebase aktuálnej na túto",
+    "interactiveRebaseOntoThis": "Interaktívny rebase na túto…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktívny rebase {current} na {branch}…",
+    "cherryPickTip": "Cherry-pick špičkového commitu",
+    "copyBranchName": "Kopírovať názov vetvy",
+    "copyTipSha": "Kopírovať SHA špičkového commitu",
+    "copyCommitLink": "Kopírovať odkaz na commit na GitHube",
+    "copyBranchLink": "Kopírovať odkaz na vetvu na GitHube",
+    "copy": "Kopírovať",
+    "compareWithCurrent": "Porovnať s aktuálnou",
+    "setUpstream": "Nastaviť upstream…",
+    "rename": "Premenovať…",
+    "pin": "Pripnúť k obľúbeným",
+    "unpin": "Odopnúť z obľúbených",
+    "createTag": "Vytvoriť značku tu…",
+    "deleteRemote": "Zmazať vzdialenú vetvu",
+    "delete": "Zmazať vetvu",
+    "rebaseSelectionOnto": "Rebase {count} commitov na túto vetvu",
+    "solo": "Solo",
+    "stopSolo": "Ukončiť Solo"
+  },
+  "stashMenu": {
+    "apply": "Použiť stash",
+    "pop": "Pop stash",
+    "delete": "Zmazať stash",
+    "editMessage": "Upraviť správu stashe"
+  },
+  "stashRow": {
+    "wipOn": "WIP na {branch}",
+    "wip": "WIP",
+    "unknownBase": "neznámy základ",
+    "hint": "základ {sha} · mimo zobrazenia",
+    "hintWithSubject": "základ {sha} · {subject} · mimo zobrazenia",
+    "title": "Stash vytvorený nad {base}. Tento commit nie je v načítanom rozsahu (načítajte ďalšie commity) alebo bol prepísaný pomocou amend/rebase — v takom prípade aplikujte stash ručne na nástupnícky commit.",
+    "titleWithSubject": "Stash vytvorený nad {base}, „{subject}“. Tento commit nie je v načítanom rozsahu (načítajte ďalšie commity) alebo bol prepísaný pomocou amend/rebase — v takom prípade aplikujte stash ručne na nástupnícky commit.",
+    "boxTitleNoBase": "Stash (neznámy základ)",
+    "boxTitle": "Stash nad {sha}",
+    "boxTitleOutsideView": "Stash nad {sha} — mimo načítaného zobrazenia",
+    "boxTitleOutsideViewWithSubject": "Stash nad {sha} „{subject}“ — mimo načítaného zobrazenia"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Správa commitu",
+    "worktreeOn": "na {branch}",
+    "status": {
+      "modified": "Zmenené",
+      "added": "Pridané",
+      "deleted": "Vymazané",
+      "renamed": "Premenované",
+      "copied": "Skopírované",
+      "conflicted": "V konflikte",
+      "ignored": "Ignorované"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA skopírované do schránky",
+    "openingOnGithub": "Otváranie commitu na GitHube",
+    "noGithubRemote": "Pre tento repozitár nie je nastavený žiadny vzdialený repozitár GitHub",
+    "clipboardUnavailable": "Schránka nie je k dispozícii",
+    "copyFailed": "Kopírovanie do schránky zlyhalo",
+    "copied": "Skopírované: {target}",
+    "selectionNotLoaded": "Niektoré vybrané commity nie sú načítané.",
+    "linearRangeRequired": "Vyberte súvislý lineárny rozsah na aktuálnej vetve.",
+    "rebaseFromHead": "Vybraný rozsah musí obsahovať špičku aktuálnej vetvy.",
+    "rootCommitRange": "Rozsah začínajúci na koreňovom commite nemožno rebasovať."
+  },
+  "copyTarget": {
+    "branchName": "názov vetvy",
+    "commitSha": "SHA commitu",
+    "link": "odkaz",
+    "tagName": "názov značky"
+  },
+  "timeMarkers": {
+    "hour1": "pred hodinou",
+    "hours2": "pred 2 hodinami",
+    "hours6": "pred 6 hodinami",
+    "day1": "pred dňom",
+    "days2": "pred 2 dňami",
+    "week1": "pred týždňom",
+    "weeks2": "pred 2 týždňami",
+    "month1": "pred mesiacom",
+    "months2": "pred 2 mesiacmi",
+    "months3": "pred 3 mesiacmi",
+    "months6": "pred 6 mesiacmi",
+    "year1": "pred rokom",
+    "years2": "pred 2 rokmi",
+    "years5": "pred 5 rokmi"
+  },
+  "conflictBanner": {
+    "merge": "{count} konflikt súboru pri pokuse o zlúčenie do {target} | {count} konflikty súborov pri pokuse o zlúčenie do {target} | {count} konfliktov súborov pri pokuse o zlúčenie do {target} | {count} konfliktov súborov pri pokuse o zlúčenie do {target}",
+    "rebase": "{count} konflikt súboru počas rebase | {count} konflikty súborov počas rebase | {count} konfliktov súborov počas rebase | {count} konfliktov súborov počas rebase",
+    "cherryPick": "{count} konflikt súboru pri pokuse o cherry-pick na {target} | {count} konflikty súborov pri pokuse o cherry-pick na {target} | {count} konfliktov súborov pri pokuse o cherry-pick na {target} | {count} konfliktov súborov pri pokuse o cherry-pick na {target}",
+    "revert": "{count} konflikt súboru pri pokuse o vrátenie zmien na {target} | {count} konflikty súborov pri pokuse o vrátenie zmien na {target} | {count} konfliktov súborov pri pokuse o vrátenie zmien na {target} | {count} konfliktov súborov pri pokuse o vrátenie zmien na {target}",
+    "pending": "{count} nevyriešený konflikt v {target} | {count} nevyriešené konflikty v {target} | {count} nevyriešených konfliktov v {target} | {count} nevyriešených konfliktov v {target}"
+  },
+  "viewMenu": {
+    "title": "Možnosti zobrazenia",
+    "heading": "Zobrazenie commitov",
+    "onlyMyWork": "Iba moja práca",
+    "hiddenAuthors": "Skryť commity od autorov",
+    "noAuthors": "V zobrazení nie sú žiadni autori",
+    "clearHiddenAuthors": "Zobraziť všetkých autorov",
+    "resetFilters": "Obnoviť filtre zobrazenia",
+    "showHiddenBranches": "Zobraziť skryté vetvy ({count})",
+    "stopSoloing": "Ukončiť Solo ({count})",
+    "showHiddenRefs": "Zobraziť {count} skrytých značiek/vzdialených"
+  },
+  "emptyFiltered": {
+    "title": "Filtrom zobrazenia nezodpovedajú žiadne commity",
+    "body": "Vaše filtre skrývajú všetky načítané commity. Obnovte ich, aby ste históriu znovu videli.",
+    "reset": "Obnoviť filtre zobrazenia"
+  },
+  "detachedHead": {
+    "title": "Oddelený HEAD",
+    "message": "Commity vytvorené tu nie sú pripojené k žiadnej vetve.",
+    "createBranch": "Vytvoriť vetvu tu"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Na ktorú vetvu rebasovať vybrané commity?"
+  },
+  "rebaseFromHere": "Rebase aktuálnej vetvy na tento commit"
+}

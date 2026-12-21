@@ -41,7 +41,7 @@
       "Fetch, pull, push și sincronizare",
       "Terminal integrat în rădăcina repository-ului (⌘J)",
       "Moduri de interfață de bază și avansat",
-      "Interfață în 28 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga"
+      "Interfață în 38 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Ce limbi sunt acceptate?",
-        "a": "28 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga. Interfața urmează limba sistemului tău de operare și poate fi schimbată din Setări. Acest site web este disponibil în aceleași limbi."
+        "a": "38 de limbi, inclusiv arabă, persană și ebraică, scrise de la dreapta la stânga. Interfața urmează limba sistemului tău de operare și poate fi schimbată din Setări. Acest site web este disponibil în aceleași limbi."
       }
     ]
   },
@@ -215,7 +215,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 de limbi, inclusiv scriere de la dreapta la stânga",
+        "label": "38 de limbi, inclusiv scriere de la dreapta la stânga",
         "gitkraken": "parțial",
         "githubDesktop": "parțial",
         "sourcetree": "parțial"

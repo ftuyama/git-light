@@ -1,0 +1,119 @@
+{
+  "headers": {
+    "changedFiles": "Променени файлове",
+    "files": "Файлове",
+    "changes": "Промени ({count})",
+    "staged": "Подготвени ({count})",
+    "conflicts": "Конфликти ({count})"
+  },
+  "actions": {
+    "discardAll": "Отхвърли всички промени",
+    "stageAll": "Подготви всичко",
+    "unstageAll": "Премахни всичко от подготовка",
+    "stageSelected": "Подготви избраните ({count})",
+    "unstageSelected": "Премахни избраните от подготовка ({count})",
+    "discardSelected": "Отхвърли избраните ({count})",
+    "stage": "Подготви",
+    "unstage": "Премахни от подготовка",
+    "discard": "Отхвърли",
+    "clearSelection": "Изчисти избора",
+    "selectedCount": "Избрани: {count}",
+    "stashSelected": "Stash"
+  },
+  "state": {
+    "loadingFiles": "Зареждане на файлове…",
+    "noFilesInCommit": "Няма променени файлове в този комит",
+    "noChangesBetweenCommits": "Няма промени във файлове между тези комити",
+    "noUnstaged": "Няма неподготвени промени",
+    "nothingStaged": "Подгответе файлове, за да ги комитнете"
+  },
+  "changes": {
+    "summary": "{count} файл е променен в {branch} | {count} файла са променени в {branch}"
+  },
+  "stash": {
+    "wipOn": "WIP върху {branch}",
+    "wip": "WIP",
+    "close": "Затвори файловете на stash",
+    "nothingToStash": "Няма какво да се сложи в stash."
+  },
+  "commit": {
+    "summary": "Комит на промени в {count} файл | Комит на промени в {count} файла",
+    "summaryAmend": "Amend на промени в {count} файл | Amend на промени в {count} файла",
+    "summaryRequired": "Въведете съобщение, за да комитнете",
+    "summaryPlaceholder": "Заглавие на комита",
+    "summaryPlaceholderAmend": "Заглавие на комита (празно запазва предишното съобщение)",
+    "summaryLimit": "До {count} знака",
+    "descriptionPlaceholder": "Описание",
+    "noCommitsToAmend": "Още няма комити за amend",
+    "amend": "Amend на предишния комит",
+    "commitAndPush": "Комит и Push",
+    "amendAndPush": "Amend и Push",
+    "commitAndForcePush": "Комит и Force Push (с lease)",
+    "amendAndForcePush": "Amend и Force Push (с lease)",
+    "commitOptions": "Опции за комита",
+    "shaCopied": "SHA е копиран в клипборда",
+    "mergeCommit": "Merge комит",
+    "parents": "Родители:"
+  },
+  "compare": {
+    "title": "Сравняване на комити",
+    "filesChanged": "{count} файл е променен | {count} файла са променени",
+    "hint": "Shift+щракване върху друг комит за сравнение",
+    "exit": "Излез от режима за сравнение"
+  },
+  "multiSelect": {
+    "count": "Избрани {count} комита",
+    "title": "Преглед на diff на {count} комита"
+  },
+  "fileHistory": {
+    "title": "История на файла"
+  },
+  "fileMenu": {
+    "viewHistory": "История на файла",
+    "revealInFinder": "Покажи във Finder",
+    "copyPath": "Копирай пътя на файла",
+    "pathCopied": "Пътят е копиран в клипборда",
+    "viewDiff": "Виж diff",
+    "restoreVersion": "Възстанови файла от тази версия",
+    "useOurs": "Вземи текущия ({branch})",
+    "useTheirs": "Вземи входящия ({branch})",
+    "markResolved": "Маркирай като разрешен",
+    "markConflicted": "Маркирай като конфликт",
+    "resolveConflict": "Разреши конфликта",
+    "stage": "Подготви промените",
+    "unstage": "Премахни промените от подготовка",
+    "discard": "Отхвърли промените",
+    "ignore": "Игнорирай",
+    "ignoreFile": "Игнорирай „{name}“",
+    "ignoreFolder": "Всички файлове в „{folder}/“",
+    "ignoreExtension": "Всички файлове с разширение „{extension}“",
+    "stashFile": "Stash на файла",
+    "fileBlame": "Blame на файла",
+    "openFile": "Отвори файла",
+    "createPatch": "Създай patch от промените във файла",
+    "deleteFile": "Изтрий файла",
+    "stageFile": "Подготви файла",
+    "unstageFile": "Премахни файла от подготовка",
+    "applyStashedFile": "Приложи файла от stash",
+    "ignoreAndStopTracking": "Игнорирай и спри проследяването",
+    "openInMergeTool": "Отвори във външен инструмент за сливане",
+    "openInDiffTool": "Отвори във външен инструмент за diff",
+    "openInExternalEditor": "Отвори във външен редактор",
+    "openInDefaultProgram": "Отвори файла в програмата по подразбиране",
+    "editFile": "Редактирай файла"
+  },
+  "view": {
+    "aria": "Изглед на списъка с файлове",
+    "path": "Път",
+    "tree": "Дърво"
+  },
+  "status": {
+    "modified": "Променен",
+    "added": "Добавен",
+    "deleted": "Изтрит",
+    "renamed": "Преименуван",
+    "conflicted": "С конфликт",
+    "copied": "Копиран",
+    "ignored": "Игнориран"
+  }
+}

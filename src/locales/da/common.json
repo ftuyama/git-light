@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Annuller",
+    "close": "Luk",
+    "save": "Gem",
+    "delete": "Slet",
+    "remove": "Fjern",
+    "rename": "Omdøb",
+    "copy": "Kopier",
+    "copied": "Kopieret",
+    "retry": "Prøv igen",
+    "refresh": "Opdater",
+    "open": "Åbn",
+    "apply": "Anvend",
+    "discard": "Kassér",
+    "confirm": "Bekræft",
+    "create": "Opret",
+    "edit": "Rediger",
+    "add": "Tilføj",
+    "select": "Vælg",
+    "search": "Søg",
+    "clear": "Ryd",
+    "learnMore": "Læs mere",
+    "showMore": "Vis mere",
+    "showLess": "Vis mindre"
+  },
+  "labels": {
+    "author": "Forfatter",
+    "date": "Dato",
+    "message": "Meddelelse",
+    "path": "Sti",
+    "branch": "Branch",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repository",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Luk worktree",
+    "checkedOutInWorktree": "Tjekket ud i worktree {path}",
+    "changes": "Ændringer",
+    "conflict": "Konflikt",
+    "file": "Fil",
+    "yes": "Ja",
+    "no": "Nej"
+  },
+  "state": {
+    "loading": "Indlæser…",
+    "empty": "Intet at vise her",
+    "error": "Noget gik galt",
+    "unknown": "Ukendt",
+    "upToDate": "Opdateret"
+  },
+  "count": {
+    "commits": "{count} commit | {count} commits",
+    "files": "{count} fil | {count} filer",
+    "changes": "{count} ændring | {count} ændringer",
+    "conflicts": "{count} konflikt | {count} konflikter",
+    "branches": "{count} branch | {count} branches"
+  }
+}

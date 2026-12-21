@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Branch / tag",
+    "graph": "Graf",
+    "sha": "SHA",
+    "when": "Hvornår"
+  },
+  "showColumns": "Vis kolonner",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Hvornår",
+    "timeIndicators": "Tidsindikatorer",
+    "mergeIndicators": "Merge-indikatorer"
+  },
+  "empty": {
+    "title": "Ingen commits endnu",
+    "body": "Lav dit første commit for at se historikken her."
+  },
+  "loadingMore": "Indlæser flere commits…",
+  "commitRow": {
+    "hiddenRefs": "+{count} mere",
+    "mergeCommit": "Merge-commit"
+  },
+  "branchInput": {
+    "placeholder": "Indtast branchnavn"
+  },
+  "commitMenu": {
+    "checkout": "Tjek commit ud",
+    "createBranch": "Opret branch her",
+    "mergeBranchIntoCurrent": "Merge {branch} ind i {current}",
+    "rebaseCurrentOntoBranch": "Rebase {current} oven på {branch}",
+    "deleteBranch": "Slet {branch}",
+    "cherryPick": "Cherry-pick",
+    "revert": "Reverter commit",
+    "mergeIntoCurrent": "Merge ind i aktuel",
+    "merge": "Merge",
+    "squashMerge": "Squash-merge",
+    "rebaseFromHere": "Rebase herfra",
+    "interactiveRebase": "Interaktiv rebase herfra",
+    "resetToHere": "Nulstil aktuel branch til her",
+    "resetSoft": "Soft",
+    "resetMixed": "Mixed",
+    "resetHard": "Hard",
+    "copySha": "Kopier SHA",
+    "openOnGithub": "Åbn på GitHub",
+    "hideAuthor": "Skjul commits fra {name}",
+    "cherryPickCount": "Cherry-pick {count} commits…",
+    "squashCount": "Squash {count} commits…",
+    "rebaseSelection": "Rebase valgte commits…",
+    "clearSelection": "Ryd markering",
+    "compareSelection": "Sammenlign valgte commits",
+    "copyTagName": "Kopier tag-navn"
+  },
+  "branchMenu": {
+    "checkout": "Tjek ud",
+    "checkoutLocal": "Tjek lokal branch ud",
+    "createBranch": "Opret branch her",
+    "createWorktree": "Opret worktree fra branch",
+    "mergeIntoCurrent": "Merge ind i aktuel",
+    "rebaseCurrentOntoThis": "Rebase aktuel oven på denne",
+    "interactiveRebaseOntoThis": "Interaktiv rebase oven på denne…",
+    "interactiveRebaseCurrentOntoBranch": "Interaktiv rebase af {current} oven på {branch}…",
+    "cherryPickTip": "Cherry-pick seneste commit",
+    "copyBranchName": "Kopier branch-navn",
+    "copyTipSha": "Kopier seneste commits SHA",
+    "copyCommitLink": "Kopier link til commit på GitHub",
+    "copyBranchLink": "Kopier link til branch på GitHub",
+    "copy": "Kopier",
+    "compareWithCurrent": "Sammenlign med aktuel",
+    "setUpstream": "Angiv upstream…",
+    "rename": "Omdøb…",
+    "pin": "Fastgør til favoritter",
+    "unpin": "Fjern fra favoritter",
+    "createTag": "Opret tag her…",
+    "deleteRemote": "Slet remote-branch",
+    "delete": "Slet branch",
+    "rebaseSelectionOnto": "Rebase {count} commits oven på denne branch",
+    "solo": "Solo",
+    "stopSolo": "Stop solo"
+  },
+  "stashMenu": {
+    "apply": "Anvend stash",
+    "pop": "Pop stash",
+    "delete": "Slet stash",
+    "editMessage": "Rediger stash-meddelelse"
+  },
+  "stashRow": {
+    "wipOn": "WIP på {branch}",
+    "wip": "WIP",
+    "unknownBase": "ukendt base",
+    "hint": "base {sha} · uden for visningen",
+    "hintWithSubject": "base {sha} · {subject} · uden for visningen",
+    "title": "Stash oprettet oven på {base}. Dette commit er ikke i det indlæste vindue (indlæs flere commits) eller blev omskrevet af amend/rebase — i så fald skal du anvende stashen manuelt på efterfølger-committet.",
+    "titleWithSubject": "Stash oprettet oven på {base}, “{subject}”. Dette commit er ikke i det indlæste vindue (indlæs flere commits) eller blev omskrevet af amend/rebase — i så fald skal du anvende stashen manuelt på efterfølger-committet.",
+    "boxTitleNoBase": "Stash (ukendt base)",
+    "boxTitle": "Stash oven på {sha}",
+    "boxTitleOutsideView": "Stash oven på {sha} — uden for den indlæste visning",
+    "boxTitleOutsideViewWithSubject": "Stash oven på {sha} “{subject}” — uden for den indlæste visning"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Commit-meddelelse",
+    "worktreeOn": "på {branch}",
+    "status": {
+      "modified": "Ændret",
+      "added": "Tilføjet",
+      "deleted": "Slettet",
+      "renamed": "Omdøbt",
+      "copied": "Kopieret",
+      "conflicted": "Konflikt",
+      "ignored": "Ignoreret"
+    }
+  },
+  "toast": {
+    "copiedSha": "Kopierede SHA til udklipsholderen",
+    "openingOnGithub": "Åbner commit på GitHub",
+    "noGithubRemote": "Ingen GitHub-remote konfigureret for dette repository",
+    "clipboardUnavailable": "Udklipsholderen er ikke tilgængelig",
+    "copyFailed": "Kunne ikke kopiere til udklipsholderen",
+    "copied": "Kopierede {target}",
+    "selectionNotLoaded": "Nogle valgte commits er ikke indlæst.",
+    "linearRangeRequired": "Vælg et sammenhængende, lineært område på den aktuelle branch.",
+    "rebaseFromHead": "Det valgte område skal omfatte den aktuelle branchs seneste commit.",
+    "rootCommitRange": "Et område, der starter ved root-committet, kan ikke rebases."
+  },
+  "copyTarget": {
+    "branchName": "branch-navn",
+    "commitSha": "commit-SHA",
+    "link": "link",
+    "tagName": "tag-navn"
+  },
+  "timeMarkers": {
+    "hour1": "for 1 time siden",
+    "hours2": "for 2 timer siden",
+    "hours6": "for 6 timer siden",
+    "day1": "for en dag siden",
+    "days2": "for 2 dage siden",
+    "week1": "for en uge siden",
+    "weeks2": "for 2 uger siden",
+    "month1": "for en måned siden",
+    "months2": "for 2 måneder siden",
+    "months3": "for 3 måneder siden",
+    "months6": "for 6 måneder siden",
+    "year1": "for et år siden",
+    "years2": "for 2 år siden",
+    "years5": "for 5 år siden"
+  },
+  "conflictBanner": {
+    "merge": "{count} filkonflikt blev fundet ved forsøg på at merge ind i {target} | {count} filkonflikter blev fundet ved forsøg på at merge ind i {target}",
+    "rebase": "{count} filkonflikt blev fundet under rebase | {count} filkonflikter blev fundet under rebase",
+    "cherryPick": "{count} filkonflikt blev fundet ved forsøg på at cherry-picke oven på {target} | {count} filkonflikter blev fundet ved forsøg på at cherry-picke oven på {target}",
+    "revert": "{count} filkonflikt blev fundet ved forsøg på at reverte ændringer på {target} | {count} filkonflikter blev fundet ved forsøg på at reverte ændringer på {target}",
+    "pending": "{count} uløst konflikt i {target} | {count} uløste konflikter i {target}"
+  },
+  "viewMenu": {
+    "title": "Visningsindstillinger",
+    "heading": "Commit-visning",
+    "onlyMyWork": "Kun mit arbejde",
+    "hiddenAuthors": "Skjul commits fra forfattere",
+    "noAuthors": "Ingen forfattere i visningen",
+    "clearHiddenAuthors": "Vis alle forfattere",
+    "resetFilters": "Nulstil visningsfiltre",
+    "showHiddenBranches": "Vis skjulte branches ({count})",
+    "stopSoloing": "Stop solo ({count})",
+    "showHiddenRefs": "Vis {count} skjulte tags/remotes"
+  },
+  "emptyFiltered": {
+    "title": "Ingen commits matcher visningsfiltrene",
+    "body": "Dine filtre skjuler alle indlæste commits. Nulstil dem for at se historikken igen.",
+    "reset": "Nulstil visningsfiltre"
+  },
+  "detachedHead": {
+    "title": "Frakoblet HEAD",
+    "message": "Commits, der oprettes her, hører ikke til nogen branch.",
+    "createBranch": "Opret branch her"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "Hvilken branch skal de valgte commits rebases oven på?"
+  },
+  "rebaseFromHere": "Rebase den aktuelle branch oven på dette commit"
+}

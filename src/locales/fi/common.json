@@ -1,0 +1,61 @@
+{
+  "actions": {
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "save": "Tallenna",
+    "delete": "Poista",
+    "remove": "Poista",
+    "rename": "Nimeä uudelleen",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
+    "retry": "Yritä uudelleen",
+    "refresh": "Päivitä",
+    "open": "Avaa",
+    "apply": "Käytä",
+    "discard": "Hylkää",
+    "confirm": "Vahvista",
+    "create": "Luo",
+    "edit": "Muokkaa",
+    "add": "Lisää",
+    "select": "Valitse",
+    "search": "Hae",
+    "clear": "Tyhjennä",
+    "learnMore": "Lue lisää",
+    "showMore": "Näytä lisää",
+    "showLess": "Näytä vähemmän"
+  },
+  "labels": {
+    "author": "Tekijä",
+    "date": "Päivämäärä",
+    "message": "Viesti",
+    "path": "Polku",
+    "branch": "Branch",
+    "tag": "Tag",
+    "commit": "Commit",
+    "repository": "Repo",
+    "remote": "Remote",
+    "stash": "Stash",
+    "worktree": "Worktree",
+    "closeWorktree": "Sulje worktree",
+    "checkedOutInWorktree": "Checkoutattu worktreessä {path}",
+    "changes": "Muutokset",
+    "conflict": "Konflikti",
+    "file": "Tiedosto",
+    "yes": "Kyllä",
+    "no": "Ei"
+  },
+  "state": {
+    "loading": "Ladataan…",
+    "empty": "Ei näytettävää",
+    "error": "Jokin meni pieleen",
+    "unknown": "Tuntematon",
+    "upToDate": "Ajan tasalla"
+  },
+  "count": {
+    "commits": "{count} commit | {count} committia",
+    "files": "{count} tiedosto | {count} tiedostoa",
+    "changes": "{count} muutos | {count} muutosta",
+    "conflicts": "{count} konflikti | {count} konfliktia",
+    "branches": "{count} branch | {count} branchia"
+  }
+}

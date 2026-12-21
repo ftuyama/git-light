@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktiv rebase",
+    "ariaLabel": "Interaktiv rebase",
+    "onto": "Rebase oven på",
+    "basePlaceholder": "HEAD~5, main eller commit-SHA",
+    "load": "Indlæs",
+    "commitsAfter": "{count} commit efter {sha} | {count} commits efter {sha}",
+    "warning": "Dette omskriver commit-historikken. Ændr rækkefølgen ved at trække, vælg en handling for hver række, og start derefter rebasen.",
+    "loading": "Indlæser commits…",
+    "empty": "Angiv en base-ref, og indlæs commits for at bygge din rebase-plan.",
+    "start": "Start rebase",
+    "cherryPickTitle": "Cherry-pick commits",
+    "cherryPickCount": "{count} commits valgt",
+    "cherryPickWarning": "Dette omskriver den aktuelle branch ved at anvende de valgte commits i rækkefølge. Der kan opstå konflikter.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Træk for at ændre rækkefølge",
+    "messagePlaceholder": "Ny commit-meddelelse"
+  },
+  "toast": {
+    "baseRequired": "Angiv en base-ref (f.eks. HEAD~5 eller en branch)",
+    "rootCommit": "Kan ikke squashe et område, der starter ved root-committet."
+  }
+}

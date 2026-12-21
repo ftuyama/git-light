@@ -1,0 +1,315 @@
+{
+  "button": "Innstillinger",
+  "dialog": {
+    "title": "Innstillinger",
+    "close": "Lukk innstillinger"
+  },
+  "categories": {
+    "general": "Generelt",
+    "appearance": "Utseende",
+    "editor": "Redigerer",
+    "interface": "Grensesnitt",
+    "language": "Språk",
+    "views": "Visninger",
+    "commitGraph": "Commit-graf",
+    "sidebar": "Sidepanel",
+    "repository": "Repositorium",
+    "changes": "Endringer",
+    "commits": "Commits",
+    "sync": "Synkronisering",
+    "application": "Program",
+    "privacy": "Personvern",
+    "shortcuts": "Hurtigtaster",
+    "credits": "Kreditering"
+  },
+  "appearance": {
+    "theme": "Fargetema",
+    "themeDescription": "Velg en fargepalett for programmets grensesnitt.",
+    "typography": "Typografi",
+    "codeColors": "Kodefarger",
+    "codeColorsDescription": "Velg syntaksfargene som brukes for kode i diff og blame."
+  },
+  "syntaxThemes": {
+    "app": "Følg apptemaet",
+    "gitkraken": "GitKraken",
+    "github-dark": "GitHub Dark",
+    "one-dark": "One Dark",
+    "dracula": "Dracula",
+    "monokai": "Monokai"
+  },
+  "interfaceMode": {
+    "title": "Grensesnittmodus",
+    "description": "Enkel skjuler avanserte handlinger som stash, rebase og terminal. Avansert viser alt.",
+    "basic": "Enkel",
+    "basicDescription": "Bare nødvendige Git-handlinger. Skjuler stash, rebase, cherry-pick, tagger og mer.",
+    "advanced": "Avansert",
+    "advancedDescription": "Fullstendig verktøylinje, sidepanelseksjoner og commit-handlinger."
+  },
+  "fontSize": {
+    "title": "Skriftstørrelse",
+    "description": "Øk eller reduser tekst og grensesnittelementer i hele appen."
+  },
+  "language": {
+    "title": "Språk",
+    "description": "Språk for appens grensesnitt.",
+    "system": "System",
+    "systemDescription": "Følg språket i operativsystemet. For øyeblikket {language}."
+  },
+  "avatars": {
+    "title": "Avatarer",
+    "authorAvatars": "Forfatteravatarer",
+    "authorAvatarsDescription": "Last inn GitHub- og Gravatar-bilder for commit-forfattere. Slå av for å vise bare initialer og ikke sende noen avatar-forespørsler.",
+    "clearCache": "Tøm avatarcache",
+    "clearCacheDescription": "Glem hurtiglagrede GitHub-innlogginger og mislykkede oppslag, og hent avatarer på nytt.",
+    "clear": "Tøm",
+    "cleared": "Tømt"
+  },
+  "privacy": {
+    "description": "Kontroller eksterne bilder og data som hurtiglagres for commit-forfattere."
+  },
+  "toolbar": {
+    "title": "Verktøylinje",
+    "compact": "Kompakt verktøylinje",
+    "compactDescription": "Bruk en kortere verktøylinje med mindre knapper og strammere avstand."
+  },
+  "layout": {
+    "panels": "Paneler",
+    "showLeftSidebar": "Vis venstre sidepanel",
+    "showLeftSidebarDescription": "Vis grensidepanelet til venstre.",
+    "showRightPanel": "Vis høyre panel",
+    "showRightPanelDescription": "Vis arbeidstreet og diff-panelet til høyre.",
+    "reset": "Tilbakestill",
+    "resetDescription": "Gjenopprett standard panelstørrelser og utvid begge sidepanelene.",
+    "resetAction": "Tilbakestill paneloppsett"
+  },
+  "statusBar": {
+    "title": "Statuslinje",
+    "description": "Velg hvilke elementer som vises i statuslinjen nederst.",
+    "version": "Appversjon",
+    "versionDescription": "Vis appversjonen helt til venstre.",
+    "zoom": "Zoom-kontroll",
+    "zoomDescription": "Vis velgeren for grensesnittzoom.",
+    "commits": "Antall commits",
+    "commitsDescription": "Vis hvor mange commits som er lastet inn i grafen.",
+    "output": "Utdataveksling",
+    "outputDescription": "Vis knappen som åpner panelet for Git-utdata.",
+    "stagedChanged": "Stagete og endrede filer",
+    "stagedChangedDescription": "Vis antall stagete og endrede filer."
+  },
+  "changes": {
+    "description": "Kontroller hvordan endrede filer vises i arbeidstreet og commit-panelene.",
+    "fileList": "Filliste",
+    "treeView": "Trevisning",
+    "treeViewDescription": "Grupper endrede filer i et sammenleggbart mappehierarki.",
+    "mergeConflicts": "Sammenslåingskonflikter",
+    "mergeTool": "Eksternt sammenslåingsverktøy",
+    "mergeToolDescription": "Navnet på git mergetool som skal brukes for konflikter (f.eks. opendiff, meld, vscode). La stå tomt for å bruke git config merge.tool.",
+    "mergeToolPlaceholder": "Bruk git config merge.tool"
+  },
+  "commits": {
+    "description": "Standardalternativer som brukes på nye commits.",
+    "options": "Commit-alternativer",
+    "signOff": "Signer commit (sign-off)",
+    "signOffDescription": "Legg til en Signed-off-by-linje i commit-meldinger (--signoff).",
+    "sign": "Signer commit (GPG/SSH)",
+    "signDescription": "Signer med GPG/SSH-nøkkel (-S). Krever user.signingkey i git config."
+  },
+  "commitGraph": {
+    "description": "Kontroller hvilke commits som vises i grafen, og hvilke kolonner som vises.",
+    "history": "Historikk",
+    "showAllBranches": "Vis alle grener",
+    "showAllBranchesDescription": "Vis commits fra alle grener, ikke bare den utsjekkede grenen.",
+    "recentCommits": "Nylige commits å laste inn",
+    "recentCommitsSummary": "Maksimalt antall commits som hentes for grafen.",
+    "recentCommitsDescription": "Maksimalt antall commits som hentes for grafen. Minst {min}; {recommended} anbefales.",
+    "columns": "Kolonner",
+    "columnsDescription": "Velg hvilke valgfrie kolonner som vises i grafradene.",
+    "indicators": "Indikatorer",
+    "timeIndicators": "Tidsindikatorer",
+    "timeIndicatorsDescription": "Vis skillere som “for en uke siden” mellom commits i grafen.",
+    "mergeIndicators": "Sammenslåingsindikatorer",
+    "mergeIndicatorsDescription": "Merk sammenslåingscommits med et sammenslåingsikon i kolonnen for commit-melding.",
+    "columnWidths": "Kolonnebredder",
+    "resetWidths": "Tilbakestill bredder",
+    "columnWidthsDescription": "Eksakte pikselbredder, eller dra i kolonnekanter i grafhodet.",
+    "filters": "Filtre",
+    "onlyMyWork": "Bare mitt arbeid",
+    "onlyMyWorkDescription": "Vis alle dine commits pluss første-forledd-historikken til main/qa som kontekst. Andres sidegrener forblir skjult. Samsvarer med e-postadressen i git user.email.",
+    "hiddenAuthors": "Skjulte forfattere",
+    "hiddenAuthorsDescription": "Commits fra disse forfatterne skjules i grafen. Skjul flere via høyreklikkmenyen til en commit.",
+    "noLoadedAuthors": "Ingen forfattere lastet inn ennå. Åpne et repositorium for å se dem.",
+    "clearHiddenAuthors": "Vis alle forfattere"
+  },
+  "columnDescriptions": {
+    "author": "Vis commit-forfatterens avatar og navn i hver rad.",
+    "sha": "Vis den forkortede commit-hashen i hver rad.",
+    "when": "Vis hvor lenge siden hver commit ble laget."
+  },
+  "sidebar": {
+    "description": "Velg hvordan hver seksjon i grensidepanelet skal vises: utvidet, sammenslått til overskriften eller helt skjult.",
+    "sections": "Seksjoner"
+  },
+  "sectionDescriptions": {
+    "favorites": "Festede grener som vises øverst i sidepanelet.",
+    "localBranches": "Liste over lokale grener og grupper av grener.",
+    "remoteBranches": "Remote-tracking-grener gruppert etter remote.",
+    "tags": "Annoterte og lette tagger i repositoriet.",
+    "stashes": "Lagrede stasher med melding og grenkontekst.",
+    "worktrees": "Tilknyttede worktrees og deres utsjekkingsstier."
+  },
+  "sync": {
+    "description": "Hold remote-tracking-grener oppdatert uten å forlate appen.",
+    "backgroundFetch": "Bakgrunnsfetch",
+    "autoFetchInterval": "Intervall for automatisk fetch",
+    "autoFetchIntervalDescription": "Fetch fra alle remotes i bakgrunnen etter en tidsplan. Ingen banner, ingen varsel – grafen oppdateres bare."
+  },
+  "intervals": {
+    "disabled": "Deaktivert",
+    "everyMinute": "Hvert minutt",
+    "every5Minutes": "Hvert 5. minutt",
+    "every10Minutes": "Hvert 10. minutt",
+    "every30Minutes": "Hvert 30. minutt",
+    "everyHour": "Hver time",
+    "every2Hours": "Hver 2. time"
+  },
+  "credits": {
+    "version": "Versjon {version}",
+    "description": "Gratis Git-skrivebordsklient med åpen kildekode (Tauri 2, Vue 3, TypeScript, Rust) – et graf-først-alternativ til GitKraken med commit-graf, grener, staging og ekte lokale Git-operasjoner.",
+    "builtBy": "Laget av",
+    "license": "{license}-lisens",
+    "website": "Nettsted",
+    "sourceCode": "Kildekode",
+    "sponsor": "Støtt på Ko-fi",
+    "links": "Lenker",
+    "openSource": "Åpen kildekode",
+    "openSourceDescription": "Git Light er mulig takket være disse prosjektene og bidragsyterne deres."
+  },
+  "columns": {
+    "author": "Forfatter",
+    "sha": "SHA",
+    "when": "Når"
+  },
+  "columnWidths": {
+    "refs": "Gren / tagg",
+    "graph": "Graf",
+    "commit": "Commit",
+    "author": "Forfatter",
+    "sha": "SHA",
+    "when": "Når",
+    "ariaLabel": "Bredde for kolonnen {name}",
+    "hidden": "{range} · skjult"
+  },
+  "sections": {
+    "favorites": "Favoritter",
+    "localBranches": "Lokale",
+    "remoteBranches": "Remote",
+    "tags": "Tagger",
+    "stashes": "Stasher",
+    "worktrees": "Worktrees"
+  },
+  "sectionStates": {
+    "expanded": "Utvidet",
+    "collapsed": "Sammenslått",
+    "hidden": "Skjult"
+  },
+  "themes": {
+    "default": {
+      "label": "Standard",
+      "description": "Mørk palett med blå aksenter."
+    },
+    "dracula": {
+      "label": "Dracula",
+      "description": "Klassisk Dracula-tema med lilla og rosa aksenter."
+    },
+    "light": {
+      "label": "Lys",
+      "description": "Ren lys palett inspirert av GitHub og VS Code."
+    },
+    "claude": {
+      "label": "Claude",
+      "description": "Mørk, varm trekullpalett inspirert av claude.ai."
+    },
+    "tokyo-night": {
+      "label": "Tokyo Night",
+      "description": "Mørkeblå Tokyo Night-palett med livlige blå og lilla aksenter."
+    },
+    "nord": {
+      "label": "Nord",
+      "description": "Kjølig arktisk blågrå palett med frostaksenter."
+    },
+    "gruvbox": {
+      "label": "Gruvbox",
+      "description": "Varm retropalett med djerve gule og jordnære toner."
+    },
+    "rose-pine": {
+      "label": "Rosé Pine",
+      "description": "Dempet midnatts-palett med myke rosa og iris-aksenter."
+    },
+    "one-dark": {
+      "label": "One Dark",
+      "description": "Den velkjente Atom One Dark-paletten med blått aksent."
+    },
+    "solarized-light": {
+      "label": "Solarized Light",
+      "description": "Lavkontrast varm lys palett fra Solarized."
+    },
+    "custom": {
+      "label": "Tilpasset",
+      "description": "Velg dine egne basisfarger, så utledes resten automatisk."
+    },
+    "system": {
+      "label": "System",
+      "description": "Tilpasser seg utseendet i operativsystemet."
+    }
+  },
+  "customTheme": {
+    "title": "Tilpassede farger",
+    "description": "Velg basisfargene. Kanter, pekertilstander, dempet tekst og syntaksutheving utledes fra dem.",
+    "reset": "Tilbakestill farger",
+    "app": "Bakgrunn",
+    "panel": "Flate",
+    "fg": "Tekst",
+    "accent": "Aksent",
+    "success": "Vellykket",
+    "warning": "Advarsel",
+    "danger": "Fare"
+  },
+  "shortcuts": {
+    "disable": "Deaktiver hurtigtasten {name}",
+    "reset": "Tilbakestill hurtigtasten {name}",
+    "conflictsWith": "Kolliderer med: {names}",
+    "description": "Klikk på en hurtigtast for å registrere en ny. Esc avbryter. Kollisjoner er uthevet.",
+    "restoreDefaults": "Gjenopprett standard",
+    "disableTooltip": "Deaktiver (fjern hurtigtast)",
+    "resetTooltip": "Tilbakestill til standard",
+    "recordHint": "Klikk for å registrere ny hurtigtast",
+    "recordingHint": "Trykk på taster for hurtigtast, Esc for å avbryte",
+    "recording": "Trykk på taster…"
+  },
+  "search": {
+    "title": "Søk i innstillinger",
+    "open": "Søk i innstillinger",
+    "openTooltip": "Søk i innstillinger (/)",
+    "placeholder": "Søk i innstillinger…",
+    "resultOne": "{count} resultat",
+    "resultMany": "{count} resultater",
+    "empty": "Ingen innstillinger samsvarer med “{query}”.",
+    "columnAuthor": "Kolonnen Forfatter",
+    "columnSha": "Kolonnen SHA",
+    "columnWhen": "Kolonnen Når",
+    "credits": "Kreditering og versjon",
+    "creditsDescription": "Appversjon, forfatterlenker og tredjepartskreditering.",
+    "shortcutDescription": "Hurtigtast · {category}"
+  },
+  "editor": {
+    "font": "Skrifttype",
+    "defaultFont": "Standard",
+    "monospaceOnly": "Vis bare monospace-skrifttyper",
+    "fontSize": "Skriftstørrelse",
+    "tabSize": "Tabbstørrelse",
+    "display": "Visning",
+    "syntaxHighlighting": "Syntaksutheving",
+    "lineNumbers": "Vis linjenumre",
+    "wordWrap": "Tekstbryting"
+  }
+}

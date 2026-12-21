@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktivni rebase",
+    "ariaLabel": "Interaktivni rebase",
+    "onto": "Rebase na",
+    "basePlaceholder": "HEAD~5, main ili SHA commita",
+    "load": "Učitaj",
+    "commitsAfter": "{count} commit nakon {sha} | {count} commita nakon {sha} | {count} commitova nakon {sha}",
+    "warning": "Ovo prepisuje povijest commitova. Promijenite redoslijed commitova povlačenjem, odaberite radnju za svaki redak, zatim pokrenite rebase.",
+    "loading": "Učitavanje commitova…",
+    "empty": "Unesite osnovni ref i učitajte commitove za izradu plana rebasea.",
+    "start": "Pokreni rebase",
+    "cherryPickTitle": "Cherry-pick commitova",
+    "cherryPickCount": "Odabrano commitova: {count}",
+    "cherryPickWarning": "Ovo prepisuje trenutnu granu primjenom odabranih commitova redom. Mogući su sukobi.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Preformuliraj",
+    "edit": "Uredi",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Odbaci"
+  },
+  "row": {
+    "dragToReorder": "Povucite za promjenu redoslijeda",
+    "messagePlaceholder": "Nova poruka commita"
+  },
+  "toast": {
+    "baseRequired": "Unesite osnovni ref (npr. HEAD~5 ili granu)",
+    "rootCommit": "Nije moguće squashati raspon koji počinje korijenskim commitom."
+  }
+}

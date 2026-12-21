@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Ikona aplikacije Git Light"
+  },
+  "nav": {
+    "screenshots": "Snimke zaslona",
+    "compare": "Usporedba",
+    "download": "Preuzimanje",
+    "faq": "Česta pitanja",
+    "github": "GitHub",
+    "language": "Jezik"
+  },
+  "hint": {
+    "message": "Ova je stranica dostupna i na jeziku: {language}.",
+    "view": "Prikaži na jeziku {language}",
+    "close": "Zatvori prijedlog jezika"
+  },
+  "seo": {
+    "title": "Git Light — besplatan open-source desktop Git klijent s grafom commitova",
+    "description": "Git Light je besplatan, open-source desktop Git klijent za macOS, Windows i Linux s grafom commitova, bočnom trakom grana, radnim stablom, interaktivnim rebaseom i stvarnim lokalnim Git operacijama. Lagana alternativa GitKrakenu i Sourcetreeju.",
+    "keywords": "Git klijent, desktop Git GUI, graf commitova, preglednik Git povijesti, Tauri Git aplikacija, open source Git klijent, macOS Git klijent, alternativa GitKrakenu, alternativa Sourcetreeju, interaktivni rebase, upravljanje granama",
+    "ogTitle": "Git Light — besplatan open-source desktop Git klijent",
+    "ogDescription": "Lakši način za pregled svoje Git povijesti. Graf commitova, bočna traka grana, radno stablo i stvarne lokalne Git operacije — izrađeno s Tauri 2, Vue 3, TypeScript i Rust.",
+    "twitterDescription": "Graf commitova, bočna traka grana, radno stablo i stvarne lokalne Git operacije. Otvoreni kod i besplatno.",
+    "imageAlt": "Git Light prikazuje repozitorij AwesomeShop s karticama repozitorija, grafom commitova, bočnom trakom grana i radnim stablom",
+    "pageDescription": "Besplatan desktop Git klijent za macOS, Windows i Linux s grafom commitova, bočnom trakom grana, radnim stablom i stvarnim lokalnim Git operacijama.",
+    "softwareDescription": "Desktop Git klijent s grafom commitova, bočnom trakom grana, radnim stablom, interaktivnim rebaseom i stvarnim lokalnim Git operacijama putem nativnog Git CLIJ-a.",
+    "featureList": [
+      "Graf commitova s virtualiziranim SVG stazama",
+      "Kloniranje iz URL-a, inicijalizacija novih repozitorija i otkrivanje mapa",
+      "Kartice više repozitorija s aliasima, ponovnim otvaranjem zatvorenih kartica i navigacijom tipkovnicom",
+      "Profili s neovisnim postavkama i karticama repozitorija",
+      "Bočna traka grana s grupiranim mapama, masovnim brisanjem i povlačenjem za spajanje/rebase",
+      "Radno stablo s pripremom po hunkovima",
+      "Tekstualni diffovi i pretpregledi slika s povećanjem i lightboxom",
+      "Dnevnik Git izlaza s izvršenim naredbama",
+      "Prilagodljivi tipkovnički prečaci",
+      "Automatski fetch u konfiguriranom intervalu",
+      "Sloj blamea s poviješću datoteke",
+      "Interaktivni rebase",
+      "Fetch, pull, push i sinkronizacija",
+      "Ugrađeni terminal u korijenu repozitorija (⌘J)",
+      "Osnovni i napredni način sučelja",
+      "38 jezika, uključujući arapski, perzijski i hebrejski s prikazom zdesna nalijevo"
+    ],
+    "faq": [
+      {
+        "q": "Je li Git Light doista besplatan?",
+        "a": "Da. Licenca MIT, nema plaćenih razina, probnog razdoblja, oglasa ni zaključanih funkcionalnosti. Sve značajke navedene na ovoj stranici dostupne su u besplatnoj verziji."
+      },
+      {
+        "q": "Trebam li račun na GitHubu, GitLabu ili Bitbucketu?",
+        "a": "Ne. Nema prijave, licencnog ključa ni telemetrije. Git Light radi s bilo kojim repozitorijem na disku i s bilo kojim udaljenim repozitorijem koji je vaš Git već konfigurirao, putem HTTPS-a ili SSH-a."
+      },
+      {
+        "q": "Radi li bez interneta?",
+        "a": "Da. Pregledavanje povijesti, graf commitova, priprema, diffovi, commitovi, grane, spajanja, rebaseovi i stashevi lokalne su operacije. Samo fetch, pull, push i kloniranje trebaju mrežnu vezu."
+      },
+      {
+        "q": "Dolazi li s vlastitom instalacijom Gita?",
+        "a": "Ne — pokreće vašu sistemsku <code>git</code> binarnu datoteku, pa vaša postojeća konfiguracija, aliasi, pomoćnik za vjerodajnice, SSH ključevi, hookovi i ponašanje <code>.gitignore</code> vrijede nepromijenjeni."
+      },
+      {
+        "q": "Mogu li koristiti svoje postojeće repozitorije?",
+        "a": "Da. Otvorite bilo koju mapu koja sadrži direktorij <code>.git</code> (ili klonirajte / inicijalizirajte novi). Git Light ne dodaje nikakav vlasnički indeks i ne zapisuje dodatne datoteke u vaš repozitorij."
+      },
+      {
+        "q": "Radi li na Apple Silicon i Intel Macovima?",
+        "a": "Apple Silicon (arm64) je u potpunosti podržan. Intel Macovi nisu podržani u trenutnim verzijama — izdajni postupak proizvodi samo <code>aarch64</code> <code>.dmg</code>. Dostupne su i verzije za Windows x64 i Linux x86_64."
+      },
+      {
+        "q": "macOS kaže da je aplikacija oštećena ili je premješta u smeće.",
+        "a": "To je Gatekeeper koji reagira na ad-hoc potpis, a ne oštećeno preuzimanje — pogledajte <a href=\"#install\">napomenu o instalaciji na macOS</a>."
+      },
+      {
+        "q": "Koji su jezici podržani?",
+        "a": "38 jezika, uključujući arapski, perzijski i hebrejski s prikazom zdesna nalijevo. Sučelje prati jezik vašeg operacijskog sustava i može se promijeniti u postavkama. Ova je web stranica dostupna na istim jezicima."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · otvoreni kod · Tauri desktop aplikacija",
+    "title": "Git Light — lakši način da <span>vidite svoju Git povijest</span>",
+    "subtitle": "Besplatan, open-source desktop Git klijent za macOS, Windows i Linux. Pregledavajte povijest commitova na brzom grafu, upravljajte granama, pripremajte promjene i pokrećite stvarne Git naredbe nad lokalnim repozitorijima — bez potrebnog računa.",
+    "download": "Preuzmi",
+    "viewGithub": "Pogledaj na GitHubu",
+    "getStarted": "Započni",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light prikazuje repozitorij AwesomeShop s karticama repozitorija, grafom commitova s granama, stashevima i prljavim worktreeom, bočnom trakom grana, radnim stablom i prilagodljivim rasporedom od tri panela"
+  },
+  "screenshots": {
+    "eyebrow": "Snimke zaslona",
+    "title": "Sva sučelja na prvi pogled",
+    "subtitle": "Preglednik diffova, radni prostor sukoba, blame, pretraživanje, paleta naredbi i izgled — iste snimke kao u README-u."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Preglednik diffova",
+      "body": "Ujedinjeni ili podijeljeni diffovi s isticanjem sintakse, blameom i pripremom/odbacivanjem po hunkovima.",
+      "alt": "Preglednik diffova s isticanjem sintakse i pripremom po hunkovima"
+    },
+    "search": {
+      "title": "Pretraživanje",
+      "body": "Pretražujte commitove, datoteke i grane iz jednog sloja.",
+      "alt": "Sloj za pretraživanje s popisom odgovarajućih datoteka"
+    },
+    "palette": {
+      "title": "Paleta naredbi",
+      "body": "Pokrenite fetch, pull, push, stash, spajanje, rebase i više pomoću ⌘K.",
+      "alt": "Paleta naredbi s popisom Git naredbi"
+    },
+    "settings": {
+      "title": "Izgled i teme",
+      "body": "Ugrađene svijetle i tamne palete te prilagođena paleta s vašim bojama.",
+      "alt": "Postavke izgleda s mrežom paleta boja"
+    },
+    "lightbox": {
+      "open": "Proširi snimku",
+      "close": "Zatvori snimku",
+      "label": "Pretpregled snimke"
+    },
+    "conflict": {
+      "title": "Radni prostor sukoba",
+      "body": "Trenutne i dolazne promjene jedna uz drugu, izlaz koji se može uređivati i rješavanje po retku.",
+      "alt": "Radni prostor sukoba pri trostrukom spajanju s panelima trenutnog i dolaznog i izlazom koji se može uređivati"
+    },
+    "blame": {
+      "title": "Blame prikaz",
+      "body": "Autori po retku s porukama commitova, datumima i poviješću datoteke.",
+      "alt": "Blame prikaz s blokovima autora, datumima commitova i bočnom trakom povijesti datoteke"
+    }
+  },
+  "compare": {
+    "eyebrow": "Zašto Git Light?",
+    "title": "Isti postupak, bez tereta",
+    "subtitle": "Osnovne Git značajke na razini drugih — besplatno, s otvorenim kodom i lagano.",
+    "note": "* GitHub Desktop je open source, ali usmjeren na GitHub. ** Nema službene Linux verzije.",
+    "rows": [
+      {
+        "label": "Besplatno + otvoreni kod (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ besplatno, ❌ zatvoreni kod"
+      },
+      {
+        "label": "Bez telemetrije",
+        "gitkraken": "❌",
+        "githubDesktop": "djelomično",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Nije potreban račun",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Graf commitova + grane + priprema",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Spajanje / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "djelomično",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Priprema po hunkovima + uređivač sukoba",
+        "gitkraken": "✅",
+        "githubDesktop": "djelomično",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interaktivni rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Poništi / ponovi + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "djelomično",
+        "sourcetree": "djelomično"
+      },
+      {
+        "label": "Diffovi slika + blame + povijest datoteke",
+        "gitkraken": "✅",
+        "githubDesktop": "djelomično",
+        "sourcetree": "djelomično"
+      },
+      {
+        "label": "Kartice više repozitorija",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Paleta naredbi + prilagođeni prečaci",
+        "gitkraken": "djelomično",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Filtri fokusa: Samo moj rad, sakrivanje autora, Solo",
+        "gitkraken": "djelomično",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profili s neovisnim postavkama i otvorenim repozitorijima",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 jezika, uključujući RTL",
+        "gitkraken": "djelomično",
+        "githubDesktop": "djelomično",
+        "sourcetree": "djelomično"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Lagano, prvenstveno offline",
+        "gitkraken": "❌ teško",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ teško"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Ispod haube",
+    "title": "Izgrađeno modernim alatima",
+    "subtitle": "Tauri 2 desktop ljuska, Vue 3 renderer i tipizirani sloj Git naredbi."
+  },
+  "install": {
+    "eyebrow": "Preuzmi aplikaciju",
+    "title": "Preuzmi Git Light",
+    "subtitle": "Besplatna desktop aplikacija za macOS, Windows i Linux — otvoreni kod, bez potrebnog računa.",
+    "copy": "Kopiraj",
+    "copied": "Kopirano!",
+    "copyAria": "Kopiraj naredbu za instalaciju",
+    "note": "Jednostavna instalacija jednom naredbom — bez Gatekeeper upozorenja.",
+    "guideTitle": "Vodič za instalaciju",
+    "mac": {
+      "label": "Preuzmi za macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Preporučeno:</strong> pokrenite jednorednu naredbu iznad u Terminalu — instalira u mapu Applications bez Gatekeeper upozorenja. Ponovno je pokrenite za ažuriranje.",
+      "step2": "Ili preuzmite <strong>.dmg</strong> iznad (Apple Silicon), otvorite ga i povucite <strong>Git Light</strong> u <strong>Applications</strong>.",
+      "step3": "Pokrenite aplikaciju — zatim u bilo kojem trenutku upotrijebite <strong>Git Light → Provjeri ažuriranja…</strong> kako biste bili ažurni."
+    },
+    "windows": {
+      "label": "Preuzmi za Windows",
+      "sub": ".exe instalacijski program",
+      "step1": "Preuzmite <strong>.exe instalacijski program</strong> iznad.",
+      "step2": "Pokrenite ga i slijedite čarobnjak za postavljanje.",
+      "step3": "Pokrenite iz izbornika Start — zatim u bilo kojem trenutku upotrijebite <strong>Git Light → Provjeri ažuriranja…</strong> kako biste bili ažurni."
+    },
+    "linux": {
+      "label": "Preuzmi za Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Preuzmite <strong>.AppImage</strong> ili <strong>.deb</strong> iznad.",
+      "step2": "AppImage: učinite ga izvršnim pomoću <code>chmod +x *.AppImage</code> i pokrenite ga. Deb: instalirajte pomoću <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Pokrenite aplikaciju — zatim u bilo kojem trenutku upotrijebite <strong>Git Light → Provjeri ažuriranja…</strong> kako biste bili ažurni."
+    },
+    "gatekeeper": {
+      "summary": "macOS kaže „premjesti u smeće“ ili odbija otvoriti aplikaciju?",
+      "p1": "Preglednici dodaju karantensku oznaku preuzetim datotekama, koju macOS blokira za aplikacije bez Apple Developer ID-a. S vašim preuzimanjem nije ništa u redu:",
+      "p2": "<strong>Najlakše rješenje:</strong> pokrenite jednorednu naredbu za instalaciju umjesto toga — njezina preuzimanja preskaču karantensku oznaku u cijelosti. Ako ste već instalirali iz <code>.dmg</code> datoteke, jednom pokrenite u Terminalu:"
+    },
+    "allReleases": {
+      "title": "Sva izdanja",
+      "body": "Prethodne verzije, kontrolne sume i instalacijski programi za pojedine platforme (.dmg, .exe, .msi, .AppImage, .deb, .rpm) nalaze se na <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>GitHub stranici izdanja</strong></a>."
+    },
+    "source": {
+      "title": "Izgradi iz izvornog koda",
+      "comment": "Kloniraj i pokreni"
+    }
+  },
+  "faq": {
+    "eyebrow": "Česta pitanja",
+    "title": "Često postavljana pitanja",
+    "subtitle": "Brzi odgovori o aplikaciji Git Light."
+  },
+  "footer": {
+    "license": "MIT licenca",
+    "builtBy": "Izradio",
+    "sponsor": "Podrži na Ko-fi"
+  }
+}

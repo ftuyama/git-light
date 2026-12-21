@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "closeFile": "Zavrieť súbor",
+    "diffView": "Zobrazenie diffu",
+    "blameView": "Zobrazenie blame",
+    "diff": "Diff",
+    "blame": "Blame",
+    "hunk": "Zobrazenie hunkov",
+    "inline": "Vnorené zobrazenie",
+    "split": "Rozdelený diff",
+    "ignoreWhitespace": "Ignorovať medzery na začiatku a na konci",
+    "wordWrap": "Zalamovanie riadkov",
+    "previousChange": "Predchádzajúca zmena",
+    "nextChange": "Nasledujúca zmena",
+    "loading": "Načítavanie diffu…",
+    "tooLarge": "Súbor je príliš veľký na zobrazenie diffu v aplikácii.",
+    "binary": "Binárny súbor — textový diff nie je k dispozícii."
+  },
+  "stage": {
+    "stage": "Pripraviť",
+    "unstage": "Zrušiť prípravu",
+    "stageHunk": "Pripraviť hunk",
+    "unstageHunk": "Zrušiť prípravu hunku",
+    "stageLine": "Pripraviť tento riadok",
+    "unstageLine": "Zrušiť prípravu tohto riadku"
+  },
+  "discard": {
+    "discardHunk": "Zahodiť hunk",
+    "discardLine": "Zahodiť tento riadok"
+  },
+  "blame": {
+    "loading": "Načítavanie blame…",
+    "empty": "Pre tento súbor nie sú k dispozícii žiadne informácie z blame.",
+    "wordWrap": "Zalamovanie riadkov",
+    "wordWrapAria": "Zalamovanie riadkov v zobrazení blame"
+  },
+  "history": {
+    "title": "História súboru",
+    "loading": "Načítavanie histórie…",
+    "empty": "Pre tento súbor neboli nájdené žiadne commity."
+  },
+  "image": {
+    "loading": "Načítavanie náhľadu obrázka…",
+    "failed": "Náhľad obrázka sa nepodarilo načítať.",
+    "tooLarge": "Obrázok je príliš veľký na náhľad v aplikácii.",
+    "unavailable": "Náhľad obrázka nie je pre túto zmenu k dispozícii.",
+    "added": "Pridané",
+    "before": "Pred",
+    "after": "Po",
+    "deleted": "Vymazané",
+    "beforeAlt": "Pred: {path}",
+    "afterAlt": "Po: {path}",
+    "noPrevious": "Žiadna predchádzajúca verzia (súbor bol pridaný).",
+    "noCurrent": "Žiadna aktuálna verzia (súbor bol vymazaný).",
+    "zoomIn": "Priblížiť",
+    "zoomOut": "Oddialiť",
+    "resetZoom": "Obnoviť priblíženie",
+    "collapse": "Zbaliť",
+    "backToSideBySide": "Späť na zobrazenie vedľa seba",
+    "expand": "Kliknutím rozbalíte",
+    "hint": "Kolieskom priblížite · potiahnutím posuniete · dvojklikom prepnete · Esc zbalí"
+  },
+  "toast": {
+    "commitFilesFailed": "Súbory commitu sa nepodarilo načítať: {detail}",
+    "compareFailed": "Commity sa nepodarilo porovnať: {detail}",
+    "diffFailed": "Diff sa nepodarilo načítať: {detail}",
+    "blameFailed": "Blame sa nepodarilo načítať: {detail}",
+    "historyFailed": "Históriu súboru sa nepodarilo načítať: {detail}",
+    "conflictFailed": "Konflikt sa nepodarilo načítať: {detail}"
+  }
+}

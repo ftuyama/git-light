@@ -1,0 +1,180 @@
+{
+  "columns": {
+    "refs": "Грана / ознака",
+    "graph": "Граф",
+    "sha": "SHA",
+    "when": "Када"
+  },
+  "showColumns": "Прикажи колоне",
+  "columnMenu": {
+    "sha": "SHA",
+    "when": "Када",
+    "timeIndicators": "Временски показатељи",
+    "mergeIndicators": "Показатељи спајања"
+  },
+  "empty": {
+    "title": "Још нема комита",
+    "body": "Направите први комит да би се историја појавила овде."
+  },
+  "loadingMore": "Учитавање још комита…",
+  "commitRow": {
+    "hiddenRefs": "+{count} више",
+    "mergeCommit": "Комит спајања"
+  },
+  "branchInput": {
+    "placeholder": "Унесите назив гране"
+  },
+  "commitMenu": {
+    "checkout": "Пребаци се на комит",
+    "createBranch": "Направи грану овде",
+    "mergeBranchIntoCurrent": "Споји {branch} у {current}",
+    "rebaseCurrentOntoBranch": "Ребазирај {current} на {branch}",
+    "deleteBranch": "Обриши {branch}",
+    "cherryPick": "Чери-пик",
+    "revert": "Поништи комит",
+    "mergeIntoCurrent": "Споји у тренутну",
+    "merge": "Споји",
+    "squashMerge": "Сажми и споји",
+    "rebaseFromHere": "Ребазирај одавде",
+    "interactiveRebase": "Интерактивни ребејз одавде",
+    "resetToHere": "Ресетуј тренутну грану овде",
+    "resetSoft": "Меко",
+    "resetMixed": "Мешано",
+    "resetHard": "Тврдо",
+    "copySha": "Копирај SHA",
+    "openOnGithub": "Отвори на GitHub-у",
+    "hideAuthor": "Сакриј комите аутора {name}",
+    "cherryPickCount": "Чери-пик {count} комита…",
+    "squashCount": "Сажми {count} комита…",
+    "rebaseSelection": "Ребазирај изабране комите…",
+    "clearSelection": "Очисти избор",
+    "compareSelection": "Упореди изабране комите",
+    "copyTagName": "Копирај назив ознаке"
+  },
+  "branchMenu": {
+    "checkout": "Пребаци се",
+    "checkoutLocal": "Пребаци се на локалну грану",
+    "createBranch": "Направи грану овде",
+    "createWorktree": "Направи радно стабло од гране",
+    "mergeIntoCurrent": "Споји у тренутну",
+    "rebaseCurrentOntoThis": "Ребазирај тренутну на ову",
+    "interactiveRebaseOntoThis": "Интерактивни ребејз на ову…",
+    "interactiveRebaseCurrentOntoBranch": "Интерактивни ребејз {current} на {branch}…",
+    "cherryPickTip": "Чери-пик последњег комита",
+    "copyBranchName": "Копирај назив гране",
+    "copyTipSha": "Копирај SHA последњег комита",
+    "copyCommitLink": "Копирај везу до комита на GitHub-у",
+    "copyBranchLink": "Копирај везу до гране на GitHub-у",
+    "copy": "Копирај",
+    "compareWithCurrent": "Упореди са тренутном",
+    "setUpstream": "Подеси узводну грану…",
+    "rename": "Преименуј…",
+    "pin": "Закачи у омиљене",
+    "unpin": "Откачи из омиљених",
+    "createTag": "Направи ознаку овде…",
+    "deleteRemote": "Обриши удаљену грану",
+    "delete": "Обриши грану",
+    "rebaseSelectionOnto": "Ребазирај {count} комита на ову грану",
+    "solo": "Соло",
+    "stopSolo": "Изађи из соло режима"
+  },
+  "stashMenu": {
+    "apply": "Примени стеш",
+    "pop": "Извади стеш",
+    "delete": "Обриши стеш",
+    "editMessage": "Уреди поруку стеша"
+  },
+  "stashRow": {
+    "wipOn": "WIP на грани {branch}",
+    "wip": "WIP",
+    "unknownBase": "непозната основа",
+    "hint": "основа {sha} · ван приказа",
+    "hintWithSubject": "основа {sha} · {subject} · ван приказа",
+    "title": "Стеш је направљен изнад {base}. Овај комит није у учитаном распону (учитајте још комита) или је промењен допуном/ребејзом — у том случају примените стеш ручно на наследнику.",
+    "titleWithSubject": "Стеш је направљен изнад {base}, „{subject}”. Овај комит није у учитаном распону (учитајте још комита) или је промењен допуном/ребејзом — у том случају примените стеш ручно на наследнику.",
+    "boxTitleNoBase": "Стеш (непозната основа)",
+    "boxTitle": "Стеш изнад {sha}",
+    "boxTitleOutsideView": "Стеш изнад {sha} — ван учитаног приказа",
+    "boxTitleOutsideViewWithSubject": "Стеш изнад {sha} „{subject}” — ван учитаног приказа"
+  },
+  "pendingRow": {
+    "messagePlaceholder": "Порука комита",
+    "worktreeOn": "на грани {branch}",
+    "status": {
+      "modified": "Измењено",
+      "added": "Додато",
+      "deleted": "Обрисано",
+      "renamed": "Преименовано",
+      "copied": "Копирано",
+      "conflicted": "У конфликту",
+      "ignored": "Занемарено"
+    }
+  },
+  "toast": {
+    "copiedSha": "SHA је копиран у међуспремник",
+    "openingOnGithub": "Отварање комита на GitHub-у",
+    "noGithubRemote": "Није подешен GitHub удаљени репозиторијум за овај репозиторијум",
+    "clipboardUnavailable": "Међуспремник није доступан",
+    "copyFailed": "Није могуће копирати у међуспремник",
+    "copied": "Копирано: {target}",
+    "selectionNotLoaded": "Неки изабрани комити нису учитани.",
+    "linearRangeRequired": "Изаберите непрекнути, линеарни распон на тренутној грани.",
+    "rebaseFromHead": "Изабрани распон мора да укључи врх тренутне гране.",
+    "rootCommitRange": "Распон који почиње од коренског комита не може се ребазирати."
+  },
+  "copyTarget": {
+    "branchName": "назив гране",
+    "commitSha": "SHA комита",
+    "link": "веза",
+    "tagName": "назив ознаке"
+  },
+  "timeMarkers": {
+    "hour1": "пре 1 сат",
+    "hours2": "пре 2 сата",
+    "hours6": "пре 6 сати",
+    "day1": "пре један дан",
+    "days2": "пре 2 дана",
+    "week1": "пре једну недељу",
+    "weeks2": "пре 2 недеље",
+    "month1": "пре један месец",
+    "months2": "пре 2 месеца",
+    "months3": "пре 3 месеца",
+    "months6": "пре 6 месеци",
+    "year1": "пре једну годину",
+    "years2": "пре 2 године",
+    "years5": "пре 5 година"
+  },
+  "conflictBanner": {
+    "merge": "{count} конфликт у датотеци при покушају спајања у {target} | {count} конфликта у датотекама при покушају спајања у {target} | {count} конфликата у датотекама при покушају спајања у {target}",
+    "rebase": "{count} конфликт у датотеци при ребејзу | {count} конфликта у датотекама при ребејзу | {count} конфликата у датотекама при ребејзу",
+    "cherryPick": "{count} конфликт у датотеци при покушају чери-пика на {target} | {count} конфликта у датотекама при покушају чери-пика на {target} | {count} конфликата у датотекама при покушају чери-пика на {target}",
+    "revert": "{count} конфликт у датотеци при покушају поништавања измена на {target} | {count} конфликта у датотекама при покушају поништавања измена на {target} | {count} конфликата у датотекама при покушају поништавања измена на {target}",
+    "pending": "{count} нерешен конфликт у {target} | {count} нерешена конфликта у {target} | {count} нерешених конфликата у {target}"
+  },
+  "viewMenu": {
+    "title": "Опције приказа",
+    "heading": "Приказ комита",
+    "onlyMyWork": "Само мој рад",
+    "hiddenAuthors": "Сакриј комите аутора",
+    "noAuthors": "Нема аутора у приказу",
+    "clearHiddenAuthors": "Прикажи све ауторе",
+    "resetFilters": "Ресетуј филтере приказа",
+    "showHiddenBranches": "Прикажи сакривене гране ({count})",
+    "stopSoloing": "Изађи из соло режима ({count})",
+    "showHiddenRefs": "Прикажи {count} сакривених ознака/удаљених"
+  },
+  "emptyFiltered": {
+    "title": "Ниједан комит не одговара филтерима приказа",
+    "body": "Ваши филтери скривају сваки учитани комит. Ресетујте их да бисте поново видели историју.",
+    "reset": "Ресетуј филтере приказа"
+  },
+  "detachedHead": {
+    "title": "Одвојени HEAD",
+    "message": "Комити направљени овде не припадају ниједној грани.",
+    "createBranch": "Направи грану овде"
+  },
+  "prompts": {
+    "rebaseSelectionMessage": "На коју грану да ребазирам изабране комите?"
+  },
+  "rebaseFromHere": "Ребазирај тренутну грану на овај комит"
+}

@@ -41,7 +41,7 @@
       "Fetch, pull, push, and sync",
       "Embedded terminal at the repo root (⌘J)",
       "Basic and Advanced UI modes",
-      "28 languages, including right-to-left Arabic, Persian and Hebrew UI"
+      "38 languages, including right-to-left Arabic, Persian and Hebrew UI"
     ],
     "faq": [
       {
@@ -74,7 +74,7 @@
       },
       {
         "q": "Which languages are supported?",
-        "a": "28 languages, including right-to-left Arabic, Persian and Hebrew. The UI follows your OS language and can be switched in Settings. This website is available in the same languages."
+        "a": "38 languages, including right-to-left Arabic, Persian and Hebrew. The UI follows your OS language and can be switched in Settings. This website is available in the same languages."
       }
     ]
   },
@@ -215,7 +215,7 @@
         "sourcetree": "❌"
       },
       {
-        "label": "28 languages, including RTL",
+        "label": "38 languages, including RTL",
         "gitkraken": "partial",
         "githubDesktop": "partial",
         "sourcetree": "partial"

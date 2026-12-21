@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Interaktívny rebase",
+    "ariaLabel": "Interaktívny rebase",
+    "onto": "Rebase na",
+    "basePlaceholder": "HEAD~5, main alebo SHA commitu",
+    "load": "Načítať",
+    "commitsAfter": "{count} commit po {sha} | {count} commity po {sha} | {count} commitov po {sha} | {count} commitov po {sha}",
+    "warning": "Tým prepíšete históriu commitov. Potiahnutím zmeňte poradie commitov, pre každý riadok zvoľte akciu a potom rebase spustite.",
+    "loading": "Načítavanie commitov…",
+    "empty": "Zadajte základný ref a načítajte commity na zostavenie plánu rebase.",
+    "start": "Spustiť rebase",
+    "cherryPickTitle": "Cherry-pick commitov",
+    "cherryPickCount": "Vybraných {count} commitov",
+    "cherryPickWarning": "Tým prepíšete aktuálnu vetvu použitím vybraných commitov v poradí. Môžu vzniknúť konflikty.",
+    "startCherryPick": "Cherry-pick"
+  },
+  "actions": {
+    "pick": "Pick",
+    "reword": "Reword",
+    "edit": "Edit",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Drop"
+  },
+  "row": {
+    "dragToReorder": "Potiahnutím zmeníte poradie",
+    "messagePlaceholder": "Nová správa commitu"
+  },
+  "toast": {
+    "baseRequired": "Zadajte základný ref (napr. HEAD~5 alebo vetvu)",
+    "rootCommit": "Rozsah začínajúci na koreňovom commite nemožno squashovať."
+  }
+}

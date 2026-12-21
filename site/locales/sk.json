@@ -1,0 +1,296 @@
+{
+  "brand": {
+    "logoAlt": "Ikona aplikácie Git Light"
+  },
+  "nav": {
+    "screenshots": "Snímky obrazovky",
+    "compare": "Porovnanie",
+    "download": "Stiahnuť",
+    "faq": "Časté otázky",
+    "github": "GitHub",
+    "language": "Jazyk"
+  },
+  "hint": {
+    "message": "Táto stránka je k dispozícii aj v jazyku {language}.",
+    "view": "Zobraziť v jazyku {language}",
+    "close": "Zavrieť návrh jazyka"
+  },
+  "seo": {
+    "title": "Git Light — bezplatný open-source desktopový Git klient s grafom commitov",
+    "description": "Git Light je bezplatný open-source desktopový Git klient pre macOS, Windows a Linux s grafom commitov, postranným panelom vetiev, pracovným stromom, interaktívnym rebase a skutočnými lokálnymi operáciami Gitu. Odľahčená alternatíva ku GitKraken a Sourcetree.",
+    "keywords": "Git klient, desktopové Git GUI, graf commitov, prehliadač histórie Gitu, aplikácia Git v Tauri, open source Git klient, Git klient pre macOS, alternatíva ku GitKraken, alternatíva k Sourcetree, interaktívny rebase, správa vetiev",
+    "ogTitle": "Git Light — bezplatný open-source desktopový Git klient",
+    "ogDescription": "Jednoduchší spôsob, ako vidieť históriu svojho Gitu. Graf commitov, postranný panel vetiev, pracovný strom a skutočné lokálne operácie Gitu — postavené na Tauri 2, Vue 3, TypeScripte a Ruste.",
+    "twitterDescription": "Graf commitov, postranný panel vetiev, pracovný strom a skutočné lokálne operácie Gitu. Open source a zadarmo.",
+    "imageAlt": "Git Light zobrazujúci repozitár AwesomeShop s kartami repozitárov, grafom commitov, postranným panelom vetiev a pracovným stromom",
+    "pageDescription": "Bezplatný desktopový Git klient pre macOS, Windows a Linux s grafom commitov, postranným panelom vetiev, pracovným stromom a skutočnými lokálnymi operáciami Gitu.",
+    "softwareDescription": "Desktopový Git klient s grafom commitov, postranným panelom vetiev, pracovným stromom, interaktívnym rebase a skutočnými lokálnymi operáciami Gitu cez natívne Git CLI.",
+    "featureList": [
+      "Graf commitov s virtualizovanými SVG líniami",
+      "Klonovanie z URL, inicializácia nových repozitárov a hľadanie v priečinkoch",
+      "Karty viacerých repozitárov s aliasmi, znovuotvorením zavretých kariet a ovládaním klávesnicou",
+      "Profily s nezávislým nastavením a kartami repozitárov",
+      "Postranný panel vetiev so zoskupenými priečinkami, hromadným mazaním a drag-and-drop pre merge/rebase",
+      "Pracovný strom s prípravou po jednotlivých hunkoch",
+      "Textové diffy a náhľady obrázkov s priblížením a lightboxom",
+      "Protokol výstupu Gitu so spustenými príkazmi",
+      "Prispôsobiteľné klávesové skratky",
+      "Automatický fetch v nastaviteľnom intervale",
+      "Prekrytie blame s históriou súboru",
+      "Interaktívny rebase",
+      "Fetch, pull, push a synchronizácia",
+      "Vstavaný terminál v koreni repozitára (⌘J)",
+      "Základný a pokročilý režim rozhrania",
+      "Rozhranie v 38 jazykoch vrátane jazykov písaných sprava doľava: arabčiny, perzštiny a hebrejčiny"
+    ],
+    "faq": [
+      {
+        "q": "Je Git Light naozaj zadarmo?",
+        "a": "Áno. Licencia MIT, žiadna platená úroveň, žiadna skúšobná verzia, žiadne reklamy, žiadne obmedzenia funkcií. Všetky funkcie uvedené na tejto stránke sú dostupné v bezplatnom zostavení."
+      },
+      {
+        "q": "Potrebujem účet GitHub, GitLab alebo Bitbucket?",
+        "a": "Nie. Neexistuje žiadne prihlasovanie, žiadny licenčný kľúč ani telemetria. Git Light funguje s akýmkoľvek repozitárom na disku a s akýmkoľvek vzdialeným repozitárom, ktorý má váš Git už nakonfigurovaný, cez HTTPS alebo SSH."
+      },
+      {
+        "q": "Funguje offline?",
+        "a": "Áno. Prechádzanie histórie, graf commitov, príprava zmien, diffy, commity, vetvy, zlúčenia, rebase a stashe sú všetko lokálne operácie. Sieť potrebujú iba fetch, pull, push a klonovanie."
+      },
+      {
+        "q": "Má vlastnú inštaláciu Gitu?",
+        "a": "Nie — spúšťa vašu systémovú binárku <code>git</code>, takže vaša existujúca konfigurácia, aliasy, správca prihlasovacích údajov, SSH kľúče, hooky aj správanie <code>.gitignore</code> platia bez zmeny."
+      },
+      {
+        "q": "Môžem používať svoje existujúce repozitáre?",
+        "a": "Áno. Otvorte akýkoľvek priečinok, ktorý obsahuje adresár <code>.git</code> (alebo naklonujte / inicializujte nový). Git Light nepridáva žiadny proprietárny index a do vášho repozitára nezapisuje žiadne ďalšie súbory."
+      },
+      {
+        "q": "Funguje na Apple Silicon a na Intel Macoch?",
+        "a": "Apple Silicon (arm64) je plne podporovaný. Intel Macy aktuálne zostavenia nepodporujú — release pipeline vytvára iba <code>aarch64</code> <code>.dmg</code>. K dispozícii sú aj zostavenia pre Windows x64 a Linux x86_64."
+      },
+      {
+        "q": "macOS hlási, že aplikácia je poškodená, alebo ju presunie do koša.",
+        "a": "To je reakcia Gatekeepera na ad-hoc podpis, nie poškodené stiahnutie — pozri <a href=\"#install\">poznámku k inštalácii na macOS</a>."
+      },
+      {
+        "q": "Ktoré jazyky sú podporované?",
+        "a": "38 jazykov vrátane jazykov písaných sprava doľava: arabčiny, perzštiny a hebrejčiny. Rozhranie sa riadi jazykom vášho operačného systému a možno ho prepnúť v nastaveniach. Táto webová stránka je k dispozícii v rovnakých 38 jazykoch."
+      }
+    ]
+  },
+  "hero": {
+    "badge": "v{{version}} · Open source · desktopová aplikácia Tauri",
+    "title": "Git Light — jednoduchší spôsob, ako <span>vidieť históriu svojho Gitu</span>",
+    "subtitle": "Bezplatný open-source desktopový Git klient pre macOS, Windows a Linux. Prechádzajte históriu commitov na rýchlom grafe, spravujte vetvy, pripravujte zmeny a spúšťajte skutočné príkazy Gitu nad lokálnymi repozitármi — bez nutnosti účtu.",
+    "download": "Stiahnuť",
+    "viewGithub": "Zobraziť na GitHube",
+    "getStarted": "Začať",
+    "screenshotTitle": "Git Light — AwesomeShop",
+    "screenshotAlt": "Git Light zobrazujúci repozitár AwesomeShop s kartami repozitárov, grafom commitov s pruhmi vetiev, stashov a zmenených pracovných stromov, postranným panelom vetiev, pracovným stromom a meniteľným rozložením o troch paneloch"
+  },
+  "screenshots": {
+    "eyebrow": "Snímky obrazovky",
+    "title": "Všetko na jednom mieste",
+    "subtitle": "Prehliadač diffov, priestor konfliktov, blame, hľadanie, paleta príkazov a vzhľad — rovnaké snímky ako v README."
+  },
+  "gallery": {
+    "diff": {
+      "title": "Prehliadač diffov",
+      "body": "Zjednotené alebo rozdelené diffy so zvýrazňovaním syntaxe, blame a prípravou/zahodením po jednotlivých hunkoch.",
+      "alt": "Prehliadač diffov so zvýrazňovaním syntaxe a prípravou po hunkoch"
+    },
+    "search": {
+      "title": "Hľadanie",
+      "body": "Hľadajte commity, súbory a vetvy z jedného prekrytia.",
+      "alt": "Prekrytie hľadania so zoznamom zodpovedajúcich súborov"
+    },
+    "palette": {
+      "title": "Paleta príkazov",
+      "body": "Spúšťajte fetch, pull, push, stash, merge, rebase a ďalšie pomocou ⌘K.",
+      "alt": "Paleta príkazov so zoznamom príkazov Gitu"
+    },
+    "settings": {
+      "title": "Vzhľad a témy",
+      "body": "Vstavané svetlé a tmavé palety plus vlastná paleta s vašimi farbami.",
+      "alt": "Predvoľby vzhľadu s mriežkou farebných paliet"
+    },
+    "lightbox": {
+      "open": "Rozbaliť snímku obrazovky",
+      "close": "Zavrieť snímku obrazovky",
+      "label": "Náhľad snímky obrazovky"
+    },
+    "conflict": {
+      "title": "Priestor konfliktov",
+      "body": "Aktuálne a prichádzajúce zmeny vedľa seba, upraviteľný výstup a riešenie riadok po riadku.",
+      "alt": "Priestor trojcestného konfliktu zlúčenia s aktuálnym a prichádzajúcim panelom a upraviteľným výstupom"
+    },
+    "blame": {
+      "title": "Zobrazenie blame",
+      "body": "Autorstvo riadok po riadku so správami commitov, dátumami a históriou súboru.",
+      "alt": "Zobrazenie blame s blokmi autorov, dátumami commitov a históriou súboru v postrannom paneli"
+    }
+  },
+  "compare": {
+    "eyebrow": "Prečo Git Light?",
+    "title": "Rovnaký pracovný postup bez zbytočnej záťaže",
+    "subtitle": "Základné funkcie Gitu na rovnakej úrovni — zadarmo, open source a odľahčené.",
+    "note": "* GitHub Desktop je open source, ale orientovaný na GitHub. ** Žiadne oficiálne zostavenie pre Linux.",
+    "rows": [
+      {
+        "label": "Zadarmo + open source (MIT)",
+        "gitkraken": "❌",
+        "githubDesktop": "✅*",
+        "sourcetree": "✅ zadarmo, ❌ uzavretý"
+      },
+      {
+        "label": "Žiadna telemetria",
+        "gitkraken": "❌",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Bez nutnosti účtu",
+        "gitkraken": "❌",
+        "githubDesktop": "✅",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Graf commitov + vetvy + príprava zmien",
+        "gitkraken": "✅",
+        "githubDesktop": "✅",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Merge / rebase / cherry-pick",
+        "gitkraken": "✅",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Príprava po hunkoch + editor konfliktov",
+        "gitkraken": "✅",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Interaktívny rebase",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Vrátiť / zopakovať + stash",
+        "gitkraken": "✅",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "čiastočne"
+      },
+      {
+        "label": "Obrázkové diffy + blame + história súboru",
+        "gitkraken": "✅",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "čiastočne"
+      },
+      {
+        "label": "Karty viacerých repozitárov",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "✅"
+      },
+      {
+        "label": "Paleta príkazov + vlastné skratky",
+        "gitkraken": "čiastočne",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Filtre zamerania: Iba moja práca, skryť autorov, Solo",
+        "gitkraken": "čiastočne",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "Profily s nezávislým nastavením a otvorenými repozitármi",
+        "gitkraken": "✅",
+        "githubDesktop": "❌",
+        "sourcetree": "❌"
+      },
+      {
+        "label": "38 jazykov vrátane RTL",
+        "gitkraken": "čiastočne",
+        "githubDesktop": "čiastočne",
+        "sourcetree": "čiastočne"
+      },
+      {
+        "label": "macOS / Windows / Linux",
+        "gitkraken": "✅",
+        "githubDesktop": "✅ / ✅ / ❌**",
+        "sourcetree": "✅ / ✅ / ❌"
+      },
+      {
+        "label": "Odľahčený, offline-first",
+        "gitkraken": "❌ ťažký",
+        "githubDesktop": "✅",
+        "sourcetree": "❌ ťažký"
+      }
+    ]
+  },
+  "stack": {
+    "eyebrow": "Pod kapotou",
+    "title": "Postavené na moderných nástrojoch",
+    "subtitle": "Desktopové rozhranie Tauri 2, renderer Vue 3 a typovaná vrstva príkazov Gitu."
+  },
+  "install": {
+    "eyebrow": "Získajte aplikáciu",
+    "title": "Stiahnite si Git Light",
+    "subtitle": "Bezplatná desktopová aplikácia pre macOS, Windows a Linux — open source, bez nutnosti účtu.",
+    "copy": "Kopírovať",
+    "copied": "Skopírované!",
+    "copyAria": "Kopírovať inštalačný príkaz",
+    "note": "Jednoduchá inštalácia jediným príkazom — bez výziev Gatekeepera.",
+    "guideTitle": "Sprievodca inštaláciou",
+    "mac": {
+      "label": "Stiahnuť pre macOS",
+      "sub": ".dmg · Apple Silicon",
+      "step1": "<strong>Odporúčané:</strong> spustite vyššie uvedený jednozriadkový príkaz v Termináli — nainštaluje aplikáciu do priečinka Applications bez výziev Gatekeepera. Opätovným spustením ju aktualizujete.",
+      "step2": "Alebo stiahnite vyššie uvedený <strong>.dmg</strong> (Apple Silicon), otvorte ho a presuňte <strong>Git Light</strong> do priečinka <strong>Applications</strong>.",
+      "step3": "Spustite aplikáciu — a kedykoľvek ju udržujte aktuálnu pomocou <strong>Git Light → Skontrolovať aktualizácie…</strong>."
+    },
+    "windows": {
+      "label": "Stiahnuť pre Windows",
+      "sub": "inštalátor .exe",
+      "step1": "Stiahnite vyššie uvedený <strong>inštalátor .exe</strong>.",
+      "step2": "Spustite ho a postupujte podľa sprievodcu nastavením.",
+      "step3": "Spustite aplikáciu z ponuky Štart — a kedykoľvek ju udržujte aktuálnu pomocou <strong>Git Light → Skontrolovať aktualizácie…</strong>."
+    },
+    "linux": {
+      "label": "Stiahnuť pre Linux",
+      "sub": ".AppImage · .deb",
+      "step1": "Stiahnite vyššie uvedený <strong>.AppImage</strong> alebo <strong>.deb</strong>.",
+      "step2": "AppImage: nastavte spustiteľnosť pomocou <code>chmod +x *.AppImage</code> a spustite ho. Deb: nainštalujte pomocou <code>sudo apt install ./git-light_*.deb</code>.",
+      "step3": "Spustite aplikáciu — a kedykoľvek ju udržujte aktuálnu pomocou <strong>Git Light → Skontrolovať aktualizácie…</strong>."
+    },
+    "gatekeeper": {
+      "summary": "macOS hlási „presuňte do koša“ alebo odmieta aplikáciu otvoriť?",
+      "p1": "Prehliadače pripájajú k stiahnutým súborom karanténny príznak, ktorý macOS pri aplikáciách bez Apple Developer ID blokuje. So stiahnutím nie je nič v neporiadku:",
+      "p2": "<strong>Najjednoduchšie riešenie:</strong> použite namiesto toho jednozriadkový inštalačný príkaz — jeho sťahovanie karanténny príznak úplne obíde. Ak ste už inštalovali z <code>.dmg</code>, spustite raz v Termináli:"
+    },
+    "allReleases": {
+      "title": "Všetky vydania",
+      "body": "Predchádzajúce verzie, kontrolné súčty a inštalátory pre jednotlivé platformy (.dmg, .exe, .msi, .AppImage, .deb, .rpm) nájdete na <a href=\"https://github.com/ftuyama/git-light/releases\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>stránke GitHub Releases</strong></a>."
+    },
+    "source": {
+      "title": "Zostaviť zo zdrojového kódu",
+      "comment": "Klonovať a spustiť"
+    }
+  },
+  "faq": {
+    "eyebrow": "Časté otázky",
+    "title": "Často kladené otázky",
+    "subtitle": "Rýchle odpovede o Git Light."
+  },
+  "footer": {
+    "license": "Licencia MIT",
+    "builtBy": "Vytvoril",
+    "sponsor": "Podporte na Ko-fi"
+  }
+}

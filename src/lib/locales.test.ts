@@ -21,7 +21,7 @@ describe('isAppLocale', () => {
   })
 
   it('rejects unknown or non-string values', () => {
-    expect(isAppLocale('fi')).toBe(false)
+    expect(isAppLocale('is')).toBe(false)
     expect(isAppLocale('en-US')).toBe(false)
     expect(isAppLocale(null)).toBe(false)
     expect(isAppLocale(undefined)).toBe(false)
@@ -111,6 +111,16 @@ describe('normalizeLocale', () => {
       el: ['el-GR'],
       ro: ['ro-RO'],
       hu: ['hu-HU'],
+      da: ['da-DK'],
+      fi: ['fi-FI'],
+      nb: ['nb-NO', 'no', 'no-NO'],
+      bg: ['bg-BG'],
+      ca: ['ca-ES', 'ca-AD'],
+      hr: ['hr-HR'],
+      sr: ['sr-RS', 'sr-Cyrl', 'sr-Latn'],
+      sk: ['sk-SK'],
+      bn: ['bn-BD', 'bn-IN'],
+      ms: ['ms-MY', 'ms-SG'],
     }
     for (const [language, regions] of Object.entries(variants)) {
       expect(normalizeLocale(language)).toBe(language)
@@ -119,7 +129,7 @@ describe('normalizeLocale', () => {
   })
 
   it('returns null for unsupported or empty input', () => {
-    expect(normalizeLocale('fi-FI')).toBeNull()
+    expect(normalizeLocale('nn-NO')).toBeNull()
     expect(normalizeLocale('sw-KE')).toBeNull()
     expect(normalizeLocale('')).toBeNull()
     expect(normalizeLocale(null)).toBeNull()

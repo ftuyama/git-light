@@ -1,0 +1,34 @@
+{
+  "dialog": {
+    "title": "Интерактивен rebase",
+    "ariaLabel": "Интерактивен rebase",
+    "onto": "Rebase върху",
+    "basePlaceholder": "HEAD~5, main или SHA на комит",
+    "load": "Зареди",
+    "commitsAfter": "{count} комит след {sha} | {count} комита след {sha}",
+    "warning": "Това презаписва историята на комитите. Пренаредете комитите с влачене, изберете действие за всеки ред и започнете rebase.",
+    "loading": "Зареждане на комити…",
+    "empty": "Въведете базова референция и заредете комитите, за да съставите план за rebase.",
+    "start": "Започни rebase",
+    "cherryPickTitle": "Cherry-pick на комити",
+    "cherryPickCount": "Избрани {count} комита",
+    "cherryPickWarning": "Това презаписва текущия клон, като прилага избраните комити поред. Може да възникнат конфликти.",
+    "startCherryPick": "Cherry Pick"
+  },
+  "actions": {
+    "pick": "Избери",
+    "reword": "Преформулирай",
+    "edit": "Редактирай",
+    "squash": "Squash",
+    "fixup": "Fixup",
+    "drop": "Изхвърли"
+  },
+  "row": {
+    "dragToReorder": "Плъзнете, за да пренаредите",
+    "messagePlaceholder": "Ново съобщение на комита"
+  },
+  "toast": {
+    "baseRequired": "Въведете базова референция (напр. HEAD~5 или клон)",
+    "rootCommit": "Не може да се направи squash на диапазон, започващ от кореновия комит."
+  }
+}
