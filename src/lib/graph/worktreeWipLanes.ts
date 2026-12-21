@@ -12,6 +12,13 @@ export interface WorktreeWipLaneOptions {
   reservedLanes?: number[]
 }
 
+export interface PendingWipLaneOptions {
+  layout: GraphLayout
+  headIndex: number
+  /** Lanes claimed by stash boxes or linked-worktree WIP nodes. */
+  reservedLanes?: number[]
+}
+
 /**
  * Picks the lane for each linked worktree's WIP node.
  *
@@ -23,6 +30,32 @@ export interface WorktreeWipLaneOptions {
  * branch. Every WIP keeps its own lane, which also keeps them from overlapping
  * when two worktrees sit on the same commit.
  */
+export function resolvePendingWipLane(options: PendingWipLaneOptions): number {
+  const { layout, headIndex, reservedLanes = [] } = options
+  const headLane = layout.nodes[headIndex]?.lane ?? 0
+  if (headIndex <= 0) return headLane
+
+  // Rows above HEAD sit between the pending row and the commit it hangs from.
+  // If any of them (or an extra WIP/stash lane) uses HEAD's lane, the dashed
+  // edge would run through those rows and make them look part of HEAD.
+  const blocked = new Set<number>(reservedLanes)
+  let maxLane = headLane
+  for (const lane of reservedLanes) maxLane = Math.max(maxLane, lane)
+  for (let index = 0; index < headIndex; index++) {
+    const node = layout.nodes[index]
+    if (node) {
+      blocked.add(node.lane)
+      maxLane = Math.max(maxLane, node.lane)
+    }
+    for (const edge of layout.bands[index] ?? []) {
+      blocked.add(edge.fromLane)
+      blocked.add(edge.toLane)
+      maxLane = Math.max(maxLane, edge.fromLane, edge.toLane)
+    }
+  }
+  return blocked.has(headLane) ? maxLane + 1 : headLane
+}
+
 export function resolveWorktreeWipLanes(
   options: WorktreeWipLaneOptions,
 ): Map<string, number> {

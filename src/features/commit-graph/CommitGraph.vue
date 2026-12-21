@@ -155,6 +155,7 @@ const {
   stashColor,
   stashBoxX,
   worktreeWipLane,
+  pendingWipLane,
 } = useCommitGraphOverlay({
     virtualItems,
     rows,
@@ -660,7 +661,7 @@ function openWorktreeWip(virtualIndex: number): void {
           >
             <PendingChangesRow
               :graph-width="graphColumnWidth"
-              :node-x="laneX(viewLayout.nodes[headIndex]?.lane ?? 0)"
+              :node-x="laneX(pendingWipLane)"
               :node-size="nodeSize"
               :row-height="rowHeight"
               :fill-column="fillColumn"

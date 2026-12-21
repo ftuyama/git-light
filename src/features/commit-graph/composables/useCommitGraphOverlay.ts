@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { graphEdgePath } from '@/lib/graph/graphEdgePath'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
-import { resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
+import { resolvePendingWipLane, resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { nodeCenterX } from '@/lib/graph/graphViewport'
@@ -122,9 +122,28 @@ export function useCommitGraphOverlay(options: {
     [...worktreeWipLanes.value.values()].reduce((count, lane) => Math.max(count, lane + 1), 0),
   )
 
+  /**
+   * The pending row stays at the top of the list, so its dashed edge reaches
+   * HEAD across any newer rows. If another branch continues HEAD's lane above
+   * it, the edge would pass through those commits; give the WIP its own lane
+   * to the right so it curves into HEAD instead.
+   */
+  const pendingWipLane = computed(() =>
+    resolvePendingWipLane({
+      layout: displayLayout.value,
+      headIndex: headIndex.value,
+      reservedLanes: [...stashLanes.value, ...worktreeWipLanes.value.values()],
+    }),
+  )
+
   const graphContentWidth = computed(() => {
     // `maxLanes` already counts the inserted stash lanes.
-    const lanes = Math.max(1, displayLayout.value.maxLanes, worktreeLaneCount.value)
+    const lanes = Math.max(
+      1,
+      displayLayout.value.maxLanes,
+      worktreeLaneCount.value,
+      pendingWipLane.value + 1,
+    )
     return LANE_LEFT_PAD + LANE_RIGHT_PAD + lanes * laneWidth.value
   })
 
@@ -264,20 +283,42 @@ export function useCommitGraphOverlay(options: {
       if (items[items.length - 1].index >= headVirtual && headVirtual >= 0) {
         const headNode = displayLayout.value.nodes[headIndex.value]
         if (headNode) {
-          const x = nodeX(headNode.lane)
+          const x = nodeX(pendingWipLane.value)
+          const headX = nodeX(headNode.lane)
           const y1 = rowCenterY(pendingVirtual, rowHeight)
           const y2 = rowCenterY(headVirtual, rowHeight)
-          const headInset = Math.min(
-            nodeEndInset(headIndex.value, headNode.lane),
-            Math.abs(y2 - y1) / 2,
-          )
-          edges.push({
-            key: 'pending-head',
-            d: graphEdgePath(x, y1, x, y2 - headInset),
-            color: headNode.color,
-            dashed: true,
-            pinned: true,
-          })
+          if (pendingWipLane.value === headNode.lane) {
+            const headInset = Math.min(
+              nodeEndInset(headIndex.value, headNode.lane),
+              Math.abs(y2 - y1) / 2,
+            )
+            edges.push({
+              key: 'pending-head',
+              d: graphEdgePath(x, y1, x, y2 - headInset),
+              color: headNode.color,
+              dashed: true,
+              pinned: true,
+            })
+          } else {
+            // Own lane: run down beside the rows above HEAD, then curve into
+            // the commit's ring.
+            const inset = Math.min(
+              nodeEndInset(headIndex.value, headNode.lane),
+              Math.abs(x - headX),
+            )
+            const endX = headX + Math.sign(x - headX) * inset
+            const cornerRadius = Math.min(
+              Math.abs(x - endX),
+              laneWidth.value * 0.5,
+            )
+            edges.push({
+              key: 'pending-head',
+              d: graphEdgePath(x, y1, endX, y2, cornerRadius, 'converge'),
+              color: headNode.color,
+              dashed: true,
+              pinned: true,
+            })
+          }
 
           // Dashed merge edge from the WIP node to the tip of the branch that
           // could not be merged, matching the pending commit's dotted node.
@@ -397,7 +438,7 @@ export function useCommitGraphOverlay(options: {
       if (visible && headNode) {
         nodes.push({
           key: 'pending',
-          cx: nodeX(headNode.lane),
+          cx: nodeX(pendingWipLane.value),
           cy: rowCenterY(pendingVirtual, rowHeight),
           color: headNode.color,
           selected: pendingRowSelected.value,
@@ -469,5 +510,6 @@ export function useCommitGraphOverlay(options: {
     stashColor,
     stashBoxX,
     worktreeWipLane,
+    pendingWipLane,
   }
 }

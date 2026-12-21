@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { computeGraphLayout, extendGraphLayout, type GraphLayout } from './computeGraphLayout'
-import { resolveWorktreeWipLanes } from './worktreeWipLanes'
+import {
+  resolvePendingWipLane,
+  resolveWorktreeWipLanes,
+} from './worktreeWipLanes'
 import { laneColor } from '@/lib/utils'
 import { makeCommit } from './testFixtures'
 
@@ -205,6 +208,67 @@ describe('computeGraphLayout', () => {
     expect(extended.nodes.map((n) => n.lane)).toEqual(full.nodes.map((n) => n.lane))
     expect(extended.maxLanes).toBe(full.maxLanes)
     expect(extended.bands.length).toBe(full.bands.length)
+  })
+})
+
+describe('resolvePendingWipLane', () => {
+  it('keeps HEAD lane when HEAD is the first commit', () => {
+    expect(
+      resolvePendingWipLane({
+        layout: layout({
+          nodes: [{ sha: 'head', row: 0, lane: 0, color: '' }],
+          bands: [[]],
+        }),
+        headIndex: 0,
+      }),
+    ).toBe(0)
+  })
+
+  it('moves the pending node aside when a commit above HEAD shares its lane', () => {
+    // Another branch continues HEAD's line above it; the dashed WIP edge
+    // must not run through that commit.
+    const pendingLane = resolvePendingWipLane({
+      layout: layout({
+        nodes: [
+          { sha: 'fix-tip', row: 0, lane: 0, color: '' },
+          { sha: 'head', row: 1, lane: 0, color: '' },
+        ],
+        bands: [[{ fromLane: 0, toLane: 0, kind: 'straight', color: '' }], []],
+      }),
+      headIndex: 1,
+    })
+    expect(pendingLane).toBe(1)
+  })
+
+  it('keeps HEAD lane when the rows above it use other lanes', () => {
+    expect(
+      resolvePendingWipLane({
+        layout: layout({
+          nodes: [
+            { sha: 'other', row: 0, lane: 1, color: '' },
+            { sha: 'head', row: 1, lane: 0, color: '' },
+          ],
+          bands: [[{ fromLane: 1, toLane: 1, kind: 'straight', color: '' }], []],
+        }),
+        headIndex: 1,
+      }),
+    ).toBe(0)
+  })
+
+  it('skips lanes reserved by stash boxes or worktree WIP nodes', () => {
+    expect(
+      resolvePendingWipLane({
+        layout: layout({
+          nodes: [
+            { sha: 'fix-tip', row: 0, lane: 0, color: '' },
+            { sha: 'head', row: 1, lane: 0, color: '' },
+          ],
+          bands: [[{ fromLane: 0, toLane: 0, kind: 'straight', color: '' }], []],
+        }),
+        headIndex: 1,
+        reservedLanes: [1],
+      }),
+    ).toBe(2)
   })
 })
 
