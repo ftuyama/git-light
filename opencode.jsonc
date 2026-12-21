@@ -2,7 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   // Stack: Tauri 2 + Vue 3 + TypeScript + Rust. package.json is the version source of truth.
   "formatter": true,
-  "plugins": ["@upstash/context7-opencode"],
   "watcher": {
     "ignore": ["target/**", "src-tauri/target/**", "src-tauri/gen/**", "dist/**", "out/**", "node_modules/**", "coverage/**", "worktrees/**"]
   },
