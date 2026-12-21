@@ -82,7 +82,11 @@ const branchInputRef = useTemplateRef('branchInputRef')
 
 useBranchInputFocus(isCreatingBranch, branchInputRef)
 
-const headNode = computed(() => repo.graphView.layout.nodes[repo.graphView.headIndex] ?? null)
+// Use the rendered layout (with stash lanes inserted) so the chip and
+// connector keep the same color as the node/edges drawn by the overlay.
+const headNode = computed(
+  () => repo.graphDisplayLayout.layout.nodes[repo.graphView.headIndex] ?? null,
+)
 const chipColor = computed(() => headNode.value?.color ?? 'var(--color-fg-muted)')
 
 const REFS_RIGHT_PADDING = 8

@@ -6,6 +6,7 @@ import { branchColor } from '@/lib/utils'
 import { translate } from '@/locales'
 import { isHeadBranch } from '@/lib/git/headRef'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { worktreeTipSha } from '@/lib/git/worktree'
 import { useUiStore } from '@/stores/ui'
 import { buildGraphView, type GraphView } from './graphView'
 import type { Branch, Commit, Stash } from '@/types/git'
@@ -101,10 +102,8 @@ export const repositoryGetters = {
     for (const worktree of state.worktrees) {
       if (worktree.changes <= 0) continue
       if (sameRepoPath(worktree.path, state.repository?.path)) continue
-      const branch = state.branches.find(
-        (candidate) => candidate.kind === 'local' && candidate.name === worktree.branch,
-      )
-      const tipIndex = branch ? indexBySha.get(branch.tipSha) : undefined
+      const tipSha = worktreeTipSha(worktree, state.branches)
+      const tipIndex = tipSha ? indexBySha.get(tipSha) : undefined
       if (tipIndex != null) wipCommits.add(tipIndex)
     }
 

@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { rowIsFullyVisible } from '@/lib/graph/revealScroll'
 import { sameRepoPath } from '@/lib/git/repoPath'
+import { worktreeTipSha } from '@/lib/git/worktree'
 import {
   buildGraphRows,
   commitVirtualIndexByCommit,
@@ -34,11 +35,9 @@ export function useCommitGraphVirtualList(options: {
     repo.worktrees.flatMap((worktree) => {
       if (worktree.changes <= 0) return []
       if (sameRepoPath(worktree.path, repo.repository?.path)) return []
-      const branch = repo.branches.find(
-        (candidate) => candidate.kind === 'local' && candidate.name === worktree.branch,
-      )
-      if (!branch) return []
-      const commitIndex = commitIndexBySha.value.get(branch.tipSha)
+      const tipSha = worktreeTipSha(worktree, repo.branches)
+      if (!tipSha) return []
+      const commitIndex = commitIndexBySha.value.get(tipSha)
       return commitIndex == null ? [] : [{ worktreeId: worktree.id, commitIndex }]
     }),
   )

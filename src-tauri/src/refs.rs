@@ -332,6 +332,7 @@ pub fn parse_worktrees(stdout: &str, main_path: &str) -> Vec<WireWorktree> {
             continue;
         }
         let mut path = String::new();
+        let mut head_sha = String::new();
         let mut branch = String::new();
         let mut detached = false;
         let mut locked = false;
@@ -341,6 +342,8 @@ pub fn parse_worktrees(stdout: &str, main_path: &str) -> Vec<WireWorktree> {
             let trimmed = line.trim();
             if let Some(rest) = line.strip_prefix("worktree ") {
                 path = unquote_path(rest);
+            } else if let Some(rest) = line.strip_prefix("HEAD ") {
+                head_sha = rest.trim().to_string();
             } else if let Some(rest) = line.strip_prefix("branch ") {
                 branch = rest.replace("refs/heads/", "");
             } else if trimmed == "detached" {
@@ -358,6 +361,7 @@ pub fn parse_worktrees(stdout: &str, main_path: &str) -> Vec<WireWorktree> {
             id: format!("wt:{id}"),
             is_main: normalize_path(&path) == normalize_path(main_path),
             path,
+            head_sha,
             branch: if detached {
                 "detached HEAD".to_string()
             } else if branch.is_empty() {
@@ -1171,14 +1175,27 @@ mod tests {
 
     #[test]
     fn parses_worktree_porcelain() {
-        let stdout = "worktree /repo\nbranch refs/heads/main\n\nworktree /other\nbranch refs/heads/feat\nlocked reason\n";
+        let stdout = "worktree /repo\nHEAD 1111111111111111111111111111111111111111\nbranch refs/heads/main\n\nworktree /other\nHEAD 2222222222222222222222222222222222222222\nbranch refs/heads/feat\nlocked reason\n\nworktree /detached\nHEAD 3333333333333333333333333333333333333333\ndetached\n";
         let worktrees = parse_worktrees(stdout, "/repo");
-        assert_eq!(worktrees.len(), 2);
+        assert_eq!(worktrees.len(), 3);
         assert_eq!(worktrees[0].id, "wt:0");
         assert!(worktrees[0].is_main);
         assert!(!worktrees[0].is_locked);
+        assert_eq!(
+            worktrees[0].head_sha,
+            "1111111111111111111111111111111111111111"
+        );
         assert_eq!(worktrees[1].branch, "feat");
+        assert_eq!(
+            worktrees[1].head_sha,
+            "2222222222222222222222222222222222222222"
+        );
         assert!(worktrees[1].is_locked);
+        assert_eq!(worktrees[2].branch, "detached HEAD");
+        assert_eq!(
+            worktrees[2].head_sha,
+            "3333333333333333333333333333333333333333"
+        );
         assert_eq!(worktrees[0].changes, 0);
     }
 

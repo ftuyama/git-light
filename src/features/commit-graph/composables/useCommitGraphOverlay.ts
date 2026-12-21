@@ -3,7 +3,12 @@ import { storeToRefs } from 'pinia'
 import { graphEdgePath } from '@/lib/graph/graphEdgePath'
 import { commitMatchesFilter, isGraphFiltering, stashMatchesFilter } from '@/lib/graph/graphFilter'
 import { stashVirtualIndexByStash } from '@/lib/graph/stashGraphRows'
-import { resolvePendingWipLane, resolveWorktreeWipLanes } from '@/lib/graph/worktreeWipLanes'
+import {
+  resolvePendingWipLane,
+  resolveWorktreeWipLanes,
+  resolveWorktreeWipRanks,
+  worktreeWipEntryPoint,
+} from '@/lib/graph/worktreeWipLanes'
 import { buildCommitIndex } from '@/lib/graph/commitIndex'
 import { nodeEdgeEndInset } from '@/lib/graph/nodeEdgeInset'
 import { nodeCenterX } from '@/lib/graph/graphViewport'
@@ -105,22 +110,48 @@ export function useCommitGraphOverlay(options: {
    * their own instead of sitting on the tip's lane like the checked-out
    * branch's pending row.
    */
+  const worktreeWipAnchors = computed(() =>
+    rows.value.flatMap((row) =>
+      row.kind === 'worktree'
+        ? [{ worktreeId: row.worktreeId, commitIndex: row.commitIndex }]
+        : [],
+    ),
+  )
   const worktreeWipLanes = computed(() =>
     resolveWorktreeWipLanes({
       layout: displayLayout.value,
-      anchors: rows.value.flatMap((row) =>
-        row.kind === 'worktree'
-          ? [{ worktreeId: row.worktreeId, commitIndex: row.commitIndex }]
-          : [],
-      ),
+      anchors: worktreeWipAnchors.value,
       reservedLanes: stashLanes.value,
     }),
+  )
+  const worktreeWipRanks = computed(() =>
+    resolveWorktreeWipRanks(worktreeWipAnchors.value),
   )
   const worktreeWipLane = (worktreeId: string, tipLane: number): number =>
     worktreeWipLanes.value.get(worktreeId) ?? tipLane
   const worktreeLaneCount = computed(() =>
     [...worktreeWipLanes.value.values()].reduce((count, lane) => Math.max(count, lane + 1), 0),
   )
+
+  /**
+   * Lanes of extras that actually sit between the pending row and HEAD. Only
+   * those can collide with the pending WIP edge.
+   */
+  const pendingReservedLanes = computed<number[]>(() => {
+    const headVirtual = virtualIndexForCommitIndex(headIndex.value)
+    if (headVirtual < 0) return []
+    const lanes = new Set<number>()
+    rows.value.forEach((row, virtualIndex) => {
+      if (virtualIndex >= headVirtual) return
+      if (row.kind === 'stash') {
+        lanes.add(stashLanes.value[row.stashIndex] ?? 0)
+      } else if (row.kind === 'worktree') {
+        const tipLane = displayLayout.value.nodes[row.commitIndex]?.lane ?? 0
+        lanes.add(worktreeWipLane(row.worktreeId, tipLane))
+      }
+    })
+    return [...lanes]
+  })
 
   /**
    * The pending row stays at the top of the list, so its dashed edge reaches
@@ -132,7 +163,7 @@ export function useCommitGraphOverlay(options: {
     resolvePendingWipLane({
       layout: displayLayout.value,
       headIndex: headIndex.value,
-      reservedLanes: [...stashLanes.value, ...worktreeWipLanes.value.values()],
+      reservedLanes: pendingReservedLanes.value,
     }),
   )
 
@@ -377,11 +408,19 @@ export function useCommitGraphOverlay(options: {
         nodeEndInset(row.commitIndex, node.lane),
         Math.abs(x - tipX),
       )
-      const endX = tipX + Math.sign(x - tipX) * inset
-      const cornerRadius = Math.min(Math.abs(x - endX), laneWidth.value * 0.5)
+      // Dirty worktrees sharing a tip enter its ring at staggered points so
+      // their dashed edges do not collapse into one stroke near the node.
+      const entry = worktreeWipEntryPoint({
+        tipX,
+        tipY: y2,
+        inset,
+        fromX: x,
+        rank: worktreeWipRanks.value.get(row.worktreeId),
+      })
+      const cornerRadius = Math.min(Math.abs(x - entry.x), laneWidth.value * 0.5)
       edges.push({
         key: `worktree-${row.worktreeId}`,
-        d: graphEdgePath(x, y1, endX, y2, cornerRadius, 'converge'),
+        d: graphEdgePath(x, y1, entry.x, entry.y, cornerRadius, 'converge'),
         color: node.color,
         dashed: true,
         pinned: true,

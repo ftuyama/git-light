@@ -3,6 +3,8 @@ import { computeGraphLayout, extendGraphLayout, type GraphLayout } from './compu
 import {
   resolvePendingWipLane,
   resolveWorktreeWipLanes,
+  resolveWorktreeWipRanks,
+  worktreeWipEntryPoint,
 } from './worktreeWipLanes'
 import { laneColor } from '@/lib/utils'
 import { makeCommit } from './testFixtures'
@@ -269,6 +271,77 @@ describe('resolvePendingWipLane', () => {
         reservedLanes: [1],
       }),
     ).toBe(2)
+  })
+
+  it('keeps HEAD lane when reserved lanes do not touch it', () => {
+    expect(
+      resolvePendingWipLane({
+        layout: layout({
+          nodes: [
+            { sha: 'other', row: 0, lane: 1, color: '' },
+            { sha: 'head', row: 1, lane: 0, color: '' },
+          ],
+          bands: [[{ fromLane: 1, toLane: 1, kind: 'straight', color: '' }], []],
+        }),
+        headIndex: 1,
+        reservedLanes: [2],
+      }),
+    ).toBe(0)
+  })
+})
+
+describe('resolveWorktreeWipRanks', () => {
+  it('numbers worktrees sharing an anchor commit in row order', () => {
+    const ranks = resolveWorktreeWipRanks([
+      { worktreeId: 'wt-1', commitIndex: 2 },
+      { worktreeId: 'wt-2', commitIndex: 0 },
+      { worktreeId: 'wt-3', commitIndex: 2 },
+    ])
+    expect(ranks.get('wt-1')).toEqual({ index: 0, count: 2 })
+    expect(ranks.get('wt-3')).toEqual({ index: 1, count: 2 })
+    expect(ranks.get('wt-2')).toEqual({ index: 0, count: 1 })
+  })
+})
+
+describe('worktreeWipEntryPoint', () => {
+  it('enters the ring horizontally when alone', () => {
+    expect(
+      worktreeWipEntryPoint({ tipX: 10, tipY: 40, inset: 10, fromX: 30 }),
+    ).toEqual({ x: 20, y: 40 })
+  })
+
+  it('spreads worktrees sharing a tip across distinct ring points', () => {
+    const first = worktreeWipEntryPoint({
+      tipX: 10,
+      tipY: 40,
+      inset: 10,
+      fromX: 30,
+      rank: { index: 0, count: 2 },
+    })
+    const second = worktreeWipEntryPoint({
+      tipX: 10,
+      tipY: 40,
+      inset: 10,
+      fromX: 50,
+      rank: { index: 1, count: 2 },
+    })
+    expect({ x: first.x, y: first.y }).not.toEqual({ x: second.x, y: second.y })
+    expect(first.y).not.toBe(second.y)
+    // Both points still lie on the ring radius from the tip center.
+    const radius = (point: { x: number; y: number }): number =>
+      Math.hypot(point.x - 10, point.y - 40)
+    expect(radius(first)).toBeCloseTo(10)
+    expect(radius(second)).toBeCloseTo(10)
+  })
+
+  it('approaches from the left when the WIP lane is left of the tip', () => {
+    const entry = worktreeWipEntryPoint({
+      tipX: 30,
+      tipY: 40,
+      inset: 10,
+      fromX: 10,
+    })
+    expect(entry).toEqual({ x: 20, y: 40 })
   })
 })
 

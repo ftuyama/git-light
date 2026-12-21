@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { Worktree } from '@/types/git'
-import { findWorktreeForBranch, isLinkedWorktree, repositoryTabPath } from './worktree'
+import type { Branch, Worktree } from '@/types/git'
+import {
+  findWorktreeForBranch,
+  isLinkedWorktree,
+  repositoryTabPath,
+  worktreeTipSha,
+} from './worktree'
 
 function worktree(overrides: Partial<Worktree> = {}): Worktree {
   return {
@@ -11,6 +16,21 @@ function worktree(overrides: Partial<Worktree> = {}): Worktree {
     isLocked: false,
     changes: 0,
     ...overrides,
+  }
+}
+
+function localBranch(name: string, tipSha: string): Branch {
+  return {
+    id: `local:${name}`,
+    kind: 'local',
+    name,
+    group: '',
+    tipSha,
+    isCurrent: false,
+    isFavorite: false,
+    ahead: 0,
+    behind: 0,
+    lastActivity: new Date(0),
   }
 }
 
@@ -33,6 +53,34 @@ describe('findWorktreeForBranch', () => {
 
   it('ignores worktrees on another branch', () => {
     expect(findWorktreeForBranch([worktree()], 'other', '/repo')).toBeUndefined()
+  })
+})
+
+describe('worktreeTipSha', () => {
+  it('uses the worktree HEAD SHA for a detached worktree', () => {
+    expect(
+      worktreeTipSha(
+        worktree({ branch: 'detached HEAD', headSha: 'detached-sha' }),
+        [localBranch('feature', 'branch-sha')],
+      ),
+    ).toBe('detached-sha')
+  })
+
+  it('prefers the worktree HEAD SHA over a branch tip', () => {
+    expect(
+      worktreeTipSha(worktree({ headSha: 'head-sha' }), [localBranch('feature', 'branch-sha')]),
+    ).toBe('head-sha')
+  })
+
+  it('falls back to the local branch tip for older cached snapshots', () => {
+    expect(worktreeTipSha(worktree(), [localBranch('feature', 'branch-sha')])).toBe(
+      'branch-sha',
+    )
+  })
+
+  it('has no commit for detached or bare worktrees without a head SHA', () => {
+    expect(worktreeTipSha(worktree({ branch: 'detached HEAD' }), [])).toBeNull()
+    expect(worktreeTipSha(worktree({ branch: 'bare' }), [])).toBeNull()
   })
 })
 

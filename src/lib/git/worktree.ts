@@ -1,4 +1,4 @@
-import type { Worktree } from '@/types/git'
+import type { Branch, Worktree } from '@/types/git'
 import { sameRepoPath } from './repoPath'
 
 /**
@@ -14,6 +14,20 @@ export function findWorktreeForBranch(
   return worktrees.find(
     (entry) => entry.branch === branchName && !sameRepoPath(entry.path, repoPath),
   )
+}
+
+/**
+ * Commit checked out in a worktree. Uses the worktree's own HEAD SHA so dirty
+ * detached worktrees still have a commit to hang their WIP row from; older
+ * cached snapshots without `headSha` fall back to the branch tip.
+ */
+export function worktreeTipSha(worktree: Worktree, branches: Branch[]): string | null {
+  if (worktree.headSha) return worktree.headSha
+  if (worktree.branch === 'detached HEAD' || worktree.branch === 'bare') return null
+  const branch = branches.find(
+    (candidate) => candidate.kind === 'local' && candidate.name === worktree.branch,
+  )
+  return branch?.tipSha ?? null
 }
 
 /**

@@ -240,6 +240,8 @@ pub struct WireWorktree {
     pub id: String,
     pub path: String,
     pub branch: String,
+    /// Commit checked out in this worktree (`HEAD`), including detached HEAD.
+    pub head_sha: String,
     pub is_main: bool,
     pub is_locked: bool,
     /// Files with uncommitted changes in this worktree. 0 when clean, and

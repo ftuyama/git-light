@@ -83,6 +83,8 @@ export interface WireWorktree {
   id: string
   path: string
   branch: string
+  /** Commit checked out in this worktree (`HEAD`), including detached HEAD. */
+  headSha: string
   isMain: boolean
   isLocked: boolean
   /** Files with uncommitted changes; 0 for clean and for the open checkout. */
