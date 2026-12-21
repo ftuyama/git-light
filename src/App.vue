@@ -337,7 +337,6 @@ useKeyboardShortcuts(dynamicShortcuts)
       -->
       <div class="relative flex min-h-0 flex-1 flex-col">
         <Toolbar />
-        <PromptHost />
 
         <ConflictWorkspace v-if="showConflictWorkspace" />
         <div v-show="!showConflictWorkspace" class="relative flex min-h-0 flex-1">
@@ -389,8 +388,6 @@ useKeyboardShortcuts(dynamicShortcuts)
       <GitOutputDrawer />
       <StatusBar />
     </div>
-    <AlertBar />
-    <ToastViewport />
     <CommandPalette />
     <SearchOverlay />
     <FileHistoryDialog />
@@ -398,6 +395,9 @@ useKeyboardShortcuts(dynamicShortcuts)
     <BranchIntegrateMenu />
     </template>
 
+    <PromptHost />
+    <AlertBar />
+    <ToastViewport />
     <AppSettingsDialog />
     <AboutDialog />
   </TooltipProvider>

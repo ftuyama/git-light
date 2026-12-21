@@ -74,7 +74,7 @@
     "authHint": "Autentificarea folosește cheile tale SSH sau managerul de credențiale al sistemului — fără autentificare în Git Light.",
     "urlRequired": "Introdu un URL de depozit.",
     "destinationRequired": "Alege un folder destinație.",
-    "promptMessage": "URL-ul depozitului (https:// sau git@host:). Autentificarea folosește cheile SSH sau managerul de credențiale.",
+    "promptMessage": "URL-ul depozitului (https:// sau git{'@'}host:). Autentificarea folosește cheile SSH sau managerul de credențiale.",
     "next": "Înainte",
     "busy": "Se clonează…",
     "submit": "Clonează"

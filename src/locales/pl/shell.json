@@ -74,7 +74,7 @@
     "authHint": "Uwierzytelnianie korzysta z kluczy SSH lub systemowego menedżera poświadczeń — bez logowania w Git Light.",
     "urlRequired": "Wpisz URL repozytorium.",
     "destinationRequired": "Wybierz folder docelowy.",
-    "promptMessage": "URL repozytorium (https:// lub git@host:). Uwierzytelnianie korzysta z kluczy SSH lub menedżera poświadczeń.",
+    "promptMessage": "URL repozytorium (https:// lub git{'@'}host:). Uwierzytelnianie korzysta z kluczy SSH lub menedżera poświadczeń.",
     "next": "Dalej",
     "busy": "Klonowanie…",
     "submit": "Sklonuj"

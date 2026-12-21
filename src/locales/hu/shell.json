@@ -74,7 +74,7 @@
     "authHint": "A hitelesítés az SSH-kulcsaidat vagy a rendszer hitelesítőadat-kezelőjét használja — nincs bejelentkezés a Git Lightban.",
     "urlRequired": "Add meg a tároló URL-jét.",
     "destinationRequired": "Válassz célmappát.",
-    "promptMessage": "Tároló URL-je (https:// vagy git@host:). A hitelesítés SSH-kulcsokat vagy hitelesítőadat-kezelőt használ.",
+    "promptMessage": "Tároló URL-je (https:// vagy git{'@'}host:). A hitelesítés SSH-kulcsokat vagy hitelesítőadat-kezelőt használ.",
     "next": "Következő",
     "busy": "Klónozás…",
     "submit": "Klónozás"

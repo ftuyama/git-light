@@ -255,12 +255,13 @@ async fn resolve_repo_info(
     state: &State<'_, AppState>,
     path: &Path,
 ) -> Result<git::RepoInfo, GitError> {
-    let canonical = tokio::fs::canonicalize(path).await.map_err(|_| {
-        GitError::new(
-            "RepositoryNotFound",
-            "The repository could not be found.".to_string(),
-        )
-    })?;
+    let canonical =
+        git::normalize_canonical(tokio::fs::canonicalize(path).await.map_err(|_| {
+            GitError::new(
+                "RepositoryNotFound",
+                "The repository could not be found.".to_string(),
+            )
+        })?);
     if let Ok(cache) = state.validated.lock() {
         if let Some(info) = cache.get(&canonical) {
             return Ok(info.clone());
@@ -504,7 +505,10 @@ async fn git_clone_repo(
         Ok(url) => url,
         Err(error) => return Ok(OpenRepoEnvelope::err(error)),
     };
-    let parent = match tokio::fs::canonicalize(request.parent_path.trim()).await {
+    let parent = match tokio::fs::canonicalize(request.parent_path.trim())
+        .await
+        .map(git::normalize_canonical)
+    {
         Ok(p) => p,
         Err(_) => {
             return Ok(OpenRepoEnvelope::err(GitError::unknown(
@@ -586,7 +590,10 @@ async fn git_init_repo(
     request: repos::InitRepoRequest,
     options: Option<serde_json::Value>,
 ) -> Result<OpenRepoEnvelope, String> {
-    let canonical = match tokio::fs::canonicalize(request.path.trim()).await {
+    let canonical = match tokio::fs::canonicalize(request.path.trim())
+        .await
+        .map(git::normalize_canonical)
+    {
         Ok(p) => p,
         Err(_) => {
             return Ok(OpenRepoEnvelope::err(GitError::unknown(
@@ -634,7 +641,10 @@ async fn git_init_repo(
 async fn git_discover_repos(
     request: repos::DiscoverReposRequest,
 ) -> Result<Vec<repos::DiscoveredRepo>, String> {
-    let root = match tokio::fs::canonicalize(request.root.trim()).await {
+    let root = match tokio::fs::canonicalize(request.root.trim())
+        .await
+        .map(git::normalize_canonical)
+    {
         Ok(p) => p,
         Err(_) => {
             return Err("The folder could not be found.".to_string());
@@ -882,7 +892,10 @@ async fn git_reveal_path(path: String) -> Result<(), String> {
     }
     // Only reveal paths that exist: blocks probing and normalizes the value
     // passed to the file manager.
-    let target = match tokio::fs::canonicalize(trimmed).await {
+    let target = match tokio::fs::canonicalize(trimmed)
+        .await
+        .map(git::normalize_canonical)
+    {
         Ok(p) => p,
         Err(_) => return Err("Could not reveal path.".to_string()),
     };

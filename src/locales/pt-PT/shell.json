@@ -74,7 +74,7 @@
     "authHint": "A autenticação utiliza as suas chaves SSH ou o gestor de credenciais do sistema — sem início de sessão no Git Light.",
     "urlRequired": "Introduza um URL de repositório.",
     "destinationRequired": "Escolha uma pasta de destino.",
-    "promptMessage": "URL do repositório (https:// ou git@host:). A autenticação utiliza as suas chaves SSH ou o gestor de credenciais.",
+    "promptMessage": "URL do repositório (https:// ou git{'@'}host:). A autenticação utiliza as suas chaves SSH ou o gestor de credenciais.",
     "next": "Seguinte",
     "busy": "A clonar…",
     "submit": "Clonar"

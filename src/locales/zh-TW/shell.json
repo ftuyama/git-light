@@ -74,7 +74,7 @@
     "authHint": "驗證會使用你的 SSH 金鑰或系統憑證管理員 — 不需要在 Git Light 內登入。",
     "urlRequired": "請輸入儲存庫 URL。",
     "destinationRequired": "請選擇目的資料夾。",
-    "promptMessage": "儲存庫 URL（https:// 或 git@host:）。驗證會使用你的 SSH 金鑰或憑證管理員。",
+    "promptMessage": "儲存庫 URL（https:// 或 git{'@'}host:）。驗證會使用你的 SSH 金鑰或憑證管理員。",
     "next": "下一步",
     "busy": "正在複製…",
     "submit": "複製"

@@ -74,7 +74,7 @@
     "authHint": "Die Authentifizierung erfolgt über Ihre SSH-Schlüssel oder den Anmeldeinformations-Manager des Systems — keine Anmeldung innerhalb von Git Light.",
     "urlRequired": "Geben Sie eine Repository-URL ein.",
     "destinationRequired": "Wählen Sie einen Zielordner.",
-    "promptMessage": "Repository-URL (https:// oder git@host:). Die Authentifizierung erfolgt über Ihre SSH-Schlüssel oder den Anmeldeinformations-Manager.",
+    "promptMessage": "Repository-URL (https:// oder git{'@'}host:). Die Authentifizierung erfolgt über Ihre SSH-Schlüssel oder den Anmeldeinformations-Manager.",
     "next": "Weiter",
     "busy": "Wird geklont…",
     "submit": "Klonen"

@@ -1,3 +1,4 @@
+import { baseCompile } from '@intlify/message-compiler'
 import { describe, expect, it } from 'vitest'
 import { APP_LOCALES, DEFAULT_LOCALE } from '@/lib/locales'
 
@@ -81,4 +82,18 @@ describe('locale catalogs', () => {
       expect(empty).toEqual([])
     })
   }
+
+  it('every message compiles as a vue-i18n message', () => {
+    const failures: string[] = []
+    for (const locale of [DEFAULT_LOCALE, ...LOCALES]) {
+      for (const domain of englishDomains) {
+        for (const [key, value] of flatten(catalogs[locale]?.[domain] ?? {})) {
+          const errors: unknown[] = []
+          baseCompile(value, { onError: (error) => errors.push(error) })
+          if (errors.length) failures.push(`${locale}/${domain}:${key}`)
+        }
+      }
+    }
+    expect(failures).toEqual([])
+  })
 })

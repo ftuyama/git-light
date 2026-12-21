@@ -74,7 +74,7 @@
     "authHint": "L'autenticazione usa le tue chiavi SSH o il gestore delle credenziali di sistema — nessun accesso dentro Git Light.",
     "urlRequired": "Inserisci un URL del repository.",
     "destinationRequired": "Scegli una cartella di destinazione.",
-    "promptMessage": "URL del repository (https:// o git@host:). L'autenticazione usa le tue chiavi SSH o il gestore delle credenziali.",
+    "promptMessage": "URL del repository (https:// o git{'@'}host:). L'autenticazione usa le tue chiavi SSH o il gestore delle credenziali.",
     "next": "Avanti",
     "busy": "Clonazione…",
     "submit": "Clona"

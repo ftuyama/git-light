@@ -74,7 +74,7 @@
     "authHint": "Autentisering använder dina SSH-nycklar eller systemets autentiseringshanterare — ingen inloggning i Git Light.",
     "urlRequired": "Ange en URL till repositoriet.",
     "destinationRequired": "Välj en målmapp.",
-    "promptMessage": "URL till repositoriet (https:// eller git@host:). Autentisering använder dina SSH-nycklar eller autentiseringshanteraren.",
+    "promptMessage": "URL till repositoriet (https:// eller git{'@'}host:). Autentisering använder dina SSH-nycklar eller autentiseringshanteraren.",
     "next": "Nästa",
     "busy": "Klonar…",
     "submit": "Klona"

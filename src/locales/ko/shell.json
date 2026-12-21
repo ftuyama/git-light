@@ -74,7 +74,7 @@
     "authHint": "인증에는 SSH 키 또는 시스템 자격 증명 관리자를 사용합니다 — Git Light 안에서 로그인하지 않습니다.",
     "urlRequired": "리포지토리 URL을 입력하세요.",
     "destinationRequired": "대상 폴더를 선택하세요.",
-    "promptMessage": "리포지토리 URL(https:// 또는 git@host:). 인증에는 SSH 키 또는 자격 증명 관리자를 사용합니다.",
+    "promptMessage": "리포지토리 URL(https:// 또는 git{'@'}host:). 인증에는 SSH 키 또는 자격 증명 관리자를 사용합니다.",
     "next": "다음",
     "busy": "클론 중…",
     "submit": "클론"

@@ -74,7 +74,7 @@
     "authHint": "Xác thực dùng khóa SSH hoặc trình quản lý thông tin đăng nhập của hệ thống — không đăng nhập trong Git Light.",
     "urlRequired": "Nhập URL kho lưu trữ.",
     "destinationRequired": "Chọn thư mục đích.",
-    "promptMessage": "URL kho lưu trữ (https:// hoặc git@host:). Xác thực dùng khóa SSH hoặc trình quản lý thông tin đăng nhập.",
+    "promptMessage": "URL kho lưu trữ (https:// hoặc git{'@'}host:). Xác thực dùng khóa SSH hoặc trình quản lý thông tin đăng nhập.",
     "next": "Tiếp",
     "busy": "Đang clone…",
     "submit": "Clone"

@@ -74,7 +74,7 @@
     "authHint": "Autentikasi menggunakan kunci SSH atau pengelola kredensial sistem Anda — tanpa login di Git Light.",
     "urlRequired": "Masukkan URL repositori.",
     "destinationRequired": "Pilih folder tujuan.",
-    "promptMessage": "URL repositori (https:// atau git@host:). Autentikasi menggunakan kunci SSH atau pengelola kredensial Anda.",
+    "promptMessage": "URL repositori (https:// atau git{'@'}host:). Autentikasi menggunakan kunci SSH atau pengelola kredensial Anda.",
     "next": "Berikutnya",
     "busy": "Meng-clone…",
     "submit": "Clone"
