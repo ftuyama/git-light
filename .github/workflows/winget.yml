@@ -8,6 +8,7 @@ name: winget
 # release is created by tauri-action with GITHUB_TOKEN, and events produced by
 # GITHUB_TOKEN do not start new workflow runs.
 on:
+  # zizmor: ignore[dangerous-triggers] only the trusted Release workflow (v* tag push) can trigger this; see the job if
   workflow_run:
     workflows: [Release]
     types: [completed]
@@ -22,7 +23,11 @@ permissions:
 
 jobs:
   update:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
     runs-on: windows-latest
     timeout-minutes: 15
     env:
