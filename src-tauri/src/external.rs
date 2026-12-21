@@ -132,6 +132,48 @@ async fn spawn_detached(mut command: tokio::process::Command, what: &str) -> Res
     Ok(())
 }
 
+fn validate_external_url(url: &str) -> Result<&str, String> {
+    let trimmed = url.trim();
+    let lower = trimmed.to_ascii_lowercase();
+    let allowed = lower.starts_with("https://")
+        || lower.starts_with("http://")
+        || lower.starts_with("mailto:");
+    if trimmed.is_empty() || trimmed.chars().any(char::is_control) || !allowed {
+        return Err("Unsupported link.".to_string());
+    }
+    Ok(trimmed)
+}
+
+/// Open an external http(s)/mailto link in the system browser/mail client.
+#[tauri::command]
+pub async fn open_external_url(url: String) -> Result<(), String> {
+    let target = validate_external_url(&url)?.to_string();
+    tokio::task::spawn_blocking(move || open::that_detached(target))
+        .await
+        .map_err(|_| "Could not open link.".to_string())?
+        .map_err(|error| format!("Could not open link: {error}"))
+}
+
+/// Open a local file or directory with the system default application.
+#[tauri::command]
+pub async fn open_local_path(path: String) -> Result<(), String> {
+    let trimmed = path.trim();
+    if trimmed.is_empty() || trimmed.contains('\0') {
+        return Err("Could not open path.".to_string());
+    }
+    let target = match tokio::fs::canonicalize(trimmed)
+        .await
+        .map(crate::git::normalize_canonical)
+    {
+        Ok(target) => target,
+        Err(_) => return Err("Could not open path.".to_string()),
+    };
+    tokio::task::spawn_blocking(move || open::that_detached(target))
+        .await
+        .map_err(|_| "Could not open path.".to_string())?
+        .map_err(|error| format!("Could not open path: {error}"))
+}
+
 #[tauri::command]
 pub async fn git_open_in_editor(repo_root: String, path: String) -> Result<(), String> {
     let (root, full, _) = resolve_target(&repo_root, &path).map_err(|error| error.message)?;
@@ -225,4 +267,19 @@ pub async fn git_open_diff_tool(
         let _ = child.wait().await;
     });
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::validate_external_url;
+
+    #[test]
+    fn external_urls_are_limited_to_web_and_mail() {
+        assert!(validate_external_url("https://example.com/a").is_ok());
+        assert!(validate_external_url("http://example.com").is_ok());
+        assert!(validate_external_url("mailto:dev@example.com").is_ok());
+        assert!(validate_external_url("file:///etc/passwd").is_err());
+        assert!(validate_external_url("javascript:alert(1)").is_err());
+        assert!(validate_external_url("https://example.com/\nnext").is_err());
+    }
 }

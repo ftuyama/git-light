@@ -18,6 +18,23 @@ pub fn epoch_iso() -> String {
     "1970-01-01T00:00:00.000Z".to_string()
 }
 
+fn format_utc_millis(dt: time::OffsetDateTime) -> String {
+    use time::format_description::FormatItem;
+    use time::macros::format_description;
+    const ISO_MILLIS: &[FormatItem<'static>] =
+        format_description!("[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond digits:3]Z");
+    dt.to_offset(time::UtcOffset::UTC)
+        .format(ISO_MILLIS)
+        .unwrap_or_else(|_| epoch_iso())
+}
+
+/// Format a Unix timestamp (seconds) as UTC ISO-8601 with milliseconds.
+pub fn iso_from_unix(timestamp: i64) -> String {
+    time::OffsetDateTime::from_unix_timestamp(timestamp)
+        .map(format_utc_millis)
+        .unwrap_or_else(|_| epoch_iso())
+}
+
 /// Parse a git date (`iso-strict`, possibly `+0000` without colon) to ISO millis.
 pub fn parse_git_date(raw: &str) -> String {
     let s = raw.trim();
@@ -35,11 +52,8 @@ pub fn parse_git_date(raw: &str) -> String {
             norm = format!("{}{}:{}", head, &tz[..3], &tz[3..]);
         }
     }
-    chrono::DateTime::parse_from_rfc3339(&norm)
-        .map(|dt| {
-            dt.to_utc()
-                .to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
-        })
+    time::OffsetDateTime::parse(&norm, &time::format_description::well_known::Rfc3339)
+        .map(format_utc_millis)
         .unwrap_or_else(|_| epoch_iso())
 }
 
@@ -227,10 +241,8 @@ pub fn parse_stashes(stdout: &str) -> Vec<WireStash> {
         let date = ts
             .trim()
             .parse::<i64>()
-            .ok()
-            .and_then(|t| chrono::DateTime::from_timestamp(t, 0))
-            .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-            .unwrap_or_else(epoch_iso);
+            .map(iso_from_unix)
+            .unwrap_or_else(|_| epoch_iso());
         stashes.push(WireStash {
             id: if selector.is_empty() {
                 format!("stash@{{{index}}}")

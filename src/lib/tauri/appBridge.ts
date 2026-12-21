@@ -1,11 +1,13 @@
-import { openUrl } from '@tauri-apps/plugin-opener'
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow'
 import { isTauri } from '../backend'
+import { defaultInvoke } from './invoke'
 
 export type OpenUrlFn = (url: string) => Promise<void>
 export type SetBackgroundFn = (color: string) => Promise<void>
 
-const defaultOpenUrl: OpenUrlFn = (url) => openUrl(url)
+const defaultOpenUrl: OpenUrlFn = async (url) => {
+  await defaultInvoke('open_external_url', { url })
+}
 
 const defaultSetBackground: SetBackgroundFn = (color) =>
   getCurrentWebviewWindow().setBackgroundColor(color)

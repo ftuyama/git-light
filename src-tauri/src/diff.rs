@@ -430,9 +430,7 @@ pub fn parse_file_history(stdout: &str) -> Vec<FileHistoryEntry> {
             short_sha: sha.chars().take(7).collect(),
             subject: subject.unwrap_or("").to_string(),
             author: author.unwrap_or("").to_string(),
-            date: chrono::DateTime::from_timestamp(timestamp, 0)
-                .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-                .unwrap_or_else(|| "1970-01-01T00:00:00.000Z".to_string()),
+            date: crate::refs::iso_from_unix(timestamp),
         });
     }
     entries
@@ -545,9 +543,7 @@ pub fn parse_rebase_commits(stdout: &str) -> Vec<RebaseCommitEntry> {
         let timestamp: i64 = at.unwrap_or("").parse().unwrap_or(0);
         // TS falls back to epoch only when the timestamp is not finite;
         // a missing/unparsable timestamp parses as NaN → epoch. Same here.
-        let date = chrono::DateTime::from_timestamp(timestamp, 0)
-            .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-            .unwrap_or_else(|| "1970-01-01T00:00:00.000Z".to_string());
+        let date = crate::refs::iso_from_unix(timestamp);
         commits.push(RebaseCommitEntry {
             sha: sha.to_string(),
             short_sha: short_sha.to_string(),
@@ -1432,9 +1428,7 @@ pub async fn fetch_search(cwd: &Path, req: &SearchFetch) -> Result<SearchResults
             short_sha: sha.chars().take(7).collect(),
             subject: subject.to_string(),
             author: author.to_string(),
-            date: chrono::DateTime::from_timestamp(timestamp, 0)
-                .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-                .unwrap_or_else(|| "1970-01-01T00:00:00.000Z".to_string()),
+            date: crate::refs::iso_from_unix(timestamp),
         });
     }
     let files = search_files(cwd, text, req.regex, req.limit).await;

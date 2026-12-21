@@ -283,9 +283,7 @@ pub fn parse_commits(stdout: &str, authors: &mut AuthorRegistry) -> Vec<WireComm
         let Ok(timestamp) = at.trim().parse::<i64>() else {
             continue;
         };
-        let date = chrono::DateTime::from_timestamp(timestamp, 0)
-            .map(|dt| dt.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
-            .unwrap_or_else(|| "1970-01-01T00:00:00.000Z".to_string());
+        let date = crate::refs::iso_from_unix(timestamp);
         commits.push(WireCommit {
             sha: sha.to_string(),
             short_sha: sha.chars().take(7).collect(),

@@ -48,11 +48,13 @@ jobs:
       - run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 
-  # Create the release once, before the matrix builds. tauri-action creates the
-  # release itself when it cannot find one, so parallel matrix jobs race: the
+  # Create the draft release once, before the matrix builds. tauri-action creates
+  # the release itself when it cannot find one, so parallel matrix jobs race: the
   # loser gets "Validation Failed: already_exists" and its assets are never
-  # uploaded (that is how v1.3.0 lost the macOS DMG). With the release already
-  # in place every job finds it and only uploads assets.
+  # uploaded (that is how v1.3.0 lost the macOS DMG). With the draft already in
+  # place every job finds it and only uploads assets. Assets and notes are
+  # finished while it is still a draft; publish-release flips it public at the
+  # end so immutable releases lock a complete, consistent asset set.
   prepare-release:
     needs: [verify]
     runs-on: ubuntu-latest
@@ -73,6 +75,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "Git Light $TAG" \
             --notes "See the assets to download this version and install." \
+            --draft \
             --verify-tag
 
   build:
@@ -130,7 +133,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: 'Git Light ${{ github.ref_name }}'
           releaseBody: 'See the assets to download this version and install.'
-          releaseDraft: false
+          releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
 
@@ -225,3 +228,19 @@ jobs:
           sha256sum * > CHECKSUMS.txt
           rm -- *.dmg *.tar.gz *.exe *.msi *.AppImage *.deb *.rpm
           gh release upload "$TAG" CHECKSUMS.txt --repo ftuyama/git-light --clobber
+
+  # Publish only after every asset and the changelog are in place: immutable
+  # releases reject changes once public.
+  publish-release:
+    needs: [build, release-notes, checksums]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

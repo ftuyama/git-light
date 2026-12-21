@@ -1,4 +1,3 @@
-import { openPath } from '@tauri-apps/plugin-opener'
 import { GitError } from '@shared/git/errors'
 import { translate } from '@/locales'
 import type {
@@ -371,7 +370,7 @@ export class TauriGitService implements GitService {
   }
 
   async openPath(path: string): Promise<void> {
-    await openPath(path)
+    await this.invoker('open_local_path', { path })
   }
 
   async openInEditor(repoRoot: string, path: string): Promise<void> {

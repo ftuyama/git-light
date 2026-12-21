@@ -1302,7 +1302,6 @@ fn main() {
         .manage(AppState::default())
         .manage(terminal::TerminalState::default())
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_os::init())
         .invoke_handler(tauri::generate_handler![
             git_version,
@@ -1323,6 +1322,8 @@ fn main() {
             git_remove_recent,
             git_reveal_path,
             git_open_terminal_external,
+            external::open_external_url,
+            external::open_local_path,
             external::git_open_in_editor,
             external::git_open_merge_tool,
             external::git_open_diff_tool,
