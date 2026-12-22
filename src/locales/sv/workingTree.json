@@ -34,7 +34,7 @@
     "wipOn": "WIP på {branch}",
     "wip": "WIP",
     "close": "Stäng stashfiler",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Inget att spara i stash."
   },
   "commit": {
     "summary": "Commita ändringar i {count} fil | Committa ändringar i {count} filer",
@@ -95,7 +95,7 @@
     "stageFile": "Staga fil",
     "unstageFile": "Avstaga fil",
     "applyStashedFile": "Tillämpa fil från stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Ignorera och sluta spåra",
     "openInMergeTool": "Öppna i externt sammanfogningsverktyg",
     "openInDiffTool": "Öppna i externt diff-verktyg",
     "openInExternalEditor": "Öppna i extern redigerare",

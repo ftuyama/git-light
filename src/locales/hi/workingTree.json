@@ -34,7 +34,7 @@
     "wipOn": "{branch} पर WIP",
     "wip": "WIP",
     "close": "स्टैश फ़ाइलें बंद करें",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "स्टैश करने के लिए कुछ नहीं है।"
   },
   "commit": {
     "summary": "{count} फ़ाइल में परिवर्तन कमिट करें | {count} फ़ाइलों में परिवर्तन कमिट करें",
@@ -95,7 +95,7 @@
     "stageFile": "फ़ाइल स्टेज करें",
     "unstageFile": "फ़ाइल अनस्टेज करें",
     "applyStashedFile": "स्टैश से फ़ाइल लागू करें",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "अनदेखा करें और ट्रैकिंग बंद करें",
     "openInMergeTool": "बाहरी मर्ज टूल में खोलें",
     "openInDiffTool": "बाहरी डिफ़ टूल में खोलें",
     "openInExternalEditor": "बाहरी संपादक में खोलें",

@@ -30,7 +30,7 @@
     "noConflicts": "Alle Konflikte sind gelöst. Fahren Sie fort, wenn die Änderungen bereit sind.",
     "resolveToContinue": "Lösen Sie alle Konflikte, um fortzufahren.",
     "markAllResolved": "Alle als gelöst markieren",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Gelöst ({count})"
   },
   "merge": {
     "fileOf": "Datei {current} von {total}",

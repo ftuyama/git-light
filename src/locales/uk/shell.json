@@ -212,9 +212,9 @@
     "pushRejectedTitle": "Push відхилено",
     "pushRejectedMessage": "У віддаленому репозиторії є коміти, яких немає в {branch}.\nВиконайте Pull, щоб об'єднати їх, або примусовий push, щоб перезаписати.",
     "forcePush": "Примусовий push",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "Перервати операцію?",
+    "abortOperationMessage": "Перервати поточну операцію ({operation})? Внесені нею зміни буде скасовано.",
+    "abortOperationConfirm": "Перервати"
   },
   "toasts": {
     "couldNotOpen": "Не вдалося відкрити {path}.",

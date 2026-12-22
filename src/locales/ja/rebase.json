@@ -10,10 +10,10 @@
     "loading": "コミットを読み込み中…",
     "empty": "ベースの参照を入力してコミットを読み込むと、リベース計画を作成できます。",
     "start": "リベースを開始",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "コミットをチェリーピック",
+    "cherryPickCount": "{count}件のコミットを選択中",
+    "cherryPickWarning": "選択したコミットを順に適用して現在のブランチを書き換えます。競合が発生する可能性があります。",
+    "startCherryPick": "チェリーピック"
   },
   "actions": {
     "pick": "ピック",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "ベースの参照（例: HEAD~5 またはブランチ）を入力してください",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "ルートコミットから始まる範囲はスカッシュできません。"
   }
 }

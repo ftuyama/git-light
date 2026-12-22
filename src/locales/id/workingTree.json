@@ -34,7 +34,7 @@
     "wipOn": "WIP di {branch}",
     "wip": "WIP",
     "close": "Tutup file stash",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Tidak ada yang perlu di-stash."
   },
   "commit": {
     "summary": "Commit Perubahan ke {count} File",
@@ -95,7 +95,7 @@
     "stageFile": "Stage file",
     "unstageFile": "Unstage file",
     "applyStashedFile": "Terapkan file dari stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Abaikan dan hentikan pelacakan",
     "openInMergeTool": "Buka di alat merge eksternal",
     "openInDiffTool": "Buka di alat diff eksternal",
     "openInExternalEditor": "Buka di editor eksternal",

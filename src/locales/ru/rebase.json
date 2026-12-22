@@ -10,10 +10,10 @@
     "loading": "Загрузка коммитов…",
     "empty": "Введите базовую ссылку и загрузите коммиты, чтобы составить план rebase.",
     "start": "Начать rebase",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "Cherry-pick коммитов",
+    "cherryPickCount": "Выбрано коммитов: {count}",
+    "cherryPickWarning": "Это перепишет текущую ветку, применяя выбранные коммиты по порядку. Возможны конфликты.",
+    "startCherryPick": "Cherry-pick"
   },
   "actions": {
     "pick": "Pick",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "Введите базовую ссылку (например, HEAD~5 или ветку)",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "Нельзя объединить (squash) диапазон, начинающийся с корневого коммита."
   }
 }

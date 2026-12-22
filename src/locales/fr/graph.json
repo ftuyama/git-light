@@ -44,11 +44,11 @@
     "copySha": "Copier le SHA",
     "openOnGithub": "Ouvrir sur GitHub",
     "hideAuthor": "Masquer les commits de {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Cherry-pick de {count} commits…",
+    "squashCount": "Squash de {count} commits…",
+    "rebaseSelection": "Rebaser les commits sélectionnés…",
+    "clearSelection": "Effacer la sélection",
+    "compareSelection": "Comparer les commits sélectionnés",
     "copyTagName": "Copier le nom de l’étiquette"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "Créer une étiquette ici…",
     "deleteRemote": "Supprimer la branche distante",
     "delete": "Supprimer la branche",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "Rebaser {count} commits sur cette branche",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "Quitter le mode Solo"
   },
   "stashMenu": {
     "apply": "Appliquer le stash",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "Le presse-papiers n’est pas disponible",
     "copyFailed": "Impossible de copier dans le presse-papiers",
     "copied": "{target} copié",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "Certains commits sélectionnés ne sont pas chargés.",
+    "linearRangeRequired": "Sélectionnez une plage contiguë et linéaire sur la branche actuelle.",
+    "rebaseFromHead": "La plage sélectionnée doit inclure la tête de la branche actuelle.",
+    "rootCommitRange": "Impossible de rebaser une plage commençant au commit racine."
   },
   "copyTarget": {
     "branchName": "nom de branche",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "Afficher tous les auteurs",
     "resetFilters": "Réinitialiser les filtres d'affichage",
     "showHiddenBranches": "Afficher les branches masquées ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "Quitter le mode Solo ({count})",
+    "showHiddenRefs": "Afficher {count} tags/remotes masqués"
   },
   "emptyFiltered": {
     "title": "Aucun commit ne correspond aux filtres",
@@ -174,7 +174,7 @@
     "createBranch": "Créer une branche ici"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "Sur quelle branche rebaser les commits sélectionnés ?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "Rebaser la branche actuelle sur ce commit"
 }

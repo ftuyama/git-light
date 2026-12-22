@@ -109,7 +109,7 @@
   "commits": {
     "description": "Opsi default yang diterapkan pada commit baru.",
     "options": "Opsi commit",
-    "signOff": "Sign off commit",
+    "signOff": "Tandatangani commit (sign-off)",
     "signOffDescription": "Tambahkan trailer Signed-off-by ke pesan commit (--signoff).",
     "sign": "Tandatangani commit (GPG/SSH)",
     "signDescription": "Tandatangani dengan kunci GPG/SSH (-S). Memerlukan user.signingkey di konfigurasi git."

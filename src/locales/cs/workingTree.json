@@ -34,7 +34,7 @@
     "wipOn": "WIP na {branch}",
     "wip": "WIP",
     "close": "Zavřít soubory stashe",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Není co uložit do stashe."
   },
   "commit": {
     "summary": "Commit změn v {count} souboru | Commit změn ve {count} souborech | Commit změn v {count} souborech",
@@ -95,7 +95,7 @@
     "stageFile": "Připravit soubor",
     "unstageFile": "Zrušit přípravu souboru",
     "applyStashedFile": "Použít soubor ze stashe",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Ignorovat a přestat sledovat",
     "openInMergeTool": "Otevřít v externím nástroji pro sloučení",
     "openInDiffTool": "Otevřít v externím nástroji pro diff",
     "openInExternalEditor": "Otevřít v externím editoru",

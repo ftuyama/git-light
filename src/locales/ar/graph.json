@@ -44,11 +44,11 @@
     "copySha": "نسخ SHA",
     "openOnGithub": "فتح على GitHub",
     "hideAuthor": "إخفاء التزامات {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Cherry-pick {count} التزام…",
+    "squashCount": "ضغط {count} التزام…",
+    "rebaseSelection": "إعادة أساس الالتزامات المحددة…",
+    "clearSelection": "مسح التحديد",
+    "compareSelection": "مقارنة الالتزامات المحددة",
     "copyTagName": "نسخ اسم الوسم"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "إنشاء وسم هنا…",
     "deleteRemote": "حذف الفرع البعيد",
     "delete": "حذف الفرع",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "إعادة أساس {count} التزام على هذا الفرع",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "إيقاف وضع Solo"
   },
   "stashMenu": {
     "apply": "تطبيق الستاش",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "الحافظة غير متاحة",
     "copyFailed": "تعذّر النسخ إلى الحافظة",
     "copied": "تم نسخ {target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "بعض الالتزامات المحددة غير محمّلة.",
+    "linearRangeRequired": "حدد نطاقًا متتابعًا وخطيًا على الفرع الحالي.",
+    "rebaseFromHead": "يجب أن يتضمن النطاق المحدد رأس الفرع الحالي.",
+    "rootCommitRange": "لا يمكن إعادة أساس نطاق يبدأ من الالتزام الجذري."
   },
   "copyTarget": {
     "branchName": "اسم الفرع",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "إظهار كل المؤلفين",
     "resetFilters": "إعادة ضبط مرشحات العرض",
     "showHiddenBranches": "إظهار الفروع المخفية ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "إيقاف وضع Solo ({count})",
+    "showHiddenRefs": "إظهار {count} من الوسوم/الفروع البعيدة المخفية"
   },
   "emptyFiltered": {
     "title": "لا توجد التزامات تطابق مرشحات العرض",
@@ -174,7 +174,7 @@
     "createBranch": "إنشاء فرع هنا"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "على أي فرع تريد إعادة أساس الالتزامات المحددة؟"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "إعادة أساس الفرع الحالي على هذا الالتزام"
 }

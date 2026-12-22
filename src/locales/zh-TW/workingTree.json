@@ -34,7 +34,7 @@
     "wipOn": "在 {branch} 上的 WIP",
     "wip": "WIP",
     "close": "關閉貯藏檔案",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "沒有可貯藏的變更。"
   },
   "commit": {
     "summary": "提交 {count} 個檔案的變更",
@@ -95,7 +95,7 @@
     "stageFile": "暫存檔案",
     "unstageFile": "取消暫存檔案",
     "applyStashedFile": "套用貯藏中的檔案",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "忽略並停止追蹤",
     "openInMergeTool": "在外部合併工具中開啟",
     "openInDiffTool": "在外部差異工具中開啟",
     "openInExternalEditor": "在外部編輯器中開啟",

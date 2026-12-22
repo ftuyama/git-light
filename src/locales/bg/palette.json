@@ -10,7 +10,7 @@
     "push": "Push",
     "pushTags": "Push на етикети",
     "prune": "Премахни остарели отдалечени",
-    "sync": "Sync (fetch + pull)",
+    "sync": "Синхронизиране (fetch + pull)",
     "refresh": "Обнови",
     "stash": "Stash промени",
     "popStash": "Pop stash",

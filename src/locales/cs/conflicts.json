@@ -30,7 +30,7 @@
     "noConflicts": "Všechny konflikty jsou vyřešeny. Jakmile jsou změny hotové, pokračujte.",
     "resolveToContinue": "Pro pokračování vyřešte všechny konflikty.",
     "markAllResolved": "Označit vše jako vyřešené",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Vyřešeno ({count})"
   },
   "merge": {
     "fileOf": "Soubor {current} z {total}",

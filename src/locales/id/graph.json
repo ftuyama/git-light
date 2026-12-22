@@ -44,11 +44,11 @@
     "copySha": "Salin SHA",
     "openOnGithub": "Buka di GitHub",
     "hideAuthor": "Sembunyikan commit dari {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Cherry-pick {count} commit…",
+    "squashCount": "Squash {count} commit…",
+    "rebaseSelection": "Rebase commit terpilih…",
+    "clearSelection": "Hapus pilihan",
+    "compareSelection": "Bandingkan commit terpilih",
     "copyTagName": "Salin Nama Tag"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "Buat Tag di Sini…",
     "deleteRemote": "Hapus Branch Remote",
     "delete": "Hapus Branch",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "Rebase {count} commit ke branch ini",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "Hentikan mode Solo"
   },
   "stashMenu": {
     "apply": "Terapkan Stash",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "Clipboard tidak tersedia",
     "copyFailed": "Tidak dapat menyalin ke clipboard",
     "copied": "Disalin {target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "Beberapa commit terpilih belum dimuat.",
+    "linearRangeRequired": "Pilih rentang berurutan dan linear pada branch saat ini.",
+    "rebaseFromHead": "Rentang terpilih harus mencakup ujung branch saat ini.",
+    "rootCommitRange": "Rentang yang dimulai dari commit akar tidak dapat di-rebase."
   },
   "copyTarget": {
     "branchName": "nama branch",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "Tampilkan semua penulis",
     "resetFilters": "Reset filter tampilan",
     "showHiddenBranches": "Tampilkan branch tersembunyi ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "Hentikan mode Solo ({count})",
+    "showHiddenRefs": "Tampilkan {count} tag/remote tersembunyi"
   },
   "emptyFiltered": {
     "title": "Tidak ada commit yang cocok dengan filter tampilan",
@@ -174,7 +174,7 @@
     "createBranch": "Buat branch di sini"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "Rebase commit terpilih ke branch yang mana?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "Rebase branch saat ini ke commit ini"
 }

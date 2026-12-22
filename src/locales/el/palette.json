@@ -2,7 +2,7 @@
   "title": "Παλέτα εντολών",
   "placeholder": "Πληκτρολογήστε εντολή ή κλάδο…",
   "empty": "Δεν υπάρχουν εντολές που να ταιριάζουν.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout του κλάδου {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch όλων (εκκαθάριση)",

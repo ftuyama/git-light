@@ -34,7 +34,7 @@
     "wipOn": "WIP على {branch}",
     "wip": "WIP",
     "close": "إغلاق ملفات الستاش",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "لا توجد تغييرات لتخزينها في الـ stash."
   },
   "commit": {
     "summary": "التزام تغييرات {count} ملف | الالتزام بتغييرات {count} ملف واحد | الالتزام بتغييرات {count} ملفان | الالتزام بتغييرات {count} ملفات | الالتزام بتغييرات {count} ملفًا | الالتزام بتغييرات {count} ملف",
@@ -95,7 +95,7 @@
     "stageFile": "تجهيز الملف",
     "unstageFile": "إلغاء تجهيز الملف",
     "applyStashedFile": "تطبيق ملف من الستاش",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "تجاهل وإيقاف التتبع",
     "openInMergeTool": "فتح في أداة دمج خارجية",
     "openInDiffTool": "فتح في أداة فروق خارجية",
     "openInExternalEditor": "فتح في محرر خارجي",

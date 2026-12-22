@@ -30,7 +30,7 @@
     "noConflicts": "Semua konflik telah diselesaikan. Lanjutkan saat perubahan sudah siap.",
     "resolveToContinue": "Selesaikan semua konflik untuk melanjutkan.",
     "markAllResolved": "Tandai Semua Selesai",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Selesai ({count})"
   },
   "merge": {
     "fileOf": "File {current} dari {total}",

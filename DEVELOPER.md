@@ -98,7 +98,8 @@ São Tomé and Príncipe, Timor-Leste, Macau) select `pt-PT`.
 - `src/locales/GLOSSARY.md` has the terminology table and the rules for adding
   strings. Read it before inventing a key.
 - `npm run test` runs `src/locales/parity.test.ts`, which fails when a locale
-  misses a key or ships an empty value.
+  misses a key, ships an empty value, drops a placeholder or uses the wrong
+  number of plural forms.
 - `npm run i18n:audit` counts user-visible literals still hardcoded in Vue
   templates and fails when the count grows past `scripts/i18n-baseline.json`.
   After a translation pass, refresh it with `node scripts/i18n-audit.mjs --update`.
@@ -115,8 +116,9 @@ use three (`one | few | many`); Croatian and Serbian use three
 (`one | few | other`); Slovak uses four (`one | few | many | other`); Hebrew
 uses three (`one | two | other`); Romanian uses three (`one | few | other`);
 Bengali uses two (`one | other`, with “one” for 0 and 1); Arabic uses six
-(`zero | one | two | few | many | other`). Add a `PLURAL_CATEGORY_ORDER` entry
-in `src/locales/index.ts` when the form count differs from English.
+(`zero | one | two | few | many | other`). French has two forms but treats 0 as
+singular. Add a `PLURAL_CATEGORY_ORDER` entry in `src/locales/index.ts` when
+either the form count or the category boundaries differ from English.
 Right-to-left locales go in `RTL_LOCALES` in `src/lib/locales.ts`. Norwegian
 ships Bokmål (`nb`) and also matches the bare `no` macrolanguage; `nn` (Nynorsk)
 is not covered. Serbian ships in Cyrillic and matches `sr-*` tags including

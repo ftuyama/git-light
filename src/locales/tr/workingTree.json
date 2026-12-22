@@ -34,7 +34,7 @@
     "wipOn": "{branch} üzerinde WIP",
     "wip": "WIP",
     "close": "Stash dosyalarını kapat",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Stash'e alınacak bir şey yok."
   },
   "commit": {
     "summary": "{count} dosyadaki değişiklikleri commit et",
@@ -95,7 +95,7 @@
     "stageFile": "Dosyayı hazırla",
     "unstageFile": "Dosyanın hazırlamasını kaldır",
     "applyStashedFile": "Stash'ten dosya uygula",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Yoksay ve İzlemeyi Durdur",
     "openInMergeTool": "Harici birleştirme aracında aç",
     "openInDiffTool": "Harici diff aracında aç",
     "openInExternalEditor": "Harici düzenleyicide aç",

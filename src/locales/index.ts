@@ -1125,11 +1125,14 @@ const messages = {
  * Plural category order per locale, matching the forms used in its catalogs.
  * vue-i18n has no built-in CLDR rules, so locales whose plural categories
  * differ from the default English pair (including zero handled as "one" in
- * Persian) declare one here.
+ * French and Persian) declare one here.
  */
-const PLURAL_CATEGORY_ORDER: Record<string, string[]> = {
+export const PLURAL_CATEGORY_ORDER: Record<string, string[]> = {
   ar: ['zero', 'one', 'two', 'few', 'many', 'other'],
+  fr: ['one', 'other'],
   uk: ['one', 'few', 'many'],
+  ru: ['one', 'few', 'many'],
+  pl: ['one', 'few', 'many'],
   cs: ['one', 'few', 'other'],
   hi: ['one', 'other'],
   fa: ['one', 'other'],

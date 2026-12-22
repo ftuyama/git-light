@@ -212,9 +212,9 @@
     "pushRejectedTitle": "プッシュが拒否されました",
     "pushRejectedMessage": "リモートには {branch} にないコミットがあります。\nPull で取り込むか、強制プッシュで上書きしてください。",
     "forcePush": "強制プッシュ",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "操作を中止しますか？",
+    "abortOperationMessage": "現在の{operation}を中止しますか？これまでに操作で行われた変更はロールバックされます。",
+    "abortOperationConfirm": "中止"
   },
   "toasts": {
     "couldNotOpen": "{path}を開けませんでした。",

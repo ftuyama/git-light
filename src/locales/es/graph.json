@@ -44,11 +44,11 @@
     "copySha": "Copiar SHA",
     "openOnGithub": "Abrir en GitHub",
     "hideAuthor": "Ocultar commits de {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Aplicar cherry-pick a {count} commits…",
+    "squashCount": "Hacer squash de {count} commits…",
+    "rebaseSelection": "Rebasar los commits seleccionados…",
+    "clearSelection": "Borrar selección",
+    "compareSelection": "Comparar commits seleccionados",
     "copyTagName": "Copiar nombre de la etiqueta"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "Crear etiqueta aquí…",
     "deleteRemote": "Eliminar rama remota",
     "delete": "Eliminar rama",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "Rebasar {count} commits sobre esta rama",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "Detener modo Solo"
   },
   "stashMenu": {
     "apply": "Aplicar stash",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "El portapapeles no está disponible",
     "copyFailed": "No se pudo copiar en el portapapeles",
     "copied": "Se copió {target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "Algunos commits seleccionados no están cargados.",
+    "linearRangeRequired": "Selecciona un rango contiguo y lineal en la rama actual.",
+    "rebaseFromHead": "El rango seleccionado debe incluir la punta de la rama actual.",
+    "rootCommitRange": "No se puede rebasar un rango que comienza en el commit raíz."
   },
   "copyTarget": {
     "branchName": "nombre de la rama",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "Mostrar todos los autores",
     "resetFilters": "Restablecer filtros de vista",
     "showHiddenBranches": "Mostrar ramas ocultas ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "Detener modo Solo ({count})",
+    "showHiddenRefs": "Mostrar {count} etiquetas/remotos ocultos"
   },
   "emptyFiltered": {
     "title": "Ningún commit coincide con los filtros",
@@ -174,7 +174,7 @@
     "createBranch": "Crear rama aquí"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "¿Sobre qué rama quieres rebasar los commits seleccionados?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "Rebasar la rama actual sobre este commit"
 }

@@ -44,11 +44,11 @@
     "copySha": "Копировать SHA",
     "openOnGithub": "Открыть на GitHub",
     "hideAuthor": "Скрыть коммиты автора {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Cherry-pick {count} коммитов…",
+    "squashCount": "Squash {count} коммитов…",
+    "rebaseSelection": "Rebase выбранных коммитов…",
+    "clearSelection": "Снять выделение",
+    "compareSelection": "Сравнить выбранные коммиты",
     "copyTagName": "Копировать имя тега"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "Создать тег здесь…",
     "deleteRemote": "Удалить удалённую ветку",
     "delete": "Удалить ветку",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "Rebase {count} коммитов на эту ветку",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "Остановить режим Solo"
   },
   "stashMenu": {
     "apply": "Применить stash",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "Буфер обмена недоступен",
     "copyFailed": "Не удалось скопировать в буфер обмена",
     "copied": "Скопировано: {target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "Некоторые выбранные коммиты не загружены.",
+    "linearRangeRequired": "Выберите непрерывный линейный диапазон в текущей ветке.",
+    "rebaseFromHead": "Выбранный диапазон должен включать вершину текущей ветки.",
+    "rootCommitRange": "Диапазон, начинающийся с корневого коммита, нельзя перебазировать."
   },
   "copyTarget": {
     "branchName": "имя ветки",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "Показать всех авторов",
     "resetFilters": "Сбросить фильтры просмотра",
     "showHiddenBranches": "Показать скрытые ветки ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "Остановить режим Solo ({count})",
+    "showHiddenRefs": "Показать {count} скрытых тегов/удалённых веток"
   },
   "emptyFiltered": {
     "title": "Нет коммитов, соответствующих фильтрам",
@@ -174,7 +174,7 @@
     "createBranch": "Создать ветку здесь"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "На какую ветку перебазировать выбранные коммиты?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "Перебазировать текущую ветку на этот коммит"
 }

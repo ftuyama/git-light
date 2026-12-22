@@ -10,10 +10,10 @@
     "loading": "커밋을 불러오는 중…",
     "empty": "베이스 ref를 입력하고 커밋을 불러와 리베이스 계획을 만드세요.",
     "start": "리베이스 시작",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "커밋 체리픽",
+    "cherryPickCount": "커밋 {count}개 선택됨",
+    "cherryPickWarning": "이 작업은 선택한 커밋을 순서대로 적용하여 현재 브랜치를 다시 작성합니다. 충돌이 발생할 수 있습니다.",
+    "startCherryPick": "체리픽"
   },
   "actions": {
     "pick": "Pick",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "베이스 ref를 입력하세요(예: HEAD~5 또는 브랜치)",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "루트 커밋에서 시작하는 범위는 스쿼시할 수 없습니다."
   }
 }

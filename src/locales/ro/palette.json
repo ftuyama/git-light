@@ -2,7 +2,7 @@
   "title": "Paletă de comenzi",
   "placeholder": "Scrie o comandă sau o ramură…",
   "empty": "Nicio comandă corespunzătoare.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout ramura {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch tot (cu prune)",

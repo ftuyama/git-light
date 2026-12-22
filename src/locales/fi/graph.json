@@ -85,7 +85,7 @@
     "editMessage": "Muokkaa stash-viestiä"
   },
   "stashRow": {
-    "wipOn": "WIP on {branch}",
+    "wipOn": "WIP: {branch}",
     "wip": "WIP",
     "unknownBase": "tuntematon kanta",
     "hint": "kanta {sha} · näkymän ulkopuolella",

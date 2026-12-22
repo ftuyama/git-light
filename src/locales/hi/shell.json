@@ -212,9 +212,9 @@
     "pushRejectedTitle": "पुश अस्वीकृत",
     "pushRejectedMessage": "रिमोट में ऐसे कमिट हैं जो {branch} में नहीं हैं।\nउन्हें मिलाने के लिए पुल करें या अधिलेखित करने के लिए फ़ोर्स पुश करें।",
     "forcePush": "फ़ोर्स पुश",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "ऑपरेशन रद्द करें?",
+    "abortOperationMessage": "वर्तमान {operation} रद्द करें? इस ऑपरेशन द्वारा अब तक किए गए बदलाव वापस लिए जाएँगे।",
+    "abortOperationConfirm": "रद्द करें"
   },
   "toasts": {
     "couldNotOpen": "{path} खोल नहीं सके।",

@@ -30,7 +30,7 @@
     "noConflicts": "Alla konflikter är lösta. Fortsätt när ändringarna är klara.",
     "resolveToContinue": "Lös alla konflikter för att fortsätta.",
     "markAllResolved": "Markera alla som lösta",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Lösta ({count})"
   },
   "merge": {
     "fileOf": "Fil {current} av {total}",

@@ -30,7 +30,7 @@
     "noConflicts": "Tüm çakışmalar çözüldü. Değişiklikler hazır olduğunda devam edin.",
     "resolveToContinue": "Devam etmek için tüm çakışmaları çözün.",
     "markAllResolved": "Tümünü Çözüldü Olarak İşaretle",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Çözüldü ({count})"
   },
   "merge": {
     "fileOf": "Dosya {current}/{total}",

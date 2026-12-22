@@ -30,7 +30,7 @@
     "noConflicts": "所有冲突均已解决。准备就绪后即可继续。",
     "resolveToContinue": "解决所有冲突后才能继续。",
     "markAllResolved": "全部标记为已解决",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "已解决 ({count})"
   },
   "merge": {
     "fileOf": "文件 {current}/{total}",

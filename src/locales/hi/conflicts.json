@@ -30,7 +30,7 @@
     "noConflicts": "सभी कॉन्फ़्लिक्ट हल हो गए हैं। परिवर्तन तैयार होने पर जारी रखें।",
     "resolveToContinue": "जारी रखने के लिए सभी कॉन्फ़्लिक्ट हल करें।",
     "markAllResolved": "सभी हल किए गए चिह्नित करें",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "हल किए गए ({count})"
   },
   "merge": {
     "fileOf": "फ़ाइल {current} / {total}",

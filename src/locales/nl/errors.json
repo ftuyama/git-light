@@ -4,7 +4,7 @@
   "RepositoryNotFound": "De repository kon niet worden gevonden.",
   "NotARepository": "Deze map is geen Git-repository.",
   "BareRepository": "Bare repositories worden niet ondersteund.",
-  "DetachedHead": "HEAD is detached.",
+  "DetachedHead": "HEAD is losgekoppeld.",
   "RemoteRejected": "De remote heeft de push geweigerd.",
   "NothingToCommit": "Er zijn geen gestagede wijzigingen om te committen.",
   "Network": "Er is een netwerkfout opgetreden bij het benaderen van de remote.",

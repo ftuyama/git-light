@@ -34,7 +34,7 @@
     "wipOn": "WIP trên {branch}",
     "wip": "WIP",
     "close": "Đóng tệp của stash",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Không có gì để stash."
   },
   "commit": {
     "summary": "Commit thay đổi cho {count} tệp",
@@ -95,7 +95,7 @@
     "stageFile": "Stage tệp",
     "unstageFile": "Bỏ stage tệp",
     "applyStashedFile": "Áp dụng tệp từ stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Bỏ qua và ngừng theo dõi",
     "openInMergeTool": "Mở trong công cụ hợp nhất bên ngoài",
     "openInDiffTool": "Mở trong công cụ so sánh bên ngoài",
     "openInExternalEditor": "Mở trong trình soạn thảo bên ngoài",

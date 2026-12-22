@@ -34,7 +34,7 @@
     "wipOn": "WIP op {branch}",
     "wip": "WIP",
     "close": "Stashbestanden sluiten",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Niets om in een stash op te slaan."
   },
   "commit": {
     "summary": "Wijzigingen committen naar {count} bestand | Wijzigingen committen naar {count} bestanden",
@@ -95,7 +95,7 @@
     "stageFile": "Bestand stagen",
     "unstageFile": "Bestand unstagen",
     "applyStashedFile": "Bestand uit stash toepassen",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Negeren en niet langer volgen",
     "openInMergeTool": "Openen in extern samenvoegprogramma",
     "openInDiffTool": "Openen in externe diff-tool",
     "openInExternalEditor": "Openen in externe editor",

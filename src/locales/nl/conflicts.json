@@ -30,7 +30,7 @@
     "noConflicts": "Alle conflicten zijn opgelost. Ga verder wanneer de wijzigingen klaar zijn.",
     "resolveToContinue": "Los alle conflicten op om verder te gaan.",
     "markAllResolved": "Alles als opgelost markeren",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Opgelost ({count})"
   },
   "merge": {
     "fileOf": "Bestand {current} van {total}",

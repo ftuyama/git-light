@@ -212,9 +212,9 @@
     "pushRejectedTitle": "推送被拒绝",
     "pushRejectedMessage": "远程包含 {branch} 中没有的提交。\n请执行拉取合并，或强制推送覆盖。",
     "forcePush": "强制推送",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "中止操作？",
+    "abortOperationMessage": "中止当前的{operation}吗？操作到目前为止所做的更改将被回滚。",
+    "abortOperationConfirm": "中止"
   },
   "toasts": {
     "couldNotOpen": "无法打开 {path}。",

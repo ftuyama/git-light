@@ -44,11 +44,11 @@
     "copySha": "Sao chép SHA",
     "openOnGithub": "Mở trên GitHub",
     "hideAuthor": "Ẩn commit của {name}",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "Cherry-pick {count} commit…",
+    "squashCount": "Squash {count} commit…",
+    "rebaseSelection": "Rebase các commit đã chọn…",
+    "clearSelection": "Bỏ chọn",
+    "compareSelection": "So sánh các commit đã chọn",
     "copyTagName": "Sao chép tên thẻ"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "Tạo thẻ tại đây…",
     "deleteRemote": "Xóa nhánh remote",
     "delete": "Xóa nhánh",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "Rebase {count} commit lên nhánh này",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "Dừng chế độ Solo"
   },
   "stashMenu": {
     "apply": "Áp dụng stash",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "Clipboard không khả dụng",
     "copyFailed": "Không thể sao chép vào clipboard",
     "copied": "Đã sao chép {target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "Một số commit đã chọn chưa được tải.",
+    "linearRangeRequired": "Chọn một khoảng liền kề, tuyến tính trên nhánh hiện tại.",
+    "rebaseFromHead": "Khoảng đã chọn phải bao gồm đầu nhánh hiện tại.",
+    "rootCommitRange": "Không thể rebase khoảng bắt đầu từ commit gốc."
   },
   "copyTarget": {
     "branchName": "tên nhánh",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "Hiện tất cả tác giả",
     "resetFilters": "Đặt lại bộ lọc hiển thị",
     "showHiddenBranches": "Hiện các nhánh bị ẩn ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "Dừng chế độ Solo ({count})",
+    "showHiddenRefs": "Hiện {count} thẻ/remote bị ẩn"
   },
   "emptyFiltered": {
     "title": "Không có commit nào khớp bộ lọc hiển thị",
@@ -174,7 +174,7 @@
     "createBranch": "Tạo nhánh tại đây"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "Rebase các commit đã chọn lên nhánh nào?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "Rebase nhánh hiện tại lên commit này"
 }

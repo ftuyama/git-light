@@ -2,7 +2,7 @@
   "title": "Palet perintah",
   "placeholder": "Ketik perintah atau branch…",
   "empty": "Tidak ada perintah yang cocok.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout branch {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch Semua (prune)",
@@ -17,7 +17,7 @@
     "merge": "Merge Branch…",
     "rebase": "Rebase ke…",
     "interactiveRebase": "Rebase Interaktif…",
-    "cherryPick": "Cherry Pick Commit…",
+    "cherryPick": "Cherry-pick commit…",
     "createBranch": "Buat Branch…",
     "createTag": "Buat Tag…",
     "bisect": "Mulai Bisect…",

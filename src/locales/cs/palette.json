@@ -2,7 +2,7 @@
   "title": "Paleta příkazů",
   "placeholder": "Zadejte příkaz nebo větev…",
   "empty": "Žádné odpovídající příkazy.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout větve {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch vše (prune)",

@@ -11,9 +11,9 @@ matters more than a "nicer" individual translation.
 | `en` | English | Source of truth. Every other locale mirrors its key set. |
 | `pt-BR` | Português (Brasil) | Also used for bare `pt`, `pt-BR` and unrecognised `pt-*` fallbacks. |
 | `pt-PT` | Português (Portugal) | Used for `pt-PT` and European-standard variants (`pt-AO`, `pt-MZ`, `pt-CV`, `pt-GW`, `pt-ST`, `pt-TL`, `pt-MO`). Two plural forms. |
-| `zh-CN` | 简体中文 (Simplified Chinese) | `zh-TW`/`zh-Hant` are **not** covered yet. |
+| `zh-CN` | 简体中文 (Simplified Chinese) | Also used for `zh`, `zh-CN`, `zh-Hans`, `zh-SG`. No plural forms: **single** form. |
 | `es` | Español | Also used for `es-*` (es-419, es-MX, …) at detection time. |
-| `fr` | Français | Also used for `fr-*` (fr-CA, …) at detection time. |
+| `fr` | Français | Also used for `fr-*` (fr-CA, …) at detection time. Two plural forms; zero uses the singular. |
 | `de` | Deutsch | Also used for `de-*` (de-AT, de-CH, …) at detection time. |
 | `ja` | 日本語 (Japanese) | No plural forms: count messages use a **single** form. |
 | `it` | Italiano | Also used for `it-*` (it-CH, …) at detection time. Two plural forms. |
@@ -85,19 +85,21 @@ file, never in `common.json` as a one-off.
 - `camelCase`, max 3 levels deep (`graph.toolbar.scopeAll`).
 - Keys describe **meaning**, not English text: `actions.discard`, not `discardChangesButton`.
 - Dot paths are the contract; the parity test compares flattened keys, so
-  renaming a key is a breaking change across all three locales.
+  renaming a key is a breaking change across all locales.
 - Components use `$t('graph.toolbar.scopeAll')` (global injection) — no import.
 - Code outside components (stores, menus, toasts) uses
   `translate('...')` from `@/locales`.
 - Interpolation is named: `{count}`, `{name}`, `{path}` — never concatenate
   translated fragments.
 - Plurals use vue-i18n pipe syntax: `{count} commit | {count} commits`.
-  pt-BR, pt-PT, el and it also have two forms; fa, da, fi, nb, bg, ca and bn
+  pt-BR, pt-PT, el and it also have two forms; fr, fa, da, fi, nb, bg, ca and bn
   have two; zh-CN, zh-TW, ja, ko, th, id, vi, ms and hu (after numerals) use a
   **single** form. ru, pl, uk, cs, hr and sr use three; he uses three
   (`one | two | other`); ro uses three (`one | few | other`); sk uses four
   (`one | few | many | other`); ar uses six and must follow
-  `zero | one | two | few | many | other`.
+  `zero | one | two | few | many | other`. Locales whose category boundaries
+  differ from English, even with the same form count (fr: zero is `one`), need
+  an entry in `PLURAL_CATEGORY_ORDER` in `src/locales/index.ts`.
 - Sentence case for sentences, no trailing period for labels and buttons.
 - Never put HTML in messages; build markup around the string.
 - Empty values are rejected by the parity test.

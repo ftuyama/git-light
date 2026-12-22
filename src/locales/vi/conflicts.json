@@ -30,7 +30,7 @@
     "noConflicts": "Mọi xung đột đã được giải quyết. Hãy tiếp tục khi các thay đổi đã sẵn sàng.",
     "resolveToContinue": "Giải quyết mọi xung đột để tiếp tục.",
     "markAllResolved": "Đánh dấu tất cả đã giải quyết",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Đã giải quyết ({count})"
   },
   "merge": {
     "fileOf": "Tệp {current} / {total}",

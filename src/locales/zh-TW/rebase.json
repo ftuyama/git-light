@@ -10,10 +10,10 @@
     "loading": "正在載入提交…",
     "empty": "輸入基底參照並載入提交，以建立變基計畫。",
     "start": "開始變基",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "揀選提交",
+    "cherryPickCount": "已選取 {count} 個提交",
+    "cherryPickWarning": "這會依序套用所選提交來改寫目前分支。可能會發生衝突。",
+    "startCherryPick": "揀選"
   },
   "actions": {
     "pick": "保留",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "請輸入基底參照（例如 HEAD~5 或分支）",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "無法壓縮從根提交開始的範圍。"
   }
 }

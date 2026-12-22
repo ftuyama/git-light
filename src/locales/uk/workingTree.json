@@ -34,7 +34,7 @@
     "wipOn": "WIP на {branch}",
     "wip": "WIP",
     "close": "Закрити файли stash",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Немає чого зберегти в stash."
   },
   "commit": {
     "summary": "Закомітити зміни у {count} файлі | Закомітити зміни у {count} файлах | Закомітити зміни у {count} файлах",
@@ -95,7 +95,7 @@
     "stageFile": "Додати файл до індексу",
     "unstageFile": "Прибрати файл з індексу",
     "applyStashedFile": "Застосувати файл зі stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Ігнорувати та припинити відстеження",
     "openInMergeTool": "Відкрити у зовнішньому інструменті злиття",
     "openInDiffTool": "Відкрити у зовнішньому інструменті порівняння",
     "openInExternalEditor": "Відкрити у зовнішньому редакторі",

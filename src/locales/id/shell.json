@@ -212,9 +212,9 @@
     "pushRejectedTitle": "Push ditolak",
     "pushRejectedMessage": "Remote memiliki commit yang tidak dimiliki {branch}.\nLakukan Pull untuk menggabungkannya atau Force Push untuk menimpanya.",
     "forcePush": "Force Push",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "Batalkan operasi?",
+    "abortOperationMessage": "Batalkan {operation} saat ini? Perubahan yang sudah dilakukan operasi ini akan dikembalikan.",
+    "abortOperationConfirm": "Batalkan"
   },
   "toasts": {
     "couldNotOpen": "Tidak dapat membuka {path}.",

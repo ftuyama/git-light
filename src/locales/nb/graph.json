@@ -93,7 +93,7 @@
     "title": "Stash opprettet over {base}. Denne committen er ikke i det innlastede vinduet (last inn flere commits) eller ble skrevet om av amend/rebase – i så fall kan du bruke stashen manuelt på etterfølgercommitten.",
     "titleWithSubject": "Stash opprettet over {base}, “{subject}”. Denne committen er ikke i det innlastede vinduet (last inn flere commits) eller ble skrevet om av amend/rebase – i så fall kan du bruke stashen manuelt på etterfølgercommitten.",
     "boxTitleNoBase": "Stash (ukjent base)",
-    "boxTitle": "Stash over {sha}",
+    "boxTitle": "Stash på {sha}",
     "boxTitleOutsideView": "Stash over {sha} – utenfor den innlastede visningen",
     "boxTitleOutsideViewWithSubject": "Stash over {sha} “{subject}” – utenfor den innlastede visningen"
   },

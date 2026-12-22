@@ -30,7 +30,7 @@
     "noConflicts": "تم حل كل التعارضات. تابع عندما تصبح التغييرات جاهزة.",
     "resolveToContinue": "حل كل التعارضات للمتابعة.",
     "markAllResolved": "وضع علامة محلول على الكل",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "تم الحل ({count})"
   },
   "merge": {
     "fileOf": "الملف {current} من {total}",

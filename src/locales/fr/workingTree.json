@@ -34,7 +34,7 @@
     "wipOn": "WIP sur {branch}",
     "wip": "WIP",
     "close": "Fermer les fichiers du stash",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Rien à remiser."
   },
   "commit": {
     "summary": "Committer les modifications de {count} fichier | Committer les modifications de {count} fichiers",
@@ -95,7 +95,7 @@
     "stageFile": "Indexer le fichier",
     "unstageFile": "Désindexer le fichier",
     "applyStashedFile": "Appliquer le fichier du stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Ignorer et arrêter le suivi",
     "openInMergeTool": "Ouvrir dans un outil de fusion externe",
     "openInDiffTool": "Ouvrir dans un outil de diff externe",
     "openInExternalEditor": "Ouvrir dans un éditeur externe",

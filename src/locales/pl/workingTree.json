@@ -34,7 +34,7 @@
     "wipOn": "WIP na {branch}",
     "wip": "WIP",
     "close": "Zamknij pliki stasha",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Nie ma czego odłożyć do stasha."
   },
   "commit": {
     "summary": "Zacommituj zmiany w {count} pliku | Zacommituj zmiany w {count} plikach | Zacommituj zmiany w {count} plikach",
@@ -95,7 +95,7 @@
     "stageFile": "Dodaj plik do stagingu",
     "unstageFile": "Usuń plik ze stagingu",
     "applyStashedFile": "Zastosuj plik ze schowka",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Ignoruj i przestań śledzić",
     "openInMergeTool": "Otwórz w zewnętrznym narzędziu scalania",
     "openInDiffTool": "Otwórz w zewnętrznym narzędziu diff",
     "openInExternalEditor": "Otwórz w zewnętrznym edytorze",

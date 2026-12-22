@@ -34,7 +34,7 @@
     "wipOn": "WIP в {branch}",
     "wip": "WIP",
     "close": "Закрыть файлы stash",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "Нечего сохранить в stash."
   },
   "commit": {
     "summary": "Закоммитить изменения в {count} файл | Закоммитить изменения в {count} файла | Закоммитить изменения в {count} файлов",
@@ -95,7 +95,7 @@
     "stageFile": "Добавить файл в индекс",
     "unstageFile": "Убрать файл из индекса",
     "applyStashedFile": "Применить файл из stash",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "Игнорировать и перестать отслеживать",
     "openInMergeTool": "Открыть во внешнем инструменте слияния",
     "openInDiffTool": "Открыть во внешнем инструменте сравнения",
     "openInExternalEditor": "Открыть во внешнем редакторе",

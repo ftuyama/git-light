@@ -2,7 +2,7 @@
   "title": "Komentopaletti",
   "placeholder": "Kirjoita komento tai branch…",
   "empty": "Ei vastaavia komentoja.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout haaran {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetchaa kaikki (karsi)",

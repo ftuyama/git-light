@@ -212,9 +212,9 @@
     "pushRejectedTitle": "푸시 거부됨",
     "pushRejectedMessage": "원격에 {branch}에 없는 커밋이 있습니다.\n풀로 통합하거나 강제 푸시로 덮어쓰세요.",
     "forcePush": "강제 푸시",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "작업을 중단할까요?",
+    "abortOperationMessage": "현재 {operation} 작업을 중단할까요? 지금까지 작업한 변경 사항이 롤백됩니다.",
+    "abortOperationConfirm": "중단"
   },
   "toasts": {
     "couldNotOpen": "{path} 경로를 열지 못했습니다.",

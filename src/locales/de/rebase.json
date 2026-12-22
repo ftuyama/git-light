@@ -10,10 +10,10 @@
     "loading": "Commits werden geladen…",
     "empty": "Geben Sie eine Basis-Ref ein und laden Sie Commits, um Ihren Rebase-Plan zu erstellen.",
     "start": "Rebase starten",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "Commits cherry-picken",
+    "cherryPickCount": "{count} Commits ausgewählt",
+    "cherryPickWarning": "Dies schreibt den aktuellen Branch um, indem die ausgewählten Commits der Reihe nach angewendet werden. Es können Konflikte auftreten.",
+    "startCherryPick": "Cherry-Pick"
   },
   "actions": {
     "pick": "Pick",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "Geben Sie eine Basis-Ref ein (z. B. HEAD~5 oder einen Branch)",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "Ein Bereich, der am Root-Commit beginnt, kann nicht gesquasht werden."
   }
 }

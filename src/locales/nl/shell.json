@@ -93,7 +93,7 @@
   },
   "tabs": {
     "management": "Repositorybeheer",
-    "openList": "Open repositories",
+    "openList": "Geopende repositories",
     "closeTabAria": "Repositorytabblad sluiten",
     "openAria": "Repository openen",
     "closeTab": "Tabblad sluiten",
@@ -212,9 +212,9 @@
     "pushRejectedTitle": "Push geweigerd",
     "pushRejectedMessage": "De remote heeft commits die {branch} niet heeft.\nPull om ze te integreren of geforceerd pushen om ze te overschrijven.",
     "forcePush": "Geforceerd pushen",
-    "abortOperationTitle": "Abort operation?",
-    "abortOperationMessage": "Abort the current {operation}? Changes made so far by the operation will be rolled back.",
-    "abortOperationConfirm": "Abort"
+    "abortOperationTitle": "Bewerking afbreken?",
+    "abortOperationMessage": "Huidige {operation} afbreken? Wijzigingen die tot nu toe zijn aangebracht, worden teruggedraaid.",
+    "abortOperationConfirm": "Afbreken"
   },
   "toasts": {
     "couldNotOpen": "Kon {path} niet openen.",

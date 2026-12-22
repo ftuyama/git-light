@@ -143,8 +143,9 @@ abstractions, and no error handling for states that cannot occur.
 
 Adding UI copy, a new domain key or an entire locale has a defined process:
 see [Translations](DEVELOPER.md#translations-i18n) in the developer guide.
-`src/locales/parity.test.ts` fails when a locale misses a key or ships an empty
-value, so a translation is not complete until every catalog is updated.
+`src/locales/parity.test.ts` fails when a locale misses a key, ships an empty
+value, drops a placeholder or uses the wrong number of plural forms, so a
+translation is not complete until every catalog is updated.
 
 ## Generated files
 

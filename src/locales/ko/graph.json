@@ -44,11 +44,11 @@
     "copySha": "SHA 복사",
     "openOnGithub": "GitHub에서 열기",
     "hideAuthor": "{name}의 커밋 숨기기",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "커밋 {count}개 체리픽…",
+    "squashCount": "커밋 {count}개 스쿼시…",
+    "rebaseSelection": "선택한 커밋 리베이스…",
+    "clearSelection": "선택 해제",
+    "compareSelection": "선택한 커밋 비교",
     "copyTagName": "태그 이름 복사"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "여기에 태그 만들기…",
     "deleteRemote": "리모트 브랜치 삭제",
     "delete": "브랜치 삭제",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "커밋 {count}개를 이 브랜치로 리베이스",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "솔로 모드 종료"
   },
   "stashMenu": {
     "apply": "스태시 적용",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "클립보드를 사용할 수 없습니다",
     "copyFailed": "클립보드에 복사하지 못했습니다",
     "copied": "{target} 복사됨",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "선택한 커밋 중 일부가 로드되지 않았습니다.",
+    "linearRangeRequired": "현재 브랜치에서 연속된 선형 범위를 선택하세요.",
+    "rebaseFromHead": "선택한 범위에 현재 브랜치의 팁이 포함되어야 합니다.",
+    "rootCommitRange": "루트 커밋에서 시작하는 범위는 리베이스할 수 없습니다."
   },
   "copyTarget": {
     "branchName": "브랜치 이름",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "모든 작성자 표시",
     "resetFilters": "보기 필터 초기화",
     "showHiddenBranches": "숨긴 브랜치 표시 ({count})",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "솔로 모드 종료 ({count})",
+    "showHiddenRefs": "숨긴 태그/리모트 {count}개 표시"
   },
   "emptyFiltered": {
     "title": "보기 필터와 일치하는 커밋이 없습니다",
@@ -174,7 +174,7 @@
     "createBranch": "여기에 브랜치 만들기"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "선택한 커밋을 어느 브랜치로 리베이스할까요?"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "현재 브랜치를 이 커밋으로 리베이스"
 }

@@ -2,7 +2,7 @@
   "title": "Palet arahan",
   "placeholder": "Taip arahan atau cabang…",
   "empty": "Tiada arahan sepadan.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout cabang {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch Semua (pangkas)",
@@ -17,7 +17,7 @@
     "merge": "Merge Cabang…",
     "rebase": "Rebase ke…",
     "interactiveRebase": "Rebase Interaktif…",
-    "cherryPick": "Cherry Pick Commit…",
+    "cherryPick": "Cherry-pick commit…",
     "createBranch": "Cipta Cabang…",
     "createTag": "Cipta Tag…",
     "bisect": "Mulakan Bisect…",

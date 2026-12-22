@@ -31,7 +31,7 @@
     "summary": "{count} tiedosto muuttui branchissa {branch} | {count} tiedostoa muuttui branchissa {branch}"
   },
   "stash": {
-    "wipOn": "WIP on {branch}",
+    "wipOn": "WIP: {branch}",
     "wip": "WIP",
     "close": "Sulje stash-tiedostot",
     "nothingToStash": "Ei stashattavaa."

@@ -34,7 +34,7 @@
     "wipOn": "{branch} の WIP",
     "wip": "WIP",
     "close": "スタッシュのファイルを閉じる",
-    "nothingToStash": "Nothing to stash."
+    "nothingToStash": "スタッシュする変更はありません。"
   },
   "commit": {
     "summary": "{count}件のファイルへの変更をコミット",
@@ -95,7 +95,7 @@
     "stageFile": "ファイルをステージ",
     "unstageFile": "ファイルのステージを解除",
     "applyStashedFile": "スタッシュからファイルを適用",
-    "ignoreAndStopTracking": "Ignore and Stop Tracking",
+    "ignoreAndStopTracking": "無視して追跡を停止",
     "openInMergeTool": "外部マージツールで開く",
     "openInDiffTool": "外部差分ツールで開く",
     "openInExternalEditor": "外部エディターで開く",

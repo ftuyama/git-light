@@ -30,7 +30,7 @@
     "noConflicts": "すべての競合が解決されました。変更の準備ができたら続行してください。",
     "resolveToContinue": "続行するにはすべての競合を解決してください。",
     "markAllResolved": "すべて解決済みにする",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "解決済み ({count})"
   },
   "merge": {
     "fileOf": "ファイル {current} / {total}",

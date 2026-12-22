@@ -2,7 +2,7 @@
   "title": "Bảng lệnh",
   "placeholder": "Nhập lệnh hoặc nhánh…",
   "empty": "Không có lệnh nào khớp.",
-  "checkoutBranch": "Checkout {branch}",
+  "checkoutBranch": "Checkout nhánh {branch}",
   "commands": {
     "fetch": "Fetch",
     "fetchAll": "Fetch tất cả (prune)",

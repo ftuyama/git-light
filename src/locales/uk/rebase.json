@@ -10,10 +10,10 @@
     "loading": "Завантаження комітів…",
     "empty": "Введіть базовий ref і завантажте коміти, щоб скласти план rebase.",
     "start": "Почати rebase",
-    "cherryPickTitle": "Cherry Pick Commits",
-    "cherryPickCount": "{count} commits selected",
-    "cherryPickWarning": "This rewrites the current branch by applying the selected commits in order. Conflicts may occur.",
-    "startCherryPick": "Cherry Pick"
+    "cherryPickTitle": "Cherry-pick комітів",
+    "cherryPickCount": "Вибрано комітів: {count}",
+    "cherryPickWarning": "Це перепише поточну гілку, застосовуючи вибрані коміти по черзі. Можливі конфлікти.",
+    "startCherryPick": "Cherry-pick"
   },
   "actions": {
     "pick": "Pick",
@@ -29,6 +29,6 @@
   },
   "toast": {
     "baseRequired": "Введіть базовий ref (наприклад, HEAD~5 або гілку)",
-    "rootCommit": "Cannot squash a range that starts at the root commit."
+    "rootCommit": "Не можна об'єднати (squash) діапазон, що починається з кореневого коміту."
   }
 }

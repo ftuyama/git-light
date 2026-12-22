@@ -44,11 +44,11 @@
     "copySha": "复制 SHA",
     "openOnGithub": "在 GitHub 上打开",
     "hideAuthor": "隐藏 {name} 的提交",
-    "cherryPickCount": "Cherry Pick {count} Commits…",
-    "squashCount": "Squash {count} Commits…",
-    "rebaseSelection": "Rebase Selected Commits…",
-    "clearSelection": "Clear Selection",
-    "compareSelection": "Compare Selected Commits",
+    "cherryPickCount": "拣选 {count} 个提交…",
+    "squashCount": "压缩 {count} 个提交…",
+    "rebaseSelection": "变基所选提交…",
+    "clearSelection": "清除选择",
+    "compareSelection": "比较所选提交",
     "copyTagName": "复制标签名"
   },
   "branchMenu": {
@@ -74,9 +74,9 @@
     "createTag": "在此创建标签…",
     "deleteRemote": "删除远程分支",
     "delete": "删除分支",
-    "rebaseSelectionOnto": "Rebase {count} Commits onto This Branch",
+    "rebaseSelectionOnto": "将 {count} 个提交变基到当前分支",
     "solo": "Solo",
-    "stopSolo": "Stop Soloing"
+    "stopSolo": "停止 Solo 模式"
   },
   "stashMenu": {
     "apply": "应用贮藏",
@@ -117,10 +117,10 @@
     "clipboardUnavailable": "剪贴板不可用",
     "copyFailed": "无法复制到剪贴板",
     "copied": "已复制{target}",
-    "selectionNotLoaded": "Some selected commits are not loaded.",
-    "linearRangeRequired": "Select a contiguous, linear range on the current branch.",
-    "rebaseFromHead": "The selected range must include the current branch tip.",
-    "rootCommitRange": "A range starting at the root commit cannot be rebased."
+    "selectionNotLoaded": "部分所选提交尚未加载。",
+    "linearRangeRequired": "在当前分支上选择一段连续的线性范围。",
+    "rebaseFromHead": "所选范围必须包含当前分支的顶端提交。",
+    "rootCommitRange": "不能对从根提交开始的范围执行变基。"
   },
   "copyTarget": {
     "branchName": "分支名",
@@ -160,8 +160,8 @@
     "clearHiddenAuthors": "显示所有作者",
     "resetFilters": "重置视图筛选",
     "showHiddenBranches": "显示隐藏的分支（{count}）",
-    "stopSoloing": "Stop Soloing ({count})",
-    "showHiddenRefs": "Show {count} Hidden Tags/Remotes"
+    "stopSoloing": "停止 Solo 模式（{count}）",
+    "showHiddenRefs": "显示 {count} 个隐藏的标签/远程"
   },
   "emptyFiltered": {
     "title": "没有提交符合视图筛选",
@@ -174,7 +174,7 @@
     "createBranch": "在此创建分支"
   },
   "prompts": {
-    "rebaseSelectionMessage": "Rebase the selected commits onto which branch?"
+    "rebaseSelectionMessage": "要将所选提交变基到哪个分支？"
   },
-  "rebaseFromHere": "Rebase Current Branch onto This Commit"
+  "rebaseFromHere": "将当前分支变基到此提交"
 }

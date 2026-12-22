@@ -30,7 +30,7 @@
     "noConflicts": "Все конфликты разрешены. Продолжите, когда изменения будут готовы.",
     "resolveToContinue": "Разрешите все конфликты, чтобы продолжить.",
     "markAllResolved": "Отметить все как разрешённые",
-    "resolvedFiles": "Resolved ({count})"
+    "resolvedFiles": "Разрешено ({count})"
   },
   "merge": {
     "fileOf": "Файл {current} из {total}",
