@@ -43,7 +43,8 @@
     "reveal": "Показати у Finder",
     "remove": "Видалити worktree",
     "removeAndDeleteBranch": "Видалити worktree та гілку",
-    "add": "Додати worktree"
+    "add": "Додати worktree",
+    "refreshWips": "Оновити WIPs"
   },
   "favorites": {
     "empty": "Закріпіть гілки, щоб побачити їх тут"

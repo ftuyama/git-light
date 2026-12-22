@@ -196,7 +196,13 @@ const moreMenu = computed<MenuItem[]>(() => {
     items.push({
       label: t('shell.toolbar.cherryPick'),
       icon: Cherry,
-      onSelect: () => repo.cherryPickCommit(selection.selectedSha ?? undefined),
+      onSelect: () => {
+        if (selection.selectedShas.length > 1) {
+          interactiveRebase.openCherryPick(selection.selectedShas)
+          return
+        }
+        void repo.cherryPickCommit(selection.selectedSha ?? undefined)
+      },
     })
   }
   items.push({ label: t('shell.toolbar.merge'), icon: GitMerge, children: mergeMenu.value })

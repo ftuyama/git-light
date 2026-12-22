@@ -43,7 +43,8 @@
     "reveal": "Toon in Finder",
     "remove": "Worktree verwijderen",
     "removeAndDeleteBranch": "Worktree verwijderen en branch verwijderen",
-    "add": "Worktree toevoegen"
+    "add": "Worktree toevoegen",
+    "refreshWips": "WIPs vernieuwen"
   },
   "favorites": {
     "empty": "Zet branches vast om ze hier te zien"

@@ -43,7 +43,8 @@
     "reveal": "Reveal in Finder",
     "remove": "Remove this worktree",
     "removeAndDeleteBranch": "Remove worktree and delete branch",
-    "add": "Add worktree"
+    "add": "Add worktree",
+    "refreshWips": "Refresh WIPs"
   },
   "favorites": {
     "empty": "Pin branches to see them here"

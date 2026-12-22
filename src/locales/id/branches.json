@@ -43,7 +43,8 @@
     "reveal": "Tampilkan di Finder",
     "remove": "Hapus Worktree",
     "removeAndDeleteBranch": "Hapus worktree dan hapus cabang",
-    "add": "Tambah worktree"
+    "add": "Tambah worktree",
+    "refreshWips": "Muat ulang WIPs"
   },
   "favorites": {
     "empty": "Sematkan branch untuk melihatnya di sini"

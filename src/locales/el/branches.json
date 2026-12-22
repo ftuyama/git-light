@@ -43,7 +43,8 @@
     "reveal": "Εμφάνιση στον Finder",
     "remove": "Αφαίρεση αυτού του worktree",
     "removeAndDeleteBranch": "Αφαίρεση worktree και διαγραφή κλάδου",
-    "add": "Προσθήκη worktree"
+    "add": "Προσθήκη worktree",
+    "refreshWips": "Ανανέωση WIPs"
   },
   "favorites": {
     "empty": "Καρφιτσώστε κλάδους για να τους βλέπετε εδώ"

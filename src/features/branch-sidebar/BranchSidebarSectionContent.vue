@@ -5,6 +5,7 @@ import {
   EyeOff,
   Folder,
   FolderOpen,
+  Home,
   Inbox,
   MoreVertical,
   Star,
@@ -17,6 +18,7 @@ import DropdownMenu from '@/components/ui/DropdownMenu.vue'
 import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
 import type { MenuItem } from '@/components/ui/menu'
 import { remoteProviderFor, type RemoteProvider } from '@/lib/git/remoteProvider'
+import { isLinkedWorktree } from '@/lib/git/worktree'
 import BranchRow from './BranchRow.vue'
 import SidebarVirtualList from './SidebarVirtualList.vue'
 import { sortCurrentBranchFirst } from './sortBranches'
@@ -307,19 +309,18 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
       <div
         class="flex h-8 cursor-pointer items-center gap-2 rounded-md pe-2 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
       >
-        <TreePine :size="13" class="text-[var(--color-success)]" />
+        <Home
+          v-if="!isLinkedWorktree(worktree.path, repo.worktrees)"
+          :size="13"
+          class="shrink-0 text-[var(--color-success)]"
+        />
+        <TreePine v-else :size="13" class="shrink-0 text-[var(--color-success)]" />
         <div class="min-w-0 flex-1">
           <div class="truncate">{{ worktree.path }}</div>
           <div class="truncate text-[10px] text-[var(--color-fg-subtle)]">{{ worktree.branch }}</div>
         </div>
       </div>
     </ContextMenu>
-    <button
-      class="mx-2 mt-1 w-[calc(100%-1rem)] rounded-md px-2 py-1 text-start text-xs text-[var(--color-accent)] hover:bg-[var(--color-hover)]"
-      @click="repo.addWorktree()"
-    >
-      <span aria-hidden="true">+</span> {{ $t('branches.worktrees.add') }}
-    </button>
   </template>
 
   <template v-else>

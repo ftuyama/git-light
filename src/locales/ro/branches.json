@@ -43,7 +43,8 @@
     "reveal": "Arată în Finder",
     "remove": "Elimină acest worktree",
     "removeAndDeleteBranch": "Elimină worktree-ul și șterge ramura",
-    "add": "Adaugă worktree"
+    "add": "Adaugă worktree",
+    "refreshWips": "Reîmprospătează WIPs"
   },
   "favorites": {
     "empty": "Fixează ramuri pentru a le vedea aici"

@@ -43,7 +43,8 @@
     "reveal": "إظهار في Finder",
     "remove": "إزالة شجرة العمل",
     "removeAndDeleteBranch": "إزالة شجرة العمل وحذف الفرع",
-    "add": "إضافة شجرة عمل"
+    "add": "إضافة شجرة عمل",
+    "refreshWips": "تحديث WIPs"
   },
   "favorites": {
     "empty": "ثبّت الفروع لتظهر هنا"

@@ -43,7 +43,8 @@
     "reveal": "Zobraziť vo Finderi",
     "remove": "Odstrániť tento worktree",
     "removeAndDeleteBranch": "Odstrániť worktree a zmazať vetvu",
-    "add": "Pridať worktree"
+    "add": "Pridať worktree",
+    "refreshWips": "Obnoviť WIPs"
   },
   "favorites": {
     "empty": "Pripnite vetvy, aby sa zobrazili tu"

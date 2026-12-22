@@ -43,7 +43,8 @@
     "reveal": "Покажи в Finder",
     "remove": "Премахни този worktree",
     "removeAndDeleteBranch": "Премахни worktree и изтрий клона",
-    "add": "Добави worktree"
+    "add": "Добави worktree",
+    "refreshWips": "Обнови WIPs"
   },
   "favorites": {
     "empty": "Закачете клони, за да ги видите тук"

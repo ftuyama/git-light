@@ -6,6 +6,7 @@ import SearchInput from '@/components/ui/SearchInput.vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import SidebarSection from './SidebarSection.vue'
 import BranchSidebarSectionContent from './BranchSidebarSectionContent.vue'
+import WorktreeSectionActions from './WorktreeSectionActions.vue'
 import { useBranchSidebarData } from './useBranchSidebarData'
 import { useSidebarSectionCounts } from './useSidebarSectionCounts'
 import { useSidebarSectionMenu } from './useSidebarSectionMenu'
@@ -139,7 +140,11 @@ function sectionCount(key: SectionKey): number {
         :title="$t(SECTION_LABEL_KEYS[sectionKey])"
         :count="sectionCount(sectionKey)"
         :next-key="openSectionKeys[index + 1]"
+        :hover-actions="sectionKey === 'worktrees'"
       >
+        <template #actions>
+          <WorktreeSectionActions v-if="sectionKey === 'worktrees'" />
+        </template>
         <BranchSidebarSectionContent :section="sectionKey" />
       </SidebarSection>
     </div>
@@ -154,7 +159,11 @@ function sectionCount(key: SectionKey): number {
         :section-key="sectionKey"
         :title="$t(SECTION_LABEL_KEYS[sectionKey])"
         :count="sectionCount(sectionKey)"
+        :hover-actions="sectionKey === 'worktrees'"
       >
+        <template #actions>
+          <WorktreeSectionActions v-if="sectionKey === 'worktrees'" />
+        </template>
         <BranchSidebarSectionContent :section="sectionKey" />
       </SidebarSection>
     </div>

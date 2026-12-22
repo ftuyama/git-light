@@ -43,7 +43,8 @@
     "reveal": "Papar dalam Finder",
     "remove": "Buang worktree ini",
     "removeAndDeleteBranch": "Buang worktree dan padam cabang",
-    "add": "Tambah worktree"
+    "add": "Tambah worktree",
+    "refreshWips": "Muat semula WIPs"
   },
   "favorites": {
     "empty": "Sematkan cabang untuk melihatnya di sini"

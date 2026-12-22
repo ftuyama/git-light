@@ -43,7 +43,8 @@
     "reveal": "在 Finder 中顯示",
     "remove": "移除工作樹",
     "removeAndDeleteBranch": "移除工作樹並刪除分支",
-    "add": "新增工作樹"
+    "add": "新增工作樹",
+    "refreshWips": "重新整理 WIP"
   },
   "favorites": {
     "empty": "釘選分支後即可在此查看"

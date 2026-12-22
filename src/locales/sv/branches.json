@@ -43,7 +43,8 @@
     "reveal": "Visa i Finder",
     "remove": "Ta bort worktree",
     "removeAndDeleteBranch": "Ta bort worktree och radera gren",
-    "add": "Lägg till worktree"
+    "add": "Lägg till worktree",
+    "refreshWips": "Uppdatera WIPs"
   },
   "favorites": {
     "empty": "Fäst grenar för att se dem här"

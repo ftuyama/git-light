@@ -43,7 +43,8 @@
     "reveal": "แสดงใน Finder",
     "remove": "นำเวิร์กทรีนี้ออก",
     "removeAndDeleteBranch": "นำเวิร์กทรีออกและลบสาขา",
-    "add": "เพิ่มเวิร์กทรี"
+    "add": "เพิ่มเวิร์กทรี",
+    "refreshWips": "รีเฟรช WIPs"
   },
   "favorites": {
     "empty": "ปักหมุดสาขาเพื่อดูที่นี่"

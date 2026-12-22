@@ -43,7 +43,8 @@
     "reveal": "نمایش در Finder",
     "remove": "حذف این ورک‌تری",
     "removeAndDeleteBranch": "حذف ورک‌تری و شاخه",
-    "add": "افزودن ورک‌تری"
+    "add": "افزودن ورک‌تری",
+    "refreshWips": "تازه‌سازی WIPs"
   },
   "favorites": {
     "empty": "شاخه‌ها را سنجاق کنید تا اینجا نمایش داده شوند"

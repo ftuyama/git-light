@@ -43,7 +43,8 @@
     "reveal": "Mostra al Finder",
     "remove": "Elimina aquest worktree",
     "removeAndDeleteBranch": "Elimina el worktree i esborra la branca",
-    "add": "Afegeix un worktree"
+    "add": "Afegeix un worktree",
+    "refreshWips": "Actualitza els WIPs"
   },
   "favorites": {
     "empty": "Fixa branques per veure-les aquí"
