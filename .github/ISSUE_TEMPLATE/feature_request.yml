@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a feature or workflow improvement for Git Light.
+title: "[Feature] "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Before you write, check [OUT_OF_SCOPE.md](https://github.com/ftuyama/git-light/blob/main/OUT_OF_SCOPE.md) — features such as OAuth sign-in, PR management and AI commit messages are intentionally excluded.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before opening
+      options:
+        - label: I searched the existing issues and this has not been requested yet.
+          required: true
+        - label: I read OUT_OF_SCOPE.md and this feature is not listed there.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / workflow
+      description: What are you trying to accomplish, and what blocks you or makes it harder today? Describe the workflow, not only the UI you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like Git Light to solve this? Optional.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Current workaround or other ideas you considered.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Mockups, screenshots, related issues or links.
+

@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in Git Light is broken or behaves unexpectedly.
+title: "[Bug] "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Fill in the fields below so we can reproduce it.
+
+        **Security issues:** do not report them publicly here — use [private vulnerability reporting](https://github.com/ftuyama/git-light/security/advisories/new) instead. See [SECURITY.md](https://github.com/ftuyama/git-light/blob/main/SECURITY.md).
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before opening
+      options:
+        - label: I searched the existing issues and this bug has not been reported yet.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Git Light version
+      description: Shown under Help → About Git Light, or in Settings when the app version is enabled.
+      placeholder: "1.8.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation method
+      options:
+        - Windows installer (.exe)
+        - macOS disk image (.dmg)
+        - Debian/Ubuntu package (.deb)
+        - AppImage
+        - Built from source
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and architecture
+      placeholder: "Ubuntu 24.04 x64 / Windows 11 ARM64 / macOS 15 Apple Silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the repository state that triggers it, or a minimal reproduction if possible.
+      placeholder: |
+        1. Open a repository with ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots or screen recording
+      description: Drag and drop files here, or paste error messages. You can mention if you already investigated the cause — a pull request with a patch is welcome too.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Does it happen only with a certain locale, theme, Git version or setting?
+
