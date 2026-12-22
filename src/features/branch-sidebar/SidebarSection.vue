@@ -117,7 +117,7 @@ function resetHeights(): void {
       >
         <button
           type="button"
-          class="focus-ring flex min-w-0 flex-1 items-center gap-1 text-start"
+          class="focus-ring flex min-w-0 flex-1 items-center gap-1 text-start uppercase"
           @click="ui.toggleSection(sectionKey)"
         >
           <ChevronRight
