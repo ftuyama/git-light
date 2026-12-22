@@ -5,24 +5,25 @@ import { visibleRows } from './virtualWindow'
 /**
  * Windowing wrapper for one sidebar section.
  *
- * Every section shares a single scroller (`BranchSidebar.vue` provides it), and
- * a real repository can have thousands of rows there: erp has 1,703 remote
- * branches and 775 tags. Mounting one row per entry — each a reka-ui
- * context-menu root — made the first paint after a tab switch take ~5s. Only
- * the rows inside the viewport are rendered; the container keeps the full
- * height so the shared scrollbar stays accurate.
+ * Each open section owns its own scroll viewport (`SidebarSection.vue` passes
+ * it to the slot), and a real repository can have thousands of rows there:
+ * erp has 1,703 remote branches and 775 tags. Mounting one row per entry —
+ * each a reka-ui context-menu root — made the first paint after a tab switch
+ * take ~5s. Only the rows inside the viewport are rendered; the container
+ * keeps the full height so the scrollbar stays accurate.
  *
  * Fixed row heights are assumed, which holds for every windowed section (all
  * rows are `h-7` / 28px).
  */
-const props = defineProps<{ count: number; rowHeight: number }>()
+const props = defineProps<{
+  count: number
+  rowHeight: number
+  /** This section's own scroll viewport. */
+  scroller?: HTMLElement | null
+}>()
 
 defineSlots<{ default: (props: { start: number; end: number }) => unknown }>()
 
-const scroller = inject<{ readonly value: HTMLElement | null } | undefined>(
-  'branchSidebarScroller',
-  undefined,
-)
 /** Bumped by the sidebar whenever sections above change height. */
 const layoutTick = inject<Ref<number> | undefined>('branchSidebarLayoutTick', undefined)
 
@@ -32,9 +33,21 @@ const viewportHeight = ref(0)
 const listTop = ref(0)
 const onScreen = ref(true)
 
+/** Fallback to the nearest scrollable ancestor if the slot prop arrives late. */
+function resolveScroller(): HTMLElement | null {
+  if (props.scroller) return props.scroller
+  let node = list.value?.parentElement ?? null
+  while (node) {
+    const overflowY = getComputedStyle(node).overflowY
+    if (overflowY === 'auto' || overflowY === 'scroll') return node
+    node = node.parentElement
+  }
+  return null
+}
+
 function measure(): void {
   const el = list.value
-  const sc = scroller?.value
+  const sc = boundScroller ?? resolveScroller()
   if (!el || !sc) return
   // Collapsed sections stay mounted (`v-show`); nothing shows from them.
   onScreen.value = el.offsetParent !== null
@@ -62,7 +75,7 @@ let cleanup: (() => void) | null = null
 let boundScroller: HTMLElement | null = null
 
 function bindScroller(): void {
-  const sc = scroller?.value ?? null
+  const sc = resolveScroller()
   if (sc === boundScroller) return
   cleanup?.()
   cleanup = null
@@ -83,16 +96,14 @@ function bindScroller(): void {
 }
 
 onMounted(() => {
-  // The provider's ref is assigned after this component mounts, hence a tick.
+  // The section's body ref is assigned after this component mounts, hence a tick.
   void nextTick(bindScroller)
 })
 
 onBeforeUnmount(() => cleanup?.())
 
-// Resizing a section swaps its list between the outer sidebar scroller and
-// the section's own bounded body.
 watch(
-  () => scroller?.value ?? null,
+  () => props.scroller ?? null,
   () => void nextTick(bindScroller),
 )
 

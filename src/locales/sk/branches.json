@@ -46,6 +46,9 @@
     "add": "Pridať worktree",
     "refreshWips": "Obnoviť WIPs"
   },
+  "remotes": {
+    "add": "Pridať vzdialený"
+  },
   "favorites": {
     "empty": "Pripnite vetvy, aby sa zobrazili tu"
   },

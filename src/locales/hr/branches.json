@@ -46,6 +46,9 @@
     "add": "Dodaj worktree",
     "refreshWips": "Osvježi WIPs"
   },
+  "remotes": {
+    "add": "Dodaj udaljeni"
+  },
   "favorites": {
     "empty": "Prikvači grane da ih vidite ovdje"
   },

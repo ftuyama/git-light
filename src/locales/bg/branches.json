@@ -46,6 +46,9 @@
     "add": "Добави worktree",
     "refreshWips": "Обнови WIPs"
   },
+  "remotes": {
+    "add": "Добави отдалечен"
+  },
   "favorites": {
     "empty": "Закачете клони, за да ги видите тук"
   },

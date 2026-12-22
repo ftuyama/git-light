@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { ArrowDown, ArrowUp, Check, Cloud, Eye, EyeOff, GitBranch, MoreVertical } from '@lucide/vue'
+import { ArrowDown, ArrowUp, Check, Eye, EyeOff, GitBranch, MoreVertical } from '@lucide/vue'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
 import DropdownMenu from '@/components/ui/DropdownMenu.vue'
-import RemoteProviderIcon from '@/components/icons/RemoteProviderIcon.vue'
-import { remoteProviderFor } from '@/lib/git/remoteProvider'
 import { branchChipMenuItems } from '@/features/commit-graph/branchChipMenuItems'
 import { highlightBranchName } from './branchNameHighlight'
 import { branchColor, compactCount } from '@/lib/utils'
@@ -87,14 +85,9 @@ const dotColor = computed(
 )
 const indent = computed(() => `${(props.depth ?? 0) * 14 + 24}px`)
 const isRemote = computed(() => props.branch.kind === 'remote')
-const remoteProvider = computed(() =>
-  isRemote.value && props.branch.remote
-    ? remoteProviderFor(repo.repository, props.branch.remote)
-    : null,
-)
 const isSidebarSelected = computed(() => selectedBranchId.value === props.branch.id)
 const displayName = computed(() => {
-  if (isRemote.value || !props.depth) return props.branch.name
+  if (!props.depth || !props.branch.group) return props.branch.name
   return props.branch.name.split('/').slice(1).join('/')
 })
 const nameSegments = computed(() => highlightBranchName(displayName.value, props.query ?? ''))
@@ -180,14 +173,7 @@ const menu = computed(() =>
         <Check :size="13" />
       </span>
 
-      <RemoteProviderIcon
-        v-if="isRemote && remoteProvider"
-        :provider="remoteProvider"
-        :size="12"
-        class="shrink-0 text-[var(--color-fg-subtle)]"
-      />
-      <Cloud v-else-if="isRemote" :size="12" class="shrink-0 text-[var(--color-fg-subtle)]" />
-      <GitBranch v-else :size="12" class="shrink-0" :style="{ color: dotColor }" />
+      <GitBranch :size="12" class="shrink-0" :style="{ color: dotColor }" />
       <span
         class="flex-1 truncate"
         :class="branch.isCurrent ? 'font-semibold text-[var(--color-fg)]' : 'text-[var(--color-fg-muted)]'"

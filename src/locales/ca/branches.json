@@ -46,6 +46,9 @@
     "add": "Afegeix un worktree",
     "refreshWips": "Actualitza els WIPs"
   },
+  "remotes": {
+    "add": "Afegeix un remot"
+  },
   "favorites": {
     "empty": "Fixa branques per veure-les aquí"
   },

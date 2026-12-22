@@ -832,6 +832,22 @@ export const gitActions = {
     })
   },
 
+  async addRemote(this: GitActionsStore): Promise<void> {
+    const name = await usePromptStore().prompt({
+      title: translate('shell.prompts.addRemoteTitle'),
+      message: translate('shell.prompts.remoteNameMessage'),
+      placeholder: 'origin',
+    })
+    if (!name) return
+    const url = await usePromptStore().prompt({
+      title: translate('shell.prompts.addRemoteTitle'),
+      message: translate('shell.prompts.remoteUrlMessage'),
+      placeholder: 'https://github.com/user/repo.git',
+    })
+    if (!url) return
+    await this.runAction({ kind: 'remote-add', target: name, meta: { url } })
+  },
+
   async addWorktree(this: GitActionsStore, defaultBranch?: string): Promise<void> {
     const path = await usePromptStore().prompt({
       title: translate('shell.prompts.addWorktreeTitle'),

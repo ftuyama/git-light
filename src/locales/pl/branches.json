@@ -46,6 +46,9 @@
     "add": "Dodaj worktree",
     "refreshWips": "Odśwież WIPs"
   },
+  "remotes": {
+    "add": "Dodaj zdalne repozytorium"
+  },
   "favorites": {
     "empty": "Przypnij gałęzie, aby zobaczyć je tutaj"
   },

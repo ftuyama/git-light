@@ -13,6 +13,7 @@ export type GitActionKind =
   | 'force-push'
   | 'push-tags'
   | 'prune'
+  | 'remote-add'
   | 'sync'
   // Stash
   | 'stash'

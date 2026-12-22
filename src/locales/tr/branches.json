@@ -46,6 +46,9 @@
     "add": "Worktree ekle",
     "refreshWips": "WIP'leri yenile"
   },
+  "remotes": {
+    "add": "Uzak depo ekle"
+  },
   "favorites": {
     "empty": "Burada görmek için dalları sabitleyin"
   },

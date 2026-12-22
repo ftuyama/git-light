@@ -119,11 +119,13 @@ const hasHorizontalOverflow = computed(
   () => !wordWrap.value && columnWidth.value > paneWidth.value + 1,
 )
 
-const columnContentStyle = computed(() =>
-  wordWrap.value || columnWidth.value <= 0
-    ? undefined
-    : { width: `${columnWidth.value}px`, transform: 'translateX(var(--diff-h-scroll, 0px))' },
-)
+const columnContentStyle = computed(() => {
+  if (wordWrap.value || columnWidth.value <= 0) return undefined
+  return {
+    width: `calc(${columnWidth.value}px - ${lineGutterWidth.value})`,
+    transform: 'translateX(var(--diff-h-scroll, 0px))',
+  }
+})
 
 const horizontalSpacerWidth = computed(() => {
   // scrollLeft maps to a content offset of half its value, so the track needs
@@ -220,6 +222,10 @@ const lineMenu = useDiffLineMenu({
   discardLines,
 })
 
+const GUTTER_SIGN_WIDTH_PX = 12
+const GUTTER_NUMBER_EXTRA_PX = 16
+const GUTTER_STAGE_WIDTH_PX = 18
+
 const lineNumberDigits = computed(() => {
   let max = 1
   for (const row of rows.value) {
@@ -231,18 +237,21 @@ const lineNumberDigits = computed(() => {
   return max
 })
 const lineGutterWidth = computed(() => {
-  if (!ui.editorShowLineNumbers) return canPartialStage.value ? '18px' : '0px'
-  return `calc(${lineNumberDigits.value}ch + 8px${canPartialStage.value ? ' + 18px' : ''})`
+  let px = GUTTER_SIGN_WIDTH_PX
+  if (ui.editorShowLineNumbers) px += GUTTER_NUMBER_EXTRA_PX
+  if (canPartialStage.value) px += GUTTER_STAGE_WIDTH_PX
+  return ui.editorShowLineNumbers
+    ? `calc(${lineNumberDigits.value}ch + ${px}px)`
+    : `${px}px`
 })
-
-function gutterWidthPx(): number {
-  if (!ui.editorShowLineNumbers) return canPartialStage.value ? 18 : 0
-  return (
-    (canPartialStage.value ? 18 : 0) +
-    lineNumberDigits.value * charWidth.value +
-    8
-  )
-}
+const gutterWidthPx = computed(() => {
+  let px = GUTTER_SIGN_WIDTH_PX
+  if (ui.editorShowLineNumbers) {
+    px += lineNumberDigits.value * charWidth.value + GUTTER_NUMBER_EXTRA_PX
+  }
+  if (canPartialStage.value) px += GUTTER_STAGE_WIDTH_PX
+  return px
+})
 
 /**
  * Pairs worth an intra-line highlight. Pairing is cheap; rendering is deferred
@@ -308,6 +317,12 @@ function gutterTextClass(type: string): string {
   return 'text-[var(--color-fg-subtle)]'
 }
 
+function gutterSign(type: string): string {
+  if (type === 'add') return '+'
+  if (type === 'del') return '-'
+  return ''
+}
+
 function onHunkAction(hunkIndex: number): void {
   void (canStage.value ? stageHunk(hunkIndex) : unstageHunk(hunkIndex))
 }
@@ -343,7 +358,7 @@ function updateCodeColumnWidth(): void {
   viewportWidth.value = el.offsetWidth
   const half = Math.floor(el.clientWidth / 2)
   paneWidth.value = half
-  codeColumnWidth.value = Math.max(1, half - 20 - gutterWidthPx())
+  codeColumnWidth.value = Math.max(1, half - 20 - gutterWidthPx.value)
 }
 
 watch([hasHorizontalOverflow, columnWidth], async () => {
@@ -389,7 +404,7 @@ onUnmounted(() => {
   if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame)
 })
 
-watch([wordWrap, lineNumberDigits], () => updateCodeColumnWidth())
+watch([wordWrap, gutterWidthPx], () => updateCodeColumnWidth())
 
 watch([wordWrap, codeColumnWidth, rowHeightPx], () => {
   diffVirtualizer.virtualizer.value.measure()
@@ -458,19 +473,11 @@ defineExpose({ navigateChange })
           aria-hidden="true"
         >
           <div ref="leftSizer" class="flex shrink-0">
-            <span
-              v-if="canPartialStage || ui.editorShowLineNumbers"
-              class="shrink-0"
-              :style="{ width: lineGutterWidth }"
-            />
+            <span class="shrink-0" :style="{ width: lineGutterWidth }" />
             <span class="whitespace-pre ps-1 pe-12">{{ widest.left }}</span>
           </div>
           <div ref="rightSizer" class="flex shrink-0">
-            <span
-              v-if="canPartialStage || ui.editorShowLineNumbers"
-              class="shrink-0"
-              :style="{ width: lineGutterWidth }"
-            />
+            <span class="shrink-0" :style="{ width: lineGutterWidth }" />
             <span class="whitespace-pre ps-1 pe-12">{{ widest.right }}</span>
           </div>
         </div>
@@ -518,46 +525,50 @@ defineExpose({ navigateChange })
                   side === 'left' ? 'border-e border-[var(--color-border)]' : '',
                 ]"
               >
-                <div
-                  class="flex min-w-0"
-                  :class="wordWrap ? 'w-full' : 'shrink-0'"
-                  :style="columnContentStyle"
+                <span
+                  class="flex shrink-0 items-center border-e border-[var(--color-border)]"
+                  :style="{ width: lineGutterWidth }"
                 >
-                  <span
-                    v-if="canPartialStage || ui.editorShowLineNumbers"
-                    class="flex shrink-0 items-center justify-start"
-                    :style="{ width: lineGutterWidth }"
-                  >
-                    <span v-if="canPartialStage" class="flex w-[18px] shrink-0 items-center justify-center">
-                      <DiffStageButton
-                        v-if="item.row.kind === 'line' && showLineButton(item.row, side)"
-                        :mode="canStage ? 'stage' : 'unstage'"
-                        scope="line"
-                        @action="onLineAction(
-                          item.row.hunkIndex,
-                          item.row.leftLineIndex,
-                          item.row.rightLineIndex,
-                        )"
-                      />
-                    </span>
-                    <span
-                      v-if="ui.editorShowLineNumbers"
-                      class="diff-gutter pe-2 text-end tabular-nums select-none"
-                      :class="gutterTextClass(sideOf(item.row, side).type)"
-                    >
-                      {{ sideOf(item.row, side).lineNum ?? '' }}
-                    </span>
+                  <span v-if="canPartialStage" class="flex w-[18px] shrink-0 items-center justify-center">
+                    <DiffStageButton
+                      v-if="item.row.kind === 'line' && showLineButton(item.row, side)"
+                      :mode="canStage ? 'stage' : 'unstage'"
+                      scope="line"
+                      @action="onLineAction(
+                        item.row.hunkIndex,
+                        item.row.leftLineIndex,
+                        item.row.rightLineIndex,
+                      )"
+                    />
                   </span>
-                  <code
-                    v-if="sideOf(item.row, side).type === 'empty'"
-                    class="diff-code min-w-0 flex-1 px-1"
-                  >&nbsp;</code>
-                  <code
-                    v-else
-                    class="diff-code hljs min-w-0 flex-1 px-1"
-                    :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
-                    v-html="cellHtml(item.row.key, side, sideOf(item.row, side).type, sideOf(item.row, side).content)"
-                  />
+                  <span
+                    v-if="ui.editorShowLineNumbers"
+                    class="diff-gutter min-w-0 flex-1 pe-1 text-end tabular-nums select-none"
+                    :class="gutterTextClass(sideOf(item.row, side).type)"
+                  >
+                    {{ sideOf(item.row, side).lineNum ?? '' }}
+                  </span>
+                  <span
+                    class="flex w-3 shrink-0 items-center justify-center text-[var(--color-fg-subtle)] select-none"
+                  >{{ gutterSign(sideOf(item.row, side).type) }}</span>
+                </span>
+                <div class="flex min-w-0 flex-1 overflow-hidden">
+                  <div
+                    class="flex"
+                    :class="wordWrap ? 'w-full' : 'shrink-0'"
+                    :style="columnContentStyle"
+                  >
+                    <code
+                      v-if="sideOf(item.row, side).type === 'empty'"
+                      class="diff-code min-w-0 flex-1 px-1"
+                    >&nbsp;</code>
+                    <code
+                      v-else
+                      class="diff-code hljs min-w-0 flex-1 px-1"
+                      :class="wordWrap ? 'whitespace-pre-wrap break-all' : 'whitespace-pre'"
+                      v-html="cellHtml(item.row.key, side, sideOf(item.row, side).type, sideOf(item.row, side).content)"
+                    />
+                  </div>
                 </div>
               </div>
             </ContextMenu>

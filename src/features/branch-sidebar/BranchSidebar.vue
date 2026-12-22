@@ -7,6 +7,7 @@ import ContextMenu from '@/components/ui/ContextMenu.vue'
 import SidebarSection from './SidebarSection.vue'
 import BranchSidebarSectionContent from './BranchSidebarSectionContent.vue'
 import WorktreeSectionActions from './WorktreeSectionActions.vue'
+import RemoteSectionActions from './RemoteSectionActions.vue'
 import { useBranchSidebarData } from './useBranchSidebarData'
 import { useSidebarSectionCounts } from './useSidebarSectionCounts'
 import { useSidebarSectionMenu } from './useSidebarSectionMenu'
@@ -21,12 +22,10 @@ const query = ref('')
 const search = ref<InstanceType<typeof SearchInput>>()
 
 /**
- * The shared scroller plus a tick that windowed sections (SidebarVirtualList)
- * watch to re-measure their offset when sections above them change height.
+ * Tick that windowed sections (SidebarVirtualList) watch to re-measure when
+ * sections above them change height.
  */
-const scroller = ref<HTMLElement | null>(null)
 const layoutTick = ref(0)
-provide('branchSidebarScroller', scroller)
 provide('branchSidebarLayoutTick', layoutTick)
 
 watch([() => ui.sections, () => ui.visibleSections], () => {
@@ -49,7 +48,9 @@ defineExpose({
 const visibleSectionKeys = computed(() =>
   SECTION_KEYS.filter((key) => {
     if (!ui.isSectionVisible(key)) return false
-    if (totalSectionCount(key) === 0) return false
+    // Keep the remote section reachable even with no remotes yet so the "+"
+    // action can add the first one.
+    if (totalSectionCount(key) === 0 && key !== 'remoteBranches') return false
     if (key === 'favorites' && normalizedQuery.value) return false
     if (!ui.isAdvanced && ADVANCED_SECTION_KEYS.includes(key as (typeof ADVANCED_SECTION_KEYS)[number])) {
       return false
@@ -132,7 +133,7 @@ function sectionCount(key: SectionKey): number {
       </ContextMenu>
     </div>
 
-    <div v-else ref="scroller" class="flex min-h-0 flex-1 flex-col overflow-y-auto py-1">
+    <div v-else class="flex min-h-0 flex-1 flex-col overflow-y-auto py-1">
       <SidebarSection
         v-for="(sectionKey, index) in openSectionKeys"
         :key="sectionKey"
@@ -140,12 +141,15 @@ function sectionCount(key: SectionKey): number {
         :title="$t(SECTION_LABEL_KEYS[sectionKey])"
         :count="sectionCount(sectionKey)"
         :next-key="openSectionKeys[index + 1]"
-        :hover-actions="sectionKey === 'worktrees'"
+        :hover-actions="sectionKey === 'worktrees' || sectionKey === 'remoteBranches'"
       >
         <template #actions>
           <WorktreeSectionActions v-if="sectionKey === 'worktrees'" />
+          <RemoteSectionActions v-else-if="sectionKey === 'remoteBranches'" />
         </template>
-        <BranchSidebarSectionContent :section="sectionKey" />
+        <template #default="{ scroller: sectionScroller }">
+          <BranchSidebarSectionContent :section="sectionKey" :scroller="sectionScroller" />
+        </template>
       </SidebarSection>
     </div>
 
@@ -159,12 +163,15 @@ function sectionCount(key: SectionKey): number {
         :section-key="sectionKey"
         :title="$t(SECTION_LABEL_KEYS[sectionKey])"
         :count="sectionCount(sectionKey)"
-        :hover-actions="sectionKey === 'worktrees'"
+        :hover-actions="sectionKey === 'worktrees' || sectionKey === 'remoteBranches'"
       >
         <template #actions>
           <WorktreeSectionActions v-if="sectionKey === 'worktrees'" />
+          <RemoteSectionActions v-else-if="sectionKey === 'remoteBranches'" />
         </template>
-        <BranchSidebarSectionContent :section="sectionKey" />
+        <template #default="{ scroller: sectionScroller }">
+          <BranchSidebarSectionContent :section="sectionKey" :scroller="sectionScroller" />
+        </template>
       </SidebarSection>
     </div>
   </aside>

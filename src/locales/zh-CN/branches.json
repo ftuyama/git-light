@@ -46,6 +46,9 @@
     "add": "添加工作树",
     "refreshWips": "刷新 WIP"
   },
+  "remotes": {
+    "add": "添加远程"
+  },
   "favorites": {
     "empty": "固定分支后即可在此查看"
   },

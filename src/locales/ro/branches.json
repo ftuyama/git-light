@@ -46,6 +46,9 @@
     "add": "Adaugă worktree",
     "refreshWips": "Reîmprospătează WIPs"
   },
+  "remotes": {
+    "add": "Adaugă remote"
+  },
   "favorites": {
     "empty": "Fixează ramuri pentru a le vedea aici"
   },

@@ -2180,6 +2180,12 @@ async fn route_action(
             run(vec![s_arg("remote"), s_arg("prune"), s_arg(remote)]).await?;
             Ok(format!("Pruned stale remote branches ({remote})"))
         }
+        "remote-add" => {
+            let name = checked_target(target, "remote name")?;
+            let url = checked_meta(meta, "url", "remote URL")?;
+            run(vec![s_arg("remote"), s_arg("add"), s_arg(name), s_arg(url)]).await?;
+            Ok(format!("Added remote {name}"))
+        }
         "sync" => {
             run_stream(vec![s_arg("fetch"), s_arg("--all")], "fetch").await?;
             run_stream(vec![s_arg("pull"), s_arg("--ff-only")], "pull").await?;
@@ -3826,6 +3832,22 @@ mod tests {
         let env = h.exec("undo", None, &null_meta()).await;
         assert!(env.ok, "{}", env.message);
         assert_ne!(h.head().await, before_undo);
+    }
+
+    #[tokio::test]
+    async fn adds_a_remote() {
+        let h = Harness::new().await;
+        let env = h
+            .exec(
+                "remote-add",
+                Some("upstream"),
+                &serde_json::json!({ "url": "https://example.com/repo.git" }),
+            )
+            .await;
+        assert!(env.ok, "{}", env.message);
+        let (ok, out) = probe(&h.cwd, &["remote", "-v"]).await;
+        assert!(ok);
+        assert!(out.contains("upstream\thttps://example.com/repo.git"));
     }
 
     #[tokio::test]

@@ -46,6 +46,9 @@
     "add": "Legg til worktree",
     "refreshWips": "Oppdater WIPs"
   },
+  "remotes": {
+    "add": "Legg til remote"
+  },
   "favorites": {
     "empty": "Fest grener for å se dem her"
   },

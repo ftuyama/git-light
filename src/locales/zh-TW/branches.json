@@ -46,6 +46,9 @@
     "add": "新增工作樹",
     "refreshWips": "重新整理 WIP"
   },
+  "remotes": {
+    "add": "新增遠端"
+  },
   "favorites": {
     "empty": "釘選分支後即可在此查看"
   },

@@ -46,6 +46,9 @@
     "add": "Worktree hozzáadása",
     "refreshWips": "WIPs frissítése"
   },
+  "remotes": {
+    "add": "Távoli hozzáadása"
+  },
   "favorites": {
     "empty": "Rögzíts ágakat, hogy itt megjelenjenek"
   },

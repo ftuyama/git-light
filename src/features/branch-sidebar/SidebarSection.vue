@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, provide, ref, type Ref } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 import { ChevronRight } from '@lucide/vue'
 import { useUiStore } from '@/stores/ui'
 import ContextMenu from '@/components/ui/ContextMenu.vue'
@@ -30,13 +30,34 @@ const body = ref<HTMLElement | null>(null)
 const content = ref<HTMLElement | null>(null)
 const contentHeight = ref(0)
 
-/** Small sections keep their full content height instead of clipping rows. */
+/**
+ * Small sections keep their full content height instead of clipping rows.
+ * Auto sections carry an explicit flex basis: relying on the intrinsic height
+ * of a huge scroll container lets WebKit collapse the section to min-height,
+ * leaving unused space below it. Grow fills spare space up to the natural
+ * height, shrink shares overflow proportionally, and the cap keeps small
+ * sections from stretching past their rows. Manually resized sections keep
+ * their height as a basis but still absorb spare space after siblings close.
+ */
 const AUTO_MIN_CAP = 140
 const sectionStyle = computed(() => {
-  if (height.value != null) return { height: `${height.value}px` }
+  if (height.value != null) {
+    return {
+      flexGrow: 1,
+      flexShrink: 0,
+      flexBasis: `${height.value}px`,
+      height: `${height.value}px`,
+    }
+  }
   if (contentHeight.value <= 0) return undefined
   const natural = contentHeight.value + 28 + 4 + (props.nextKey ? 6 : 0)
-  return { minHeight: `${Math.min(natural, AUTO_MIN_CAP)}px` }
+  return {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: `${natural}px`,
+    minHeight: `${Math.min(natural, AUTO_MIN_CAP)}px`,
+    maxHeight: `${natural}px`,
+  }
 })
 
 let observer: ResizeObserver | null = null
@@ -57,11 +78,6 @@ onMounted(() => {
 onBeforeUnmount(() => observer?.disconnect())
 
 /** Every open section owns its scroll viewport so it can be resized in place. */
-const sectionScroller = computed<HTMLElement | null>(() =>
-  open.value ? body.value : null,
-)
-provide('branchSidebarScroller', sectionScroller)
-
 function onResizeStart(event: MouseEvent): void {
   event.preventDefault()
   event.stopPropagation()
@@ -147,10 +163,10 @@ function resetHeights(): void {
       <div
         v-show="open"
         ref="body"
-        class="min-h-0 flex-auto overflow-x-hidden overflow-y-auto pb-1"
+        class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-1"
       >
         <div ref="content">
-          <slot />
+          <slot :scroller="body" />
         </div>
       </div>
     </Transition>

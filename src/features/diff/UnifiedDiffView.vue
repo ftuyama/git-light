@@ -8,7 +8,7 @@ import { changeBlockStarts } from '@/lib/diff/changeBlockStarts'
 import { buildFullUnifiedLines } from '@/lib/diff/buildFileRows'
 import { widestLine } from '@/lib/diff/widestLine'
 import { pairedLineIndices } from '@/lib/diff/pairedLineIndices'
-import { lineClass } from '@/lib/diff/diffLineStyles'
+import { lineClass, lineGutterSurfaceClass } from '@/lib/diff/diffLineStyles'
 import { highlightLine, escapeHtmlLine } from '@/lib/diff/highlight'
 import { renderInlineDiff, shouldInlineHighlight } from '@/lib/diff/wordDiff'
 import {
@@ -82,6 +82,10 @@ const lineMenu = useDiffLineMenu({
   discardLines,
 })
 
+const GUTTER_SIGN_WIDTH_PX = 12
+const GUTTER_NUMBER_EXTRA_PX = 16
+const GUTTER_STAGE_WIDTH_PX = 18
+
 const lineNumberDigits = computed(() => {
   let max = 1
   for (const line of lines.value) {
@@ -90,19 +94,21 @@ const lineNumberDigits = computed(() => {
   }
   return max
 })
-const lineNumberWidth = computed(() => `calc(${lineNumberDigits.value}ch + 8px)`)
-const oldLineGutterWidth = computed(() => {
-  if (!ui.editorShowLineNumbers) return canPartialStage.value ? '18px' : '0px'
-  return canPartialStage.value
-    ? `calc(${lineNumberDigits.value}ch + 8px + 18px)`
-    : lineNumberWidth.value
+const lineNumberWidth = computed(() => `calc(${lineNumberDigits.value}ch + ${GUTTER_NUMBER_EXTRA_PX}px)`)
+const gutterWidth = computed(() => {
+  let px = GUTTER_SIGN_WIDTH_PX
+  if (canPartialStage.value) px += GUTTER_STAGE_WIDTH_PX
+  if (!ui.editorShowLineNumbers) return `${px}px`
+  return `calc(${2 * lineNumberDigits.value}ch + ${2 * GUTTER_NUMBER_EXTRA_PX + px}px)`
 })
-
-function gutterWidthPx(): number {
-  if (!ui.editorShowLineNumbers) return canPartialStage.value ? 18 : 0
-  const numberColumns = 2 * (lineNumberDigits.value * charWidth.value + 8)
-  return (canPartialStage.value ? 18 : 0) + numberColumns
-}
+const gutterWidthPx = computed(() => {
+  let px = GUTTER_SIGN_WIDTH_PX
+  if (canPartialStage.value) px += GUTTER_STAGE_WIDTH_PX
+  if (ui.editorShowLineNumbers) {
+    px += 2 * (lineNumberDigits.value * charWidth.value + GUTTER_NUMBER_EXTRA_PX)
+  }
+  return px
+})
 
 /** Rows of context shown above the first change after auto-scrolling to it. */
 const FIRST_CHANGE_CONTEXT_ROWS = 3
@@ -221,7 +227,7 @@ let resizeObserver: ResizeObserver | undefined
 function updateCodeColumnWidth(): void {
   const el = scrollEl.value
   if (!el) return
-  codeColumnWidth.value = Math.max(1, el.clientWidth - 32 - gutterWidthPx())
+  codeColumnWidth.value = Math.max(1, el.clientWidth - 32 - gutterWidthPx.value)
 }
 
 onMounted(() => {
@@ -237,7 +243,7 @@ onUnmounted(() => {
   if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame)
 })
 
-watch([wordWrap, lineNumberDigits], () => updateCodeColumnWidth())
+watch([wordWrap, gutterWidthPx], () => updateCodeColumnWidth())
 
 watch([wordWrap, codeColumnWidth, rowHeightPx], () => {
   diffVirtualizer.virtualizer.value.measure()
@@ -254,18 +260,12 @@ function gutterClass(type: string): string {
   return 'text-[var(--color-fg-subtle)]'
 }
 
-function prefixClass(type: string): string {
-  if (type === 'add') return 'text-[var(--color-success)]'
-  if (type === 'del') return 'text-[var(--color-danger)]'
-  return ''
-}
-
 function prefix(type: string): string {
   switch (type) {
     case 'add':
       return '+'
     case 'del':
-      return '−'
+      return '-'
     default:
       return ' '
   }
@@ -348,17 +348,7 @@ defineExpose({ navigateChange })
         class="diff-row invisible flex"
         aria-hidden="true"
       >
-        <span
-          v-if="canPartialStage || ui.editorShowLineNumbers"
-          class="shrink-0"
-          :style="{ width: oldLineGutterWidth }"
-        />
-        <span
-          v-if="ui.editorShowLineNumbers"
-          class="shrink-0"
-          :style="{ width: lineNumberWidth }"
-        />
-        <span class="w-4 shrink-0" />
+        <span class="shrink-0" :style="{ width: gutterWidth }" />
         <span class="whitespace-pre px-1">{{ widest }}</span>
       </div>
       <ContextMenu
@@ -372,9 +362,9 @@ defineExpose({ navigateChange })
           :style="{ height: `${rowHeight(item.index)}px`, transform: `translateY(${item.start}px)` }"
         >
           <span
-            v-if="canPartialStage || ui.editorShowLineNumbers"
-            class="flex shrink-0 items-center justify-end"
-            :style="{ width: oldLineGutterWidth }"
+            class="sticky left-0 z-10 flex shrink-0 items-center border-e border-[var(--color-border)]"
+            :class="lineGutterSurfaceClass(lines[item.index].type)"
+            :style="{ width: gutterWidth }"
           >
             <span v-if="canPartialStage" class="flex w-[18px] shrink-0 items-center justify-center">
               <DiffStageButton
@@ -386,17 +376,20 @@ defineExpose({ navigateChange })
             </span>
             <span
               v-if="ui.editorShowLineNumbers"
-              class="diff-gutter pe-2 text-end tabular-nums select-none"
+              class="diff-gutter pe-1 text-end tabular-nums select-none"
               :class="gutterClass(lines[item.index].type)"
+              :style="{ width: lineNumberWidth }"
             >{{ lines[item.index].oldLine ?? '' }}</span>
+            <span
+              v-if="ui.editorShowLineNumbers"
+              class="diff-gutter pe-1 text-end tabular-nums select-none"
+              :class="gutterClass(lines[item.index].type)"
+              :style="{ width: lineNumberWidth }"
+            >{{ lines[item.index].newLine ?? '' }}</span>
+            <span
+              class="diff-prefix flex w-3 shrink-0 items-center justify-center text-[var(--color-fg-subtle)] select-none"
+            >{{ prefix(lines[item.index].type) }}</span>
           </span>
-          <span
-            v-if="ui.editorShowLineNumbers"
-            class="diff-gutter shrink-0 pe-2 text-end tabular-nums select-none"
-            :class="gutterClass(lines[item.index].type)"
-            :style="{ width: lineNumberWidth }"
-          >{{ lines[item.index].newLine ?? '' }}</span>
-          <span class="diff-prefix w-4 shrink-0 select-none opacity-70" :class="prefixClass(lines[item.index].type)">{{ prefix(lines[item.index].type) }}</span>
           <code
             v-if="lines[item.index].type === 'hunk'"
             class="diff-code min-w-0 flex-1 px-1"

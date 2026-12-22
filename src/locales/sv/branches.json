@@ -46,6 +46,9 @@
     "add": "Lägg till worktree",
     "refreshWips": "Uppdatera WIPs"
   },
+  "remotes": {
+    "add": "Lägg till fjärrkälla"
+  },
   "favorites": {
     "empty": "Fäst grenar för att se dem här"
   },

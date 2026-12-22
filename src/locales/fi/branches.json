@@ -46,6 +46,9 @@
     "add": "Lisää worktree",
     "refreshWips": "Päivitä WIPs"
   },
+  "remotes": {
+    "add": "Lisää remote"
+  },
   "favorites": {
     "empty": "Kiinnitä brancheja nähdäksesi ne täällä"
   },

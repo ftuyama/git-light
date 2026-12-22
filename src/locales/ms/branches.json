@@ -46,6 +46,9 @@
     "add": "Tambah worktree",
     "refreshWips": "Muat semula WIPs"
   },
+  "remotes": {
+    "add": "Tambah remote"
+  },
   "favorites": {
     "empty": "Sematkan cabang untuk melihatnya di sini"
   },

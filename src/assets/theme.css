@@ -928,6 +928,22 @@
   );
 }
 
+.diff-gutter-surface {
+  background-color: var(--color-app);
+}
+
+.diff-gutter-surface-add {
+  background-color: color-mix(in srgb, var(--color-success) 12%, var(--color-app));
+}
+
+.diff-gutter-surface-del {
+  background-color: color-mix(in srgb, var(--color-danger) 12%, var(--color-app));
+}
+
+.diff-gutter-surface-hunk {
+  background-color: color-mix(in srgb, var(--color-info) 10%, var(--color-app));
+}
+
 .diff-view .diff-code.hljs .hljs-keyword,
 .diff-view .diff-code.hljs .hljs-selector-tag,
 .diff-view .diff-code.hljs .hljs-built_in,

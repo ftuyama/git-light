@@ -46,6 +46,9 @@
     "add": "Přidat worktree",
     "refreshWips": "Obnovit WIPs"
   },
+  "remotes": {
+    "add": "Přidat vzdálený repozitář"
+  },
   "favorites": {
     "empty": "Připněte větve, aby se zde zobrazily"
   },

@@ -61,6 +61,7 @@ const ACTION_MESSAGES: Partial<Record<GitActionKind, (target?: string) => string
   'delete-file': (t) => `Deleted ${t ?? 'file'}`,
   'worktree-add': () => 'Added worktree',
   'worktree-remove': (t) => `Removed worktree at ${t ?? ''}`.trim(),
+  'remote-add': (t) => `Added remote ${t ?? ''}`.trim(),
   'fetch-all': () => 'Fetched all remotes',
   prune: () => 'Pruned stale remote branches',
   'push-tags': () => 'Pushed tags',

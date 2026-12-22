@@ -34,3 +34,17 @@ export function lineTextClass(type: DiffLineKind): string {
 export function lineClass(type: DiffLineKind): string {
   return [lineBgClass(type), lineTextClass(type)].filter(Boolean).join(' ')
 }
+
+/** Opaque gutter background so a sticky gutter covers code while scrolling. */
+export function lineGutterSurfaceClass(type: DiffLineKind): string {
+  switch (type) {
+    case 'add':
+      return 'diff-gutter-surface diff-gutter-surface-add'
+    case 'del':
+      return 'diff-gutter-surface diff-gutter-surface-del'
+    case 'hunk':
+      return 'diff-gutter-surface diff-gutter-surface-hunk'
+    default:
+      return 'diff-gutter-surface'
+  }
+}

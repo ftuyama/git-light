@@ -46,6 +46,9 @@
     "add": "ワークツリーを追加",
     "refreshWips": "WIP を更新"
   },
+  "remotes": {
+    "add": "リモートを追加"
+  },
   "favorites": {
     "empty": "ブランチをピン留めするとここに表示されます"
   },

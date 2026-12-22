@@ -46,6 +46,9 @@
     "add": "Aggiungi worktree",
     "refreshWips": "Aggiorna WIPs"
   },
+  "remotes": {
+    "add": "Aggiungi remote"
+  },
   "favorites": {
     "empty": "Fissa i branch per vederli qui"
   },

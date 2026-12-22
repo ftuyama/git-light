@@ -46,6 +46,9 @@
     "add": "Añadir worktree",
     "refreshWips": "Actualizar WIPs"
   },
+  "remotes": {
+    "add": "Añadir remoto"
+  },
   "favorites": {
     "empty": "Fija ramas para verlas aquí"
   },

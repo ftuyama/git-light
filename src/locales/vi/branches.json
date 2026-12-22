@@ -46,6 +46,9 @@
     "add": "Thêm worktree",
     "refreshWips": "Làm mới WIPs"
   },
+  "remotes": {
+    "add": "Thêm remote"
+  },
   "favorites": {
     "empty": "Ghim nhánh để xem tại đây"
   },

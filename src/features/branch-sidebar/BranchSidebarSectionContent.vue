@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, reactive } from 'vue'
 import {
+  Cloud,
   Eye,
   EyeOff,
   Folder,
@@ -29,7 +30,11 @@ import { useSelectionStore } from '@/stores/selection'
 import { useUiStore } from '@/stores/ui'
 import type { Branch, Stash, Tag, Worktree } from '@/types/git'
 
-const props = defineProps<{ section: SectionKey }>()
+const props = defineProps<{
+  section: SectionKey
+  /** This section's own scroll viewport (owned by SidebarSection). */
+  scroller?: HTMLElement | null
+}>()
 
 const data = inject<BranchSidebarData>('branchSidebarData')!
 const { repo, normalizedQuery, rootBranches, groupedBranches, groupedRemoteBranches } = data
@@ -68,10 +73,16 @@ type Row =
       kind: 'group'
       key: string
       label: string
+      /** Remote server header or a branch folder. */
+      variant: 'remote' | 'folder'
+      /** Whether the group and its branches belong to a remote. */
       remote: boolean
+      /** Remote server name; set on remote headers and remote folders. */
+      remoteName?: string
       group: string
       open: boolean
       branches: Branch[]
+      depth: number
     }
   | { kind: 'tag'; key: string; tag: Tag }
 
@@ -83,7 +94,6 @@ function groupRows(input: {
   key: string
   label: string
   branches: Branch[]
-  remote: boolean
 }): Row[] {
   const expanded = isGroupOpen(input.key) || Boolean(normalizedQuery.value)
   return [
@@ -91,10 +101,12 @@ function groupRows(input: {
       kind: 'group',
       key: `group:${input.key}`,
       label: input.label,
-      remote: input.remote,
+      variant: 'folder',
+      remote: false,
       group: input.key,
       open: isGroupOpen(input.key),
       branches: input.branches,
+      depth: 0,
     },
     ...(expanded
       ? input.branches.map((branch) => ({
@@ -105,6 +117,68 @@ function groupRows(input: {
         }))
       : []),
   ]
+}
+
+/** Remote server header followed by root branches and folder groups. */
+function remoteGroupRows(remote: string, branches: Branch[]): Row[] {
+  const key = remoteGroupKey(remote)
+  const expanded = isGroupOpen(key) || Boolean(normalizedQuery.value)
+  const header: Row = {
+    kind: 'group',
+    key: `group:${key}`,
+    label: remote,
+    variant: 'remote',
+    remote: true,
+    remoteName: remote,
+    group: key,
+    open: isGroupOpen(key),
+    branches,
+    depth: 0,
+  }
+  if (!expanded) return [header]
+
+  const rootRows: Row[] = branches
+    .filter((branch) => branch.group === '')
+    .map((branch) => ({ kind: 'branch' as const, key: branch.id, branch, depth: 1 }))
+
+  const folders = new Map<string, Branch[]>()
+  for (const branch of branches) {
+    if (branch.group === '') continue
+    const list = folders.get(branch.group) ?? []
+    list.push(branch)
+    folders.set(branch.group, list)
+  }
+
+  const folderRows = [...folders.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .flatMap(([folder, folderBranches]): Row[] => {
+      const folderKey = `${key}/${folder}`
+      const folderExpanded = isGroupOpen(folderKey) || Boolean(normalizedQuery.value)
+      return [
+        {
+          kind: 'group',
+          key: `group:${folderKey}`,
+          label: folder,
+          variant: 'folder',
+          remote: true,
+          remoteName: remote,
+          group: folderKey,
+          open: isGroupOpen(folderKey),
+          branches: folderBranches,
+          depth: 1,
+        },
+        ...(folderExpanded
+          ? folderBranches.map((branch) => ({
+              kind: 'branch' as const,
+              key: branch.id,
+              branch,
+              depth: 2,
+            }))
+          : []),
+      ]
+    })
+
+  return [header, ...rootRows, ...folderRows]
 }
 
 /**
@@ -130,12 +204,12 @@ const rows = computed<Row[]>(() => {
           depth: 0,
         })),
         ...groupedBranches.value.flatMap(([group, branches]) =>
-          groupRows({ key: group, label: group, branches, remote: false }),
+          groupRows({ key: group, label: group, branches }),
         ),
       ]
     case 'remoteBranches':
       return groupedRemoteBranches.value.flatMap(([remote, branches]) =>
-        groupRows({ key: remoteGroupKey(remote), label: remote, branches, remote: true }),
+        remoteGroupRows(remote, branches),
       )
     case 'tags':
       return repo.tags.map((tag) => ({ kind: 'tag' as const, key: tag.id, tag }))
@@ -187,18 +261,19 @@ function stashMenu(stash: Stash): MenuItem[] {
 function groupMenu(row: Extract<Row, { kind: 'group' }>): MenuItem[] {
   if (row.remote) {
     const path = repo.repository?.path
-    const hidden = ui.isRemoteHidden(path, row.label)
-    const soloed = ui.isRefSoloed(path, `remote:${row.label}`)
+    const remoteName = row.remoteName ?? row.label
+    const hidden = ui.isRemoteHidden(path, remoteName)
+    const soloed = ui.isRefSoloed(path, `remote:${remoteName}`)
     return [
       {
         label: translate(hidden ? 'branches.row.show' : 'branches.row.hide'),
         icon: hidden ? Eye : EyeOff,
-        onSelect: () => ui.toggleRemoteHidden(path, row.label),
+        onSelect: () => ui.toggleRemoteHidden(path, remoteName),
       },
       {
         label: translate(soloed ? 'graph.branchMenu.stopSolo' : 'graph.branchMenu.solo'),
         icon: Eye,
-        onSelect: () => ui.toggleSoloRef(path, `remote:${row.label}`),
+        onSelect: () => ui.toggleSoloRef(path, `remote:${remoteName}`),
       },
     ]
   }
@@ -254,7 +329,7 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
 
 <template>
   <template v-if="section === 'tags'">
-    <SidebarVirtualList v-if="rows.length" :count="rows.length" :row-height="ROW_HEIGHT">
+    <SidebarVirtualList v-if="rows.length" :count="rows.length" :row-height="ROW_HEIGHT" :scroller="props.scroller">
       <template #default="{ start, end }">
         <template v-for="row in rows.slice(start, end)" :key="row.key">
           <ContextMenu v-if="row.kind === 'tag'" :items="tagMenu(row.tag)">
@@ -331,17 +406,18 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
       <Star :size="12" class="me-1 inline" /> {{ $t('branches.favorites.empty') }}
     </div>
 
-    <SidebarVirtualList v-else :count="rows.length" :row-height="ROW_HEIGHT">
+    <SidebarVirtualList v-else :count="rows.length" :row-height="ROW_HEIGHT" :scroller="props.scroller">
       <template #default="{ start, end }">
         <template v-for="row in rows.slice(start, end)" :key="row.key">
           <BranchRow v-if="row.kind === 'branch'" :branch="row.branch" :depth="row.depth" :query="normalizedQuery" />
 
           <ContextMenu
-            v-else-if="row.kind === 'group' && !row.remote"
+            v-else-if="row.kind === 'group' && row.variant === 'folder'"
             :items="groupMenu(row)"
           >
             <div
-              class="group/folder flex h-7 w-full items-center gap-2 rounded-md pe-1.5 ps-6 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+              class="group/folder flex h-7 w-full items-center gap-2 rounded-md pe-1.5 text-[13px] text-[var(--color-fg-muted)] hover:bg-[var(--color-hover)]"
+              :style="{ paddingLeft: `${row.depth * 14 + 24}px` }"
             >
               <button
                 class="focus-ring flex min-w-0 flex-1 items-center gap-2 text-start"
@@ -367,7 +443,7 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
           </ContextMenu>
 
           <ContextMenu
-            v-else-if="row.kind === 'group'"
+            v-else-if="row.kind === 'group' && row.variant === 'remote'"
             :items="groupMenu(row)"
           >
             <button
@@ -380,7 +456,7 @@ function worktreeMenu(worktree: Worktree): MenuItem[] {
                 :size="13"
                 class="shrink-0 text-[var(--color-fg-subtle)]"
               />
-              <TreePine v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
+              <Cloud v-else :size="13" class="shrink-0 text-[var(--color-fg-subtle)]" />
               <span class="flex-1 text-start">{{ row.label }}</span>
             </button>
           </ContextMenu>
