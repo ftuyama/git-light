@@ -43,7 +43,8 @@
     "reveal": "Zobrazit ve Finderu",
     "remove": "Odebrat worktree",
     "removeAndDeleteBranch": "Odebrat worktree a smazat větev",
-    "add": "Přidat worktree"
+    "add": "Přidat worktree",
+    "refreshWips": "Obnovit WIPs"
   },
   "favorites": {
     "empty": "Připněte větve, aby se zde zobrazily"

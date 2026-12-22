@@ -43,7 +43,8 @@
     "reveal": "Näytä Finderissa",
     "remove": "Poista tämä worktree",
     "removeAndDeleteBranch": "Poista worktree ja poista branch",
-    "add": "Lisää worktree"
+    "add": "Lisää worktree",
+    "refreshWips": "Päivitä WIPs"
   },
   "favorites": {
     "empty": "Kiinnitä brancheja nähdäksesi ne täällä"

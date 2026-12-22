@@ -43,7 +43,8 @@
     "reveal": "Prikaži u Finderu",
     "remove": "Ukloni ovaj worktree",
     "removeAndDeleteBranch": "Ukloni worktree i izbriši granu",
-    "add": "Dodaj worktree"
+    "add": "Dodaj worktree",
+    "refreshWips": "Osvježi WIPs"
   },
   "favorites": {
     "empty": "Prikvači grane da ih vidite ovdje"

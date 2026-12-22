@@ -13,6 +13,8 @@ const props = defineProps<{
   count?: number
   /** Section directly below this one; when set, the divider resizes both. */
   nextKey?: SectionKey
+  /** Keep the count hidden while the header's hover actions are shown. */
+  hoverActions?: boolean
 }>()
 
 const ui = useUiStore()
@@ -110,21 +112,36 @@ function resetHeights(): void {
     :style="open ? sectionStyle : undefined"
   >
     <ContextMenu :items="menu">
-      <button
-        class="focus-ring group flex h-7 w-full shrink-0 items-center gap-1 px-2 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase hover:text-[var(--color-fg)]"
-        @click="ui.toggleSection(sectionKey)"
+      <div
+        class="group/header relative flex h-7 w-full shrink-0 items-center gap-1 px-2 text-[11px] font-semibold tracking-wide text-[var(--color-fg-muted)] uppercase hover:text-[var(--color-fg)]"
       >
-        <ChevronRight
-          :size="13"
-          class="shrink-0 transition-transform duration-150"
-          :class="open ? 'rotate-90' : ''"
-        />
-        <component :is="icon" :size="13" class="shrink-0" />
-        <span class="flex-1 text-start">{{ title }}</span>
-        <span v-if="count != null" class="font-mono text-[10px] text-[var(--color-fg-subtle)]">
-          {{ count }}
-        </span>
-      </button>
+        <button
+          type="button"
+          class="focus-ring flex min-w-0 flex-1 items-center gap-1 text-start uppercase"
+          @click="ui.toggleSection(sectionKey)"
+        >
+          <ChevronRight
+            :size="13"
+            class="shrink-0 transition-transform duration-150"
+            :class="open ? 'rotate-90' : ''"
+          />
+          <component :is="icon" :size="13" class="shrink-0" />
+          <span class="flex-1 truncate text-start">{{ title }}</span>
+          <span
+            v-if="count != null"
+            class="font-mono text-[10px] text-[var(--color-fg-subtle)] transition-opacity duration-150"
+            :class="hoverActions ? 'group-hover/header:opacity-0' : ''"
+          >
+            {{ count }}
+          </span>
+        </button>
+        <div
+          v-if="$slots.actions"
+          class="pointer-events-none absolute end-2 top-1/2 flex -translate-y-1/2 shrink-0 items-center gap-1 bg-[var(--color-panel)] opacity-0 transition-opacity duration-150 group-hover/header:pointer-events-auto group-hover/header:opacity-100 focus-within:pointer-events-auto focus-within:opacity-100"
+        >
+          <slot name="actions" />
+        </div>
+      </div>
     </ContextMenu>
     <Transition name="section">
       <div

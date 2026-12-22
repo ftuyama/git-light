@@ -43,7 +43,8 @@
     "reveal": "הצגה ב-Finder",
     "remove": "הסרת הוורקטרי הזה",
     "removeAndDeleteBranch": "הסרת הוורקטרי ומחיקת הענף",
-    "add": "הוספת וורקטרי"
+    "add": "הוספת וורקטרי",
+    "refreshWips": "רענון WIPs"
   },
   "favorites": {
     "empty": "הצמד ענפים כדי לראות אותם כאן"

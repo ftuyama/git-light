@@ -43,7 +43,8 @@
     "reveal": "Im Finder zeigen",
     "remove": "Worktree entfernen",
     "removeAndDeleteBranch": "Worktree entfernen und Branch löschen",
-    "add": "Worktree hinzufügen"
+    "add": "Worktree hinzufügen",
+    "refreshWips": "WIPs aktualisieren"
   },
   "favorites": {
     "empty": "Branches anheften, um sie hier zu sehen"

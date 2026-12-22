@@ -43,7 +43,8 @@
     "reveal": "Finder に表示",
     "remove": "ワークツリーを削除",
     "removeAndDeleteBranch": "ワークツリーを削除してブランチを削除",
-    "add": "ワークツリーを追加"
+    "add": "ワークツリーを追加",
+    "refreshWips": "WIP を更新"
   },
   "favorites": {
     "empty": "ブランチをピン留めするとここに表示されます"

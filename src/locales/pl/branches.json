@@ -43,7 +43,8 @@
     "reveal": "Pokaż w Finderze",
     "remove": "Usuń worktree",
     "removeAndDeleteBranch": "Usuń worktree i usuń gałąź",
-    "add": "Dodaj worktree"
+    "add": "Dodaj worktree",
+    "refreshWips": "Odśwież WIPs"
   },
   "favorites": {
     "empty": "Przypnij gałęzie, aby zobaczyć je tutaj"

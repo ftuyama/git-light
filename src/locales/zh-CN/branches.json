@@ -43,7 +43,8 @@
     "reveal": "在访达中显示",
     "remove": "移除工作树",
     "removeAndDeleteBranch": "移除工作树并删除分支",
-    "add": "添加工作树"
+    "add": "添加工作树",
+    "refreshWips": "刷新 WIP"
   },
   "favorites": {
     "empty": "固定分支后即可在此查看"

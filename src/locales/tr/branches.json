@@ -43,7 +43,8 @@
     "reveal": "Finder'da Göster",
     "remove": "Worktree'yi Kaldır",
     "removeAndDeleteBranch": "Worktree'yi kaldır ve dalı sil",
-    "add": "Worktree ekle"
+    "add": "Worktree ekle",
+    "refreshWips": "WIP'leri yenile"
   },
   "favorites": {
     "empty": "Burada görmek için dalları sabitleyin"

@@ -43,7 +43,8 @@
     "reveal": "Revelar no Finder",
     "remove": "Remover este worktree",
     "removeAndDeleteBranch": "Remover worktree e eliminar ramo",
-    "add": "Adicionar worktree"
+    "add": "Adicionar worktree",
+    "refreshWips": "Atualizar WIPs"
   },
   "favorites": {
     "empty": "Afixe ramos para os ver aqui"

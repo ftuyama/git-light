@@ -43,7 +43,8 @@
     "reveal": "Vis i Finder",
     "remove": "Fjern denne worktreen",
     "removeAndDeleteBranch": "Fjern worktree og slett gren",
-    "add": "Legg til worktree"
+    "add": "Legg til worktree",
+    "refreshWips": "Oppdater WIPs"
   },
   "favorites": {
     "empty": "Fest grener for å se dem her"

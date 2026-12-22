@@ -43,7 +43,8 @@
     "reveal": "Vis i Finder",
     "remove": "Fjern denne worktree",
     "removeAndDeleteBranch": "Fjern worktree og slet branch",
-    "add": "Tilføj worktree"
+    "add": "Tilføj worktree",
+    "refreshWips": "Opdater WIPs"
   },
   "favorites": {
     "empty": "Fastgør branches for at se dem her"

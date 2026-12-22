@@ -43,7 +43,8 @@
     "reveal": "Megjelenítés a Finderben",
     "remove": "Worktree eltávolítása",
     "removeAndDeleteBranch": "Worktree eltávolítása és ág törlése",
-    "add": "Worktree hozzáadása"
+    "add": "Worktree hozzáadása",
+    "refreshWips": "WIPs frissítése"
   },
   "favorites": {
     "empty": "Rögzíts ágakat, hogy itt megjelenjenek"
