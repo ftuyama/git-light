@@ -8,7 +8,10 @@
     "download": "ডাউনলোড",
     "faq": "সাধারণ প্রশ্ন",
     "github": "GitHub",
-    "language": "ভাষা"
+    "language": "ভাষা",
+    "home": "হোম",
+    "stack": "প্রযুক্তি",
+    "sections": "বিভাগসমূহ"
   },
   "hint": {
     "message": "এই পৃষ্ঠাটি {language}-এও উপলব্ধ।",

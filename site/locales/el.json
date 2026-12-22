@@ -8,7 +8,10 @@
     "download": "Λήψη",
     "faq": "Συχνές ερωτήσεις",
     "github": "GitHub",
-    "language": "Γλώσσα"
+    "language": "Γλώσσα",
+    "home": "Αρχική",
+    "stack": "Τεχνολογίες",
+    "sections": "Ενότητες"
   },
   "hint": {
     "message": "Αυτή η σελίδα είναι επίσης διαθέσιμη στα {language}.",

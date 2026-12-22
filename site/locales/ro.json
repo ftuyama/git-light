@@ -8,7 +8,10 @@
     "download": "Descărcare",
     "faq": "Întrebări frecvente",
     "github": "GitHub",
-    "language": "Limbă"
+    "language": "Limbă",
+    "home": "Acasă",
+    "stack": "Tehnologii",
+    "sections": "Secțiuni"
   },
   "hint": {
     "message": "Această pagină este disponibilă și în {language}.",

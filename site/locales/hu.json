@@ -8,7 +8,10 @@
     "download": "Letöltés",
     "faq": "GYIK",
     "github": "GitHub",
-    "language": "Nyelv"
+    "language": "Nyelv",
+    "home": "Kezdőlap",
+    "stack": "Technológiák",
+    "sections": "Szakaszok"
   },
   "hint": {
     "message": "Ez az oldal {language} nyelven is elérhető.",

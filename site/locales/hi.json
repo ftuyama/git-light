@@ -8,7 +8,10 @@
     "download": "डाउनलोड",
     "faq": "सामान्य प्रश्न",
     "github": "GitHub",
-    "language": "भाषा"
+    "language": "भाषा",
+    "home": "होम",
+    "stack": "टेक स्टैक",
+    "sections": "अनुभाग"
   },
   "hint": {
     "message": "यह पेज {language} में भी उपलब्ध है।",

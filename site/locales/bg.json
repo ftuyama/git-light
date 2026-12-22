@@ -8,7 +8,10 @@
     "download": "Изтегляне",
     "faq": "Въпроси",
     "github": "GitHub",
-    "language": "Език"
+    "language": "Език",
+    "home": "Начало",
+    "stack": "Технологии",
+    "sections": "Раздели"
   },
   "hint": {
     "message": "Тази страница е достъпна и на {language}.",

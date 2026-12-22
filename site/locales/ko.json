@@ -8,7 +8,10 @@
     "download": "다운로드",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "언어"
+    "language": "언어",
+    "home": "홈",
+    "stack": "기술 스택",
+    "sections": "섹션"
   },
   "hint": {
     "message": "이 페이지는 {language}로도 볼 수 있습니다.",

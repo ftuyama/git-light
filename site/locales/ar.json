@@ -8,7 +8,10 @@
     "download": "تنزيل",
     "faq": "الأسئلة الشائعة",
     "github": "GitHub",
-    "language": "اللغة"
+    "language": "اللغة",
+    "home": "الرئيسية",
+    "stack": "التقنيات",
+    "sections": "الأقسام"
   },
   "hint": {
     "message": "هذه الصفحة متاحة أيضًا باللغة {language}.",

@@ -8,7 +8,10 @@
     "download": "Muat turun",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "home": "Utama",
+    "stack": "Teknologi",
+    "sections": "Bahagian"
   },
   "hint": {
     "message": "Halaman ini juga tersedia dalam {language}.",

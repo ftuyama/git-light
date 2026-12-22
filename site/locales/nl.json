@@ -8,7 +8,10 @@
     "download": "Downloaden",
     "faq": "Veelgestelde vragen",
     "github": "GitHub",
-    "language": "Taal"
+    "language": "Taal",
+    "home": "Home",
+    "stack": "Technologieën",
+    "sections": "Secties"
   },
   "hint": {
     "message": "Deze pagina is ook beschikbaar in het {language}.",

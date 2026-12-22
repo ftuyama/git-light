@@ -8,7 +8,10 @@
     "download": "Download",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "Sprog"
+    "language": "Sprog",
+    "home": "Forside",
+    "stack": "Teknologistak",
+    "sections": "Sektioner"
   },
   "hint": {
     "message": "Denne side findes også på {language}.",

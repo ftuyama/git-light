@@ -8,7 +8,10 @@
     "download": "Tải xuống",
     "faq": "Câu hỏi thường gặp",
     "github": "GitHub",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "home": "Trang chủ",
+    "stack": "Công nghệ",
+    "sections": "Mục"
   },
   "hint": {
     "message": "Trang này cũng có sẵn bằng {language}.",

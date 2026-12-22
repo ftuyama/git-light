@@ -8,7 +8,10 @@
     "download": "ดาวน์โหลด",
     "faq": "คำถามที่พบบ่อย",
     "github": "GitHub",
-    "language": "ภาษา"
+    "language": "ภาษา",
+    "home": "หน้าแรก",
+    "stack": "เทคโนโลยี",
+    "sections": "ส่วนต่างๆ"
   },
   "hint": {
     "message": "หน้านี้มีให้บริการใน{language}ด้วยเช่นกัน",

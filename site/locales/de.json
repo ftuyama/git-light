@@ -8,7 +8,10 @@
     "download": "Download",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "Sprache"
+    "language": "Sprache",
+    "home": "Start",
+    "stack": "Technologien",
+    "sections": "Bereiche"
   },
   "hint": {
     "message": "Diese Seite ist auch auf {language} verfügbar.",

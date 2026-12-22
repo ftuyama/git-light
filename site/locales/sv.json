@@ -8,7 +8,10 @@
     "download": "Ladda ned",
     "faq": "Vanliga frågor",
     "github": "GitHub",
-    "language": "Språk"
+    "language": "Språk",
+    "home": "Hem",
+    "stack": "Teknologier",
+    "sections": "Avsnitt"
   },
   "hint": {
     "message": "Den här sidan finns även på {language}.",

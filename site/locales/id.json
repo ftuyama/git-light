@@ -8,7 +8,10 @@
     "download": "Unduh",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "home": "Beranda",
+    "stack": "Teknologi",
+    "sections": "Bagian"
   },
   "hint": {
     "message": "Halaman ini juga tersedia dalam {language}.",

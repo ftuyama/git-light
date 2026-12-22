@@ -8,7 +8,10 @@
     "download": "ダウンロード",
     "faq": "FAQ",
     "github": "GitHub",
-    "language": "言語"
+    "language": "言語",
+    "home": "ホーム",
+    "stack": "技術スタック",
+    "sections": "セクション"
   },
   "hint": {
     "message": "このページは{language}でも閲覧できます。",

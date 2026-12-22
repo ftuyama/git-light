@@ -8,7 +8,10 @@
     "download": "Preuzimanje",
     "faq": "Česta pitanja",
     "github": "GitHub",
-    "language": "Jezik"
+    "language": "Jezik",
+    "home": "Početna",
+    "stack": "Tehnologije",
+    "sections": "Odjeljci"
   },
   "hint": {
     "message": "Ova je stranica dostupna i na jeziku: {language}.",

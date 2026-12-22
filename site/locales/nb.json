@@ -8,7 +8,10 @@
     "download": "Last ned",
     "faq": "Ofte stilte spørsmål",
     "github": "GitHub",
-    "language": "Språk"
+    "language": "Språk",
+    "home": "Hjem",
+    "stack": "Teknologi",
+    "sections": "Seksjoner"
   },
   "hint": {
     "message": "Denne siden er også tilgjengelig på {language}.",

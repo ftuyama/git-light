@@ -8,7 +8,10 @@
     "download": "Stiahnuť",
     "faq": "Časté otázky",
     "github": "GitHub",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "home": "Domov",
+    "stack": "Technológie",
+    "sections": "Sekcie"
   },
   "hint": {
     "message": "Táto stránka je k dispozícii aj v jazyku {language}.",

@@ -8,7 +8,10 @@
     "download": "İndir",
     "faq": "SSS",
     "github": "GitHub",
-    "language": "Dil"
+    "language": "Dil",
+    "home": "Ana sayfa",
+    "stack": "Teknolojiler",
+    "sections": "Bölümler"
   },
   "hint": {
     "message": "Bu sayfa ayrıca {language} dilinde mevcut.",

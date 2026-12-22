@@ -8,7 +8,10 @@
     "download": "دانلود",
     "faq": "پرسش‌های متداول",
     "github": "GitHub",
-    "language": "زبان"
+    "language": "زبان",
+    "home": "خانه",
+    "stack": "فناوری‌ها",
+    "sections": "بخش‌ها"
   },
   "hint": {
     "message": "این صفحه به زبان {language} نیز در دسترس است.",

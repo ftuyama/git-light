@@ -8,7 +8,10 @@
     "download": "הורדה",
     "faq": "שאלות נפוצות",
     "github": "GitHub",
-    "language": "שפה"
+    "language": "שפה",
+    "home": "בית",
+    "stack": "טכנולוגיות",
+    "sections": "מקטעים"
   },
   "hint": {
     "message": "הדף הזה זמין גם ב{language}.",

@@ -8,7 +8,10 @@
     "download": "Descarrega",
     "faq": "PMF",
     "github": "GitHub",
-    "language": "Idioma"
+    "language": "Idioma",
+    "home": "Inici",
+    "stack": "Tecnologies",
+    "sections": "Seccions"
   },
   "hint": {
     "message": "Aquesta pàgina també està disponible en {language}.",

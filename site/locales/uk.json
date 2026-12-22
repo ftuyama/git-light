@@ -8,7 +8,10 @@
     "download": "Завантажити",
     "faq": "Часті запитання",
     "github": "GitHub",
-    "language": "Мова"
+    "language": "Мова",
+    "home": "Головна",
+    "stack": "Технології",
+    "sections": "Розділи"
   },
   "hint": {
     "message": "Ця сторінка також доступна мовою: {language}.",

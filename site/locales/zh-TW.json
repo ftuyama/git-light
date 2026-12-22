@@ -8,7 +8,10 @@
     "download": "下載",
     "faq": "常見問題",
     "github": "GitHub",
-    "language": "語言"
+    "language": "語言",
+    "home": "首頁",
+    "stack": "技術棧",
+    "sections": "區段"
   },
   "hint": {
     "message": "此頁面也提供{language}版本。",

@@ -8,7 +8,10 @@
     "download": "Lataa",
     "faq": "UKK",
     "github": "GitHub",
-    "language": "Kieli"
+    "language": "Kieli",
+    "home": "Etusivu",
+    "stack": "Teknologiat",
+    "sections": "Osiot"
   },
   "hint": {
     "message": "Tämä sivu on saatavilla myös kielellä {language}.",
