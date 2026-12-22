@@ -48,6 +48,8 @@
     "skipRebase": "এড়িয়ে যান",
     "skipRebaseHint": "বর্তমান কমিট এড়িয়ে রিবেস চালিয়ে যান",
     "continue": "চালিয়ে যান",
+    "continueRebase": "চালিয়ে যান রিবেস",
+    "continueCherryPick": "চালিয়ে যান চেরি-পিক",
     "abort": "বাতিল করুন"
   },
   "startup": {

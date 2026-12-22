@@ -74,6 +74,12 @@ const operationKind = computed<'merge' | 'rebase' | 'cherry-pick' | 'revert' | '
   },
 )
 
+const continueLabel = computed(() => {
+  if (operationKind.value === 'rebase') return t('shell.operation.continueRebase')
+  if (operationKind.value === 'cherry-pick') return t('shell.operation.continueCherryPick')
+  return t('conflicts.merge.continue')
+})
+
 const targetBranch = computed(
   () => repo.currentBranch?.name ?? repo.repository?.currentBranch ?? 'HEAD',
 )
@@ -410,7 +416,7 @@ async function abortOperation(): Promise<void> {
           :title="!canContinue ? $t('conflicts.panel.resolveToContinue') : undefined"
           @click="repo.continueOperation()"
         >
-          <SkipForward :size="13" /> {{ $t('conflicts.merge.continue') }}
+          <SkipForward :size="13" /> {{ continueLabel }}
         </Button>
         <Button
           size="sm"

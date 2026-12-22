@@ -48,6 +48,8 @@
     "skipRebase": "Spring over",
     "skipRebaseHint": "Spring det aktuelle commit over og fortsæt rebasen",
     "continue": "Fortsæt",
+    "continueRebase": "Fortsæt Rebase",
+    "continueCherryPick": "Fortsæt Cherry-pick",
     "abort": "Afbryd"
   },
   "startup": {

@@ -48,6 +48,8 @@
     "skipRebase": "تخطٍّ",
     "skipRebaseHint": "تخطّي الالتزام الحالي ومتابعة إعادة الأساس",
     "continue": "متابعة",
+    "continueRebase": "متابعة إعادة الأساس",
+    "continueCherryPick": "متابعة Cherry Pick",
     "abort": "إحباط"
   },
   "startup": {

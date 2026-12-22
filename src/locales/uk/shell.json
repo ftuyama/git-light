@@ -48,6 +48,8 @@
     "skipRebase": "Пропустити",
     "skipRebaseHint": "Пропустити поточний коміт і продовжити rebase",
     "continue": "Продовжити",
+    "continueRebase": "Продовжити Rebase",
+    "continueCherryPick": "Продовжити Cherry-pick",
     "abort": "Перервати"
   },
   "startup": {

@@ -48,6 +48,8 @@
     "skipRebase": "Salta",
     "skipRebaseHint": "Salta il commit corrente e continua il rebase",
     "continue": "Continua",
+    "continueRebase": "Continua Rebase",
+    "continueCherryPick": "Continua Cherry-pick",
     "abort": "Interrompi"
   },
   "startup": {

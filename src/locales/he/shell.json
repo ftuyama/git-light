@@ -48,6 +48,8 @@
     "skipRebase": "דילוג",
     "skipRebaseHint": "דילוג על הקומיט הנוכחי והמשך הריבייס",
     "continue": "המשך",
+    "continueRebase": "המשך ריבייס",
+    "continueCherryPick": "המשך צ'רי-פיק",
     "abort": "ביטול"
   },
   "startup": {

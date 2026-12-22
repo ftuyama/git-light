@@ -48,6 +48,8 @@
     "skipRebase": "Omet",
     "skipRebaseHint": "Omet el commit actual i continua el rebase",
     "continue": "Continua",
+    "continueRebase": "Continua Rebase",
+    "continueCherryPick": "Continua Cherry-pick",
     "abort": "Avorta"
   },
   "startup": {

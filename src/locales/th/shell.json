@@ -48,6 +48,8 @@
     "skipRebase": "ข้าม",
     "skipRebaseHint": "ข้ามคอมมิตปัจจุบันและทำรีเบสต่อ",
     "continue": "ดำเนินการต่อ",
+    "continueRebase": "ดำเนินการต่อ รีเบส",
+    "continueCherryPick": "ดำเนินการต่อ เชอร์รีพิก",
     "abort": "ยกเลิกการดำเนินการ"
   },
   "startup": {

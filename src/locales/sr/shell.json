@@ -48,6 +48,8 @@
     "skipRebase": "Прескочи",
     "skipRebaseHint": "Прескочи тренутни комит и настави ребејз",
     "continue": "Настави",
+    "continueRebase": "Настави Ребејз",
+    "continueCherryPick": "Настави Чери-пик",
     "abort": "Прекини"
   },
   "startup": {

@@ -48,6 +48,8 @@
     "skipRebase": "Langkau",
     "skipRebaseHint": "Langkau commit semasa dan teruskan rebase",
     "continue": "Teruskan",
+    "continueRebase": "Teruskan Rebase",
+    "continueCherryPick": "Teruskan Cherry Pick",
     "abort": "Batalkan"
   },
   "startup": {

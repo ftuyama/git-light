@@ -48,6 +48,8 @@
     "skipRebase": "Overslaan",
     "skipRebaseHint": "Sla de huidige commit over en ga verder met de rebase",
     "continue": "Doorgaan",
+    "continueRebase": "Doorgaan Rebasen",
+    "continueCherryPick": "Doorgaan Cherry-picken",
     "abort": "Afbreken"
   },
   "startup": {

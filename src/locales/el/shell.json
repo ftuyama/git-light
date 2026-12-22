@@ -48,6 +48,8 @@
     "skipRebase": "Παράλειψη",
     "skipRebaseHint": "Παράλειψη του τρέχοντος commit και συνέχεια του rebase",
     "continue": "Συνέχεια",
+    "continueRebase": "Συνέχεια Rebase",
+    "continueCherryPick": "Συνέχεια Cherry-pick",
     "abort": "Ματαίωση"
   },
   "startup": {

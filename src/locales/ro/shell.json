@@ -48,6 +48,8 @@
     "skipRebase": "Sari",
     "skipRebaseHint": "Sari peste commitul curent și continuă rebase-ul",
     "continue": "Continuă",
+    "continueRebase": "Continuă Rebase",
+    "continueCherryPick": "Continuă Cherry-pick",
     "abort": "Abortează"
   },
   "startup": {

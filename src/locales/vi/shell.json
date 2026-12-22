@@ -48,6 +48,8 @@
     "skipRebase": "Skip",
     "skipRebaseHint": "Bỏ qua commit hiện tại và tiếp tục rebase",
     "continue": "Tiếp tục",
+    "continueRebase": "Tiếp tục Rebase",
+    "continueCherryPick": "Tiếp tục Cherry-pick",
     "abort": "Hủy bỏ"
   },
   "startup": {

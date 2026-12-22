@@ -48,6 +48,8 @@
     "skipRebase": "Atla",
     "skipRebaseHint": "Geçerli commit'i atla ve rebase'e devam et",
     "continue": "Devam",
+    "continueRebase": "Devam Rebase",
+    "continueCherryPick": "Devam Cherry Pick",
     "abort": "Vazgeç"
   },
   "startup": {

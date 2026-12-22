@@ -48,6 +48,8 @@
     "skipRebase": "Hopp over",
     "skipRebaseHint": "Hopp over gjeldende commit og fortsett rebasen",
     "continue": "Fortsett",
+    "continueRebase": "Fortsett Rebase",
+    "continueCherryPick": "Fortsett Cherry-pick",
     "abort": "Avbryt"
   },
   "startup": {

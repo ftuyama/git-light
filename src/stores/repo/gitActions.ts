@@ -381,6 +381,9 @@ export const gitActions = {
       // must show immediately; watcher events fired during the action were
       // suppressed, so refresh status here instead of waiting for the next one.
       await this.refreshSnapshot(['status', 'branches'])
+      if (isOperationAdvanceAction(action.kind)) {
+        this.syncResolvedConflictPaths(action)
+      }
     }
 
     // A non-fast-forward rejection is the one push failure with a safe next

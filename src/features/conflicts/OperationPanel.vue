@@ -42,6 +42,12 @@ const operationKind = computed<OperationKind | null>(() => {
   return null
 })
 const isBisecting = computed(() => operationKind.value === 'bisect')
+const continueLabel = computed(() => {
+  const kind = operationKind.value
+  if (kind === 'rebase') return t('shell.operation.continueRebase')
+  if (kind === 'cherry-pick') return t('shell.operation.continueCherryPick')
+  return t('shell.operation.continue')
+})
 
 const TITLE_KEYS = {
   merge: 'conflicts.panel.mergeTitle',
@@ -252,7 +258,7 @@ function openResolved(path: string): void {
             :title="canContinue ? undefined : $t('shell.operation.continueBlocked')"
             @click="repo.continueOperation()"
           >
-            <SkipForward :size="14" /> {{ $t('shell.operation.continue') }}
+            <SkipForward :size="14" /> {{ continueLabel }}
           </Button>
         </div>
         <Button variant="ghost" size="sm" :disabled="busy" @click="repo.abortOperation()">

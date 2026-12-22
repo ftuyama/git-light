@@ -48,6 +48,8 @@
     "skipRebase": "Hoppa över",
     "skipRebaseHint": "Hoppa över den aktuella commiten och fortsätt rebasen",
     "continue": "Fortsätt",
+    "continueRebase": "Fortsätt Rebase",
+    "continueCherryPick": "Fortsätt Cherry-pick",
     "abort": "Avbryt"
   },
   "startup": {

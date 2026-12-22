@@ -48,6 +48,8 @@
     "skipRebase": "Preskoči",
     "skipRebaseHint": "Preskoči trenutni commit i nastavi rebase",
     "continue": "Nastavi",
+    "continueRebase": "Nastavi Rebase",
+    "continueCherryPick": "Nastavi Cherry-pick",
     "abort": "Prekini"
   },
   "startup": {

@@ -48,6 +48,8 @@
     "skipRebase": "略過",
     "skipRebaseHint": "略過目前提交並繼續變基",
     "continue": "繼續",
+    "continueRebase": "繼續 變基",
+    "continueCherryPick": "繼續 揀選",
     "abort": "中止"
   },
   "startup": {

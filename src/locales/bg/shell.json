@@ -48,6 +48,8 @@
     "skipRebase": "Пропусни",
     "skipRebaseHint": "Пропусни текущия комит и продължи rebase",
     "continue": "Продължи",
+    "continueRebase": "Продължи Rebase",
+    "continueCherryPick": "Продължи Cherry Pick",
     "abort": "Прекрати"
   },
   "startup": {

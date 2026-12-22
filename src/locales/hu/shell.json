@@ -48,6 +48,8 @@
     "skipRebase": "Kihagyás",
     "skipRebaseHint": "Aktuális commit kihagyása és a rebase folytatása",
     "continue": "Folytatás",
+    "continueRebase": "Folytatás Rebase",
+    "continueCherryPick": "Folytatás Cherry-pick",
     "abort": "Megszakítás"
   },
   "startup": {

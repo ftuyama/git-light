@@ -523,7 +523,11 @@ async function rebaseSelection(): Promise<void> {
 }
 
 function copySha(): void {
-  void navigator.clipboard?.writeText(props.commit.sha)
+  const shas =
+    selection.selectedShas.length > 1 && selection.selectedShas.includes(props.commit.sha)
+      ? selection.selectedShas
+      : [props.commit.sha]
+  void navigator.clipboard?.writeText(shas.join('\n'))
   toast.push(t('graph.toast.copiedSha'), 'info')
 }
 

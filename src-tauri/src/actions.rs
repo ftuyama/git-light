@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::time::Duration;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tokio::sync::watch;
 
 use crate::git::{child_env, git_text, GitError, RepoState};
@@ -926,6 +926,213 @@ async fn cherry_pick_in_progress(cwd: &Path) -> bool {
     .0
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "op", rename_all = "kebab-case")]
+enum CherryPickStep {
+    Pick { sha: String },
+    NoCommit { sha: String },
+    Commit { sha: String },
+    Amend { message: String },
+}
+
+/// Remaining steps of a multi-commit cherry-pick plan, persisted in the git
+/// dir so Continue can resume after a conflict (and across restarts).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct CherryPickResume {
+    steps: Vec<CherryPickStep>,
+    total: usize,
+    parked: bool,
+    start_head: String,
+}
+
+fn cherry_pick_state_path(git_dir: &Path) -> PathBuf {
+    git_dir.join("git-light-cherry-pick.json")
+}
+
+fn read_cherry_pick_state(git_dir: &Path) -> Option<CherryPickResume> {
+    let raw = std::fs::read_to_string(cherry_pick_state_path(git_dir)).ok()?;
+    serde_json::from_str(&raw).ok()
+}
+
+fn write_cherry_pick_state(git_dir: &Path, state: &CherryPickResume) -> Result<(), GitError> {
+    let json = serde_json::to_string(state)
+        .map_err(|e| GitError::unknown(format!("Could not save cherry-pick plan: {e}")))?;
+    std::fs::write(cherry_pick_state_path(git_dir), json)
+        .map_err(|e| GitError::unknown(format!("Could not save cherry-pick plan: {e}")))
+}
+
+fn clear_cherry_pick_state(git_dir: &Path) {
+    let _ = std::fs::remove_file(cherry_pick_state_path(git_dir));
+}
+
+/// Flatten a cherry-pick plan into executable steps. A single-commit group is
+/// one pick (optionally amended for reword); a squash group applies every
+/// commit with `--no-commit`, then commits once with the last commit's
+/// message, optionally amended with the planner's combined message.
+fn build_cherry_pick_steps(
+    plan_entries: &[serde_json::Value],
+) -> Result<(Vec<CherryPickStep>, usize), GitError> {
+    struct Group {
+        shas: Vec<String>,
+        message: Option<String>,
+    }
+    let mut groups: Vec<Group> = Vec::new();
+    for entry in plan_entries {
+        let action = entry
+            .get("action")
+            .and_then(|v| v.as_str())
+            .unwrap_or("pick");
+        if !matches!(action, "pick" | "reword" | "squash" | "drop") {
+            return Err(GitError::unknown("Invalid cherry-pick action.".to_string()));
+        }
+        if action == "drop" {
+            continue;
+        }
+        let sha = checked_rev(
+            entry.get("sha").and_then(|v| v.as_str()).unwrap_or(""),
+            "commit",
+        )?;
+        let message = entry
+            .get("message")
+            .and_then(|v| v.as_str())
+            .map(str::trim)
+            .filter(|m| !m.is_empty())
+            .map(str::to_string);
+        if action == "squash" {
+            let Some(group) = groups.last_mut() else {
+                return Err(GitError::unknown(
+                    "A squash entry needs a commit to squash into.".to_string(),
+                ));
+            };
+            group.shas.push(sha);
+            if message.is_some() {
+                group.message = message;
+            }
+        } else {
+            groups.push(Group {
+                shas: vec![sha],
+                message: if action == "reword" { message } else { None },
+            });
+        }
+    }
+    let total = groups.iter().map(|group| group.shas.len()).sum();
+    let mut steps = Vec::new();
+    for group in groups {
+        if group.shas.len() == 1 {
+            steps.push(CherryPickStep::Pick {
+                sha: group.shas[0].clone(),
+            });
+        } else {
+            let last = group.shas.last().cloned().expect("group is not empty");
+            for sha in group.shas {
+                steps.push(CherryPickStep::NoCommit { sha });
+            }
+            steps.push(CherryPickStep::Commit { sha: last });
+        }
+        if let Some(message) = group.message {
+            steps.push(CherryPickStep::Amend { message });
+        }
+    }
+    Ok((steps, total))
+}
+
+async fn run_cherry_pick_command(
+    cwd: &Path,
+    args: Vec<String>,
+    cancel: &watch::Receiver<()>,
+    command_log: &std::sync::Mutex<Vec<ExecutedGitCommand>>,
+) -> Result<RunResult, GitError> {
+    let argv_copy = args.clone();
+    let result = run_git(cwd, args, RunOptions::default(), Some(cancel.clone()), None).await;
+    record_result(command_log, argv_copy, &result);
+    result
+}
+
+async fn run_cherry_pick_step(
+    cwd: &Path,
+    step: &CherryPickStep,
+    cancel: &watch::Receiver<()>,
+    command_log: &std::sync::Mutex<Vec<ExecutedGitCommand>>,
+) -> Result<(), GitError> {
+    let args = match step {
+        CherryPickStep::Pick { sha } => vec![s_arg("cherry-pick"), s_arg(sha)],
+        CherryPickStep::NoCommit { sha } => {
+            vec![s_arg("cherry-pick"), s_arg("--no-commit"), s_arg(sha)]
+        }
+        CherryPickStep::Commit { sha } => {
+            vec![s_arg("commit"), s_arg("-C"), s_arg(sha)]
+        }
+        CherryPickStep::Amend { message } => {
+            vec![
+                s_arg("commit"),
+                s_arg("--amend"),
+                s_arg("-m"),
+                s_arg(message),
+            ]
+        }
+    };
+    run_cherry_pick_command(cwd, args, cancel, command_log)
+        .await
+        .map(|_| ())
+}
+
+async fn drive_cherry_pick_plan(
+    cwd: &Path,
+    git_dir: &Path,
+    cancel: &watch::Receiver<()>,
+    command_log: &std::sync::Mutex<Vec<ExecutedGitCommand>>,
+    state: &mut CherryPickResume,
+    resuming: bool,
+) -> Result<String, GitError> {
+    let mut resuming = resuming;
+    while let Some(step) = state.steps.first().cloned() {
+        if resuming {
+            resuming = false;
+            match &step {
+                CherryPickStep::Pick { .. } if cherry_pick_in_progress(cwd).await => {
+                    run_cherry_pick_command(
+                        cwd,
+                        vec![s_arg("cherry-pick"), s_arg("--continue")],
+                        cancel,
+                        command_log,
+                    )
+                    .await?;
+                    state.steps.remove(0);
+                    write_cherry_pick_state(git_dir, state)?;
+                    continue;
+                }
+                CherryPickStep::NoCommit { .. } => {
+                    let (_, unmerged) =
+                        probe(cwd, &["diff", "--name-only", "--diff-filter=U"]).await;
+                    if !unmerged.trim().is_empty() {
+                        return Err(GitError::unknown(
+                            "Resolve all conflicts before continuing.".to_string(),
+                        ));
+                    }
+                    state.steps.remove(0);
+                    write_cherry_pick_state(git_dir, state)?;
+                    continue;
+                }
+                _ => {}
+            }
+        }
+        run_cherry_pick_step(cwd, &step, cancel, command_log).await?;
+        state.steps.remove(0);
+        write_cherry_pick_state(git_dir, state)?;
+    }
+    clear_cherry_pick_state(git_dir);
+    let mut message = format!("Cherry-picked {} commit(s)", state.total);
+    if state.parked
+        && run_cherry_pick_command(cwd, vec![s_arg("stash"), s_arg("pop")], cancel, command_log)
+            .await
+            .is_err()
+    {
+        message.push_str("; restoring your local changes failed, they are kept in the stash");
+    }
+    Ok(message)
+}
+
 pub fn is_undo_redo_safe(state: &RepoState) -> bool {
     !state.merging
         && !state.rebasing
@@ -1591,6 +1798,7 @@ pub async fn execute_action(
     let command_log = std::sync::Mutex::new(Vec::<ExecutedGitCommand>::new());
     let result = route_action(
         cwd,
+        git_dir,
         kind,
         target,
         meta,
@@ -1687,6 +1895,7 @@ fn lfs_error(error: GitError) -> GitError {
 #[allow(clippy::too_many_arguments)]
 async fn route_action(
     cwd: &Path,
+    git_dir: &Path,
     kind: &str,
     target: Option<&str>,
     meta: &serde_json::Value,
@@ -2612,6 +2821,7 @@ async fn route_action(
             };
             Box::pin(route_action(
                 cwd,
+                git_dir,
                 commit_kind,
                 target,
                 meta,
@@ -2629,6 +2839,7 @@ async fn route_action(
             };
             Box::pin(route_action(
                 cwd,
+                git_dir,
                 push_kind,
                 None,
                 meta,
@@ -3011,6 +3222,49 @@ async fn route_action(
                 .cloned()
                 .unwrap_or_default();
             let commit = meta.get("commit").and_then(|v| v.as_bool()).unwrap_or(true);
+
+            if !plan_entries.is_empty() {
+                if plan_entries.len() > 500 {
+                    return Err(GitError::unknown(
+                        "Cherry-pick plan is too large.".to_string(),
+                    ));
+                }
+                let (steps, total) = build_cherry_pick_steps(&plan_entries)?;
+                if steps.is_empty() {
+                    return Err(GitError::unknown("No commits to cherry-pick.".to_string()));
+                }
+                let start_head = current_head(cwd).await?;
+                let mut state = CherryPickResume {
+                    steps,
+                    total,
+                    parked: false,
+                    start_head,
+                };
+                if !worktree_is_clean(cwd).await {
+                    clear_intent_to_add(cwd).await;
+                    let before = stash_reflog_count(cwd).await;
+                    run(vec![
+                        s_arg("stash"),
+                        s_arg("push"),
+                        s_arg("-u"),
+                        s_arg("-m"),
+                        s_arg("git-light: before cherry-pick"),
+                    ])
+                    .await?;
+                    state.parked = stash_reflog_count(cwd).await > before;
+                }
+                write_cherry_pick_state(git_dir, &state)?;
+                return drive_cherry_pick_plan(
+                    cwd,
+                    git_dir,
+                    cancel,
+                    command_log,
+                    &mut state,
+                    false,
+                )
+                .await;
+            }
+
             // Git refuses to cherry-pick when uncommitted tracked or untracked
             // changes would be overwritten. Park them first and put them back
             // afterwards, like a Git GUI does, instead of failing outright.
@@ -3027,102 +3281,6 @@ async fn route_action(
                 ])
                 .await?;
                 parked = stash_reflog_count(cwd).await > before;
-            }
-
-            if !plan_entries.is_empty() {
-                if plan_entries.len() > 500 {
-                    return Err(GitError::unknown(
-                        "Cherry-pick plan is too large.".to_string(),
-                    ));
-                }
-                struct Group {
-                    shas: Vec<String>,
-                    message: Option<String>,
-                }
-                let mut groups: Vec<Group> = Vec::new();
-                for entry in &plan_entries {
-                    let action = entry
-                        .get("action")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("pick");
-                    if !matches!(action, "pick" | "reword" | "squash" | "drop") {
-                        return Err(GitError::unknown("Invalid cherry-pick action.".to_string()));
-                    }
-                    if action == "drop" {
-                        continue;
-                    }
-                    let sha = checked_rev(
-                        entry.get("sha").and_then(|v| v.as_str()).unwrap_or(""),
-                        "commit",
-                    )?;
-                    let message = entry
-                        .get("message")
-                        .and_then(|v| v.as_str())
-                        .map(str::trim)
-                        .filter(|m| !m.is_empty())
-                        .map(str::to_string);
-                    if action == "squash" {
-                        let Some(group) = groups.last_mut() else {
-                            return Err(GitError::unknown(
-                                "A squash entry needs a commit to squash into.".to_string(),
-                            ));
-                        };
-                        group.shas.push(sha);
-                        if message.is_some() {
-                            group.message = message;
-                        }
-                    } else {
-                        groups.push(Group {
-                            shas: vec![sha],
-                            message: if action == "reword" { message } else { None },
-                        });
-                    }
-                }
-                if groups.is_empty() {
-                    if parked {
-                        let _ = run(vec![s_arg("stash"), s_arg("pop")]).await;
-                    }
-                    return Err(GitError::unknown("No commits to cherry-pick.".to_string()));
-                }
-                let mut picked = 0usize;
-                for group in &groups {
-                    if group.shas.len() == 1 {
-                        run(vec![s_arg("cherry-pick"), s_arg(&group.shas[0])]).await?;
-                        if let Some(message) = &group.message {
-                            run(vec![
-                                s_arg("commit"),
-                                s_arg("--amend"),
-                                s_arg("-m"),
-                                s_arg(message),
-                            ])
-                            .await?;
-                        }
-                    } else {
-                        for sha in &group.shas {
-                            run(vec![s_arg("cherry-pick"), s_arg("--no-commit"), s_arg(sha)])
-                                .await?;
-                        }
-                        let last = group.shas.last().expect("group is not empty");
-                        run(vec![s_arg("commit"), s_arg("-C"), s_arg(last)]).await?;
-                        if let Some(message) = &group.message {
-                            run(vec![
-                                s_arg("commit"),
-                                s_arg("--amend"),
-                                s_arg("-m"),
-                                s_arg(message),
-                            ])
-                            .await?;
-                        }
-                    }
-                    picked += group.shas.len();
-                }
-                let mut message = format!("Cherry-picked {picked} commit(s)");
-                if parked && run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
-                    message.push_str(
-                        "; restoring your local changes failed, they are kept in the stash",
-                    );
-                }
-                return Ok(message);
             }
 
             let t = target.ok_or_else(|| GitError::unknown("No commit specified.".to_string()))?;
@@ -3158,12 +3316,29 @@ async fn route_action(
             Ok(message)
         }
         "cherry-pick-continue" => {
-            run(vec![s_arg("cherry-pick"), s_arg("--continue")]).await?;
-            Ok("Cherry-pick continued".to_string())
+            if let Some(mut state) = read_cherry_pick_state(git_dir) {
+                drive_cherry_pick_plan(cwd, git_dir, cancel, command_log, &mut state, true).await
+            } else {
+                run(vec![s_arg("cherry-pick"), s_arg("--continue")]).await?;
+                Ok("Cherry-pick continued".to_string())
+            }
         }
         "cherry-pick-abort" => {
-            run(vec![s_arg("cherry-pick"), s_arg("--abort")]).await?;
-            Ok("Cherry-pick aborted".to_string())
+            if let Some(state) = read_cherry_pick_state(git_dir) {
+                let start = checked_rev(&state.start_head, "cherry-pick start")?;
+                run(vec![s_arg("reset"), s_arg("--hard"), s_arg(&start)]).await?;
+                clear_cherry_pick_state(git_dir);
+                let mut message = "Cherry-pick aborted".to_string();
+                if state.parked && run(vec![s_arg("stash"), s_arg("pop")]).await.is_err() {
+                    message.push_str(
+                        "; restoring your local changes failed, they are kept in the stash",
+                    );
+                }
+                Ok(message)
+            } else {
+                run(vec![s_arg("cherry-pick"), s_arg("--abort")]).await?;
+                Ok("Cherry-pick aborted".to_string())
+            }
         }
 
         "bisect-start" => {
@@ -3912,6 +4087,263 @@ mod tests {
         assert!(env.ok, "{}", env.message);
         let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
         assert_eq!(log.lines().collect::<Vec<_>>(), vec!["combined", "first"]);
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_continues_all_commits_after_conflict() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("a.txt"), "side1\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side1" }))
+            .await;
+        let s1 = h.head().await;
+        std::fs::write(h.cwd.join("b.txt"), "side2\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side2" }))
+            .await;
+        let s2 = h.head().await;
+        std::fs::write(h.cwd.join("c.txt"), "side3\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side3" }))
+            .await;
+        let s3 = h.head().await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+        std::fs::write(h.cwd.join("a.txt"), "main\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "main" }))
+            .await;
+        std::fs::write(h.cwd.join("local.txt"), "local\n").unwrap();
+
+        let entries = serde_json::json!([
+            { "sha": s1, "action": "pick", "message": "side1" },
+            { "sha": s2, "action": "pick", "message": "side2" },
+            { "sha": s3, "action": "pick", "message": "side3" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(!env.ok, "side1 should conflict");
+        assert_eq!(
+            env.error.as_ref().map(|e| e.code.as_str()),
+            Some("MergeConflict")
+        );
+        let (in_progress, _) = probe(
+            &h.cwd,
+            &["rev-parse", "--verify", "--quiet", "CHERRY_PICK_HEAD"],
+        )
+        .await;
+        assert!(in_progress);
+
+        std::fs::write(h.cwd.join("a.txt"), "resolved\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "a.txt"]).await;
+        assert!(ok);
+        let env = h.exec("cherry-pick-continue", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["side3", "side2", "side1", "main", "first"]
+        );
+        assert!(h.cwd.join("b.txt").exists());
+        assert!(h.cwd.join("c.txt").exists());
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("local.txt")).unwrap(),
+            "local\n"
+        );
+        assert!(!cherry_pick_state_path(&h.git_dir()).exists());
+        let (_, stash) = probe(&h.cwd, &["stash", "list"]).await;
+        assert!(stash.trim().is_empty(), "{stash}");
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_continues_after_repeated_conflicts() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("a.txt"), "side1\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side1" }))
+            .await;
+        let s1 = h.head().await;
+        std::fs::write(h.cwd.join("a.txt"), "side2\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side2" }))
+            .await;
+        let s2 = h.head().await;
+        std::fs::write(h.cwd.join("c.txt"), "side3\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side3" }))
+            .await;
+        let s3 = h.head().await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+        std::fs::write(h.cwd.join("a.txt"), "main\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "main" }))
+            .await;
+
+        let entries = serde_json::json!([
+            { "sha": s1, "action": "pick", "message": "side1" },
+            { "sha": s2, "action": "pick", "message": "side2" },
+            { "sha": s3, "action": "pick", "message": "side3" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(!env.ok);
+        std::fs::write(h.cwd.join("a.txt"), "resolved1\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "a.txt"]).await;
+        assert!(ok);
+
+        let env = h.exec("cherry-pick-continue", None, &null_meta()).await;
+        assert!(!env.ok, "side2 should conflict too");
+        assert_eq!(
+            env.error.as_ref().map(|e| e.code.as_str()),
+            Some("MergeConflict")
+        );
+        assert!(cherry_pick_state_path(&h.git_dir()).exists());
+
+        std::fs::write(h.cwd.join("a.txt"), "resolved2\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "a.txt"]).await;
+        assert!(ok);
+        let env = h.exec("cherry-pick-continue", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["side3", "side2", "side1", "main", "first"]
+        );
+        assert!(h.cwd.join("c.txt").exists());
+        assert!(!cherry_pick_state_path(&h.git_dir()).exists());
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_continues_after_squash_conflict() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("d.txt"), "side d\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side d" }))
+            .await;
+        let s1 = h.head().await;
+        std::fs::write(h.cwd.join("a.txt"), "side a\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side a" }))
+            .await;
+        let s2 = h.head().await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+        std::fs::write(h.cwd.join("a.txt"), "main a\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "main a" }))
+            .await;
+
+        let entries = serde_json::json!([
+            { "sha": s1, "action": "pick", "message": "side d" },
+            { "sha": s2, "action": "squash", "message": "combined" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(!env.ok);
+        assert_eq!(
+            env.error.as_ref().map(|e| e.code.as_str()),
+            Some("MergeConflict")
+        );
+        assert!(cherry_pick_state_path(&h.git_dir()).exists());
+        assert!(crate::refs::read_repo_state(&h.git_dir()).cherry_picking);
+
+        std::fs::write(h.cwd.join("a.txt"), "resolved a\n").unwrap();
+        let (ok, _) = probe(&h.cwd, &["add", "a.txt"]).await;
+        assert!(ok);
+        let env = h.exec("cherry-pick-continue", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        let (_, log) = probe(&h.cwd, &["log", "--format=%s"]).await;
+        assert_eq!(
+            log.lines().collect::<Vec<_>>(),
+            vec!["combined", "main a", "first"]
+        );
+        assert_eq!(
+            std::fs::read_to_string(h.cwd.join("a.txt")).unwrap(),
+            "resolved a\n"
+        );
+        assert!(h.cwd.join("d.txt").exists());
+        assert!(!cherry_pick_state_path(&h.git_dir()).exists());
+    }
+
+    #[tokio::test]
+    async fn cherry_pick_plan_abort_rolls_back_all_picked_commits() {
+        let h = Harness::new().await;
+        h.exec(
+            "create-branch",
+            None,
+            &serde_json::json!({ "name": "side" }),
+        )
+        .await;
+        std::fs::write(h.cwd.join("d.txt"), "side d\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side d" }))
+            .await;
+        let s1 = h.head().await;
+        std::fs::write(h.cwd.join("a.txt"), "side a\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "side a" }))
+            .await;
+        let s2 = h.head().await;
+        h.exec("checkout", Some("main"), &null_meta()).await;
+        std::fs::write(h.cwd.join("a.txt"), "main a\n").unwrap();
+        h.exec("stage-all", None, &null_meta()).await;
+        h.exec("commit", None, &serde_json::json!({ "message": "main a" }))
+            .await;
+        let start = h.head().await;
+
+        let entries = serde_json::json!([
+            { "sha": s1, "action": "pick", "message": "side d" },
+            { "sha": s2, "action": "pick", "message": "side a" }
+        ]);
+        let env = h
+            .exec(
+                "cherry-pick",
+                None,
+                &serde_json::json!({ "entries": entries }),
+            )
+            .await;
+        assert!(!env.ok);
+        assert!(
+            h.cwd.join("d.txt").exists(),
+            "first pick landed before conflict"
+        );
+
+        let env = h.exec("cherry-pick-abort", None, &null_meta()).await;
+        assert!(env.ok, "{}", env.message);
+        assert_eq!(h.head().await, start);
+        assert!(!h.cwd.join("d.txt").exists());
+        assert!(!cherry_pick_state_path(&h.git_dir()).exists());
     }
 
     #[tokio::test]

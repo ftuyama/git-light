@@ -48,6 +48,8 @@
     "skipRebase": "Ohita",
     "skipRebaseHint": "Ohita nykyinen commit ja jatka rebasea",
     "continue": "Jatka",
+    "continueRebase": "Jatka Rebase",
+    "continueCherryPick": "Jatka Cherry-pick",
     "abort": "Keskeytä"
   },
   "startup": {

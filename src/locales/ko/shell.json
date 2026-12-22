@@ -48,6 +48,8 @@
     "skipRebase": "Skip",
     "skipRebaseHint": "현재 커밋을 건너뛰고 리베이스 계속",
     "continue": "계속",
+    "continueRebase": "계속 리베이스",
+    "continueCherryPick": "계속 체리픽",
     "abort": "중단"
   },
   "startup": {

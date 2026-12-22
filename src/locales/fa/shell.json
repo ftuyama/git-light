@@ -48,6 +48,8 @@
     "skipRebase": "رد کردن",
     "skipRebaseHint": "رد کردن کامیت فعلی و ادامه ریبیس",
     "continue": "ادامه",
+    "continueRebase": "ادامه ریبیس",
+    "continueCherryPick": "ادامه چری‌پیک",
     "abort": "توقف"
   },
   "startup": {

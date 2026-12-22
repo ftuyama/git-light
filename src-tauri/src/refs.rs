@@ -612,7 +612,9 @@ pub fn read_repo_state(git_dir: &Path) -> RepoState {
             .map(|s| s.trim().to_string())
     };
     let merging = exists("MERGE_HEAD");
-    let cherry_picking = exists("CHERRY_PICK_HEAD");
+    // Multi-commit plans persist their remaining steps; a squash conflict
+    // (`cherry-pick --no-commit`) has no CHERRY_PICK_HEAD of its own.
+    let cherry_picking = exists("CHERRY_PICK_HEAD") || exists("git-light-cherry-pick.json");
     let reverting = exists("REVERT_HEAD");
     let bisecting = exists("BISECT_LOG");
     let rebase_merge = exists("rebase-merge");

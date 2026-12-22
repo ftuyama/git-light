@@ -48,6 +48,8 @@
     "skipRebase": "スキップ",
     "skipRebaseHint": "現在のコミットをスキップしてリベースを続行",
     "continue": "続行",
+    "continueRebase": "続行 リベース",
+    "continueCherryPick": "続行 チェリーピック",
     "abort": "中止"
   },
   "startup": {

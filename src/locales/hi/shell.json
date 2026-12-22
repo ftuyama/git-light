@@ -48,6 +48,8 @@
     "skipRebase": "छोड़ें",
     "skipRebaseHint": "वर्तमान कमिट छोड़ें और रीबेस जारी रखें",
     "continue": "जारी रखें",
+    "continueRebase": "जारी रखें रीबेस",
+    "continueCherryPick": "जारी रखें चेरी पिक",
     "abort": "निरस्त करें"
   },
   "startup": {

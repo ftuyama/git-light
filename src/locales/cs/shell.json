@@ -48,6 +48,8 @@
     "skipRebase": "Přeskočit",
     "skipRebaseHint": "Přeskočit aktuální commit a pokračovat v rebase",
     "continue": "Pokračovat",
+    "continueRebase": "Pokračovat Rebase",
+    "continueCherryPick": "Pokračovat Cherry-pick",
     "abort": "Přerušit"
   },
   "startup": {
