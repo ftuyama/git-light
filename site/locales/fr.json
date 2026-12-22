@@ -16,8 +16,8 @@
     "close": "Ignorer la suggestion de langue"
   },
   "seo": {
-    "title": "Git Light — client Git de bureau gratuit et open source avec graphe de commits",
-    "description": "Git Light est un client Git de bureau gratuit et open source pour macOS, Windows et Linux, avec graphe de commits, barre latérale de branches, arbre de travail, rebase interactif et de vraies opérations Git locales. Une alternative légère à GitKraken et Sourcetree.",
+    "title": "Git Light — client Git de bureau gratuit et open source",
+    "description": "Client Git de bureau gratuit pour macOS, Windows et Linux, avec graphe de commits, barre latérale de branches, arbre de travail et opérations Git locales.",
     "keywords": "client Git, interface Git de bureau, graphe de commits, visualiseur d'historique Git, application Git Tauri, client Git open source, client Git pour macOS, alternative à GitKraken, alternative à Sourcetree, rebase interactif, gestionnaire de branches",
     "ogTitle": "Git Light — client Git de bureau gratuit et open source",
     "ogDescription": "Une façon plus légère de voir votre historique Git. Graphe de commits, barre latérale de branches, arbre de travail et vraies opérations Git locales — conçu avec Tauri 2, Vue 3, TypeScript et Rust.",

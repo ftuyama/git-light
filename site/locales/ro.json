@@ -16,8 +16,8 @@
     "close": "Închide sugestia de limbă"
   },
   "seo": {
-    "title": "Git Light — Client Git desktop gratuit și cu sursă deschisă, cu grafic de commit-uri",
-    "description": "Git Light este un client Git desktop gratuit și cu sursă deschisă pentru macOS, Windows și Linux, cu grafic de commit-uri, bară laterală de ramuri, arbore de lucru, rebase interactiv și operații Git locale reale. Alternativă ușoară la GitKraken și Sourcetree.",
+    "title": "Git Light — Client Git desktop gratuit și cu sursă deschisă",
+    "description": "Client Git desktop gratuit pentru macOS, Windows și Linux, cu grafic de commit-uri, bară laterală de ramuri, arbore de lucru și operații Git locale reale.",
     "keywords": "client Git, interfață grafică Git desktop, grafic de commit-uri, vizualizator istoric Git, aplicație Git Tauri, client Git cu sursă deschisă, client Git macOS, alternativă GitKraken, alternativă Sourcetree, rebase interactiv, manager de ramuri",
     "ogTitle": "Git Light — Client Git desktop gratuit și cu sursă deschisă",
     "ogDescription": "O modalitate mai ușoară de a vedea istoricul Git. Grafic de commit-uri, bară laterală de ramuri, arbore de lucru și operații Git locale reale — construit cu Tauri 2, Vue 3, TypeScript și Rust.",

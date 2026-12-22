@@ -16,8 +16,8 @@
     "close": "Zatvori prijedlog jezika"
   },
   "seo": {
-    "title": "Git Light — besplatan open-source desktop Git klijent s grafom commitova",
-    "description": "Git Light je besplatan, open-source desktop Git klijent za macOS, Windows i Linux s grafom commitova, bočnom trakom grana, radnim stablom, interaktivnim rebaseom i stvarnim lokalnim Git operacijama. Lagana alternativa GitKrakenu i Sourcetreeju.",
+    "title": "Git Light — besplatan open-source desktop Git klijent",
+    "description": "Besplatan desktop Git klijent za macOS, Windows i Linux s grafom commitova, bočnom trakom grana, radnim stablom i stvarnim lokalnim Git operacijama.",
     "keywords": "Git klijent, desktop Git GUI, graf commitova, preglednik Git povijesti, Tauri Git aplikacija, open source Git klijent, macOS Git klijent, alternativa GitKrakenu, alternativa Sourcetreeju, interaktivni rebase, upravljanje granama",
     "ogTitle": "Git Light — besplatan open-source desktop Git klijent",
     "ogDescription": "Lakši način za pregled svoje Git povijesti. Graf commitova, bočna traka grana, radno stablo i stvarne lokalne Git operacije — izrađeno s Tauri 2, Vue 3, TypeScript i Rust.",

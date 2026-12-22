@@ -16,8 +16,8 @@
     "close": "Luk sprogforslaget"
   },
   "seo": {
-    "title": "Git Light — gratis open source Git-klient til skrivebordet med commit-graf",
-    "description": "Git Light er en gratis open source Git-klient til skrivebordet til macOS, Windows og Linux med commit-graf, branch-sidepanel, arbejdstræ, interaktiv rebase og rigtige lokale Git-handlinger. Et letvægtsalternativ til GitKraken og Sourcetree.",
+    "title": "Git Light — gratis open source Git-klient til skrivebordet",
+    "description": "Gratis Git-klient til skrivebordet til macOS, Windows og Linux med commit-graf, branch-sidepanel, arbejdstræ og rigtige lokale Git-handlinger.",
     "keywords": "Git-klient, Git-GUI til skrivebordet, commit-graf, Git-historikviser, Tauri Git-app, open source Git-klient, macOS Git-klient, GitKraken-alternativ, Sourcetree-alternativ, interaktiv rebase, branch-håndtering",
     "ogTitle": "Git Light — gratis open source Git-klient til skrivebordet",
     "ogDescription": "En lettere måde at se din Git-historik på. Commit-graf, branch-sidepanel, arbejdstræ og rigtige lokale Git-handlinger — bygget med Tauri 2, Vue 3, TypeScript og Rust.",

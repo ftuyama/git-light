@@ -16,8 +16,8 @@
     "close": "Tutup saran bahasa"
   },
   "seo": {
-    "title": "Git Light — Klien Git desktop open-source gratis dengan grafik commit",
-    "description": "Git Light adalah klien Git desktop gratis dan open-source untuk macOS, Windows, dan Linux dengan grafik commit, sidebar branch, working tree, rebase interaktif, dan operasi Git lokal sungguhan. Alternatif ringan untuk GitKraken dan Sourcetree.",
+    "title": "Git Light — Klien Git desktop open-source gratis",
+    "description": "Klien Git desktop gratis untuk macOS, Windows, dan Linux dengan grafik commit, sidebar branch, working tree, dan operasi Git lokal sungguhan.",
     "keywords": "klien Git, GUI Git desktop, grafik commit, penampil riwayat Git, aplikasi Git Tauri, klien Git open source, klien Git macOS, alternatif GitKraken, alternatif Sourcetree, rebase interaktif, manajer branch",
     "ogTitle": "Git Light — Klien Git desktop open-source gratis",
     "ogDescription": "Cara yang lebih ringan untuk melihat riwayat Git Anda. Grafik commit, sidebar branch, working tree, dan operasi Git lokal sungguhan — dibangun dengan Tauri 2, Vue 3, TypeScript, dan Rust.",

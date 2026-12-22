@@ -16,8 +16,8 @@
     "close": "Zamknij propozycję języka"
   },
   "seo": {
-    "title": "Git Light — darmowy otwartoźródłowy klient Git na pulpit z grafem commitów",
-    "description": "Git Light to darmowy, otwartoźródłowy klient Git na pulpit dla macOS, Windows i Linux z grafem commitów, panelem gałęzi, drzewem roboczym, interaktywnym rebase i prawdziwymi lokalnymi operacjami Git. Lekka alternatywa dla GitKraken i Sourcetree.",
+    "title": "Git Light — darmowy otwartoźródłowy klient Git na pulpit",
+    "description": "Darmowy klient Git na pulpit dla macOS, Windows i Linux z grafem commitów, panelem gałęzi, drzewem roboczym i prawdziwymi lokalnymi operacjami Git.",
     "keywords": "klient Git, graficzny Git na pulpit, graf commitów, przeglądarka historii Git, aplikacja Git w Tauri, otwartoźródłowy klient Git, klient Git na macOS, alternatywa dla GitKraken, alternatywa dla Sourcetree, interaktywny rebase, menedżer gałęzi",
     "ogTitle": "Git Light — darmowy otwartoźródłowy klient Git na pulpit",
     "ogDescription": "Lżejszy sposób patrzenia na historię Git. Graf commitów, panel gałęzi, drzewo robocze i prawdziwe lokalne operacje Git — zbudowane z Tauri 2, Vue 3, TypeScript i Rust.",

@@ -16,8 +16,8 @@
     "close": "Bỏ qua gợi ý ngôn ngữ"
   },
   "seo": {
-    "title": "Git Light — Ứng dụng Git desktop mã nguồn mở miễn phí với đồ thị commit",
-    "description": "Git Light là ứng dụng Git desktop miễn phí, mã nguồn mở cho macOS, Windows và Linux với đồ thị commit, thanh bên nhánh, cây làm việc, rebase tương tác và các thao tác Git cục bộ thực sự. Lựa chọn thay thế nhẹ hơn GitKraken và Sourcetree.",
+    "title": "Git Light — Ứng dụng Git desktop mã nguồn mở miễn phí",
+    "description": "Ứng dụng Git desktop miễn phí cho macOS, Windows và Linux với đồ thị commit, thanh bên nhánh, cây làm việc và các thao tác Git cục bộ thực sự.",
     "keywords": "ứng dụng Git, Git GUI desktop, đồ thị commit, trình xem lịch sử Git, ứng dụng Git Tauri, ứng dụng Git mã nguồn mở, ứng dụng Git macOS, thay thế GitKraken, thay thế Sourcetree, rebase tương tác, quản lý nhánh",
     "ogTitle": "Git Light — Ứng dụng Git desktop mã nguồn mở miễn phí",
     "ogDescription": "Một cách nhẹ nhàng hơn để xem lịch sử Git. Đồ thị commit, thanh bên nhánh, cây làm việc và các thao tác Git cục bộ thực sự — xây dựng bằng Tauri 2, Vue 3, TypeScript và Rust.",

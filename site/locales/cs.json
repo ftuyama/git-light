@@ -16,8 +16,8 @@
     "close": "Zavřít návrh jazyka"
   },
   "seo": {
-    "title": "Git Light — bezplatný open-source desktopový Git klient s grafem commitů",
-    "description": "Git Light je bezplatný open-source desktopový Git klient pro macOS, Windows a Linux s grafem commitů, postranním panelem větví, pracovním stromem, interaktivním rebase a skutečnými lokálními operacemi Gitu. Odlehčená alternativa ke GitKraken a Sourcetree.",
+    "title": "Git Light — bezplatný open-source desktopový Git klient",
+    "description": "Bezplatný desktopový Git klient pro macOS, Windows a Linux s grafem commitů, postranním panelem větví, pracovním stromem a skutečnými lokálními operacemi Gitu.",
     "keywords": "Git klient, desktopové Git GUI, graf commitů, prohlížeč historie Gitu, aplikace Git v Tauri, open source Git klient, Git klient pro macOS, alternativa ke GitKraken, alternativa k Sourcetree, interaktivní rebase, správa větví",
     "ogTitle": "Git Light — bezplatný open-source desktopový Git klient",
     "ogDescription": "Jednodušší způsob, jak vidět historii svého Gitu. Graf commitů, postranní panel větví, pracovní strom a skutečné lokální operace Gitu — postaveno na Tauri 2, Vue 3, TypeScriptu a Rustu.",

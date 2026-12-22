@@ -16,8 +16,8 @@
     "close": "Sulje kieliehdotus"
   },
   "seo": {
-    "title": "Git Light — Ilmainen avoimen lähdekoodin työpöytäinen Git-asiakasohjelma ja commit-graafi",
-    "description": "Git Light on ilmainen, avoimen lähdekoodin työpöytäinen Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille: commit-graafi, branch-sivupalkki, työpuu, interaktiivinen rebase ja oikeat paikalliset Git-toiminnot. Kevyt vaihtoehto GitKrakenille ja Sourcetreelle.",
+    "title": "Git Light — ilmainen avoimen lähdekoodin Git-asiakas",
+    "description": "Ilmainen työpöytäinen Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille: commit-graafi, branch-sivupalkki, työpuu ja oikeat paikalliset Git-toiminnot.",
     "keywords": "Git-asiakasohjelma, työpöytäinen Git-GUI, commit-graafi, Git-historian katselin, Tauri Git -sovellus, avoimen lähdekoodin Git-asiakasohjelma, macOS Git -asiakasohjelma, GitKraken-vaihtoehto, Sourcetree-vaihtoehto, interaktiivinen rebase, branch-hallinta",
     "ogTitle": "Git Light — Ilmainen avoimen lähdekoodin työpöytäinen Git-asiakasohjelma",
     "ogDescription": "Kevyempi tapa katsoa Git-historiaasi. Commit-graafi, branch-sivupalkki, työpuu ja oikeat paikalliset Git-toiminnot — rakennettu Tauri 2:lla, Vue 3:lla, TypeScriptillä ja Rustilla.",

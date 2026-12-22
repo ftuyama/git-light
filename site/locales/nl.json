@@ -16,8 +16,8 @@
     "close": "Taalsuggestie sluiten"
   },
   "seo": {
-    "title": "Git Light — Gratis opensource desktop-Git-client met commitgrafiek",
-    "description": "Git Light is een gratis opensource desktop-Git-client voor macOS, Windows en Linux met een commitgrafiek, branchzijbalk, werkboom, interactieve rebase en echte lokale Git-bewerkingen. Een lichtgewicht alternatief voor GitKraken en Sourcetree.",
+    "title": "Git Light — Gratis opensource desktop-Git-client",
+    "description": "Gratis desktop-Git-client voor macOS, Windows en Linux met commitgrafiek, branchzijbalk, werkboom en echte lokale Git-bewerkingen.",
     "keywords": "Git-client, desktop Git-GUI, commitgrafiek, Git-geschiedenis bekijken, Tauri Git-app, opensource Git-client, macOS Git-client, alternatief voor GitKraken, alternatief voor Sourcetree, interactieve rebase, branchbeheer",
     "ogTitle": "Git Light — Gratis opensource desktop-Git-client",
     "ogDescription": "Een lichtere manier om je Git-geschiedenis te bekijken. Commitgrafiek, branchzijbalk, werkboom en echte lokale Git-bewerkingen — gebouwd met Tauri 2, Vue 3, TypeScript en Rust.",

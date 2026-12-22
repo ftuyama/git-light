@@ -16,8 +16,8 @@
     "close": "Dil önerisini kapat"
   },
   "seo": {
-    "title": "Git Light — Commit grafiği olan ücretsiz açık kaynak masaüstü Git istemcisi",
-    "description": "Git Light; macOS, Windows ve Linux için commit grafiği, dal kenar çubuğu, çalışma ağacı, etkileşimli rebase ve gerçek yerel Git işlemleri sunan ücretsiz, açık kaynak bir masaüstü Git istemcisidir. GitKraken ve Sourcetree'ye hafif bir alternatif.",
+    "title": "Git Light — Ücretsiz açık kaynak masaüstü Git istemcisi",
+    "description": "Commit grafiği, dal kenar çubuğu, çalışma ağacı ve gerçek yerel Git işlemleriyle macOS, Windows ve Linux için ücretsiz masaüstü Git istemcisi.",
     "keywords": "Git istemcisi, masaüstü Git GUI, commit grafiği, Git geçmişi görüntüleyici, Tauri Git uygulaması, açık kaynak Git istemcisi, macOS Git istemcisi, GitKraken alternatifi, Sourcetree alternatifi, etkileşimli rebase, dal yöneticisi",
     "ogTitle": "Git Light — Ücretsiz açık kaynak masaüstü Git istemcisi",
     "ogDescription": "Git geçmişinizi görmenin daha hafif bir yolu. Commit grafiği, dal kenar çubuğu, çalışma ağacı ve gerçek yerel Git işlemleri — Tauri 2, Vue 3, TypeScript ve Rust ile geliştirildi.",

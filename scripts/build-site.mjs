@@ -314,6 +314,7 @@ function renderSitemap() {
       (entry) =>
         `    <xhtml:link rel="alternate" hreflang="${entry.htmlLang}" href="${pageUrlFor(entry.code)}" />`,
     )
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}" />`)
     .join('\n')
   const urls = locales
     .map(
@@ -332,18 +333,6 @@ ${alternates}
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
 ${urls}
-  <url>
-    <loc>${baseUrl}llms.txt</loc>
-    <lastmod>${config.lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}llms-full.txt</loc>
-    <lastmod>${config.lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 </urlset>
 `
 }

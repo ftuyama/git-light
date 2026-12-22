@@ -16,8 +16,8 @@
     "close": "Descarta el suggeriment d'idioma"
   },
   "seo": {
-    "title": "Git Light — client Git d'escriptori gratuït i de codi obert amb graf de commits",
-    "description": "Git Light és un client Git d'escriptori gratuït i de codi obert per a macOS, Windows i Linux amb graf de commits, barra lateral de branques, arbre de treball, rebase interactiu i operacions reals de Git local. Alternativa lleugera a GitKraken i Sourcetree.",
+    "title": "Git Light — client Git d'escriptori gratuït i de codi obert",
+    "description": "Client Git d'escriptori gratuït per a macOS, Windows i Linux amb graf de commits, barra lateral de branques, arbre de treball i operacions reals de Git local.",
     "keywords": "client Git, interfície Git d'escriptori, graf de commits, visor de l'historial de Git, aplicació Git amb Tauri, client Git de codi obert, client Git per a macOS, alternativa a GitKraken, alternativa a Sourcetree, rebase interactiu, gestor de branques",
     "ogTitle": "Git Light — client Git d'escriptori gratuït i de codi obert",
     "ogDescription": "Una manera més lleugera de veure el teu historial de Git. Graf de commits, barra lateral de branques, arbre de treball i operacions reals de Git local — fet amb Tauri 2, Vue 3, TypeScript i Rust.",

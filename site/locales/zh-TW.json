@@ -16,8 +16,8 @@
     "close": "關閉語言建議"
   },
   "seo": {
-    "title": "Git Light — 免費開放原始碼的桌面 Git 用戶端，內建提交圖",
-    "description": "Git Light 是適用於 macOS、Windows 與 Linux 的免費開放原始碼桌面 Git 用戶端，提供提交圖、分支側邊欄、工作區、互動式變基與真實的本機 Git 操作。是 GitKraken 與 Sourcetree 的輕量替代方案。",
+    "title": "Git Light — 免費開放原始碼的桌面 Git 用戶端",
+    "description": "適用於 macOS、Windows 與 Linux 的免費桌面 Git 用戶端，提供提交圖、分支側邊欄、工作區與真實的本機 Git 操作。",
     "keywords": "Git 用戶端, 桌面 Git GUI, 提交圖, Git 歷史檢視器, Tauri Git 應用程式, 開放原始碼 Git 用戶端, macOS Git 用戶端, GitKraken 替代方案, Sourcetree 替代方案, 互動式變基, 分支管理",
     "ogTitle": "Git Light — 免費開放原始碼的桌面 Git 用戶端",
     "ogDescription": "更輕鬆地檢視你的 Git 歷史。提交圖、分支側邊欄、工作區與真實的本機 Git 操作 — 以 Tauri 2、Vue 3、TypeScript 與 Rust 打造。",

@@ -16,8 +16,8 @@
     "close": "言語の提案を閉じる"
   },
   "seo": {
-    "title": "Git Light — コミットグラフ付きの無料オープンソースデスクトップ Git クライアント",
-    "description": "Git Light は macOS、Windows、Linux 向けの無料オープンソースデスクトップ Git クライアントです。コミットグラフ、ブランチサイドバー、ワークツリー、インタラクティブリベース、実際のローカル Git 操作を備え、GitKraken や Sourcetree の軽量な代替になります。",
+    "title": "Git Light — 無料オープンソースのデスクトップ Git クライアント",
+    "description": "macOS、Windows、Linux 向けの無料デスクトップ Git クライアント。コミットグラフ、ブランチサイドバー、ワークツリー、実際のローカル Git 操作を提供。",
     "keywords": "Git クライアント, デスクトップ Git GUI, コミットグラフ, Git 履歴ビューア, Tauri Git アプリ, オープンソース Git クライアント, macOS Git クライアント, GitKraken 代替, Sourcetree 代替, インタラクティブリベース, ブランチ管理",
     "ogTitle": "Git Light — 無料オープンソースのデスクトップ Git クライアント",
     "ogDescription": "Git 履歴をもっと軽やかに見る方法。コミットグラフ、ブランチサイドバー、ワークツリー、実際のローカル Git 操作 —— Tauri 2、Vue 3、TypeScript、Rust で構築。",

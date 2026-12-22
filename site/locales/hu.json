@@ -16,8 +16,8 @@
     "close": "Nyelvi javaslat elrejtése"
   },
   "seo": {
-    "title": "Git Light — ingyenes, nyílt forráskódú asztali Git-kliens commit-gráffal",
-    "description": "A Git Light ingyenes, nyílt forráskódú asztali Git-kliens macOS, Windows és Linux rendszerekre, commit-gráffal, ágak oldalsávjával, munkakönyvtárral, interaktív rebase-szel és valódi helyi Git-műveletekkel. Könnyűsúlyú alternatíva a GitKraken és a Sourcetree mellett.",
+    "title": "Git Light — ingyenes, nyílt forráskódú asztali Git-kliens",
+    "description": "Ingyenes asztali Git-kliens macOS, Windows és Linux rendszerekre, commit-gráffal, ágak oldalsávjával, munkakönyvtárral és valódi helyi Git-műveletekkel.",
     "keywords": "Git-kliens, asztali Git GUI, commit-gráf, Git-előzmények megjelenítője, Tauri Git-alkalmazás, nyílt forráskódú Git-kliens, macOS Git-kliens, GitKraken-alternatíva, Sourcetree-alternatíva, interaktív rebase, ágkezelő",
     "ogTitle": "Git Light — ingyenes, nyílt forráskódú asztali Git-kliens",
     "ogDescription": "Könnyebb módja a Git-előzmények megtekintésének. Commit-gráf, ágak oldalsávja, munkakönyvtár és valódi helyi Git-műveletek — Tauri 2, Vue 3, TypeScript és Rust használatával.",
