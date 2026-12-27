@@ -228,6 +228,7 @@
     "opened": "נפתח {name}",
     "preloaded": "נטען מראש {name}",
     "openFailed": "פתיחת המאגר נכשלה.",
+    "trustRepository": "סמוך על המאגר",
     "notFound": "לא נמצא המאגר.",
     "preloadFailed": "טעינת המאגר מראש נכשלה."
   },

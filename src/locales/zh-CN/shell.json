@@ -228,6 +228,7 @@
     "opened": "已打开 {name}",
     "preloaded": "已预加载 {name}",
     "openFailed": "无法打开仓库。",
+    "trustRepository": "信任此仓库",
     "notFound": "找不到该仓库。",
     "preloadFailed": "无法预加载仓库。"
   },

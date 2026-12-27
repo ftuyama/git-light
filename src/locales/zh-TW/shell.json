@@ -228,6 +228,7 @@
     "opened": "已開啟 {name}",
     "preloaded": "已預先載入 {name}",
     "openFailed": "無法開啟儲存庫。",
+    "trustRepository": "信任此儲存庫",
     "notFound": "找不到此儲存庫。",
     "preloadFailed": "無法預先載入儲存庫。"
   },

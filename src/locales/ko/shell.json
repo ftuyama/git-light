@@ -228,6 +228,7 @@
     "opened": "{name} 열림",
     "preloaded": "{name} 미리 불러옴",
     "openFailed": "리포지토리를 열지 못했습니다.",
+    "trustRepository": "리포지토리 신뢰",
     "notFound": "리포지토리를 찾을 수 없습니다.",
     "preloadFailed": "리포지토리를 미리 불러오지 못했습니다."
   },

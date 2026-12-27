@@ -3,6 +3,7 @@
   "Authentication": "認証に失敗しました。SSH キーまたは資格情報マネージャーを確認してください。",
   "RepositoryNotFound": "リポジトリが見つかりませんでした。",
   "NotARepository": "このフォルダは Git リポジトリではありません。",
+  "DubiousOwnership": "フォルダの所有者が別のユーザーであるため、Git がこのリポジトリをブロックしました。",
   "BareRepository": "ベアリポジトリはサポートされていません。",
   "DetachedHead": "HEAD がデタッチされています。",
   "RemoteRejected": "リモートがプッシュを拒否しました。",

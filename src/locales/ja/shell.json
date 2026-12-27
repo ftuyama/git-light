@@ -228,6 +228,7 @@
     "opened": "{name}を開きました",
     "preloaded": "{name}をプリロードしました",
     "openFailed": "リポジトリを開けませんでした。",
+    "trustRepository": "リポジトリを信頼する",
     "notFound": "リポジトリが見つかりませんでした。",
     "preloadFailed": "リポジトリをプリロードできませんでした。"
   },

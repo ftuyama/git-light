@@ -9,6 +9,7 @@ export type GitErrorCode =
   | 'Authentication'
   | 'RepositoryNotFound'
   | 'NotARepository'
+  | 'DubiousOwnership'
   | 'BareRepository'
   | 'DetachedHead'
   | 'RemoteRejected'

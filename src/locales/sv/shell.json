@@ -228,6 +228,7 @@
     "opened": "Öppnade {name}",
     "preloaded": "Förladdade {name}",
     "openFailed": "Det gick inte att öppna repositoriet.",
+    "trustRepository": "Lita på repositoriet",
     "notFound": "Repositoriet hittades inte.",
     "preloadFailed": "Det gick inte att förladda repositoriet."
   },

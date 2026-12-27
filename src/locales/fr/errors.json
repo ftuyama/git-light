@@ -3,6 +3,7 @@
   "Authentication": "L’authentification a échoué. Vérifiez vos clés SSH ou votre gestionnaire d’identifiants.",
   "RepositoryNotFound": "Le dépôt est introuvable.",
   "NotARepository": "Ce dossier n’est pas un dépôt Git.",
+  "DubiousOwnership": "Git a bloqué ce dépôt car son dossier appartient à un autre utilisateur.",
   "BareRepository": "Les dépôts nus ne sont pas pris en charge.",
   "DetachedHead": "HEAD est détaché.",
   "RemoteRejected": "Le distant a refusé le push.",

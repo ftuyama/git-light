@@ -228,6 +228,7 @@
     "opened": "S'ha obert {name}",
     "preloaded": "S'ha precarregat {name}",
     "openFailed": "No s'ha pogut obrir el repositori.",
+    "trustRepository": "Confia en el repositori",
     "notFound": "No s'ha pogut trobar el repositori.",
     "preloadFailed": "No s'ha pogut precarregar el repositori."
   },

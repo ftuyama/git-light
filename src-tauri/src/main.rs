@@ -477,6 +477,11 @@ async fn git_activate_repo(
 }
 
 #[tauri::command]
+async fn git_trust_repo(path: String) -> Result<(), GitError> {
+    git::trust_repo(Path::new(path.trim())).await.map(|_| ())
+}
+
+#[tauri::command]
 async fn git_pick_and_open_repo(
     app: AppHandle,
     state: State<'_, AppState>,
@@ -1310,6 +1315,7 @@ fn main() {
             ping,
             git_open_repo,
             git_activate_repo,
+            git_trust_repo,
             git_pick_and_open_repo,
             git_clone_repo,
             git_init_repo,

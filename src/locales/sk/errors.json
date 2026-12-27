@@ -3,6 +3,7 @@
   "Authentication": "Overenie zlyhalo. Skontrolujte svoje SSH kľúče alebo správcu prihlasovacích údajov.",
   "RepositoryNotFound": "Repozitár sa nepodarilo nájsť.",
   "NotARepository": "Tento priečinok nie je repozitár Gitu.",
+  "DubiousOwnership": "Git zablokoval tento repozitár, pretože jeho priečinok patrí inému používateľovi.",
   "BareRepository": "Bare repozitáre nie sú podporované.",
   "DetachedHead": "HEAD je oddelený (detached).",
   "RemoteRejected": "Vzdialený repozitár odmietol push.",

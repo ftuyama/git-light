@@ -3,6 +3,7 @@
   "Authentication": "Ověření se nezdařilo. Zkontrolujte své SSH klíče nebo správce přihlašovacích údajů.",
   "RepositoryNotFound": "Repozitář se nepodařilo najít.",
   "NotARepository": "Tato složka není repozitář Gitu.",
+  "DubiousOwnership": "Git zablokoval tento repozitář, protože jeho složka patří jinému uživateli.",
   "BareRepository": "Bare repozitáře nejsou podporovány.",
   "DetachedHead": "HEAD je oddělený (detached).",
   "RemoteRejected": "Vzdálený repozitář push odmítl.",

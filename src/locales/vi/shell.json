@@ -228,6 +228,7 @@
     "opened": "Đã mở {name}",
     "preloaded": "Đã tải trước {name}",
     "openFailed": "Không thể mở kho lưu trữ.",
+    "trustRepository": "Tin cậy kho lưu trữ",
     "notFound": "Không tìm thấy kho lưu trữ.",
     "preloadFailed": "Không thể tải trước kho lưu trữ."
   },

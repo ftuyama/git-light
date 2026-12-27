@@ -228,6 +228,7 @@
     "opened": "{name} megnyitva",
     "preloaded": "{name} előtöltve",
     "openFailed": "Nem sikerült megnyitni a tárolót.",
+    "trustRepository": "Megbízás a tárolóban",
     "notFound": "A tároló nem található.",
     "preloadFailed": "Nem sikerült előtölteni a tárolót."
   },

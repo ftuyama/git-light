@@ -3,6 +3,7 @@
   "Authentication": "L'autenticació ha fallat. Comprova les claus SSH o el gestor de credencials.",
   "RepositoryNotFound": "No s'ha pogut trobar el repositori.",
   "NotARepository": "Aquesta carpeta no és un repositori Git.",
+  "DubiousOwnership": "Git ha bloquejat aquest repositori perquè la seva carpeta pertany a un altre usuari.",
   "BareRepository": "Els repositoris bare no són compatibles.",
   "DetachedHead": "HEAD està separat.",
   "RemoteRejected": "El remot ha rebutjat el push.",

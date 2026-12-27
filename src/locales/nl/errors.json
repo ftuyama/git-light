@@ -3,6 +3,7 @@
   "Authentication": "Authenticatie mislukt. Controleer je SSH-sleutels of referentiebeheer.",
   "RepositoryNotFound": "De repository kon niet worden gevonden.",
   "NotARepository": "Deze map is geen Git-repository.",
+  "DubiousOwnership": "Git heeft deze repository geblokkeerd omdat de map eigendom is van een andere gebruiker.",
   "BareRepository": "Bare repositories worden niet ondersteund.",
   "DetachedHead": "HEAD is losgekoppeld.",
   "RemoteRejected": "De remote heeft de push geweigerd.",

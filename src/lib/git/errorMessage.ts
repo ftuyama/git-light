@@ -38,6 +38,7 @@ const KNOWN_CODES = new Set<GitErrorCode>([
   'Authentication',
   'RepositoryNotFound',
   'NotARepository',
+  'DubiousOwnership',
   'BareRepository',
   'DetachedHead',
   'RemoteRejected',

@@ -3,6 +3,7 @@
   "Authentication": "身份验证失败。请检查你的 SSH 密钥或凭据管理器。",
   "RepositoryNotFound": "未找到该仓库。",
   "NotARepository": "此文件夹不是 Git 仓库。",
+  "DubiousOwnership": "由于文件夹属于其他用户，Git 阻止了此仓库。",
   "BareRepository": "不支持裸仓库。",
   "DetachedHead": "HEAD 处于分离状态。",
   "RemoteRejected": "远程拒绝了此次推送。",

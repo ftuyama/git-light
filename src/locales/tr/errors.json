@@ -3,6 +3,7 @@
   "Authentication": "Kimlik doğrulama başarısız. SSH anahtarlarınızı veya kimlik bilgisi yöneticinizi kontrol edin.",
   "RepositoryNotFound": "Depo bulunamadı.",
   "NotARepository": "Bu klasör bir Git deposu değil.",
+  "DubiousOwnership": "Klasörü başka bir kullanıcıya ait olduğu için Git bu depoyu engelledi.",
   "BareRepository": "Bare depolar desteklenmiyor.",
   "DetachedHead": "HEAD ayrık durumda.",
   "RemoteRejected": "Uzak depo push'u reddetti.",

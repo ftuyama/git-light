@@ -228,6 +228,7 @@
     "opened": "{name} açıldı",
     "preloaded": "{name} önceden yüklendi",
     "openFailed": "Depo açılamadı.",
+    "trustRepository": "Depoya güven",
     "notFound": "Depo bulunamadı.",
     "preloadFailed": "Depo önceden yüklenemedi."
   },

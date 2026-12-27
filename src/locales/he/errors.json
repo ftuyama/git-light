@@ -3,6 +3,7 @@
   "Authentication": "האימות נכשל. בדוק את מפתחות ה-SSH או את מנהל האישורים.",
   "RepositoryNotFound": "לא נמצא המאגר.",
   "NotARepository": "תיקייה זו אינה מאגר Git.",
+  "DubiousOwnership": "Git חסם מאגר זה מכיוון שהתיקייה שלו שייכת למשתמש אחר.",
   "BareRepository": "מאגרי bare אינם נתמכים.",
   "DetachedHead": "HEAD מנותק.",
   "RemoteRejected": "המרוחק דחה את הדחיפה.",

@@ -573,6 +573,89 @@ fn strip_windows_verbatim(s: &str) -> Option<String> {
     None
 }
 
+fn safe_directory_value(path: &Path) -> String {
+    #[cfg(windows)]
+    {
+        path.to_string_lossy().replace('\\', "/")
+    }
+    #[cfg(not(windows))]
+    {
+        path.to_string_lossy().into_owned()
+    }
+}
+
+fn dubious_ownership_path(stderr: &str) -> Option<String> {
+    const MARKER: &str = "detected dubious ownership in repository at '";
+    let line = stderr.lines().find(|line| line.contains(MARKER))?;
+    let start = line.find(MARKER)? + MARKER.len();
+    let end = line[start..].rfind('\'')?;
+    let path = &line[start..start + end];
+    (!path.is_empty()).then(|| path.to_string())
+}
+
+/// Git refuses repositories owned by another user until they are listed in
+/// `safe.directory`, and prints the exact command that adds the exception.
+fn dubious_ownership_info(stderr: &str, fallback_path: &Path) -> Option<(String, String)> {
+    if !stderr.contains("detected dubious ownership") {
+        return None;
+    }
+    let repo_path =
+        dubious_ownership_path(stderr).unwrap_or_else(|| safe_directory_value(fallback_path));
+    let message = match stderr
+        .lines()
+        .map(str::trim)
+        .find(|line| line.starts_with("git config "))
+    {
+        Some(command) => format!(
+            "Git blocked this repository because its folder belongs to another user. If you trust it, run:\n{command}"
+        ),
+        None => {
+            "Git blocked this repository because its folder belongs to another user.".to_string()
+        }
+    };
+    Some((message, repo_path))
+}
+
+/// Add a validated directory to the user's global `safe.directory` list so Git
+/// allows opening a repository owned by another user.
+pub async fn trust_repo(path: &Path) -> Result<PathBuf, GitError> {
+    trust_repo_with_env(path, &[]).await
+}
+
+async fn trust_repo_with_env(path: &Path, env: &[(&str, &str)]) -> Result<PathBuf, GitError> {
+    if path.as_os_str().is_empty() || path == Path::new("*") {
+        return Err(GitError::unknown("Invalid repository path.".to_string()));
+    }
+    let canonical = normalize_canonical(tokio::fs::canonicalize(path).await.map_err(|_| {
+        GitError::new(
+            "RepositoryNotFound",
+            "The repository could not be found.".to_string(),
+        )
+    })?);
+    if !canonical.is_dir() {
+        return Err(GitError::new(
+            "RepositoryNotFound",
+            "The repository could not be found.".to_string(),
+        ));
+    }
+    let safe_dir = safe_directory_value(&canonical);
+    let (ok, _, stderr) = git_text_with_env(
+        &canonical,
+        &["config", "--global", "--add", "safe.directory", &safe_dir],
+        env,
+    )
+    .await?;
+    if !ok {
+        let reason = stderr.trim();
+        return Err(GitError::unknown(if reason.is_empty() {
+            "Could not add repository to Git safe.directory.".to_string()
+        } else {
+            reason.to_string()
+        }));
+    }
+    Ok(canonical)
+}
+
 /// Resolve + validate that `path` is a non-bare git working tree.
 /// Subfolders of a working tree resolve to the top level
 /// (`rev-parse --show-toplevel`) so opening a nested folder lands on the repo
@@ -586,12 +669,20 @@ pub async fn validate_repo(path: &Path) -> Result<RepoInfo, GitError> {
     })?);
     // One spawn answers both "is this a repo?" and "is it bare?". The two
     // values are printed in argument order, one per line.
-    let (ok, stdout, _) = git_text(
+    let (ok, stdout, stderr) = git_text(
         &canonical,
         &["rev-parse", "--git-dir", "--is-bare-repository"],
     )
     .await?;
     if !ok {
+        if let Some((message, blocked_path)) = dubious_ownership_info(&stderr, &canonical) {
+            return Err(GitError::classified(
+                "DubiousOwnership",
+                message,
+                Some(blocked_path),
+                None,
+            ));
+        }
         return Err(GitError::new(
             "NotARepository",
             "This folder is not a Git repository.".to_string(),
@@ -1023,6 +1114,76 @@ mod tests {
         let dir = tempfile::tempdir().expect("tempdir");
         let err = validate_repo(dir.path()).await.expect_err("must fail");
         assert_eq!(err.code, "NotARepository");
+    }
+
+    #[tokio::test]
+    async fn explains_dubious_ownership_with_gits_own_command() {
+        let (_dir, cwd) = temp_repo().await;
+        // Skip the machine's config: a `safe.directory` there would let git
+        // accept the repository.
+        let no_config = cwd.join("no-such-config");
+        let (ok, _, stderr) = git_text_with_env(
+            &cwd,
+            &["rev-parse", "--git-dir"],
+            &[
+                ("GIT_TEST_ASSUME_DIFFERENT_OWNER", "1"),
+                ("GIT_CONFIG_NOSYSTEM", "1"),
+                ("GIT_CONFIG_GLOBAL", &no_config.to_string_lossy()),
+            ],
+        )
+        .await
+        .expect("git spawn");
+        assert!(!ok, "git must refuse the repository");
+        let (message, blocked_path) =
+            dubious_ownership_info(&stderr, &cwd).expect("must be recognized");
+        assert!(
+            message.contains("\ngit config --global --add safe.directory "),
+            "{message}"
+        );
+        assert_eq!(blocked_path, safe_directory_value(&cwd));
+    }
+
+    #[tokio::test]
+    async fn trust_repo_writes_safe_directory_and_unblocks_git() {
+        let (_dir, cwd) = temp_repo().await;
+        let config_dir = tempfile::tempdir().expect("config tempdir");
+        let global_config = config_dir.path().join("gitconfig");
+        let global_config_str = global_config.to_string_lossy().into_owned();
+        let env = [
+            ("GIT_TEST_ASSUME_DIFFERENT_OWNER", "1"),
+            ("GIT_CONFIG_NOSYSTEM", "1"),
+            ("GIT_CONFIG_GLOBAL", global_config_str.as_str()),
+        ];
+
+        let (ok_before, _, _) = git_text_with_env(&cwd, &["rev-parse", "--git-dir"], &env)
+            .await
+            .expect("git spawn");
+        assert!(!ok_before, "git must refuse before trusting");
+
+        trust_repo_with_env(&cwd, &env)
+            .await
+            .expect("trust_repo must succeed");
+
+        let (ok_after, _, stderr_after) =
+            git_text_with_env(&cwd, &["rev-parse", "--git-dir"], &env)
+                .await
+                .expect("git spawn");
+        assert!(ok_after, "git must allow after trusting: {stderr_after}");
+    }
+
+    #[tokio::test]
+    async fn trust_repo_rejects_wildcard_and_missing_paths() {
+        assert!(trust_repo(Path::new("*")).await.is_err());
+        assert!(trust_repo(Path::new("")).await.is_err());
+        let err = trust_repo(Path::new("/definitely/not/here"))
+            .await
+            .expect_err("missing path must fail");
+        assert_eq!(err.code, "RepositoryNotFound");
+    }
+
+    #[test]
+    fn dubious_ownership_info_ignores_other_failures() {
+        assert!(dubious_ownership_info("fatal: not a git repository", Path::new("/tmp")).is_none());
     }
 
     #[tokio::test]
