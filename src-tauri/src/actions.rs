@@ -6,7 +6,7 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize};
 use tokio::sync::watch;
 
-use crate::git::{child_env, git_text, GitError, RepoState};
+use crate::git::{child_env, git_command, git_text, GitError, RepoState};
 use crate::refs::read_repo_state;
 
 /// Mirrors `classifyGitError` in `shared/git/errors.ts`: first non-empty
@@ -230,7 +230,7 @@ pub async fn run_git(
     on_progress_line: Option<&(dyn Fn(&str) + Send + Sync)>,
 ) -> Result<RunResult, GitError> {
     let full = base_argv(&args);
-    let mut cmd = tokio::process::Command::new("git");
+    let mut cmd = tokio::process::Command::from(git_command());
     cmd.args(&full)
         .current_dir(cwd)
         .stdin(Stdio::piped())

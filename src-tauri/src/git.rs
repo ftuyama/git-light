@@ -463,6 +463,20 @@ pub struct RecentRepository {
     pub last_opened: i64,
 }
 
+/// `git` command for background work. The app has no console of its own, so
+/// on Windows every child would otherwise open a visible console window.
+pub fn git_command() -> std::process::Command {
+    #[cfg_attr(not(windows), allow(unused_mut))]
+    let mut cmd = std::process::Command::new("git");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    cmd
+}
+
 /// Non-interactive child env shared by every git invocation
 /// (mirrors `GitCliProvider.childEnv`).
 pub fn child_env(cmd: &mut tokio::process::Command) {
@@ -486,7 +500,7 @@ pub async fn git_text_with_env(
 ) -> Result<(bool, String, String), GitError> {
     let mut full: Vec<&str> = vec!["-c", "core.quotepath=false", "-c", "color.ui=false"];
     full.extend(args);
-    let mut cmd = tokio::process::Command::new("git");
+    let mut cmd = tokio::process::Command::from(git_command());
     cmd.args(&full).current_dir(cwd).stdin(Stdio::null());
     child_env(&mut cmd);
     for (key, value) in env {
@@ -522,7 +536,7 @@ pub async fn commit_parents(cwd: &Path, sha: &str) -> Result<Vec<String>, GitErr
 pub async fn git_bytes(cwd: &Path, args: &[&str]) -> Result<(bool, Vec<u8>), GitError> {
     let mut full: Vec<&str> = vec!["-c", "core.quotepath=false", "-c", "color.ui=false"];
     full.extend(args);
-    let mut cmd = tokio::process::Command::new("git");
+    let mut cmd = tokio::process::Command::from(git_command());
     cmd.args(&full).current_dir(cwd).stdin(Stdio::null());
     child_env(&mut cmd);
     let output = cmd

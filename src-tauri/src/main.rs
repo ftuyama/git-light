@@ -106,7 +106,7 @@ impl OpenRepoEnvelope {
 
 #[tauri::command]
 async fn git_version() -> Result<GitVersion, String> {
-    let output = tokio::process::Command::new("git")
+    let output = tokio::process::Command::from(git::git_command())
         .arg("--version")
         .stdin(std::process::Stdio::null())
         .output()
