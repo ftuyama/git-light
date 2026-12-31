@@ -130,6 +130,10 @@ xattr -dr com.apple.quarantine "/Applications/Git Light.app"
 
 **Languages?** English, Portuguese (BR & PT), Simplified & Traditional Chinese, Spanish, French, German, Japanese, Italian, Korean, Russian, Turkish, Polish, Dutch, Indonesian, Vietnamese, Ukrainian, Czech, Swedish, Arabic, Hindi, Persian, Hebrew, Thai, Greek, Romanian, Hungarian, Danish, Finnish, Norwegian, Bulgarian, Catalan, Croatian, Serbian, Slovak, Bengali and Malay.
 
+## Contributing
+
+Contributions are welcome — see **[CONTRIBUTING.md](CONTRIBUTING.md)** for bug reports, translations and code guidelines.
+
 ## For developers
 
 Build and release instructions in **[DEVELOPER.md](DEVELOPER.md)** · architecture in **[ARCHITECTURE.md](ARCHITECTURE.md)**.
