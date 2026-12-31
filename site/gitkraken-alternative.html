@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<!-- site:include:head.html -->
+  <body>
+<!-- site:include:header.html -->
+
+    <main>
+<!-- site:include:hero.html -->
+
+<!-- site:include:why-cards.html -->
+
+      <section id="compare">
+        <div class="wrap">
+<!-- site:include:compare.html -->
+        </div>
+      </section>
+
+<!-- site:include:feature-checklist.html -->
+
+<section id="tradeoffs">
+        <div class="wrap">
+          <span class="eyebrow">{{t:tradeoffs.eyebrow}}</span>
+          <h2>{{t:tradeoffs.title}}</h2>
+          <p class="section-sub">{{t:tradeoffs.subtitle}}</p>
+          <div class="features">
+            <!-- site:cards:tradeoffs.items -->
+          </div>
+        </div>
+      </section>
+
+<section id="migrate">
+        <div class="wrap">
+          <span class="eyebrow">{{t:migrate.eyebrow}}</span>
+          <h2>{{t:migrate.title}}</h2>
+          <p class="section-sub">{{t:migrate.subtitle}}</p>
+          <ol class="steps-list">
+            <!-- site:steps:migrate.steps -->
+          </ol>
+        </div>
+      </section>
+
+<!-- site:include:install.html -->
+
+<!-- site:include:faq.html -->
+    </main>
+
+<!-- site:include:footer.html -->
+
+<!-- site:i18n-data -->
+<!-- site:script -->
+  </body>
+</html>

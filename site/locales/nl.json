@@ -295,5 +295,161 @@
     "license": "MIT-licentie",
     "builtBy": "Gebouwd door",
     "sponsor": "Sponsor via Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Wat je krijgt",
+      "title": "De functies waar je op vertrouwt, allemaal inbegrepen",
+      "subtitle": "Echte Git-bewerkingen via je eigen git-binary — config, hooks, SSH-sleutels en aliases werken gewoon."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken-alternatief",
+      "seo": {
+        "title": "Git Light — Gratis opensource-alternatief voor GitKraken",
+        "description": "Een gratis, opensource en offline alternatief voor GitKraken voor macOS, Windows en Linux. Commit-graaf, interactieve rebase, hunk-staging en een driefasige conflict-editor — geen account, geen telemetrie.",
+        "keywords": "GitKraken alternatief, gratis GitKraken alternatief, open source GitKraken alternatief, GitKraken vervanger, Git-client zonder abonnement, Git GUI desktop, GitKraken alternatief macOS, GitKraken alternatief Windows, Git GUI Linux",
+        "ogTitle": "Git Light — Gratis opensource-alternatief voor GitKraken",
+        "ogDescription": "Een gratis, opensource en offline alternatief voor GitKraken voor macOS, Windows en Linux. Commit-graaf, interactieve rebase, hunk-staging en een driefasige conflict-editor — geen account, geen telemetrie.",
+        "twitterDescription": "Gratis opensource-alternatief voor GitKraken met commit-graaf, interactieve rebase, hunk-staging en een conflictwerkruimte.",
+        "imageAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek, branchzijbalk en werkboom",
+        "pageDescription": "Gratis opensource-alternatief voor GitKraken met commit-graaf, interactieve rebase, hunk-staging en een conflictwerkruimte.",
+        "faq": [
+          {
+            "q": "Wat is het beste gratis alternatief voor GitKraken?",
+            "a": "Git Light is een gratis opensource-desktop-Git-client (MIT) met een commit-graaf, interactieve rebase, hunk-staging en een driefasige conflictwerkruimte — zonder account en zonder telemetrie."
+          },
+          {
+            "q": "Is Git Light echt gratis?",
+            "a": "Ja. Er is geen betaald pakket, geen proefperiode en geen vergrendelde functies. Alles zit in de gratis versie onder de MIT-licentie."
+          },
+          {
+            "q": "Ondersteunt Git Light interactieve rebase en hunk-staging?",
+            "a": "Ja. Interactieve rebase, hunk-staging, cherry-pick, bisect, blame, bestandsgeschiedenis, afbeeldingsdiffs en ongedaan maken/opnieuw zijn inbegrepen."
+          },
+          {
+            "q": "Werkt Git Light op macOS, Windows en Linux?",
+            "a": "Ja — één gratis desktop-app voor alle drie. Apple Silicon-Macs, Windows x64 en Linux x86_64 worden ondersteund."
+          },
+          {
+            "q": "Kan ik mijn bestaande repositories openen?",
+            "a": "Ja. Open elke map met een .git-map. Git Light gebruikt je systeem-git, dus config, hooks, SSH-sleutels en aliases gelden ongewijzigd."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Gratis · Opensource · MIT · Geen account",
+        "title": "Een gratis opensource-<span>alternatief voor GitKraken</span>",
+        "subtitle": "Git Light is een desktop-Git-client voor macOS, Windows en Linux met commit-graaf, branch-zijbalk, hunk-staging, driefasige conflictwerkruimte en interactieve rebase — voor altijd gratis, zonder account en zonder telemetrie."
+      },
+      "why": {
+        "eyebrow": "Waarom overstappen",
+        "title": "De GitKraken-workflow zonder abonnement",
+        "subtitle": "Alles wat je dagelijks in Git doet, op je eigen machine, onder de MIT-licentie.",
+        "items": [
+          {
+            "title": "Voor altijd gratis, MIT-licentie",
+            "body": "Geen proefperiode, geen betaald pakket, geen gebruikerslimiet en geen vergrendelde functies. De broncode is openbaar."
+          },
+          {
+            "title": "Geen account of login",
+            "body": "Open de app en ga aan de slag. Geen loginmuur, geen licentiesleutel en geen cloudwerkruimte."
+          },
+          {
+            "title": "Geen telemetrie",
+            "body": "Niets wordt gevolgd of verstuurd. Geschiedenis, staging, diffs en rebases blijven op je computer."
+          },
+          {
+            "title": "Offline-first en licht",
+            "body": "Een Tauri 2-interface bovenop een native Rust-backend — opent in een oogwenk en werkt zonder netwerk."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Eerlijke verschillen",
+        "title": "Waar GitKraken nog voorloopt",
+        "subtitle": "Git Light is een lokale Git-client, geen gehost codeplatform. Heb je deze functies nodig, dan blijft GitKraken een goede keuze:",
+        "items": [
+          {
+            "title": "Pull requests en issues reviewen",
+            "body": "Geen ingebouwde PR-review voor GitHub, GitLab of Bitbucket; gebruik de browser of de tools van je provider."
+          },
+          {
+            "title": "Cloudwerkruimtes",
+            "body": "Geen gehoste werkruimtes, teamborden of gedeelde repositories in de cloud — Git Light werkt met lokale mappen."
+          },
+          {
+            "title": "Geïntegreerde provideraccounts",
+            "body": "Geen accountintegraties of SSO. Remotes werken precies zoals je lokale Git is ingesteld, via HTTPS of SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migreren",
+        "title": "Wissel in een paar minuten",
+        "subtitle": "Niets te importeren, exporteren of converteren — je repositories zijn gewoon Git-repositories.",
+        "steps": [
+          "Installeer Git Light voor macOS, Windows of Linux — gratis, zonder account.",
+          "Open een bestaande repositorymap; je Git-config, hooks, aliases en SSH-sleutels worden gebruikt zoals ze zijn.",
+          "Werk verder: commit-graaf, staging, rebase en de conflictwerkruimte zijn er allemaal."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken-alternatief — FAQ",
+        "subtitle": "Snelle antwoorden als je een gratis GitKraken-vervanger zoekt."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Gratis Git-client zonder account",
+      "seo": {
+        "title": "Git Light — Gratis Git-client zonder account",
+        "description": "Git Light is een gratis opensource desktop-Git-client zonder account, zonder login, zonder abonnement en zonder telemetrie. Werkt offline op macOS, Windows en Linux.",
+        "keywords": "gratis Git-client zonder account, Git-client zonder login, Git GUI zonder login, offline Git-client, open source Git-client, Git-client zonder telemetrie, GitKraken alternatief, desktop Git-client",
+        "ogTitle": "Git Light — Gratis Git-client zonder account",
+        "ogDescription": "Git Light is een gratis opensource desktop-Git-client zonder account, zonder login, zonder abonnement en zonder telemetrie. Werkt offline op macOS, Windows en Linux.",
+        "twitterDescription": "Gratis opensource desktop-Git-client zonder account, zonder login, zonder abonnement en zonder telemetrie.",
+        "imageAlt": "Git Light met de AwesomeShop-repository, repo-tabbladen, commitgrafiek, branchzijbalk en werkboom",
+        "pageDescription": "Gratis opensource desktop-Git-client zonder account, zonder login, zonder abonnement en zonder telemetrie."
+      },
+      "hero": {
+        "badge": "Geen account · Geen telemetrie · MIT",
+        "title": "Een gratis Git-client <span>zonder account</span>",
+        "subtitle": "Git Light is een desktop-Git-client voor macOS, Windows en Linux die nooit om een login vraagt. Geen registratie, geen abonnement, geen telemetrie — alleen lokale Git, met een snelle commit-graaf en staging."
+      },
+      "why": {
+        "eyebrow": "Waarom het telt",
+        "title": "Je Git-client zou geen account moeten nodig hebben",
+        "subtitle": "Een Git-repository staat al op je machine. Hem openen zou geen e-mail, wachtwoord of cloudprofiel mogen vereisen.",
+        "items": [
+          {
+            "title": "Nooit registreren",
+            "body": "Er is geen loginscherm, geen e-mail, geen licentiesleutel en geen cloudwerkruimte om aan te maken."
+          },
+          {
+            "title": "Geen telemetrie of tracking",
+            "body": "Geen analytics, geen gebruiks-pings, geen crashrapporten — netwerktoegang gebeurt alleen voor Git-bewerkingen die jij start."
+          },
+          {
+            "title": "Werkt volledig offline",
+            "body": "Geschiedenis, graaf, staging, diffs, commits, branches, merges, rebases en stashes werken zonder netwerk. Alleen fetch, pull, push en clone hebben er een nodig."
+          },
+          {
+            "title": "Privacy by design",
+            "body": "Je code, remotes en inloggegevens blijven lokaal. Git Light gebruikt je eigen git-config, hooks en SSH-sleutels."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Wat “geen account” betekent",
+        "title": "Nul accounts, nul verplichtingen",
+        "subtitle": "Alle functies zijn beschikbaar zodra je het installeert.",
+        "items": [
+          "Installeer via een directe download of het one-line-script — geen store-login.",
+          "Open elke map met een .git-map, of clone en init nieuwe repositories.",
+          "Fetch, pull, push en sync via je bestaande Git-remote en inloggegevens.",
+          "Update vanuit de app (Git Light → Controleren op updates…) — nog steeds zonder account."
+        ]
+      }
+    }
   }
 }

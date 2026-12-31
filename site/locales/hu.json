@@ -295,5 +295,161 @@
     "license": "MIT licenc",
     "builtBy": "Készítette",
     "sponsor": "Támogatás a Ko-fi-n"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Amit kap",
+      "title": "A funkciók, amelyekre támaszkodik, mind benne van",
+      "subtitle": "Valódi Git-műveletek a saját git binárison keresztül — a konfig, hooks, SSH-kulcsok és aliasok változtatás nélkül működnek."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken-alternatíva",
+      "seo": {
+        "title": "Git Light — Ingyenes, nyílt forráskódú GitKraken-alternatíva",
+        "description": "Ingyenes, nyílt forráskódú és offline GitKraken-alternatíva macOS, Windows és Linux rendszerre. Commit-gráf, interaktív rebase, hunk szintű staging és háromutas konfliktusszerkesztő — fiók nélkül, telemetria nélkül.",
+        "keywords": "GitKraken alternatíva, ingyenes GitKraken alternatíva, nyílt forráskódú GitKraken alternatíva, GitKraken helyettesítő, Git kliens előfizetés nélkül, asztali Git GUI, GitKraken alternatíva macOS, GitKraken alternatíva Windows, Git GUI Linux",
+        "ogTitle": "Git Light — Ingyenes, nyílt forráskódú GitKraken-alternatíva",
+        "ogDescription": "Ingyenes, nyílt forráskódú és offline GitKraken-alternatíva macOS, Windows és Linux rendszerre. Commit-gráf, interaktív rebase, hunk szintű staging és háromutas konfliktusszerkesztő — fiók nélkül, telemetria nélkül.",
+        "twitterDescription": "Ingyenes, nyílt forráskódú GitKraken-alternatíva commit-gráffal, interaktív rebase-szel, hunk szintű staginggel és konfliktus-munkaterülettel.",
+        "imageAlt": "Git Light alkalmazás az AwesomeShop repóval, repólapokkal, commit-gráffal, ágak oldalsávjával és munkakönyvtárral",
+        "pageDescription": "Ingyenes, nyílt forráskódú GitKraken-alternatíva commit-gráffal, interaktív rebase-szel, hunk szintű staginggel és konfliktus-munkaterülettel.",
+        "faq": [
+          {
+            "q": "Mi a legjobb ingyenes GitKraken-alternatíva?",
+            "a": "A Git Light egy ingyenes, nyílt forráskódú (MIT) asztali Git kliens commit-gráffal, interaktív rebase-szel, hunk szintű staginggel és háromutas konfliktus-munkaterülettel — fiók és telemetria nélkül."
+          },
+          {
+            "q": "Valóban ingyenes a Git Light?",
+            "a": "Igen. Nincs fizetős csomag, próbaidő vagy zárolt funkció. Minden benne van az ingyenes verzióban, MIT licenc alatt."
+          },
+          {
+            "q": "Támogatja a Git Light az interaktív rebase-t és a hunk szintű staginget?",
+            "a": "Igen. Az interaktív rebase, hunk szintű staging, cherry-pick, bisect, blame, fájlelőzmények, képi diffek és a visszavonás/újra végrehajtás is benne van."
+          },
+          {
+            "q": "Működik a Git Light macOS, Windows és Linux rendszeren?",
+            "a": "Igen — egyetlen ingyenes asztali alkalmazás mindháromhoz. Apple Silicon Mac, Windows x64 és Linux x86_64 támogatott."
+          },
+          {
+            "q": "Megnyithatom a meglévő tárolóimat?",
+            "a": "Igen. Nyisson meg bármelyik mappát, amely .git könyvtárat tartalmaz. A Git Light a rendszer git-jét használja, így a konfig, hooks, SSH-kulcsok és aliasok változatlanul érvényesek."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Ingyenes · Nyílt forráskód · MIT · Fiók nélkül",
+        "title": "Ingyenes, nyílt forráskódú <span>GitKraken-alternatíva</span>",
+        "subtitle": "A Git Light egy asztali Git kliens macOS, Windows és Linux rendszerre, commit-gráffal, ág-oldalsávval, hunk szintű staginggel, háromutas konfliktus-munkaterülettel és interaktív rebase-szel — örökre ingyenes, fiók nélkül, telemetria nélkül."
+      },
+      "why": {
+        "eyebrow": "Miért váltson",
+        "title": "A GitKraken munkafolyamat előfizetés nélkül",
+        "subtitle": "Minden, amit nap mint nap Gitben csinál, a saját gépén, MIT licenc alatt.",
+        "items": [
+          {
+            "title": "Örökre ingyenes, MIT licenc",
+            "body": "Nincs próbaidő, fizetős csomag, felhasználói korlát és zárolt funkció. A forráskód nyilvános."
+          },
+          {
+            "title": "Fiók és bejelentkezés nélkül",
+            "body": "Nyissa meg az alkalmazást és dolgozzon. Nincs bejelentkezőképernyő, licenckulcs vagy felhős munkaterület."
+          },
+          {
+            "title": "Telemetria nélkül",
+            "body": "Semmit nem követ és nem küld el. Az előzmények, a staging, a diffek és a rebase-ek a gépén maradnak."
+          },
+          {
+            "title": "Offline-first és könnyű",
+            "body": "Tauri 2 felület natív Rust backend fölött — szempillantás alatt megnyílik és hálózat nélkül működik."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Őszinte különbségek",
+        "title": "Ahol a GitKraken még előnyben van",
+        "subtitle": "A Git Light helyi elsődleges Git kliens, nem hosztolt kódszolgáltatás. Ha ezekre van szüksége, a GitKraken továbbra is jó választás:",
+        "items": [
+          {
+            "title": "Pull requestek és issue-k átnézése",
+            "body": "Nincs beépített PR-átnézés GitHubhoz, GitLabhoz vagy Bitbuckethez; használja a böngészőt vagy a szolgáltató eszközeit."
+          },
+          {
+            "title": "Felhős munkaterületek",
+            "body": "Nincsenek hosztolt munkaterületek, csapattáblák vagy megosztott tárolók a felhőben — a Git Light helyi mappákkal dolgozik."
+          },
+          {
+            "title": "Integrált szolgáltatói fiókok",
+            "body": "Nincs fiókintegráció vagy SSO. A remote-ok pontosan úgy működnek, ahogy a helyi Git be van állítva, HTTPS vagy SSH fölött."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migráció",
+        "title": "Váltson néhány perc alatt",
+        "subtitle": "Nincs mit importálni, exportálni vagy konvertálni — a tárolói egyszerűen Git-tárolók.",
+        "steps": [
+          "Telepítse a Git Lightot macOS, Windows vagy Linux rendszerre — ingyenes, fiók nélkül.",
+          "Nyisson meg bármelyik meglévő tárolómappát; a Git-konfig, hooks, aliasok és SSH-kulcsok úgy használódnak, ahogy vannak.",
+          "Folytassa a munkát: commit-gráf, staging, rebase és konfliktus-munkaterület mind elérhető."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken-alternatíva — FAQ",
+        "subtitle": "Gyors válaszok, ha ingyenes GitKraken-helyettesítőt keres."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Ingyenes Git kliens fiók nélkül",
+      "seo": {
+        "title": "Git Light — Ingyenes Git kliens fiók nélkül",
+        "description": "A Git Light ingyenes, nyílt forráskódú asztali Git kliens fiók, bejelentkezés, előfizetés és telemetria nélkül. Offline működik macOS, Windows és Linux rendszeren.",
+        "keywords": "ingyenes Git kliens fiók nélkül, Git kliens bejelentkezés nélkül, GUI Git login nélkül, offline Git kliens, nyílt forráskódú Git kliens, Git kliens telemetria nélkül, GitKraken alternatíva, asztali Git kliens",
+        "ogTitle": "Git Light — Ingyenes Git kliens fiók nélkül",
+        "ogDescription": "A Git Light ingyenes, nyílt forráskódú asztali Git kliens fiók, bejelentkezés, előfizetés és telemetria nélkül. Offline működik macOS, Windows és Linux rendszeren.",
+        "twitterDescription": "Ingyenes, nyílt forráskódú asztali Git kliens fiók, bejelentkezés, előfizetés és telemetria nélkül.",
+        "imageAlt": "Git Light alkalmazás az AwesomeShop repóval, repólapokkal, commit-gráffal, ágak oldalsávjával és munkakönyvtárral",
+        "pageDescription": "Ingyenes, nyílt forráskódú asztali Git kliens fiók, bejelentkezés, előfizetés és telemetria nélkül."
+      },
+      "hero": {
+        "badge": "Fiók nélkül · Telemetria nélkül · MIT",
+        "title": "Ingyenes Git kliens <span>fiók nélkül</span>",
+        "subtitle": "A Git Light egy asztali Git kliens macOS, Windows és Linux rendszerre, amely soha nem kér bejelentkezést. Regisztráció nélkül, előfizetés nélkül, telemetria nélkül — csak helyi Git, gyors commit-gráffal és staginggel."
+      },
+      "why": {
+        "eyebrow": "Miért fontos",
+        "title": "A Git kliensének nem kellene fiókot kérnie",
+        "subtitle": "A Git-tároló már a gépén van. Megnyitásához nem kellene e-mail, jelszó vagy felhős profil.",
+        "items": [
+          {
+            "title": "Soha regisztráció",
+            "body": "Nincs bejelentkezőképernyő, e-mail, licenckulcs vagy létrehozandó felhős munkaterület."
+          },
+          {
+            "title": "Telemetria és követés nélkül",
+            "body": "Nincs analitika, használati ping vagy összeomlás-jelentés — hálózati hozzáférés csak az Ön által indított Git-műveleteknél történik."
+          },
+          {
+            "title": "Teljesen offline működik",
+            "body": "Előzmények, gráf, staging, diffek, commitok, ágak, merge-ök, rebase-ek és stashek hálózat nélkül működnek. Csak a fetch, pull, push és clone igényel hálózatot."
+          },
+          {
+            "title": "Adatvédelem a tervezésben",
+            "body": "A kódja, remote-jai és hitelesítő adatai helyben maradnak. A Git Light a saját git-konfigját, hooks-ait és SSH-kulcsait használja."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Mit jelent a „fiók nélkül”",
+        "title": "Nulla fiók, nulla kötöttség",
+        "subtitle": "A teljes funkciókészlet elérhető a telepítés pillanatától.",
+        "items": [
+          "Telepítse közvetlen letöltéssel vagy az egysoros szkripttel — áruházi bejelentkezés nélkül.",
+          "Nyisson meg bármelyik .git könyvtárat tartalmazó mappát, vagy klónozzon és inicializáljon új tárolókat.",
+          "Végezzen fetch, pull, push és sync műveleteket a meglévő Git remote-jával és hitelesítő adataival.",
+          "Frissítsen az alkalmazásból (Git Light → Frissítések keresése…) — továbbra is fiók nélkül."
+        ]
+      }
+    }
   }
 }

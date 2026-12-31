@@ -295,5 +295,161 @@
     "license": "MIT 라이선스",
     "builtBy": "제작",
     "sponsor": "Ko-fi에서 후원"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "제공 기능",
+      "title": "필요한 기능, 모두 포함",
+      "subtitle": "시스템 git 바이너리로 실제 Git 작업 수행 — 설정, 훅, SSH 키, 별칭이 그대로 동작합니다."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken 대안",
+      "seo": {
+        "title": "Git Light — 무료 오픈소스 GitKraken 대안",
+        "description": "macOS, Windows, Linux용 무료 오픈소스 오프라인 GitKraken 대안. 커밋 그래프, 대화형 rebase, 헌크 스테이징, 3방향 충돌 편집기 — 계정 없음, 텔레메트리 없음.",
+        "keywords": "GitKraken 대안, 무료 GitKraken 대안, 오픈소스 GitKraken 대안, GitKraken 대체, 구독 없는 Git 클라이언트, 데스크톱 Git GUI, macOS GitKraken 대안, Windows GitKraken 대안, Linux Git GUI",
+        "ogTitle": "Git Light — 무료 오픈소스 GitKraken 대안",
+        "ogDescription": "macOS, Windows, Linux용 무료 오픈소스 오프라인 GitKraken 대안. 커밋 그래프, 대화형 rebase, 헌크 스테이징, 3방향 충돌 편집기 — 계정 없음, 텔레메트리 없음.",
+        "twitterDescription": "커밋 그래프, 대화형 rebase, 헌크 스테이징, 충돌 작업 공간을 갖춘 무료 오픈소스 GitKraken 대안.",
+        "imageAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 커밋 그래프, 브랜치 사이드바, 작업 트리 포함",
+        "pageDescription": "커밋 그래프, 대화형 rebase, 헌크 스테이징, 충돌 작업 공간을 갖춘 무료 오픈소스 GitKraken 대안.",
+        "faq": [
+          {
+            "q": "최고의 무료 GitKraken 대안은 무엇인가요?",
+            "a": "Git Light는 커밋 그래프, 대화형 rebase, 헌크 스테이징, 3방향 충돌 작업 공간을 갖춘 무료 오픈소스(MIT) 데스크톱 Git 클라이언트입니다. 계정도 텔레메트리도 없습니다."
+          },
+          {
+            "q": "Git Light는 정말 무료인가요?",
+            "a": "네. 유료 티어, 체험판, 잠긴 기능이 없습니다. 모든 기능이 MIT 라이선스의 무료 빌드에 포함되어 있습니다."
+          },
+          {
+            "q": "대화형 rebase와 헌크 스테이징을 지원하나요?",
+            "a": "네. 대화형 rebase, 헌크 스테이징, cherry-pick, bisect, blame, 파일 기록, 이미지 diff, 실행 취소/다시 실행이 모두 포함됩니다."
+          },
+          {
+            "q": "macOS, Windows, Linux에서 작동하나요?",
+            "a": "네 — 하나의 무료 데스크톱 앱이 세 플랫폼을 지원합니다. Apple Silicon Mac, Windows x64, Linux x86_64를 지원합니다."
+          },
+          {
+            "q": "기존 저장소를 열 수 있나요?",
+            "a": "네. .git 디렉터리가 있는 폴더를 열면 됩니다. Git Light는 시스템 git을 사용하므로 설정, 훅, SSH 키, 별칭이 그대로 적용됩니다."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "무료 · 오픈소스 · MIT · 계정 없음",
+        "title": "무료 오픈소스 <span>GitKraken 대안</span>",
+        "subtitle": "Git Light는 macOS, Windows, Linux용 데스크톱 Git 클라이언트로 커밋 그래프, 브랜치 사이드바, 헌크 스테이징, 3방향 충돌 작업 공간, 대화형 rebase를 제공합니다 — 영구 무료, 계정 없음, 텔레메트리 없음."
+      },
+      "why": {
+        "eyebrow": "전환 이유",
+        "title": "구독 없는 GitKraken 워크플로",
+        "subtitle": "Git에서 매일 하는 모든 작업을 내 컴퓨터에서, MIT 라이선스로.",
+        "items": [
+          {
+            "title": "영구 무료, MIT 라이선스",
+            "body": "체험판, 유료 티어, 사용자 수 제한, 잠긴 기능이 없습니다. 소스 코드는 공개되어 있습니다."
+          },
+          {
+            "title": "계정이나 로그인 없음",
+            "body": "앱을 열면 바로 작업합니다. 로그인 화면, 라이선스 키, 클라우드 작업 공간이 없습니다."
+          },
+          {
+            "title": "텔레메트리 없음",
+            "body": "추적하거나 전송하는 것이 없습니다. 기록, 스테이징, diff, rebase가 내 컴퓨터에 남습니다."
+          },
+          {
+            "title": "오프라인 우선, 가벼움",
+            "body": "Tauri 2 셸과 네이티브 Rust 백엔드 — 순식간에 열리고 네트워크 없이 작동합니다."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "솔직한 차이",
+        "title": "GitKraken이 여전히 앞서는 점",
+        "subtitle": "Git Light는 로컬 우선 Git 클라이언트이며 호스팅 코드 플랫폼이 아닙니다. 다음 기능이 필요하면 GitKraken이 여전히 좋은 선택입니다:",
+        "items": [
+          {
+            "title": "Pull request 및 issue 리뷰",
+            "body": "GitHub, GitLab, Bitbucket PR 리뷰가 내장되어 있지 않습니다. 브라우저나 제공업체 도구를 사용하세요."
+          },
+          {
+            "title": "클라우드 작업 공간",
+            "body": "호스팅 작업 공간, 팀 보드, 클라우드 공유 저장소가 없습니다 — Git Light는 로컬 폴더에서 작동합니다."
+          },
+          {
+            "title": "제공업체 계정 통합",
+            "body": "계정 통합이나 SSO가 없습니다. 원격은 로컬 Git 설정대로 HTTPS 또는 SSH로 작동합니다."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "마이그레이션",
+        "title": "몇 분 만에 전환",
+        "subtitle": "가져오기, 내보내기, 변환이 필요 없습니다 — 저장소는 그냥 Git 저장소입니다.",
+        "steps": [
+          "macOS, Windows 또는 Linux용 Git Light 설치 — 무료, 계정 없음.",
+          "기존 저장소 폴더를 열면 Git 설정, 훅, 별칭, SSH 키가 그대로 사용됩니다.",
+          "계속 작업하세요: 커밋 그래프, 스테이징, rebase, 충돌 작업 공간이 모두 있습니다."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken 대안 — FAQ",
+        "subtitle": "무료 GitKraken 대체를 찾는 분들을 위한 빠른 답변."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "계정 없는 무료 Git 클라이언트",
+      "seo": {
+        "title": "Git Light — 계정 없는 무료 Git 클라이언트",
+        "description": "Git Light는 계정, 로그인, 구독, 텔레메트리가 없는 무료 오픈소스 데스크톱 Git 클라이언트입니다. macOS, Windows, Linux에서 오프라인으로 작동합니다.",
+        "keywords": "계정 없는 무료 Git 클라이언트, 로그인 없는 Git 클라이언트, 로그인 없는 Git GUI, 오프라인 Git 클라이언트, 오픈소스 Git 클라이언트, 텔레메트리 없는 Git 클라이언트, GitKraken 대안, 데스크톱 Git 클라이언트",
+        "ogTitle": "Git Light — 계정 없는 무료 Git 클라이언트",
+        "ogDescription": "Git Light는 계정, 로그인, 구독, 텔레메트리가 없는 무료 오픈소스 데스크톱 Git 클라이언트입니다. macOS, Windows, Linux에서 오프라인으로 작동합니다.",
+        "twitterDescription": "계정, 로그인, 구독, 텔레메트리가 없는 무료 오픈소스 데스크톱 Git 클라이언트.",
+        "imageAlt": "Git Light가 AwesomeShop 리포지토리를 표시하는 화면. 리포지토리 탭, 커밋 그래프, 브랜치 사이드바, 작업 트리 포함",
+        "pageDescription": "계정, 로그인, 구독, 텔레메트리가 없는 무료 오픈소스 데스크톱 Git 클라이언트."
+      },
+      "hero": {
+        "badge": "계정 없음 · 텔레메트리 없음 · MIT",
+        "title": "<span>계정 없는</span> 무료 Git 클라이언트",
+        "subtitle": "Git Light는 로그인을 절대 요구하지 않는 macOS, Windows, Linux용 데스크톱 Git 클라이언트입니다. 가입 없음, 구독 없음, 텔레메트리 없음 — 로컬 Git과 빠른 커밋 그래프, 스테이징만 있습니다."
+      },
+      "why": {
+        "eyebrow": "중요한 이유",
+        "title": "Git 클라이언트에 계정은 필요 없습니다",
+        "subtitle": "Git 저장소는 이미 내 컴퓨터에 있습니다. 여는 데 이메일, 비밀번호, 클라우드 프로필이 필요하지 않아야 합니다.",
+        "items": [
+          {
+            "title": "가입은 절대 없음",
+            "body": "로그인 화면, 이메일, 라이선스 키, 만들어야 할 클라우드 작업 공간이 없습니다."
+          },
+          {
+            "title": "텔레메트리와 추적 없음",
+            "body": "분석, 사용 핑, 충돌 보고가 없습니다 — 네트워크 접근은 사용자가 실행하는 Git 작업에서만 일어납니다."
+          },
+          {
+            "title": "완전 오프라인 작동",
+            "body": "기록, 그래프, 스테이징, diff, 커밋, 브랜치, 병합, rebase, stash가 네트워크 없이 작동합니다. fetch, pull, push, clone만 네트워크가 필요합니다."
+          },
+          {
+            "title": "설계부터 개인정보 보호",
+            "body": "코드, 원격, 자격 증명이 로컬에 남습니다. Git Light는 내 git 설정, 훅, SSH 키를 사용합니다."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "“계정 없음”의 의미",
+        "title": "계정 제로, 제약 제로",
+        "subtitle": "설치하는 순간 모든 기능을 사용할 수 있습니다.",
+        "items": [
+          "직접 다운로드 또는 한 줄 스크립트로 설치 — 스토어 로그인 없음.",
+          ".git 디렉터리가 있는 폴더를 열거나 새 저장소를 클론·초기화.",
+          "기존 Git 원격과 자격 증명으로 fetch, pull, push, sync.",
+          "앱 안에서 업데이트(Git Light → 업데이트 확인…) — 여전히 계정 없음."
+        ]
+      }
+    }
   }
 }

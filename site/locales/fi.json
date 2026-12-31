@@ -295,5 +295,161 @@
     "license": "MIT-lisenssi",
     "builtBy": "Tekijä",
     "sponsor": "Tue Ko-fissa"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Mitä saat",
+      "title": "Toiminnot, joihin luotat, kaikki mukana",
+      "subtitle": "Oikeita Git-toimintoja oman git-binäärisi kautta — asetukset, hookit, SSH-avaimet ja aliakset toimivat sellaisenaan."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken-vaihtoehto",
+      "seo": {
+        "title": "Git Light — Ilmainen avoimen lähdekoodin vaihtoehto GitKrakenille",
+        "description": "Ilmainen, avoimen lähdekoodin ja offline-vaihtoehto GitKrakenille macOS:lle, Windowsille ja Linuxille. Commit-graafi, interaktiivinen rebase, hunk-staging ja kolmitie-konfliktieditori — ei tiliä, ei telemetriaa.",
+        "keywords": "GitKraken vaihtoehto, ilmainen GitKraken vaihtoehto, avoimen lähdekoodin GitKraken vaihtoehto, GitKraken korvaaja, Git-asiakasohjelma ilman tilausta, Git GUI työpöytä, GitKraken vaihtoehto macOS, GitKraken vaihtoehto Windows, Git GUI Linux",
+        "ogTitle": "Git Light — Ilmainen avoimen lähdekoodin vaihtoehto GitKrakenille",
+        "ogDescription": "Ilmainen, avoimen lähdekoodin ja offline-vaihtoehto GitKrakenille macOS:lle, Windowsille ja Linuxille. Commit-graafi, interaktiivinen rebase, hunk-staging ja kolmitie-konfliktieditori — ei tiliä, ei telemetriaa.",
+        "twitterDescription": "Ilmainen avoimen lähdekoodin vaihtoehto GitKrakenille: commit-graafi, interaktiivinen rebase, hunk-staging ja konfliktityötila.",
+        "imageAlt": "Git Light näyttää AwesomeShop-repon, jossa on repo-välilehdet, commit-graafi, branch-sivupalkki ja työpuu",
+        "pageDescription": "Ilmainen avoimen lähdekoodin vaihtoehto GitKrakenille: commit-graafi, interaktiivinen rebase, hunk-staging ja konfliktityötila.",
+        "faq": [
+          {
+            "q": "Mikä on paras ilmainen vaihtoehto GitKrakenille?",
+            "a": "Git Light on ilmainen avoimen lähdekoodin työpöytä-Git-asiakasohjelma (MIT), jossa on commit-graafi, interaktiivinen rebase, hunk-staging ja kolmitie-konfliktityötila — ilman tiliä ja ilman telemetriaa."
+          },
+          {
+            "q": "Onko Git Light oikeasti ilmainen?",
+            "a": "Kyllä. Maksullisia tasoja, kokeilujaksoa tai lukittuja ominaisuuksia ei ole. Kaikki sisältyy ilmaiseen versioon MIT-lisenssillä."
+          },
+          {
+            "q": "Tukeeko Git Light interaktiivista rebasea ja hunk-stagingia?",
+            "a": "Kyllä. Interaktiivinen rebase, hunk-staging, cherry-pick, bisect, blame, tiedostohistoria, kuvadiffit ja kumoa/tee uudelleen sisältyvät."
+          },
+          {
+            "q": "Toimiiko Git Light macOS:llä, Windowsilla ja Linuxilla?",
+            "a": "Kyllä — yksi ilmainen työpöytäsovellus kaikille kolmelle. Apple Silicon -Macit, Windows x64 ja Linux x86_64 tuetaan."
+          },
+          {
+            "q": "Voinko avata olemassa olevat repositorioni?",
+            "a": "Kyllä. Avaa mikä tahansa kansio, jossa on .git-hakemisto. Git Light käyttää järjestelmäsi git:iä, joten asetukset, hookit, SSH-avaimet ja aliakset toimivat sellaisenaan."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Ilmainen · Avoin lähdekoodi · MIT · Ei tiliä",
+        "title": "Ilmainen avoimen lähdekoodin <span>vaihtoehto GitKrakenille</span>",
+        "subtitle": "Git Light on työpöytä-Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille: commit-graafi, haarapalkki, hunk-staging, kolmitie-konfliktityötila ja interaktiivinen rebase — ilmainen ikuisesti, ilman tiliä ja ilman telemetriaa."
+      },
+      "why": {
+        "eyebrow": "Miksi vaihtaa",
+        "title": "GitKraken-työnkulku ilman tilausta",
+        "subtitle": "Kaikki, mitä teet Gitissä päivittäin, omalla koneellasi, MIT-lisenssillä.",
+        "items": [
+          {
+            "title": "Ilmainen ikuisesti, MIT-lisenssi",
+            "body": "Ei kokeilujaksoa, ei maksullisia tasoja, ei käyttäjärajaa eikä lukittuja ominaisuuksia. Lähdekoodi on julkinen."
+          },
+          {
+            "title": "Ei tiliä eikä kirjautumista",
+            "body": "Avaa sovellus ja aloita. Ei kirjautumisseinää, lisenssiavainta eikä pilvityötilaa."
+          },
+          {
+            "title": "Ei telemetriaa",
+            "body": "Mitään ei seurata eikä lähetetä. Historia, staging, diffit ja rebaset pysyvät koneellasi."
+          },
+          {
+            "title": "Offline-first ja kevyt",
+            "body": "Tauri 2 -käyttöliittymä natiivin Rust-taustajärjestelmän päällä — avautuu silmänräpäyksessä ja toimii ilman verkkoa."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Rehelliset erot",
+        "title": "Missä GitKraken on yhä edellä",
+        "subtitle": "Git Light on paikallinen Git-asiakasohjelma, ei isännöity koodialusta. Jos tarvitset näitä ominaisuuksia, GitKraken on yhä hyvä valinta:",
+        "items": [
+          {
+            "title": "Pull requestien ja issueiden katselmointi",
+            "body": "Sisäänrakennettua GitHub-, GitLab- tai Bitbucket-PR-katselmointia ei ole; käytä selainta tai palveluntarjoajasi työkaluja."
+          },
+          {
+            "title": "Pilvityötilat",
+            "body": "Ei isännöityjä työtiloja, tiimitauluja tai jaettuja repositorioita pilvessä — Git Light toimii paikallisilla kansioilla."
+          },
+          {
+            "title": "Integroidut palveluntarjoajatilit",
+            "body": "Ei tili-integraatioita eikä SSO:ta. Remotet toimivat täsmälleen niin kuin paikallinen Git on määritetty, HTTPS:n tai SSH:n kautta."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Siirtyminen",
+        "title": "Vaihda parissa minuutissa",
+        "subtitle": "Mitään ei tarvitse tuoda, viedä tai muuntaa — repositoriosi ovat vain Git-repositorioita.",
+        "steps": [
+          "Asenna Git Light macOS:lle, Windowsille tai Linuxille — ilmainen, ei tiliä.",
+          "Avaa mikä tahansa olemassa oleva repositorio-kansio; Git-asetuksiasi, hookeja, aliaksia ja SSH-avaimia käytetään sellaisenaan.",
+          "Jatka työtä: commit-graafi, staging, rebase ja konfliktityötila ovat kaikki siellä."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken-vaihtoehto — FAQ",
+        "subtitle": "Nopeat vastaukset, jos etsit ilmaista GitKrakenin korvaajaa."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Ilmainen Git-asiakasohjelma ilman tiliä",
+      "seo": {
+        "title": "Git Light — Ilmainen Git-asiakasohjelma ilman tiliä",
+        "description": "Git Light on ilmainen avoimen lähdekoodin työpöytä-Git-asiakasohjelma, jossa ei ole tiliä, kirjautumista, tilausta eikä telemetriaa. Toimii offline macOS:llä, Windowsilla ja Linuxilla.",
+        "keywords": "ilmainen Git-asiakasohjelma ilman tiliä, Git-asiakasohjelma ilman kirjautumista, Git GUI ilman kirjautumista, offline Git-asiakasohjelma, avoimen lähdekoodin Git-asiakasohjelma, Git-asiakasohjelma ilman telemetriaa, GitKraken vaihtoehto, työpöytä Git-asiakasohjelma",
+        "ogTitle": "Git Light — Ilmainen Git-asiakasohjelma ilman tiliä",
+        "ogDescription": "Git Light on ilmainen avoimen lähdekoodin työpöytä-Git-asiakasohjelma, jossa ei ole tiliä, kirjautumista, tilausta eikä telemetriaa. Toimii offline macOS:llä, Windowsilla ja Linuxilla.",
+        "twitterDescription": "Ilmainen avoimen lähdekoodin työpöytä-Git-asiakasohjelma ilman tiliä, kirjautumista, tilausta ja telemetriaa.",
+        "imageAlt": "Git Light näyttää AwesomeShop-repon, jossa on repo-välilehdet, commit-graafi, branch-sivupalkki ja työpuu",
+        "pageDescription": "Ilmainen avoimen lähdekoodin työpöytä-Git-asiakasohjelma ilman tiliä, kirjautumista, tilausta ja telemetriaa."
+      },
+      "hero": {
+        "badge": "Ei tiliä · Ei telemetriaa · MIT",
+        "title": "Ilmainen Git-asiakasohjelma <span>ilman tiliä</span>",
+        "subtitle": "Git Light on työpöytä-Git-asiakasohjelma macOS:lle, Windowsille ja Linuxille, joka ei koskaan pyydä kirjautumista. Ei rekisteröitymistä, ei tilausta, ei telemetriaa — vain paikallinen Git, nopea commit-graafi ja staging."
+      },
+      "why": {
+        "eyebrow": "Miksi sillä on väliä",
+        "title": "Git-asiakasohjelmasi ei tarvitse tiliä",
+        "subtitle": "Git-repositorio on jo koneellasi. Sen avaaminen ei pitäisi vaatia sähköpostia, salasanaa tai pilviprofiilia.",
+        "items": [
+          {
+            "title": "Ei rekisteröitymistä, koskaan",
+            "body": "Ei kirjautumisnäkymää, sähköpostia, lisenssiavainta eikä luotavaa pilvityötilaa."
+          },
+          {
+            "title": "Ei telemetriaa eikä seurantaa",
+            "body": "Ei analytiikkaa, ei käyttöpingejä, ei kaatumisraportteja — verkkoyhteyttä käytetään vain niihin Git-toimintoihin, jotka itse käynnistät."
+          },
+          {
+            "title": "Toimii täysin offline",
+            "body": "Historia, graafi, staging, diffit, commitit, haarat, merges, rebaset ja stashet toimivat ilman verkkoa. Vain fetch, pull, push ja clone tarvitsevat sitä."
+          },
+          {
+            "title": "Yksityisyys sisäänrakennettuna",
+            "body": "Koodisi, remotesi ja tunnuksesi pysyvät paikallisina. Git Light käyttää omaa git-konfiguraatiotasi, hookejasi ja SSH-avaimiasi."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Mitä “ilman tiliä” tarkoittaa",
+        "title": "Nolla tiliä, nolla velvoitteita",
+        "subtitle": "Kaikki ominaisuudet ovat käytettävissä heti asennuksen jälkeen.",
+        "items": [
+          "Asenna suoralla latauksella tai yhden rivin skriptillä — ilman kauppakirjautumista.",
+          "Avaa mikä tahansa kansio, jossa on .git-hakemisto, tai kloonaa ja alusta uusia repositorioita.",
+          "Tee fetch, pull, push ja sync olemassa olevan Git-remoten ja tunnuksiesi kautta.",
+          "Päivitä sovelluksen sisältä (Git Light → Tarkista päivitykset…) — yhä ilman tiliä."
+        ]
+      }
+    }
   }
 }

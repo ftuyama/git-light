@@ -295,5 +295,161 @@
     "license": "MIT Lisansı",
     "builtBy": "Geliştiren",
     "sponsor": "Ko-fi'da Sponsor Ol"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Neler elde edersiniz",
+      "title": "İhtiyacınız olan özellikler, hepsi dahil",
+      "subtitle": "Kendi git ikili dosyanız üzerinden gerçek Git işlemleri — yapılandırma, hook'lar, SSH anahtarları ve takma adlar olduğu gibi çalışır."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken alternatifi",
+      "seo": {
+        "title": "Git Light — GitKraken'a ücretsiz ve açık kaynak alternatif",
+        "description": "macOS, Windows ve Linux için ücretsiz, açık kaynak ve çevrimdışı bir GitKraken alternatifi. Commit grafiği, etkileşimli rebase, hunk bazlı staging ve üç yönlü çakışma düzenleyicisi — hesap yok, telemetri yok.",
+        "keywords": "GitKraken alternatifi, ücretsiz GitKraken alternatifi, açık kaynak GitKraken alternatifi, GitKraken yerine, aboneliksiz Git istemcisi, masaüstü Git GUI, GitKraken alternatifi macOS, GitKraken alternatifi Windows, Git GUI Linux",
+        "ogTitle": "Git Light — GitKraken'a ücretsiz ve açık kaynak alternatif",
+        "ogDescription": "macOS, Windows ve Linux için ücretsiz, açık kaynak ve çevrimdışı bir GitKraken alternatifi. Commit grafiği, etkileşimli rebase, hunk bazlı staging ve üç yönlü çakışma düzenleyicisi — hesap yok, telemetri yok.",
+        "twitterDescription": "Commit grafiği, etkileşimli rebase, hunk bazlı staging ve çakışma çalışma alanı sunan ücretsiz, açık kaynak GitKraken alternatifi.",
+        "imageAlt": "Git Light, depo sekmeleri, commit grafiği, dal kenar çubuğu ve çalışma ağacıyla AwesomeShop deposunu gösteriyor",
+        "pageDescription": "Commit grafiği, etkileşimli rebase, hunk bazlı staging ve çakışma çalışma alanı sunan ücretsiz, açık kaynak GitKraken alternatifi.",
+        "faq": [
+          {
+            "q": "En iyi ücretsiz GitKraken alternatifi nedir?",
+            "a": "Git Light, MIT lisanslı ücretsiz ve açık kaynak bir masaüstü Git istemcisidir; commit grafiği, etkileşimli rebase, hunk bazlı staging ve üç yönlü çakışma çalışma alanı sunar — hesap ve telemetri yoktur."
+          },
+          {
+            "q": "Git Light gerçekten ücretsiz mi?",
+            "a": "Evet. Ücretli plan, deneme süresi veya kilitli özellik yoktur. Her şey MIT lisansı altındaki ücretsiz sürümde yer alır."
+          },
+          {
+            "q": "Git Light etkileşimli rebase ve hunk bazlı staging destekliyor mu?",
+            "a": "Evet. Etkileşimli rebase, hunk bazlı staging, cherry-pick, bisect, blame, dosya geçmişi, görsel diff'leri ve geri al/yinele dahildir."
+          },
+          {
+            "q": "Git Light macOS, Windows ve Linux'ta çalışır mı?",
+            "a": "Evet — üçü için tek ücretsiz masaüstü uygulaması. Apple Silicon Mac'ler, Windows x64 ve Linux x86_64 desteklenir."
+          },
+          {
+            "q": "Mevcut depolarımı açabilir miyim?",
+            "a": "Evet. .git dizini içeren herhangi bir klasörü açın. Git Light sisteminizdeki git'i kullanır; yapılandırma, hook'lar, SSH anahtarları ve takma adlar olduğu gibi uygulanır."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Ücretsiz · Açık kaynak · MIT · Hesap yok",
+        "title": "Ücretsiz, açık kaynak bir <span>GitKraken alternatifi</span>",
+        "subtitle": "Git Light; macOS, Windows ve Linux için commit grafiği, dal kenar çubuğu, hunk bazlı staging, üç yönlü çakışma çalışma alanı ve etkileşimli rebase sunan bir masaüstü Git istemcisidir — sonsuza dek ücretsiz, hesap yok, telemetri yok."
+      },
+      "why": {
+        "eyebrow": "Neden geçmeli",
+        "title": "Abonelik olmadan GitKraken iş akışı",
+        "subtitle": "Git'te her gün yaptığınız her şey, kendi makinenizde, MIT lisansıyla.",
+        "items": [
+          {
+            "title": "Sonsuza dek ücretsiz, MIT lisansı",
+            "body": "Deneme süresi, ücretli plan, kullanıcı sınırı veya kilitli özellik yok. Kaynak kodu açıktır."
+          },
+          {
+            "title": "Hesap ya da oturum açma yok",
+            "body": "Uygulamayı açın ve çalışın. Giriş duvarı, lisans anahtarı ya da bulut çalışma alanı yok."
+          },
+          {
+            "title": "Telemetri yok",
+            "body": "Hiçbir şey izlenmez veya gönderilmez. Geçmiş, staging, diff'ler ve rebase'ler bilgisayarınızda kalır."
+          },
+          {
+            "title": "Çevrimdışı öncelikli ve hafif",
+            "body": "Yerel Rust arka uç üzerinde Tauri 2 arayüzü — göz açıp kapayıncaya kadar açılır ve ağ olmadan çalışır."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Dürüst farklar",
+        "title": "GitKraken'in hâlâ önde olduğu yerler",
+        "subtitle": "Git Light yerel öncelikli bir Git istemcisidir, barındırılan bir kod platformu değildir. Bunlara ihtiyacınız varsa GitKraken hâlâ iyi bir seçimdir:",
+        "items": [
+          {
+            "title": "Pull request ve issue incelemesi",
+            "body": "GitHub, GitLab veya Bitbucket için yerleşik PR incelemesi yoktur; tarayıcıyı ya da sağlayıcınızın araçlarını kullanın."
+          },
+          {
+            "title": "Bulut çalışma alanları",
+            "body": "Barındırılan çalışma alanları, ekip panoları veya bulutta paylaşılan depolar yok — Git Light yerel klasörlerle çalışır."
+          },
+          {
+            "title": "Entegre sağlayıcı hesapları",
+            "body": "Hesap entegrasyonu veya SSO yok. Uzak depolar yerel Git'iniz nasıl yapılandırıldıysa öyle çalışır; HTTPS veya SSH üzerinden."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Geçiş",
+        "title": "Birkaç dakikada geçin",
+        "subtitle": "İçe aktarılacak, dışa aktarılacak ya da dönüştürülecek bir şey yok — depolarınız sadece Git depolarıdır.",
+        "steps": [
+          "macOS, Windows veya Linux için Git Light'ı kurun — ücretsiz, hesap yok.",
+          "Mevcut herhangi bir depo klasörünü açın; Git yapılandırmanız, hook'larınız, takma adlarınız ve SSH anahtarlarınız olduğu gibi kullanılır.",
+          "Çalışmaya devam edin: commit grafiği, staging, rebase ve çakışma çalışma alanı hazır."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken alternatifi — FAQ",
+        "subtitle": "Ücretsiz bir GitKraken yerine arayanlar için hızlı yanıtlar."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Hesapsız ücretsiz Git istemcisi",
+      "seo": {
+        "title": "Git Light — Hesapsız ücretsiz Git istemcisi",
+        "description": "Git Light; hesap, oturum açma, abonelik ve telemetri olmadan ücretsiz ve açık kaynak bir masaüstü Git istemcisidir. macOS, Windows ve Linux'ta çevrimdışı çalışır.",
+        "keywords": "hesapsız ücretsiz Git istemcisi, oturum açmasız Git istemcisi, girişsiz Git GUI, çevrimdışı Git istemcisi, açık kaynak Git istemcisi, telemetrisiz Git istemcisi, GitKraken alternatifi, masaüstü Git istemcisi",
+        "ogTitle": "Git Light — Hesapsız ücretsiz Git istemcisi",
+        "ogDescription": "Git Light; hesap, oturum açma, abonelik ve telemetri olmadan ücretsiz ve açık kaynak bir masaüstü Git istemcisidir. macOS, Windows ve Linux'ta çevrimdışı çalışır.",
+        "twitterDescription": "Hesap, oturum açma, abonelik ve telemetri olmadan ücretsiz ve açık kaynak masaüstü Git istemcisi.",
+        "imageAlt": "Git Light, depo sekmeleri, commit grafiği, dal kenar çubuğu ve çalışma ağacıyla AwesomeShop deposunu gösteriyor",
+        "pageDescription": "Hesap, oturum açma, abonelik ve telemetri olmadan ücretsiz ve açık kaynak masaüstü Git istemcisi."
+      },
+      "hero": {
+        "badge": "Hesap yok · Telemetri yok · MIT",
+        "title": "<span>Hesapsız</span> ücretsiz Git istemcisi",
+        "subtitle": "Git Light; macOS, Windows ve Linux için giriş istemeyen bir masaüstü Git istemcisidir. Kayıt yok, abonelik yok, telemetri yok — sadece yerel Git, hızlı commit grafiği ve staging."
+      },
+      "why": {
+        "eyebrow": "Neden önemli",
+        "title": "Git istemcinizin bir hesaba ihtiyacı olmamalı",
+        "subtitle": "Bir Git deposu zaten makinenizde. Onu açmak e-posta, parola veya bulut profili gerektirmemeli.",
+        "items": [
+          {
+            "title": "Asla kayıt yok",
+            "body": "Giriş ekranı, e-posta, lisans anahtarı ya da oluşturulacak bulut çalışma alanı yok."
+          },
+          {
+            "title": "Telemetri veya izleme yok",
+            "body": "Analitik, kullanım sinyali, çökme raporu yok — ağ erişimi yalnızca sizin çalıştırdığınız Git işlemleri için olur."
+          },
+          {
+            "title": "Tamamen çevrimdışı çalışır",
+            "body": "Geçmiş, grafik, staging, diff'ler, commit'ler, dallar, merge'ler, rebase'ler ve stash'ler ağ olmadan çalışır. Yalnızca fetch, pull, push ve clone ağa ihtiyaç duyar."
+          },
+          {
+            "title": "Tasarımdan itibaren gizli",
+            "body": "Kodunuz, uzak depolarınız ve kimlik bilgileriniz yerelde kalır. Git Light kendi git yapılandırmanızı, hook'larınızı ve SSH anahtarlarınızı kullanır."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "“Hesap yok” ne demek",
+        "title": "Sıfır hesap, sıfır bağ",
+        "subtitle": "Tüm özellikler kurduğunuz anda kullanılabilir.",
+        "items": [
+          "Doğrudan indirme veya tek satırlık betikle kurun — mağaza oturumu yok.",
+          ".git dizini içeren herhangi bir klasörü açın ya da yeni depolar klonlayın ve başlatın.",
+          "Mevcut Git uzak deponuz ve kimlik bilgilerinizle fetch, pull, push ve sync yapın.",
+          "Uygulama içinden güncelleyin (Git Light → Güncellemeleri denetle…) — hâlâ hesap yok."
+        ]
+      }
+    }
   }
 }

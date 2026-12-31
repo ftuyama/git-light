@@ -295,5 +295,161 @@
     "license": "MIT 授權條款",
     "builtBy": "開發者",
     "sponsor": "在 Ko-fi 上贊助"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "你會得到什麼",
+      "title": "你依賴的功能，全部包含",
+      "subtitle": "透過你自己的 git 二進位檔執行真正的 Git 操作——設定、hook、SSH 金鑰與別名照常運作。"
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken 替代方案",
+      "seo": {
+        "title": "Git Light — 免費開源的 GitKraken 替代方案",
+        "description": "適用於 macOS、Windows 與 Linux 的免費、開源、離線 GitKraken 替代方案。提交圖譜、互動式 rebase、逐區塊暫存與三方衝突編輯器——無需帳號、無遙測。",
+        "keywords": "GitKraken 替代方案, 免費 GitKraken 替代, 開源 GitKraken 替代, GitKraken 替代品, 無訂閱 Git 用戶端, 桌面 Git GUI, macOS GitKraken 替代, Windows GitKraken 替代, Linux Git GUI",
+        "ogTitle": "Git Light — 免費開源的 GitKraken 替代方案",
+        "ogDescription": "適用於 macOS、Windows 與 Linux 的免費、開源、離線 GitKraken 替代方案。提交圖譜、互動式 rebase、逐區塊暫存與三方衝突編輯器——無需帳號、無遙測。",
+        "twitterDescription": "免費開源的 GitKraken 替代方案，提供提交圖譜、互動式 rebase、逐區塊暫存與衝突工作區。",
+        "imageAlt": "Git Light 顯示 AwesomeShop 儲存庫，包含儲存庫標籤頁、提交圖、分支側邊欄與工作區",
+        "pageDescription": "免費開源的 GitKraken 替代方案，提供提交圖譜、互動式 rebase、逐區塊暫存與衝突工作區。",
+        "faq": [
+          {
+            "q": "最佳的免費 GitKraken 替代方案是什麼？",
+            "a": "Git Light 是一款免費開源的（MIT）桌面 Git 用戶端，提供提交圖譜、互動式 rebase、逐區塊暫存與三方衝突工作區——無需帳號，也無遙測。"
+          },
+          {
+            "q": "Git Light 真的免費嗎？",
+            "a": "是的。沒有付費方案、沒有試用期，也沒有被鎖定的功能。所有功能都在 MIT 授權的免費版本中提供。"
+          },
+          {
+            "q": "Git Light 支援互動式 rebase 與逐區塊暫存嗎？",
+            "a": "支援。互動式 rebase、逐區塊暫存、cherry-pick、bisect、blame、檔案歷史、圖片差異比較與復原/重做都已包含。"
+          },
+          {
+            "q": "Git Light 支援 macOS、Windows 與 Linux 嗎？",
+            "a": "支援——同一款免費桌面應用程式支援這三個平台。支援 Apple Silicon Mac、Windows x64 與 Linux x86_64。"
+          },
+          {
+            "q": "我可以開啟現有的儲存庫嗎？",
+            "a": "可以。開啟任何包含 .git 目錄的資料夾即可。Git Light 使用系統內建的 git，因此設定、hook、SSH 金鑰與別名都會原樣套用。"
+          }
+        ]
+      },
+      "hero": {
+        "badge": "免費 · 開源 · MIT · 無需帳號",
+        "title": "免費開源的 <span>GitKraken 替代方案</span>",
+        "subtitle": "Git Light 是一款適用於 macOS、Windows 與 Linux 的桌面 Git 用戶端，提供提交圖譜、分支側邊欄、逐區塊暫存、三方衝突工作區與互動式 rebase——永久免費，無需帳號，無遙測。"
+      },
+      "why": {
+        "eyebrow": "為何切換",
+        "title": "無需訂閱的 GitKraken 工作流程",
+        "subtitle": "你在 Git 中每天要做的一切，都在自己的電腦上完成，採用 MIT 授權。",
+        "items": [
+          {
+            "title": "永久免費，MIT 授權",
+            "body": "沒有試用期、沒有付費方案、沒有人數限制，也沒有被鎖定的功能。原始碼公開。"
+          },
+          {
+            "title": "無需帳號或登入",
+            "body": "開啟應用程式即可工作。沒有登入牆、沒有授權金鑰，也沒有雲端工作區。"
+          },
+          {
+            "title": "無遙測",
+            "body": "不會追蹤或傳送任何資訊。歷史、暫存、差異與 rebase 都留在你的電腦上。"
+          },
+          {
+            "title": "離線優先且輕量",
+            "body": "以 Tauri 2 外殼搭配原生 Rust 後端——瞬間啟動，無需網路即可運作。"
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "誠實的差異",
+        "title": "GitKraken 仍有優勢的地方",
+        "subtitle": "Git Light 是以本機為優先的 Git 用戶端，而非託管程式碼平台。如果你需要以下功能，GitKraken 仍是好選擇：",
+        "items": [
+          {
+            "title": "Pull request 與 issue 審查",
+            "body": "沒有內建的 GitHub、GitLab 或 Bitbucket PR 審查；請使用瀏覽器或服務商自己的工具。"
+          },
+          {
+            "title": "雲端工作區",
+            "body": "沒有託管工作區、團隊看板或雲端共享儲存庫——Git Light 只處理本機資料夾。"
+          },
+          {
+            "title": "整合服務商帳號",
+            "body": "沒有帳號整合或 SSO。遠端儲存庫完全依照你本機 Git 的設定運作，支援 HTTPS 或 SSH。"
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "遷移",
+        "title": "幾分鐘內完成切換",
+        "subtitle": "無需匯入、匯出或轉換——你的儲存庫就是一般的 Git 儲存庫。",
+        "steps": [
+          "安裝適用於 macOS、Windows 或 Linux 的 Git Light——免費，無需帳號。",
+          "開啟任何現有儲存庫資料夾；你的 Git 設定、hook、別名與 SSH 金鑰照常使用。",
+          "繼續工作：提交圖譜、暫存、rebase 與衝突工作區都已就緒。"
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken 替代方案 — 常見問題",
+        "subtitle": "如果你正在尋找免費的 GitKraken 替代品，這裡有一些快速解答。"
+      }
+    },
+    "freeClient": {
+      "linkLabel": "無需帳號的免費 Git 用戶端",
+      "seo": {
+        "title": "Git Light — 無需帳號的免費 Git 用戶端",
+        "description": "Git Light 是一款免費開源的桌面 Git 用戶端，無需帳號、無需登入、無訂閱、無遙測。可在 macOS、Windows 與 Linux 上離線使用。",
+        "keywords": "無需帳號的免費 Git 用戶端, 無需登入 Git 用戶端, 免登入 Git GUI, 離線 Git 用戶端, 開源 Git 用戶端, 無遙測 Git 用戶端, GitKraken 替代, 桌面 Git 用戶端",
+        "ogTitle": "Git Light — 無需帳號的免費 Git 用戶端",
+        "ogDescription": "Git Light 是一款免費開源的桌面 Git 用戶端，無需帳號、無需登入、無訂閱、無遙測。可在 macOS、Windows 與 Linux 上離線使用。",
+        "twitterDescription": "免費開源的桌面 Git 用戶端，無需帳號、無需登入、無訂閱、無遙測。",
+        "imageAlt": "Git Light 顯示 AwesomeShop 儲存庫，包含儲存庫標籤頁、提交圖、分支側邊欄與工作區",
+        "pageDescription": "免費開源的桌面 Git 用戶端，無需帳號、無需登入、無訂閱、無遙測。"
+      },
+      "hero": {
+        "badge": "無需帳號 · 無遙測 · MIT",
+        "title": "無需<span>帳號</span>的免費 Git 用戶端",
+        "subtitle": "Git Light 是一款適用於 macOS、Windows 與 Linux 的桌面 Git 用戶端，從不要求登入。無需註冊、沒有訂閱、無遙測——只有本機 Git，以及快速的提交圖譜與暫存。"
+      },
+      "why": {
+        "eyebrow": "為何重要",
+        "title": "你的 Git 用戶端不該需要帳號",
+        "subtitle": "Git 儲存庫已經在你的電腦上。開啟它不應該需要電子郵件、密碼或雲端設定檔。",
+        "items": [
+          {
+            "title": "永不註冊",
+            "body": "沒有登入畫面、沒有電子郵件、沒有授權金鑰，也沒有需要建立的雲端工作區。"
+          },
+          {
+            "title": "無遙測、無追蹤",
+            "body": "沒有分析、沒有使用心跳、沒有當機回報——只有你執行的 Git 操作才會存取網路。"
+          },
+          {
+            "title": "完全離線運作",
+            "body": "歷史、圖譜、暫存、差異、提交、分支、合併、rebase 與 stash 都無需網路。只有 fetch、pull、push 與 clone 需要網路。"
+          },
+          {
+            "title": "隱私優先設計",
+            "body": "你的程式碼、遠端儲存庫與憑證都留在本機。Git Light 使用你自己的 git 設定、hook 與 SSH 金鑰。"
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "「無需帳號」是什麼意思",
+        "title": "零帳號，零束縛",
+        "subtitle": "安裝後即可使用全部功能。",
+        "items": [
+          "透過直接下載或一行指令腳本安裝——無需登入商店。",
+          "開啟任何包含 .git 目錄的資料夾，或複製並初始化新的儲存庫。",
+          "透過現有的 Git 遠端儲存庫與憑證執行 fetch、pull、push 與 sync。",
+          "在應用程式內更新（Git Light → 檢查更新…）——依然無需帳號。"
+        ]
+      }
+    }
   }
 }

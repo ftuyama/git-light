@@ -295,5 +295,161 @@
     "license": "Licença MIT",
     "builtBy": "Criado por",
     "sponsor": "Apoiar no Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "O que recebe",
+      "title": "As funcionalidades com que conta, todas incluídas",
+      "subtitle": "Operações Git reais através do seu próprio binário git — configuração, hooks, chaves SSH e aliases funcionam tal como estão."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Alternativa ao GitKraken",
+      "seo": {
+        "title": "Git Light — Alternativa gratuita e open source ao GitKraken",
+        "description": "Uma alternativa gratuita, open source e offline ao GitKraken para macOS, Windows e Linux. Grafo de commits, rebase interativo, staging por bloco e editor de conflitos de três vias — sem conta e sem telemetria.",
+        "keywords": "alternativa ao GitKraken, alternativa gratuita ao GitKraken, alternativa open source ao GitKraken, substituto do GitKraken, cliente Git sem subscrição, GUI Git para desktop, alternativa ao GitKraken para macOS, alternativa ao GitKraken para Windows, GUI Git para Linux",
+        "ogTitle": "Git Light — Alternativa gratuita e open source ao GitKraken",
+        "ogDescription": "Uma alternativa gratuita, open source e offline ao GitKraken para macOS, Windows e Linux. Grafo de commits, rebase interativo, staging por bloco e editor de conflitos de três vias — sem conta e sem telemetria.",
+        "twitterDescription": "Alternativa gratuita e open source ao GitKraken com grafo de commits, rebase interativo, staging por bloco e espaço de conflitos.",
+        "imageAlt": "Git Light a mostrar o repositório AwesomeShop com separadores de repositórios, grafo de commits, barra lateral de ramos e árvore de trabalho",
+        "pageDescription": "Alternativa gratuita e open source ao GitKraken com grafo de commits, rebase interativo, staging por bloco e espaço de conflitos.",
+        "faq": [
+          {
+            "q": "Qual é a melhor alternativa gratuita ao GitKraken?",
+            "a": "O Git Light é um cliente Git de ambiente de trabalho gratuito e open source (MIT) com grafo de commits, rebase interativo, staging por bloco e um espaço de trabalho de conflitos de três vias — sem conta e sem telemetria."
+          },
+          {
+            "q": "O Git Light é realmente gratuito?",
+            "a": "Sim. Não existe plano pago, período de teste nem funcionalidades bloqueadas. Todas as funcionalidades estão incluídas na versão gratuita, ao abrigo da licença MIT."
+          },
+          {
+            "q": "O Git Light suporta rebase interativo e staging por bloco?",
+            "a": "Sim. Rebase interativo, staging por bloco, cherry-pick, bisect, blame, histórico de ficheiro, diffs de imagem e anular/refazer estão incluídos."
+          },
+          {
+            "q": "O Git Light funciona no macOS, Windows e Linux?",
+            "a": "Sim — uma única aplicação gratuita para os três. Macs Apple Silicon, Windows x64 e Linux x86_64 são suportados."
+          },
+          {
+            "q": "Posso abrir os meus repositórios existentes?",
+            "a": "Sim. Abra qualquer pasta que contenha um diretório .git. O Git Light executa o git do seu sistema, por isso configuração, hooks, chaves SSH e aliases são aplicados sem alterações."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Grátis · Open source · MIT · Sem conta",
+        "title": "Uma <span>alternativa ao GitKraken</span> gratuita e open source",
+        "subtitle": "O Git Light é um cliente Git de ambiente de trabalho para macOS, Windows e Linux com grafo de commits, barra lateral de branches, staging por bloco, espaço de conflitos de três vias e rebase interativo — gratuito para sempre, sem conta e sem telemetria."
+      },
+      "why": {
+        "eyebrow": "Porquê mudar",
+        "title": "O fluxo de trabalho do GitKraken sem a subscrição",
+        "subtitle": "Tudo o que faz diariamente no Git, na sua própria máquina, ao abrigo da licença MIT.",
+        "items": [
+          {
+            "title": "Gratuito para sempre, licença MIT",
+            "body": "Sem teste, sem plano pago, sem limite de utilizadores e sem funcionalidades bloqueadas. O código-fonte é público."
+          },
+          {
+            "title": "Sem conta nem início de sessão",
+            "body": "Abra a aplicação e trabalhe. Não há ecrã de login, chave de licença nem espaço de trabalho na nuvem."
+          },
+          {
+            "title": "Sem telemetria",
+            "body": "Nada é rastreado nem enviado. Histórico, staging, diffs e rebases ficam no seu computador."
+          },
+          {
+            "title": "Offline-first e leve",
+            "body": "Uma interface Tauri 2 sobre um backend nativo em Rust — abre num instante e funciona sem rede."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Diferenças honestas",
+        "title": "Onde o GitKraken ainda leva vantagem",
+        "subtitle": "O Git Light é um cliente Git local, não uma plataforma de código alojada. Se precisar destas funcionalidades, o GitKraken continua a ser uma boa opção:",
+        "items": [
+          {
+            "title": "Revisão de pull requests e issues",
+            "body": "Não há revisão de PR integrada do GitHub, GitLab ou Bitbucket; use o navegador ou as ferramentas do seu fornecedor."
+          },
+          {
+            "title": "Espaços de trabalho na nuvem",
+            "body": "Sem espaços de trabalho alojados, quadros de equipa ou repositórios partilhados na nuvem — o Git Light trabalha com diretórios locais."
+          },
+          {
+            "title": "Contas integradas de fornecedores",
+            "body": "Sem integrações de conta nem SSO. Os remotes funcionam exatamente como o seu Git local está configurado, via HTTPS ou SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migração",
+        "title": "Mude em alguns minutos",
+        "subtitle": "Nada para importar, exportar ou converter — os seus repositórios são apenas repositórios Git.",
+        "steps": [
+          "Instale o Git Light para macOS, Windows ou Linux — grátis, sem conta.",
+          "Abra qualquer pasta de repositório existente; a sua configuração do Git, hooks, aliases e chaves SSH são usados tal como estão.",
+          "Continue a trabalhar: grafo de commits, staging, rebase e espaço de conflitos estão todos lá."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Alternativa ao GitKraken — FAQ",
+        "subtitle": "Respostas rápidas se procura um substituto gratuito para o GitKraken."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Cliente Git grátis sem conta",
+      "seo": {
+        "title": "Git Light — Cliente Git grátis sem conta",
+        "description": "O Git Light é um cliente Git de ambiente de trabalho gratuito e open source, sem conta, sem início de sessão, sem subscrição e sem telemetria. Funciona offline no macOS, Windows e Linux.",
+        "keywords": "cliente Git grátis sem conta, cliente Git sem início de sessão, GUI Git sem login, cliente Git offline, cliente Git open source, cliente Git sem telemetria, alternativa ao GitKraken, cliente Git de ambiente de trabalho",
+        "ogTitle": "Git Light — Cliente Git grátis sem conta",
+        "ogDescription": "O Git Light é um cliente Git de ambiente de trabalho gratuito e open source, sem conta, sem início de sessão, sem subscrição e sem telemetria. Funciona offline no macOS, Windows e Linux.",
+        "twitterDescription": "Cliente Git de ambiente de trabalho gratuito e open source, sem conta, sem início de sessão, sem subscrição e sem telemetria.",
+        "imageAlt": "Git Light a mostrar o repositório AwesomeShop com separadores de repositórios, grafo de commits, barra lateral de ramos e árvore de trabalho",
+        "pageDescription": "Cliente Git de ambiente de trabalho gratuito e open source, sem conta, sem início de sessão, sem subscrição e sem telemetria."
+      },
+      "hero": {
+        "badge": "Sem conta · Sem telemetria · MIT",
+        "title": "Um cliente Git grátis <span>sem conta</span>",
+        "subtitle": "O Git Light é um cliente Git de ambiente de trabalho para macOS, Windows e Linux que nunca pede início de sessão. Sem registo, sem subscrição, sem telemetria — apenas Git local, com grafo de commits rápido e staging."
+      },
+      "why": {
+        "eyebrow": "Porque é importante",
+        "title": "O seu cliente Git não devia exigir uma conta",
+        "subtitle": "Um repositório Git já está na sua máquina. Abri-lo não devia exigir um e-mail, uma palavra-passe ou um perfil na nuvem.",
+        "items": [
+          {
+            "title": "Sem registo, nunca",
+            "body": "Não há ecrã de login, e-mail, chave de licença nem espaço de trabalho na nuvem para criar."
+          },
+          {
+            "title": "Sem telemetria nem rastreio",
+            "body": "Sem analytics, sem pings de utilização, sem relatórios de erros — o acesso à rede só acontece nas operações Git que executar."
+          },
+          {
+            "title": "Funciona totalmente offline",
+            "body": "Histórico, grafo, staging, diffs, commits, branches, merges, rebases e stashes funcionam sem rede. Apenas fetch, pull, push e clone precisam de ligação."
+          },
+          {
+            "title": "Privacidade por omissão",
+            "body": "O seu código, remotes e credenciais ficam locais. O Git Light usa a sua própria configuração do git, hooks e chaves SSH."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "O que significa “sem conta”",
+        "title": "Zero contas, zero compromissos",
+        "subtitle": "Todas as funcionalidades estão disponíveis no momento em que instala.",
+        "items": [
+          "Instale através de um download direto ou do script de uma linha — sem login numa loja.",
+          "Abra qualquer pasta que contenha um diretório .git, ou clone e inicie novos repositórios.",
+          "Faça fetch, pull, push e sync através do seu remote e credenciais Git existentes.",
+          "Atualize a partir da própria aplicação (Git Light → Verificar atualizações…) — continua sem conta."
+        ]
+      }
+    }
   }
 }

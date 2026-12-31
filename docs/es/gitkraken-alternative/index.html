@@ -1,0 +1,2790 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Una alternativa gratuita, open source y offline a GitKraken para macOS, Windows y Linux. Grafo de commits, rebase interactivo, staging por hunk y editor de conflictos de tres vías: sin cuenta y sin telemetría." />
+    <meta name="keywords" content="alternativa a GitKraken, alternativa gratuita a GitKraken, alternativa open source a GitKraken, reemplazo de GitKraken, cliente Git sin suscripción, GUI Git de escritorio, alternativa a GitKraken para macOS, alternativa a GitKraken para Windows, GUI Git para Linux" />
+    <meta name="author" content="ftuyama" />
+    <meta name="application-name" content="Git Light" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0d0f14" />
+    <link rel="canonical" href="https://ftuyama.github.io/git-light/es/gitkraken-alternative/" />
+        <link rel="alternate" hreflang="en" href="https://ftuyama.github.io/git-light/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://ftuyama.github.io/git-light/pt-BR/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="pt-PT" href="https://ftuyama.github.io/git-light/pt-PT/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="es" href="https://ftuyama.github.io/git-light/es/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="fr" href="https://ftuyama.github.io/git-light/fr/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="de" href="https://ftuyama.github.io/git-light/de/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://ftuyama.github.io/git-light/zh-CN/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ja" href="https://ftuyama.github.io/git-light/ja/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="it" href="https://ftuyama.github.io/git-light/it/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ko" href="https://ftuyama.github.io/git-light/ko/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ru" href="https://ftuyama.github.io/git-light/ru/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="tr" href="https://ftuyama.github.io/git-light/tr/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="pl" href="https://ftuyama.github.io/git-light/pl/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="nl" href="https://ftuyama.github.io/git-light/nl/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="id" href="https://ftuyama.github.io/git-light/id/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="vi" href="https://ftuyama.github.io/git-light/vi/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="zh-TW" href="https://ftuyama.github.io/git-light/zh-TW/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="uk" href="https://ftuyama.github.io/git-light/uk/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="cs" href="https://ftuyama.github.io/git-light/cs/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="sv" href="https://ftuyama.github.io/git-light/sv/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ar" href="https://ftuyama.github.io/git-light/ar/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="hi" href="https://ftuyama.github.io/git-light/hi/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="fa" href="https://ftuyama.github.io/git-light/fa/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="he" href="https://ftuyama.github.io/git-light/he/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="th" href="https://ftuyama.github.io/git-light/th/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="el" href="https://ftuyama.github.io/git-light/el/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ro" href="https://ftuyama.github.io/git-light/ro/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="hu" href="https://ftuyama.github.io/git-light/hu/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="da" href="https://ftuyama.github.io/git-light/da/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="fi" href="https://ftuyama.github.io/git-light/fi/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="nb" href="https://ftuyama.github.io/git-light/nb/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="bg" href="https://ftuyama.github.io/git-light/bg/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ca" href="https://ftuyama.github.io/git-light/ca/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="hr" href="https://ftuyama.github.io/git-light/hr/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="sr" href="https://ftuyama.github.io/git-light/sr/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="sk" href="https://ftuyama.github.io/git-light/sk/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="bn" href="https://ftuyama.github.io/git-light/bn/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="ms" href="https://ftuyama.github.io/git-light/ms/gitkraken-alternative/" />
+    <link rel="alternate" hreflang="x-default" href="https://ftuyama.github.io/git-light/gitkraken-alternative/" />
+    <title>Git Light — Alternativa gratuita y open source a GitKraken</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Git Light" />
+    <meta property="og:title" content="Git Light — Alternativa gratuita y open source a GitKraken" />
+    <meta property="og:description" content="Una alternativa gratuita, open source y offline a GitKraken para macOS, Windows y Linux. Grafo de commits, rebase interactivo, staging por hunk y editor de conflictos de tres vías: sin cuenta y sin telemetría." />
+    <meta property="og:url" content="https://ftuyama.github.io/git-light/es/gitkraken-alternative/" />
+    <meta property="og:image" content="https://ftuyama.github.io/git-light/screenshot.png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="Git Light mostrando el repositorio AwesomeShop con pestañas de repositorios, grafo de commits, barra lateral de ramas y árbol de trabajo" />
+    <meta property="og:locale" content="es_ES" />
+        <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="pt_PT" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="nl_NL" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="sv_SE" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta property="og:locale:alternate" content="th_TH" />
+    <meta property="og:locale:alternate" content="el_GR" />
+    <meta property="og:locale:alternate" content="ro_RO" />
+    <meta property="og:locale:alternate" content="hu_HU" />
+    <meta property="og:locale:alternate" content="da_DK" />
+    <meta property="og:locale:alternate" content="fi_FI" />
+    <meta property="og:locale:alternate" content="nb_NO" />
+    <meta property="og:locale:alternate" content="bg_BG" />
+    <meta property="og:locale:alternate" content="ca_ES" />
+    <meta property="og:locale:alternate" content="hr_HR" />
+    <meta property="og:locale:alternate" content="sr_RS" />
+    <meta property="og:locale:alternate" content="sk_SK" />
+    <meta property="og:locale:alternate" content="bn_BD" />
+    <meta property="og:locale:alternate" content="ms_MY" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Git Light — Alternativa gratuita y open source a GitKraken" />
+    <meta name="twitter:description" content="Alternativa gratuita y open source a GitKraken con grafo de commits, rebase interactivo, staging por hunk y espacio de conflictos." />
+    <meta name="twitter:image" content="https://ftuyama.github.io/git-light/screenshot.png" />
+    <meta name="twitter:image:alt" content="Git Light mostrando el repositorio AwesomeShop con pestañas de repositorios, grafo de commits, barra lateral de ramas y árbol de trabajo" />
+
+    <link rel="icon" href="../../icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../icon.png" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ftuyama.github.io/git-light/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="https://ftuyama.github.io/git-light/llms.txt" title="LLM-readable site index" />
+    <link rel="alternate" type="text/plain" href="https://ftuyama.github.io/git-light/llms-full.txt" title="LLM-readable full site content" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --app: #0d0f14;
+        --panel: #161b22;
+        --panel-raised: #1c2128;
+        --elevated: #21262d;
+        --border: rgba(255, 255, 255, 0.06);
+        --border-strong: rgba(255, 255, 255, 0.12);
+        --fg: #e6edf3;
+        --fg-muted: #9198a1;
+        --fg-subtle: #6b7280;
+        --accent: #6e9fff;
+        --accent-strong: #4a82ff;
+        --accent-soft: rgba(110, 159, 255, 0.16);
+        --success: #3fb950;
+        --lane-0: #a371f7;
+        --lane-1: #3fb950;
+        --lane-2: #58a6ff;
+        --lane-3: #f0883e;
+        --radius: 0.5rem;
+        --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background:
+          radial-gradient(1200px 500px at 50% -8rem, rgba(110, 159, 255, 0.09), transparent 60%),
+          var(--app);
+        color: var(--fg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-wrap: break-word;
+      }
+
+      ::selection {
+        background: rgba(110, 159, 255, 0.35);
+        color: #fff;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--app);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--elevated);
+        border-radius: 8px;
+        border: 2px solid var(--app);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--border-strong);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--accent-strong);
+        text-decoration: underline;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Header */
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(13, 15, 20, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 3.5rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--fg);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .logo:hover {
+        text-decoration: none;
+        color: var(--fg);
+      }
+
+      .logo-mark {
+        width: 1.75rem;
+        height: 1.75rem;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      nav a {
+        color: var(--fg-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      .lang-switch {
+        appearance: none;
+        background: var(--panel-raised);
+        color: var(--fg-muted);
+        border: 1px solid var(--border-strong);
+        border-radius: 0.5rem;
+        padding: 0.3rem 1.5rem 0.3rem 0.6rem;
+        font: inherit;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%),
+          linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+        background-position: calc(100% - 0.85rem) 55%, calc(100% - 0.55rem) 55%;
+        background-size: 0.3rem 0.3rem, 0.3rem 0.3rem;
+        background-repeat: no-repeat;
+      }
+
+      .lang-switch:hover,
+      .lang-switch:focus-visible {
+        color: var(--fg);
+        border-color: rgba(110, 159, 255, 0.5);
+      }
+
+      /* Section rail */
+      .section-rail {
+        position: fixed;
+        top: 50%;
+        right: 1.25rem;
+        z-index: 20;
+        display: none;
+        transform: translateY(-50%);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      }
+
+      .section-rail.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translate(12px, -50%);
+      }
+
+      .section-rail ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .section-rail a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0 0.5rem 1rem;
+        text-decoration: none;
+      }
+
+      .section-rail a:hover {
+        text-decoration: none;
+      }
+
+      .section-rail-label {
+        padding: 0.25rem 0.625rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: rgba(13, 15, 20, 0.78);
+        backdrop-filter: blur(8px);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--fg-muted);
+        opacity: 0;
+        transform: translateX(0.375rem);
+        transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .section-rail-tick {
+        position: relative;
+        z-index: 1;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: rgba(13, 15, 20, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .section-rail-tick::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      .section-rail a:hover .section-rail-label,
+      .section-rail a:focus-visible .section-rail-label {
+        opacity: 0.85;
+        color: var(--fg);
+        transform: none;
+      }
+
+      .section-rail a:hover .section-rail-tick,
+      .section-rail a:focus-visible .section-rail-tick {
+        border-color: rgba(110, 159, 255, 0.6);
+      }
+
+      .section-rail a.active .section-rail-label {
+        opacity: 1;
+        color: var(--fg);
+        border-color: var(--border-strong);
+        transform: none;
+      }
+
+      .section-rail a.active .section-rail-tick {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 0 12px rgba(110, 159, 255, 0.55);
+      }
+
+      .section-rail a.active .section-rail-tick::after {
+        animation: rail-ring 0.7s ease-out;
+      }
+
+      @keyframes rail-ring {
+        from {
+          opacity: 0.8;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(2.2);
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .section-rail {
+          display: block;
+        }
+      }
+
+      /* Language hint */
+      .lang-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        padding: 0.55rem 1rem;
+        background: var(--accent-soft);
+        border-bottom: 1px solid rgba(110, 159, 255, 0.3);
+        font-size: 0.8125rem;
+        color: var(--fg);
+      }
+
+      .lang-hint[hidden] {
+        display: none;
+      }
+
+      .lang-hint a {
+        font-weight: 600;
+      }
+
+      .lang-hint-close {
+        background: transparent;
+        border: 0;
+        color: var(--fg-muted);
+        font-size: 1.1rem;
+        line-height: 1;
+        padding: 0.25rem;
+        cursor: pointer;
+      }
+
+      .lang-hint-close:hover {
+        color: var(--fg);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        border: 1px solid transparent;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn:hover {
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, #82adff, var(--accent) 60%, var(--accent-strong));
+        color: #0d0f14;
+        box-shadow: 0 8px 24px rgba(110, 159, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(180deg, #93b8ff, var(--accent) 60%, var(--accent-strong));
+        color: #0d0f14;
+        transform: translateY(-1px);
+        box-shadow: 0 12px 32px rgba(110, 159, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--fg-muted);
+        border-color: var(--border-strong);
+      }
+
+      .btn-ghost:hover {
+        background: var(--elevated);
+        color: var(--fg);
+        transform: translateY(-1px);
+      }
+
+      .btn svg {
+        flex-shrink: 0;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 6rem 0 4.5rem;
+        text-align: center;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(560px 280px at 18% 4%, rgba(163, 113, 247, 0.14), transparent 60%),
+          radial-gradient(680px 300px at 82% 8%, rgba(110, 159, 255, 0.16), transparent 60%),
+          radial-gradient(420px 220px at 50% 42%, rgba(63, 185, 80, 0.06), transparent 65%);
+        pointer-events: none;
+      }
+
+      .hero .wrap {
+        position: relative;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        margin: 0 0 1rem;
+        text-wrap: balance;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(110, 159, 255, 0.3);
+        box-shadow: 0 0 24px rgba(110, 159, 255, 0.15);
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-bottom: 1.5rem;
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success);
+      }
+
+      h1 span {
+        background: linear-gradient(135deg, #9dbcff 0%, var(--accent) 35%, var(--lane-0) 70%, var(--lane-2) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 0 24px rgba(110, 159, 255, 0.35));
+      }
+
+      .hero p {
+        font-size: 1.125rem;
+        color: var(--fg-muted);
+        max-width: 36rem;
+        margin: 0 auto 2rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+
+      /* App screenshot */
+      .screenshot-frame {
+        margin: 3.5rem auto 0;
+        max-width: 1100px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        overflow: hidden;
+        background: var(--panel);
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.3),
+          0 32px 64px rgba(0, 0, 0, 0.5),
+          0 0 90px rgba(110, 159, 255, 0.12);
+      }
+
+      .screenshot-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1rem;
+        background: var(--panel-raised);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .traffic {
+        display: flex;
+        gap: 0.375rem;
+      }
+
+      .traffic span {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+      }
+
+      .traffic .red { background: #ff5f57; }
+      .traffic .yellow { background: #febc2e; }
+      .traffic .green { background: #28c840; }
+
+      .screenshot-title {
+        flex: 1;
+        text-align: center;
+        font-size: 0.75rem;
+        color: var(--fg-subtle);
+      }
+
+      .screenshot-trigger {
+        display: block;
+        cursor: zoom-in;
+      }
+
+      .screenshot-trigger:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      .screenshot {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Screenshot gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .gallery-item {
+        position: relative;
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        background: var(--panel);
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .gallery-item:hover {
+        border-color: rgba(110, 159, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .gallery-item img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--border);
+        transition: transform 0.2s ease;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.015);
+      }
+
+      .gallery-trigger {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        cursor: zoom-in;
+      }
+
+      .gallery-trigger:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      .gallery-item figcaption {
+        padding: 0.875rem 1rem 1rem;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--fg-muted);
+      }
+
+      .gallery-item figcaption strong {
+        display: block;
+        margin-bottom: 0.25rem;
+        color: var(--fg);
+        font-size: 0.875rem;
+      }
+
+      @media (max-width: 860px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Screenshot lightbox */
+      body.lightbox-open {
+        overflow: hidden;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(1rem, 4vw, 3rem);
+        background: rgba(5, 7, 10, 0.9);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .lightbox[hidden] {
+        display: none;
+      }
+
+      .lightbox.is-open {
+        opacity: 1;
+      }
+
+      .lightbox-figure {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 0;
+        max-width: min(1600px, 100%);
+        max-height: 100%;
+      }
+
+      .lightbox-figure img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: calc(100vh - 8rem);
+        margin: 0 auto;
+        border: 1px solid var(--border-strong);
+        border-radius: 0.5rem;
+        background: var(--panel);
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.55);
+      }
+
+      .lightbox-figure figcaption {
+        text-align: center;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--fg-muted);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 50%;
+        background: var(--panel-raised);
+        color: var(--fg);
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .lightbox-close:hover {
+        background: var(--elevated);
+        border-color: var(--accent);
+      }
+
+      /* Features */
+      section {
+        padding: 4rem 0;
+      }
+
+      section[id] {
+        scroll-margin-top: 4.5rem;
+      }
+
+      .eyebrow {
+        display: block;
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+      }
+
+      section h2 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.5rem;
+        text-align: center;
+      }
+
+      .section-sub {
+        text-align: center;
+        color: var(--fg-muted);
+        margin: 0 0 2.5rem;
+        font-size: 1rem;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+        gap: 1rem;
+      }
+
+      .feature-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-strong);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+
+      .feature-icon {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      }
+
+      .feature-card h3 {
+        margin: 0 0 0.375rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      .feature-card p {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: var(--fg-muted);
+        line-height: 1.5;
+      }
+
+      /* Comparison table */
+      .compare-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--border-strong);
+        border-radius: 0.75rem;
+        background: var(--panel);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      .compare-table {
+        width: 100%;
+        min-width: 640px;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .compare-table tbody tr:last-child th,
+      .compare-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .compare-table thead th {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--fg);
+        background: var(--panel-raised);
+      }
+
+      .compare-table thead th:first-child,
+      .compare-table tbody th {
+        color: var(--fg-muted);
+        font-weight: 500;
+        white-space: normal;
+        min-width: 220px;
+      }
+
+      .compare-table td {
+        color: var(--fg-muted);
+      }
+
+      .compare-table td.yes {
+        color: var(--success);
+        font-weight: 600;
+      }
+
+      .compare-note {
+        margin: 1rem 0 0;
+        font-size: 0.8125rem;
+        color: var(--fg-subtle);
+        text-align: center;
+      }
+
+      /* Tech stack */
+      .stack-carousel {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      }
+
+      .stack-track {
+        display: flex;
+        width: max-content;
+        animation: stack-scroll 38s linear infinite;
+      }
+
+      .stack-carousel:hover .stack-track,
+      .stack-carousel:focus-within .stack-track {
+        animation-play-state: paused;
+      }
+
+      .stack-group {
+        display: flex;
+        gap: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      @keyframes stack-scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .stack-track {
+          animation: none;
+          flex-wrap: wrap;
+          width: auto;
+          justify-content: center;
+        }
+      }
+
+      .stack-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(28, 33, 40, 0.9);
+        border: 1px solid var(--border);
+        font-size: 0.8125rem;
+        color: var(--fg-muted);
+        font-family: var(--font-mono);
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .stack-tag:hover {
+        border-color: var(--border-strong);
+        color: var(--fg);
+      }
+
+      .stack-tag img,
+      .stack-tag svg {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+      }
+
+      .download-panel {
+        background:
+          radial-gradient(500px 200px at 50% 0%, rgba(110, 159, 255, 0.1), transparent 70%),
+          var(--panel);
+        border: 1px solid var(--border-strong);
+        border-radius: 1rem;
+        padding: 2.5rem 2rem 2rem;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      }
+
+      .download-panel .section-sub {
+        margin-bottom: 2rem;
+      }
+
+      /* Quick install (macOS one-liner) */
+      .quick-install {
+        max-width: 640px;
+        margin: 0 auto 2rem;
+        text-align: left;
+      }
+
+      .quick-install-code {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--panel-raised);
+        border: 1px solid var(--border-strong);
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+      }
+
+      .quick-install-code code {
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.6;
+        color: var(--fg);
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+
+      .quick-install-code code::-webkit-scrollbar { display: none; }
+
+      .quick-install-code .command {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      #quick-install-copy svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .quick-install-note {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--fg-subtle);
+      }
+
+      /* Install */
+      .install-box {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+
+      .install-header {
+        padding: 0.625rem 1rem;
+        background: var(--panel-raised);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--fg-subtle);
+        font-family: var(--font-mono);
+      }
+
+      pre {
+        margin: 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.7;
+        color: var(--fg-muted);
+      }
+
+      pre .cmd { color: var(--fg); }
+      pre .comment { color: var(--fg-subtle); }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        background: linear-gradient(180deg, transparent, rgba(110, 159, 255, 0.04));
+        padding: 2.5rem 0;
+        text-align: center;
+        color: var(--fg-subtle);
+        font-size: 0.8125rem;
+      }
+
+      footer a {
+        color: var(--fg-muted);
+      }
+
+      /* FAQ */
+      .faq-list {
+        max-width: 720px;
+        margin: 0 auto;
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .faq-item {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem 1.25rem;
+      }
+
+      .faq-item h3 {
+        margin: 0 0 0.5rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      .faq-item p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--fg-muted);
+        line-height: 1.55;
+      }
+
+      .download-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+
+      .os-downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .os-btn {
+        min-width: 200px;
+        padding: 0.75rem 1.25rem;
+        text-align: left;
+      }
+
+      .os-btn img,
+      .os-btn svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+      }
+
+      .os-btn .os-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+      }
+
+      .os-btn .os-label {
+        font-weight: 600;
+      }
+
+      .os-btn .os-sub {
+        font-size: 0.75rem;
+        font-weight: 400;
+        opacity: 0.7;
+      }
+
+      .install-guide {
+        max-width: 680px;
+        margin: 1.5rem auto 0;
+        text-align: left;
+      }
+
+      .guide {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+
+      .guide summary {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.9rem 1.25rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        list-style: none;
+      }
+
+      .guide summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .guide summary:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .guide summary::after {
+        content: "+";
+        margin-left: auto;
+        color: var(--fg-subtle);
+        font-size: 1.15rem;
+        line-height: 1;
+        transition: transform 0.2s ease;
+      }
+
+      .guide[open] summary::after {
+        transform: rotate(45deg);
+      }
+
+      .guide-body {
+        padding: 0.25rem 1.25rem 1.25rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .guide-os h4 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .guide-os h4 img,
+      .guide-os h4 svg {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      .guide-os ol {
+        margin: 0;
+        padding-left: 1.25rem;
+        color: var(--fg-muted);
+        font-size: 0.875rem;
+        display: grid;
+        gap: 0.375rem;
+      }
+
+      .guide-os strong {
+        color: var(--fg);
+      }
+
+      .guide-os code {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        background: var(--elevated);
+        padding: 0.1rem 0.35rem;
+        border-radius: 0.3rem;
+        color: var(--fg);
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Landing pages */
+      .feature-list {
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        max-width: 920px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        gap: 0.75rem 1.5rem;
+      }
+
+      .feature-list li {
+        position: relative;
+        padding-left: 1.6rem;
+        color: var(--fg-muted);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+
+      .feature-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .steps-list {
+        max-width: 720px;
+        margin: 0 auto;
+        padding-left: 1.25rem;
+        color: var(--fg-muted);
+        line-height: 1.6;
+        display: grid;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+      }
+
+      .steps-list li::marker {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      footer p + p {
+        margin-top: 0.6rem;
+      }
+
+      /* Mobile */
+      @media (max-width: 720px) {
+        .compare-scroll {
+          overflow: visible;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .compare-table {
+          display: block;
+          min-width: 0;
+        }
+
+        .compare-table thead {
+          display: none;
+        }
+
+        .compare-table tbody {
+          display: grid;
+          gap: 0.75rem;
+        }
+
+        .compare-table tbody tr {
+          display: block;
+          padding: 0.75rem 0.875rem;
+          background: var(--panel);
+          border: 1px solid var(--border-strong);
+          border-radius: 0.75rem;
+        }
+
+        .compare-table tbody th,
+        .compare-table tbody td {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 1rem;
+          padding: 0.35rem 0;
+          border: 0;
+          white-space: normal;
+          text-align: end;
+        }
+
+        .compare-table tbody th {
+          min-width: 0;
+          margin-bottom: 0.25rem;
+          padding: 0 0 0.5rem;
+          border-bottom: 1px solid var(--border);
+          color: var(--fg);
+          font-weight: 600;
+          text-align: start;
+        }
+
+        .compare-table tbody td::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          color: var(--fg-muted);
+          font-weight: 500;
+          text-align: start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 0 1rem;
+        }
+
+        .header-inner {
+          gap: 0.5rem;
+          height: 3.25rem;
+        }
+
+        .logo {
+          gap: 0.5rem;
+          font-size: 0.9375rem;
+          flex-shrink: 0;
+        }
+
+        .logo-mark {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+
+        nav {
+          gap: 0.5rem;
+        }
+
+        nav a:not(.btn) {
+          display: none;
+        }
+
+        .lang-switch {
+          max-width: 8.5rem;
+          padding: 0.4rem 1.35rem 0.4rem 0.5rem;
+          overflow: hidden;
+          font-size: 0.75rem;
+          text-overflow: ellipsis;
+        }
+
+        .header-inner .btn {
+          padding: 0.5rem;
+        }
+
+        .header-inner .btn .btn-label {
+          display: none;
+        }
+
+        .lang-hint {
+          padding: 0.5rem 0.75rem;
+          gap: 0.375rem 0.5rem;
+          font-size: 0.75rem;
+        }
+
+        .hero {
+          padding: 3rem 0 2.5rem;
+        }
+
+        h1 {
+          font-size: clamp(2rem, 9vw, 2.75rem);
+        }
+
+        .badge {
+          max-width: 100%;
+          margin-bottom: 1.25rem;
+          border-radius: 1rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .screenshot-frame {
+          margin-top: 2rem;
+          border-radius: 0.75rem;
+        }
+
+        .screenshot-titlebar {
+          padding: 0.5rem 0.75rem;
+        }
+
+        section {
+          padding: 3rem 0;
+        }
+
+        section h2 {
+          font-size: 1.5rem;
+        }
+
+        .section-sub {
+          margin-bottom: 1.75rem;
+          font-size: 0.9375rem;
+        }
+
+        .gallery {
+          gap: 0.75rem;
+        }
+
+        .gallery-item figcaption {
+          padding: 0.75rem 0.875rem 0.875rem;
+        }
+
+        .feature-list {
+          grid-template-columns: 1fr;
+          gap: 0.625rem;
+        }
+
+        .feature-list li {
+          font-size: 0.9375rem;
+        }
+
+        .steps-list {
+          padding-left: 1.1rem;
+          font-size: 0.875rem;
+        }
+
+        .download-panel {
+          padding: 1.75rem 1rem 1.5rem;
+          border-radius: 0.875rem;
+        }
+
+        .quick-install {
+          margin-bottom: 1.5rem;
+        }
+
+        .quick-install-code {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.625rem;
+          padding: 0.75rem;
+        }
+
+        .quick-install-code code {
+          overflow: visible;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          font-size: 0.75rem;
+        }
+
+        #quick-install-copy {
+          justify-content: center;
+          width: 100%;
+        }
+
+        .os-downloads {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .os-btn {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .install-guide {
+          margin-top: 1rem;
+        }
+
+        .guide summary {
+          padding: 0.85rem 1rem;
+          font-size: 0.875rem;
+        }
+
+        .guide-body {
+          padding: 0.25rem 1rem 1rem;
+          gap: 1rem;
+        }
+
+        pre {
+          padding: 1rem;
+          font-size: 0.75rem;
+        }
+
+        .faq-item {
+          padding: 0.875rem 1rem;
+        }
+
+        .faq-item h3 {
+          font-size: 0.9rem;
+        }
+
+        .faq-item p {
+          font-size: 0.8125rem;
+        }
+
+        .lightbox-close {
+          top: 0.75rem;
+          right: 0.75rem;
+        }
+
+        footer {
+          padding: 2rem 0;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero-actions {
+          gap: 0.625rem;
+        }
+
+        .hero-actions .btn {
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ftuyama.github.io/git-light/#organization",
+            "name": "Git Light",
+            "url": "https://ftuyama.github.io/git-light/",
+            "logo": "https://ftuyama.github.io/git-light/icon.png",
+            "sameAs": [
+              "https://github.com/ftuyama/git-light",
+              "https://github.com/ftuyama"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ftuyama.github.io/git-light/#website",
+            "url": "https://ftuyama.github.io/git-light/",
+            "name": "Git Light",
+            "description": "Una alternativa gratuita, open source y offline a GitKraken para macOS, Windows y Linux. Grafo de commits, rebase interactivo, staging por hunk y editor de conflictos de tres vías: sin cuenta y sin telemetría.",
+            "inLanguage": "es",
+            "publisher": { "@id": "https://ftuyama.github.io/git-light/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#webpage",
+            "url": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/",
+            "name": "Git Light — Alternativa gratuita y open source a GitKraken",
+            "description": "Alternativa gratuita y open source a GitKraken con grafo de commits, rebase interactivo, staging por hunk y espacio de conflictos.",
+            "isPartOf": { "@id": "https://ftuyama.github.io/git-light/#website" },
+            "about": { "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#software" },
+            "inLanguage": "es"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#software",
+            "name": "Git Light",
+            "alternateName": "git-light",
+            "url": "https://ftuyama.github.io/git-light/",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Version Control",
+            "operatingSystem": "macOS, Windows, Linux",
+            "softwareVersion": "1.11.1",
+            "description": "Cliente Git de escritorio con grafo de commits, barra lateral de ramas, árbol de trabajo, rebase interactivo y operaciones Git locales reales mediante la CLI nativa de Git.",
+            "downloadUrl": "https://github.com/ftuyama/git-light/releases",
+            "screenshot": "https://ftuyama.github.io/git-light/screenshot.png",
+            "image": "https://ftuyama.github.io/git-light/icon.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "ftuyama",
+              "url": "https://github.com/ftuyama"
+            },
+            "publisher": { "@id": "https://ftuyama.github.io/git-light/#organization" },
+            "mainEntityOfPage": { "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#webpage" },
+            "codeRepository": "https://github.com/ftuyama/git-light",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "featureList": ["Grafo de commits con carriles SVG virtualizados","Clonar desde URL, crear repositorios y descubrir carpetas","Pestañas de varios repositorios con alias, reapertura y navegación por teclado","Perfiles con ajustes y pestañas de repositorio independientes","Barra lateral de ramas con carpetas agrupadas, borrado masivo y merge/rebase arrastrando","Árbol de trabajo con staging por fragmento","Diffs de texto y vistas previas de imágenes con zoom y lightbox","Registro de salida de Git con los comandos ejecutados","Atajos de teclado personalizables","Fetch automático con intervalo configurable","Superposición de blame con historial de archivo","Rebase interactivo","Fetch, pull, push y sincronización","Terminal integrada en la raíz del repositorio (⌘J)","Modos de interfaz Básico y Avanzado","Interfaz en 38 idiomas, incluido el árabe, el persa y el hebreo, que se escriben de derecha a izquierda"]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#faq",
+            "inLanguage": "es",
+            "mainEntity": [
+  {
+    "@type": "Question",
+    "name": "¿Cuál es la mejor alternativa gratuita a GitKraken?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Git Light es un cliente Git de escritorio gratuito y open source (MIT) con grafo de commits, rebase interactivo, staging por hunk y un espacio de trabajo de conflictos de tres vías, sin cuenta y sin telemetría."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "¿Git Light es realmente gratuito?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. No hay plan de pago, ni prueba, ni funciones bloqueadas. Todas las funciones están incluidas en la versión gratuita bajo la licencia MIT."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "¿Git Light admite rebase interactivo y staging por hunk?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Rebase interactivo, staging por hunk, cherry-pick, bisect, blame, historial de archivos, diffs de imágenes y deshacer/rehacer están incluidos."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "¿Git Light funciona en macOS, Windows y Linux?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí: una sola aplicación de escritorio gratuita para los tres. Se admiten Macs con Apple Silicon, Windows x64 y Linux x86_64."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "¿Puedo abrir mis repositorios existentes?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Abre cualquier carpeta que contenga un directorio .git. Git Light ejecuta el git de tu sistema, así que la configuración, los hooks, las claves SSH y los alias se aplican sin cambios."
+    }
+  }
+]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Git Light",
+                "item": "https://ftuyama.github.io/git-light/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Git Light — Alternativa gratuita y open source a GitKraken",
+                "item": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+<header>
+      
+      <div class="wrap header-inner">
+        <a class="logo" href="../">
+          <img class="logo-mark" src="../../icon.png" alt="Icono de la aplicación Git Light" width="28" height="28" />
+          Git Light
+        </a>
+        <nav>
+                    <a href="#compare">Comparar</a>
+          <a href="#install">Descargar</a>
+          <a href="#faq">FAQ</a>
+          <select id="lang-switch" class="lang-switch" aria-label="Idioma">
+                        <option value="../../gitkraken-alternative/">English</option>
+            <option value="../../pt-BR/gitkraken-alternative/">Português (Brasil)</option>
+            <option value="../../pt-PT/gitkraken-alternative/">Português (Portugal)</option>
+            <option value="../../es/gitkraken-alternative/" selected>Español</option>
+            <option value="../../fr/gitkraken-alternative/">Français</option>
+            <option value="../../de/gitkraken-alternative/">Deutsch</option>
+            <option value="../../zh-CN/gitkraken-alternative/">简体中文</option>
+            <option value="../../ja/gitkraken-alternative/">日本語</option>
+            <option value="../../it/gitkraken-alternative/">Italiano</option>
+            <option value="../../ko/gitkraken-alternative/">한국어</option>
+            <option value="../../ru/gitkraken-alternative/">Русский</option>
+            <option value="../../tr/gitkraken-alternative/">Türkçe</option>
+            <option value="../../pl/gitkraken-alternative/">Polski</option>
+            <option value="../../nl/gitkraken-alternative/">Nederlands</option>
+            <option value="../../id/gitkraken-alternative/">Bahasa Indonesia</option>
+            <option value="../../vi/gitkraken-alternative/">Tiếng Việt</option>
+            <option value="../../zh-TW/gitkraken-alternative/">繁體中文</option>
+            <option value="../../uk/gitkraken-alternative/">Українська</option>
+            <option value="../../cs/gitkraken-alternative/">Čeština</option>
+            <option value="../../sv/gitkraken-alternative/">Svenska</option>
+            <option value="../../ar/gitkraken-alternative/">العربية</option>
+            <option value="../../hi/gitkraken-alternative/">हिन्दी</option>
+            <option value="../../fa/gitkraken-alternative/">فارسی</option>
+            <option value="../../he/gitkraken-alternative/">עברית</option>
+            <option value="../../th/gitkraken-alternative/">ไทย</option>
+            <option value="../../el/gitkraken-alternative/">Ελληνικά</option>
+            <option value="../../ro/gitkraken-alternative/">Română</option>
+            <option value="../../hu/gitkraken-alternative/">Magyar</option>
+            <option value="../../da/gitkraken-alternative/">Dansk</option>
+            <option value="../../fi/gitkraken-alternative/">Suomi</option>
+            <option value="../../nb/gitkraken-alternative/">Norsk bokmål</option>
+            <option value="../../bg/gitkraken-alternative/">Български</option>
+            <option value="../../ca/gitkraken-alternative/">Català</option>
+            <option value="../../hr/gitkraken-alternative/">Hrvatski</option>
+            <option value="../../sr/gitkraken-alternative/">Српски</option>
+            <option value="../../sk/gitkraken-alternative/">Slovenčina</option>
+            <option value="../../bn/gitkraken-alternative/">বাংলা</option>
+            <option value="../../ms/gitkraken-alternative/">Bahasa Melayu</option>
+          </select>
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/ftuyama/git-light"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.997.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.525.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.292-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.385 0-6.627-5.373-12-12-12.703"/>
+            </svg>
+            <span class="btn-label">GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+<section class="hero" id="home">
+        <div class="wrap">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Gratis · Open source · MIT · Sin cuenta
+          </div>
+          <h1>Una <span>alternativa a GitKraken</span> gratuita y open source</h1>
+          <p>Git Light es un cliente Git de escritorio para macOS, Windows y Linux con grafo de commits, barra lateral de ramas, staging por hunk, espacio de conflictos de tres vías y rebase interactivo: gratis para siempre, sin cuenta y sin telemetría.</p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="#install"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.25a.75.75 0 0 1 .75.75v11.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 1 1 1.06-1.06l3.22 3.22V3a.75.75 0 0 1 .75-.75zm-9 13.5a.75.75 0 0 1 .75.75v2.25a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V16.5a.75.75 0 0 1 1.5 0v2.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V16.5a.75.75 0 0 1 .75-.75z"/>
+              </svg>
+              Descargar
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/ftuyama/git-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.997.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.525.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.292-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.385 0-6.627-5.373-12-12-12.703"/>
+              </svg>
+              Ver en GitHub
+            </a>
+            <a class="btn btn-ghost" href="#install">Empezar</a>
+          </div>
+
+          <figure class="screenshot-frame">
+            <div class="screenshot-titlebar">
+              <div class="traffic">
+                <span class="red"></span>
+                <span class="yellow"></span>
+                <span class="green"></span>
+              </div>
+              <span class="screenshot-title">Git Light — AwesomeShop</span>
+            </div>
+            <a
+              class="screenshot-trigger"
+              href="../../screenshot.png"
+              data-lightbox
+              aria-label="Ampliar captura de pantalla — Git Light mostrando el repositorio AwesomeShop con pestañas de repositorios, grafo de commits con carriles de ramas, stashes y worktrees con cambios, barra lateral de ramas, árbol de trabajo y diseño de tres paneles redimensionables"
+            >
+              <img
+                src="../../screenshot.png"
+                alt="Git Light mostrando el repositorio AwesomeShop con pestañas de repositorios, grafo de commits con carriles de ramas, stashes y worktrees con cambios, barra lateral de ramas, árbol de trabajo y diseño de tres paneles redimensionables"
+                class="screenshot"
+                width="1440"
+                height="900"
+                loading="eager"
+              />
+            </a>
+          </figure>
+        </div>
+      </section>
+
+<section id="why">
+        <div class="wrap">
+          <span class="eyebrow">Por qué cambiar</span>
+          <h2>El flujo de GitKraken sin la suscripción</h2>
+          <p class="section-sub">Todo lo que haces a diario en Git, en tu propia máquina y bajo la licencia MIT.</p>
+          <div class="features">
+                        <article class="feature-card">
+              <h3>Gratis para siempre, licencia MIT</h3>
+              <p>Sin prueba, sin plan de pago, sin límite de usuarios y sin funciones bloqueadas. El código fuente es público.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Sin cuenta ni inicio de sesión</h3>
+              <p>Abre la aplicación y trabaja. No hay pantalla de login, ni clave de licencia, ni espacio de trabajo en la nube.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Sin telemetría</h3>
+              <p>Nada se rastrea ni se envía. El historial, el staging, los diffs y los rebases se quedan en tu ordenador.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Offline-first y ligero</h3>
+              <p>Una interfaz Tauri 2 sobre un backend nativo en Rust: se abre en un instante y funciona sin red.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare">
+        <div class="wrap">
+<span class="eyebrow">¿Por qué Git Light?</span>
+          <h2>El mismo flujo, sin el lastre</h2>
+          <p class="section-sub">Funciones esenciales de Git a la par — gratuito, de código abierto y ligero.</p>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">Git Light</th>
+                  <th scope="col">GitKraken</th>
+                  <th scope="col">GitHub Desktop</th>
+                  <th scope="col">Sourcetree</th>
+                </tr>
+              </thead>
+              <tbody>
+                                <tr>
+                  <th scope="row">Gratuito + código abierto (MIT)</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">❌</td>
+                  <td data-label="GitHub Desktop">✅*</td>
+                  <td data-label="Sourcetree">✅ gratis, ❌ cerrado</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sin telemetría</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">❌</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sin cuenta</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">❌</td>
+                  <td data-label="GitHub Desktop">✅</td>
+                  <td data-label="Sourcetree">❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">Grafo de commits + ramas + staging</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">✅</td>
+                  <td data-label="Sourcetree">✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">Merge / rebase / cherry-pick</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">Staging por fragmento + editor de conflictos</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">Rebase interactivo</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">❌</td>
+                  <td data-label="Sourcetree">✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">Deshacer / rehacer + stash</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">parcial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Diffs de imagen + blame + historial de archivo</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">parcial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pestañas de varios repositorios</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">❌</td>
+                  <td data-label="Sourcetree">✅</td>
+                </tr>
+                <tr>
+                  <th scope="row">Filtros de enfoque: Solo mi trabajo, ocultar autores, Solo</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">parcial</td>
+                  <td data-label="GitHub Desktop">❌</td>
+                  <td data-label="Sourcetree">❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">Perfiles con ajustes y repositorios abiertos independientes</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">❌</td>
+                  <td data-label="Sourcetree">❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">38 idiomas, incluido RTL</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">parcial</td>
+                  <td data-label="GitHub Desktop">parcial</td>
+                  <td data-label="Sourcetree">parcial</td>
+                </tr>
+                <tr>
+                  <th scope="row">Paleta de comandos + atajos personalizados</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">parcial</td>
+                  <td data-label="GitHub Desktop">❌</td>
+                  <td data-label="Sourcetree">❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">macOS / Windows / Linux</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">✅</td>
+                  <td data-label="GitHub Desktop">✅ / ✅ / ❌**</td>
+                  <td data-label="Sourcetree">✅ / ✅ / ❌</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ligero, primero sin conexión</th>
+                  <td class="yes" data-label="Git Light">✅</td>
+                  <td data-label="GitKraken">❌ pesado</td>
+                  <td data-label="GitHub Desktop">✅</td>
+                  <td data-label="Sourcetree">❌ pesado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note">* GitHub Desktop es de código abierto pero está centrado en GitHub. ** No hay compilación oficial para Linux.</p>
+        </div>
+      </section>
+
+<section id="features">
+        <div class="wrap">
+          <span class="eyebrow">Lo que obtienes</span>
+          <h2>Las funciones que usas, todas incluidas</h2>
+          <p class="section-sub">Operaciones Git reales con tu propio binario git: la configuración, los hooks, las claves SSH y los alias funcionan sin cambios.</p>
+          <ul class="feature-list">
+                      <li>Grafo de commits con carriles SVG virtualizados</li>
+          <li>Clonar desde URL, crear repositorios y descubrir carpetas</li>
+          <li>Pestañas de varios repositorios con alias, reapertura y navegación por teclado</li>
+          <li>Perfiles con ajustes y pestañas de repositorio independientes</li>
+          <li>Barra lateral de ramas con carpetas agrupadas, borrado masivo y merge/rebase arrastrando</li>
+          <li>Árbol de trabajo con staging por fragmento</li>
+          <li>Diffs de texto y vistas previas de imágenes con zoom y lightbox</li>
+          <li>Registro de salida de Git con los comandos ejecutados</li>
+          <li>Atajos de teclado personalizables</li>
+          <li>Fetch automático con intervalo configurable</li>
+          <li>Superposición de blame con historial de archivo</li>
+          <li>Rebase interactivo</li>
+          <li>Fetch, pull, push y sincronización</li>
+          <li>Terminal integrada en la raíz del repositorio (⌘J)</li>
+          <li>Modos de interfaz Básico y Avanzado</li>
+          <li>Interfaz en 38 idiomas, incluido el árabe, el persa y el hebreo, que se escriben de derecha a izquierda</li>
+          </ul>
+        </div>
+      </section>
+
+<section id="tradeoffs">
+        <div class="wrap">
+          <span class="eyebrow">Diferencias honestas</span>
+          <h2>Dónde GitKraken aún tiene ventaja</h2>
+          <p class="section-sub">Git Light es un cliente Git local, no una plataforma de código alojada. Si necesitas estas funciones, GitKraken sigue siendo una buena opción:</p>
+          <div class="features">
+                        <article class="feature-card">
+              <h3>Revisión de pull requests e issues</h3>
+              <p>No hay revisión de PR integrada de GitHub, GitLab o Bitbucket; usa el navegador o las herramientas de tu proveedor.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Espacios de trabajo en la nube</h3>
+              <p>Sin espacios de trabajo alojados, tableros de equipo ni repositorios compartidos en la nube: Git Light trabaja con directorios locales.</p>
+            </article>
+            <article class="feature-card">
+              <h3>Cuentas integradas de proveedores</h3>
+              <p>Sin integraciones de cuenta ni SSO. Los remotos funcionan exactamente como esté configurado tu Git local, por HTTPS o SSH.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+<section id="migrate">
+        <div class="wrap">
+          <span class="eyebrow">Migración</span>
+          <h2>Cambia en un par de minutos</h2>
+          <p class="section-sub">Nada que importar, exportar o convertir: tus repositorios son simplemente repositorios Git.</p>
+          <ol class="steps-list">
+                      <li>Instala Git Light para macOS, Windows o Linux: gratis y sin cuenta.</li>
+          <li>Abre cualquier carpeta de repositorio existente; tu configuración de Git, hooks, alias y claves SSH se usan tal cual.</li>
+          <li>Sigue trabajando: el grafo de commits, el staging, el rebase y el espacio de conflictos están ahí.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="wrap">
+          <div class="download-panel">
+          <span class="eyebrow">Obtén la app</span>
+          <h2>Descargar Git Light</h2>
+          <p class="section-sub">App de escritorio gratuita para macOS, Windows y Linux — código abierto, sin cuenta.</p>
+          <div class="quick-install">
+            <div class="quick-install-code">
+              <code id="quick-install-cmd"><span class="command">curl -fsSL</span> https://raw.githubusercontent.com/ftuyama/git-light/main/scripts/install.sh <span class="command">| sh</span></code>
+              <button
+                id="quick-install-copy"
+                class="btn btn-primary"
+                type="button"
+                aria-label="Copiar comando de instalación"
+                data-copy-label="Copiar"
+                data-copied-label="¡Copiado!"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                <span id="quick-install-copy-label">Copiar</span>
+              </button>
+            </div>
+            <small class="quick-install-note">Instalación fácil con un solo comando — sin avisos de Gatekeeper.</small>
+          </div>
+          <div class="os-downloads">
+            <a
+              id="dl-mac"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="https://cdn.simpleicons.org/apple/white" alt="" width="20" height="20" loading="lazy" />
+              <span class="os-text">
+                <span class="os-label">Descargar para macOS</span>
+                <span class="os-sub">.dmg · Apple Silicon</span>
+              </span>
+            </a>
+            <a
+              id="dl-win"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z" /></svg>
+              <span class="os-text">
+                <span class="os-label">Descargar para Windows</span>
+                <span class="os-sub">instalador .exe</span>
+              </span>
+            </a>
+            <a
+              id="dl-linux"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="https://cdn.simpleicons.org/linux/white" alt="" width="20" height="20" loading="lazy" />
+              <span class="os-text">
+                <span class="os-label">Descargar para Linux</span>
+                <span class="os-sub">.AppImage · .deb</span>
+              </span>
+            </a>
+          </div>
+          <div class="install-guide">
+            <details class="guide" name="install-guide">
+              <summary>Guía de instalación</summary>
+              <div class="guide-body">
+                <div class="guide-os">
+                  <h4>
+                    <img src="https://cdn.simpleicons.org/apple/white" alt="" width="16" height="16" loading="lazy" />
+                    macOS
+                  </h4>
+                  <ol>
+                    <li><strong>Recomendado:</strong> ejecuta el comando de una línea de arriba en Terminal — instala en Aplicaciones sin avisos de Gatekeeper. Vuelve a ejecutarlo para actualizar.</li>
+                    <li>O descarga el <strong>.dmg</strong> de arriba (Apple Silicon), ábrelo y arrastra <strong>Git Light</strong> a <strong>Aplicaciones</strong>.</li>
+                    <li>Abre la app — y usa <strong>Git Light → Buscar actualizaciones…</strong> cuando quieras para estar al día.</li>
+                  </ol>
+                  <details id="gatekeeper">
+                    <summary>¿macOS dice "mover a la Papelera" o se niega a abrir?</summary>
+                    <div class="guide-body">
+                      <p>Los navegadores añaden una marca de cuarentena a los archivos descargados, y macOS bloquea las apps sin un Apple Developer ID. No hay nada malo en tu descarga:</p>
+                      <p><strong>La solución más fácil:</strong> usa el comando de instalación de una línea — sus descargas omiten la cuarentena. Si ya instalaste desde el <code>.dmg</code>, ejecuta una vez en Terminal:</p>
+                      <pre><code>codesign --force --deep --sign - "/Applications/Git Light.app"
+xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
+                    </div>
+                  </details>
+                </div>
+                <div class="guide-os">
+                  <h4>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z" /></svg>
+                    Windows
+                  </h4>
+                  <ol>
+                    <li>Descarga el <strong>instalador .exe</strong> de arriba.</li>
+                    <li>Ejecútalo y sigue el asistente de instalación.</li>
+                    <li>Ábrela desde el menú Inicio — y usa <strong>Git Light → Buscar actualizaciones…</strong> cuando quieras para estar al día.</li>
+                  </ol>
+                </div>
+                <div class="guide-os">
+                  <h4>
+                    <img src="https://cdn.simpleicons.org/linux/white" alt="" width="16" height="16" loading="lazy" />
+                    Linux
+                  </h4>
+                  <ol>
+                    <li>Descarga el <strong>.AppImage</strong> o el <strong>.deb</strong> de arriba.</li>
+                    <li>AppImage: hazlo ejecutable con <code>chmod +x *.AppImage</code> y ejecútalo. Deb: instálalo con <code>sudo apt install ./git-light_*.deb</code>.</li>
+                    <li>Abre la app — y usa <strong>Git Light → Buscar actualizaciones…</strong> cuando quieras para estar al día.</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+            <details class="guide" name="install-guide">
+              <summary>Todas las versiones</summary>
+              <div class="guide-body">
+                <p>Las versiones anteriores, checksums e instaladores por plataforma (.dmg, .exe, .msi, .AppImage, .deb, .rpm) están en la <a href="https://github.com/ftuyama/git-light/releases" target="_blank" rel="noopener noreferrer"><strong>página de Releases de GitHub</strong></a>.</p>
+              </div>
+            </details>
+          <details class="guide" name="install-guide">
+            <summary>Compilar desde el código fuente</summary>
+            <div class="guide-body">
+              <pre><span class="comment"># Clona y ejecuta</span>
+<span class="cmd">git clone</span> https://github.com/ftuyama/git-light.git
+<span class="cmd">cd</span> git-light
+<span class="cmd">npm install</span>
+<span class="cmd">npm run dev</span></pre>
+            </div>
+          </details>
+          </div>
+          </div>
+        </div>
+      </section>
+
+<section id="faq">
+        <div class="wrap">
+          <span class="eyebrow">FAQ</span>
+          <h2>Alternativa a GitKraken — FAQ</h2>
+          <p class="section-sub">Respuestas rápidas si buscas un reemplazo gratuito para GitKraken.</p>
+          <div class="faq-list">
+                        <article class="faq-item">
+              <h3>¿Cuál es la mejor alternativa gratuita a GitKraken?</h3>
+              <p>Git Light es un cliente Git de escritorio gratuito y open source (MIT) con grafo de commits, rebase interactivo, staging por hunk y un espacio de trabajo de conflictos de tres vías, sin cuenta y sin telemetría.</p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Git Light es realmente gratuito?</h3>
+              <p>Sí. No hay plan de pago, ni prueba, ni funciones bloqueadas. Todas las funciones están incluidas en la versión gratuita bajo la licencia MIT.</p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Git Light admite rebase interactivo y staging por hunk?</h3>
+              <p>Sí. Rebase interactivo, staging por hunk, cherry-pick, bisect, blame, historial de archivos, diffs de imágenes y deshacer/rehacer están incluidos.</p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Git Light funciona en macOS, Windows y Linux?</h3>
+              <p>Sí: una sola aplicación de escritorio gratuita para los tres. Se admiten Macs con Apple Silicon, Windows x64 y Linux x86_64.</p>
+            </article>
+            <article class="faq-item">
+              <h3>¿Puedo abrir mis repositorios existentes?</h3>
+              <p>Sí. Abre cualquier carpeta que contenga un directorio .git. Git Light ejecuta el git de tu sistema, así que la configuración, los hooks, las claves SSH y los alias se aplican sin cambios.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+<footer>
+      <div class="wrap">
+        <p>
+          <a href="https://github.com/ftuyama/git-light">Git Light</a>
+          v1.11.1
+          · Licencia MIT · Creado por
+          <a href="https://ftuyama.github.io/">Felipe Tuyama</a>
+          · <a href="https://ko-fi.com/lelouchiee" target="_blank" rel="noopener noreferrer">Patrocina en Ko-fi</a>
+          · <a href="https://ftuyama.github.io/git-light/llms.txt">llms.txt</a>
+          · <a href="https://ftuyama.github.io/git-light/llms-full.txt">llms-full.txt</a>
+        </p>
+        <p class="footer-links">
+          <a href="../">Inicio</a> · <a href="../free-git-client/">Cliente Git gratis sin cuenta</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>window.SITE_I18N = {
+  "defaultLocale": "en",
+  "locales": {
+    "pt-BR": {
+      "label": "Português (Brasil)",
+      "htmlLang": "pt-BR",
+      "href": "https://ftuyama.github.io/git-light/pt-BR/gitkraken-alternative/",
+      "hint": "Esta página também está disponível em {language}.",
+      "view": "Ver em {language}"
+    },
+    "pt-PT": {
+      "label": "Português (Portugal)",
+      "htmlLang": "pt-PT",
+      "href": "https://ftuyama.github.io/git-light/pt-PT/gitkraken-alternative/",
+      "hint": "Esta página também está disponível em {language}.",
+      "view": "Ver em {language}"
+    },
+    "es": {
+      "label": "Español",
+      "htmlLang": "es",
+      "href": "https://ftuyama.github.io/git-light/es/gitkraken-alternative/",
+      "hint": "Esta página también está disponible en {language}.",
+      "view": "Ver en {language}"
+    },
+    "fr": {
+      "label": "Français",
+      "htmlLang": "fr",
+      "href": "https://ftuyama.github.io/git-light/fr/gitkraken-alternative/",
+      "hint": "Cette page est aussi disponible en {language}.",
+      "view": "Voir en {language}"
+    },
+    "de": {
+      "label": "Deutsch",
+      "htmlLang": "de",
+      "href": "https://ftuyama.github.io/git-light/de/gitkraken-alternative/",
+      "hint": "Diese Seite ist auch auf {language} verfügbar.",
+      "view": "Auf {language} ansehen"
+    },
+    "zh-CN": {
+      "label": "简体中文",
+      "htmlLang": "zh-CN",
+      "href": "https://ftuyama.github.io/git-light/zh-CN/gitkraken-alternative/",
+      "hint": "本页面同时提供{language}版本。",
+      "view": "查看{language}版本"
+    },
+    "ja": {
+      "label": "日本語",
+      "htmlLang": "ja",
+      "href": "https://ftuyama.github.io/git-light/ja/gitkraken-alternative/",
+      "hint": "このページは{language}でも閲覧できます。",
+      "view": "{language}で表示"
+    },
+    "it": {
+      "label": "Italiano",
+      "htmlLang": "it",
+      "href": "https://ftuyama.github.io/git-light/it/gitkraken-alternative/",
+      "hint": "Questa pagina è disponibile anche in {language}.",
+      "view": "Visualizza in {language}"
+    },
+    "ko": {
+      "label": "한국어",
+      "htmlLang": "ko",
+      "href": "https://ftuyama.github.io/git-light/ko/gitkraken-alternative/",
+      "hint": "이 페이지는 {language}로도 볼 수 있습니다.",
+      "view": "{language}로 보기"
+    },
+    "ru": {
+      "label": "Русский",
+      "htmlLang": "ru",
+      "href": "https://ftuyama.github.io/git-light/ru/gitkraken-alternative/",
+      "hint": "Эта страница также доступна на языке: {language}.",
+      "view": "Открыть на языке: {language}"
+    },
+    "tr": {
+      "label": "Türkçe",
+      "htmlLang": "tr",
+      "href": "https://ftuyama.github.io/git-light/tr/gitkraken-alternative/",
+      "hint": "Bu sayfa ayrıca {language} dilinde mevcut.",
+      "view": "{language} dilinde görüntüle"
+    },
+    "pl": {
+      "label": "Polski",
+      "htmlLang": "pl",
+      "href": "https://ftuyama.github.io/git-light/pl/gitkraken-alternative/",
+      "hint": "Ta strona jest dostępna także w języku {language}.",
+      "view": "Zobacz w języku {language}"
+    },
+    "nl": {
+      "label": "Nederlands",
+      "htmlLang": "nl",
+      "href": "https://ftuyama.github.io/git-light/nl/gitkraken-alternative/",
+      "hint": "Deze pagina is ook beschikbaar in het {language}.",
+      "view": "Bekijken in het {language}"
+    },
+    "id": {
+      "label": "Bahasa Indonesia",
+      "htmlLang": "id",
+      "href": "https://ftuyama.github.io/git-light/id/gitkraken-alternative/",
+      "hint": "Halaman ini juga tersedia dalam {language}.",
+      "view": "Lihat dalam {language}"
+    },
+    "vi": {
+      "label": "Tiếng Việt",
+      "htmlLang": "vi",
+      "href": "https://ftuyama.github.io/git-light/vi/gitkraken-alternative/",
+      "hint": "Trang này cũng có sẵn bằng {language}.",
+      "view": "Xem bằng {language}"
+    },
+    "zh-TW": {
+      "label": "繁體中文",
+      "htmlLang": "zh-TW",
+      "href": "https://ftuyama.github.io/git-light/zh-TW/gitkraken-alternative/",
+      "hint": "此頁面也提供{language}版本。",
+      "view": "以{language}檢視"
+    },
+    "uk": {
+      "label": "Українська",
+      "htmlLang": "uk",
+      "href": "https://ftuyama.github.io/git-light/uk/gitkraken-alternative/",
+      "hint": "Ця сторінка також доступна мовою: {language}.",
+      "view": "Переглянути мовою {language}"
+    },
+    "cs": {
+      "label": "Čeština",
+      "htmlLang": "cs",
+      "href": "https://ftuyama.github.io/git-light/cs/gitkraken-alternative/",
+      "hint": "Tato stránka je k dispozici také v jazyce {language}.",
+      "view": "Zobrazit v jazyce {language}"
+    },
+    "sv": {
+      "label": "Svenska",
+      "htmlLang": "sv",
+      "href": "https://ftuyama.github.io/git-light/sv/gitkraken-alternative/",
+      "hint": "Den här sidan finns även på {language}.",
+      "view": "Visa på {language}"
+    },
+    "ar": {
+      "label": "العربية",
+      "htmlLang": "ar",
+      "href": "https://ftuyama.github.io/git-light/ar/gitkraken-alternative/",
+      "hint": "هذه الصفحة متاحة أيضًا باللغة {language}.",
+      "view": "العرض باللغة {language}"
+    },
+    "hi": {
+      "label": "हिन्दी",
+      "htmlLang": "hi",
+      "href": "https://ftuyama.github.io/git-light/hi/gitkraken-alternative/",
+      "hint": "यह पेज {language} में भी उपलब्ध है।",
+      "view": "{language} में देखें"
+    },
+    "fa": {
+      "label": "فارسی",
+      "htmlLang": "fa",
+      "href": "https://ftuyama.github.io/git-light/fa/gitkraken-alternative/",
+      "hint": "این صفحه به زبان {language} نیز در دسترس است.",
+      "view": "مشاهده به زبان {language}"
+    },
+    "he": {
+      "label": "עברית",
+      "htmlLang": "he",
+      "href": "https://ftuyama.github.io/git-light/he/gitkraken-alternative/",
+      "hint": "הדף הזה זמין גם ב{language}.",
+      "view": "הצג ב{language}"
+    },
+    "th": {
+      "label": "ไทย",
+      "htmlLang": "th",
+      "href": "https://ftuyama.github.io/git-light/th/gitkraken-alternative/",
+      "hint": "หน้านี้มีให้บริการใน{language}ด้วยเช่นกัน",
+      "view": "ดูใน{language}"
+    },
+    "el": {
+      "label": "Ελληνικά",
+      "htmlLang": "el",
+      "href": "https://ftuyama.github.io/git-light/el/gitkraken-alternative/",
+      "hint": "Αυτή η σελίδα είναι επίσης διαθέσιμη στα {language}.",
+      "view": "Προβολή στα {language}"
+    },
+    "ro": {
+      "label": "Română",
+      "htmlLang": "ro",
+      "href": "https://ftuyama.github.io/git-light/ro/gitkraken-alternative/",
+      "hint": "Această pagină este disponibilă și în {language}.",
+      "view": "Vezi în {language}"
+    },
+    "hu": {
+      "label": "Magyar",
+      "htmlLang": "hu",
+      "href": "https://ftuyama.github.io/git-light/hu/gitkraken-alternative/",
+      "hint": "Ez az oldal {language} nyelven is elérhető.",
+      "view": "Megnyitás {language} nyelven"
+    },
+    "da": {
+      "label": "Dansk",
+      "htmlLang": "da",
+      "href": "https://ftuyama.github.io/git-light/da/gitkraken-alternative/",
+      "hint": "Denne side findes også på {language}.",
+      "view": "Vis på {language}"
+    },
+    "fi": {
+      "label": "Suomi",
+      "htmlLang": "fi",
+      "href": "https://ftuyama.github.io/git-light/fi/gitkraken-alternative/",
+      "hint": "Tämä sivu on saatavilla myös kielellä {language}.",
+      "view": "Näytä kielellä {language}"
+    },
+    "nb": {
+      "label": "Norsk bokmål",
+      "htmlLang": "nb",
+      "href": "https://ftuyama.github.io/git-light/nb/gitkraken-alternative/",
+      "hint": "Denne siden er også tilgjengelig på {language}.",
+      "view": "Vis på {language}"
+    },
+    "bg": {
+      "label": "Български",
+      "htmlLang": "bg",
+      "href": "https://ftuyama.github.io/git-light/bg/gitkraken-alternative/",
+      "hint": "Тази страница е достъпна и на {language}.",
+      "view": "Виж на {language}"
+    },
+    "ca": {
+      "label": "Català",
+      "htmlLang": "ca",
+      "href": "https://ftuyama.github.io/git-light/ca/gitkraken-alternative/",
+      "hint": "Aquesta pàgina també està disponible en {language}.",
+      "view": "Veure en {language}"
+    },
+    "hr": {
+      "label": "Hrvatski",
+      "htmlLang": "hr",
+      "href": "https://ftuyama.github.io/git-light/hr/gitkraken-alternative/",
+      "hint": "Ova je stranica dostupna i na jeziku: {language}.",
+      "view": "Prikaži na jeziku {language}"
+    },
+    "sr": {
+      "label": "Српски",
+      "htmlLang": "sr",
+      "href": "https://ftuyama.github.io/git-light/sr/gitkraken-alternative/",
+      "hint": "Ова страница је такође доступна на језику: {language}.",
+      "view": "Прикажи на језику: {language}"
+    },
+    "sk": {
+      "label": "Slovenčina",
+      "htmlLang": "sk",
+      "href": "https://ftuyama.github.io/git-light/sk/gitkraken-alternative/",
+      "hint": "Táto stránka je k dispozícii aj v jazyku {language}.",
+      "view": "Zobraziť v jazyku {language}"
+    },
+    "bn": {
+      "label": "বাংলা",
+      "htmlLang": "bn",
+      "href": "https://ftuyama.github.io/git-light/bn/gitkraken-alternative/",
+      "hint": "এই পৃষ্ঠাটি {language}-এও উপলব্ধ।",
+      "view": "{language}-এ দেখুন"
+    },
+    "ms": {
+      "label": "Bahasa Melayu",
+      "htmlLang": "ms",
+      "href": "https://ftuyama.github.io/git-light/ms/gitkraken-alternative/",
+      "hint": "Halaman ini juga tersedia dalam {language}.",
+      "view": "Lihat dalam {language}"
+    }
+  }
+};</script>
+<script>
+      (function () {
+        function pick(assets, patterns) {
+          for (var i = 0; i < patterns.length; i++) {
+            for (var j = 0; j < assets.length; j++) {
+              if (patterns[i].test(assets[j].name)) return assets[j];
+            }
+          }
+          return null;
+        }
+        function wire(id, asset) {
+          if (!asset) return;
+          var el = document.getElementById(id);
+          if (el) el.href = asset.browser_download_url;
+        }
+        fetch('https://api.github.com/repos/ftuyama/git-light/releases/latest')
+          .then(function (res) {
+            if (!res.ok) throw new Error('release lookup failed');
+            return res.json();
+          })
+          .then(function (release) {
+            var assets = release.assets || [];
+            wire('dl-mac', pick(assets, [/\.dmg$/i, /\.tar\.gz$/i]));
+            wire('dl-win', pick(assets, [/-setup\.exe$/i, /\.exe$/i, /\.msi$/i]));
+            wire('dl-linux', pick(assets, [/\.AppImage$/i, /\.deb$/i, /\.rpm$/i]));
+          })
+          .catch(function () {
+            /* Fallback hrefs (releases/latest) remain in place. */
+          });
+
+        /* Copy quick-install command */
+        var copyBtn = document.getElementById('quick-install-copy');
+        if (copyBtn) {
+          var copyLabel = document.getElementById('quick-install-copy-label');
+          var copyText = copyBtn.getAttribute('data-copy-label') || '';
+          var copiedText = copyBtn.getAttribute('data-copied-label') || copyText;
+          copyBtn.addEventListener('click', function () {
+            var cmd = document.getElementById('quick-install-cmd');
+            if (!cmd) return;
+            var done = function () {
+              if (!copyLabel) return;
+              copyLabel.textContent = copiedText;
+              setTimeout(function () { copyLabel.textContent = copyText; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cmd.textContent.trim()).then(done, function () {});
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = cmd.textContent.trim();
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        }
+
+        /* Language switcher */
+        var langSwitch = document.getElementById('lang-switch');
+        if (langSwitch) {
+          langSwitch.addEventListener('change', function () {
+            /* Prefix keeps the target relative to this page, so a tampered value
+               can never turn into an absolute or script URL. */
+            if (langSwitch.value) window.location.href = encodeURI('./' + langSwitch.value);
+          });
+        }
+
+        /* Language hint (default-locale page only) */
+        var hint = document.getElementById('lang-hint');
+        var siteI18n = window.SITE_I18N;
+        if (hint && siteI18n && siteI18n.locales) {
+          var DEFAULT_LANG = siteI18n.defaultLocale;
+          function normalizeTag(raw) {
+            var tag = String(raw || '').toLowerCase().replace(/_/g, '-');
+            if (tag === 'en' || tag.indexOf('en-') === 0) return 'en';
+            if (tag === 'pt' || tag.indexOf('pt-') === 0) return 'pt-BR';
+            if (tag === 'zh' || tag === 'zh-cn' || tag === 'zh-hans' || tag === 'zh-sg') return 'zh-CN';
+            if (tag === 'es' || tag.indexOf('es-') === 0) return 'es';
+            if (tag === 'fr' || tag.indexOf('fr-') === 0) return 'fr';
+            if (tag === 'de' || tag.indexOf('de-') === 0) return 'de';
+            if (tag === 'ja' || tag.indexOf('ja-') === 0) return 'ja';
+            if (tag === 'it' || tag.indexOf('it-') === 0) return 'it';
+            if (tag === 'ko' || tag.indexOf('ko-') === 0) return 'ko';
+            return null;
+          }
+          var candidates = (navigator.languages || []).concat(navigator.language || []);
+          var match = null;
+          for (var i = 0; i < candidates.length; i++) {
+            var resolved = normalizeTag(candidates[i]);
+            if (resolved) { match = resolved; break; }
+          }
+          var dismissed = false;
+          try { dismissed = localStorage.getItem('git-light-lang-hint') === 'dismissed'; } catch (e) {}
+          var entry = match && match !== DEFAULT_LANG ? siteI18n.locales[match] : null;
+          if (entry && !dismissed) {
+            var hintText = document.getElementById('lang-hint-text');
+            var hintLink = document.getElementById('lang-hint-link');
+            if (hintText) hintText.textContent = entry.hint.replace('{language}', entry.label);
+            if (hintLink) {
+              hintLink.href = entry.href;
+              hintLink.textContent = entry.view.replace('{language}', entry.label);
+              hintLink.lang = entry.htmlLang;
+            }
+            hint.hidden = false;
+          }
+          var hintClose = document.getElementById('lang-hint-close');
+          if (hintClose) {
+            hintClose.addEventListener('click', function () {
+              hint.hidden = true;
+              try { localStorage.setItem('git-light-lang-hint', 'dismissed'); } catch (e) {}
+            });
+          }
+        }
+
+        /* Section rail */
+        var rail = document.getElementById('section-rail');
+        if (rail) {
+          var railLinks = Array.prototype.slice.call(rail.querySelectorAll('a[data-section]'));
+          var railSections = railLinks
+            .map(function (link) { return document.getElementById(link.getAttribute('data-section')); })
+            .filter(Boolean);
+          var setActiveSection = function (id) {
+            railLinks.forEach(function (link) {
+              var active = link.getAttribute('data-section') === id;
+              link.classList.toggle('active', active);
+              if (active) link.setAttribute('aria-current', 'true');
+              else link.removeAttribute('aria-current');
+            });
+            rail.classList.toggle('is-hidden', id === 'home');
+          };
+          setActiveSection('home');
+          if ('IntersectionObserver' in window) {
+            var railObserver = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) setActiveSection(entry.target.id);
+                });
+              },
+              { rootMargin: '-30% 0px -65% 0px' }
+            );
+            railSections.forEach(function (section) { railObserver.observe(section); });
+          }
+        }
+
+        /* Screenshot lightbox */
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImage = document.getElementById('lightbox-image');
+        var lightboxCaption = document.getElementById('lightbox-caption');
+        var lightboxClose = document.getElementById('lightbox-close');
+        if (lightbox && lightboxImage && lightboxCaption && lightboxClose) {
+          var lastTrigger = null;
+          var hideTimer = null;
+
+          var hideLightbox = function () {
+            lightbox.classList.remove('is-open');
+            document.body.classList.remove('lightbox-open');
+            lightbox.hidden = true;
+            if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+            lastTrigger = null;
+          };
+
+          var closeLightbox = function () {
+            if (lightbox.hidden) return;
+            if ('transition' in lightbox.style) {
+              hideTimer = setTimeout(hideLightbox, 180);
+            } else {
+              hideLightbox();
+            }
+          };
+
+          var expandTrigger = document.querySelectorAll(
+            '.gallery-trigger[data-lightbox], .screenshot-trigger[data-lightbox]'
+          );
+          expandTrigger.forEach(function (trigger) {
+            trigger.addEventListener('click', function (event) {
+              event.preventDefault();
+              if (hideTimer) {
+                clearTimeout(hideTimer);
+                hideTimer = null;
+              }
+
+              var card = trigger.closest('.gallery-item, .screenshot-frame');
+              var image = card ? card.querySelector('img') : null;
+              var source = trigger.getAttribute('href') || (image && image.src) || '';
+
+              lastTrigger = trigger;
+              lightboxImage.src = source;
+              lightboxImage.alt = image ? image.alt : '';
+              lightboxCaption.textContent = lightboxImage.alt;
+              lightbox.hidden = false;
+              document.body.classList.add('lightbox-open');
+              requestAnimationFrame(function () {
+                lightbox.classList.add('is-open');
+              });
+              lightboxClose.focus();
+            });
+          });
+
+          lightboxClose.addEventListener('click', closeLightbox);
+
+          lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox) closeLightbox();
+          });
+
+          lightbox.addEventListener('keydown', function (event) {
+            if (event.key !== 'Tab') return;
+            var focusable = lightbox.querySelectorAll(
+              'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusable.length) {
+              event.preventDefault();
+              return;
+            }
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !lightbox.hidden) {
+              event.preventDefault();
+              closeLightbox();
+            }
+          });
+        }
+
+        /* Scroll reveal */
+        var revealEls = document.querySelectorAll(
+          '.compare-scroll, .faq-item, .screenshot-frame, .gallery-item, .download-panel, .stack-carousel, .install-box'
+        );
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+          revealEls.forEach(function (el) {
+            el.classList.add('reveal');
+            observer.observe(el);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -295,5 +295,161 @@
     "license": "Giấy phép MIT",
     "builtBy": "Xây dựng bởi",
     "sponsor": "Tài trợ trên Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Những gì bạn nhận được",
+      "title": "Các tính năng bạn cần, tất cả đều có",
+      "subtitle": "Thao tác Git thực thụ qua tệp nhị phân git của riêng bạn — cấu hình, hook, khóa SSH và alias hoạt động như cũ."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Thay thế GitKraken",
+      "seo": {
+        "title": "Git Light — Giải pháp thay thế GitKraken miễn phí, mã nguồn mở",
+        "description": "Giải pháp thay thế GitKraken miễn phí, mã nguồn mở và ngoại tuyến cho macOS, Windows và Linux. Đồ thị commit, rebase tương tác, staging theo hunk và trình sửa xung đột ba nhánh — không cần tài khoản, không telemetry.",
+        "keywords": "thay thế GitKraken, GitKraken miễn phí, GitKraken mã nguồn mở, thay thế GitKraken miễn phí, ứng dụng Git không đăng ký, GUI Git desktop, thay thế GitKraken macOS, thay thế GitKraken Windows, GUI Git Linux",
+        "ogTitle": "Git Light — Giải pháp thay thế GitKraken miễn phí, mã nguồn mở",
+        "ogDescription": "Giải pháp thay thế GitKraken miễn phí, mã nguồn mở và ngoại tuyến cho macOS, Windows và Linux. Đồ thị commit, rebase tương tác, staging theo hunk và trình sửa xung đột ba nhánh — không cần tài khoản, không telemetry.",
+        "twitterDescription": "Giải pháp thay thế GitKraken miễn phí, mã nguồn mở với đồ thị commit, rebase tương tác, staging theo hunk và không gian xử lý xung đột.",
+        "imageAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit, thanh bên nhánh và cây làm việc",
+        "pageDescription": "Giải pháp thay thế GitKraken miễn phí, mã nguồn mở với đồ thị commit, rebase tương tác, staging theo hunk và không gian xử lý xung đột.",
+        "faq": [
+          {
+            "q": "Giải pháp thay thế GitKraken miễn phí tốt nhất là gì?",
+            "a": "Git Light là ứng dụng Git desktop miễn phí, mã nguồn mở (MIT) với đồ thị commit, rebase tương tác, staging theo hunk và không gian xử lý xung đột ba nhánh — không cần tài khoản và không telemetry."
+          },
+          {
+            "q": "Git Light có thực sự miễn phí không?",
+            "a": "Có. Không có gói trả phí, không dùng thử và không khóa tính năng. Mọi tính năng đều có trong bản miễn phí theo giấy phép MIT."
+          },
+          {
+            "q": "Git Light có hỗ trợ rebase tương tác và staging theo hunk không?",
+            "a": "Có. Rebase tương tác, staging theo hunk, cherry-pick, bisect, blame, lịch sử tệp, diff hình ảnh và hoàn tác/làm lại đều có sẵn."
+          },
+          {
+            "q": "Git Light có chạy trên macOS, Windows và Linux không?",
+            "a": "Có — một ứng dụng desktop miễn phí cho cả ba. Hỗ trợ Mac Apple Silicon, Windows x64 và Linux x86_64."
+          },
+          {
+            "q": "Tôi có thể mở các kho lưu trữ hiện có không?",
+            "a": "Có. Mở bất kỳ thư mục nào chứa thư mục .git. Git Light chạy git của hệ thống nên cấu hình, hook, khóa SSH và alias được áp dụng nguyên vẹn."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Miễn phí · Mã nguồn mở · MIT · Không cần tài khoản",
+        "title": "Giải pháp <span>thay thế GitKraken</span> miễn phí, mã nguồn mở",
+        "subtitle": "Git Light là ứng dụng Git desktop cho macOS, Windows và Linux với đồ thị commit, thanh bên nhánh, staging theo hunk, không gian xử lý xung đột ba nhánh và rebase tương tác — miễn phí mãi mãi, không cần tài khoản, không telemetry."
+      },
+      "why": {
+        "eyebrow": "Vì sao nên chuyển",
+        "title": "Quy trình GitKraken không cần đăng ký thuê bao",
+        "subtitle": "Mọi thứ bạn làm hằng ngày với Git, ngay trên máy của bạn, theo giấy phép MIT.",
+        "items": [
+          {
+            "title": "Miễn phí mãi mãi, giấy phép MIT",
+            "body": "Không dùng thử, không gói trả phí, không giới hạn người dùng và không khóa tính năng. Mã nguồn công khai."
+          },
+          {
+            "title": "Không tài khoản hay đăng nhập",
+            "body": "Mở ứng dụng và làm việc. Không có màn hình đăng nhập, khóa giấy phép hay không gian làm việc trên đám mây."
+          },
+          {
+            "title": "Không telemetry",
+            "body": "Không theo dõi hay gửi dữ liệu đi. Lịch sử, staging, diff và rebase vẫn ở trên máy bạn."
+          },
+          {
+            "title": "Ưu tiên ngoại tuyến và nhẹ",
+            "body": "Giao diện Tauri 2 trên backend Rust gốc — mở tức thì và hoạt động không cần mạng."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Khác biệt trung thực",
+        "title": "Nơi GitKraken vẫn có lợi thế",
+        "subtitle": "Git Light là ứng dụng Git ưu tiên cục bộ, không phải nền tảng mã nguồn lưu trữ. Nếu bạn cần những tính năng sau, GitKraken vẫn là lựa chọn tốt:",
+        "items": [
+          {
+            "title": "Xem xét pull request và issue",
+            "body": "Không có tính năng xem xét PR tích hợp cho GitHub, GitLab hay Bitbucket; hãy dùng trình duyệt hoặc công cụ của nhà cung cấp."
+          },
+          {
+            "title": "Không gian làm việc trên đám mây",
+            "body": "Không có không gian làm việc lưu trữ, bảng nhóm hay kho lưu trữ chia sẻ trên đám mây — Git Light làm việc với thư mục cục bộ."
+          },
+          {
+            "title": "Tài khoản nhà cung cấp tích hợp",
+            "body": "Không tích hợp tài khoản hay SSO. Remote hoạt động đúng như Git cục bộ của bạn được cấu hình, qua HTTPS hoặc SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Chuyển đổi",
+        "title": "Chuyển trong vài phút",
+        "subtitle": "Không cần nhập, xuất hay chuyển đổi gì — kho lưu trữ của bạn vẫn chỉ là kho lưu trữ Git.",
+        "steps": [
+          "Cài Git Light cho macOS, Windows hoặc Linux — miễn phí, không cần tài khoản.",
+          "Mở bất kỳ thư mục kho lưu trữ hiện có; cấu hình Git, hook, alias và khóa SSH của bạn được dùng nguyên vẹn.",
+          "Tiếp tục làm việc: đồ thị commit, staging, rebase và không gian xử lý xung đột đều có đủ."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Thay thế GitKraken — FAQ",
+        "subtitle": "Câu trả lời nhanh nếu bạn đang tìm giải pháp thay thế GitKraken miễn phí."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Ứng dụng Git miễn phí không cần tài khoản",
+      "seo": {
+        "title": "Git Light — Ứng dụng Git miễn phí không cần tài khoản",
+        "description": "Git Light là ứng dụng Git desktop miễn phí, mã nguồn mở, không cần tài khoản, không đăng nhập, không thuê bao và không telemetry. Hoạt động ngoại tuyến trên macOS, Windows và Linux.",
+        "keywords": "ứng dụng Git miễn phí không tài khoản, ứng dụng Git không đăng nhập, GUI Git không đăng nhập, ứng dụng Git ngoại tuyến, ứng dụng Git mã nguồn mở, ứng dụng Git không telemetry, thay thế GitKraken, ứng dụng Git desktop",
+        "ogTitle": "Git Light — Ứng dụng Git miễn phí không cần tài khoản",
+        "ogDescription": "Git Light là ứng dụng Git desktop miễn phí, mã nguồn mở, không cần tài khoản, không đăng nhập, không thuê bao và không telemetry. Hoạt động ngoại tuyến trên macOS, Windows và Linux.",
+        "twitterDescription": "Ứng dụng Git desktop miễn phí, mã nguồn mở, không cần tài khoản, không đăng nhập, không thuê bao và không telemetry.",
+        "imageAlt": "Git Light hiển thị kho lưu trữ AwesomeShop với tab kho lưu trữ, đồ thị commit, thanh bên nhánh và cây làm việc",
+        "pageDescription": "Ứng dụng Git desktop miễn phí, mã nguồn mở, không cần tài khoản, không đăng nhập, không thuê bao và không telemetry."
+      },
+      "hero": {
+        "badge": "Không tài khoản · Không telemetry · MIT",
+        "title": "Ứng dụng Git miễn phí <span>không cần tài khoản</span>",
+        "subtitle": "Git Light là ứng dụng Git desktop cho macOS, Windows và Linux không bao giờ yêu cầu đăng nhập. Không đăng ký, không thuê bao, không telemetry — chỉ Git cục bộ, với đồ thị commit nhanh và staging."
+      },
+      "why": {
+        "eyebrow": "Vì sao quan trọng",
+        "title": "Ứng dụng Git của bạn không nên cần tài khoản",
+        "subtitle": "Kho lưu trữ Git đã nằm trên máy bạn. Mở nó không nên đòi email, mật khẩu hay hồ sơ đám mây.",
+        "items": [
+          {
+            "title": "Không bao giờ đăng ký",
+            "body": "Không có màn hình đăng nhập, email, khóa giấy phép hay không gian làm việc đám mây cần tạo."
+          },
+          {
+            "title": "Không telemetry hay theo dõi",
+            "body": "Không phân tích, không tín hiệu sử dụng, không báo cáo sự cố — truy cập mạng chỉ xảy ra với thao tác Git bạn chạy."
+          },
+          {
+            "title": "Hoạt động hoàn toàn ngoại tuyến",
+            "body": "Lịch sử, đồ thị, staging, diff, commit, nhánh, merge, rebase và stash đều hoạt động không cần mạng. Chỉ fetch, pull, push và clone cần mạng."
+          },
+          {
+            "title": "Riêng tư từ thiết kế",
+            "body": "Mã nguồn, remote và thông tin xác thực của bạn ở cục bộ. Git Light dùng cấu hình git, hook và khóa SSH của chính bạn."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "“Không tài khoản” nghĩa là gì",
+        "title": "Không tài khoản, không ràng buộc",
+        "subtitle": "Toàn bộ tính năng có sẵn ngay khi bạn cài đặt.",
+        "items": [
+          "Cài qua tải trực tiếp hoặc tập lệnh một dòng — không cần đăng nhập cửa hàng.",
+          "Mở bất kỳ thư mục nào chứa .git, hoặc clone và khởi tạo kho lưu trữ mới.",
+          "Thực hiện fetch, pull, push và sync qua remote và thông tin xác thực Git hiện có.",
+          "Cập nhật ngay trong ứng dụng (Git Light → Kiểm tra cập nhật…) — vẫn không cần tài khoản."
+        ]
+      }
+    }
   }
 }

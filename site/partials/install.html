@@ -1,0 +1,132 @@
+      <section id="install">
+        <div class="wrap">
+          <div class="download-panel">
+          <span class="eyebrow">{{t:install.eyebrow}}</span>
+          <h2>{{t:install.title}}</h2>
+          <p class="section-sub">{{t:install.subtitle}}</p>
+          <div class="quick-install">
+            <div class="quick-install-code">
+              <code id="quick-install-cmd"><span class="command">curl -fsSL</span> https://raw.githubusercontent.com/ftuyama/git-light/main/scripts/install.sh <span class="command">| sh</span></code>
+              <button
+                id="quick-install-copy"
+                class="btn btn-primary"
+                type="button"
+                aria-label="{{a:install.copyAria}}"
+                data-copy-label="{{a:install.copy}}"
+                data-copied-label="{{a:install.copied}}"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                <span id="quick-install-copy-label">{{t:install.copy}}</span>
+              </button>
+            </div>
+            <small class="quick-install-note">{{t:install.note}}</small>
+          </div>
+          <div class="os-downloads">
+            <a
+              id="dl-mac"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="https://cdn.simpleicons.org/apple/white" alt="" width="20" height="20" loading="lazy" />
+              <span class="os-text">
+                <span class="os-label">{{t:install.mac.label}}</span>
+                <span class="os-sub">{{t:install.mac.sub}}</span>
+              </span>
+            </a>
+            <a
+              id="dl-win"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z" /></svg>
+              <span class="os-text">
+                <span class="os-label">{{t:install.windows.label}}</span>
+                <span class="os-sub">{{t:install.windows.sub}}</span>
+              </span>
+            </a>
+            <a
+              id="dl-linux"
+              class="btn btn-ghost os-btn"
+              href="https://github.com/ftuyama/git-light/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="https://cdn.simpleicons.org/linux/white" alt="" width="20" height="20" loading="lazy" />
+              <span class="os-text">
+                <span class="os-label">{{t:install.linux.label}}</span>
+                <span class="os-sub">{{t:install.linux.sub}}</span>
+              </span>
+            </a>
+          </div>
+          <div class="install-guide">
+            <details class="guide" name="install-guide">
+              <summary>{{t:install.guideTitle}}</summary>
+              <div class="guide-body">
+                <div class="guide-os">
+                  <h4>
+                    <img src="https://cdn.simpleicons.org/apple/white" alt="" width="16" height="16" loading="lazy" />
+                    macOS
+                  </h4>
+                  <ol>
+                    <li>{{t:install.mac.step1}}</li>
+                    <li>{{t:install.mac.step2}}</li>
+                    <li>{{t:install.mac.step3}}</li>
+                  </ol>
+                  <details id="gatekeeper">
+                    <summary>{{t:install.gatekeeper.summary}}</summary>
+                    <div class="guide-body">
+                      <p>{{t:install.gatekeeper.p1}}</p>
+                      <p>{{t:install.gatekeeper.p2}}</p>
+                      <pre><code>codesign --force --deep --sign - "/Applications/Git Light.app"
+xattr -dr com.apple.quarantine "/Applications/Git Light.app"</code></pre>
+                    </div>
+                  </details>
+                </div>
+                <div class="guide-os">
+                  <h4>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z" /></svg>
+                    Windows
+                  </h4>
+                  <ol>
+                    <li>{{t:install.windows.step1}}</li>
+                    <li>{{t:install.windows.step2}}</li>
+                    <li>{{t:install.windows.step3}}</li>
+                  </ol>
+                </div>
+                <div class="guide-os">
+                  <h4>
+                    <img src="https://cdn.simpleicons.org/linux/white" alt="" width="16" height="16" loading="lazy" />
+                    Linux
+                  </h4>
+                  <ol>
+                    <li>{{t:install.linux.step1}}</li>
+                    <li>{{t:install.linux.step2}}</li>
+                    <li>{{t:install.linux.step3}}</li>
+                  </ol>
+                </div>
+              </div>
+            </details>
+            <details class="guide" name="install-guide">
+              <summary>{{t:install.allReleases.title}}</summary>
+              <div class="guide-body">
+                <p>{{t:install.allReleases.body}}</p>
+              </div>
+            </details>
+          <details class="guide" name="install-guide">
+            <summary>{{t:install.source.title}}</summary>
+            <div class="guide-body">
+              <pre><span class="comment"># {{t:install.source.comment}}</span>
+<span class="cmd">git clone</span> https://github.com/ftuyama/git-light.git
+<span class="cmd">cd</span> git-light
+<span class="cmd">npm install</span>
+<span class="cmd">npm run dev</span></pre>
+            </div>
+          </details>
+          </div>
+          </div>
+        </div>
+      </section>

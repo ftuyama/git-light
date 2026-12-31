@@ -1,0 +1,140 @@
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{a:seo.description}}" />
+    <meta name="keywords" content="{{a:seo.keywords}}" />
+    <meta name="author" content="ftuyama" />
+    <meta name="application-name" content="Git Light" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0d0f14" />
+    <link rel="canonical" href="{{pageUrl}}" />
+    <!-- site:hreflang -->
+    <title>{{t:seo.title}}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Git Light" />
+    <meta property="og:title" content="{{a:seo.ogTitle}}" />
+    <meta property="og:description" content="{{a:seo.ogDescription}}" />
+    <meta property="og:url" content="{{pageUrl}}" />
+    <meta property="og:image" content="{{baseUrl}}screenshot.png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="{{a:seo.imageAlt}}" />
+    <meta property="og:locale" content="{{ogLocale}}" />
+    <!-- site:og-alternates -->
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{a:seo.ogTitle}}" />
+    <meta name="twitter:description" content="{{a:seo.twitterDescription}}" />
+    <meta name="twitter:image" content="{{baseUrl}}screenshot.png" />
+    <meta name="twitter:image:alt" content="{{a:seo.imageAlt}}" />
+
+    <link rel="icon" href="{{basePath}}icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="{{basePath}}icon.png" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{baseUrl}}sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="{{baseUrl}}llms.txt" title="LLM-readable site index" />
+    <link rel="alternate" type="text/plain" href="{{baseUrl}}llms-full.txt" title="LLM-readable full site content" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- site:css -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "{{baseUrl}}#organization",
+            "name": "Git Light",
+            "url": "{{baseUrl}}",
+            "logo": "{{baseUrl}}icon.png",
+            "sameAs": [
+              "https://github.com/ftuyama/git-light",
+              "https://github.com/ftuyama"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "{{baseUrl}}#website",
+            "url": "{{baseUrl}}",
+            "name": "Git Light",
+            "description": {{j:seo.description}},
+            "inLanguage": {{j:lang}},
+            "publisher": { "@id": "{{baseUrl}}#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "{{pageUrl}}#webpage",
+            "url": "{{pageUrl}}",
+            "name": {{j:seo.title}},
+            "description": {{j:seo.pageDescription}},
+            "isPartOf": { "@id": "{{baseUrl}}#website" },
+            "about": { "@id": "{{pageUrl}}#software" },
+            "inLanguage": {{j:lang}}
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{pageUrl}}#software",
+            "name": "Git Light",
+            "alternateName": "git-light",
+            "url": "{{baseUrl}}",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Version Control",
+            "operatingSystem": "macOS, Windows, Linux",
+            "softwareVersion": {{j:version}},
+            "description": {{j:seo.softwareDescription}},
+            "downloadUrl": "https://github.com/ftuyama/git-light/releases",
+            "screenshot": "{{baseUrl}}screenshot.png",
+            "image": "{{baseUrl}}icon.png",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "ftuyama",
+              "url": "https://github.com/ftuyama"
+            },
+            "publisher": { "@id": "{{baseUrl}}#organization" },
+            "mainEntityOfPage": { "@id": "{{pageUrl}}#webpage" },
+            "codeRepository": "https://github.com/ftuyama/git-light",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "featureList": {{j:seo.featureList}}
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{pageUrl}}#faq",
+            "inLanguage": {{j:lang}},
+            "mainEntity": {{j:seo.faqJsonLd}}
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "{{pageUrl}}#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Git Light",
+                "item": "{{baseUrl}}"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{j:seo.title}},
+                "item": "{{pageUrl}}"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>

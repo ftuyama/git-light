@@ -295,5 +295,161 @@
     "license": "MIT License",
     "builtBy": "Built by",
     "sponsor": "Sponsor on Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "What you get",
+      "title": "The features you rely on, all included",
+      "subtitle": "Real Git operations through your own git binary — config, hooks, SSH keys and aliases just work."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken alternative",
+      "seo": {
+        "title": "Git Light — Free open-source GitKraken alternative",
+        "description": "A free, open-source, offline GitKraken alternative for macOS, Windows and Linux. Commit graph, interactive rebase, hunk staging and a three-way conflict editor — no account, no telemetry.",
+        "keywords": "GitKraken alternative, free GitKraken alternative, open source GitKraken alternative, GitKraken replacement, Git client without subscription, desktop Git GUI, macOS GitKraken alternative, Windows GitKraken alternative, Linux Git GUI",
+        "ogTitle": "Git Light — Free open-source GitKraken alternative",
+        "ogDescription": "A free, open-source, offline GitKraken alternative for macOS, Windows and Linux. Commit graph, interactive rebase, hunk staging and a three-way conflict editor — no account, no telemetry.",
+        "twitterDescription": "Free, open-source GitKraken alternative with commit graph, interactive rebase, hunk staging, and a conflict workspace.",
+        "imageAlt": "Git Light showing the AwesomeShop repository with repo tabs, commit graph, branch sidebar, and working tree",
+        "pageDescription": "Free, open-source GitKraken alternative with commit graph, interactive rebase, hunk staging, and a conflict workspace.",
+        "faq": [
+          {
+            "q": "What is the best free GitKraken alternative?",
+            "a": "Git Light is a free, open-source (MIT) desktop Git client with a commit graph, interactive rebase, hunk staging and a three-way conflict workspace — with no account and no telemetry."
+          },
+          {
+            "q": "Is Git Light really free to use?",
+            "a": "Yes. There is no paid tier, no trial and no feature gates. Every feature is included in the free build under the MIT license."
+          },
+          {
+            "q": "Does Git Light support interactive rebase and hunk staging?",
+            "a": "Yes. Interactive rebase, per-hunk staging, cherry-pick, bisect, blame, file history, image diffs and undo/redo are all included."
+          },
+          {
+            "q": "Does Git Light work on macOS, Windows and Linux?",
+            "a": "Yes — one free desktop app for all three. Apple Silicon Macs, Windows x64 and Linux x86_64 are supported."
+          },
+          {
+            "q": "Can I open my existing repositories?",
+            "a": "Yes. Open any folder that contains a .git directory. Git Light runs your system git, so config, hooks, SSH keys and aliases apply unchanged."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Free · Open source · MIT · No account",
+        "title": "A free, open-source <span>GitKraken alternative</span>",
+        "subtitle": "Git Light is a desktop Git client for macOS, Windows and Linux with a commit graph, branch sidebar, hunk staging, a three-way conflict workspace and interactive rebase — free forever, no account, no telemetry."
+      },
+      "why": {
+        "eyebrow": "Why switch",
+        "title": "The GitKraken workflow without the subscription",
+        "subtitle": "Everything you do every day in Git, on your own machine, under the MIT license.",
+        "items": [
+          {
+            "title": "Free forever, MIT licensed",
+            "body": "No trial, no paid tier, no seat count and no features locked behind a plan. The source code is public."
+          },
+          {
+            "title": "No account or sign-in",
+            "body": "Open the app and work. There is no login wall, no license key and no cloud workspace."
+          },
+          {
+            "title": "No telemetry",
+            "body": "Nothing is tracked or sent home. History, staging, diffs and rebases stay on your computer."
+          },
+          {
+            "title": "Offline-first and lightweight",
+            "body": "A Tauri 2 shell over a native Rust backend — it opens in a blink and works without a network."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Honest differences",
+        "title": "Where GitKraken still has an edge",
+        "subtitle": "Git Light is a local-first Git client, not a hosted code platform. If you need these, GitKraken remains a good fit:",
+        "items": [
+          {
+            "title": "Pull request and issue review",
+            "body": "There is no built-in GitHub, GitLab or Bitbucket PR review; use the browser or your provider's tools."
+          },
+          {
+            "title": "Cloud workspaces",
+            "body": "No hosted workspaces, team boards or shared repos in the cloud — Git Light works on local directories."
+          },
+          {
+            "title": "Integrated provider accounts",
+            "body": "No account integrations or SSO. Remotes work exactly as your local Git is configured, over HTTPS or SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migrating",
+        "title": "Switch in a couple of minutes",
+        "subtitle": "Nothing to import, export or convert — your repositories are just Git repositories.",
+        "steps": [
+          "Install Git Light for macOS, Windows or Linux — free, no account.",
+          "Open any existing repository folder; your Git config, hooks, aliases and SSH keys are used as-is.",
+          "Keep working: the commit graph, staging, rebase and conflict workspace are all there."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken alternative — FAQ",
+        "subtitle": "Quick answers if you are looking for a free GitKraken replacement."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Free Git client without account",
+      "seo": {
+        "title": "Git Light — Free Git client without an account",
+        "description": "Git Light is a free, open-source desktop Git client with no account, no sign-in, no subscription and no telemetry. Works offline on macOS, Windows and Linux.",
+        "keywords": "free Git client without account, Git client no sign-in, Git GUI without login, offline Git client, open source Git client, no telemetry Git client, GitKraken alternative, desktop Git client",
+        "ogTitle": "Git Light — Free Git client without an account",
+        "ogDescription": "Git Light is a free, open-source desktop Git client with no account, no sign-in, no subscription and no telemetry. Works offline on macOS, Windows and Linux.",
+        "twitterDescription": "Free, open-source desktop Git client with no account, no sign-in, no subscription and no telemetry.",
+        "imageAlt": "Git Light showing the AwesomeShop repository with repo tabs, commit graph, branch sidebar, and working tree",
+        "pageDescription": "Free, open-source desktop Git client with no account, no sign-in, no subscription and no telemetry."
+      },
+      "hero": {
+        "badge": "No account · No telemetry · MIT",
+        "title": "A free Git client <span>without an account</span>",
+        "subtitle": "Git Light is a desktop Git client for macOS, Windows and Linux that never asks for a login. No sign-up, no subscription, no telemetry — just local Git, with a fast commit graph and staging."
+      },
+      "why": {
+        "eyebrow": "Why it matters",
+        "title": "Your Git client shouldn't need an account",
+        "subtitle": "A Git repository already lives on your machine. Opening it shouldn't require an email, a password or a cloud profile.",
+        "items": [
+          {
+            "title": "No sign-up, ever",
+            "body": "There is no login screen, no email, no license key and no cloud workspace to create."
+          },
+          {
+            "title": "No telemetry or tracking",
+            "body": "No analytics, no usage pings, no crash reporting — network access happens only for Git operations you run."
+          },
+          {
+            "title": "Works fully offline",
+            "body": "History, graph, staging, diffs, commits, branches, merges, rebases and stashes all work without a network. Only fetch, pull, push and clone need one."
+          },
+          {
+            "title": "Private by design",
+            "body": "Your code, remotes and credentials stay local. Git Light uses your own git config, hooks and SSH keys."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "What “no account” means",
+        "title": "Zero accounts, zero strings attached",
+        "subtitle": "The whole feature set is available the moment you install it.",
+        "items": [
+          "Install from a direct download or the one-line script — no store login.",
+          "Open any folder that contains a .git directory, or clone and init new repos.",
+          "Fetch, pull, push and sync through your existing Git remote and credentials.",
+          "Update from inside the app (Git Light → Check for Updates…) — still no account."
+        ]
+      }
+    }
   }
 }

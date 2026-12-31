@@ -295,5 +295,161 @@
     "license": "Licencia MIT",
     "builtBy": "Vytvoril",
     "sponsor": "Podporte na Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Čo dostanete",
+      "title": "Funkcie, na ktoré sa spoliehate, všetky v cene",
+      "subtitle": "Skutočné Git operácie cez vašu vlastnú binárku git — konfigurácia, hooky, SSH kľúče a aliasy fungujú bez zmeny."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Alternatíva ku GitKraken",
+      "seo": {
+        "title": "Git Light — bezplatná open source alternatíva ku GitKraken",
+        "description": "Bezplatná, open source a offline alternatíva ku GitKraken pre macOS, Windows a Linux. Graf commitov, interaktívny rebase, hunk staging a trojcestný editor konfliktov — bez účtu a bez telemetrie.",
+        "keywords": "alternatíva ku GitKraken, bezplatná alternatíva GitKraken, open source alternatíva GitKraken, náhrada GitKraken, Git klient bez predplatného, Git GUI desktop, alternatíva GitKraken macOS, alternatíva GitKraken Windows, GUI Git Linux",
+        "ogTitle": "Git Light — bezplatná open source alternatíva ku GitKraken",
+        "ogDescription": "Bezplatná, open source a offline alternatíva ku GitKraken pre macOS, Windows a Linux. Graf commitov, interaktívny rebase, hunk staging a trojcestný editor konfliktov — bez účtu a bez telemetrie.",
+        "twitterDescription": "Bezplatná open source alternatíva ku GitKraken s grafom commitov, interaktívnym rebase, hunk stagingom a konfliktným pracovným priestorom.",
+        "imageAlt": "Git Light zobrazujúci repozitár AwesomeShop s kartami repozitárov, grafom commitov, postranným panelom vetiev a pracovným stromom",
+        "pageDescription": "Bezplatná open source alternatíva ku GitKraken s grafom commitov, interaktívnym rebase, hunk stagingom a konfliktným pracovným priestorom.",
+        "faq": [
+          {
+            "q": "Aká je najlepšia bezplatná alternatíva ku GitKraken?",
+            "a": "Git Light je bezplatný open source (MIT) desktopový Git klient s grafom commitov, interaktívnym rebase, hunk stagingom a trojcestným konfliktným pracovným priestorom — bez účtu a bez telemetrie."
+          },
+          {
+            "q": "Je Git Light skutočne zadarmo?",
+            "a": "Áno. Neexistuje platený plán, skúšobná verzia ani zamknuté funkcie. Všetko je v bezplatnej verzii pod licenciou MIT."
+          },
+          {
+            "q": "Podporuje Git Light interaktívny rebase a hunk staging?",
+            "a": "Áno. Interaktívny rebase, hunk staging, cherry-pick, bisect, blame, história súborov, obrázkové diffy a undo/redo sú súčasťou."
+          },
+          {
+            "q": "Funguje Git Light na macOS, Windows a Linux?",
+            "a": "Áno — jedna bezplatná desktopová aplikácia pre všetky tri. Podporované sú Macy s Apple Silicon, Windows x64 a Linux x86_64."
+          },
+          {
+            "q": "Môžem otvoriť svoje existujúce repozitáre?",
+            "a": "Áno. Otvorte ľubovoľný priečinok obsahujúci adresár .git. Git Light používa systémový git, takže konfigurácia, hooky, SSH kľúče a aliasy platia bez zmeny."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Zadarmo · Open source · MIT · Bez účtu",
+        "title": "Bezplatná open source <span>alternatíva ku GitKraken</span>",
+        "subtitle": "Git Light je desktopový Git klient pre macOS, Windows a Linux s grafom commitov, postranným panelom vetiev, hunk stagingom, trojcestným konfliktným priestorom a interaktívnym rebase — navždy zadarmo, bez účtu a bez telemetrie."
+      },
+      "why": {
+        "eyebrow": "Prečo prejsť",
+        "title": "Pracovný postup GitKraken bez predplatného",
+        "subtitle": "Všetko, čo denne robíte v Gite, na vlastnom počítači, pod licenciou MIT.",
+        "items": [
+          {
+            "title": "Navždy zadarmo, licencia MIT",
+            "body": "Žiadna skúšobná verzia, platený plán, limit používateľov ani zamknuté funkcie. Zdrojový kód je verejný."
+          },
+          {
+            "title": "Bez účtu a prihlásenia",
+            "body": "Otvorte aplikáciu a pracujte. Neexistuje prihlasovacia stena, licenčný kľúč ani cloudový pracovný priestor."
+          },
+          {
+            "title": "Bez telemetrie",
+            "body": "Nič sa nesleduje ani neodosiela. História, staging, diffy a rebase zostávajú na vašom počítači."
+          },
+          {
+            "title": "Offline-first a ľahký",
+            "body": "Rozhranie Tauri 2 nad natívnym backendom v Ruste — otvorí sa v okamihu a funguje bez siete."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Úprimné rozdiely",
+        "title": "Kde má GitKraken stále navrch",
+        "subtitle": "Git Light je lokálny Git klient, nie hostovaná platforma pre kód. Ak tieto funkcie potrebujete, GitKraken zostáva dobrou voľbou:",
+        "items": [
+          {
+            "title": "Revízia pull requestov a issue",
+            "body": "Žiadna vstavaná revízia PR pre GitHub, GitLab či Bitbucket; použite prehliadač alebo nástroje svojho poskytovateľa."
+          },
+          {
+            "title": "Cloudové pracovné priestory",
+            "body": "Žiadne hostované pracovné priestory, tímové nástenky ani zdieľané repozitáre v cloude — Git Light pracuje s lokálnymi priečinkami."
+          },
+          {
+            "title": "Integrované účty poskytovateľov",
+            "body": "Žiadne integrácie účtov ani SSO. Remote fungujú presne tak, ako je nastavený váš lokálny Git, cez HTTPS alebo SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migrácia",
+        "title": "Prejdite za pár minút",
+        "subtitle": "Nič na import, export ani konverziu — vaše repozitáre sú jednoducho Git repozitáre.",
+        "steps": [
+          "Nainštalujte Git Light pre macOS, Windows alebo Linux — zadarmo, bez účtu.",
+          "Otvorte ľubovoľný existujúci priečinok repozitára; vaša konfigurácia Git, hooky, aliasy a SSH kľúče sa použijú bez zmeny.",
+          "Pokračujte v práci: graf commitov, staging, rebase aj konfliktný pracovný priestor sú na mieste."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Alternatíva ku GitKraken — FAQ",
+        "subtitle": "Rýchle odpovede, ak hľadáte bezplatnú náhradu GitKraken."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Bezplatný Git klient bez účtu",
+      "seo": {
+        "title": "Git Light — Bezplatný Git klient bez účtu",
+        "description": "Git Light je bezplatný open source desktopový Git klient bez účtu, prihlásenia, predplatného a telemetrie. Funguje offline na macOS, Windows a Linux.",
+        "keywords": "bezplatný Git klient bez účtu, Git klient bez prihlásenia, GUI Git bez loginu, offline Git klient, open source Git klient, Git klient bez telemetrie, alternatíva ku GitKraken, desktop Git klient",
+        "ogTitle": "Git Light — Bezplatný Git klient bez účtu",
+        "ogDescription": "Git Light je bezplatný open source desktopový Git klient bez účtu, prihlásenia, predplatného a telemetrie. Funguje offline na macOS, Windows a Linux.",
+        "twitterDescription": "Bezplatný open source desktopový Git klient bez účtu, prihlásenia, predplatného a telemetrie.",
+        "imageAlt": "Git Light zobrazujúci repozitár AwesomeShop s kartami repozitárov, grafom commitov, postranným panelom vetiev a pracovným stromom",
+        "pageDescription": "Bezplatný open source desktopový Git klient bez účtu, prihlásenia, predplatného a telemetrie."
+      },
+      "hero": {
+        "badge": "Bez účtu · Bez telemetrie · MIT",
+        "title": "Bezplatný Git klient <span>bez účtu</span>",
+        "subtitle": "Git Light je desktopový Git klient pre macOS, Windows a Linux, ktorý nikdy nežiada o prihlásenie. Bez registrácie, bez predplatného, bez telemetrie — len lokálny Git, s rýchlym grafom commitov a stagingom."
+      },
+      "why": {
+        "eyebrow": "Prečo na tom záleží",
+        "title": "Váš Git klient by nemal vyžadovať účet",
+        "subtitle": "Git repozitár už máte na svojom počítači. Jeho otvorenie by nemalo vyžadovať e-mail, heslo ani cloudový profil.",
+        "items": [
+          {
+            "title": "Žiadna registrácia, nikdy",
+            "body": "Neexistuje prihlasovacia obrazovka, e-mail, licenčný kľúč ani cloudový pracovný priestor, ktorý by ste museli vytvoriť."
+          },
+          {
+            "title": "Bez telemetrie a sledovania",
+            "body": "Žiadna analytika, signály používania ani hlásenia pádov — prístup k sieti prebieha len pre Git operácie, ktoré sami spustíte."
+          },
+          {
+            "title": "Funguje úplne offline",
+            "body": "História, graf, staging, diffy, commity, vetvy, merge, rebase a stash fungujú bez siete. Iba fetch, pull, push a clone ju potrebujú."
+          },
+          {
+            "title": "Súkromie už v návrhu",
+            "body": "Kód, remote a prihlasovacie údaje zostávajú lokálne. Git Light používa vašu vlastnú konfiguráciu git, hooky a SSH kľúče."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Čo znamená “bez účtu”",
+        "title": "Nula účtov, nula záväzkov",
+        "subtitle": "Celá sada funkcií je dostupná hneď po inštalácii.",
+        "items": [
+          "Nainštalujte priamym stiahnutím alebo jedno-riadkovým skriptom — bez prihlásenia do obchodu.",
+          "Otvorte ľubovoľný priečinok s adresárom .git, alebo naklonujte a inicializujte nové repozitáre.",
+          "Robte fetch, pull, push a sync cez svoj existujúci Git remote a prihlasovacie údaje.",
+          "Aktualizujte z aplikácie (Git Light → Skontrolovať aktualizácie…) — stále bez účtu."
+        ]
+      }
+    }
   }
 }

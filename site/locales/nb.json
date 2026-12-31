@@ -295,5 +295,161 @@
     "license": "MIT-lisens",
     "builtBy": "Laget av",
     "sponsor": "Støtt på Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Dette får du",
+      "title": "Funksjonene du stoler på, alle inkludert",
+      "subtitle": "Ekte Git-operasjoner via din egen git-binær — konfig, hooks, SSH-nøkler og aliaser fungerer som de er."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "GitKraken-alternativ",
+      "seo": {
+        "title": "Git Light — Gratis åpen kildekode-alternativ til GitKraken",
+        "description": "Et gratis, åpen kildekode og offline alternativ til GitKraken for macOS, Windows og Linux. Commit-graf, interaktiv rebase, hunk-staging og en treveis konflikteditor — ingen konto, ingen telemetri.",
+        "keywords": "GitKraken alternativ, gratis GitKraken alternativ, åpen kildekode GitKraken alternativ, GitKraken erstatning, Git-klient uten abonnement, Git GUI desktop, GitKraken alternativ macOS, GitKraken alternativ Windows, Git GUI Linux",
+        "ogTitle": "Git Light — Gratis åpen kildekode-alternativ til GitKraken",
+        "ogDescription": "Et gratis, åpen kildekode og offline alternativ til GitKraken for macOS, Windows og Linux. Commit-graf, interaktiv rebase, hunk-staging og en treveis konflikteditor — ingen konto, ingen telemetri.",
+        "twitterDescription": "Gratis åpen kildekode-alternativ til GitKraken med commit-graf, interaktiv rebase, hunk-staging og et konfliktarbeidsområde.",
+        "imageAlt": "Git Light som viser AwesomeShop-repositoriet med repositoriefaner, commit-graf, grensidepanel og arbeidstre",
+        "pageDescription": "Gratis åpen kildekode-alternativ til GitKraken med commit-graf, interaktiv rebase, hunk-staging og et konfliktarbeidsområde.",
+        "faq": [
+          {
+            "q": "Hva er det beste gratis alternativet til GitKraken?",
+            "a": "Git Light er en gratis åpen kildekode desktop Git-klient (MIT) med commit-graf, interaktiv rebase, hunk-staging og et treveis konfliktarbeidsområde — uten konto og uten telemetri."
+          },
+          {
+            "q": "Er Git Light virkelig gratis?",
+            "a": "Ja. Det finnes ingen betalte nivåer, ingen prøveperiode og ingen låste funksjoner. Alt er inkludert i den gratis versjonen under MIT-lisensen."
+          },
+          {
+            "q": "Støtter Git Light interaktiv rebase og hunk-staging?",
+            "a": "Ja. Interaktiv rebase, hunk-staging, cherry-pick, bisect, blame, filhistorikk, bildeforskjeller og angre/gjør om er inkludert."
+          },
+          {
+            "q": "Fungerer Git Light på macOS, Windows og Linux?",
+            "a": "Ja — én gratis desktop-app for alle tre. Apple Silicon-Macer, Windows x64 og Linux x86_64 støttes."
+          },
+          {
+            "q": "Kan jeg åpne eksisterende repositorier?",
+            "a": "Ja. Åpne hvilken som helst mappe med en .git-katalog. Git Light bruker systemets git, så konfig, hooks, SSH-nøkler og aliaser gjelder uendret."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Gratis · Åpen kildekode · MIT · Ingen konto",
+        "title": "Et gratis åpen kildekode-<span>alternativ til GitKraken</span>",
+        "subtitle": "Git Light er en desktop Git-klient for macOS, Windows og Linux med commit-graf, branch-sidebar, hunk-staging, treveis konfliktarbeidsområde og interaktiv rebase — gratis for alltid, uten konto og uten telemetri."
+      },
+      "why": {
+        "eyebrow": "Hvorfor bytte",
+        "title": "GitKraken-flyten uten abonnementet",
+        "subtitle": "Alt du gjør i Git hver dag, på din egen maskin, under MIT-lisensen.",
+        "items": [
+          {
+            "title": "Gratis for alltid, MIT-lisens",
+            "body": "Ingen prøveperiode, ingen betalte nivåer, ingen brukergrense og ingen låste funksjoner. Kildekoden er offentlig."
+          },
+          {
+            "title": "Ingen konto eller innlogging",
+            "body": "Åpne appen og jobb. Det finnes ingen innloggingsvegg, ingen lisensnøkkel og ingen skybasert arbeidsflate."
+          },
+          {
+            "title": "Ingen telemetri",
+            "body": "Ingenting spores eller sendes hjem. Historikk, staging, diffs og rebaser blir på datamaskinen din."
+          },
+          {
+            "title": "Offline-first og lett",
+            "body": "Et Tauri 2-grensesnitt over en nativ Rust-backend — åpnes på et blunk og fungerer uten nettverk."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Ærlige forskjeller",
+        "title": "Der GitKraken fortsatt har en fordel",
+        "subtitle": "Git Light er en lokal Git-klient, ikke en hostet kodeplattform. Trenger du disse funksjonene, er GitKraken fortsatt et godt valg:",
+        "items": [
+          {
+            "title": "Gjennomgang av pull requests og issues",
+            "body": "Ingen innebygd PR-gjennomgang for GitHub, GitLab eller Bitbucket; bruk nettleseren eller leverandørens verktøy."
+          },
+          {
+            "title": "Skybaserte arbeidsflater",
+            "body": "Ingen hostede arbeidsflater, teamtavler eller delte repositorier i skyen — Git Light jobber på lokale mapper."
+          },
+          {
+            "title": "Integrerte leverandørkontoer",
+            "body": "Ingen kontointegrasjoner eller SSO. Remotes fungerer akkurat som din lokale Git er konfigurert, via HTTPS eller SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migrering",
+        "title": "Bytt på et par minutter",
+        "subtitle": "Ingenting å importere, eksportere eller konvertere — repositoriene dine er bare Git-repositorier.",
+        "steps": [
+          "Installer Git Light for macOS, Windows eller Linux — gratis, uten konto.",
+          "Åpne en hvilken som helst eksisterende repositoriemappe; Git-konfig, hooks, aliaser og SSH-nøkler brukes som de er.",
+          "Fortsett arbeidet: commit-graf, staging, rebase og konfliktarbeidsområdet er der alle."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "GitKraken-alternativ — FAQ",
+        "subtitle": "Hurtige svar hvis du leter etter en gratis GitKraken-erstatning."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Gratis Git-klient uten konto",
+      "seo": {
+        "title": "Git Light — Gratis Git-klient uten konto",
+        "description": "Git Light er en gratis åpen kildekode desktop Git-klient uten konto, uten innlogging, uten abonnement og uten telemetri. Fungerer offline på macOS, Windows og Linux.",
+        "keywords": "gratis Git-klient uten konto, Git-klient uten innlogging, Git GUI uten login, offline Git-klient, åpen kildekode Git-klient, Git-klient uten telemetri, GitKraken alternativ, desktop Git-klient",
+        "ogTitle": "Git Light — Gratis Git-klient uten konto",
+        "ogDescription": "Git Light er en gratis åpen kildekode desktop Git-klient uten konto, uten innlogging, uten abonnement og uten telemetri. Fungerer offline på macOS, Windows og Linux.",
+        "twitterDescription": "Gratis åpen kildekode desktop Git-klient uten konto, uten innlogging, uten abonnement og uten telemetri.",
+        "imageAlt": "Git Light som viser AwesomeShop-repositoriet med repositoriefaner, commit-graf, grensidepanel og arbeidstre",
+        "pageDescription": "Gratis åpen kildekode desktop Git-klient uten konto, uten innlogging, uten abonnement og uten telemetri."
+      },
+      "hero": {
+        "badge": "Ingen konto · Ingen telemetri · MIT",
+        "title": "En gratis Git-klient <span>uten konto</span>",
+        "subtitle": "Git Light er en desktop Git-klient for macOS, Windows og Linux som aldri ber om innlogging. Ingen registrering, ingen abonnement, ingen telemetri — bare lokal Git, med en rask commit-graf og staging."
+      },
+      "why": {
+        "eyebrow": "Hvorfor det betyr noe",
+        "title": "Git-klienten din bør ikke kreve en konto",
+        "subtitle": "Et Git-repositorium ligger allerede på maskinen din. Å åpne det bør ikke kreve en e-post, et passord eller en skyprofil.",
+        "items": [
+          {
+            "title": "Ingen registrering, noensinne",
+            "body": "Det finnes ingen innloggingsskjerm, ingen e-post, ingen lisensnøkkel og ingen skybasert arbeidsflate å opprette."
+          },
+          {
+            "title": "Ingen telemetri eller sporing",
+            "body": "Ingen analyse, ingen bruks-pings, ingen krasjrapporter — nettverkstilgang skjer bare for Git-operasjonene du selv kjører."
+          },
+          {
+            "title": "Fungerer helt offline",
+            "body": "Historikk, graf, staging, diffs, commits, branches, merges, rebaser og stashes fungerer uten nettverk. Bare fetch, pull, push og clone trenger det."
+          },
+          {
+            "title": "Privat by design",
+            "body": "Koden, remote-ene og legitimasjonen din blir lokale. Git Light bruker din egen git-konfig, hooks og SSH-nøkler."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Hva “ingen konto” betyr",
+        "title": "Null kontoer, null forpliktelser",
+        "subtitle": "Hele funksjonssettet er tilgjengelig i det øyeblikket du installerer det.",
+        "items": [
+          "Installer via direkte nedlasting eller one-line-skriptet — ingen butikkinnlogging.",
+          "Åpne hvilken som helst mappe med en .git-katalog, eller klon og init nye repositorier.",
+          "Fetch, pull, push og sync via din eksisterende Git-remote og legitimasjon.",
+          "Oppdater fra appen (Git Light → Se etter oppdateringer…) — fortsatt uten konto."
+        ]
+      }
+    }
   }
 }

@@ -295,5 +295,161 @@
     "license": "MIT licenca",
     "builtBy": "Izradio",
     "sponsor": "Podrži na Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Što dobivate",
+      "title": "Značajke na koje računate, sve uključene",
+      "subtitle": "Prave Git operacije kroz vaš vlastiti git binarni program — konfiguracija, hookovi, SSH ključevi i aliasi rade bez promjena."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Alternativa za GitKraken",
+      "seo": {
+        "title": "Git Light — besplatna open source alternativa za GitKraken",
+        "description": "Besplatna, open source i izvanmrežna alternativa za GitKraken za macOS, Windows i Linux. Graf commitova, interaktivni rebase, hunk staging i trostruki uređivač sukoba — bez računa i bez telemetrije.",
+        "keywords": "alternativa za GitKraken, besplatna alternativa GitKraken, open source alternativa GitKraken, zamjena za GitKraken, Git klijent bez pretplate, Git GUI desktop, alternativa GitKraken macOS, alternativa GitKraken Windows, GUI Git Linux",
+        "ogTitle": "Git Light — besplatna open source alternativa za GitKraken",
+        "ogDescription": "Besplatna, open source i izvanmrežna alternativa za GitKraken za macOS, Windows i Linux. Graf commitova, interaktivni rebase, hunk staging i trostruki uređivač sukoba — bez računa i bez telemetrije.",
+        "twitterDescription": "Besplatna open source alternativa za GitKraken s grafom commitova, interaktivnim rebaseom, hunk stagingom i radnim prostorom za sukobe.",
+        "imageAlt": "Git Light prikazuje repozitorij AwesomeShop s karticama repozitorija, grafom commitova, bočnom trakom grana i radnim stablom",
+        "pageDescription": "Besplatna open source alternativa za GitKraken s grafom commitova, interaktivnim rebaseom, hunk stagingom i radnim prostorom za sukobe.",
+        "faq": [
+          {
+            "q": "Koja je najbolja besplatna alternativa za GitKraken?",
+            "a": "Git Light je besplatan open source (MIT) desktop Git klijent s grafom commitova, interaktivnim rebaseom, hunk stagingom i trostrukim radnim prostorom za sukobe — bez računa i bez telemetrije."
+          },
+          {
+            "q": "Je li Git Light stvarno besplatan?",
+            "a": "Da. Nema plaćenih razina, probnog razdoblja ni zaključanih značajki. Sve je uključeno u besplatnu verziju pod MIT licencom."
+          },
+          {
+            "q": "Podržava li Git Light interaktivni rebase i hunk staging?",
+            "a": "Da. Interaktivni rebase, hunk staging, cherry-pick, bisect, blame, povijest datoteka, diff slika i poništi/ponovi su uključeni."
+          },
+          {
+            "q": "Radi li Git Light na macOS, Windows i Linux?",
+            "a": "Da — jedna besplatna desktop aplikacija za sva tri. Podržani su Macovi s Apple Siliconom, Windows x64 i Linux x86_64."
+          },
+          {
+            "q": "Mogu li otvoriti postojeće repozitorije?",
+            "a": "Da. Otvorite bilo koju mapu koja sadrži .git direktorij. Git Light pokreće vaš sistemski git, pa konfiguracija, hookovi, SSH ključevi i aliasi vrijede bez promjena."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Besplatno · Open source · MIT · Bez računa",
+        "title": "Besplatna open source <span>alternativa za GitKraken</span>",
+        "subtitle": "Git Light je desktop Git klijent za macOS, Windows i Linux s grafom commitova, bočnom trakom grana, hunk stagingom, trostrukim radnim prostorom za sukobe i interaktivnim rebaseom — besplatan zauvijek, bez računa i bez telemetrije."
+      },
+      "why": {
+        "eyebrow": "Zašto prijeći",
+        "title": "GitKraken tijek rada bez pretplate",
+        "subtitle": "Sve što svakodnevno radite u Gitu, na vlastitom računalu, pod MIT licencom.",
+        "items": [
+          {
+            "title": "Besplatan zauvijek, MIT licenca",
+            "body": "Bez probnog razdoblja, plaćenih razina, ograničenja korisnika i zaključanih značajki. Izvorni kod je javan."
+          },
+          {
+            "title": "Bez računa ili prijave",
+            "body": "Otvorite aplikaciju i radite. Nema prijavnog zida, licenčnog ključa ni radnog prostora u oblaku."
+          },
+          {
+            "title": "Bez telemetrije",
+            "body": "Ništa se ne prati ni ne šalje. Povijest, staging, diffovi i rebaseovi ostaju na vašem računalu."
+          },
+          {
+            "title": "Offline-first i lagan",
+            "body": "Sučelje Tauri 2 iznad nativnog Rust backenda — otvara se u trenu i radi bez mreže."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Iskrene razlike",
+        "title": "Gdje GitKraken još ima prednost",
+        "subtitle": "Git Light je lokalni Git klijent, a ne hostana platforma za kod. Ako trebate ove značajke, GitKraken je i dalje dobar odabir:",
+        "items": [
+          {
+            "title": "Pregled pull requestova i issuea",
+            "body": "Nema ugrađenog PR pregleda za GitHub, GitLab ili Bitbucket; koristite preglednik ili alate svog pružatelja."
+          },
+          {
+            "title": "Radni prostori u oblaku",
+            "body": "Bez hostanih radnih prostora, timskih ploča i dijeljenih repozitorija u oblaku — Git Light radi na lokalnim mapama."
+          },
+          {
+            "title": "Integrirani računi pružatelja",
+            "body": "Bez integracija računa ili SSO-a. Remote rade točno onako kako je konfiguriran vaš lokalni Git, preko HTTPS ili SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migracija",
+        "title": "Prijeđite u nekoliko minuta",
+        "subtitle": "Ništa za uvoz, izvoz ili pretvorbu — vaši su repozitoriji jednostavno Git repozitoriji.",
+        "steps": [
+          "Instalirajte Git Light za macOS, Windows ili Linux — besplatno, bez računa.",
+          "Otvorite bilo koju postojeću mapu repozitorija; vaša Git konfiguracija, hookovi, aliasi i SSH ključevi koriste se kakvi jesu.",
+          "Nastavite raditi: graf commitova, staging, rebase i radni prostor za sukobe su svi tu."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Alternativa za GitKraken — FAQ",
+        "subtitle": "Brzi odgovori ako tražite besplatnu zamjenu za GitKraken."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Besplatan Git klijent bez računa",
+      "seo": {
+        "title": "Git Light — Besplatan Git klijent bez računa",
+        "description": "Git Light je besplatan open source desktop Git klijent bez računa, prijave, pretplate i telemetrije. Radi izvanmrežno na macOS, Windows i Linux.",
+        "keywords": "besplatan Git klijent bez računa, Git klijent bez prijave, GUI Git bez logina, offline Git klijent, open source Git klijent, Git klijent bez telemetrije, alternativa za GitKraken, desktop Git klijent",
+        "ogTitle": "Git Light — Besplatan Git klijent bez računa",
+        "ogDescription": "Git Light je besplatan open source desktop Git klijent bez računa, prijave, pretplate i telemetrije. Radi izvanmrežno na macOS, Windows i Linux.",
+        "twitterDescription": "Besplatan open source desktop Git klijent bez računa, prijave, pretplate i telemetrije.",
+        "imageAlt": "Git Light prikazuje repozitorij AwesomeShop s karticama repozitorija, grafom commitova, bočnom trakom grana i radnim stablom",
+        "pageDescription": "Besplatan open source desktop Git klijent bez računa, prijave, pretplate i telemetrije."
+      },
+      "hero": {
+        "badge": "Bez računa · Bez telemetrije · MIT",
+        "title": "Besplatan Git klijent <span>bez računa</span>",
+        "subtitle": "Git Light je desktop Git klijent za macOS, Windows i Linux koji nikada ne traži prijavu. Bez registracije, bez pretplate, bez telemetrije — samo lokalni Git, s brzim grafom commitova i stagingom."
+      },
+      "why": {
+        "eyebrow": "Zašto je važno",
+        "title": "Vaš Git klijent ne bi trebao zahtijevati račun",
+        "subtitle": "Git repozitorij već je na vašem računalu. Njegovo otvaranje ne bi trebalo zahtijevati e-mail, lozinku ni profil u oblaku.",
+        "items": [
+          {
+            "title": "Bez registracije, nikada",
+            "body": "Nema prijavnog zaslona, e-maila, licenčnog ključa ni radnog prostora u oblaku koji treba stvoriti."
+          },
+          {
+            "title": "Bez telemetrije i praćenja",
+            "body": "Bez analitike, signala korištenja ni izvješća o rušenju — mrežni pristup događa se samo za Git operacije koje sami pokrenete."
+          },
+          {
+            "title": "Radi potpuno izvanmrežno",
+            "body": "Povijest, graf, staging, diffovi, commitovi, grane, mergeovi, rebaseovi i stashevi rade bez mreže. Samo fetch, pull, push i clone je trebaju."
+          },
+          {
+            "title": "Privatnost po dizajnu",
+            "body": "Kod, remotei i vjerodajnice ostaju lokalni. Git Light koristi vašu vlastitu git konfiguraciju, hookove i SSH ključeve."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Što znači “bez računa”",
+        "title": "Nula računa, nula obveza",
+        "subtitle": "Cijeli skup značajki dostupan je čim ga instalirate.",
+        "items": [
+          "Instalirajte izravnim preuzimanjem ili skriptom od jednog retka — bez prijave u trgovinu.",
+          "Otvorite bilo koju mapu s .git direktorijem ili klonirajte i inicijalizirajte nove repozitorije.",
+          "Radite fetch, pull, push i sync kroz svoj postojeći Git remote i vjerodajnice.",
+          "Ažurirajte iz aplikacije (Git Light → Provjeri ažuriranja…) — i dalje bez računa."
+        ]
+      }
+    }
   }
 }

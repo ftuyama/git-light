@@ -295,5 +295,161 @@
     "license": "Lesen MIT",
     "builtBy": "Dibina oleh",
     "sponsor": "Taja di Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Apa yang anda dapat",
+      "title": "Ciri yang anda bergantung padanya, semua disertakan",
+      "subtitle": "Operasi Git sebenar melalui binari git anda sendiri — konfigurasi, hook, kunci SSH dan alias berfungsi seperti biasa."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Alternatif GitKraken",
+      "seo": {
+        "title": "Git Light — Alternatif GitKraken percuma dan sumber terbuka",
+        "description": "Alternatif GitKraken percuma, sumber terbuka dan luar talian untuk macOS, Windows dan Linux. Graf commit, rebase interaktif, staging setiap hunk dan editor konflik tiga hala — tanpa akaun, tanpa telemetri.",
+        "keywords": "alternatif GitKraken, alternatif GitKraken percuma, alternatif GitKraken sumber terbuka, pengganti GitKraken, klien Git tanpa langganan, GUI Git desktop, alternatif GitKraken macOS, alternatif GitKraken Windows, GUI Git Linux",
+        "ogTitle": "Git Light — Alternatif GitKraken percuma dan sumber terbuka",
+        "ogDescription": "Alternatif GitKraken percuma, sumber terbuka dan luar talian untuk macOS, Windows dan Linux. Graf commit, rebase interaktif, staging setiap hunk dan editor konflik tiga hala — tanpa akaun, tanpa telemetri.",
+        "twitterDescription": "Alternatif GitKraken percuma dan sumber terbuka dengan graf commit, rebase interaktif, staging setiap hunk dan ruang kerja konflik.",
+        "imageAlt": "Git Light memaparkan repositori AwesomeShop dengan tab repo, graf commit, bar sisi cabang dan working tree",
+        "pageDescription": "Alternatif GitKraken percuma dan sumber terbuka dengan graf commit, rebase interaktif, staging setiap hunk dan ruang kerja konflik.",
+        "faq": [
+          {
+            "q": "Apakah alternatif GitKraken percuma terbaik?",
+            "a": "Git Light ialah klien Git desktop percuma dan sumber terbuka (MIT) dengan graf commit, rebase interaktif, staging setiap hunk dan ruang kerja konflik tiga hala — tanpa akaun dan tanpa telemetri."
+          },
+          {
+            "q": "Adakah Git Light benar-benar percuma?",
+            "a": "Ya. Tiada pelan berbayar, tiada tempoh percubaan dan tiada ciri dikunci. Semuanya disertakan dalam versi percuma di bawah lesen MIT."
+          },
+          {
+            "q": "Adakah Git Light menyokong rebase interaktif dan staging setiap hunk?",
+            "a": "Ya. Rebase interaktif, staging setiap hunk, cherry-pick, bisect, blame, sejarah fail, diff imej serta buat asal/buat semula semuanya disertakan."
+          },
+          {
+            "q": "Adakah Git Light berfungsi pada macOS, Windows dan Linux?",
+            "a": "Ya — satu aplikasi desktop percuma untuk ketiga-tiganya. Mac Apple Silicon, Windows x64 dan Linux x86_64 disokong."
+          },
+          {
+            "q": "Bolehkah saya membuka repositori sedia ada?",
+            "a": "Boleh. Buka mana-mana folder yang mengandungi direktori .git. Git Light menjalankan git sistem anda, jadi konfigurasi, hook, kunci SSH dan alias digunakan tanpa perubahan."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Percuma · Sumber terbuka · MIT · Tanpa akaun",
+        "title": "<span>Alternatif GitKraken</span> percuma dan sumber terbuka",
+        "subtitle": "Git Light ialah klien Git desktop untuk macOS, Windows dan Linux dengan graf commit, bar sisi cawangan, staging setiap hunk, ruang kerja konflik tiga hala dan rebase interaktif — percuma selamanya, tanpa akaun dan tanpa telemetri."
+      },
+      "why": {
+        "eyebrow": "Mengapa bertukar",
+        "title": "Aliran kerja GitKraken tanpa langganan",
+        "subtitle": "Semua yang anda lakukan setiap hari dalam Git, pada mesin anda sendiri, di bawah lesen MIT.",
+        "items": [
+          {
+            "title": "Percuma selamanya, lesen MIT",
+            "body": "Tiada tempoh percubaan, tiada pelan berbayar, tiada had pengguna dan tiada ciri dikunci. Kod sumber terbuka."
+          },
+          {
+            "title": "Tanpa akaun atau log masuk",
+            "body": "Buka aplikasi dan mula bekerja. Tiada skrin log masuk, kunci lesen atau ruang kerja awan."
+          },
+          {
+            "title": "Tanpa telemetri",
+            "body": "Tiada apa-apa dijejak atau dihantar. Sejarah, staging, diff dan rebase kekal pada komputer anda."
+          },
+          {
+            "title": "Luar talian dahulu dan ringan",
+            "body": "Cangkerang Tauri 2 di atas backend Rust asli — dibuka serta-merta dan berfungsi tanpa rangkaian."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Perbezaan jujur",
+        "title": "Di mana GitKraken masih unggul",
+        "subtitle": "Git Light ialah klien Git tempatan, bukan platform kod yang dihoskan. Jika anda perlukan perkara ini, GitKraken masih pilihan yang baik:",
+        "items": [
+          {
+            "title": "Semakan pull request dan isu",
+            "body": "Tiada semakan PR terbina dalam untuk GitHub, GitLab atau Bitbucket; gunakan pelayar atau alat penyedia anda."
+          },
+          {
+            "title": "Ruang kerja awan",
+            "body": "Tiada ruang kerja dihoskan, papan pasukan atau repositori dikongsi di awan — Git Light berfungsi pada folder tempatan."
+          },
+          {
+            "title": "Akaun penyedia bersepadu",
+            "body": "Tiada integrasi akaun atau SSO. Remote berfungsi tepat seperti Git tempatan anda dikonfigurasi, melalui HTTPS atau SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Penghijrahan",
+        "title": "Bertukar dalam beberapa minit",
+        "subtitle": "Tiada apa-apa untuk diimport, dieksport atau ditukar — repositori anda hanyalah repositori Git.",
+        "steps": [
+          "Pasang Git Light untuk macOS, Windows atau Linux — percuma, tanpa akaun.",
+          "Buka mana-mana folder repositori sedia ada; konfigurasi Git, hook, alias dan kunci SSH anda digunakan seperti sedia ada.",
+          "Teruskan bekerja: graf commit, staging, rebase dan ruang kerja konflik semuanya tersedia."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Alternatif GitKraken — FAQ",
+        "subtitle": "Jawapan pantas jika anda mencari pengganti GitKraken percuma."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Klien Git percuma tanpa akaun",
+      "seo": {
+        "title": "Git Light — Klien Git percuma tanpa akaun",
+        "description": "Git Light ialah klien Git desktop percuma dan sumber terbuka tanpa akaun, tanpa log masuk, tanpa langganan dan tanpa telemetri. Berfungsi luar talian pada macOS, Windows dan Linux.",
+        "keywords": "klien Git percuma tanpa akaun, klien Git tanpa log masuk, GUI Git tanpa login, klien Git luar talian, klien Git sumber terbuka, klien Git tanpa telemetri, alternatif GitKraken, klien Git desktop",
+        "ogTitle": "Git Light — Klien Git percuma tanpa akaun",
+        "ogDescription": "Git Light ialah klien Git desktop percuma dan sumber terbuka tanpa akaun, tanpa log masuk, tanpa langganan dan tanpa telemetri. Berfungsi luar talian pada macOS, Windows dan Linux.",
+        "twitterDescription": "Klien Git desktop percuma dan sumber terbuka tanpa akaun, tanpa log masuk, tanpa langganan dan tanpa telemetri.",
+        "imageAlt": "Git Light memaparkan repositori AwesomeShop dengan tab repo, graf commit, bar sisi cabang dan working tree",
+        "pageDescription": "Klien Git desktop percuma dan sumber terbuka tanpa akaun, tanpa log masuk, tanpa langganan dan tanpa telemetri."
+      },
+      "hero": {
+        "badge": "Tanpa akaun · Tanpa telemetri · MIT",
+        "title": "Klien Git percuma <span>tanpa akaun</span>",
+        "subtitle": "Git Light ialah klien Git desktop untuk macOS, Windows dan Linux yang tidak pernah meminta log masuk. Tiada pendaftaran, tiada langganan, tiada telemetri — hanya Git tempatan, dengan graf commit pantas dan staging."
+      },
+      "why": {
+        "eyebrow": "Mengapa ia penting",
+        "title": "Klien Git anda tidak sepatutnya memerlukan akaun",
+        "subtitle": "Repositori Git sudah ada pada mesin anda. Membukanya tidak sepatutnya memerlukan e-mel, kata laluan atau profil awan.",
+        "items": [
+          {
+            "title": "Tiada pendaftaran, selamanya",
+            "body": "Tiada skrin log masuk, e-mel, kunci lesen atau ruang kerja awan untuk dicipta."
+          },
+          {
+            "title": "Tanpa telemetri atau penjejakan",
+            "body": "Tiada analitik, tiada ping penggunaan, tiada laporan ranap — akses rangkaian hanya berlaku untuk operasi Git yang anda jalankan."
+          },
+          {
+            "title": "Berfungsi sepenuhnya luar talian",
+            "body": "Sejarah, graf, staging, diff, commit, cawangan, merge, rebase dan stash semuanya berfungsi tanpa rangkaian. Hanya fetch, pull, push dan clone memerlukannya."
+          },
+          {
+            "title": "Privasi sejak reka bentuk",
+            "body": "Kod, remote dan kelayakan anda kekal tempatan. Git Light menggunakan konfigurasi git, hook dan kunci SSH anda sendiri."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Maksud “tanpa akaun”",
+        "title": "Sifar akaun, sifar ikatan",
+        "subtitle": "Semua ciri tersedia sebaik sahaja anda memasangnya.",
+        "items": [
+          "Pasang melalui muat turun terus atau skrip satu baris — tanpa log masuk kedai.",
+          "Buka mana-mana folder yang mengandungi .git, atau klon dan mulakan repositori baharu.",
+          "Lakukan fetch, pull, push dan sync melalui remote dan kelayakan Git sedia ada.",
+          "Kemas kini dari dalam aplikasi (Git Light → Semak kemas kini…) — masih tanpa akaun."
+        ]
+      }
+    }
   }
 }

@@ -295,5 +295,161 @@
     "license": "Licența MIT",
     "builtBy": "Construit de",
     "sponsor": "Susține pe Ko-fi"
+  },
+  "landing": {
+    "features": {
+      "eyebrow": "Ce primești",
+      "title": "Funcțiile de care ai nevoie, toate incluse",
+      "subtitle": "Operațiuni Git reale prin propriul tău binar git — configurația, hook-urile, cheile SSH și aliasurile funcționează ca atare."
+    },
+    "gitkrakenAlt": {
+      "linkLabel": "Alternativă la GitKraken",
+      "seo": {
+        "title": "Git Light — Alternativă gratuită și open source la GitKraken",
+        "description": "O alternativă gratuită, open source și offline la GitKraken pentru macOS, Windows și Linux. Grafic de commit-uri, rebase interactiv, staging pe hunk și editor de conflicte în trei căi — fără cont și fără telemetrie.",
+        "keywords": "alternativă GitKraken, alternativă gratuită GitKraken, alternativă open source GitKraken, înlocuitor GitKraken, client Git fără abonament, GUI Git desktop, alternativă GitKraken macOS, alternativă GitKraken Windows, GUI Git Linux",
+        "ogTitle": "Git Light — Alternativă gratuită și open source la GitKraken",
+        "ogDescription": "O alternativă gratuită, open source și offline la GitKraken pentru macOS, Windows și Linux. Grafic de commit-uri, rebase interactiv, staging pe hunk și editor de conflicte în trei căi — fără cont și fără telemetrie.",
+        "twitterDescription": "Alternativă gratuită și open source la GitKraken cu grafic de commit-uri, rebase interactiv, staging pe hunk și spațiu de conflicte.",
+        "imageAlt": "Git Light afișând repository-ul AwesomeShop cu file de repository-uri, grafic de commit-uri, bară laterală de ramuri și arbore de lucru",
+        "pageDescription": "Alternativă gratuită și open source la GitKraken cu grafic de commit-uri, rebase interactiv, staging pe hunk și spațiu de conflicte.",
+        "faq": [
+          {
+            "q": "Care este cea mai bună alternativă gratuită la GitKraken?",
+            "a": "Git Light este un client Git desktop gratuit și open source (MIT) cu grafic de commit-uri, rebase interactiv, staging pe hunk și un spațiu de lucru pentru conflicte în trei căi — fără cont și fără telemetrie."
+          },
+          {
+            "q": "Git Light este cu adevărat gratuit?",
+            "a": "Da. Nu există plan plătit, perioadă de probă sau funcții blocate. Totul este inclus în versiunea gratuită, sub licența MIT."
+          },
+          {
+            "q": "Git Light acceptă rebase interactiv și staging pe hunk?",
+            "a": "Da. Rebase interactiv, staging pe hunk, cherry-pick, bisect, blame, istoricul fișierelor, diff-uri de imagini și undo/redo sunt incluse."
+          },
+          {
+            "q": "Git Light funcționează pe macOS, Windows și Linux?",
+            "a": "Da — o singură aplicație desktop gratuită pentru toate trei. Mac-urile Apple Silicon, Windows x64 și Linux x86_64 sunt acceptate."
+          },
+          {
+            "q": "Pot deschide repository-urile existente?",
+            "a": "Da. Deschide orice folder care conține un director .git. Git Light folosește git-ul sistemului, deci configurația, hook-urile, cheile SSH și aliasurile se aplică neschimbate."
+          }
+        ]
+      },
+      "hero": {
+        "badge": "Gratuit · Open source · MIT · Fără cont",
+        "title": "O <span>alternativă la GitKraken</span> gratuită și open source",
+        "subtitle": "Git Light este un client Git desktop pentru macOS, Windows și Linux cu grafic de commit-uri, bară laterală de branch-uri, staging pe hunk, spațiu de conflicte în trei căi și rebase interactiv — gratuit pentru totdeauna, fără cont și fără telemetrie."
+      },
+      "why": {
+        "eyebrow": "De ce să schimbi",
+        "title": "Fluxul GitKraken fără abonament",
+        "subtitle": "Tot ce faci zilnic în Git, pe propriul calculator, sub licența MIT.",
+        "items": [
+          {
+            "title": "Gratuit pentru totdeauna, licență MIT",
+            "body": "Fără perioadă de probă, fără plan plătit, fără limită de utilizatori și fără funcții blocate. Codul sursă este public."
+          },
+          {
+            "title": "Fără cont sau autentificare",
+            "body": "Deschide aplicația și lucrează. Nu există ecran de login, cheie de licență sau spațiu de lucru în cloud."
+          },
+          {
+            "title": "Fără telemetrie",
+            "body": "Nimic nu este urmărit sau trimis. Istoricul, staging-ul, diff-urile și rebase-urile rămân pe calculatorul tău."
+          },
+          {
+            "title": "Offline-first și ușor",
+            "body": "O interfață Tauri 2 peste un backend nativ în Rust — se deschide într-o clipă și funcționează fără rețea."
+          }
+        ]
+      },
+      "tradeoffs": {
+        "eyebrow": "Diferențe oneste",
+        "title": "Unde GitKraken are încă un avantaj",
+        "subtitle": "Git Light este un client Git local, nu o platformă de cod găzduită. Dacă ai nevoie de aceste funcții, GitKraken rămâne o opțiune bună:",
+        "items": [
+          {
+            "title": "Revizuirea pull request-urilor și a issue-urilor",
+            "body": "Nu există revizuire PR integrată pentru GitHub, GitLab sau Bitbucket; folosește browserul sau instrumentele furnizorului."
+          },
+          {
+            "title": "Spații de lucru în cloud",
+            "body": "Fără spații de lucru găzduite, panouri de echipă sau repository-uri partajate în cloud — Git Light lucrează cu foldere locale."
+          },
+          {
+            "title": "Conturi integrate de furnizori",
+            "body": "Fără integrări de cont sau SSO. Remote-urile funcționează exact cum este configurat Git-ul local, prin HTTPS sau SSH."
+          }
+        ]
+      },
+      "migrate": {
+        "eyebrow": "Migrare",
+        "title": "Schimbă în câteva minute",
+        "subtitle": "Nimic de importat, exportat sau convertit — repository-urile tale sunt doar repository-uri Git.",
+        "steps": [
+          "Instalează Git Light pentru macOS, Windows sau Linux — gratuit, fără cont.",
+          "Deschide orice folder de repository existent; configurația Git, hook-urile, aliasurile și cheile SSH sunt folosite ca atare.",
+          "Continuă munca: graficul de commit-uri, staging-ul, rebase-ul și spațiul de conflicte sunt toate acolo."
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Alternativă la GitKraken — FAQ",
+        "subtitle": "Răspunsuri rapide dacă cauți un înlocuitor gratuit pentru GitKraken."
+      }
+    },
+    "freeClient": {
+      "linkLabel": "Client Git gratuit fără cont",
+      "seo": {
+        "title": "Git Light — Client Git gratuit fără cont",
+        "description": "Git Light este un client Git desktop gratuit și open source, fără cont, fără autentificare, fără abonament și fără telemetrie. Funcționează offline pe macOS, Windows și Linux.",
+        "keywords": "client Git gratuit fără cont, client Git fără autentificare, GUI Git fără login, client Git offline, client Git open source, client Git fără telemetrie, alternativă GitKraken, client Git desktop",
+        "ogTitle": "Git Light — Client Git gratuit fără cont",
+        "ogDescription": "Git Light este un client Git desktop gratuit și open source, fără cont, fără autentificare, fără abonament și fără telemetrie. Funcționează offline pe macOS, Windows și Linux.",
+        "twitterDescription": "Client Git desktop gratuit și open source, fără cont, fără autentificare, fără abonament și fără telemetrie.",
+        "imageAlt": "Git Light afișând repository-ul AwesomeShop cu file de repository-uri, grafic de commit-uri, bară laterală de ramuri și arbore de lucru",
+        "pageDescription": "Client Git desktop gratuit și open source, fără cont, fără autentificare, fără abonament și fără telemetrie."
+      },
+      "hero": {
+        "badge": "Fără cont · Fără telemetrie · MIT",
+        "title": "Un client Git gratuit <span>fără cont</span>",
+        "subtitle": "Git Light este un client Git desktop pentru macOS, Windows și Linux care nu cere niciodată autentificare. Fără înregistrare, fără abonament, fără telemetrie — doar Git local, cu un grafic de commit-uri rapid și staging."
+      },
+      "why": {
+        "eyebrow": "De ce contează",
+        "title": "Clientul tău Git nu ar trebui să ceară un cont",
+        "subtitle": "Un repository Git este deja pe calculatorul tău. Deschiderea lui nu ar trebui să ceară e-mail, parolă sau profil în cloud.",
+        "items": [
+          {
+            "title": "Fără înregistrare, niciodată",
+            "body": "Nu există ecran de login, e-mail, cheie de licență sau spațiu de lucru în cloud de creat."
+          },
+          {
+            "title": "Fără telemetrie sau urmărire",
+            "body": "Fără analytics, fără ping-uri de utilizare, fără rapoarte de erori — accesul la rețea are loc doar pentru operațiunile Git pe care le rulezi."
+          },
+          {
+            "title": "Funcționează complet offline",
+            "body": "Istoricul, graficul, staging-ul, diff-urile, commit-urile, branch-urile, merge-urile, rebase-urile și stash-urile funcționează fără rețea. Doar fetch, pull, push și clone au nevoie de ea."
+          },
+          {
+            "title": "Confidențialitate din design",
+            "body": "Codul, remote-urile și credențialele rămân locale. Git Light folosește propria configurație git, hook-urile și cheile SSH."
+          }
+        ]
+      },
+      "meaning": {
+        "eyebrow": "Ce înseamnă “fără cont”",
+        "title": "Zero conturi, zero constrângeri",
+        "subtitle": "Toate funcțiile sunt disponibile în momentul în care îl instalezi.",
+        "items": [
+          "Instalează printr-un download direct sau scriptul de o linie — fără login într-un magazin.",
+          "Deschide orice folder care conține un director .git sau clonează și inițiază repository-uri noi.",
+          "Fă fetch, pull, push și sync prin remote-ul și credențialele Git existente.",
+          "Actualizează din aplicație (Git Light → Verifică actualizările…) — în continuare fără cont."
+        ]
+      }
+    }
   }
 }

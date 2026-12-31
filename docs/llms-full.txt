@@ -103,6 +103,12 @@ Collapsible sidebars with expand rails, resizable panes, and commit graph zoom f
 
 Tauri 2, Vue 3, TypeScript, Rust, Pinia, reka-ui, Tailwind CSS 4, Vitest, Vite.
 
+## Alternative pages
+
+- **GitKraken alternative** — https://ftuyama.github.io/git-light/gitkraken-alternative/ : free, open-source (MIT), offline GitKraken alternative for macOS, Windows and Linux. Commit graph, interactive rebase, hunk staging, three-way conflict workspace, no account, no telemetry. Honest trade-offs: no built-in GitHub/GitLab/Bitbucket PR review, no cloud workspaces, no provider account integrations or SSO.
+- **Free Git client without account** — https://ftuyama.github.io/git-light/free-git-client/ : free, open-source desktop Git client with no account, no sign-in, no subscription and no telemetry; works fully offline.
+Both pages are localized in every site language (for example `/pt-BR/gitkraken-alternative/` and `/pt-BR/free-git-client/`).
+
 ## Download & install
 
 Download the latest installer from GitHub Releases:
@@ -150,6 +156,8 @@ That is Gatekeeper reacting to an ad-hoc signature, not a broken download. Use t
 ## Links
 
 - Website: https://ftuyama.github.io/git-light/
+- GitKraken alternative: https://ftuyama.github.io/git-light/gitkraken-alternative/
+- Free Git client without account: https://ftuyama.github.io/git-light/free-git-client/
 - GitHub: https://github.com/ftuyama/git-light
 - Download: https://github.com/ftuyama/git-light/releases
 - Developer docs: https://github.com/ftuyama/git-light/blob/main/DEVELOPER.md
