@@ -9,3 +9,4 @@ coverage
 tmp/
 worktrees/
 .playwright-mcp/
+.opencode/commands/
