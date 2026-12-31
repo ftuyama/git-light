@@ -24,7 +24,7 @@ fn env_value(name: &str) -> Option<String> {
 }
 
 async fn git_config_get(cwd: &Path, key: &str) -> Option<String> {
-    let output = tokio::process::Command::new("git")
+    let output = tokio::process::Command::from(crate::git::git_command())
         .args(["config", "--get", key])
         .current_dir(cwd)
         .stdin(Stdio::null())

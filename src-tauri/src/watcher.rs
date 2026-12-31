@@ -142,7 +142,7 @@ fn relative_path(repo_path: &str, file_path: &str) -> String {
 /// Resolve the git dir and common dir. A linked worktree keeps its refs in the
 /// main repository's `.git`, outside the watched working tree.
 fn git_dirs(repo_path: &Path) -> Vec<PathBuf> {
-    let output = std::process::Command::new("git")
+    let output = crate::git::git_command()
         .arg("-C")
         .arg(repo_path)
         .args(["rev-parse", "--git-dir", "--git-common-dir"])
