@@ -1,4 +1,10 @@
 {
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"]
+    }
+  ],
   "compilerOptions": {
     "target": "ESNext",
     "useDefineForClassFields": true,

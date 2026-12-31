@@ -32,7 +32,7 @@
     "build": "vite build",
     "site": "python3 -m http.server 4173 --directory docs",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.json --composite false",
+    "typecheck": "tsc --noEmit -p tsconfig.json --runExternalCode",
     "i18n:audit": "node scripts/i18n-audit.mjs",
     "site:build": "node scripts/build-site.mjs",
     "site:check": "node scripts/build-site.mjs --check",
@@ -52,6 +52,7 @@
     "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/content-mapper": "^4.0.0-alpha.22",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "motion-v": "^2.14.1",
@@ -64,8 +65,7 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "vue": "^3.5.47",
-    "vue-tsc": "^3.4.3"
+    "vue": "^3.5.47"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
