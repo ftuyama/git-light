@@ -3,6 +3,7 @@
   "Authentication": "Autentiseringen misslyckades. Kontrollera dina SSH-nycklar eller din autentiseringshanterare.",
   "RepositoryNotFound": "Repositoriet hittades inte.",
   "NotARepository": "Den här mappen är inte ett Git-repositorium.",
+  "DubiousOwnership": "Git blockerade det här repositoriet eftersom mappen tillhör en annan användare.",
   "BareRepository": "Bare-repositorier stöds inte.",
   "DetachedHead": "HEAD är frånkopplad.",
   "RemoteRejected": "Fjärrkällan avvisade pushen.",

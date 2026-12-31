@@ -228,6 +228,7 @@
     "opened": "{name} geöffnet",
     "preloaded": "{name} vorab geladen",
     "openFailed": "Repository konnte nicht geöffnet werden.",
+    "trustRepository": "Repository vertrauen",
     "notFound": "Das Repository wurde nicht gefunden.",
     "preloadFailed": "Repository konnte nicht vorab geladen werden."
   },

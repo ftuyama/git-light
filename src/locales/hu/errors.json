@@ -3,6 +3,7 @@
   "Authentication": "A hitelesítés nem sikerült. Ellenőrizd az SSH-kulcsaidat vagy a hitelesítőadat-kezelőt.",
   "RepositoryNotFound": "A tároló nem található.",
   "NotARepository": "Ez a mappa nem Git-tároló.",
+  "DubiousOwnership": "A Git blokkolta ezt a tárolót, mert a mappája másik felhasználó tulajdonában van.",
   "BareRepository": "A bare tárolók nem támogatottak.",
   "DetachedHead": "A HEAD leválasztott állapotban van.",
   "RemoteRejected": "A távoli tároló elutasította a pusht.",

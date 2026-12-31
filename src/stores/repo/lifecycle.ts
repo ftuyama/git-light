@@ -182,6 +182,39 @@ function releaseSkeletonAfterPaint(
   })()
 }
 
+/** Stays until dismissed: the reason can include a command to copy or a trust action. */
+function showOpenFailure(
+  store: LifecycleStore,
+  result: { message: string; errorCode?: string; errorDetail?: string },
+  fallbackPath?: string,
+): void {
+  const toast = useToastStore()
+  const blockedPath = result.errorDetail || fallbackPath
+  const action =
+    result.errorCode === 'DubiousOwnership' && blockedPath && gitService.trustRepository
+      ? {
+          label: translate('shell.toasts.trustRepository'),
+          onClick: async () => {
+            const trusted = await gitService.trustRepository!(blockedPath)
+            if (!trusted.ok) {
+              toast.showAlert({
+                title: translate('shell.toasts.openFailed'),
+                message: trusted.message || result.message,
+              })
+              return
+            }
+            toast.dismissAlert()
+            await store.openRepository(blockedPath)
+          },
+        }
+      : undefined
+  toast.showAlert({
+    title: translate('shell.toasts.openFailed'),
+    message: result.message,
+    action,
+  })
+}
+
 export const lifecycleActions = {
   async init(this: LifecycleStore): Promise<void> {
     // Register watchers before any await so startup can open the last
@@ -513,9 +546,10 @@ export const lifecycleActions = {
     this.loading = false
     if (!result.ok || !result.data) {
       if (skeleton !== null) clearSkeleton(this, skeleton)
-      if (!options?.silent) toast.push(result.message, 'error')
+      if (!options?.silent) showOpenFailure(this, result, path)
       return false
     }
+    toast.dismissAlert()
     const data = result.data
     perfSync(
       `switch: applySnapshot (${data.commits.length}c/${data.branches.length}b)`,
@@ -558,10 +592,11 @@ export const lifecycleActions = {
     if (result.cancelled) return false
     if (!result.ok || !result.data) {
       if (switchToken !== token) return false
-      if (result.message) toast.push(result.message, 'error')
+      if (result.message) showOpenFailure(this, result)
       return false
     }
     if (switchToken !== token) return false
+    toast.dismissAlert()
     const repoPath = result.data.repository?.path
     if (previousPath && repoPath && previousPath !== repoPath) {
       resetPerRepoUiState()

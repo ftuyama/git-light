@@ -8,10 +8,16 @@ export interface Toast {
   tone: ToastTone
 }
 
+export interface AlertAction {
+  label: string
+  onClick: () => void | Promise<void>
+}
+
 /** Persistent, dismissible notice shown in a bar above the status bar. */
 export interface Alert {
   title: string
   message: string
+  action?: AlertAction
 }
 
 let nextId = 1

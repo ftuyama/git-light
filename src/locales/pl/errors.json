@@ -3,6 +3,7 @@
   "Authentication": "Uwierzytelnianie nie powiodło się. Sprawdź klucze SSH lub menedżer poświadczeń.",
   "RepositoryNotFound": "Nie znaleziono repozytorium.",
   "NotARepository": "Ten folder nie jest repozytorium Git.",
+  "DubiousOwnership": "Git zablokował to repozytorium, ponieważ jego folder należy do innego użytkownika.",
   "BareRepository": "Repozytoria bare nie są obsługiwane.",
   "DetachedHead": "HEAD jest odłączony.",
   "RemoteRejected": "Zdalne repozytorium odrzuciło push.",

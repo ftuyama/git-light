@@ -228,6 +228,7 @@
     "opened": "Åpnet {name}",
     "preloaded": "Forhåndsinnlastet {name}",
     "openFailed": "Kunne ikke åpne repositoriet.",
+    "trustRepository": "Stol på repositoriet",
     "notFound": "Repositoriet ble ikke funnet.",
     "preloadFailed": "Kunne ikke laste inn repositoriet på forhånd."
   },

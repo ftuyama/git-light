@@ -3,6 +3,7 @@
   "Authentication": "Autentificarea a eșuat. Verifică cheile SSH sau managerul de credențiale.",
   "RepositoryNotFound": "Depozitul nu a putut fi găsit.",
   "NotARepository": "Acest folder nu este un depozit Git.",
+  "DubiousOwnership": "Git a blocat acest depozit deoarece folderul său aparține altui utilizator.",
   "BareRepository": "Depozitele bare nu sunt acceptate.",
   "DetachedHead": "HEAD este detașat.",
   "RemoteRejected": "Remote-ul a respins push-ul.",

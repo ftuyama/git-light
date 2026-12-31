@@ -3,6 +3,7 @@
   "Authentication": "Authentication failed. Check your SSH keys or credential manager.",
   "RepositoryNotFound": "The repository could not be found.",
   "NotARepository": "This folder is not a Git repository.",
+  "DubiousOwnership": "Git blocked this repository because its folder belongs to another user.",
   "BareRepository": "Bare repositories are not supported.",
   "DetachedHead": "HEAD is detached.",
   "RemoteRejected": "The remote rejected the push.",

@@ -3,6 +3,7 @@
   "Authentication": "Authentifizierung fehlgeschlagen. Prüfen Sie Ihre SSH-Schlüssel oder den Anmeldeinformations-Manager.",
   "RepositoryNotFound": "Das Repository wurde nicht gefunden.",
   "NotARepository": "Dieser Ordner ist kein Git-Repository.",
+  "DubiousOwnership": "Git hat dieses Repository blockiert, da der Ordner einem anderen Benutzer gehört.",
   "BareRepository": "Bare-Repositories werden nicht unterstützt.",
   "DetachedHead": "HEAD ist detached.",
   "RemoteRejected": "Das Remote hat den Push abgelehnt.",

@@ -228,6 +228,7 @@
     "opened": "Dibuka {name}",
     "preloaded": "Dipramuat {name}",
     "openFailed": "Gagal membuka repositori.",
+    "trustRepository": "Percayai repositori",
     "notFound": "Repositori tidak dapat ditemui.",
     "preloadFailed": "Gagal pramuat repositori."
   },

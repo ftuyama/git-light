@@ -3,6 +3,7 @@
   "Authentication": "Xác thực thất bại. Hãy kiểm tra khóa SSH hoặc trình quản lý thông tin đăng nhập.",
   "RepositoryNotFound": "Không tìm thấy kho lưu trữ.",
   "NotARepository": "Thư mục này không phải là kho lưu trữ Git.",
+  "DubiousOwnership": "Git đã chặn kho lưu trữ này vì thư mục của nó thuộc về người dùng khác.",
   "BareRepository": "Không hỗ trợ kho lưu trữ bare.",
   "DetachedHead": "HEAD đang ở trạng thái tách rời.",
   "RemoteRejected": "Remote đã từ chối push.",

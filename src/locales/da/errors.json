@@ -3,6 +3,7 @@
   "Authentication": "Godkendelse mislykkedes. Tjek dine SSH-nøgler eller din legitimationshåndtering.",
   "RepositoryNotFound": "Repositoryet blev ikke fundet.",
   "NotARepository": "Denne mappe er ikke et Git-repository.",
+  "DubiousOwnership": "Git blokerede dette repository, fordi dets mappe tilhører en anden bruger.",
   "BareRepository": "Bare repositories understøttes ikke.",
   "DetachedHead": "HEAD er frakoblet.",
   "RemoteRejected": "Remote afviste push.",

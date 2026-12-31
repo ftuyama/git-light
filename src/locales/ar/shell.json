@@ -228,6 +228,7 @@
     "opened": "تم فتح {name}",
     "preloaded": "تم التحميل المسبق لـ {name}",
     "openFailed": "فشل فتح المستودع.",
+    "trustRepository": "الوثوق بالمستودع",
     "notFound": "تعذّر العثور على المستودع.",
     "preloadFailed": "فشل التحميل المسبق للمستودع."
   },

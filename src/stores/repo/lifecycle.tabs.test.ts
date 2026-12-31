@@ -5,7 +5,15 @@ import type { RepositoryData } from '@/types/git'
 const fakeBackend = vi.hoisted(() => ({
   openRepositoryImpl: null as null | ((
     path: string,
-  ) => Promise<{ ok: boolean; data?: RepositoryData; message: string }>),
+  ) => Promise<{
+    ok: boolean
+    data?: RepositoryData
+    message: string
+    errorCode?: string
+    errorDetail?: string
+  }>),
+  trustRepositoryImpl: null as null | ((path: string) => Promise<{ ok: boolean; message?: string }>),
+  trustedPaths: [] as string[],
   refreshSnapshotImpl: null as null | ((scopes?: unknown) => Promise<RepositoryData>),
   activateImpl: null as null | (() => Promise<{ ok: boolean; path?: string; message: string }>),
   changeHandler: null as null | ((event: { path: string; scopes: unknown[] }) => void),
@@ -44,6 +52,11 @@ vi.mock('@/lib/git', () => ({
       if (!fakeBackend.openRepositoryImpl) throw new Error('no openRepository impl set')
       return fakeBackend.openRepositoryImpl(path)
     },
+    trustRepository: async (path: string) => {
+      fakeBackend.trustedPaths.push(path)
+      if (!fakeBackend.trustRepositoryImpl) return { ok: true }
+      return fakeBackend.trustRepositoryImpl(path)
+    },
     refreshSnapshot: async (scopes?: unknown) => {
       if (!fakeBackend.refreshSnapshotImpl) throw new Error('no refreshSnapshot impl set')
       return fakeBackend.refreshSnapshotImpl(scopes)
@@ -55,6 +68,7 @@ vi.mock('@/lib/git', () => ({
 import { useRepositoryStore } from '@/stores/repository'
 import { useRepoTabsStore } from '@/stores/repoTabs'
 import { useRepoTabCacheStore } from '@/stores/repoTabCache'
+import { useToastStore } from '@/stores/toast'
 
 function repoData(path: string, name: string): RepositoryData {
   const author = { name: 'Ada', email: 'ada@example.com', avatarUrl: '', initials: 'A', color: '#fff' }
@@ -121,6 +135,8 @@ beforeEach(() => {
     throw new Error('unexpected refreshSnapshot call')
   }
   fakeBackend.activateImpl = async () => ({ ok: true, message: '' })
+  fakeBackend.trustedPaths = []
+  fakeBackend.trustRepositoryImpl = null
   fakeBackend.changeHandler = null
 })
 
@@ -129,6 +145,69 @@ async function openRepo(path: string): Promise<void> {
   const ok = await repo.openRepository(path)
   expect(ok).toBe(true)
 }
+
+describe('failed opens', () => {
+  it('keeps the reason on screen until it is dismissed', async () => {
+    fakeBackend.openRepositoryImpl = async () => ({ ok: false, message: 'blocked' })
+
+    await useRepositoryStore().openRepository('/repo-a')
+
+    expect(useToastStore().alert?.message).toBe('blocked')
+    expect(useToastStore().alert?.action).toBeUndefined()
+  })
+
+  it('offers a trust action for dubious ownership and reopens once trusted', async () => {
+    let blocked = true
+    fakeBackend.openRepositoryImpl = async (path) =>
+      blocked
+        ? {
+            ok: false,
+            message: 'blocked by ownership',
+            errorCode: 'DubiousOwnership',
+            errorDetail: '/repo-root',
+          }
+        : { ok: true, data: repoData(path, 'repo-root'), message: 'opened' }
+    fakeBackend.trustRepositoryImpl = async () => {
+      blocked = false
+      return { ok: true }
+    }
+
+    const repo = useRepositoryStore()
+    await repo.openRepository('/repo-root/sub')
+
+    const action = useToastStore().alert?.action
+    expect(action).toBeDefined()
+
+    await action!.onClick()
+
+    expect(fakeBackend.trustedPaths).toEqual(['/repo-root'])
+    expect(useToastStore().alert).toBeNull()
+    expect(repo.repository?.path).toBe('/repo-root')
+  })
+
+  it('clears a previous open-failure alert when a later open succeeds', async () => {
+    fakeBackend.openRepositoryImpl = async () => ({ ok: false, message: 'blocked' })
+    await useRepositoryStore().openRepository('/repo-a')
+    expect(useToastStore().alert).not.toBeNull()
+
+    fakeBackend.openRepositoryImpl = async (path) => ({
+      ok: true,
+      data: repoData(path, 'repo-b'),
+      message: 'opened',
+    })
+    await openRepo('/repo-b')
+
+    expect(useToastStore().alert).toBeNull()
+  })
+
+  it('stays quiet when the open is silent', async () => {
+    fakeBackend.openRepositoryImpl = async () => ({ ok: false, message: 'blocked' })
+
+    await useRepositoryStore().openRepository('/repo-a', { silent: true })
+
+    expect(useToastStore().alert).toBeNull()
+  })
+})
 
 describe('tab switching (switchRepository)', () => {
   it('switches to an uncached tab via the backend service', async () => {

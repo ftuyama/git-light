@@ -228,6 +228,7 @@
     "opened": "Avattiin {name}",
     "preloaded": "Esiladattiin {name}",
     "openFailed": "Repon avaaminen epäonnistui.",
+    "trustRepository": "Luota repoon",
     "notFound": "Repoa ei löytynyt.",
     "preloadFailed": "Repon esilataus epäonnistui."
   },
