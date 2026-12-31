@@ -996,7 +996,7 @@ async fn read_conflict_objects(cwd: &Path, path: &str) -> Option<Vec<Option<Batc
         format!(":3:{path}"),
         "HEAD".to_string(),
     ];
-    let mut cmd = tokio::process::Command::new("git");
+    let mut cmd = tokio::process::Command::from(crate::git::git_command());
     cmd.args([
         "-c",
         "core.quotepath=false",
