@@ -228,6 +228,7 @@
     "opened": "{name} باز شد",
     "preloaded": "{name} پیش‌بارگذاری شد",
     "openFailed": "باز کردن مخزن ناموفق بود.",
+    "trustRepository": "اعتماد به مخزن",
     "notFound": "مخزن یافت نشد.",
     "preloadFailed": "پیش‌بارگذاری مخزن ناموفق بود."
   },

@@ -228,6 +228,7 @@
     "opened": "Otwarto {name}",
     "preloaded": "Wczytano wstępnie {name}",
     "openFailed": "Nie udało się otworzyć repozytorium.",
+    "trustRepository": "Zaufaj repozytorium",
     "notFound": "Nie znaleziono repozytorium.",
     "preloadFailed": "Nie udało się wstępnie wczytać repozytorium."
   },

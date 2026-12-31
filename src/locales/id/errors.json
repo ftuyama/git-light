@@ -3,6 +3,7 @@
   "Authentication": "Autentikasi gagal. Periksa kunci SSH atau pengelola kredensial Anda.",
   "RepositoryNotFound": "Repositori tidak dapat ditemukan.",
   "NotARepository": "Folder ini bukan repositori Git.",
+  "DubiousOwnership": "Git memblokir repositori ini karena foldernya dimiliki oleh pengguna lain.",
   "BareRepository": "Repositori bare tidak didukung.",
   "DetachedHead": "HEAD terlepas.",
   "RemoteRejected": "Remote menolak push.",

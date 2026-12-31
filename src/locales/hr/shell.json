@@ -228,6 +228,7 @@
     "opened": "Otvoren {name}",
     "preloaded": "Unaprijed učitan {name}",
     "openFailed": "Otvaranje repozitorija nije uspjelo.",
+    "trustRepository": "Vjeruj repozitoriju",
     "notFound": "Repozitorij nije pronađen.",
     "preloadFailed": "Unaprijedno učitavanje repozitorija nije uspjelo."
   },

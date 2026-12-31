@@ -3,6 +3,7 @@
   "Authentication": "احراز هویت ناموفق بود. کلیدهای SSH یا مدیر اعتبارنامه خود را بررسی کنید.",
   "RepositoryNotFound": "مخزن یافت نشد.",
   "NotARepository": "این پوشه یک مخزن Git نیست.",
+  "DubiousOwnership": "Git این مخزن را مسدود کرد زیرا پوشه آن متعلق به کاربر دیگری است.",
   "BareRepository": "مخازن bare پشتیبانی نمی‌شوند.",
   "DetachedHead": "HEAD جداشده است.",
   "RemoteRejected": "ریموت پوش را رد کرد.",

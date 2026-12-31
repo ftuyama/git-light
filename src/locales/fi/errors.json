@@ -3,6 +3,7 @@
   "Authentication": "Todennus epäonnistui. Tarkista SSH-avaimet tai tunnustenhallinta.",
   "RepositoryNotFound": "Repoa ei löytynyt.",
   "NotARepository": "Tämä kansio ei ole Git-repo.",
+  "DubiousOwnership": "Git esti tämän repon, koska sen kansio kuuluu toiselle käyttäjälle.",
   "BareRepository": "Bare-repoja ei tueta.",
   "DetachedHead": "HEAD on irrallinen.",
   "RemoteRejected": "Remote hylkäsi pushin.",

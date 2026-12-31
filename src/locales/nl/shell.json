@@ -228,6 +228,7 @@
     "opened": "{name} geopend",
     "preloaded": "{name} vooraf geladen",
     "openFailed": "Kon repository niet openen.",
+    "trustRepository": "Repository vertrouwen",
     "notFound": "De repository kon niet worden gevonden.",
     "preloadFailed": "Kon repository niet vooraf laden."
   },

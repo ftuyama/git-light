@@ -228,6 +228,7 @@
     "opened": "Otevřeno: {name}",
     "preloaded": "Přednačteno: {name}",
     "openFailed": "Repozitář se nepodařilo otevřít.",
+    "trustRepository": "Důvěřovat repozitáři",
     "notFound": "Repozitář se nepodařilo najít.",
     "preloadFailed": "Repozitář se nepodařilo přednačíst."
   },

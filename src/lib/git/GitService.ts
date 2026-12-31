@@ -43,14 +43,22 @@ export interface GitService {
   openRepository(
     path: string,
     options?: SnapshotRefreshOptions,
-  ): Promise<{ ok: boolean; data?: RepositoryData; message: string; errorCode?: GitErrorCode }>
+  ): Promise<{
+    ok: boolean
+    data?: RepositoryData
+    message: string
+    errorCode?: GitErrorCode
+    errorDetail?: string
+  }>
   pickAndOpenRepository(options?: SnapshotRefreshOptions): Promise<{
     ok: boolean
     cancelled?: boolean
     data?: RepositoryData
     message: string
     errorCode?: GitErrorCode
+    errorDetail?: string
   }>
+  trustRepository?(path: string): Promise<{ ok: boolean; message?: string }>
   cloneRepository(
     request: CloneRepoRequest,
     options?: SnapshotRefreshOptions,

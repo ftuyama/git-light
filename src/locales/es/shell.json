@@ -228,6 +228,7 @@
     "opened": "Se abrió {name}",
     "preloaded": "Se precargó {name}",
     "openFailed": "No se pudo abrir el repositorio.",
+    "trustRepository": "Confiar en el repositorio",
     "notFound": "No se encontró el repositorio.",
     "preloadFailed": "No se pudo precargar el repositorio."
   },

@@ -3,6 +3,7 @@
   "Authentication": "فشلت المصادقة. تحقق من مفاتيح SSH أو من مدير بيانات الاعتماد.",
   "RepositoryNotFound": "تعذّر العثور على المستودع.",
   "NotARepository": "هذا المجلد ليس مستودع Git.",
+  "DubiousOwnership": "حظر Git هذا المستودع لأن مجلده مملوك لمستخدم آخر.",
   "BareRepository": "المستودعات المجردة غير مدعومة.",
   "DetachedHead": "حالة HEAD منفصلة.",
   "RemoteRejected": "رفض المستودع البعيد عملية الدفع.",

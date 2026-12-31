@@ -228,6 +228,7 @@
     "opened": "Otvorené: {name}",
     "preloaded": "Prednačítané: {name}",
     "openFailed": "Repozitár sa nepodarilo otvoriť.",
+    "trustRepository": "Dôverovať repozitáru",
     "notFound": "Repozitár sa nepodarilo nájsť.",
     "preloadFailed": "Repozitár sa nepodarilo prednačítať."
   },

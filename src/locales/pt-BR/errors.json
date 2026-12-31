@@ -3,6 +3,7 @@
   "Authentication": "A autenticação falhou. Verifique suas chaves SSH ou o gerenciador de credenciais.",
   "RepositoryNotFound": "O repositório não foi encontrado.",
   "NotARepository": "Esta pasta não é um repositório Git.",
+  "DubiousOwnership": "O Git bloqueou este repositório porque a pasta pertence a outro usuário.",
   "BareRepository": "Repositórios bare não são suportados.",
   "DetachedHead": "O HEAD está destacado.",
   "RemoteRejected": "O remoto rejeitou o push.",

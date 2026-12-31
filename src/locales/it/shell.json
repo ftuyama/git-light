@@ -228,6 +228,7 @@
     "opened": "Aperto {name}",
     "preloaded": "Precaricato {name}",
     "openFailed": "Impossibile aprire il repository.",
+    "trustRepository": "Considera attendibile il repository",
     "notFound": "Impossibile trovare il repository.",
     "preloadFailed": "Impossibile precaricare il repository."
   },

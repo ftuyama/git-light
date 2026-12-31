@@ -228,6 +228,7 @@
     "opened": "{name} ouvert",
     "preloaded": "{name} préchargé",
     "openFailed": "Impossible d’ouvrir le dépôt.",
+    "trustRepository": "Faire confiance au dépôt",
     "notFound": "Le dépôt est introuvable.",
     "preloadFailed": "Impossible de précharger le dépôt."
   },

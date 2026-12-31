@@ -87,6 +87,7 @@ function subscribe<T>(
 const REPO_GATE_EXEMPT = new Set([
   'git_activate_repo',
   'git_open_repo',
+  'git_trust_repo',
   'git_pick_and_open_repo',
   'git_clone_repo',
   'git_init_repo',
@@ -140,7 +141,13 @@ export class TauriGitService implements GitService {
   async openRepository(
     path: string,
     options?: SnapshotRefreshOptions,
-  ): Promise<{ ok: boolean; data?: RepositoryData; message: string; errorCode?: GitError['code'] }> {
+  ): Promise<{
+    ok: boolean
+    data?: RepositoryData
+    message: string
+    errorCode?: GitError['code']
+    errorDetail?: string
+  }> {
     const result = (await this.invoker('git_open_repo', { path, options })) as {
       ok: boolean
       snapshot?: Parameters<typeof wireSnapshotToRepositoryData>[0]
@@ -151,11 +158,30 @@ export class TauriGitService implements GitService {
         ok: false,
         message: result.error?.message ?? translate('shell.toasts.openFailed'),
         errorCode: result.error?.code,
+        errorDetail: result.error?.detail,
       }
     }
     const data = wireSnapshotToRepositoryData(result.snapshot)
     this.page = data.page
     return { ok: true, data, message: translate('shell.toasts.opened', { name: data.repository.name }) }
+  }
+
+  async trustRepository(path: string): Promise<{ ok: boolean; message?: string }> {
+    try {
+      await this.invoker('git_trust_repo', { path })
+      return { ok: true }
+    } catch (err) {
+      const message =
+        typeof err === 'object' &&
+        err !== null &&
+        'message' in err &&
+        typeof err.message === 'string'
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : String(err)
+      return { ok: false, message }
+    }
   }
 
   private applyOpenedSnapshot(result: {
@@ -177,7 +203,14 @@ export class TauriGitService implements GitService {
 
   async pickAndOpenRepository(
     options?: SnapshotRefreshOptions,
-  ): Promise<{ ok: boolean; cancelled?: boolean; data?: RepositoryData; message: string; errorCode?: GitError['code'] }> {
+  ): Promise<{
+    ok: boolean
+    cancelled?: boolean
+    data?: RepositoryData
+    message: string
+    errorCode?: GitError['code']
+    errorDetail?: string
+  }> {
     const result = (await this.invoker('git_pick_and_open_repo', { options })) as
       | { cancelled: true }
       | {
@@ -193,6 +226,7 @@ export class TauriGitService implements GitService {
         ok: false,
         message: result.error?.message ?? translate('shell.toasts.openFailed'),
         errorCode: result.error?.code,
+        errorDetail: result.error?.detail,
       }
     }
     const data = wireSnapshotToRepositoryData(result.snapshot)

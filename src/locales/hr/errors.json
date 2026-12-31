@@ -3,6 +3,7 @@
   "Authentication": "Autentifikacija nije uspjela. Provjerite SSH ključeve ili upravitelj vjerodajnica.",
   "RepositoryNotFound": "Repozitorij nije pronađen.",
   "NotARepository": "Ova mapa nije Git repozitorij.",
+  "DubiousOwnership": "Git je blokirao ovaj repozitorij jer njegova mapa pripada drugom korisniku.",
   "BareRepository": "Goli repozitoriji nisu podržani.",
   "DetachedHead": "HEAD je odvojen.",
   "RemoteRejected": "Udaljeni repozitorij odbio je push.",
