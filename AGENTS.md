@@ -8,7 +8,7 @@ Frontend (Node 20+):
 
 - `npm run dev` — Tauri dev (`tauri dev` + `vite --port 1420`)
 - `npm run dev:tauri` — Vite in Tauri mode only (no native window)
-- `npm run typecheck` — `vue-tsc --noEmit`
+- `npm run typecheck` — `tsc --noEmit --runExternalCode` (TypeScript 7 native + `@vue/content-mapper` for `.vue` files)
 - `npm run test` — `vitest run`
 - `npm run sync-version` — syncs version to `package-lock.json`, `docs/`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, then rebuilds the localized site
 - `npm run site:build` / `npm run site:check` — render / verify the localized landing page from `site/`
