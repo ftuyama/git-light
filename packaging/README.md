@@ -69,6 +69,37 @@ Scoop runs the NSIS installer silently instead of extracting it, so the app
 lands in `%LOCALAPPDATA%\Git Light`, not in the Scoop directory. The
 `uninstaller` script removes it through the app's own uninstaller.
 
+## Homebrew Cask (macOS)
+
+Published in [ftuyama/homebrew-tap](https://github.com/ftuyama/homebrew-tap) as
+`Casks/git-light.rb`; `packaging/homebrew/git-light.rb` is the manifest template
+and initial copy of record. Install:
+
+```sh
+brew install --cask ftuyama/tap/git-light
+```
+
+The cask points at the Apple Silicon `.dmg`
+(`Git.Light_<version>_aarch64.dmg`) with the sha256 read from the release
+`CHECKSUMS.txt`. `depends_on arch: :arm64` keeps it out of Intel Macs. Builds are
+ad-hoc signed (no notarization), which works because Homebrew downloads without
+the quarantine flag; the cask is not intended for the official `homebrew/cask`
+(which expects a Developer ID/notarized app).
+
+First publish: create the public `ftuyama/homebrew-tap` repo, copy
+`packaging/homebrew/git-light.rb` to `Casks/git-light.rb` there, and push. After
+that `.github/workflows/homebrew.yml` keeps it current: on every published
+release it reads the sha256 from `CHECKSUMS.txt`, rewrites version/sha in the
+tap cask and pushes a commit. It needs a write-enabled deploy key on
+`homebrew-tap` whose private half is stored as the `TAP_DEPLOY_KEY` secret;
+without it the job logs a notice and skips.
+
+To backfill manually (or re-run after a failure):
+
+```sh
+gh workflow run homebrew.yml -f tag=v1.11.2
+```
+
 ## Bumping a version
 
 1. Release as usual; note that `release.yml` rewrites spaces as dots in asset
@@ -77,3 +108,4 @@ lands in `%LOCALAPPDATA%\Git Light`, not in the Scoop directory. The
    in the three files.
 3. AUR: set `pkgver`, run `updpkgsums`, regenerate `.SRCINFO`.
 4. Scoop: nothing — `checkver` picks up the new GitHub release.
+5. Homebrew: nothing — `homebrew.yml` updates version and sha256 in the tap.

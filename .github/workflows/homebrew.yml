@@ -1,0 +1,121 @@
+name: homebrew
+
+# Kept out of release.yml on purpose: a failure here must not mark a release
+# red, and the first submission of a new cask still has to be pushed to the tap
+# manually (the workflow updates an existing tap).
+#
+# Triggered by the Release run finishing, not by `release: published`: the
+# release is created by tauri-action with GITHUB_TOKEN, and events produced by
+# GITHUB_TOKEN do not start new workflow runs.
+on:
+  # zizmor: ignore[dangerous-triggers] only the trusted Release workflow (v* tag push) can trigger this; see the job if
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (e.g. v1.11.2)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       startsWith(github.event.workflow_run.head_branch, 'v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          TARGET_TAG: ${{ inputs.tag || github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          tag="$TARGET_TAG"
+          if [ -z "$tag" ]; then
+            echo "::error::No release tag to publish."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Check TAP_DEPLOY_KEY
+        id: config
+        env:
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAP_DEPLOY_KEY" ]; then
+            echo "::notice::TAP_DEPLOY_KEY is not set, skipping the Homebrew cask update."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      # The tap is a separate repository, so the workflow GITHUB_TOKEN cannot
+      # push to it. TAP_DEPLOY_KEY is the private half of a write-enabled
+      # deploy key on ftuyama/homebrew-tap.
+      - name: Update the Homebrew tap
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          asset="Git.Light_${VERSION}_aarch64.dmg"
+          work="$RUNNER_TEMP/homebrew"
+          mkdir -p "$work"
+
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern CHECKSUMS.txt --dir "$work" --clobber
+          sha="$(awk -v asset="$asset" 'NF == 2 && $2 == asset { print $1 }' "$work/CHECKSUMS.txt")"
+          if [ -z "$sha" ]; then
+            echo "::error::No sha256 for ${asset} in CHECKSUMS.txt for ${TAG}."
+            exit 1
+          fi
+          if ! printf '%s\n' "$sha" | grep -Eq '^[0-9a-fA-F]{64}$'; then
+            echo "::error::Invalid sha256 for ${asset}: ${sha}"
+            exit 1
+          fi
+
+          key="$work/deploy_key"
+          printf '%s\n' "$TAP_DEPLOY_KEY" > "$key"
+          chmod 600 "$key"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$work/known_hosts"
+
+          tap="$work/tap"
+          git clone --depth 1 "git@github.com:${OWNER}/homebrew-tap.git" "$tap"
+          mkdir -p "$tap/Casks"
+          sed -e "s/^  version \".*\"/  version \"${VERSION}\"/" \
+              -e "s/^  sha256 \".*\"/  sha256 \"${sha}\"/" \
+              packaging/homebrew/git-light.rb > "$tap/Casks/git-light.rb"
+          grep -qx "  version \"${VERSION}\"" "$tap/Casks/git-light.rb"
+          grep -qx "  sha256 \"${sha}\"" "$tap/Casks/git-light.rb"
+
+          git -C "$tap" add Casks/git-light.rb
+          if git -C "$tap" diff --cached --quiet; then
+            echo "Cask already up to date at ${VERSION}."
+            exit 0
+          fi
+
+          branch="$(gh api "repos/${OWNER}/homebrew-tap" --jq .default_branch)"
+          git -C "$tap" checkout -B "$branch"
+          git -C "$tap" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update git-light to ${VERSION}"
+          git -C "$tap" push origin "HEAD:${branch}"

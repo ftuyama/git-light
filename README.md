@@ -89,13 +89,19 @@ Git Light gives you the whole picture: a commit graph that actually makes sense,
 
 ## Install
 
-**macOS one-liner** (no Gatekeeper hassle, checksum-verified):
+**macOS (Apple Silicon)** — Homebrew:
+
+```bash
+brew install --cask ftuyama/tap/git-light
+```
+
+Update with `brew upgrade --cask git-light`. Or use the one-liner (no Gatekeeper hassle, checksum-verified):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ftuyama/git-light/main/scripts/install.sh | sh
 ```
 
-Re-run any time to update. Or grab a native installer from **[GitHub Releases](https://github.com/ftuyama/git-light/releases/latest)**:
+Re-run the one-liner any time to update. Or grab a native installer from **[GitHub Releases](https://github.com/ftuyama/git-light/releases/latest)**:
 
 | Platform | File |
 |----------|------|
@@ -108,10 +114,9 @@ Re-run any time to update. Or grab a native installer from **[GitHub Releases](h
 <details>
 <summary><b>macOS says "damaged" or moves it to the Trash?</b></summary>
 
-Builds are ad-hoc signed, so Gatekeeper may block a browser download. The download is fine — either use the `curl | sh` install above, or run once:
+Builds are ad-hoc signed, so Gatekeeper may block a browser download. The download is fine — use Homebrew or the `curl | sh` installer above to avoid the warning. If you already downloaded the `.dmg` in a browser, on macOS 15 and later open **System Settings → Privacy & Security** and click **Open Anyway**, or remove the quarantine flag:
 
 ```bash
-codesign --force --deep --sign - "/Applications/Git Light.app"
 xattr -dr com.apple.quarantine "/Applications/Git Light.app"
 ```
 </details>
