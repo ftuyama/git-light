@@ -82,9 +82,10 @@ brew install --cask ftuyama/tap/git-light
 The cask points at the Apple Silicon `.dmg`
 (`Git.Light_<version>_aarch64.dmg`) with the sha256 read from the release
 `CHECKSUMS.txt`. `depends_on arch: :arm64` keeps it out of Intel Macs. Builds are
-ad-hoc signed (no notarization), which works because Homebrew downloads without
-the quarantine flag; the cask is not intended for the official `homebrew/cask`
-(which expects a Developer ID/notarized app).
+ad-hoc signed (no notarization). Homebrew now quarantines cask downloads, so the
+cask's `postflight_steps` re-seals older linker-signed bundles ad-hoc when needed
+and removes the quarantine flag; the cask is not intended for the official
+`homebrew/cask` (which expects a Developer ID/notarized app).
 
 First publish: create the public `ftuyama/homebrew-tap` repo, copy
 `packaging/homebrew/git-light.rb` to `Casks/git-light.rb` there, and push. After
