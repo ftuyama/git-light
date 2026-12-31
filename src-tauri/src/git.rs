@@ -1140,7 +1140,12 @@ mod tests {
             message.contains("\ngit config --global --add safe.directory "),
             "{message}"
         );
-        assert_eq!(blocked_path, safe_directory_value(&cwd));
+        // Git can report the Windows 8.3 short name while tempdir keeps the
+        // long name (or vice versa); compare the resolved folders instead.
+        let canonical = |path: &Path| {
+            normalize_canonical(std::fs::canonicalize(path).expect("canonicalize path"))
+        };
+        assert_eq!(canonical(Path::new(&blocked_path)), canonical(&cwd));
     }
 
     #[tokio::test]
