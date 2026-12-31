@@ -19,16 +19,17 @@ cask "git-light" do
 
   app "Git Light.app"
 
-  postflight do
-    app = "#{appdir}/Git Light.app"
+  postflight_steps do
     # Release DMGs carry a linker-signed binary whose bundle verification fails
     # ("code has no resources but signature indicates they must be present").
     # Re-seal the bundle ad-hoc when needed, then drop the quarantine Homebrew
     # adds so the ad-hoc app can open without Gatekeeper blocking it.
-    signed = system_command("/usr/bin/codesign",
-                            args: ["--verify", "--deep", "--strict", app],
-                            must_succeed: false, print_stderr: false)
-    system_command "/usr/bin/codesign", args: ["--force", "--deep", "--sign", "-", app] unless signed.success?
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", app]
+    run "/bin/sh",
+        args: ["-c", <<~SH]
+          app="{{appdir}}/Git Light.app"
+          /usr/bin/codesign --verify --deep --strict "$app" 2>/dev/null ||
+            /usr/bin/codesign --force --deep --sign - "$app"
+          /usr/bin/xattr -dr com.apple.quarantine "$app" 2>/dev/null || true
+        SH
   end
 end
