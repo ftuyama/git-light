@@ -376,12 +376,12 @@ watch(
       <div
         v-if="selectedFileCount > 1"
         v-bind="lock"
-        class="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
+        class="flex shrink-0 items-center gap-1 border-b border-[var(--color-border)] bg-[var(--color-hover)] px-2 py-1"
       >
-        <span class="shrink-0 text-[11px] font-medium text-[var(--color-fg)]">
+        <span class="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--color-fg)]">
           {{ $t('workingTree.actions.selectedCount', { count: selectedFileCount }) }}
         </span>
-        <div class="flex items-center justify-center gap-1">
+        <div class="flex shrink-0 items-center gap-1">
           <button
             v-if="stageableSelectedCount"
             class="focus-ring flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--color-success)] hover:bg-[var(--color-success)]/10"
@@ -405,7 +405,7 @@ watch(
           </button>
         </div>
         <button
-          class="focus-ring ms-auto flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
+          class="focus-ring flex shrink-0 items-center justify-center rounded p-1 text-[var(--color-fg-subtle)] hover:bg-[var(--color-hover)] hover:text-[var(--color-fg)]"
           :title="$t('workingTree.actions.clearSelection')"
           :aria-label="$t('workingTree.actions.clearSelection')"
           @click="diffStore.clearFileSelection()"
